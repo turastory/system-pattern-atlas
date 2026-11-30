@@ -1,0 +1,15 @@
+{
+  "methodConfig": [
+    {
+      "name": [{ "service": "example.inventory.v1.InventoryService" }],
+      "timeout": "3s",
+      "retryPolicy": {
+        "maxAttempts": 5,
+        "initialBackoff": "0.1s",
+        "maxBackoff": "0.5s",
+        "backoffMultiplier": 2,
+        "retryableStatusCodes": ["UNAVAILABLE"]
+      }
+    }
+  ]
+}

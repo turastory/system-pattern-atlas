@@ -1,0 +1,14 @@
+{
+  "summary": "Multiplies the wait between retries after every failure.",
+  "description": "The wait between retries grows by a fixed multiplier after each failure. The n-th retry waits the initial interval times the multiplier to the power n-1, and no wait exceeds a set cap. A brief failure gets a quick retry, and a longer outage gets fewer attempts, giving the target time to recover.",
+  "aliases": [
+    "backoff",
+    "exponential retry",
+    "capped exponential backoff",
+    "truncated exponential backoff",
+    "initialBackoff",
+    "maxBackoff",
+    "backoffMultiplier",
+    "retry_back_off"
+  ]
+}

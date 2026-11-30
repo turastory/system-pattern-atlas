@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "Use it when you don't know how long a failure will last. The first wait is short, so a brief failure gets a quick retry; the wait grows by a multiplier, so a long outage gets fewer attempts. This page's config (maxAttempts 5) spreads its 4 retries over about 1.2 s (100+200+400+500 ms). The same 4 retries at a fixed 100 ms wait are used up in about 0.4 s, so calls fail in any longer outage.",
+    "It works well for clients that wait for one request before sending the next. Marc Brooker explains that backing off helps a lot with a bounded number of serial clients and with short spikes of overload. As the clients back off, less work reaches the server.",
+    "Use it to back off by different amounts for different failures. The AWS SDKs' 2026 retry behavior starts from a 50 ms base delay for transient errors and 1,000 ms for throttling errors, doubling each time. When the server says to slow down, the client waits longer."
+  ],
+  "whenNotToUse": [
+    "Backoff doesn't reduce long-term overload. When many independent clients keep sending new requests, backing off in each one does not reduce the work sent to the server. Brooker says backoff is not a substitute for a good retry policy. Cap the retry ratio with a retry budget.",
+    "Don't put long backoff on requests a user is waiting for. The Azure Architecture Center says an interactive web app should fail after a few retries with short delays and show a message, while a batch application may suit more retries with exponentially increasing delays.",
+    "When the server says when to retry, use that instead of the computed wait. A gRPC client retries after exactly the delay in grpc-retry-pushback-ms, and the wait for the following retry starts again from initialBackoff. In HTTP, the Retry-After header does the same job."
+  ],
+  "tradeoffs": [
+    "Always set a cap. Exponential functions grow quickly: 100 ms doubled 10 times is over 100 s. Resilience4j with waitDuration and enableExponentialBackoff set and exponentialMaxWaitDuration unset grows without a cap. Without a cap, clients sit out the long waits they already chose even after the service is back.",
+    "Once the cap is reached, it is a fixed-interval retry. The AWS Builders' Library explains that a cap leaves every client retrying constantly at the capped rate, so it limits the number of retries and handles the failure earlier. Also check that the waits added up fit in the call's deadline.",
+    "Backoff alone brings clients that failed together back together. How randomness is added differs by product. The AWS SDKs pick a value between 0 and the computed wait (full jitter); gRPC multiplies the computed wait by a value between 0.8 and 1.2. Envoy picks a value between 0 and the current interval. The jitter entry covers the differences.",
+    "Formulas and defaults differ by product. The gRPC retryPolicy requires initialBackoff, maxBackoff and backoffMultiplier and has no defaults. Resilience4j starts from waitDuration and multiplies by exponentialBackoffMultiplier (1.5 when unset). Envoy's retry_back_off defaults to a 25 ms base_interval and a max_interval of 10 times base_interval. The AWS SDKs cap the wait at 20 s."
+  ],
+  "cases": [
+    {
+      "title": "TCP retransmission timer (RFC 6298)",
+      "scenario": "TCP doubles its RTO each time the retransmission timer expires. The RTO is the retransmission timeout. RFC 6298 calls this backing off the timer and allows a maximum of at least 60 seconds on the doubling.",
+      "sourceLabel": "RFC 6298: Computing TCP's Retransmission Timer",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc6298#section-5"
+    },
+    {
+      "title": "AWS SDKs: base delays by error type and a 20 s cap",
+      "scenario": "The AWS SDKs double a per-error-type base delay up to 20 s. The wait is random(0, 1) × min(20 s, base_delay × 2^retry). The base delay is 50 ms for transient errors and 1,000 ms for throttling; DynamoDB clients use 25 ms for transient errors. This 2026 behavior needs AWS_NEW_RETRIES_2026=true until it becomes the default.",
+      "sourceLabel": "AWS SDKs and Tools Reference Guide: Retry behavior",
+      "sourceUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+    },
+    {
+      "title": "Google Cloud Storage client libraries",
+      "scenario": "Cloud Storage libraries start at 1 s and double. Every library with documented defaults uses a 1 s initial delay and a multiplier of 2. The maximum and the overall deadline differ by language: Python uses a 60 s maximum and a 120 s deadline, Java a 32 s maximum and a 50 s total timeout.",
+      "sourceLabel": "Google Cloud Storage docs: Retry strategy",
+      "sourceUrl": "https://docs.cloud.google.com/storage/docs/retry-strategy"
+    },
+    {
+      "title": "gRPC retryPolicy",
+      "scenario": "gRPC sets retry waits from the service config alone. With initialBackoff, maxBackoff and backoffMultiplier in the retryPolicy, the client library computes the waits between retries. Loading this page's config into grpc-go v1.85.0 and timing 5 calls to an always-UNAVAILABLE server showed waits between 0.8 and 1.2 times caps of 100, 200, 400 and 500 ms.",
+      "sourceLabel": "gRFC A6: gRPC Retry Design",
+      "sourceUrl": "https://github.com/grpc/proposal/blob/master/A6-client-retries.md"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Jitter",
+      "slug": "jitter",
+      "reason": "When clients that failed at the same moment come back at the same time. Mixing randomness into the wait spreads the retries."
+    },
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "When overload lasts. Instead of stretching the wait, it caps retries as a share of all requests."
+    },
+    {
+      "name": "Retry-After",
+      "reason": "When the server knows when it will recover. The client resends after the time the server gave instead of a computed wait."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "For deciding what to retry, how many times and at which layer. Backoff decides only the wait between retries."
+    }
+  ]
+}
