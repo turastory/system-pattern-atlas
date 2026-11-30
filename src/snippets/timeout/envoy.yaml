@@ -1,0 +1,52 @@
+# Envoy v1.36: timeouts for calls to the inventory service.
+# Budget: 3 attempts x 300 ms per try plus connects and backoff need over 900 ms. The 800 ms
+# route timeout cuts the third attempt short, so the caller never waits more than 800 ms.
+# Checked with `envoy --mode validate` (research/verify/timeout/run.sh).
+static_resources:
+  listeners:
+    - name: egress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: egress
+                # No activity on a stream for this long ends it (default 5 min).
+                stream_idle_timeout: 30s
+                route_config:
+                  virtual_hosts:
+                    - name: inventory
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route:
+                            cluster: inventory
+                            # Whole request, all retries included (default 15s, 0 disables).
+                            timeout: 0.8s
+                            retry_policy:
+                              # Retry connect failures and attempts cut by per_try_timeout.
+                              retry_on: connect-failure,reset
+                              num_retries: 2
+                              # From connection ready to response; near the p99.9 latency.
+                              per_try_timeout: 0.3s
+                              retry_back_off:
+                                base_interval: 0.025s
+                                max_interval: 0.25s
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: inventory
+      type: STRICT_DNS
+      # TCP (and TLS, if used) connection setup only (default 5s).
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: inventory
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: inventory, port_value: 8080 }

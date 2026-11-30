@@ -1,0 +1,14 @@
+{
+  "summary": "Caps how long a call waits for a response so threads and connections aren't tied up.",
+  "description": "Puts an upper bound on how long a remote call waits. Connecting and waiting for the response get separate limits, and the whole call, retries included, gets one more. When a limit passes, the caller stops waiting and treats the call as failed, which frees its threads and connections.",
+  "aliases": [
+    "connect timeout",
+    "read timeout",
+    "request timeout",
+    "per_try_timeout",
+    "504 Gateway Timeout",
+    "context.WithTimeout",
+    "AbortSignal.timeout",
+    "time budget"
+  ]
+}

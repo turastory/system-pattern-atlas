@@ -1,0 +1,66 @@
+{
+  "whenToUse": [
+    "Put one on every call that crosses the network. When the other side stalls, the caller's threads and connections sit waiting for a response, and it runs out of resources for new requests. In the simulation, turning off timeout and per_try_timeout fills all workers and new requests are rejected.",
+    "Limit connecting and waiting for the response separately. A connection timeout covers only the TCP connection and TLS handshake; a request timeout covers waiting for the response. The AWS Builders' Library describes using both. A short connection timeout gives up on an unresponsive host quickly and moves on to another attempt.",
+    "Cap the total wait when you also retry. Each attempt gets a timeout, and the whole call, retries and backoff included, gets one more. In Envoy these are per_try_timeout and the route timeout."
+  ],
+  "whenNotToUse": [
+    "A cap on total time doesn't fit streaming or large uploads. Taking long is normal there, so use an idle timeout that measures only time without progress. Envoy leaves the limit on receiving the whole request (request_timeout) off by default because it isn't compatible with streaming, and offers stream_idle_timeout (default 5 minutes) and per_try_idle_timeout.",
+    "Don't apply server-side percentiles as is to clients across the internet. The AWS Builders' Library says choosing the value from downstream latency percentiles doesn't work for clients with substantial network latency.",
+    "Fixed values at each layer aren't enough when a call passes through several layers. A lower layer can keep working on a request an upper layer already gave up on. Pair timeouts with deadline propagation, which passes the remaining time of the original request down."
+  ],
+  "tradeoffs": [
+    "Pick the value from the downstream service's latency percentiles. Amazon first chooses an acceptable rate of false timeouts (such as 0.1%) and uses the matching downstream latency percentile (p99.9) as the timeout. Too high and the timeout loses its usefulness; too low and retries rise, increasing backend traffic and latency. The simulation shows p50, p99 and p99.9 of response latency.",
+    "Connection and request timeouts measure different spans. Envoy's cluster connect_timeout (default 5 s) covers the TCP connection and, for upstream TLS, the handshake. per_try_timeout starts once the connection is ready and stops applying once any part of the response is sent downstream. In Go's net/http, net.Dialer.Timeout and Transport.TLSHandshakeTimeout apply only to new connections, while Client.Timeout covers everything: connecting, redirects and reading the body. AWS warns that some implementations don't time DNS or the TLS handshake.",
+    "Set a total budget that includes retries. Envoy's route timeout (default 15 s) includes all retries; when it fires, Envoy answers 504 and doesn't retry. If per_try_timeout is left unset, the first attempt uses up the route timeout, so a request that times out isn't retried. Envoy ignores a per_try_timeout that is equal to or longer than the route timeout. When retries run out, a connect failure ends with 503 and an attempt timeout with 504.",
+    "A timeout stops the waiting, not the work on the other side. The server may already have processed the request, so resending a slow write can apply it twice. Stripe's client adds idempotency keys to retries. Envoy's retry_on reset also retries attempts that were cut after the request was sent; to retry only failures before sending, use reset-before-request.",
+    "Defaults differ by product, so set them explicitly. Go's http.DefaultClient and http.Get have no overall timeout. Envoy's route timeout is 15 s, but Istio disables the HTTP request timeout by default. Envoy's connect_timeout defaults to 5 s; Go's DefaultTransport uses a 30 s dial timeout and a 10 s TLS handshake timeout."
+  ],
+  "cases": [
+    {
+      "title": "Amazon: timeouts from latency percentiles",
+      "scenario": "Amazon sets a connection timeout and a request timeout on each remote call. With an acceptable false-timeout rate of 0.1%, it uses the downstream service's p99.9 latency as the timeout.",
+      "sourceLabel": "AWS Builders' Library: Timeouts, retries, and backoff with jitter",
+      "sourceUrl": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+    },
+    {
+      "title": "Cloudflare: guide to Go net/http timeouts",
+      "scenario": "A step-by-step guide to setting net/http timeouts on Go servers and clients exposed to the internet. Without timeouts, very slow or disappearing clients can leak file descriptors on a server, and functions like http.Get use a client without timeouts, which makes them dangerous on the open internet.",
+      "sourceLabel": "Cloudflare Blog: The complete guide to Go net/http timeouts",
+      "sourceUrl": "https://blog.cloudflare.com/the-complete-guide-to-golang-net-http-timeouts/"
+    },
+    {
+      "title": "Stripe Node.js library",
+      "scenario": "The client for the payments API gives each request a default 80-second timeout and one retry by default. Idempotency keys are added where appropriate so a retry doesn't duplicate a payment.",
+      "sourceLabel": "GitHub: stripe/stripe-node README",
+      "sourceUrl": "https://github.com/stripe/stripe-node"
+    },
+    {
+      "title": "Istio docs: a request timeout on a service route (docs example)",
+      "scenario": "The HTTP request timeout, disabled by default, is turned on with the timeout field of a VirtualService route. The example sets 0.5 s on the route to the reviews service.",
+      "sourceLabel": "Istio Docs: Request Timeouts",
+      "sourceUrl": "https://istio.io/latest/docs/tasks/traffic-management/request-timeouts/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Deadline Propagation",
+      "slug": "deadline-propagation",
+      "reason": "When a call passes through several layers. The timeout on the original request becomes a remaining time handed to each downstream call."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "When an attempt cut by a timeout was a transient failure. Resend only within the per-attempt timeout and the total budget."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "When timeouts keep coming. Once failures pile up, calls fail at once instead of waiting for the timeout."
+    },
+    {
+      "name": "Hedged Requests",
+      "reason": "To cut tail latency. Instead of waiting for a timeout, send one more copy of a slow request."
+    }
+  ]
+}
