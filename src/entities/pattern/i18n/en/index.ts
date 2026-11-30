@@ -1,29 +1,28 @@
-import type { CatalogText } from "@/entities/pattern/i18n/catalogText";
+import type { CatalogText, PatternText } from "@/entities/pattern/i18n/catalogText";
 import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
-import aliases from "@/entities/pattern/i18n/en/aliases.json";
-import descriptions from "@/entities/pattern/i18n/en/patterns.json";
 import keywords from "@/entities/pattern/i18n/en/keywords.json";
 import topics from "@/entities/pattern/i18n/en/topics.json";
 
 const guideFiles = import.meta.glob<PatternGuide>("./guides/*.json", { import: "default" });
+const patternFiles = import.meta.glob<PatternText>("./patterns/*.json", {
+  import: "default",
+  eager: true,
+});
 
-/** Guide loaders keyed by slug: `./guides/toast.json` becomes `toast`. */
+/** Slug from a file path: `./guides/toast.json` becomes `toast`. */
+function slugOf(path: string): string {
+  return path.slice(path.lastIndexOf("/") + 1, -".json".length);
+}
+
+/** Guide loaders keyed by slug. */
 const guides = Object.fromEntries(
-  Object.entries(guideFiles).map(([path, load]) => [
-    path.slice("./guides/".length, -".json".length),
-    load,
-  ]),
+  Object.entries(guideFiles).map(([path, load]) => [slugOf(path), load]),
 );
 
-const summaries: Record<string, { summary: string; description: string }> = descriptions;
-const aliasLists: Record<string, readonly string[]> = aliases;
-
+/** Card and search text keyed by slug: `./patterns/<slug>.json`. */
 const patterns = Object.fromEntries(
-  Object.entries(summaries).map(([slug, text]) => [
-    slug,
-    { ...text, aliases: aliasLists[slug] ?? [] },
-  ]),
+  Object.entries(patternFiles).map(([path, text]) => [slugOf(path), text]),
 );
 
 /** English catalog text, loaded as its own chunk by `loadCatalogText("en")`. */

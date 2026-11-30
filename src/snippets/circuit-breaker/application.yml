@@ -1,0 +1,16 @@
+# Spring Boot + Resilience4j: the same rules as the TypeScript and Go examples.
+resilience4j:
+  circuitbreaker:
+    instances:
+      paymentApi:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        # Count only these as failures; a 4xx from bad input is not the dependency failing.
+        recordExceptions:
+          - java.io.IOException
+          - java.util.concurrent.TimeoutException
+        registerHealthIndicator: true

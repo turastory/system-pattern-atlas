@@ -62,7 +62,7 @@
 
   /* Fixed live demo stage: demo state changes never move the page. Fits the tallest demo
      (empty state, 256px of content) with 48px padding top and bottom. */
-  --spacing-preview: 24rem;
+  --spacing-preview: 44rem;
 
   /* Content widths. */
   --container-page: 72rem;

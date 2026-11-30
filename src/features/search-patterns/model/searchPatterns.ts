@@ -1,4 +1,3 @@
-import englishAliases from "@/entities/pattern/i18n/en/aliases.json";
 import { getCategory, type PatternCategoryId } from "@/entities/pattern/model/category";
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
@@ -36,8 +35,18 @@ export function normalizeSearchText(value: string): string {
     .replace(/[\s\-_]+/g, "");
 }
 
+/** English aliases are searched on Korean pages too, so they ship with the search code. */
+const englishTextFiles = import.meta.glob<{ readonly aliases: readonly string[] }>(
+  "@/entities/pattern/i18n/en/patterns/*.json",
+  { import: "default", eager: true },
+);
 const englishAliasesBySlug: Readonly<Record<string, readonly string[] | undefined>> =
-  englishAliases;
+  Object.fromEntries(
+    Object.entries(englishTextFiles).map(([path, text]) => [
+      path.slice(path.lastIndexOf("/") + 1, -".json".length),
+      text.aliases,
+    ]),
+  );
 
 interface NormalizedPatternFields {
   readonly names: readonly string[];

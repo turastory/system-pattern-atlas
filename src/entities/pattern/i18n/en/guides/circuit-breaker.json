@@ -1,0 +1,63 @@
+{
+  "origin": "Named after the electrical circuit breaker. Just as a breaker cuts an overloaded circuit to protect the wiring, this pattern cuts off calls that keep failing to protect the caller. Michael Nygard popularized it in Release It! as a way to prevent cascading failures, and Martin Fowler's 2014 article spread it further.",
+  "whenToUse": [
+    "You call a dependency across the network (a remote service, a database, a third-party API), and when it fails, responses get slow or you wait until a timeout.",
+    "The caller's own resources, such as threads or a connection pool, are limited, so slow failures piling up can stall the caller too.",
+    "You can serve a fallback instead of the failed dependency: a cached value, a default, or a reduced feature."
+  ],
+  "whenNotToUse": [
+    "You're accessing local resources private to the application, such as an in-memory data structure. There's no remote failure to contain, and the breaker adds overhead.",
+    "You want it to replace exception handling in business logic. Invalid input or a missing permission isn't the dependency failing, so don't count it as a failure.",
+    "Calls are so rare that the minimum number of calls is hardly ever reached. The breaker can't judge, and timeouts and retry limits do the real work."
+  ],
+  "tradeoffs": [
+    "While open, it also rejects requests that might have succeeded. Without a fallback, users see the error as is.",
+    "A small window or a low minimum number of calls opens on a few chance failures; too large and the outage is noticed late. Shopify used an equation to show that badly chosen parameters can drive the required worker utilization so high during an outage that the breaker is about as bad as none; one configuration change dropped it from 263% to 4%.",
+    "Decide what counts as a failure. Count only what means the dependency is failing, such as timeouts, connection errors and 5xx, and leave out request errors such as 4xx.",
+    "A slow response is often more dangerous than a failed one. Resilience4j can also open on the rate of slow calls. The simulation on this page covers failures only.",
+    "When combined with retry, retry goes on the outside. That's the default order in Resilience4j's Spring Boot support, and the *AspectOrder properties can change it. Don't retry calls the open circuit rejected (CallNotPermittedException).",
+    "Circuit breaking in Envoy and Istio means limits such as maximum connections, pending requests and retries, which is different from this state machine. Temporarily ejecting failing hosts is outlier detection."
+  ],
+  "cases": [
+    {
+      "title": "Netflix API and the precursor of Hystrix",
+      "scenario": "In 2012 the Netflix API wrapped dependency calls in DependencyCommand, which tripped the circuit past an error threshold (such as 50% in 10 seconds), rejected requests and served fallbacks. That work became Hystrix, which is now in maintenance mode; its README points to alternatives such as Resilience4j.",
+      "sourceLabel": "Netflix Tech Blog: Fault Tolerance in a High Volume, Distributed System",
+      "sourceUrl": "https://netflixtechblog.com/fault-tolerance-in-a-high-volume-distributed-system-91ab4faae74a"
+    },
+    {
+      "title": "Shopify Semian",
+      "scenario": "Shopify built a library that adds circuit breakers and bulkheads to Ruby services' calls to MySQL, Redis and HTTP, and used an equation to show what happens when its parameters are set badly.",
+      "sourceLabel": "Shopify Engineering: Your Circuit Breaker is Misconfigured",
+      "sourceUrl": "https://shopify.engineering/circuit-breaker-misconfigured"
+    },
+    {
+      "title": ".NET microservices and Polly",
+      "scenario": "A Polly policy attached through IHttpClientFactory puts a circuit breaker on every HTTP call to another service.",
+      "sourceLabel": "Microsoft Learn: Implement the Circuit Breaker pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/implement-resilient-applications/implement-circuit-breaker-pattern"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "If outages are short and rare, a bound on waiting may be enough. A breaker also needs a timeout to count a slow failure as a failure."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "When most failures are transient. Use it with a breaker, but don't retry calls the open circuit rejected."
+    },
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "When other features must keep working while one dependency is slow, split the resources. Often used together with a breaker."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When the receiving side, not the caller, has to protect itself from overload."
+    }
+  ]
+}
