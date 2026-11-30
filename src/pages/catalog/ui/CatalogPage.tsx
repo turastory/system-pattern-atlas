@@ -392,9 +392,7 @@ export function CatalogPage() {
                       </p>
                     </div>
                     <div className="flex shrink-0 flex-wrap items-center gap-3 text-caption text-graphite">
-                      <span className="tabular-nums">
-                        {messages.catalog.topicCount(count, false)}
-                      </span>
+                      <span className="tabular-nums">{messages.catalog.topicCount(count)}</span>
                     </div>
                   </div>
                   <div className="space-y-8">
@@ -407,11 +405,7 @@ export function CatalogPage() {
                       />
                     ) : null}
                     {references.length > 0 ? (
-                      <ReferenceList
-                        references={references}
-                        query=""
-                        returnSearch={returnSearch}
-                      />
+                      <ReferenceList references={references} query="" returnSearch={returnSearch} />
                     ) : null}
                   </div>
                 </section>

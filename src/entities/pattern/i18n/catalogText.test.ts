@@ -1,17 +1,13 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
-import {
-  COMPARISON_TOPIC,
-  comparisonSlug,
-  ROADMAP_TOPICS,
-} from "@/entities/pattern/catalog/roadmap";
+import { KEYWORDS } from "@/entities/pattern/catalog/generated/taxonomy";
+import { ROADMAP_TOPICS } from "@/entities/pattern/catalog/roadmap";
 import {
   categoryName,
-  comparisonGroupName,
-  comparisonScenario,
-  comparisonTitle,
   englishGuideLoader,
+  groupName,
+  keywordSummary,
   loadCatalogText,
   localizePattern,
   localizedPatterns,
@@ -19,6 +15,7 @@ import {
   topicName,
 } from "@/entities/pattern/i18n/catalogText";
 import { CATALOG_TEXT_EN } from "@/entities/pattern/i18n/en";
+import { findKeyword } from "@/entities/pattern/model/relations";
 
 const HANGUL = /[가-힣]/;
 
@@ -30,22 +27,15 @@ function strings(value: unknown): string[] {
 }
 
 describe("English catalog text", () => {
-  it("covers every pattern, topic and comparison, and nothing else", () => {
+  it("covers every written entry, topic and keyword, and nothing else", () => {
     expect(Object.keys(CATALOG_TEXT_EN.patterns).toSorted()).toEqual(
       PATTERNS.map((pattern) => pattern.slug).toSorted(),
     );
     expect(Object.keys(CATALOG_TEXT_EN.topics).toSorted()).toEqual(
       ROADMAP_TOPICS.map((topic) => topic.id).toSorted(),
     );
-    const pairs = COMPARISON_TOPIC?.entries ?? [];
-    expect(Object.keys(CATALOG_TEXT_EN.comparisons.descriptions).toSorted()).toEqual(
-      pairs.map((pair) => pair.name).toSorted(),
-    );
-    expect(Object.keys(CATALOG_TEXT_EN.comparisons.groups).toSorted()).toEqual(
-      [...new Set(pairs.map((pair) => pair.group))].toSorted(),
-    );
-    expect(Object.keys(CATALOG_TEXT_EN.comparisons.scenarios).toSorted()).toEqual(
-      pairs.map((pair) => comparisonSlug(pair)).toSorted(),
+    expect(Object.keys(CATALOG_TEXT_EN.keywords).toSorted()).toEqual(
+      KEYWORDS.map((keyword) => keyword.slug).toSorted(),
     );
   });
 
@@ -53,17 +43,10 @@ describe("English catalog text", () => {
     const values = [
       ...Object.values(CATALOG_TEXT_EN.patterns).flatMap(strings),
       ...Object.values(CATALOG_TEXT_EN.topics).flatMap(strings),
-      ...Object.values(CATALOG_TEXT_EN.comparisons.groups),
-      ...Object.values(CATALOG_TEXT_EN.comparisons.descriptions),
-      ...Object.values(CATALOG_TEXT_EN.comparisons.scenarios),
+      ...Object.values(CATALOG_TEXT_EN.keywords),
     ];
     expect(values.filter((value) => HANGUL.test(value))).toEqual([]);
     expect(values.filter((value) => value.trim() === "")).toEqual([]);
-    for (const pattern of PATTERNS) {
-      expect(Boolean(CATALOG_TEXT_EN.patterns[pattern.slug]?.example), pattern.slug).toBe(
-        Boolean(pattern.example),
-      );
-    }
     for (const [slug, text] of Object.entries(CATALOG_TEXT_EN.patterns)) {
       expect(text.aliases.length, slug).toBeGreaterThan(0);
     }
@@ -83,18 +66,22 @@ describe("English guidance", () => {
       expect(strings(english).filter((text) => HANGUL.test(text))).toEqual([]);
       expect(strings(english).filter((text) => text.trim() === "")).toEqual([]);
       expect(Boolean(english.origin)).toBe(Boolean(korean.origin));
-      expect(Boolean(english.example)).toBe(Boolean(korean.example));
       expect(english.whenToUse).toHaveLength(korean.whenToUse.length);
       expect(english.whenNotToUse).toHaveLength(korean.whenNotToUse.length);
-      expect(english.accessibility).toHaveLength(korean.accessibility.length);
-      // Alternatives point to the same patterns and read like the English page title.
+      expect(english.tradeoffs).toHaveLength(korean.tradeoffs.length);
+      // Cases cite the same sources in the same order.
+      expect(english.cases.map((item) => item.sourceUrl)).toEqual(
+        korean.cases.map((item) => item.sourceUrl),
+      );
+      // Alternatives point to the same keywords and read like the English page title.
       expect(english.alternatives.map((alternative) => alternative.slug)).toEqual(
         korean.alternatives.map((alternative) => alternative.slug),
       );
       for (const alternative of english.alternatives) {
         if (!alternative.slug) continue;
-        const target = PATTERNS.find((candidate) => candidate.slug === alternative.slug);
-        expect(alternative.name, `${slug} → ${alternative.slug}`).toBe(target?.name);
+        expect(alternative.name, `${slug} -> ${alternative.slug}`).toBe(
+          findKeyword(alternative.slug)?.name,
+        );
       }
     },
   );
@@ -111,44 +98,37 @@ describe("localized catalog", () => {
   });
 
   it("swaps in English text and keeps everything else", () => {
-    const toast = PATTERNS.find((pattern) => pattern.slug === "toast");
-    if (!toast) throw new Error("Missing pattern: toast");
-    const english = localizePattern(toast, "en");
-    expect(english.summary).toBe(CATALOG_TEXT_EN.patterns.toast?.summary);
-    expect(english.aliases).toContain("snackbar");
-    expect(english.loadThumbnail).toBe(toast.loadThumbnail);
-    expect(english.loadGuide).toBe(englishGuideLoader("toast"));
-    expect(english.loadPreview).toBe(toast.loadPreview);
-    expect(localizePattern(toast, "en")).toBe(english);
+    const [first] = PATTERNS;
+    if (!first) throw new Error("The catalog is empty");
+    const english = localizePattern(first, "en");
+    expect(english.summary).toBe(CATALOG_TEXT_EN.patterns[first.slug]?.summary);
+    expect(english.loadThumbnail).toBe(first.loadThumbnail);
+    expect(english.loadGuide).toBe(englishGuideLoader(first.slug));
+    expect(english.loadPreview).toBe(first.loadPreview);
+    expect(localizePattern(first, "en")).toBe(english);
     expect(localizedPatterns("en")).toHaveLength(PATTERNS.length);
   });
 
-  it("names topics, categories and comparisons in English", () => {
-    const overlay = ROADMAP_TOPICS.find((topic) => topic.id === "overlay");
-    if (!overlay || !COMPARISON_TOPIC) throw new Error("Missing roadmap topics");
-    expect(topicName(overlay, "en")).toBe("Overlays");
-    expect(topicName(overlay, "ko")).toBe("오버레이");
-    expect(categoryName("overlay", "en")).toBe("Overlays");
-    const [pair] = COMPARISON_TOPIC.entries;
-    if (!pair) throw new Error("No comparison pairs");
-    expect(comparisonTitle(pair, "en")).toBe(pair.name.replace(" / ", " · "));
-    expect(comparisonGroupName(pair.group, "en")).not.toMatch(HANGUL);
-    expect(comparisonScenario(comparisonSlug(pair), "원문", "en")).toBe(
-      CATALOG_TEXT_EN.comparisons.scenarios[comparisonSlug(pair)],
-    );
-    expect(comparisonScenario(comparisonSlug(pair), "원문", "ko")).toBe("원문");
-    const text = roadmapEntryText(COMPARISON_TOPIC, pair, "en");
-    expect(text).toEqual({
-      title: pair.name,
-      secondaryName: null,
-      description: CATALOG_TEXT_EN.comparisons.descriptions[pair.name],
-    });
-    const [entry] = overlay.entries;
-    if (!entry) throw new Error("No overlay entries");
-    expect(roadmapEntryText(overlay, entry, "ko")).toEqual({
+  it("names groups, topics, categories and keywords in the page language", () => {
+    const retry = ROADMAP_TOPICS.find((topic) => topic.id === "retry");
+    if (!retry) throw new Error("Missing topic: retry");
+    expect(topicName(retry, "en")).toBe("Retry");
+    expect(topicName(retry, "ko")).toBe("재시도");
+    expect(categoryName("retry", "en")).toBe("Retry");
+    expect(groupName("resilience", "en")).toBe("Resilience");
+    expect(groupName("resilience", "ko")).toBe("회복력");
+    const [entry] = retry.entries;
+    if (!entry) throw new Error("No retry entries");
+    expect(roadmapEntryText(retry, entry, "ko")).toEqual({
       title: entry.nameKo,
       secondaryName: entry.name,
       description: entry.description,
     });
+    expect(roadmapEntryText(retry, entry, "en")).toEqual({
+      title: entry.name,
+      secondaryName: null,
+      description: CATALOG_TEXT_EN.keywords[entry.slug],
+    });
+    expect(keywordSummary(entry.slug, "원문", "ko")).toBe("원문");
   });
 });

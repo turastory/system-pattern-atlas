@@ -50,7 +50,8 @@ export const COPY = {
     trials: "HALF_OPEN trial calls",
     configNote: "Changing a breaker setting restarts the run.",
     stateTitle: "Breaker state",
-    windowTitle: (state: string) => (state === "HALF_OPEN" ? "Trial call results" : "Recent call results"),
+    windowTitle: (state: string) =>
+      state === "HALF_OPEN" ? "Trial call results" : "Recent call results",
     failureRate: "Failure rate now",
     collecting: (count: number, needed: number) => `Collecting ${count}/${needed}`,
     noWindow: "Not recording",
@@ -60,6 +61,11 @@ export const COPY = {
     legendReached: "Reached the service",
     legendFailed: "Of those, failed",
     legendRejected: "Rejected",
-    edges: { open: "failure rate ≥ threshold", wait: "call after wait", close: "trials pass", reopen: "trials fail" },
+    edges: {
+      open: "failure rate ≥ threshold",
+      wait: "call after wait",
+      close: "trials pass",
+      reopen: "trials fail",
+    },
   },
 } as const satisfies Record<Locale, unknown>;

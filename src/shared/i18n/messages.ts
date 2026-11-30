@@ -74,11 +74,8 @@ const ko = {
     topicIndex: "주제 목차",
     topicTotal: (value: number) => `${value}개`,
     chooseTopic: "주제 선택",
-    /** Count beside a topic heading; comparison topics count guides rather than patterns. */
-    topicCount: ((value: number) => `${value}개`) as (
-      value: number,
-      comparisons: boolean,
-    ) => string,
+    /** Count beside a topic heading. */
+    topicCount: (value: number) => `${value}개`,
     topicDemos: (topic: string) => `${topic} 항목`,
     searchResults: "검색 결과",
     patternDemos: "패턴",
@@ -208,7 +205,14 @@ const en: Messages = {
   },
   catalog: {
     suggestionsLabel: "Try",
-    suggestions: ["circuit breaker", "retry", "outbox", "isolation level", "double charge", "deadlock"],
+    suggestions: [
+      "circuit breaker",
+      "retry",
+      "outbox",
+      "isolation level",
+      "double charge",
+      "deadlock",
+    ],
     status: (total: number, demos: number) =>
       `${count(total, "item", "items")}, ${count(demos, "simulation", "simulations")}`,
     emptyCategory: "No patterns in this category yet",
@@ -217,7 +221,7 @@ const en: Messages = {
     topicIndex: "Topics",
     topicTotal: (value: number) => count(value, "topic", "topics"),
     chooseTopic: "Choose a topic",
-    topicCount: (value: number, _comparisons: boolean) => count(value, "entry", "entries"),
+    topicCount: (value: number) => count(value, "entry", "entries"),
     topicDemos: (topic: string) => `${topic} entries`,
     searchResults: "Search results",
     patternDemos: "Patterns",

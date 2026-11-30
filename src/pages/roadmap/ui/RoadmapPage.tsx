@@ -82,7 +82,12 @@ function TopicIndex({ initialQuery }: { readonly initialQuery: string }) {
           >
             <option value="">{messages.roadmap.allTopics}</option>
             {topicGroups.map((section) => (
-              <optgroup key={section.id} label={section.id === "other" ? messages.sections.other : groupName(section.id, locale)}>
+              <optgroup
+                key={section.id}
+                label={
+                  section.id === "other" ? messages.sections.other : groupName(section.id, locale)
+                }
+              >
                 {section.topics.map((topic) => (
                   <option key={topic.id} value={topic.id}>
                     {topicName(topic, locale)}

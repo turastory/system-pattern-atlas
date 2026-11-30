@@ -5,8 +5,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { findPatternBySlug } from "@/entities/pattern/catalog";
 import { CopyPageButton } from "@/features/copy-page/ui/CopyPageButton";
 
-const pattern = findPatternBySlug("tabs");
-if (!pattern) throw new Error("Missing pattern: tabs");
+const pattern = findPatternBySlug("circuit-breaker");
+if (!pattern) throw new Error("Missing pattern: circuit-breaker");
 
 function mockClipboard(writeText: (text: string) => Promise<void>) {
   Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
@@ -26,8 +26,8 @@ describe("CopyPageButton", () => {
 
     expect(await screen.findByText("복사됨")).toBeInTheDocument();
     const copied = writeText.mock.calls[0]?.[0] ?? "";
-    expect(copied).toContain("# 탭 (Tabs)");
-    expect(copied).toContain("## Implementation");
+    expect(copied).toContain("# 서킷 브레이커 (Circuit Breaker)");
+    expect(copied).toContain("## Examples");
   });
 
   it("reports a failure when the clipboard is unavailable", async () => {

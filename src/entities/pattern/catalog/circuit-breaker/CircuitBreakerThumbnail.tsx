@@ -32,7 +32,13 @@ export function CircuitBreakerThumbnail() {
           fontSize={7}
           nodes={[
             { id: "client", label: copy.client, x: 26 },
-            { id: "breaker", label: copy.breaker, x: 88, badge: state, badgeTone: STATE_TONE[state] },
+            {
+              id: "breaker",
+              label: copy.breaker,
+              x: 88,
+              badge: state,
+              badgeTone: STATE_TONE[state],
+            },
             {
               id: "service",
               label: copy.service,
@@ -51,7 +57,11 @@ export function CircuitBreakerThumbnail() {
           max={THUMBNAIL_SCENARIO.params.callsPerSecond}
           series={[
             { label: "reached", values: buckets.map((bucket) => bucket.reached), color: "#334155" },
-            { label: "rejected", values: buckets.map((bucket) => bucket.rejected), color: "#94a3b8" },
+            {
+              label: "rejected",
+              values: buckets.map((bucket) => bucket.rejected),
+              color: "#94a3b8",
+            },
           ]}
         />
       </div>

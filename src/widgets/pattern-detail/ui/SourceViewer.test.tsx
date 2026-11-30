@@ -6,7 +6,8 @@ const CODE = 'export function Example() {\n  return <button type="button">저장
 
 const SOURCE = {
   fileName: "Example.tsx",
-  role: "Component",
+  role: "TypeScript",
+  language: "typescript",
   load: () => Promise.resolve({ default: CODE }),
 } as const;
 

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useEffectEvent } from "react";
 
 /**
  * Calls `onTick(elapsedMs)` once per animation frame while `running`, with the elapsed time
@@ -10,15 +10,14 @@ export function useTicker(
   onTick: (elapsedMs: number) => void,
   { speed = 1, maxStepMs = 100 }: { readonly speed?: number; readonly maxStepMs?: number } = {},
 ) {
-  const tick = useRef(onTick);
-  tick.current = onTick;
+  const tick = useEffectEvent(onTick);
 
   useEffect(() => {
     if (!running) return;
     let frame = 0;
     let last: number | undefined;
     const loop = (now: number) => {
-      if (last !== undefined) tick.current(Math.min(now - last, maxStepMs) * speed);
+      if (last !== undefined) tick(Math.min(now - last, maxStepMs) * speed);
       last = now;
       frame = requestAnimationFrame(loop);
     };

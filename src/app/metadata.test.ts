@@ -19,13 +19,15 @@ describe("site metadata and icons", () => {
   it("declares Open Graph and Twitter card metadata for link sharing", () => {
     const doc = parseIndexHead();
 
-    expect(doc.title).toBe("UI Pattern Atlas · UI 패턴 사전");
+    expect(doc.title).toBe("System Pattern Atlas | 시스템 패턴 사전");
     expect(getMetaContent(doc, "name", "description")).toBeTruthy();
 
     expect(getMetaContent(doc, "property", "og:type")).toBe("website");
-    expect(getMetaContent(doc, "property", "og:site_name")).toBe("UI Pattern Atlas");
+    expect(getMetaContent(doc, "property", "og:site_name")).toBe("System Pattern Atlas");
     expect(getMetaContent(doc, "property", "og:locale")).toBe("ko_KR");
-    expect(getMetaContent(doc, "property", "og:title")).toBe("UI Pattern Atlas · UI 패턴 사전");
+    expect(getMetaContent(doc, "property", "og:title")).toBe(
+      "System Pattern Atlas | 시스템 패턴 사전",
+    );
     expect(getMetaContent(doc, "property", "og:description")).toBe(
       getMetaContent(doc, "name", "description"),
     );
@@ -80,7 +82,7 @@ describe("site metadata and icons", () => {
       readonly name: string;
       readonly icons: readonly { readonly src: string; readonly sizes: string }[];
     };
-    expect(manifest.name).toBe("UI Pattern Atlas");
+    expect(manifest.name).toBe("System Pattern Atlas");
     expect(manifest.icons.length).toBeGreaterThanOrEqual(2);
     for (const icon of manifest.icons) {
       const iconPath = resolve(PUBLIC_DIR, icon.src);

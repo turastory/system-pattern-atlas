@@ -58,7 +58,15 @@ export function StateMachine({
   return (
     <svg viewBox={`0 0 ${width} ${height}`} width="100%" role="img" aria-label={title}>
       <defs>
-        <marker id="sm-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <marker
+          id="sm-arrow"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="6"
+          markerHeight="6"
+          orient="auto"
+        >
           <path d="M0 0L8 4L0 8Z" fill="#64748b" />
         </marker>
       </defs>
@@ -210,7 +218,15 @@ export function FlowRow({
         const start = from.x + (Math.sign(to.x - from.x) * nodeWidth) / 2;
         const end = to.x - (Math.sign(to.x - from.x) * nodeWidth) / 2;
         const x = start + (end - start) * packet.progress;
-        return <circle key={packet.id} cx={x} cy={y} r={fontSize / 3 + 1} fill={TONE_FILL[packet.tone]} />;
+        return (
+          <circle
+            key={packet.id}
+            cx={x}
+            cy={y}
+            r={fontSize / 3 + 1}
+            fill={TONE_FILL[packet.tone]}
+          />
+        );
       })}
       {nodes.map((node) => (
         <g key={node.id}>
@@ -223,7 +239,13 @@ export function FlowRow({
             fill="#ffffff"
             stroke="#94a3b8"
           />
-          <text x={node.x} y={y + fontSize / 3} textAnchor="middle" fontSize={fontSize} fill="#0f172a">
+          <text
+            x={node.x}
+            y={y + fontSize / 3}
+            textAnchor="middle"
+            fontSize={fontSize}
+            fill="#0f172a"
+          >
             {node.label}
           </text>
           {node.badge ? (
@@ -284,11 +306,20 @@ export function LineChart({
   const points = (values: readonly number[]) => {
     const step = values.length > 1 ? width / (values.length - 1) : 0;
     return values
-      .map((value, index) => `${index * step},${height - (Math.min(value, max) / max) * (height - 4) - 2}`)
+      .map(
+        (value, index) =>
+          `${index * step},${height - (Math.min(value, max) / max) * (height - 4) - 2}`,
+      )
       .join(" ");
   };
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} width="100%" role="img" aria-label={title} preserveAspectRatio="none">
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      width="100%"
+      role="img"
+      aria-label={title}
+      preserveAspectRatio="none"
+    >
       <rect x="0" y="0" width={width} height={height} fill="#ffffff" />
       {threshold !== undefined ? (
         <g>
@@ -301,14 +332,26 @@ export function LineChart({
             strokeDasharray="4 3"
           />
           {thresholdLabel ? (
-            <text x={width - 4} y={height - (threshold / max) * (height - 4) - 5} textAnchor="end" fontSize={fontSize} fill="#b45309">
+            <text
+              x={width - 4}
+              y={height - (threshold / max) * (height - 4) - 5}
+              textAnchor="end"
+              fontSize={fontSize}
+              fill="#b45309"
+            >
               {thresholdLabel}
             </text>
           ) : null}
         </g>
       ) : null}
       {series.map((item) => (
-        <polyline key={item.label} points={points(item.values)} fill="none" stroke={item.color} strokeWidth="1.6" />
+        <polyline
+          key={item.label}
+          points={points(item.values)}
+          fill="none"
+          stroke={item.color}
+          strokeWidth="1.6"
+        />
       ))}
     </svg>
   );

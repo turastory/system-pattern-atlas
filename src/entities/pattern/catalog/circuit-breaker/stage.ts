@@ -29,7 +29,14 @@ export function packetsFor(calls: readonly Call[], now: number): Packet[] {
     const progress = (age - HOP_MS) / HOP_MS;
     return call.outcome === "rejected"
       ? [{ id: call.id, from: "breaker", to: "client", progress, tone: "reject" }]
-      : [{ id: call.id, from: "breaker", to: "service", progress, tone: OUTCOME_TONE[call.outcome] }];
+      : [
+          {
+            id: call.id,
+            from: "breaker",
+            to: "service",
+            progress,
+            tone: OUTCOME_TONE[call.outcome],
+          },
+        ];
   });
 }
-

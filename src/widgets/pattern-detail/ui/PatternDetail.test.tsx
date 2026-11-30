@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it, vi } from "vitest";
@@ -7,45 +7,53 @@ import { findPatternBySlug } from "@/entities/pattern/catalog";
 import type { Pattern, PatternGuide } from "@/entities/pattern/model/pattern";
 import { PatternDetail } from "@/widgets/pattern-detail/ui/PatternDetail";
 
+function requireBreaker() {
+  const breaker = findPatternBySlug("circuit-breaker");
+  if (!breaker) throw new Error("Missing pattern: circuit-breaker");
+  return breaker;
+}
+
 describe("PatternDetail", () => {
   it("shows the header first, then offers a retry when the guidance fails to load", async () => {
-    const tabs = findPatternBySlug("tabs");
-    if (!tabs) throw new Error("Missing pattern: tabs");
-    const guide = await tabs.loadGuide();
+    const breaker = requireBreaker();
+    const guide = await breaker.loadGuide();
     const loadGuide = vi
       .fn<() => Promise<PatternGuide>>()
       .mockRejectedValueOnce(new Error("offline"))
       .mockResolvedValue(guide);
-    const pattern: Pattern = { ...tabs, loadGuide };
+    const pattern: Pattern = { ...breaker, loadGuide };
 
     render(
-      <MemoryRouter initialEntries={["/patterns/tabs"]}>
+      <MemoryRouter initialEntries={["/patterns/circuit-breaker"]}>
         <PatternDetail pattern={pattern} />
       </MemoryRouter>,
     );
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("탭");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("서킷 브레이커");
     expect(screen.getByLabelText("설명을 불러오는 중")).toHaveAttribute("aria-busy", "true");
 
     expect(await screen.findByRole("alert")).toHaveTextContent("설명을 불러오지 못했어요");
     await userEvent.click(screen.getByRole("button", { name: "다시 시도" }));
-    expect(await screen.findByRole("region", { name: "Accessibility" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "Trade-offs" })).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
     expect(loadGuide).toHaveBeenCalledTimes(2);
   });
 
-  it("shows the reconstructed service example notice and official guide link for UX law examples", async () => {
-    const hicksLaw = findPatternBySlug("hicks-law");
-    if (!hicksLaw) throw new Error("Missing pattern: hicks-law");
-
+  it("lists sourced cases and the failures the pattern prevents, linked both ways", async () => {
     render(
-      <MemoryRouter initialEntries={["/concepts/hicks-law"]}>
-        <PatternDetail pattern={hicksLaw} />
+      <MemoryRouter initialEntries={["/patterns/circuit-breaker"]}>
+        <PatternDetail pattern={requireBreaker()} />
       </MemoryRouter>,
     );
 
-    expect(screen.getByText("구글 · 첫 화면에 검색창 하나만 두기")).toBeInTheDocument();
-    expect(screen.getByText("공식 동작을 바탕으로 재구성한 예시")).toBeInTheDocument();
-    const link = await screen.findByRole("link", { name: "Google 검색 고객센터" });
-    expect(link).toHaveAttribute("href", "https://support.google.com/websearch");
+    const cases = await screen.findByRole("region", { name: "In practice" });
+    expect(
+      within(cases).getByRole("link", {
+        name: "Shopify Engineering: Your Circuit Breaker is Misconfigured",
+      }),
+    ).toHaveAttribute("href", "https://shopify.engineering/circuit-breaker-misconfigured");
+
+    const related = screen.getByRole("region", { name: "Related" });
+    expect(within(related).getByText("막는 문제")).toBeInTheDocument();
+    expect(within(related).getByText("재시도 폭주")).toBeInTheDocument();
   });
 });

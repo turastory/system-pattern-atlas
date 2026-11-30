@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 
 import { COPY } from "@/entities/pattern/catalog/circuit-breaker/copy";
 import {
@@ -21,6 +21,11 @@ const DEFAULT_CONFIG: CircuitBreakerConfig = {
   permittedNumberOfCallsInHalfOpenState: 3,
 };
 
+function createSimulation(config: CircuitBreakerConfig) {
+  const params: SimulationParams = { config, callsPerSecond: CALLS_PER_SECOND };
+  return new CircuitBreakerSimulation(params);
+}
+
 export function CircuitBreakerDemo() {
   const locale = useLocale();
   const copy = COPY[locale];
@@ -28,12 +33,9 @@ export function CircuitBreakerDemo() {
   const [failurePercent, setFailurePercent] = useState(0);
   const [running, setRunning] = useState(true);
   const [speed, setSpeed] = useState(1);
-  const simulation = useRef<CircuitBreakerSimulation | null>(null);
+  // The simulation object is mutable and advanced in place; `frame` re-renders after each step.
+  const [sim, setSim] = useState(() => createSimulation(DEFAULT_CONFIG));
   const [, setFrame] = useState(0);
-
-  const params: SimulationParams = { config, callsPerSecond: CALLS_PER_SECOND };
-  simulation.current ??= new CircuitBreakerSimulation(params);
-  const sim = simulation.current;
 
   const advance = (ms: number) => {
     sim.advance(ms, failurePercent / 100);
@@ -46,8 +48,7 @@ export function CircuitBreakerDemo() {
     // The window and the minimum move together on this stage.
     next.minimumNumberOfCalls = next.slidingWindowSize;
     setConfig(next);
-    simulation.current = new CircuitBreakerSimulation({ config: next, callsPerSecond: CALLS_PER_SECOND });
-    setFrame((frame) => frame + 1);
+    setSim(createSimulation(next));
   };
 
   const state = sim.breaker.getState();
@@ -57,7 +58,10 @@ export function CircuitBreakerDemo() {
   const failureRate = sim.breaker.getFailureRate();
   const buckets = sim.recentBuckets();
   const totals = sim.buckets.reduce(
-    (sum, bucket) => ({ reached: sum.reached + bucket.reached, rejected: sum.rejected + bucket.rejected }),
+    (sum, bucket) => ({
+      reached: sum.reached + bucket.reached,
+      rejected: sum.rejected + bucket.rejected,
+    }),
     { reached: 0, rejected: 0 },
   );
 
@@ -84,7 +88,13 @@ export function CircuitBreakerDemo() {
           fontSize={12}
           nodes={[
             { id: "client", label: copy.client, x: 60 },
-            { id: "breaker", label: copy.breaker, x: 240, badge: state, badgeTone: STATE_TONE[state] },
+            {
+              id: "breaker",
+              label: copy.breaker,
+              x: 240,
+              badge: state,
+              badgeTone: STATE_TONE[state],
+            },
             {
               id: "service",
               label: copy.service,
@@ -141,7 +151,10 @@ export function CircuitBreakerDemo() {
                 failureRate === -1
                   ? state === "OPEN"
                     ? "-"
-                    : copy.collecting(outcomes.length, Math.min(config.minimumNumberOfCalls, windowSize))
+                    : copy.collecting(
+                        outcomes.length,
+                        Math.min(config.minimumNumberOfCalls, windowSize),
+                      )
                   : `${Math.round(failureRate)}%`
               }
               tone={failureRate >= config.failureRateThreshold ? "bad" : "neutral"}
@@ -167,7 +180,11 @@ export function CircuitBreakerDemo() {
           series={[
             { label: "reached", values: buckets.map((bucket) => bucket.reached), color: "#334155" },
             { label: "failed", values: buckets.map((bucket) => bucket.failed), color: "#e11d48" },
-            { label: "rejected", values: buckets.map((bucket) => bucket.rejected), color: "#94a3b8" },
+            {
+              label: "rejected",
+              values: buckets.map((bucket) => bucket.rejected),
+              color: "#94a3b8",
+            },
           ]}
         />
       </div>

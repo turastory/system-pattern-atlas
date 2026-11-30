@@ -3,8 +3,9 @@ import { describe, expect, it } from "vitest";
 /**
  * Site chrome must use the design tokens from global.css (documented in DESIGN.md).
  * Excluded on purpose:
- * - shared/ui/patterns: copy-paste components use the default Tailwind palette.
- * - entities/pattern/catalog: demos and thumbnails draw sample UIs, not site chrome.
+ * - shared/ui/patterns and shared/ui/Tabs: copy-paste components use the default Tailwind palette.
+ * - entities/pattern/catalog and shared/sim: simulations and thumbnails draw on the light demo
+ *   stage, not site chrome.
  * - ThumbStage: its px sizes are a contract with thumbnail-motion.css.
  */
 const sources = import.meta.glob<string>("/src/**/*.tsx", {
@@ -16,6 +17,8 @@ const sources = import.meta.glob<string>("/src/**/*.tsx", {
 const EXCLUDED = [
   /^\/src\/shared\/ui\/patterns\//,
   /^\/src\/entities\/pattern\/catalog\//,
+  /^\/src\/shared\/sim\//,
+  /^\/src\/shared\/ui\/Tabs\.tsx$/,
   /\/ThumbStage\.tsx$/,
   /\.test\.tsx$/,
 ];

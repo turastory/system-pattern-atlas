@@ -3,3 +3,6 @@ pnpm-lock.yaml
 dist
 coverage
 storybook-static
+
+# Written by research/src/export_site.py
+src/entities/pattern/catalog/generated/

@@ -113,7 +113,7 @@ export function TopicPicker({
       <p aria-hidden="true" className="flex min-w-0 items-baseline gap-2">
         <span className="truncate text-body-sm font-semibold">{active.name}</span>
         <span className="text-micro text-graphite tabular-nums">
-          {messages.catalog.topicCount(active.count, false)}
+          {messages.catalog.topicCount(active.count)}
         </span>
       </p>
       <label className="relative inline-flex min-h-10 shrink-0 items-center gap-1 text-caption text-graphite has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink">

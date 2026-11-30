@@ -49,12 +49,12 @@ describe("site messages", () => {
     expect(texts(MESSAGES.en).filter((text) => text.trim() === "")).toEqual([]);
   });
 
-  it("notes the Korean demo copy only on English pages", () => {
+  it("needs no language note: simulations and thumbnails are written in both languages", () => {
     const notes = (messages: Messages) => [
       messages.catalog.demoLanguageNote,
       messages.detail.demoLanguageNote,
     ];
     expect(notes(MESSAGES.ko)).toEqual([null, null]);
-    expect(notes(MESSAGES.en).every((note) => typeof note === "string")).toBe(true);
+    expect(notes(MESSAGES.en)).toEqual([null, null]);
   });
 });

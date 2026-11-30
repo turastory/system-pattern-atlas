@@ -1,52 +1,51 @@
 import { describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
-import { COMPARISON_GUIDES } from "@/entities/pattern/catalog/comparisons/comparisonGuides";
+import { CATEGORIES, GROUPS, KEYWORDS } from "@/entities/pattern/catalog/generated/taxonomy";
 import {
-  COMPARISON_TOPIC,
+  CATALOG_SECTIONS,
   resolveCatalogCategory,
-  ROADMAP_PATTERN_TOPICS,
   ROADMAP_TOPICS,
-  comparisonSlug,
 } from "@/entities/pattern/catalog/roadmap";
 import { patternForRoadmapEntry } from "@/entities/pattern/catalog/roadmapLinks";
 
 describe("roadmap catalog", () => {
-  it("links completed roadmap rows to the corresponding pattern and category", () => {
-    const implemented = ROADMAP_PATTERN_TOPICS.flatMap((topic) =>
+  it("marks exactly the written entries as done and links them", () => {
+    const done = ROADMAP_TOPICS.flatMap((topic) =>
       topic.entries.flatMap((entry) => {
         if (entry.priority !== "완료") return [];
-        const pattern = patternForRoadmapEntry(topic, entry);
-        expect(pattern?.category, entry.nameKo).toBe(topic.id);
-        return pattern?.slug ?? [];
+        expect(patternForRoadmapEntry(topic, entry)?.category, entry.slug).toBe(topic.id);
+        return entry.slug;
       }),
     );
-    expect(implemented.toSorted()).toEqual(PATTERNS.map((pattern) => pattern.slug).toSorted());
+    expect(done.toSorted()).toEqual(PATTERNS.map((pattern) => pattern.slug).toSorted());
   });
 
-  it("assigns one route per comparison and connects every completed demo", () => {
-    const pairs = COMPARISON_TOPIC?.entries ?? [];
-    const urls = pairs.map(comparisonSlug);
-    expect(urls).toHaveLength(51);
-    expect(new Set(urls).size).toBe(urls.length);
-    expect(
-      pairs
-        .filter(({ priority }) => priority === "완료")
-        .map(comparisonSlug)
-        .toSorted(),
-    ).toEqual(Object.keys(COMPARISON_GUIDES).toSorted());
+  it("has one topic per category and one row per collected keyword", () => {
+    expect(ROADMAP_TOPICS.map(({ id }) => id)).toEqual(CATEGORIES.map(({ id }) => id));
+    expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(KEYWORDS.length);
   });
 
-  it("keeps every topic and item available in the catalog data", () => {
-    expect(ROADMAP_TOPICS).toHaveLength(39);
-    expect(new Set(ROADMAP_TOPICS.map(({ id }) => id)).size).toBe(ROADMAP_TOPICS.length);
-    expect(ROADMAP_TOPICS.flatMap(({ entries }) => entries)).toHaveLength(462);
+  it("puts MVP candidates ahead of later keywords", () => {
+    for (const keyword of KEYWORDS) {
+      const entry = ROADMAP_TOPICS.flatMap(({ entries }) => entries).find(
+        (row) => row.slug === keyword.slug,
+      );
+      if (entry?.priority === "완료") continue;
+      expect(entry?.priority, keyword.slug).toBe(keyword.stage === "later" ? "P2" : "P1");
+    }
   });
 
-  it("keeps the old combined dark pattern link working after the split", () => {
-    expect(resolveCatalogCategory("dark-pattern-ux")).toMatchObject({
-      category: "dark-patterns",
-      activeTab: "ux-psychology",
+  it("uses the groups as catalog tabs and resolves groups and categories", () => {
+    expect(CATALOG_SECTIONS.map(({ id }) => id)).toEqual(GROUPS.map(({ id }) => id));
+    expect(resolveCatalogCategory("resilience")).toMatchObject({
+      category: "resilience",
+      activeTab: "resilience",
     });
+    expect(resolveCatalogCategory("isolation")).toMatchObject({
+      category: "isolation",
+      activeTab: "resilience",
+    });
+    expect(resolveCatalogCategory("nope")).toMatchObject({ category: "all", activeTab: "all" });
   });
 });
