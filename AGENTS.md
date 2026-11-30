@@ -61,58 +61,47 @@ language-neutral; switching languages is a full page load.
 - Site copy lives in `src/shared/i18n/messages.ts`; read it with `useMessages()`. Add a key to
   both languages; the type makes English fill every Korean key, and
   `src/shared/i18n/locale.test.ts` fails on Korean left in the English copy.
-- Catalog text for English (pattern summaries and descriptions; topic names and
-  descriptions; comparison groups, descriptions and scenarios) lives in
-  `src/entities/pattern/i18n/en/*.json` and loads on English pages. Search in both languages also uses
-  the English terms in `src/entities/pattern/i18n/en/aliases.json`. Each pattern's English
-  detail guidance is `src/entities/pattern/i18n/en/guides/<slug>.json`, loaded with its page.
-  Adding a pattern, topic or comparison, or changing a Korean guide, means updating the English
-  text too; `catalogText.test.ts` fails on anything missing, extra, empty, still in Korean, or
-  out of step with the Korean guide item for item. Read it through `localizePattern`,
-  `topicName` and the other helpers in `catalogText.ts`.
-- Pattern thumbnails, demos and their source stay in Korean on English pages, with a note
-  saying so. Do not translate them as part of site copy.
+- Catalog text for English lives in `src/entities/pattern/i18n/en/`: `patterns/<slug>.json`
+  (summary, description, aliases; aliases are searched on Korean pages too),
+  `guides/<slug>.json` (detail guidance, loaded with its page), and the generated
+  `topics.json` and `keywords.json`. Adding an entry or changing a Korean guide means updating
+  the English text too; `catalogText.test.ts` fails on anything missing, extra, empty, still in
+  Korean, or out of step with the Korean guide item for item. Read it through
+  `localizePattern`, `topicName`, `groupName`, `keywordSummary` and the other helpers in
+  `catalogText.ts`.
+- Simulations and thumbnails are written in both languages: each entry keeps its stage words in
+  `copy.ts` and reads `COPY[useLocale()]`.
 - Show a pattern's name with `patternHeadword` / `patternSecondaryName`: Korean pages show the
   Korean name with the English term beside it, English pages the English name once.
 
-## UI Pattern Catalog Conventions
+## Catalog Conventions
 
-Each pattern lives in `src/entities/pattern/catalog/<slug>/` with a demo
-(`<Name>Demo.tsx`), a catalog thumbnail (`<Name>Thumbnail.tsx`), its metadata (the entry
-file: names, summary, description and tags for cards and search), and its detail-page
-guidance (`guide.ts`: origin, when to use, alternatives, accessibility), and reuses the
-component in `src/shared/ui/patterns/<slug>/`.
+Groups, categories, every collected keyword and the relations between them are generated from
+the research tables into `src/entities/pattern/catalog/generated/` (`taxonomy.ts`,
+`relations.ts`). Don't edit them by hand. An entry with written content lives in
+`src/entities/pattern/catalog/<slug>/` and is picked up automatically:
 
-- The catalog thumbnail and the detail page demo must show the same use case. The
-  looping thumbnail replays the demo's scenario: the same situation, the same copy,
-  the same state rules, and the same order of user actions. Shorten nothing silently;
-  if the copy is too long for the thumbnail, shorten it in the demo too.
-- When the demo changes (copy, flow, or state rules), update the thumbnail and its
-  keyframes in `src/entities/pattern/ui/thumbnail-motion.css` in the same change.
-- `src/entities/pattern/catalog/catalog.test.ts` fails when a thumbnail shows Korean
-  text that is not in its demo source. Do not weaken that check to make a change pass.
-- Thumbnail coordinates are px on the unscaled 176×112 stage (`ThumbStage`); keep element
-  positions and cursor targets in the keyframes in sync, and check click targets in a
-  browser after changing either.
-- Pattern metadata loads its assets lazily via dynamic `import()`: `loadThumbnail` for
-  `<Name>Thumbnail.tsx`, `loadGuide` for `guide.ts`, `loadPreview` for `<Name>Demo.tsx`, and
-  `sources[].load` (or `loadDemoSource` for concept entries) for `?raw` source text. Never
-  statically import `<Name>Thumbnail.tsx`, `guide.ts`, `<Name>Demo.tsx`,
-  `src/shared/ui/patterns/<slug>/`, or `?raw` sources into a catalog entry, or the demo and
-  sources into `<Name>Thumbnail.tsx`, as that pulls them back into the initial catalog
-  bundle; do not raise `build.chunkSizeWarningLimit` in `vite.config.ts` to hide app chunk
-  warnings. `vite.config.ts` bundles thumbnails into one chunk per category, read from each
-  entry's `category`.
+- `pattern.tsx`: names, summary, description, tags and lazy loaders; `category`, `kind`, `name`
+  and `nameKo` must match the keyword row (`catalog.test.ts` checks).
+- `guide.ts`: origin, when to use, when not to use, trade-offs, cases (each with a source URL)
+  and alternatives (named with the target keyword's Korean name).
+- `simulation.ts` with `simulation.test.ts`: the pure, deterministic model, pinned by golden tests.
+- `<Name>Demo.tsx`: the controllable simulation. `<Name>Thumbnail.tsx`: the card loop on the
+  176x112 `ThumbStage`, driven by `useLoopTime`, replaying the same scenario through the same
+  model. Share drawing helpers through a small `stage.ts`; never import the Demo into the
+  Thumbnail.
+- `copy.ts`: stage words in Korean and English.
+- Examples live in `src/snippets/<slug>/`: TypeScript with a Vitest test, Go with `go test`
+  (module root `src/snippets/go.mod`), and one config file with a validation test, in that
+  order in `sources`. Where possible the TypeScript example is the logic the simulation runs.
+- Shared simulation pieces are in `src/shared/sim/` (ticker, loop time, reduced motion, seeded
+  RNG, controls, and visual primitives: flow, state machine, chart, outcome strip, lanes). They
+  use the default Tailwind palette and stay light, like the demo stage.
 - Catalog lists render thumbnails through `ThumbnailFrame` (`src/entities/pattern/ui/`), which
-  loads a thumbnail when its card nears the viewport and keeps it mounted only while it is
-  near. Do not render a list of thumbnails directly; hundreds of off-screen loops drop frames
-  on slow phones. `ThumbnailFrame` imports `thumbnail-motion.css` statically so the keyframes
-  arrive with the first CSS; loading them lazily left first-screen thumbnails blank on slow
-  connections while the web fonts downloaded.
-- Every component under `src/shared/ui/patterns/<slug>/` has a `*.stories.tsx` next to it
-  covering its main states; `src/test/stories.test.tsx` renders all stories.
-- Components under `src/shared/ui/patterns/` stay copy-paste ready: React and the default
-  Tailwind palette only, no site tokens and no imports from the rest of the app.
+  mounts a thumbnail only while its card is near the viewport. With reduced motion, a thumbnail
+  shows its most representative moment.
+- Pattern metadata loads its assets lazily via dynamic `import()`. Never statically import a
+  guide, demo, thumbnail or `?raw` source into an entry file.
 
 ## Commit & Pull Request Guidelines
 

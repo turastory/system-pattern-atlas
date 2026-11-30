@@ -1,8 +1,9 @@
 # Design System
 
-UI Pattern Atlas is a dictionary of UI patterns. The site looks like one: ink on white
-paper, serif headwords, and a single highlighter colour that marks what you selected or
-searched for. The patterns themselves are the colourful part; the chrome stays quiet.
+System Pattern Atlas is a dictionary of development and infrastructure patterns, built on the
+UI Pattern Atlas design. The site looks like a dictionary: ink on white paper, serif headwords,
+and a single highlighter colour that marks what you selected or searched for. The simulations
+are the colourful part; the chrome stays quiet.
 
 Tokens live in [`src/app/styles/global.css`](src/app/styles/global.css) (`@theme`). Use the
 token names below in class names, never raw values. `src/app/styles/designTokens.test.ts`
@@ -81,9 +82,9 @@ text lines up with the preview and code blocks beside it.
 - Page container: `max-w-page` (72rem), gutters `px-4` / `sm:px-6`.
 - Pattern detail sections use `space-y-12` between sections and `mt-5` to `mt-8` within each.
   The previous and next pattern links sit at opposite edges with outward-pointing chevrons.
-- The live demo stage has a fixed height, `h-preview` (24rem), so a demo changing state never
-  moves the page. Keep each demo's tallest state within 288px of content; taller content
-  scrolls inside the stage.
+- The simulation stage has a fixed height, `h-preview` (44rem), so a simulation changing state
+  never moves the page. Keep each simulation within about 600px of content (playback bar,
+  diagrams, chart and controls); taller content scrolls inside the stage.
 - The catalog grid is 1 / 2 / 3 / 4 columns with `gap-x-6 gap-y-10`. Content is left aligned.
 
 ## Shape and depth
@@ -125,11 +126,12 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
   English term beside it in `graphite`, an optional `service · scene` example line in `caption`
   `graphite`, and a one-line definition. No shadow; hover underlines the headword and darkens the
   field.
-- **Demo area**: on a detail page, "Preview" and "Code" tabs (ink underline on the selected
-  one) over the demo stage, with "start over" at the right of the row. The code tab holds the
-  implementation files; concept entries have no code tab. The section list on the right starts
-  with the preview, and "similar patterns" (up to three from the same topic) sit under it; on
-  narrow screens they close the page as one line.
+- **Simulation area**: on a detail page, "Simulation" and "Code" tabs (ink underline on the
+  selected one) over the stage, with "start over" at the right of the row. The code tab holds
+  the TypeScript, Go and config examples in that order. The section list on the right starts
+  with the simulation, and "similar patterns" (alternatives and look-alikes from the mapping
+  first, then the same topic; up to three) sit under it; on narrow screens they close the page
+  as one line.
 - **Copy page**: split button below the definition on phones and right of the headword on wider screens (`rule-strong` border,
   `rounded-control`, graphite text with a `field` hover). The main half copies the page as
   Markdown for LLMs; the chevron opens a menu (`rounded-surface`, `shadow-overlay`) with the same
