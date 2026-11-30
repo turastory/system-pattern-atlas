@@ -20,6 +20,11 @@ import { findKeyword } from "@/entities/pattern/model/relations";
 
 const HANGUL = /[가-힣]/;
 
+/** Entries written in phase 1 (pattern.draft.tsx) already carry English text but aren't listed yet. */
+const DRAFT_SLUGS = Object.keys(import.meta.glob("../catalog/*/pattern.draft.tsx")).map(
+  (path) => path.split("/").at(-2) ?? "",
+);
+
 function strings(value: unknown): string[] {
   if (typeof value === "string") return [value];
   if (Array.isArray(value)) return value.flatMap(strings);
@@ -30,7 +35,7 @@ function strings(value: unknown): string[] {
 describe("English catalog text", () => {
   it("covers every written entry, topic and keyword, and nothing else", () => {
     expect(Object.keys(CATALOG_TEXT_EN.patterns).toSorted()).toEqual(
-      PATTERNS.map((pattern) => pattern.slug).toSorted(),
+      [...PATTERNS.map((pattern) => pattern.slug), ...DRAFT_SLUGS].toSorted(),
     );
     expect(Object.keys(CATALOG_TEXT_EN.topics).toSorted()).toEqual(
       ROADMAP_TOPICS.map((topic) => topic.id).toSorted(),
