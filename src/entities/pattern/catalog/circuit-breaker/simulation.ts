@@ -17,6 +17,8 @@ export interface Call {
   readonly id: number;
   readonly at: number;
   readonly outcome: CallOutcome;
+  /** Let through as a HALF_OPEN trial call. */
+  readonly trial: boolean;
 }
 
 export interface Transition {
@@ -29,6 +31,8 @@ export interface SecondBucket {
   readonly reached: number;
   readonly failed: number;
   readonly rejected: number;
+  /** The breaker state in that second; OPEN or HALF_OPEN wins over CLOSED. */
+  readonly state: CircuitState;
 }
 
 export interface SimulationParams {
@@ -46,6 +50,8 @@ export class CircuitBreakerSimulation {
   readonly calls: Call[] = [];
   readonly transitions: Transition[] = [];
   readonly buckets: SecondBucket[] = [];
+  /** The failure rate (percent) that last opened the breaker, or -1 before it opened. */
+  tripRate = -1;
   private nextCallAt = 0;
   private nextId = 1;
   private readonly random: () => number;
@@ -74,16 +80,26 @@ export class CircuitBreakerSimulation {
 
   private send(failureRate: number): void {
     let outcome: CallOutcome = "rejected";
+    let trial = false;
     if (this.breaker.tryAcquirePermission()) {
       // Asking for permission can move OPEN to HALF_OPEN; the result can move it again.
       this.noteState();
+      trial = this.breaker.getState() === "HALF_OPEN";
       const failed = this.random() < failureRate;
+      // The window as it will be judged, for the rate shown when the breaker opens.
+      const judged = [...this.breaker.getOutcomes(), failed];
       if (failed) this.breaker.onError();
       else this.breaker.onSuccess();
       outcome = failed ? "failure" : "success";
+      if (this.breaker.getState() === "OPEN") {
+        const window = judged.slice(
+          -(trial ? judged.length : this.params.config.slidingWindowSize),
+        );
+        this.tripRate = (window.filter(Boolean).length / window.length) * 100;
+      }
     }
     this.noteState();
-    this.calls.push({ id: this.nextId, at: this.now, outcome });
+    this.calls.push({ id: this.nextId, at: this.now, outcome, trial });
     this.nextId += 1;
     this.countInBucket(outcome);
   }
@@ -96,21 +112,35 @@ export class CircuitBreakerSimulation {
 
   private countInBucket(outcome: CallOutcome): void {
     const second = Math.floor(this.now / 1000);
-    while (this.buckets.length <= second) this.buckets.push({ reached: 0, failed: 0, rejected: 0 });
+    while (this.buckets.length <= second)
+      this.buckets.push({ reached: 0, failed: 0, rejected: 0, state: "CLOSED" });
     const bucket = this.buckets[second];
     if (!bucket) return;
+    const state = this.breaker.getState();
     this.buckets[second] = {
       reached: bucket.reached + (outcome === "rejected" ? 0 : 1),
       failed: bucket.failed + (outcome === "failure" ? 1 : 0),
       rejected: bucket.rejected + (outcome === "rejected" ? 1 : 0),
+      state: state === "CLOSED" ? bucket.state : state,
     };
   }
 
-  /** The last BUCKET_COUNT whole seconds, oldest first, padded with empty seconds. */
-  recentBuckets(): readonly SecondBucket[] {
+  /** When the breaker last opened, or undefined if it never did. */
+  openedAt(): number | undefined {
+    return this.transitions.findLast((transition) => transition.to === "OPEN")?.at;
+  }
+
+  /** Trial calls sent since the breaker last moved to HALF_OPEN. */
+  trialsSent(): number {
+    const since = this.transitions.findLast((transition) => transition.to === "HALF_OPEN")?.at;
+    if (since === undefined) return 0;
+    return this.calls.filter((call) => call.trial && call.at >= since).length;
+  }
+
+  /** The last BUCKET_COUNT whole seconds, oldest first, padded at the start with nulls. */
+  recentBuckets(): readonly (SecondBucket | null)[] {
     const recent = this.buckets.slice(-BUCKET_COUNT);
-    const empty = { reached: 0, failed: 0, rejected: 0 };
-    return [...Array.from({ length: BUCKET_COUNT - recent.length }, () => empty), ...recent];
+    return [...Array.from({ length: BUCKET_COUNT - recent.length }, () => null), ...recent];
   }
 }
 

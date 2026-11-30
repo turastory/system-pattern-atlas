@@ -2,18 +2,11 @@ import { createElement, useEffect, useState, type ComponentType } from "react";
 
 import type { PreviewLoader } from "@/entities/pattern/model/pattern";
 import { useMessages } from "@/shared/i18n/messages";
-import { Button } from "@/shared/ui/primitives/Button";
+import { SimStage } from "@/shared/sim/transport";
 
-export type PatternPreviewProps = (
+export type PatternPreviewProps =
   | { readonly Preview: ComponentType; readonly loadPreview?: never }
-  | { readonly loadPreview: PreviewLoader; readonly Preview?: never }
-) & {
-  /**
-   * Set when the page shows its own reset button (see `ResetDemoButton`): changing it remounts
-   * the demo, and the stage leaves out its built-in button.
-   */
-  readonly resetKey?: number;
-};
+  | { readonly loadPreview: PreviewLoader; readonly Preview?: never };
 
 function usePreviewComponent(
   Preview: ComponentType | undefined,
@@ -39,67 +32,29 @@ function usePreviewComponent(
   return loaded && loaded.loadPreview === loadPreview ? loaded.Component : null;
 }
 
-/** "Start over" for a demo stage, for pages that place it outside the stage. */
-export function ResetDemoButton({ onReset }: { readonly onReset: () => void }) {
-  const messages = useMessages();
-  return (
-    <Button onClick={onReset}>
-      {/* A circular arrow: a 315° arc ending at the top right, with its head at the end. */}
-      <svg
-        viewBox="0 0 20 20"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.75"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="size-4"
-      >
-        <path d="M16.25 10a6.25 6.25 0 1 1-1.83-4.42" />
-        <path d="M14.42 2.33v3.25h-3.25" />
-      </svg>
-      {messages.detail.resetDemo}
-    </Button>
-  );
-}
-
 /**
- * Stage for the live demo. The reset button remounts the demo to reset its state.
- * The height is fixed so a demo growing or shrinking never shifts the rest of the page;
- * content taller than the stage scrolls inside it instead.
+ * The simulation stage: one light surface across the full width, ruled top and bottom, with
+ * the transport row (play, step, speed, clock, start over) on top and the demo under it. It
+ * stays light in both site themes. Start over remounts the demo. The minimum height keeps the
+ * page from jumping while the demo loads.
  */
-export function PatternPreview({
-  Preview,
-  loadPreview,
-  resetKey: outerResetKey,
-}: PatternPreviewProps) {
+export function PatternPreview({ Preview, loadPreview }: PatternPreviewProps) {
   const messages = useMessages();
-  const [innerResetKey, setResetKey] = useState(0);
-  const resetKey = outerResetKey ?? innerResetKey;
+  const [resetKey, setResetKey] = useState(0);
   const component = usePreviewComponent(Preview, loadPreview);
 
   return (
-    <div className="relative h-preview rounded-surface bg-canvas">
+    <div className="min-h-preview border-y border-rule bg-stage px-2 pt-1 pb-5 text-stage-ink sm:px-4">
       {messages.detail.demoLanguageNote ? (
-        <p className="absolute top-4 left-4 text-caption text-canvas-muted">
+        <p className="px-2 pt-2 text-caption text-stage-muted">
           {messages.detail.demoLanguageNote}
         </p>
       ) : null}
-      {outerResetKey === undefined ? (
-        <Button
-          variant="quietOnCanvas"
-          className="absolute top-3 right-3"
-          onClick={() => setResetKey((key) => key + 1)}
-        >
-          {messages.detail.resetDemo}
-        </Button>
-      ) : null}
-      <div
-        aria-busy={component === null}
-        className="grid h-full place-items-center-safe overflow-auto px-4 py-12 sm:px-10"
-      >
-        {component ? createElement(component, { key: resetKey }) : null}
-      </div>
+      <SimStage onReset={() => setResetKey((key) => key + 1)}>
+        <div aria-busy={component === null} className="grid justify-items-center">
+          {component ? createElement(component, { key: resetKey }) : null}
+        </div>
+      </SimStage>
     </div>
   );
 }

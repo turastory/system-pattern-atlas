@@ -56,4 +56,16 @@ describe("circuit breaker simulation", () => {
   it("shows the breaker open at the reduced-motion still frame", () => {
     expect(replayThumbnail(THUMBNAIL_SCENARIO.stillAtMs).breaker.getState()).toBe("OPEN");
   });
+
+  it("marks trial calls, the rate that opened the breaker and the state of each second", () => {
+    const simulation = new CircuitBreakerSimulation(params);
+    simulation.advance(1999, 1);
+    expect(simulation.tripRate).toBe(100);
+    expect(simulation.openedAt()).toBe(1800);
+    expect(simulation.buckets[1]?.state).toBe("OPEN");
+    simulation.advance(5000, 0); // the trial at 6800 ms
+    expect(simulation.calls.filter((call) => call.trial).map((call) => call.at)).toEqual([6800]);
+    expect(simulation.trialsSent()).toBe(1);
+    expect(simulation.buckets[6]?.state).toBe("HALF_OPEN");
+  });
 });

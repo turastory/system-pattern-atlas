@@ -349,7 +349,12 @@ export class RetryStormSimulation {
     return sum;
   }
 
-  /** Backend attempts per user request over the last `windowMs` of whole buckets. */
+  /**
+   * Backend attempts that arrived divided by user requests that started, over the last
+   * `windowMs` of whole buckets: how many times the users' load the backend sees. Retries of
+   * requests that started earlier land in the window too, so this can go above
+   * maxAmplification(), which bounds the attempts of a single request.
+   */
   amplification(windowMs = 2000): number {
     const end = Math.floor(this.now / BUCKET_MS) * BUCKET_MS;
     const sum = this.totals(end - windowMs, end);
