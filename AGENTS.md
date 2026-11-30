@@ -5,19 +5,16 @@
 Check the repository tree and module manifests to locate source code, tests, and
 assets. Keep changes within the responsible module and follow existing boundaries.
 
-
 ## Build, Test, and Development Commands
 
 Use build, test, and local development commands documented in the README,
 package scripts, or build configuration. Explain each command's purpose before
 running it; do not invent commands.
 
-
 ## Coding Style & Naming Conventions
 
 Follow existing indentation, language conventions, and naming patterns in the
 affected module. Use its configured formatter and linter with the relevant shared guides.
-
 
 ## Testing Guidelines
 

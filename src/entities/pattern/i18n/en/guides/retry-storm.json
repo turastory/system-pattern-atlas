@@ -1,0 +1,76 @@
+{
+  "whenToUse": [
+    "During an incident, requests reaching the backend grow much faster than user traffic, and the retry graphs climb with them. The Google SRE book notes that in an emergency, retry graphs are easily mistaken for a symptom rather than a compounding cause.",
+    "Timeouts and overload continue after the trigger is gone, for example after a rollback or after the network comes back.",
+    "Several layers on the call path each have their own retry settings: browser code, frontend, backend and database client.",
+    "Many independent clients each send their own requests. Backing off in each client does not reduce the work that reaches the server."
+  ],
+  "whenNotToUse": [
+    "User traffic alone exceeds capacity even with every retry turned off. That is plain overload, not a retry storm; add capacity or shed load.",
+    "Many clients arrive together after the same event (a cache expiry, a restart, a batch on the hour) but the number of requests does not grow. That is closer to a thundering herd.",
+    "Everyday retries that hide a few transient failures. Slack wrote that for transient failures, prompt retrying is the best approach because it avoids user impact."
+  ],
+  "tradeoffs": [
+    "Amplification multiplies across layers. If each layer makes maxAttempts attempts and every attempt fails, the backend n layers down receives maxAttempts to the power of n attempts per request. The Google SRE book's example: three layers that each issue 3 retries (4 attempts) turn one user action into 64 attempts (4^3) on the database. The AWS Builders' Library's example: in a five-deep call stack where each layer retries, the load on the database increases 243x.",
+    "Retry at one layer. The Google SRE book recommends retrying only at the layer immediately above the layer that rejects the request, and answering overload with an 'overloaded; don't retry' error. The AWS Builders' Library also gives retrying at a single point in the stack as its best practice.",
+    "Exponential backoff and jitter spread retries out in time; they don't reduce how many there are. Marc Brooker explains that with many clients independently sending work, backing off in each client does not reduce the work sent to the system. Slack's 2022 incident report says its clients used exponential backoff with jitter, yet automated retries still contributed to the load. In the simulation, backoff alone leaves the backend overloaded after the outage.",
+    "A retry budget caps the share of retries. Google describes a per-request limit of three attempts plus a per-client retry ratio kept below 10%, which cuts growth from just below 3x to about 1.1x. gRPC's retryThrottling does the same with tokens: each failed attempt takes one token, each successful call adds tokenRatio, and no retries are made while the token count is at or below half of maxTokens. Tokens are counted per server name.",
+    "Retries can become the feedback loop that keeps a failure going. Bronson et al. (HotOS 2021) call failures whose bad state persists after the trigger is removed metastable failures, and name request retries as one of the most common sustaining mechanisms. Not every retry storm is metastable, though: if the load still fits capacity after amplification, the system recovers when the trigger goes away. Leaving the stuck state takes a strong push, such as cutting load sharply or changing the retry policy.",
+    "Abandoned work is still load. If the server keeps processing requests whose clients have already timed out, it stays busy while goodput drops toward zero. Bronson et al. suggest giving retried requests a lower priority or switching to LIFO during overload.",
+    "With gRPC, check the product's behavior. maxAttempts above 5 is treated as 5, one call deadline covers all attempts, and retryPolicy has no per-attempt timeout. gRFC A6 and grpc-go apply jitter by multiplying the computed backoff by a random value between 0.8 and 1.2. The TypeScript and Go examples on this page use the full jitter the AWS article describes (a random value between zero and the cap).",
+    "The simulation is a simplified model. Only the layer above the backend gives each attempt a 1 s timeout; the layers above it wait for the result from below. The backend serves 100 attempts per second in arrival order and rejects new ones at once when 200 are already queued."
+  ],
+  "cases": [
+    {
+      "title": "Amazon DynamoDB, September 2015, us-east-1",
+      "scenario": "After a network disruption, many storage servers requested their membership data from the metadata service at once. When responses exceeded the time allowed, the servers took themselves out of service and kept retrying, which maintained high load on the metadata service. Only after AWS paused requests to the metadata service did retry activity drop enough to add capacity.",
+      "sourceLabel": "AWS: Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region",
+      "sourceUrl": "https://aws.amazon.com/message/5467D2/"
+    },
+    {
+      "title": "AWS internal network, December 2021, us-east-1",
+      "scenario": "An automated activity to scale capacity of one service triggered unexpected behavior in a large number of clients on the internal network, causing a surge of connections. Rising latency and errors led to even more connection attempts and retries, and the congestion persisted. The clients had back-off behavior, but a latent issue kept them from backing off adequately during this event.",
+      "sourceLabel": "AWS: Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region",
+      "sourceUrl": "https://aws.amazon.com/message/12721/"
+    },
+    {
+      "title": "Slack, February 22, 2022",
+      "scenario": "In a cascading failure where cache misses flooded the database with queries that timed out, the system did not recover even after the operation that triggered it was paused. Slack's clients retried with exponential backoff and jitter, but the report says automated retries still contributed to the load.",
+      "sourceLabel": "Slack Engineering: Slack's Incident on 2-22-22",
+      "sourceUrl": "https://slack.engineering/slacks-incident-on-2-22-22/"
+    },
+    {
+      "title": "Amazon EC2 DWFM, October 2025, us-east-1",
+      "scenario": "After DynamoDB recovered, EC2's DropletWorkflow Manager tried to re-establish leases with a large number of physical servers, but the work could not finish before it timed out, and re-attempts piled up in its queues until it entered congestive collapse. It recovered only after engineers throttled incoming work and restarted hosts to clear the queues.",
+      "sourceLabel": "AWS: Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region",
+      "sourceUrl": "https://aws.amazon.com/message/101925/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "Caps the share of retries so backend load doesn't multiply during an incident. In the simulation, this is what brings recovery after the outage."
+    },
+    {
+      "name": "Exponential Backoff",
+      "slug": "exponential-backoff",
+      "reason": "Lengthens the wait between retries and spreads them with jitter, so fewer retries land at the same moment. It doesn't reduce the total, so use it with a budget."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "After repeated failures, fails calls at once instead of sending them, which stops attempts and retries to the failing server alike."
+    },
+    {
+      "name": "Client-side Adaptive Throttling",
+      "slug": "adaptive-throttling",
+      "reason": "The client compares recent requests with accepted ones and drops requests locally, before they reach the server, as rejections grow."
+    },
+    {
+      "name": "Retry-After",
+      "slug": "retry-after",
+      "reason": "The server tells clients when to try again in a 503 or 429 response. In gRPC, the grpc-retry-pushback-ms metadata does the same."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "summary": "Two transactions read the same data, each decides from it to change a different row, and a condition the rows must satisfy together breaks.",
+  "description": "Two transactions read the same condition, each sees that it holds, and each updates a different row. They don't write the same row, so there's no write conflict and both commit, but the two changes together violate the condition. In both PostgreSQL and MySQL InnoDB, READ COMMITTED and REPEATABLE READ don't prevent it for a plain SELECT; SERIALIZABLE, locking the rows the decision depends on with FOR UPDATE, or a constraint does.",
+  "aliases": [
+    "write skew anomaly",
+    "A5B",
+    "G2-item",
+    "serialization anomaly",
+    "40001",
+    "on-call doctors"
+  ]
+}

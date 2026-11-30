@@ -1,0 +1,67 @@
+{
+  "whenToUse": [
+    "A service updates its database and must tell other services about the change with a message, and a committed change must never lose its message.",
+    "You can't, or don't want to, tie the database and the message broker together in a distributed transaction such as 2PC. The database or broker might not support 2PC, and even when both do, the service gets coupled to both.",
+    "In a flow such as a saga, where each step commits a local transaction and then sends a message to the next step, every step must guarantee the commit and the publish together."
+  ],
+  "whenNotToUse": [
+    "The messages are notifications or metrics that may occasionally go missing. Running an outbox table, a relay and duplicate handling costs more than it saves.",
+    "Other services must see the change within the same request. Messages leave asynchronously after the commit, so other services see the change only after the relay's delay.",
+    "Storing events already is the source of truth, as in event sourcing. The stored events can be published as they are, so no separate outbox is needed."
+  ],
+  "tradeoffs": [
+    "Delivery is at-least-once. The relay records that a message was sent only after the broker acknowledges it (sent_at for a polling relay, the log position read so far for a CDC relay). If it dies between the two, the restarted relay publishes the same message again. Recording first would lose the message when the relay dies between recording and publishing, so don't swap the order.",
+    "That's why consumers must filter duplicates: insert the message id into a processed-messages table in the same transaction as the business change, and skip ids that are already there. A consumer that dies after handling a message but before committing its offset also gets the message again, so this is needed with or without an outbox.",
+    "Without an outbox (dual write), the two writes drift apart in two ways. Commit then publish, and a crash between them loses the message, with no record left to resend it from. Publish inside the transaction first, and a later rollback leaves a message about an order that doesn't exist.",
+    "There are two kinds of relay. A polling publisher works with any SQL database, but it's as late as its polling interval and it's tricky to keep messages in order, because concurrent transactions can commit in a different order than their outbox rows. Transaction log tailing (CDC) reads changes in commit order, but needs a database-specific mechanism such as the MySQL binlog, the PostgreSQL WAL or DynamoDB Streams.",
+    "Debezium's Outbox Event Router (an SMT) uses the id, aggregatetype, aggregateid and payload columns by default. The aggregatetype value picks the topic outbox.event.<aggregatetype>, aggregateid becomes the message key, and id goes into the id header. The type column in the documented default table is added to a header or the envelope with table.fields.additional.placement.",
+    "The Outbox Event Router expects only INSERTs on the outbox table. It filters out DELETEs, and for an UPDATE it follows table.op.invalid.behavior (warn, error or fatal, default warn): log and skip, or stop the connector with fatal. So don't update sent_at, as a polling relay does, on a table a CDC relay reads.",
+    "Order holds only per aggregate. With aggregateid as the Kafka message key, one order's events go to one partition and are consumed in order there. Running several polling relays that split the rows between them can break that order, so the example runs a single relay.",
+    "Delete sent rows so the table doesn't grow forever. With a polling relay, delete rows whose sent_at is set on a schedule. With CDC, you can delete the row right after the INSERT in the same transaction and keep the table empty: the log still has the INSERT for the relay to read, and the SMT drops the DELETE.",
+    "With CDC on PostgreSQL, the replication slot keeps the server from removing WAL the connector hasn't read yet. If the connector is down for long, the disk fills up. Drop slots you no longer use.",
+    "On PostgreSQL there's also a table-less variant: write the message only to the WAL with pg_logical_emit_message(). With transactional set to true the message is part of the current transaction, and Debezium's PostgreSQL connector reads it as a message event with the pgoutput plugin on PostgreSQL 14 or later. There's no table to clean up, but the Outbox Event Router doesn't apply."
+  ],
+  "cases": [
+    {
+      "title": "Debezium example: order and shipment services",
+      "scenario": "The order-service saves an order and its outbox event in one transaction with JPA and removes the outbox row right away. Debezium sends the INSERT from the PostgreSQL log to Kafka, and the shipment-service records processed event UUIDs in a table in its own database to filter the duplicates that at-least-once delivery brings.",
+      "sourceLabel": "Debezium Blog: Reliable Microservices Data Exchange With the Outbox Pattern",
+      "sourceUrl": "https://debezium.io/blog/2019/02/19/reliable-microservices-data-exchange-with-the-outbox-pattern/"
+    },
+    {
+      "title": "Clear Street",
+      "scenario": "Services commit message rows to PostgreSQL tables whose names end in events. Debezium listens only to those tables, and in-house transformers (EventConverter, EventRouter) unpack the Avro message from the row and publish it to the Kafka partition the row's partition column names. Clear Street says each change is published to Kafka at least once; it built this in 2018 and had run it for about two years.",
+      "sourceLabel": "Clear Street: Designing Clear Street's First Transactional Outbox Pattern",
+      "sourceUrl": "https://www.clearstreet.io/insights/transactional-outboxes"
+    },
+    {
+      "title": "SeatGeek",
+      "scenario": "SeatGeek implements the outbox with PostgreSQL, Debezium and Kafka, but writes events straight to the WAL with pg_logical_emit_message() instead of an outbox table. Because the built-in Outbox Event Router assumes an outbox table, it built its own SMT with schema registry support.",
+      "sourceLabel": "SeatGeek: The Transactional Outbox Pattern",
+      "sourceUrl": "https://chairnerd.seatgeek.com/transactional-outbox-pattern"
+    },
+    {
+      "title": "Zalando Payments",
+      "scenario": "A service that wrote payment data to DynamoDB and then sent events to Nakadi itself was changed to write an outbox entry with the data change, with an AWS Lambda triggered by DynamoDB Streams publishing it. Failed publications are retried and then go to an SQS dead-letter queue, and the team states that events aren't guaranteed to be published in order.",
+      "sourceLabel": "Zalando Engineering: Utilizing Amazon DynamoDB and AWS Lambda for Asynchronous Event Publication",
+      "sourceUrl": "https://engineering.zalando.com/posts/2022/02/transactional-outbox-with-aws-lambda-and-dynamodb.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "When the database and the broker both support a distributed transaction such as XA and the publish must be atomic synchronously. Participants take locks in the prepare phase and can't expose the changed data until the decision is known."
+    },
+    {
+      "name": "Event Sourcing",
+      "slug": "event-sourcing",
+      "reason": "When state can be stored as a sequence of events. The stored events are the messages to publish, so there's no dual write."
+    },
+    {
+      "name": "Change Data Capture",
+      "slug": "change-data-capture",
+      "reason": "When the business tables' changes can go out as they are. Without an outbox the internal table structure becomes the contract with consumers; to keep a separate contract, read an outbox table with CDC."
+    }
+  ]
+}
