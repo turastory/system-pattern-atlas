@@ -7,7 +7,6 @@ import {
   ROADMAP_TOPICS,
   catalogCategoryHref,
   catalogSectionFor,
-  comparisonSlug,
   type RoadmapEntry,
   type RoadmapTopic,
 } from "@/entities/pattern/catalog/roadmap";
@@ -18,20 +17,13 @@ import {
   topicName,
 } from "@/entities/pattern/i18n/catalogText";
 import { PATTERNS } from "@/entities/pattern/catalog";
-import { comparisonThumbnailLoader } from "@/entities/pattern/catalog/comparisons/comparisonThumbnailLoader";
 import {
   roadmapEntryDestination,
   roadmapEntryHref,
   type RoadmapEntryStatus,
 } from "@/entities/pattern/catalog/roadmapLinks";
 import type { Pattern } from "@/entities/pattern/model/pattern";
-import {
-  catalogCardBodyClassName,
-  catalogCardClassName,
-  catalogCardHeadwordClassName,
-  PatternCard,
-} from "@/entities/pattern/ui/PatternCard";
-import { ThumbnailFrame } from "@/entities/pattern/ui/ThumbnailFrame";
+import { PatternCard } from "@/entities/pattern/ui/PatternCard";
 import { searchPatterns } from "@/features/search-patterns/model/searchPatterns";
 import { roadmapMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { CategoryFilter } from "@/features/search-patterns/ui/CategoryFilter";
@@ -68,7 +60,7 @@ const TOPICS = ROADMAP_TOPICS.map((topic) => ({
   section: catalogSectionFor(topic),
   references: topic.entries.flatMap((entry) => {
     const { href, status, hasDemo } = roadmapEntryDestination(topic, entry);
-    if (topic.kind !== "비교" && hasDemo) return [];
+    if (hasDemo) return [];
     return [{ topic, entry, href: href ?? roadmapEntryHref(topic, entry), status, hasDemo }];
   }),
 }));
@@ -146,48 +138,6 @@ function ReferenceList({
                 <Highlight text={text.description} query={query} />
               </p>
               <p className="mt-1 text-micro text-graphite">{messages.entryStatus[status]}</p>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-/** Comparison guides as dictionary-style cards: a looping miniature of both sides, then the pair. */
-function ComparisonGrid({
-  references,
-  returnSearch,
-}: {
-  readonly references: readonly CatalogReference[];
-  readonly returnSearch: string;
-}) {
-  const locale = useLocale();
-  const messages = useMessages();
-  return (
-    <ul aria-label={messages.catalog.comparisonGuides} className={GRID_CLASS_NAME}>
-      {references.map(({ topic, entry, href, status }) => {
-        const loadThumbnail = comparisonThumbnailLoader(comparisonSlug(entry));
-        const text = roadmapEntryText(topic, entry, locale);
-        return (
-          <li key={href}>
-            <Link to={href} state={{ returnSearch }} className={catalogCardClassName}>
-              <ThumbnailFrame load={loadThumbnail} />
-              <div className={catalogCardBodyClassName}>
-                <h3 className="flex flex-wrap items-baseline gap-x-2">
-                  <span className={catalogCardHeadwordClassName}>{text.title}</span>
-                  {text.secondaryName ? (
-                    <>
-                      {" "}
-                      <span className="text-caption font-normal text-graphite">
-                        {text.secondaryName}
-                      </span>
-                    </>
-                  ) : null}
-                </h3>
-                <p className="mt-1 text-body-sm text-ink/80">{text.description}</p>
-                <p className="mt-1 text-micro text-graphite">{messages.entryStatus[status]}</p>
-              </div>
             </Link>
           </li>
         );
@@ -320,7 +270,7 @@ export function CatalogPage() {
 
   return (
     <div className="mx-auto max-w-page px-4 pb-24 sm:px-6">
-      <title>{`UI Pattern Atlas · ${messages.site.name}`}</title>
+      <title>{`System Pattern Atlas | ${messages.site.name}`}</title>
       <section className="pt-8 pb-6 sm:pt-12 sm:pb-9">
         {/* The search box is the page's first visible element; the title stays for screen
             readers and search engines. */}
@@ -442,13 +392,8 @@ export function CatalogPage() {
                       </p>
                     </div>
                     <div className="flex shrink-0 flex-wrap items-center gap-3 text-caption text-graphite">
-                      {topic.kind === "비교" && (
-                        <Link to="/compare" className={textLinkClassName}>
-                          {messages.catalog.comparisonIndex}
-                        </Link>
-                      )}
                       <span className="tabular-nums">
-                        {messages.catalog.topicCount(count, topic.kind === "비교")}
+                        {messages.catalog.topicCount(count, false)}
                       </span>
                     </div>
                   </div>
@@ -462,15 +407,11 @@ export function CatalogPage() {
                       />
                     ) : null}
                     {references.length > 0 ? (
-                      topic.kind === "비교" ? (
-                        <ComparisonGrid references={references} returnSearch={returnSearch} />
-                      ) : (
-                        <ReferenceList
-                          references={references}
-                          query=""
-                          returnSearch={returnSearch}
-                        />
-                      )
+                      <ReferenceList
+                        references={references}
+                        query=""
+                        returnSearch={returnSearch}
+                      />
                     ) : null}
                   </div>
                 </section>

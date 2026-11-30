@@ -6,11 +6,10 @@ import {
   catalogSectionFor,
   ROADMAP_PATTERN_TOPICS,
 } from "@/entities/pattern/catalog/roadmap";
-import { localizePattern, topicName } from "@/entities/pattern/i18n/catalogText";
+import { groupName, localizePattern, topicName } from "@/entities/pattern/i18n/catalogText";
 import { getCategory } from "@/entities/pattern/model/category";
 import { patternHeadword, patternPath } from "@/entities/pattern/model/pattern";
 import { useLocale } from "@/shared/i18n/locale";
-import { useMessages } from "@/shared/i18n/messages";
 import { NotFoundView } from "@/shared/ui/feedback/NotFoundView";
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
 import { PatternDetail } from "@/widgets/pattern-detail/ui/PatternDetail";
@@ -18,7 +17,6 @@ import { PatternDetail } from "@/widgets/pattern-detail/ui/PatternDetail";
 export function PatternDetailPage() {
   const { slug = "" } = useParams();
   const locale = useLocale();
-  const messages = useMessages();
   const entry = findPatternBySlug(slug);
   const { pathname, search, hash } = useLocation();
   if (!entry) return <NotFoundView />;
@@ -35,13 +33,13 @@ export function PatternDetailPage() {
     <div className="mx-auto max-w-page px-4 pt-8 pb-24 sm:px-6">
       <title>
         {locale === "en"
-          ? `${pattern.name} · UI Pattern Atlas`
-          : `${pattern.name} (${pattern.nameKo}) · UI Pattern Atlas`}
+          ? `${pattern.name} | System Pattern Atlas`
+          : `${pattern.name} (${pattern.nameKo}) | System Pattern Atlas`}
       </title>
       <CatalogBreadcrumb
         parents={[
           ...(section
-            ? [{ label: messages.sections[section.id], to: catalogCategoryHref(section.id) }]
+            ? [{ label: groupName(section.id, locale), to: catalogCategoryHref(section.id) }]
             : []),
           {
             label: topic ? topicName(topic, locale) : getCategory(pattern.category).labelKo,

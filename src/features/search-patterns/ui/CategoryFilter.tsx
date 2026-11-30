@@ -1,4 +1,6 @@
 import { CATALOG_TABS } from "@/entities/pattern/catalog/roadmap";
+import { groupName } from "@/entities/pattern/i18n/catalogText";
+import { useLocale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
 import { Button } from "@/shared/ui/primitives/Button";
 
@@ -13,6 +15,7 @@ export function CategoryFilter({
   readonly onValueChange: (value: string) => void;
 }) {
   const messages = useMessages();
+  const locale = useLocale();
   return (
     <div
       role="group"
@@ -26,7 +29,7 @@ export function CategoryFilter({
           onClick={() => onValueChange(id)}
           className="group/tab min-h-10 shrink-0 gap-1.5 px-3 text-body-sm whitespace-nowrap aria-pressed:bg-marker aria-pressed:text-marker-ink sm:px-4"
         >
-          {messages.sections[id]}
+          {id === "all" ? messages.sections.all : groupName(id, locale)}
           {/* The count is a visual aid; the button keeps the category name as its name. */}
           {counts?.[id] !== undefined ? (
             <span

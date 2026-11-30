@@ -13,7 +13,7 @@ import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 
 import { MobileNavigation } from "@/app/layout/MobileNavigation";
 
-const REPOSITORY_URL = "https://github.com/ydj515/ui-pattern-atlas";
+const REPOSITORY_URL = "https://github.com/turastory/system-pattern-atlas";
 const ISSUES_URL = `${REPOSITORY_URL}/issues`;
 
 /** Where the small-screen back button on a detail page goes: the results it came from, or its topic. */
@@ -124,11 +124,11 @@ export function RootLayout() {
               </svg>
               {detail ? (
                 <>
-                  <span className="max-sm:hidden">UI Pattern Atlas</span>
+                  <span className="max-sm:hidden">System Pattern Atlas</span>
                   <span className="sm:hidden">Atlas</span>
                 </>
               ) : (
-                "UI Pattern Atlas"
+                "System Pattern Atlas"
               )}
             </Link>
           </div>

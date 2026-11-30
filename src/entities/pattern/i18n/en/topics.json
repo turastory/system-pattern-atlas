@@ -1,158 +1,202 @@
 {
-  "overlay": {
-    "name": "Overlays",
-    "description": "Dialogs, panels, and hints that appear over the current screen."
+  "retry": {
+    "name": "Retry",
+    "description": "Retrying temporary failures until they pass."
   },
-  "feedback": {
-    "name": "Notifications and feedback",
-    "description": "Messages that report results and errors."
+  "timeout": {
+    "name": "Timeouts",
+    "description": "Putting an upper bound on how long to wait."
   },
-  "navigation": {
-    "name": "Navigation",
-    "description": "Paths that show where you are and lead to other pages."
+  "isolation": {
+    "name": "Isolation",
+    "description": "Keeping one failure from spreading to other parts."
   },
-  "disclosure": {
-    "name": "Disclosure",
-    "description": "Long content split up so people open only what they need."
+  "flow-control": {
+    "name": "Flow control",
+    "description": "Accepting only as much work as you can handle."
   },
-  "text-input": {
-    "name": "Text input",
-    "description": "Fields where people type letters and numbers."
+  "degradation": {
+    "name": "Degradation",
+    "description": "Keeping core features working when parts break."
   },
-  "selection": {
-    "name": "Selection controls",
-    "description": "Controls that turn things on and off or pick one option."
+  "distributed-tx": {
+    "name": "Distributed transactions",
+    "description": "Keeping changes across several stores in step."
   },
-  "special-input": {
-    "name": "Special input",
-    "description": "Inputs with a fixed format, such as dates, files, and colors."
+  "messaging": {
+    "name": "Message delivery",
+    "description": "Delivering messages without losing or duplicating them."
   },
-  "button": {
-    "name": "Buttons and states",
-    "description": "Things you can press, and the states they go through."
+  "idempotency": {
+    "name": "Idempotency",
+    "description": "Producing one result even when the same request arrives many times."
   },
-  "list-table": {
-    "name": "Lists and tables",
-    "description": "Screens that line up many items and compare them."
+  "consistency-model": {
+    "name": "Consistency models",
+    "description": "Promises about which values a reader can see."
   },
-  "card-gallery": {
-    "name": "Cards and galleries",
-    "description": "Screens that show images and summaries as cards."
+  "time-order": {
+    "name": "Time and ordering",
+    "description": "Ordering events across nodes whose clocks disagree."
   },
-  "indicator": {
-    "name": "Indicators",
-    "description": "Small marks that show a state or a count."
+  "isolation-anomaly": {
+    "name": "Isolation and anomalies",
+    "description": "How concurrent transactions see each other's data."
   },
-  "layout": {
-    "name": "Layout",
-    "description": "Ways to divide the screen and keep parts of it in place."
+  "locking": {
+    "name": "Locking and concurrency control",
+    "description": "Ordering concurrent changes to the same rows."
   },
-  "loading": {
-    "name": "Loading",
-    "description": "What to show while people wait."
+  "index": {
+    "name": "Indexes",
+    "description": "Data structures that find the rows you need quickly."
   },
-  "gesture": {
-    "name": "Gestures",
-    "description": "Swipes, presses, and other finger movements."
+  "replication": {
+    "name": "Replication",
+    "description": "Keeping the same data on several servers, and the lag it brings."
   },
-  "motion": {
-    "name": "Transitions and motion",
-    "description": "Movement that shows what changed."
+  "schema-change": {
+    "name": "Schema changes",
+    "description": "Changing table structure without stopping the service."
   },
-  "text-motion": {
-    "name": "Text motion",
-    "description": "Numbers and letters that move."
+  "overload": {
+    "name": "Overload and amplification",
+    "description": "Small problems that grow the load into a large outage."
   },
-  "data-viz": {
-    "name": "Data visualization",
-    "description": "UI that shows differences, changes, and shares in numbers."
+  "resource": {
+    "name": "Resource exhaustion",
+    "description": "Shared resources that run out or get taken over by one user."
   },
-  "empty-error": {
-    "name": "Empty states and errors",
-    "description": "What to show when there is nothing to show or loading failed."
+  "data-state": {
+    "name": "Data and state",
+    "description": "Values that get duplicated, drift apart or split."
   },
-  "onboarding": {
-    "name": "First run",
-    "description": "Screens that help newcomers find their way."
+  "partial": {
+    "name": "Partial failures",
+    "description": "Failures where only part of the system misbehaves, which makes them hard to catch."
   },
-  "completion": {
-    "name": "Completion and rewards",
-    "description": "Screens that give a sense of having finished."
+  "redundancy": {
+    "name": "Redundancy",
+    "description": "Running several copies of a role so one can die safely."
   },
-  "reaction-share": {
-    "name": "Reactions and sharing",
-    "description": "Screens for rating, spreading, and working together."
+  "failover": {
+    "name": "Failover",
+    "description": "Letting another node take over the work of a failed one."
   },
-  "ai": {
-    "name": "AI screens",
-    "description": "Screens for talking with AI and handling what it returns."
+  "consensus": {
+    "name": "Consensus",
+    "description": "Getting several nodes to agree on one value or leader."
   },
-  "pricing-display": {
-    "name": "Prices and discounts",
-    "description": "UI that helps people understand and compare prices, benefits, and terms."
+  "health": {
+    "name": "Health checking",
+    "description": "Telling whether a node is alive and ready for work."
   },
-  "search-discovery": {
-    "name": "Search and discovery",
-    "description": "Flows that start a search and narrow down to the right result."
+  "caching": {
+    "name": "Caching",
+    "description": "Keeping frequently read values close by."
   },
-  "auth": {
-    "name": "Sign-up and sign-in",
-    "description": "Screens for creating an account, signing in, and leaving."
+  "partitioning": {
+    "name": "Partitioning",
+    "description": "Spreading data and load across nodes."
   },
-  "checkout": {
-    "name": "Orders and payment",
-    "description": "Screens for adding to a cart, paying, receiving, and returning."
+  "connection": {
+    "name": "Connections",
+    "description": "Reusing and pooling connections."
   },
-  "settings": {
-    "name": "Settings and permissions",
-    "description": "Screens for making an account your own: notifications, display, and privacy."
+  "query-perf": {
+    "name": "Query performance",
+    "description": "Reducing the number and cost of queries."
   },
-  "risky-actions": {
-    "name": "Risky actions and undo",
-    "description": "Screens that protect people before deleting, leaving, or overwriting, and let them undo."
+  "deploy-strategy": {
+    "name": "Deployment strategies",
+    "description": "The order in which a new version takes traffic."
   },
-  "leave-return": {
-    "name": "Leaving and returning",
-    "description": "Screens for stepping away, canceling, and coming back after a while."
+  "release-control": {
+    "name": "Release control",
+    "description": "Handling deployment and release as separate steps."
   },
-  "design-style": {
-    "name": "Design styles",
-    "description": "The same screen drawn in different styles."
+  "migration": {
+    "name": "Migrations",
+    "description": "Moving data and schemas between versions."
   },
-  "typography-style": {
-    "name": "Type styles",
-    "description": "The same words set in different letterforms and textures."
+  "detect": {
+    "name": "Detection",
+    "description": "Finding problems before users do."
   },
-  "dark-patterns": {
-    "name": "Dark patterns",
-    "description": "Screens that trick people into choices they did not want."
+  "respond": {
+    "name": "Response",
+    "description": "Dividing roles and limiting damage during an incident."
   },
-  "ux-laws": {
-    "name": "UX laws",
-    "description": "Principles of how people look at, choose from, and remember screens."
+  "learn": {
+    "name": "Learning",
+    "description": "Learning from incidents and preventing repeats."
   },
-  "cognitive-bias": {
-    "name": "Cognitive biases",
-    "description": "How the same information leads to different judgments depending on how it is shown."
+  "signals": {
+    "name": "Signals",
+    "description": "Records a system emits, such as logs, metrics and traces."
   },
-  "habit-motivation": {
-    "name": "Habit and motivation",
-    "description": "Psychological principles that encourage follow-through through progress, discovery, and ownership."
+  "reading-metrics": {
+    "name": "Reading metrics",
+    "description": "Reading numbers without being misled."
   },
-  "pricing-psychology": {
-    "name": "Pricing psychology",
-    "description": "How presenting the same prices and plans changes what people choose."
+  "request-path": {
+    "name": "Request path",
+    "description": "The steps a request passes through before it reaches a server."
   },
-  "icon-names": {
-    "name": "Icon names",
-    "description": "Icons whose shape you know but whose name you forget."
+  "load-balancing": {
+    "name": "Load balancing",
+    "description": "Spreading requests across servers."
   },
-  "ux-research": {
-    "name": "UX research",
-    "description": "Observation and evidence for answering questions about a product."
+  "container": {
+    "name": "Containers",
+    "description": "Starting, scaling up and scaling down containers."
   },
-  "ui-comparison": {
-    "name": "UI comparisons",
-    "description": "Look-alike UI side by side in the same situation, compared by purpose and behavior."
+  "gof-creational": {
+    "name": "Creational patterns",
+    "description": "GoF patterns that separate the job of creating objects."
+  },
+  "gof-structural": {
+    "name": "Structural patterns",
+    "description": "GoF patterns that combine objects into larger structures."
+  },
+  "gof-behavioral": {
+    "name": "Behavioral patterns",
+    "description": "GoF patterns that divide responsibilities and flow between objects."
+  },
+  "architecture": {
+    "name": "Architecture",
+    "description": "Ways to divide a whole application."
+  },
+  "principles": {
+    "name": "Design principles",
+    "description": "Rules for splitting code and choosing dependencies."
+  },
+  "distributed-theorems": {
+    "name": "Distributed theorems",
+    "description": "Properties a distributed system can't have all at once."
+  },
+  "performance-laws": {
+    "name": "Performance laws",
+    "description": "Formulas for the limits of throughput, latency and parallelism."
+  },
+  "org-laws": {
+    "name": "Organization laws",
+    "description": "Rules of thumb about people and interfaces."
+  },
+  "distributed-anti": {
+    "name": "Distributed antipatterns",
+    "description": "Splits that make things worse instead of better."
+  },
+  "ops-anti": {
+    "name": "Operational antipatterns",
+    "description": "Settings and habits that make outages worse."
+  },
+  "testing": {
+    "name": "Testing",
+    "description": "Checking that a change doesn't break existing behavior."
+  },
+  "collaboration": {
+    "name": "Workflow",
+    "description": "How several people change code together."
   }
 }

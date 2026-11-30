@@ -54,22 +54,6 @@ export function buildPatternMarkdown(
     `> ${pattern.description}`,
   ];
 
-  if (pattern.example) {
-    const label =
-      locale === "en"
-        ? "Reconstructed from official behavior"
-        : "공식 동작을 바탕으로 재구성한 예시";
-    const lines = [
-      `Service example: ${pattern.example.service} · ${pattern.example.title} (${label})`,
-    ];
-    if (guide.example) {
-      lines.push(
-        `${guide.example.commentary} ([${guide.example.sourceLabel}](${guide.example.sourceUrl}))`,
-      );
-    }
-    parts.push(lines.join("\n"));
-  }
-
   if (pattern.aliases.length > 0) {
     parts.push(`Also known as: ${pattern.aliases.join(", ")}`);
   }
@@ -80,6 +64,15 @@ export function buildPatternMarkdown(
 
   parts.push("## When to use", bulletList(guide.whenToUse));
   parts.push("## When not to use", bulletList(guide.whenNotToUse));
+  parts.push("## Trade-offs", bulletList(guide.tradeoffs));
+  parts.push(
+    "## In practice",
+    bulletList(
+      guide.cases.map(
+        (item) => `${item.title}: ${item.scenario} ([${item.sourceLabel}](${item.sourceUrl}))`,
+      ),
+    ),
+  );
 
   parts.push(
     "## Alternatives",
@@ -96,8 +89,8 @@ export function buildPatternMarkdown(
 
   if (sources.length > 0) {
     parts.push(
-      "## Implementation",
-      "React 19, TypeScript, Tailwind CSS v4. Works without a UI library; copying the component file alone is enough.",
+      "## Examples",
+      "Minimal code that shows the behavior. TypeScript and Go examples pass their tests; config examples pass a validator.",
     );
     for (const source of sources) {
       const code = source.code.trimEnd();
@@ -108,8 +101,6 @@ export function buildPatternMarkdown(
       );
     }
   }
-
-  parts.push("## Accessibility", bulletList(guide.accessibility));
 
   return `${parts.join("\n\n")}\n`;
 }
@@ -122,15 +113,13 @@ export async function loadPatternMarkdown(
 ): Promise<string> {
   const [guide, sources] = await Promise.all([
     pattern.loadGuide(),
-    pattern.kind === "concept"
-      ? []
-      : Promise.all(
-          pattern.sources.map(async (source) => ({
-            fileName: source.fileName,
-            role: source.role,
-            code: (await source.load()).default,
-          })),
-        ),
+    Promise.all(
+      pattern.sources.map(async (source) => ({
+        fileName: source.fileName,
+        role: source.role,
+        code: (await source.load()).default,
+      })),
+    ),
   ]);
   return buildPatternMarkdown(pattern, guide, sources, pageUrl, locale);
 }

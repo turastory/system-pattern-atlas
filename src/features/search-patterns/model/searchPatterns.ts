@@ -2,12 +2,10 @@ import englishAliases from "@/entities/pattern/i18n/en/aliases.json";
 import { getCategory, type PatternCategoryId } from "@/entities/pattern/model/category";
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export type CategoryFilter = PatternCategoryId | "all" | "status";
+export type CategoryFilter = PatternCategoryId | "all";
 
 export function matchesCategory(pattern: Pattern, category: CategoryFilter): boolean {
   if (category === "all") return true;
-  if (category === "status")
-    return pattern.category === "loading" || pattern.category === "empty-error";
   return pattern.category === category;
 }
 

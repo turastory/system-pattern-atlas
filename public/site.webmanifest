@@ -1,7 +1,7 @@
 {
-  "name": "UI Pattern Atlas",
-  "short_name": "UI Pattern Atlas",
-  "description": "인터랙티브 미리보기와 선택 기준, 복사해 바로 쓰는 React · TypeScript · Tailwind CSS 코드로 정리한 UI 패턴 사전.",
+  "name": "System Pattern Atlas",
+  "short_name": "System Pattern Atlas",
+  "description": "조작 가능한 시뮬레이션과 실 적용 사례, TypeScript, Go, 설정 예제로 정리한 개발과 인프라 패턴 사전.",
   "lang": "ko",
   "display": "standalone",
   "background_color": "#ffffff",

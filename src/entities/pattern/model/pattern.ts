@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 
+import type { KeywordKind } from "@/entities/pattern/catalog/generated/taxonomy";
 import type { PatternCategoryId } from "@/entities/pattern/model/category";
 import type { Locale } from "@/shared/i18n/locale";
 
@@ -27,11 +28,26 @@ export type PreviewLoader = () => Promise<ComponentType>;
  */
 export type ThumbnailLoader = () => Promise<ComponentType>;
 
+/** Snippet tabs on the detail page, in this order (D-004). */
+export const SNIPPET_LANGUAGES = ["typescript", "go", "config"] as const;
+export type SnippetLanguage = (typeof SNIPPET_LANGUAGES)[number];
+
 export interface PatternSource {
   readonly fileName: string;
-  /** What this file is for, e.g. "Component" or "Usage". */
+  /** What this file is for, e.g. "TypeScript", "Go" or "Resilience4j config". */
   readonly role: string;
+  readonly language: SnippetLanguage;
   readonly load: SourceLoader;
+}
+
+/** A public, sourced use of the pattern (D-008). */
+export interface PatternCase {
+  /** Who and where, e.g. "Netflix Hystrix". */
+  readonly title: string;
+  /** The generalized scenario in one line. */
+  readonly scenario: string;
+  readonly sourceLabel: string;
+  readonly sourceUrl: string;
 }
 
 /** Real-world service example shown on the catalog card and detail page. */
@@ -42,32 +58,22 @@ export interface PatternExampleSummary {
   readonly title: string;
 }
 
-/** Detail-page commentary and official reference for a reconstructed service example. */
-export interface PatternExampleGuide {
-  /** How Atlas connects the reconstructed behavior to the law or pattern. */
-  readonly commentary: string;
-  /** Label for the official product documentation link. */
-  readonly sourceLabel: string;
-  /** Official product documentation URL. */
-  readonly sourceUrl: string;
-}
-
 /**
  * Guidance shown only on an entry's detail page. It lives in `<slug>/guide.ts` and is loaded
  * with the page, so the catalog bundle carries only what cards and search need.
  */
 export interface PatternGuide {
   /**
-   * Where the name comes from, when the story helps people remember the pattern
-   * (e.g. why a toast is called a toast). Leave it out when the name explains itself.
+   * Where the name comes from, when the story helps people remember the pattern.
+   * Leave it out when the name explains itself.
    */
   readonly origin?: string;
-  /** Commentary and official reference when the entry includes a reconstructed service example. */
-  readonly example?: PatternExampleGuide;
   readonly whenToUse: readonly string[];
   readonly whenNotToUse: readonly string[];
   readonly alternatives: readonly PatternAlternative[];
-  readonly accessibility: readonly string[];
+  /** Trade-offs and common mistakes (the original's accessibility slot, D-005). */
+  readonly tradeoffs: readonly string[];
+  readonly cases: readonly PatternCase[];
 }
 
 export type GuideLoader = () => Promise<PatternGuide>;
@@ -86,19 +92,19 @@ interface PatternEntry {
   readonly summary: string;
   readonly description: string;
   readonly tags: readonly string[];
-  /** Loads the detail-page guidance (when to use, alternatives, accessibility). */
+  /** Loads the detail-page guidance (when to use, alternatives, trade-offs, cases). */
   readonly loadGuide: GuideLoader;
-  /** Loads the interactive demo rendered on the detail page. */
+  /** Loads the controllable simulation rendered on the detail page. */
   readonly loadPreview: PreviewLoader;
   /** Loads the looping miniature rendered on catalog cards. It must be decorative. */
   readonly loadThumbnail: ThumbnailLoader;
 }
 
-export type Pattern = PatternEntry &
-  (
-    | { readonly kind?: "component"; readonly sources: readonly PatternSource[] }
-    | { readonly kind: "concept"; readonly loadDemoSource: SourceLoader; readonly sources?: never }
-  );
+export type Pattern = PatternEntry & {
+  readonly kind: KeywordKind;
+  /** Snippets in SNIPPET_LANGUAGES order. Concept entries may have none. */
+  readonly sources: readonly PatternSource[];
+};
 
 /**
  * Headword of an entry in a page language. Korean pages lead with the Korean name and show the
@@ -113,13 +119,12 @@ export function patternSecondaryName(pattern: Pick<Pattern, "name">, locale: Loc
   return locale === "en" ? null : pattern.name;
 }
 
-export const BASE_TAGS = ["React", "TypeScript", "Tailwind CSS", "Accessibility"] as const;
-
 /**
- * Detail page address. UI patterns live under /patterns and concepts (styles, psychology,
- * icon names, research methods) under /concepts. The address follows what an entry is,
- * not which catalog tab shows it, so regrouping the catalog never changes a link.
+ * Detail page address. Patterns and practices live under /patterns; concepts, failures, laws and
+ * antipatterns under /concepts. The address follows what an entry is, so regrouping the catalog
+ * never changes a link.
  */
 export function patternPath(pattern: Pick<Pattern, "slug" | "kind">): string {
-  return `${pattern.kind === "concept" ? "/concepts" : "/patterns"}/${pattern.slug}`;
+  const isPattern = pattern.kind === "pattern" || pattern.kind === "practice";
+  return `${isPattern ? "/patterns" : "/concepts"}/${pattern.slug}`;
 }

@@ -11,7 +11,8 @@ import {
   type PatternGuide,
 } from "@/entities/pattern/model/pattern";
 
-import { localizePattern } from "@/entities/pattern/i18n/catalogText";
+import { keywordSummary, localizePattern } from "@/entities/pattern/i18n/catalogText";
+import { relatedKeywords, RELATION_ROLES } from "@/entities/pattern/model/relations";
 import { CopyPageButton } from "@/features/copy-page/ui/CopyPageButton";
 import { DemoPanel } from "@/widgets/pattern-detail/ui/DemoPanel";
 import { useLocale, type Locale } from "@/shared/i18n/locale";
@@ -23,8 +24,10 @@ import { navLinkClassName, textLinkClassName } from "@/shared/ui/primitives/text
 const GUIDE_SECTIONS = [
   { id: "when-to-use", label: "When to use" },
   { id: "when-not-to-use", label: "When not to use" },
+  { id: "tradeoffs", label: "Trade-offs" },
+  { id: "in-practice", label: "In practice" },
   { id: "alternatives", label: "Alternatives" },
-  { id: "accessibility", label: "Accessibility" },
+  { id: "related", label: "Related" },
 ] as const;
 
 /** The demo area (preview and code tabs) heads the section list. */
@@ -106,13 +109,75 @@ function getCurrentSection(hash: string) {
   return current;
 }
 
-/** Up to three other entries from the same topic, starting after this one in catalog order. */
+/**
+ * Up to three written entries close to this one: alternatives and look-alikes from the mapping
+ * first, then other entries from the same topic in catalog order.
+ */
 function similarPatterns(pattern: Pattern, locale: Locale): readonly Pattern[] {
+  const linked = relatedKeywords(pattern.slug)
+    .filter(({ role }) => role === "alternative" || role === "compare")
+    .flatMap(({ keyword }) => PATTERNS.filter((candidate) => candidate.slug === keyword.slug));
   const topic = PATTERNS.filter((candidate) => candidate.category === pattern.category);
   const index = topic.findIndex((candidate) => candidate.slug === pattern.slug);
-  return [...topic.slice(index + 1), ...topic.slice(0, Math.max(index, 0))]
+  const sameTopic = [...topic.slice(index + 1), ...topic.slice(0, Math.max(index, 0))];
+  return [...new Set([...linked, ...sameTopic])]
+    .filter((candidate) => candidate.slug !== pattern.slug)
     .slice(0, 3)
     .map((candidate) => localizePattern(candidate, locale));
+}
+
+/** Links from the mapping, grouped by how they read from this page. */
+function RelatedList({ slug }: { readonly slug: string }) {
+  const locale = useLocale();
+  const messages = useMessages();
+  const related = relatedKeywords(slug);
+  return (
+    <dl className="space-y-6">
+      {RELATION_ROLES.map((role) => {
+        const items = related.filter((item) => item.role === role);
+        if (items.length === 0) return null;
+        return (
+          <div key={role}>
+            <dt className="text-caption text-graphite">{messages.relations[role]}</dt>
+            <dd className="mt-2">
+              <ul className="divide-y divide-rule border-y border-rule">
+                {items.map(({ keyword, reason }) => {
+                  const target = findPatternBySlug(keyword.slug);
+                  const name = locale === "en" ? keyword.name : keyword.nameKo;
+                  return (
+                    <li
+                      key={keyword.slug}
+                      className="grid gap-1 py-3 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6"
+                    >
+                      <span className="font-medium">
+                        {target ? (
+                          <Link to={patternPath(target)} className={textLinkClassName}>
+                            {name}
+                          </Link>
+                        ) : (
+                          <>
+                            {name}{" "}
+                            <span className="text-caption font-normal text-graphite">
+                              {messages.detail.planned}
+                            </span>
+                          </>
+                        )}
+                      </span>
+                      <span className="text-graphite">
+                        {locale === "en"
+                          ? keywordSummary(keyword.slug, keyword.summary, locale)
+                          : reason}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
 }
 
 const ICON_CHEVRON =
@@ -349,31 +414,8 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
           </section>
           {/* Like the synonym and etymology lines under a dictionary headword: ruled, not boxed,
               so it never reads as another surface next to the preview. */}
-          {pattern.example || pattern.aliases.length > 0 || guide?.origin ? (
+          {pattern.aliases.length > 0 || guide?.origin ? (
             <dl className="mt-6 divide-y divide-rule border-y border-rule text-body-sm">
-              {pattern.example ? (
-                <EntryLine term={messages.detail.serviceExample}>
-                  <p className="font-medium text-ink">
-                    {pattern.example.service} · {pattern.example.title}
-                  </p>
-                  <p className="mt-0.5 text-caption text-graphite">
-                    {messages.detail.reconstructedExample}
-                  </p>
-                  {guide?.example ? (
-                    <p className="mt-2">
-                      {guide.example.commentary}{" "}
-                      <a
-                        href={guide.example.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={textLinkClassName}
-                      >
-                        {guide.example.sourceLabel}
-                      </a>
-                    </p>
-                  ) : null}
-                </EntryLine>
-              ) : null}
               {pattern.aliases.length > 0 ? (
                 <EntryLine term={messages.detail.aliases}>{pattern.aliases.join(", ")}</EntryLine>
               ) : null}
@@ -394,6 +436,33 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
                 <GuidanceList items={guide.whenNotToUse} tone="dont" />
               </Section>
             </div>
+
+            <Section id="tradeoffs">
+              <ul className="list-disc space-y-3 pl-5 text-body">
+                {guide.tradeoffs.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Section>
+
+            <Section id="in-practice">
+              <ul className="divide-y divide-rule border-y border-rule">
+                {guide.cases.map((item) => (
+                  <li key={item.sourceUrl} className="py-4">
+                    <p className="font-medium">{item.title}</p>
+                    <p className="mt-1 text-body text-ink/80">{item.scenario}</p>
+                    <a
+                      href={item.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`mt-1 inline-block text-caption ${textLinkClassName}`}
+                    >
+                      {item.sourceLabel}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Section>
 
             <Section id="alternatives">
               <dl className="divide-y divide-rule border-y border-rule">
@@ -425,12 +494,8 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
               </dl>
             </Section>
 
-            <Section id="accessibility">
-              <ul className="list-disc space-y-3 pl-5 text-body">
-                {guide.accessibility.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+            <Section id="related">
+              <RelatedList slug={pattern.slug} />
             </Section>
           </div>
         ) : status === "failed" ? (

@@ -10,7 +10,12 @@ import {
   roadmapEntryDestination,
   roadmapEntryAnchor,
 } from "@/entities/pattern/catalog/roadmapLinks";
-import { roadmapEntryText, topicDescription, topicName } from "@/entities/pattern/i18n/catalogText";
+import {
+  groupName,
+  roadmapEntryText,
+  topicDescription,
+  topicName,
+} from "@/entities/pattern/i18n/catalogText";
 import { roadmapMatcher } from "@/features/search-patterns/model/searchRoadmap";
 import { CatalogBreadcrumb } from "@/entities/pattern/ui/CatalogBreadcrumb";
 import { useLocale } from "@/shared/i18n/locale";
@@ -55,7 +60,7 @@ function TopicIndex({ initialQuery }: { readonly initialQuery: string }) {
 
   return (
     <div className="mx-auto max-w-page px-4 pt-8 pb-24 sm:px-6">
-      <title>{`${messages.roadmap.title} · UI Pattern Atlas`}</title>
+      <title>{`${messages.roadmap.title} | System Pattern Atlas`}</title>
       <CatalogBreadcrumb
         parents={selectedTopic ? [{ label: messages.roadmap.title, to: "/roadmap" }] : []}
         current={selectedTopic ? topicName(selectedTopic, locale) : messages.roadmap.title}
@@ -77,7 +82,7 @@ function TopicIndex({ initialQuery }: { readonly initialQuery: string }) {
           >
             <option value="">{messages.roadmap.allTopics}</option>
             {topicGroups.map((section) => (
-              <optgroup key={section.id} label={messages.sections[section.id]}>
+              <optgroup key={section.id} label={section.id === "other" ? messages.sections.other : groupName(section.id, locale)}>
                 {section.topics.map((topic) => (
                   <option key={topic.id} value={topic.id}>
                     {topicName(topic, locale)}

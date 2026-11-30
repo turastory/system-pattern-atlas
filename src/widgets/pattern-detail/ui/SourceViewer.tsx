@@ -4,7 +4,7 @@ import type { PatternSource, SourceLoader } from "@/entities/pattern/model/patte
 import { CopyCodeButton } from "@/features/copy-code/ui/CopyCodeButton";
 import { useMessages } from "@/shared/i18n/messages";
 import { highlightCode, type HighlightedLines } from "@/shared/lib/highlightCode";
-import { Tabs } from "@/shared/ui/patterns/tabs/Tabs";
+import { Tabs } from "@/shared/ui/Tabs";
 
 // TextMate font style bit flags.
 const ITALIC = 1;
@@ -22,12 +22,12 @@ function tokenStyle(color: string | undefined, fontStyle: number | undefined): C
 }
 
 /** Coloured lines once shiki has loaded; `null` while loading or if it failed. */
-function useHighlightedLines(code: string): HighlightedLines | null {
+function useHighlightedLines(code: string, fileName: string): HighlightedLines | null {
   const [result, setResult] = useState<{ code: string; lines: HighlightedLines } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    highlightCode(code)
+    highlightCode(code, fileName)
       .then((lines) => {
         if (!cancelled) setResult({ code, lines });
       })
@@ -37,13 +37,13 @@ function useHighlightedLines(code: string): HighlightedLines | null {
     return () => {
       cancelled = true;
     };
-  }, [code]);
+  }, [code, fileName]);
 
   return result?.code === code ? result.lines : null;
 }
 
-function CodeLines({ code }: { readonly code: string }) {
-  const lines = useHighlightedLines(code);
+function CodeLines({ code, fileName }: { readonly code: string; readonly fileName: string }) {
+  const lines = useHighlightedLines(code, fileName);
   if (!lines) return <code>{code}</code>;
 
   return (
@@ -123,7 +123,7 @@ function CodeBlock({ source }: { readonly source: PatternSource }) {
         aria-busy={state.status === "loading"}
         className="max-h-128 overflow-auto p-4 font-mono text-code text-code-fg aria-busy:h-128"
       >
-        {state.status === "loaded" ? <CodeLines code={code} /> : null}
+        {state.status === "loaded" ? <CodeLines code={code} fileName={source.fileName} /> : null}
         {state.status === "loading" ? (
           <span className="text-code-muted">{messages.source.loading}</span>
         ) : null}
@@ -152,7 +152,7 @@ export function SourceViewer({ sources }: { readonly sources: readonly PatternSo
       label={messages.source.files}
       items={sources.map((source) => ({
         id: source.fileName,
-        label: `${source.role} · ${source.fileName}`,
+        label: source.role,
         content: <CodeBlock source={source} />,
       }))}
     />
