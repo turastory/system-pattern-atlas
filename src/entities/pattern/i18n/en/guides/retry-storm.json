@@ -1,47 +1,47 @@
 {
   "whenToUse": [
-    "During an incident, backend requests grow much faster than user traffic, and retry graphs climb with them. The Google SRE book notes that in an emergency, retry graphs may be mistaken for a symptom rather than a compounding cause.",
-    "Timeouts and overload continue after the trigger is gone, such as after a rollback or once the network recovers.",
-    "Several layers on the call path each retry: browser code, frontend, backend and database client.",
-    "Many independent clients each send requests during a long overload."
+    "During an incident, backend requests grow much faster than user traffic. Retry graphs climb with them. The Google SRE book notes that in an emergency, retry graphs may be mistaken for a symptom rather than a compounding cause.",
+    "Timeouts and overload continue after the trigger is gone. The system doesn't recover even after a rollback or once the network is back.",
+    "Several layers on the call path each retry. Browser code, frontend, backend and database client are examples.",
+    "Many clients keep sending requests during a long overload. The clients don't know about each other."
   ],
   "whenNotToUse": [
-    "User traffic alone exceeds capacity with every retry off. That is plain overload; add capacity or shed load.",
-    "Many clients arrive together after the same event (a cache expiry, a restart, a batch on the hour) but the request count does not grow. That is closer to a thundering herd.",
-    "Everyday retries that hide a few transient failures. Slack wrote that for transient failures, prompt retrying is the best way to avoid user impact."
+    "If load exceeds capacity with every retry off, it's plain overload. User traffic alone is too much, so add capacity or shed load.",
+    "The request count stays the same; clients just arrive at once. They come together after the same event (a cache expiry, a restart, a batch on the hour), which is closer to a thundering herd.",
+    "Everyday retries hide a few transient failures. Slack wrote that for transient failures, prompt retrying is the best way to avoid user impact."
   ],
   "tradeoffs": [
     "Amplification multiplies across layers. If each layer makes maxAttempts attempts and all fail, the backend n layers down gets maxAttempts to the power of n attempts per request. In the Google SRE book's example, three layers that each issue 3 retries (4 attempts) turn one user action into 64 database attempts (4^3). In the AWS Builders' Library's example, a five-deep stack with three tries per layer raises database load 243x (3^5).",
     "Retry at one layer. The Google SRE book recommends retrying only directly above the layer that rejects, and answering overload with an 'overloaded; don't retry' error. For low-cost control-plane and data-plane operations, the AWS Builders' Library also recommends retrying at a single point in the stack.",
-    "Exponential backoff and jitter spread retries out in time without reducing their number. Marc Brooker explains that backoff helps with short spikes, but in a long overload with many clients independently sending work, it does not reduce the work reaching the system. In the simulation, backoff alone leaves the backend overloaded after the outage.",
+    "Backoff and jitter don't reduce the number of retries. Exponential backoff and jitter only spread retries out in time. Marc Brooker explains that backoff helps with short spikes, but in a long overload with many clients independently sending work, it does not reduce the work reaching the system. In the simulation, backoff alone leaves the backend overloaded after the outage.",
     "A retry budget caps the share of retries. Google pairs a limit of three attempts per request with a per-client retry ratio below 10%, cutting growth from just below 3x to about 1.1x. gRPC's retryThrottling does the same with tokens: each failed attempt takes one, each successful call adds tokenRatio, and retries stop while tokens are at or below half of maxTokens. Tokens are counted per server name.",
     "Retries can become the feedback loop that keeps a failure going. Bronson et al. (HotOS 2021) call failures whose bad state persists after the trigger is removed metastable failures, and name request retries as one of the most common sustaining mechanisms. If the amplified load still fits capacity, the system recovers when the trigger goes away, so not every retry storm is metastable. Getting out takes cutting load sharply or changing the retry policy.",
     "Abandoned work is still load. If the server keeps processing requests whose clients already timed out, goodput drops toward zero. Bronson et al. suggest lower priority for retried requests or switching to LIFO during overload.",
-    "In gRPC, maxAttempts above 5 is treated as 5, one call deadline covers all attempts, and retryPolicy has no per-attempt timeout. gRFC A6 and grpc-go jitter by multiplying the computed backoff by a random value between 0.8 and 1.2. The TypeScript and Go examples on this page use the full jitter the AWS article describes (a random value between zero and the cap).",
+    "gRPC caps attempts at 5 and puts one deadline on all attempts. Any maxAttempts above 5 is treated as 5, one call deadline covers all attempts, and retryPolicy has no per-attempt timeout. gRFC A6 and grpc-go jitter by multiplying the computed backoff by a random value between 0.8 and 1.2. The TypeScript and Go examples on this page use the full jitter the AWS article describes (a random value between zero and the cap).",
     "The simulation is a simplified model. Only the layer above the backend gives each attempt a 1 s timeout; the layers above it wait for the result from below. The backend serves 100 attempts per second in arrival order and rejects new ones at once when 200 are queued."
   ],
   "cases": [
     {
       "title": "Amazon DynamoDB, September 2015, us-east-1",
-      "scenario": "After a network disruption, many storage servers asked the metadata service for their membership data at once. When responses exceeded the time allowed, the servers took themselves out of service and kept retrying, keeping load on the metadata service high. Only after AWS paused requests to it did retries drop enough to add capacity.",
+      "scenario": "Storage servers' retries kept the metadata service overloaded. After a network disruption, many storage servers asked the metadata service for their membership data at once. When responses exceeded the time allowed, the servers took themselves out of service and kept retrying, keeping the load high. Only after AWS paused requests to it did retries drop enough to add capacity.",
       "sourceLabel": "AWS: Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region",
       "sourceUrl": "https://aws.amazon.com/message/5467D2/"
     },
     {
       "title": "AWS internal network, December 2021, us-east-1",
-      "scenario": "An automated activity to scale one service's capacity triggered unexpected behavior in many internal-network clients, causing a surge of connections. Rising latency and errors drove more connection attempts and retries, and the congestion persisted. The clients had back-off behavior, but a latent issue kept them from backing off enough.",
+      "scenario": "Connection attempts and retries kept the internal network congested. An automated activity to scale one service's capacity triggered unexpected behavior in many internal-network clients, causing a surge of connections. Rising latency and errors drove more connection attempts and retries, and the congestion persisted. The clients had back-off behavior, but a latent issue kept them from backing off enough.",
       "sourceLabel": "AWS: Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region",
       "sourceUrl": "https://aws.amazon.com/message/12721/"
     },
     {
       "title": "Slack, February 22, 2022",
-      "scenario": "A cascading failure, with cache misses flooding the database with queries that timed out, continued even after the triggering operation was paused. Slack's clients retried with exponential backoff and jitter, but the report says automated retries still added to the load.",
+      "scenario": "Automated retries added load despite backoff and jitter. A cascading failure, with cache misses flooding the database with queries that timed out, continued even after the triggering operation was paused. Slack's clients retried with exponential backoff and jitter, but the report says automated retries still added to the load.",
       "sourceLabel": "Slack Engineering: Slack's Incident on 2-22-22",
       "sourceUrl": "https://slack.engineering/slacks-incident-on-2-22-22/"
     },
     {
       "title": "Amazon EC2 DWFM, October 2025, us-east-1",
-      "scenario": "After DynamoDB recovered, EC2's DropletWorkflow Manager tried to re-establish leases with many physical servers, but the work timed out before finishing and re-attempts piled up in its queues until it entered congestive collapse. It recovered only after engineers throttled incoming work and restarted hosts to clear the queues.",
+      "scenario": "Piled-up retry work drove the system into congestive collapse. After DynamoDB recovered, EC2's DropletWorkflow Manager tried to re-establish leases with many physical servers, but the work timed out before finishing and re-attempts piled up in its queues. It recovered only after engineers throttled incoming work and restarted hosts to clear the queues.",
       "sourceLabel": "AWS: Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region",
       "sourceUrl": "https://aws.amazon.com/message/101925/"
     }
@@ -50,27 +50,27 @@
     {
       "name": "Retry Budget",
       "slug": "retry-budget",
-      "reason": "Caps the share of retries so backend load doesn't multiply during an incident. In the simulation, this is what brings recovery."
+      "reason": "Caps the share of retries. Backend load doesn't multiply during an incident. In the simulation, this is what brings recovery."
     },
     {
       "name": "Exponential Backoff",
       "slug": "exponential-backoff",
-      "reason": "Lengthens the wait and spreads retries with jitter so fewer land at once. The total stays the same, so pair it with a budget."
+      "reason": "Lengthens the wait and spreads retries with jitter. Fewer retries land at once. The total stays the same, so pair it with a budget."
     },
     {
       "name": "Circuit Breaker",
       "slug": "circuit-breaker",
-      "reason": "After repeated failures, fails calls without sending them, stopping attempts and retries to the failing server alike."
+      "reason": "After repeated failures, fails calls without sending them. Attempts and retries to the failing server stop alike."
     },
     {
       "name": "Client-side Adaptive Throttling",
       "slug": "adaptive-throttling",
-      "reason": "The client compares recent requests with accepted ones and, as rejections grow, drops a computed share of requests before sending them."
+      "reason": "As rejections grow, the client drops some requests before sending them. It compares recent requests with accepted ones to compute the drop probability."
     },
     {
       "name": "Retry-After",
       "slug": "retry-after",
-      "reason": "The server tells clients when to retry in a 503 or 429 response. In gRPC, the grpc-retry-pushback-ms metadata does the same."
+      "reason": "The server tells clients when to retry. It sends this in a 503 or 429 response. In gRPC, the grpc-retry-pushback-ms metadata does the same."
     }
   ]
 }

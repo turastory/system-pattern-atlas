@@ -1,47 +1,47 @@
 {
   "origin": "Berenson et al. named it A5B Write Skew in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 and T2 both read x and y, T2 writes x and commits, then T1 writes y, and a constraint between x and y may break. The same paper showed that Snapshot Isolation allows it. The Hermitage test suite splits it into G2-item (disjoint read) and G2 (predicate read). The on-call doctors example comes from Martin Kleppmann's Designing Data-Intensive Applications.",
   "whenToUse": [
-    "You read several rows to check a condition, then update or insert a different row based on it. For example: a doctor goes off call if two or more are on call, a booking goes in if none overlaps, or money leaves one account if the combined balance is enough.",
-    "Application code runs such checks at the default isolation level of PostgreSQL or MySQL InnoDB (PostgreSQL READ COMMITTED, InnoDB REPEATABLE READ). Neither stops it there for a plain SELECT.",
-    "A double click, a retry or several server instances can let two requests pass the same check at almost the same moment."
+    "You check a condition across several rows, then update or insert a different row. For example, a doctor goes off call if two or more are on call, a booking goes in if none overlaps, or money leaves one account if the combined balance is enough.",
+    "Application code runs the check at the default isolation level. The defaults are READ COMMITTED for PostgreSQL and REPEATABLE READ for MySQL InnoDB. Neither stops it there for a plain SELECT.",
+    "Two requests can pass the same check at almost the same moment. A double click, a retry or several server instances can cause it."
   ],
   "whenNotToUse": [
-    "A lost update, where both update the same row. PostgreSQL REPEATABLE READ stops it with a serialization error.",
-    "The rule fits a single-row UNIQUE or CHECK constraint. The database enforces constraints at every isolation level.",
-    "Read-only transactions. Seeing values that don't fit together is read skew; it becomes write skew when that decision leads to a write."
+    "Both transactions update the same row: a lost update. PostgreSQL REPEATABLE READ stops it with a serialization error.",
+    "The rule fits a single-row constraint. The database enforces UNIQUE and CHECK constraints at every isolation level.",
+    "The transaction only reads. Seeing values that don't fit together is read skew; it becomes write skew when that decision leads to a write."
   ],
   "tradeoffs": [
-    "In the recorded runs, PostgreSQL 17 and MySQL 8.4 InnoDB at READ COMMITTED and REPEATABLE READ didn't stop it with a plain SELECT. Both transactions read two doctors, each went off call, both committed, and nobody was left on call.",
-    "PostgreSQL REPEATABLE READ is snapshot isolation, which its docs say prevents everything except serialization anomalies. Write skew updates different rows, so no same-row conflict error is raised.",
-    "PostgreSQL SERIALIZABLE stops it with Serializable Snapshot Isolation (SSI). In the recorded run T1 committed, and T2's COMMIT failed without any lock wait, with SQLSTATE 40001, could not serialize access due to read/write dependencies among transactions. SSI also has false positives, so code at this level must rerun any transaction that gets 40001 from the start. Only transactions that all run at SERIALIZABLE are protected.",
-    "MySQL InnoDB SERIALIZABLE stops it through a deadlock and a retry, because with autocommit disabled a plain SELECT becomes SELECT ... FOR SHARE. In the recorded run both transactions took shared locks, and while T1's UPDATE waited for T2, T2's UPDATE deadlocked. InnoDB rolled T2 back with ERROR 1213 (40001) Deadlock found when trying to get lock; try restarting transaction, and T1's UPDATE went ahead. With autocommit enabled, the SELECT is its own transaction and gets no such protection.",
-    "When the rows behind the decision exist, SELECT ... FOR UPDATE stops it. In the recorded runs on PostgreSQL READ COMMITTED and all three InnoDB levels, T2's FOR UPDATE waited for T1's commit, then read one doctor and stayed on call. On PostgreSQL REPEATABLE READ and SERIALIZABLE the wait ended in 40001, could not serialize access due to concurrent update, so a retry is needed.",
-    "When the decision depends on rows that don't exist yet (check that no booking overlaps, then insert), FOR UPDATE has nothing to lock. This is write skew caused by phantoms. In the recorded runs on PostgreSQL READ COMMITTED and REPEATABLE READ and on InnoDB READ COMMITTED, both bookings went in even with FOR UPDATE. InnoDB REPEATABLE READ puts next-key and gap locks on the index range FOR UPDATE scans, blocking other sessions' inserts. With another booking for the same room at a different time, T2's FOR UPDATE waited for T1's commit. On an empty table both FOR UPDATEs took gap locks, and while T1's INSERT waited for T2, T2's INSERT deadlocked and was rolled back with ERROR 1213 (40001). The locked range depends on the index and the condition, so check it with the real query.",
+    "READ COMMITTED and REPEATABLE READ don't stop it. In the recorded runs on PostgreSQL 17 and MySQL 8.4 InnoDB, neither level stopped it with a plain SELECT. Both transactions read two doctors, each went off call, both committed, and nobody was left on call.",
+    "Snapshot isolation doesn't treat writes to different rows as a conflict. PostgreSQL REPEATABLE READ is snapshot isolation, which its docs say prevents everything except serialization anomalies. Write skew updates different rows, so no same-row conflict error is raised.",
+    "PostgreSQL SERIALIZABLE stops it, but needs retries. It uses Serializable Snapshot Isolation (SSI). In the recorded run T1 committed, and T2's COMMIT failed without any lock wait, with SQLSTATE 40001, could not serialize access due to read/write dependencies among transactions. SSI also has false positives, so code at this level must rerun any transaction that gets 40001 from the start. Only transactions that all run at SERIALIZABLE are protected.",
+    "MySQL InnoDB SERIALIZABLE stops it through a deadlock and a retry. With autocommit disabled, a plain SELECT becomes SELECT ... FOR SHARE. In the recorded run both transactions took shared locks, and while T1's UPDATE waited for T2, T2's UPDATE deadlocked. InnoDB rolled T2 back with ERROR 1213 (40001) Deadlock found when trying to get lock; try restarting transaction, and T1's UPDATE went ahead. With autocommit enabled, the SELECT is its own transaction and gets no such protection.",
+    "When the rows behind the decision exist, FOR UPDATE stops it. In the recorded runs on PostgreSQL READ COMMITTED and all three InnoDB levels, T2's SELECT ... FOR UPDATE waited for T1's commit, then read one doctor and stayed on call. On PostgreSQL REPEATABLE READ and SERIALIZABLE the wait ended in 40001, could not serialize access due to concurrent update, so a retry is needed.",
+    "When the rows behind the decision don't exist yet, FOR UPDATE has nothing to lock. This is the check-that-no-booking-overlaps-then-insert case: write skew caused by phantoms. In the recorded runs on PostgreSQL READ COMMITTED and REPEATABLE READ and on InnoDB READ COMMITTED, both bookings went in even with FOR UPDATE. InnoDB REPEATABLE READ puts next-key and gap locks on the index range FOR UPDATE scans, blocking other sessions' inserts. With another booking for the same room at a different time, T2's FOR UPDATE waited for T1's commit. On an empty table both FOR UPDATEs took gap locks, and while T1's INSERT waited for T2, T2's INSERT deadlocked and was rolled back with ERROR 1213 (40001). The locked range depends on the index and the condition, so check it with the real query.",
     "If the rule fits a constraint, a constraint is the most reliable fix. PostgreSQL rejects overlapping bookings with an EXCLUDE USING GIST constraint (adding the room equality needs the btree_gist extension). If the rows behind the decision exist and are few, FOR UPDATE is simple and rarely retries. If the rule spans tables or concerns rows that don't exist yet, PostgreSQL SERIALIZABLE with retries leaves the fewest gaps. Pre-creating rows to lock (say, one per room and time slot) also works, but mixes a concurrency mechanism into the data model.",
-    "PostgreSQL's Serializable protection does not yet extend to hot standby or logical replicas. If you read from a replica and write to the primary, use Repeatable Read and explicit locking on the primary."
+    "PostgreSQL SERIALIZABLE doesn't protect reads from replicas. Its protection does not yet extend to hot standby or logical replicas. If you read from a replica and write to the primary, use Repeatable Read and explicit locking on the primary."
   ],
   "cases": [
     {
       "title": "Jepsen: a SERIALIZABLE bug in PostgreSQL 12.3",
-      "scenario": "A 2020 Jepsen analysis found PostgreSQL SERIALIZABLE allowing G2-item (write skew). SSI's conflict check could look at the wrong transaction ID; the fix shipped in 12.4 (2020-08-13). G2-item at REPEATABLE READ follows from snapshot isolation and isn't a bug.",
+      "scenario": "Jepsen found a bug that let write skew through SERIALIZABLE. A 2020 analysis found PostgreSQL 12.3 SERIALIZABLE allowing G2-item (write skew). SSI's conflict check could look at the wrong transaction ID; the fix shipped in 12.4 (2020-08-13). G2-item at REPEATABLE READ follows from snapshot isolation and isn't a bug.",
       "sourceLabel": "Jepsen: PostgreSQL 12.3",
       "sourceUrl": "https://jepsen.io/analyses/postgresql-12.3"
     },
     {
       "title": "CockroachDB docs: on-call doctors (documentation example)",
-      "scenario": "Two doctors request leave at the same time. At PostgreSQL READ COMMITTED both commit and nobody is on call; at CockroachDB SERIALIZABLE the later commit is rejected with a 40001 retry error.",
+      "scenario": "The same leave requests end differently by isolation level. When two doctors request leave at the same time, at PostgreSQL READ COMMITTED both commit and nobody is on call. At CockroachDB SERIALIZABLE the later commit is rejected with a 40001 retry error.",
       "sourceLabel": "CockroachDB Docs: Serializable Transactions",
       "sourceUrl": "https://www.cockroachlabs.com/docs/stable/demo-serializable"
     },
     {
       "title": "PostgreSQL docs: room reservation constraint (documentation example)",
-      "scenario": "An EXCLUDE USING GIST (room WITH =, during WITH &&) constraint makes the database reject overlapping bookings for the same room. The check on rows that don't exist yet moves from the isolation level to a constraint.",
+      "scenario": "A database constraint rejects overlapping bookings for the same room. It uses EXCLUDE USING GIST (room WITH =, during WITH &&). The check on rows that don't exist yet moves from the isolation level to a constraint.",
       "sourceLabel": "PostgreSQL 17 Docs: Range Types, Constraints on Ranges",
       "sourceUrl": "https://www.postgresql.org/docs/17/rangetypes.html#RANGETYPES-CONSTRAINT"
     },
     {
       "title": "PostgreSQL wiki: SSI examples (documentation example)",
-      "scenario": "Running examples such as swapping black and white marbles and overdraft protection at SERIALIZABLE rolls one side back with could not serialize access. On retry it either succeeds or the application refuses the request.",
+      "scenario": "At SERIALIZABLE one side is rolled back with a serialization error. Running examples such as swapping black and white marbles and overdraft protection at SERIALIZABLE rolls one side back with could not serialize access. On retry it either succeeds or the application refuses the request.",
       "sourceLabel": "PostgreSQL Wiki: SSI",
       "sourceUrl": "https://wiki.postgresql.org/wiki/SSI"
     }
@@ -55,7 +55,7 @@
     {
       "name": "Serializable Snapshot Isolation",
       "slug": "serializable-snapshot-isolation",
-      "reason": "Tracks read/write dependencies without lock waits and rolls one side back with 40001. This is how PostgreSQL SERIALIZABLE works."
+      "reason": "Rolls one side back with 40001 without lock waits. It tracks read/write dependencies; this is how PostgreSQL SERIALIZABLE works."
     },
     {
       "name": "Pessimistic Locking",
@@ -65,7 +65,7 @@
     {
       "name": "Two-Phase Locking",
       "slug": "two-phase-locking",
-      "reason": "InnoDB SERIALIZABLE reads even plain SELECTs with shared locks, which stops it, but one side is rolled back by a deadlock."
+      "reason": "InnoDB SERIALIZABLE reads even plain SELECTs with shared locks, which stops it. One side is rolled back by a deadlock instead."
     },
     {
       "name": "Phantom Read",
@@ -75,7 +75,7 @@
     {
       "name": "Lost Update",
       "slug": "lost-update",
-      "reason": "Updating the same row is a lost update; updating different rows is write skew."
+      "reason": "Updating the same row is a lost update. Updating different rows is write skew."
     }
   ]
 }
