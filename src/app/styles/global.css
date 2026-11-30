@@ -38,23 +38,55 @@
   --color-canvas-ink: #1d1f23;
   --color-canvas-muted: #5f6670;
 
+  /* Stage and diagram colours (see DESIGN.md -> Stage colours). Light in both themes: only
+     `stage` itself dims a little in dark mode so the plate does not glare. Strong colour is for
+     state only; role pastels tell components apart and always lose to a state colour. */
+  --color-stage: #f7f7f5;
+  --color-stage-node: #ffffff;
+  --color-stage-ink: #1d1f23;
+  --color-stage-muted: #6b7079;
+  --color-stage-faint: #a3a8b0;
+  --color-stage-wire: #b4b8bf;
+  --color-stage-grid: #d9dad6;
+  /* State: failure (red), blocked / OPEN / rejected / amplified (amber), probe / HALF_OPEN (blue). */
+  --color-state-fail: #e5484d;
+  --color-state-fail-soft: #feebec;
+  --color-state-fail-ink: #b4232a;
+  --color-state-block: #e79c13;
+  --color-state-block-soft: #ffefcf;
+  --color-state-block-ink: #9a5b00;
+  --color-state-probe: #3e63dd;
+  --color-state-probe-soft: #e8eeff;
+  --color-state-probe-ink: #2c4bb5;
+  /* Role pastels: node fills only, one per component role, kept across every diagram. */
+  --color-role-client: #edf3fc;
+  --color-role-gate: #f7f0e6;
+  --color-role-service: #eaf6ee;
+  --color-role-store: #f2eefb;
+
   /* Type scale: size + line height per role. */
   --text-display-lg: 3rem;
   --text-display-lg--line-height: 1.1;
-  --text-display: 2.5rem;
-  --text-display--line-height: 1.15;
+  --text-display: 2.25rem;
+  --text-display--line-height: 1.2;
+  --text-display-sm: 1.75rem;
+  --text-display-sm--line-height: 1.25;
   --text-title: 1.5rem;
   --text-title--line-height: 1.3;
   --text-headword: 1.1875rem;
   --text-headword--line-height: 1.4;
+  --text-intro: 1.1875rem;
+  --text-intro--line-height: 1.7;
   --text-lead: 1.0625rem;
   --text-lead--line-height: 1.75;
   --text-body: 1rem;
   --text-body--line-height: 1.75;
   --text-body-sm: 0.9375rem;
-  --text-body-sm--line-height: 1.6;
+  --text-body-sm--line-height: 1.65;
   --text-caption: 0.875rem;
   --text-caption--line-height: 1.5;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.45;
   --text-micro: 0.75rem;
   --text-micro--line-height: 1.4;
   --text-code: 0.8125rem;
@@ -66,6 +98,8 @@
 
   /* Content widths. */
   --container-page: 72rem;
+  --container-wide: 90rem;
+  --container-article: 46rem;
   --container-search: 42rem;
 
   /* Shape and depth. */
@@ -73,6 +107,7 @@
   --radius-control: 6px;
   --radius-input: 10px;
   --radius-surface: 12px;
+  --radius-thumb: 10px;
   --shadow-overlay: 0 8px 24px -8px rgb(29 31 35 / 0.25);
 }
 
@@ -95,6 +130,7 @@
     --color-negative: #fb7185;
     --color-canvas: #dfe2e6;
     --color-canvas-raised: #f5f6f7;
+    --color-stage: #ecedea;
     --shadow-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.6);
   }
   html {

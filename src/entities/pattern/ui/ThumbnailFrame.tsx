@@ -36,8 +36,8 @@ function loadThumbnail(load: ThumbnailLoader): Promise<ComponentType> {
  * Card frame for a looping thumbnail. The thumbnail code is fetched when the card comes
  * within about one screen of the viewport, and the thumbnail stays mounted
  * only while it is that close, so a long catalog neither downloads nor runs hundreds of
- * off-screen loops. The frame keeps its size, so nothing shifts when the thumbnail appears.
- * It has no corners of its own: the card around it (`catalogCardClassName`) clips it.
+ * off-screen loops. The frame has the size of the scaled `ThumbStage`, so nothing shifts when
+ * the thumbnail appears; until then it shows a quiet `field` placeholder.
  */
 export function ThumbnailFrame({ load }: { readonly load?: ThumbnailLoader }) {
   const [ref, near] = useNearViewport<HTMLDivElement>();
@@ -66,7 +66,7 @@ export function ThumbnailFrame({ load }: { readonly load?: ThumbnailLoader }) {
     <div
       ref={ref}
       aria-hidden="true"
-      className="grid aspect-[3/2] place-items-center bg-field transition-colors group-hover:bg-field-hover motion-reduce:transition-none"
+      className="h-21 w-33 shrink-0 overflow-hidden rounded-thumb bg-field sm:h-35 sm:w-55"
     >
       {near && Thumbnail ? <Thumbnail /> : null}
     </div>

@@ -25,6 +25,7 @@ export function PageBreadcrumb({
   parents,
   current,
   hideFirstOnSmallScreens = false,
+  currentVisuallyHidden = false,
 }: {
   /** Accessible name of the trail, in the page's language. */
   readonly label: string;
@@ -32,6 +33,8 @@ export function PageBreadcrumb({
   readonly current: string;
   /** Drops the first step on small screens, where the header already links back. */
   readonly hideFirstOnSmallScreens?: boolean;
+  /** Keeps the current page for screen readers only, when a headword right below repeats it. */
+  readonly currentVisuallyHidden?: boolean;
 }) {
   const hidden = (index: number) => hideFirstOnSmallScreens && index === 0;
   return (
@@ -48,7 +51,10 @@ export function PageBreadcrumb({
             </Link>
           </li>
         ))}
-        <li className="flex items-center gap-2 font-medium text-ink" aria-current="page">
+        <li
+          className={`flex items-center gap-2 font-medium text-ink ${currentVisuallyHidden ? "sr-only" : ""}`}
+          aria-current="page"
+        >
           <Separator />
           {current}
         </li>

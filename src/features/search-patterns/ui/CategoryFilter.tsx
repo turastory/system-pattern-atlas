@@ -20,21 +20,21 @@ export function CategoryFilter({
     <div
       role="group"
       aria-label={messages.nav.categories}
-      className="flex min-w-0 gap-1 overflow-x-auto p-1 sm:gap-2"
+      className="flex min-w-0 flex-1 overflow-x-auto lg:flex-col lg:overflow-visible"
     >
       {CATALOG_TABS.map(({ id }) => (
         <Button
           key={id}
           aria-pressed={value === id}
           onClick={() => onValueChange(id)}
-          className="group/tab min-h-10 shrink-0 gap-1.5 px-3 text-body-sm whitespace-nowrap aria-pressed:bg-marker aria-pressed:text-marker-ink sm:px-4"
+          className="group/tab min-h-11 shrink-0 gap-1.5 rounded-none border-b-2 border-transparent px-3 text-body-sm whitespace-nowrap hover:bg-transparent aria-pressed:border-ink aria-pressed:font-semibold lg:min-h-9 lg:justify-between lg:border-b-0 lg:border-l-2 lg:px-3.5 lg:hover:bg-field"
         >
           {id === "all" ? messages.sections.all : groupName(id, locale)}
           {/* The count is a visual aid; the button keeps the category name as its name. */}
           {counts?.[id] !== undefined ? (
             <span
               aria-hidden="true"
-              className="text-micro leading-6 text-subtle tabular-nums group-aria-pressed/tab:text-marker-ink/70"
+              className="text-micro leading-6 font-normal text-subtle tabular-nums"
             >
               {counts[id]}
             </span>

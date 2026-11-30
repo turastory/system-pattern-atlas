@@ -5,18 +5,27 @@ import { findPatternBySlug, PATTERNS } from "@/entities/pattern/catalog";
 import {
   patternHeadword,
   patternPath,
-  patternSecondaryName,
   type GuideLoader,
   type Pattern,
   type PatternGuide,
+  type PatternSource,
 } from "@/entities/pattern/model/pattern";
 
 import { localizePattern, relationReason } from "@/entities/pattern/i18n/catalogText";
 import { relatedKeywords, RELATION_ROLES } from "@/entities/pattern/model/relations";
-import { CopyPageButton } from "@/features/copy-page/ui/CopyPageButton";
 import { DemoPanel } from "@/widgets/pattern-detail/ui/DemoPanel";
+import {
+  AlternativeList,
+  CaseList,
+  GuidanceList,
+  LeadText,
+  TradeoffList,
+} from "@/widgets/pattern-detail/ui/GuideItems";
+import { SourceViewer } from "@/widgets/pattern-detail/ui/SourceViewer";
+import { TitleStrip } from "@/widgets/pattern-detail/ui/TitleStrip";
 import { useLocale, type Locale } from "@/shared/i18n/locale";
 import { useMessages } from "@/shared/i18n/messages";
+import { useNearViewport } from "@/shared/lib/useNearViewport";
 import { BackToTopButton } from "@/shared/ui/BackToTopButton";
 import { Button } from "@/shared/ui/primitives/Button";
 import { navLinkClassName, textLinkClassName } from "@/shared/ui/primitives/textLink";
@@ -28,9 +37,13 @@ const GUIDE_SECTIONS = [
   { id: "in-practice", label: "In practice" },
   { id: "alternatives", label: "Alternatives" },
   { id: "related", label: "Related" },
+  { id: "code", label: "Code" },
 ] as const;
 
-/** The demo area (preview and code tabs) heads the section list. */
+/** Jump links in the title strip: the start of the guidance, the cases and the code. */
+const STRIP_LINKS = ["when-to-use", "in-practice", "code"] as const;
+
+/** The simulation stage heads the section list. */
 const PREVIEW_ID = "preview";
 const SECTION_IDS = [PREVIEW_ID, ...GUIDE_SECTIONS.map(({ id }) => id)] as const;
 
@@ -44,7 +57,7 @@ function SectionLink({ id, ...props }: Omit<LinkProps, "to" | "id"> & { readonly
 function Section({ id, children }: { readonly id: SectionId; readonly children: ReactNode }) {
   const label = GUIDE_SECTIONS.find((section) => section.id === id)?.label;
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-20">
+    <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-8">
       <h2 id={`${id}-heading`} className="font-serif text-title font-bold">
         <SectionLink id={id} className="group inline-flex items-baseline gap-2">
           {label}
@@ -56,7 +69,7 @@ function Section({ id, children }: { readonly id: SectionId; readonly children: 
           </span>
         </SectionLink>
       </h2>
-      <div className="mt-5">{children}</div>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
@@ -138,18 +151,18 @@ function RelatedList({ slug }: { readonly slug: string }) {
         if (items.length === 0) return null;
         return (
           <div key={role}>
-            <dt className="text-caption text-graphite">{messages.relations[role]}</dt>
+            <dt className="text-meta text-subtle">{messages.relations[role]}</dt>
             <dd className="mt-2">
-              <ul className="divide-y divide-rule border-y border-rule">
+              <ul className="border-b border-rule">
                 {items.map(({ keyword, relation, reason }) => {
                   const target = findPatternBySlug(keyword.slug);
                   const name = locale === "en" ? keyword.name : keyword.nameKo;
                   return (
                     <li
                       key={keyword.slug}
-                      className="grid gap-1 py-3 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6"
+                      className="grid gap-1 border-t border-rule py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8"
                     >
-                      <span className="font-medium">
+                      <span className="font-semibold">
                         {target ? (
                           <Link to={patternPath(target)} className={textLinkClassName}>
                             {name}
@@ -157,13 +170,13 @@ function RelatedList({ slug }: { readonly slug: string }) {
                         ) : (
                           <>
                             {name}{" "}
-                            <span className="text-caption font-normal text-graphite">
+                            <span className="text-meta font-normal text-subtle">
                               {messages.detail.planned}
                             </span>
                           </>
                         )}
                       </span>
-                      <span className="text-graphite">
+                      <span className="text-body-sm text-graphite">
                         {relationReason(relation, reason, locale)}
                       </span>
                     </li>
@@ -181,12 +194,21 @@ function RelatedList({ slug }: { readonly slug: string }) {
 const ICON_CHEVRON =
   "M7.8 4.8a1 1 0 0 1 1.4 0l4.5 4.5a1 1 0 0 1 0 1.4l-4.5 4.5a1 1 0 0 1-1.4-1.4l3.8-3.8-3.8-3.8a1 1 0 0 1 0-1.4Z";
 
-function SectionNavigation({ similar }: { readonly similar: readonly Pattern[] }) {
+function SectionNavigation({
+  similar,
+  hasCode,
+}: {
+  readonly similar: readonly Pattern[];
+  readonly hasCode: boolean;
+}) {
   const locale = useLocale();
   const messages = useMessages();
   const { hash } = useLocation();
   const current = useSyncExternalStore(observeSectionPosition, () => getCurrentSection(hash));
-  const sections = [{ id: PREVIEW_ID, label: messages.detail.preview }, ...GUIDE_SECTIONS] as const;
+  const sections = [
+    { id: PREVIEW_ID, label: messages.detail.preview },
+    ...GUIDE_SECTIONS.filter(({ id }) => id !== "code" || hasCode),
+  ] as const;
   return (
     <aside className="hidden lg:block">
       <div className="sticky top-8">
@@ -246,14 +268,9 @@ function SimilarLine({ similar }: { readonly similar: readonly Pattern[] }) {
       className="mt-12 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-rule pt-6 lg:hidden"
     >
       <span className="text-caption text-graphite">{messages.detail.similar}</span>
-      <ul className="flex flex-wrap items-baseline gap-x-3">
-        {similar.map((pattern, index) => (
-          <li key={pattern.slug} className="flex items-baseline gap-3">
-            {index > 0 ? (
-              <span aria-hidden="true" className="text-subtle">
-                ·
-              </span>
-            ) : null}
+      <ul className="flex flex-wrap items-baseline gap-x-5">
+        {similar.map((pattern) => (
+          <li key={pattern.slug}>
             <Link
               to={patternPath(pattern)}
               className={`inline-flex min-h-11 items-center text-body-sm font-medium ${textLinkClassName}`}
@@ -267,48 +284,23 @@ function SimilarLine({ similar }: { readonly similar: readonly Pattern[] }) {
   );
 }
 
-const markers = {
-  do: {
-    className: "text-positive",
-    path: "M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z",
-  },
-  dont: {
-    className: "text-negative",
-    path: "M5.3 5.3a1 1 0 0 1 1.4 0L10 8.6l3.3-3.3a1 1 0 1 1 1.4 1.4L11.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4L10 11.4l-3.3 3.3a1 1 0 0 1-1.4-1.4L8.6 10 5.3 6.7a1 1 0 0 1 0-1.4Z",
-  },
-} as const;
-
-function GuidanceList({
-  items,
-  tone,
-}: {
-  readonly items: readonly string[];
-  readonly tone: keyof typeof markers;
-}) {
-  return (
-    <ul className="space-y-3">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 text-body">
-          <svg
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
-            className={`mt-1.5 size-4 shrink-0 ${markers[tone].className}`}
-          >
-            <path d={markers[tone].path} />
-          </svg>
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 function EntryLine({ term, children }: { readonly term: string; readonly children: ReactNode }) {
   return (
     <div className="grid gap-1 py-3 sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-6">
-      <dt className="text-caption text-graphite sm:pt-0.5">{term}</dt>
-      <dd className="text-ink/80">{children}</dd>
+      <dt className="text-meta text-subtle sm:pt-0.5">{term}</dt>
+      <dd className="text-graphite">{children}</dd>
+    </div>
+  );
+}
+
+/** Example files, mounted once the section comes near so the highlighter loads on demand. */
+function CodeSection({ sources }: { readonly sources: readonly PatternSource[] }) {
+  const [ref, near] = useNearViewport<HTMLDivElement>();
+  const [seen, setSeen] = useState(near);
+  if (near && !seen) setSeen(true);
+  return (
+    <div ref={ref} className="min-h-40">
+      {seen ? <SourceViewer sources={sources} /> : null}
     </div>
   );
 }
@@ -360,15 +352,29 @@ function usePatternGuide(load: GuideLoader): GuideState & { readonly retry: () =
   };
 }
 
-/** Full guidance page for a single pattern, laid out like a dictionary entry. */
-export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
+/**
+ * Full page for a single pattern: a slim title strip, the simulation stage across the full
+ * width, then the guidance as an article with the section rail beside it.
+ */
+export function PatternDetail({
+  pattern,
+  breadcrumb,
+}: {
+  readonly pattern: Pattern;
+  /** Trail shown above the headword in the title strip. */
+  readonly breadcrumb?: ReactNode;
+}) {
   const locale = useLocale();
   const messages = useMessages();
-  const secondaryName = patternSecondaryName(pattern, locale);
   const { hash } = useLocation();
   const { status, guide, retry } = usePatternGuide(pattern.loadGuide);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const similar = similarPatterns(pattern, locale);
+  const sources = pattern.kind === "concept" ? undefined : pattern.sources;
+  const stripLinks = STRIP_LINKS.filter((id) => id !== "code" || sources).map((id) => ({
+    id,
+    label: GUIDE_SECTIONS.find((section) => section.id === id)?.label ?? id,
+  }));
   // The sections arrive after the first render on a fresh visit, so a link to one of them
   // (e.g. #accessibility) lands only once they exist.
   const arrivedLate = useRef(status !== "ready");
@@ -378,42 +384,76 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
     if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
   }, [status, hash]);
   return (
-    <div className="grid grid-cols-1 gap-x-16 lg:grid-cols-[minmax(0,1fr)_11rem]">
-      <article className="min-w-0">
-        <header className="pb-10">
-          <div className="grid gap-y-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:gap-x-6 sm:gap-y-6">
-            <h1
-              ref={headingRef}
-              tabIndex={-1}
-              className="flex flex-wrap items-baseline gap-x-3 gap-y-1"
-            >
-              <span className="font-serif text-display font-bold">
-                {patternHeadword(pattern, locale)}
-              </span>
-              {secondaryName ? (
-                <>
-                  {" "}
-                  <span className="text-headword text-graphite">{secondaryName}</span>
-                </>
+    <>
+      <header>
+        <TitleStrip
+          pattern={pattern}
+          breadcrumb={breadcrumb}
+          links={stripLinks}
+          headingRef={headingRef}
+        />
+      </header>
+      {/* The stage takes the full width directly under the title strip. */}
+      <section
+        id={PREVIEW_ID}
+        aria-label={messages.detail.preview}
+        className="scroll-mt-0 border-y border-rule"
+      >
+        <DemoPanel pattern={pattern} />
+      </section>
+
+      <div className="mx-auto grid max-w-page grid-cols-1 gap-x-16 px-4 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_11rem]">
+        <article className="min-w-0 max-w-article">
+          <LeadText text={pattern.description} className="text-lead sm:text-intro" />
+
+          {guide ? (
+            <div className="mt-14 space-y-14 sm:mt-16 sm:space-y-16">
+              <div className="grid gap-y-14 md:grid-cols-2 md:gap-x-10">
+                <Section id="when-to-use">
+                  <GuidanceList items={guide.whenToUse} tone="do" />
+                </Section>
+                <Section id="when-not-to-use">
+                  <GuidanceList items={guide.whenNotToUse} tone="dont" />
+                </Section>
+              </div>
+
+              <Section id="tradeoffs">
+                <TradeoffList items={guide.tradeoffs} />
+              </Section>
+
+              <Section id="in-practice">
+                <CaseList cases={guide.cases} />
+              </Section>
+
+              <Section id="alternatives">
+                <AlternativeList alternatives={guide.alternatives} />
+              </Section>
+
+              <Section id="related">
+                <RelatedList slug={pattern.slug} />
+              </Section>
+
+              {sources ? (
+                <Section id="code">
+                  <CodeSection sources={sources} />
+                </Section>
               ) : null}
-            </h1>
-            <p className="text-lead sm:col-span-2 sm:row-start-2">{pattern.description}</p>
-            <div className="justify-self-start sm:col-start-2 sm:row-start-1 sm:justify-self-end">
-              <CopyPageButton pattern={pattern} />
             </div>
-          </div>
-          {/* The live demo sits with the definition, so it needs no heading of its own. */}
-          <section
-            id={PREVIEW_ID}
-            aria-label={messages.detail.preview}
-            className="mt-8 scroll-mt-20"
-          >
-            <DemoPanel pattern={pattern} />
-          </section>
-          {/* Like the synonym and etymology lines under a dictionary headword: ruled, not boxed,
-              so it never reads as another surface next to the preview. */}
+          ) : status === "failed" ? (
+            <div
+              role="alert"
+              className="mt-14 flex flex-wrap items-center gap-3 text-body text-graphite"
+            >
+              {messages.detail.guideFailed}
+              <Button onClick={retry}>{messages.detail.retry}</Button>
+            </div>
+          ) : (
+            <div aria-busy="true" aria-label={messages.detail.guideLoading} />
+          )}
+
+          {/* Like the synonym and etymology lines at the foot of a dictionary entry. */}
           {pattern.aliases.length > 0 || guide?.origin ? (
-            <dl className="mt-6 divide-y divide-rule border-y border-rule text-body-sm">
+            <dl className="mt-16 divide-y divide-rule border-t border-rule text-body-sm">
               {pattern.aliases.length > 0 ? (
                 <EntryLine term={messages.detail.aliases}>{pattern.aliases.join(", ")}</EntryLine>
               ) : null}
@@ -422,94 +462,13 @@ export function PatternDetail({ pattern }: { readonly pattern: Pattern }) {
               ) : null}
             </dl>
           ) : null}
-        </header>
 
-        {guide ? (
-          <div className="space-y-12">
-            <div className="grid gap-y-12 lg:grid-cols-2 lg:gap-x-8">
-              <Section id="when-to-use">
-                <GuidanceList items={guide.whenToUse} tone="do" />
-              </Section>
-              <Section id="when-not-to-use">
-                <GuidanceList items={guide.whenNotToUse} tone="dont" />
-              </Section>
-            </div>
+          <SimilarLine similar={similar} />
+        </article>
 
-            <Section id="tradeoffs">
-              <ul className="list-disc space-y-3 pl-5 text-body">
-                {guide.tradeoffs.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </Section>
-
-            <Section id="in-practice">
-              <ul className="divide-y divide-rule border-y border-rule">
-                {guide.cases.map((item) => (
-                  <li key={item.sourceUrl} className="py-4">
-                    <p className="font-medium">{item.title}</p>
-                    <p className="mt-1 text-body text-ink/80">{item.scenario}</p>
-                    <a
-                      href={item.sourceUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={`mt-1 inline-block text-caption ${textLinkClassName}`}
-                    >
-                      {item.sourceLabel}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Section>
-
-            <Section id="alternatives">
-              <dl className="divide-y divide-rule border-y border-rule">
-                {guide.alternatives.map((alternative) => {
-                  const target = alternative.slug ? findPatternBySlug(alternative.slug) : undefined;
-                  return (
-                    <div
-                      key={alternative.name}
-                      className="grid gap-1 py-3 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-6"
-                    >
-                      <dt className="font-medium">
-                        {target ? (
-                          <Link to={patternPath(target)} className={textLinkClassName}>
-                            {alternative.name}
-                          </Link>
-                        ) : (
-                          <>
-                            {alternative.name}{" "}
-                            <span className="text-caption font-normal text-graphite">
-                              {messages.detail.planned}
-                            </span>
-                          </>
-                        )}
-                      </dt>
-                      <dd className="text-graphite">{alternative.reason}</dd>
-                    </div>
-                  );
-                })}
-              </dl>
-            </Section>
-
-            <Section id="related">
-              <RelatedList slug={pattern.slug} />
-            </Section>
-          </div>
-        ) : status === "failed" ? (
-          <div role="alert" className="flex flex-wrap items-center gap-3 text-body text-graphite">
-            {messages.detail.guideFailed}
-            <Button onClick={retry}>{messages.detail.retry}</Button>
-          </div>
-        ) : (
-          <div aria-busy="true" aria-label={messages.detail.guideLoading} />
-        )}
-
-        <SimilarLine similar={similar} />
-      </article>
-
-      <SectionNavigation similar={similar} />
+        <SectionNavigation similar={similar} hasCode={sources !== undefined} />
+      </div>
       <BackToTopButton headingRef={headingRef} />
-    </div>
+    </>
   );
 }

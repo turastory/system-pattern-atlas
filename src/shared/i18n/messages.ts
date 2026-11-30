@@ -90,6 +90,7 @@ const ko = {
   },
   detail: {
     sections: "이 페이지의 섹션",
+    jump: "바로 가기",
     preview: "시뮬레이션",
     code: "코드",
     similar: "비슷한 패턴",
@@ -235,6 +236,7 @@ const en: Messages = {
   },
   detail: {
     sections: "On this page",
+    jump: "Jump to",
     preview: "Simulation",
     code: "Code",
     similar: "Similar patterns",

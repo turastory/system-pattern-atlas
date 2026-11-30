@@ -12,62 +12,68 @@ import {
 } from "@/entities/pattern/model/pattern";
 import { ThumbnailFrame } from "@/entities/pattern/ui/ThumbnailFrame";
 
-/**
- * Outlined catalog card: the thumbnail fills the top and the text sits under a rule. The card
- * clips the thumbnail frame to its corners. Shared by pattern and comparison cards.
- */
-export const catalogCardClassName =
-  "group flex h-full flex-col overflow-hidden rounded-surface border border-rule transition-colors hover:border-rule-strong motion-reduce:transition-none";
-export const catalogCardBodyClassName = "flex-1 border-t border-rule px-4 pt-3.5 pb-4";
-export const catalogCardHeadwordClassName =
-  "font-serif text-headword font-semibold decoration-1 underline-offset-4 group-hover:underline";
-
 export interface PatternCardProps {
   readonly pattern: Pattern;
   /** Current search text; matching parts of the name and summary are highlighted. */
   readonly query?: string;
   /** Catalog search string to restore when the user comes back from the detail page. */
   readonly returnSearch?: string;
+  /** Level of the headword heading, one below the list it sits in. */
+  readonly headingLevel?: 3 | 4;
 }
 
 /**
- * Dictionary-style entry: a live miniature of the pattern, the Korean headword with
- * its English term, and a one-line definition. The whole entry is one link.
+ * Dictionary-style catalog row without a card: the looping thumbnail on the left, then the
+ * serif headword with its English term, the one-line summary and a quiet meta line. The whole
+ * row is one link.
  */
-export function PatternCard({ pattern, query = "", returnSearch }: PatternCardProps) {
+export function PatternCard({
+  pattern,
+  query = "",
+  returnSearch,
+  headingLevel = 3,
+}: PatternCardProps) {
+  const Heading = headingLevel === 4 ? "h4" : "h3";
   const locale = useLocale();
   const messages = useMessages();
   const secondaryName = patternSecondaryName(pattern, locale);
   return (
-    <Link to={patternPath(pattern)} state={{ returnSearch }} className={catalogCardClassName}>
+    <Link
+      to={patternPath(pattern)}
+      state={{ returnSearch }}
+      className="group flex items-start gap-4 py-4 sm:gap-5"
+    >
       <ThumbnailFrame load={pattern.loadThumbnail} />
-      <div className={catalogCardBodyClassName}>
-        <h3 className="flex flex-wrap items-baseline gap-x-2">
-          <span className={catalogCardHeadwordClassName}>
+      <div className="min-w-0 flex-1">
+        <Heading className="flex flex-wrap items-baseline gap-x-2">
+          <span className="font-serif text-headword font-bold decoration-1 underline-offset-4 group-hover:underline">
             <Highlight text={patternHeadword(pattern, locale)} query={query} />
           </span>
           {secondaryName ? (
             <>
               {" "}
-              <span className="text-caption font-normal text-graphite">
+              <span className="text-meta text-graphite">
                 <Highlight text={secondaryName} query={query} />
               </span>
             </>
           ) : null}
-        </h3>
-        {pattern.example ? (
-          <p className="mt-1 text-caption font-medium text-graphite">
-            <Highlight
-              text={`${pattern.example.service} · ${pattern.example.title}`}
-              query={query}
-            />
-          </p>
-        ) : null}
-        <p className="mt-1 text-body-sm text-ink/80">
+        </Heading>
+        <p className="mt-1 text-body-sm text-graphite">
           <Highlight text={pattern.summary} query={query} />
         </p>
+        <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-meta text-subtle">
+          <span className="inline-flex items-center gap-1.5 text-ink">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-ink" />
+            {messages.catalog.demo}
+          </span>
+          {pattern.example ? <Highlight text={pattern.example.service} query={query} /> : null}
+          {pattern.tags.slice(0, 2).map((tag) => (
+            <span key={tag} className="font-mono">
+              {tag}
+            </span>
+          ))}
+        </p>
       </div>
-      <span className="sr-only">{messages.catalog.demo}</span>
     </Link>
   );
 }

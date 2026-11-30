@@ -57,9 +57,11 @@ describe("catalog page", () => {
     const tabs = within(screen.getByRole("group", { name: "카테고리" }));
     await userEvent.click(tabs.getByRole("button", { name: "장애 유형" }));
     expect(router.state.location.search).toBe("?category=failure-modes");
-    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
-    expect(headings).toContain("과부하와 증폭");
-    expect(headings).not.toContain("재시도");
+    const groups = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    expect(groups).toEqual(["장애 유형"]);
+    const topics = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
+    expect(topics).toContain("과부하와 증폭");
+    expect(topics).not.toContain("재시도");
   });
 
   it("filters cards as the user types and keeps the query in the URL", async () => {
@@ -125,6 +127,7 @@ describe("pattern detail page", () => {
       "In practice",
       "Alternatives",
       "Related",
+      "Code",
     ];
     const headings = screen.getAllByRole("heading", { level: 2 });
     expect(headings.map((heading) => heading.textContent?.replace("#", "").trim())).toEqual(labels);
@@ -136,9 +139,9 @@ describe("pattern detail page", () => {
   });
 
   it("switches between the TypeScript, Go and config examples", async () => {
-    renderAt("/patterns/circuit-breaker");
-    await userEvent.click(screen.getByRole("tab", { name: "코드" }));
-    const fileTabs = within(screen.getByRole("tablist", { name: "예제 파일" }));
+    await renderDetailAt("/patterns/circuit-breaker");
+    const code = screen.getByRole("region", { name: "Code" });
+    const fileTabs = within(within(code).getByRole("tablist", { name: "예제 파일" }));
     expect(fileTabs.getAllByRole("tab").map((tab) => tab.textContent)).toEqual([
       "TypeScript",
       "Go",

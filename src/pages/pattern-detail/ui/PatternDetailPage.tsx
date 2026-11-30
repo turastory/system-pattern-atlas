@@ -30,27 +30,30 @@ export function PatternDetailPage() {
   const section = topic && catalogSectionFor(topic);
 
   return (
-    <div className="mx-auto max-w-page px-4 pt-8 pb-24 sm:px-6">
+    <div className="pb-24">
       <title>
         {locale === "en"
           ? `${pattern.name} | System Pattern Atlas`
           : `${pattern.name} (${pattern.nameKo}) | System Pattern Atlas`}
       </title>
-      <CatalogBreadcrumb
-        parents={[
-          ...(section
-            ? [{ label: groupName(section.id, locale), to: catalogCategoryHref(section.id) }]
-            : []),
-          {
-            label: topic ? topicName(topic, locale) : getCategory(pattern.category).labelKo,
-            to: catalogCategoryHref(pattern.category),
-          },
-        ]}
-        current={patternHeadword(pattern, locale)}
+      <PatternDetail
+        key={pattern.slug}
+        pattern={pattern}
+        breadcrumb={
+          <CatalogBreadcrumb
+            parents={[
+              ...(section
+                ? [{ label: groupName(section.id, locale), to: catalogCategoryHref(section.id) }]
+                : []),
+              {
+                label: topic ? topicName(topic, locale) : getCategory(pattern.category).labelKo,
+                to: catalogCategoryHref(pattern.category),
+              },
+            ]}
+            current={patternHeadword(pattern, locale)}
+          />
+        }
       />
-      <div className="mt-8">
-        <PatternDetail key={pattern.slug} pattern={pattern} />
-      </div>
     </div>
   );
 }

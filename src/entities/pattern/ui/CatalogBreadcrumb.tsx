@@ -26,6 +26,7 @@ export function CatalogBreadcrumb({
         parents={[{ label: messages.sections.all, to: "/" }, ...parents]}
         current={current}
         hideFirstOnSmallScreens
+        currentVisuallyHidden
       />
       {typeof returnSearch === "string" && returnSearch.startsWith("?") && (
         <Link

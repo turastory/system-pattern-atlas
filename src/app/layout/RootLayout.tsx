@@ -90,7 +90,7 @@ export function RootLayout() {
         {messages.site.skipToContent}
       </a>
       <header className="site-header relative z-30 border-b border-rule bg-paper">
-        <div className="mx-auto flex h-14 max-w-page items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 max-w-wide items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-1">
             {detail ? (
               <Link
@@ -175,7 +175,7 @@ export function RootLayout() {
       </main>
       <footer className="border-t border-rule">
         {/* On small screens the floating back-to-top button sits over the right edge. */}
-        <p className="mx-auto max-w-page py-8 pr-18 pl-4 text-caption text-graphite sm:px-6">
+        <p className="mx-auto max-w-wide py-8 pr-18 pl-4 text-caption text-graphite sm:px-6">
           {messages.site.footer.before}
           <a href={ISSUES_URL} className={textLinkClassName}>
             GitHub
