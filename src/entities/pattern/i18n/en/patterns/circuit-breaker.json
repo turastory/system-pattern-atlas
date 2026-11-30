@@ -1,5 +1,5 @@
 {
   "summary": "Stops calling a dependency that keeps failing and fails right away instead.",
-  "description": "When the failure rate of remote calls crosses a threshold, the breaker opens and fails calls at once instead of sending them. The caller's threads and connections aren't tied up waiting on the failing side, and the failing side gets time to recover. After a wait, a few trial calls check for recovery before the circuit closes again.",
+  "description": "When the failure rate of remote calls crosses a threshold, the breaker opens and fails calls at once instead of sending them. The caller's threads and connections aren't tied up waiting, and the failing side gets time to recover. After a wait, a few trial calls check for recovery before the circuit closes.",
   "aliases": ["breaker", "Hystrix", "Resilience4j", "CallNotPermittedException", "trip the circuit"]
 }

@@ -1,5 +1,5 @@
 {
   "summary": "Many clients and several layers retry failed requests at once, multiplying the load on a server that is already failing.",
-  "description": "When a server slows down or fails, clients retry. With many clients, or with several layers of services that each retry, the requests reaching the server multiply at the very moment an incident has cut its capacity. In a three-layer stack where each layer makes 3 attempts, one user request can become up to 27 attempts at the bottom. The extra load can keep the server overloaded even after the original cause is gone.",
+  "description": "When a server slows down or fails, clients retry. With many clients, or several layers that each retry, the requests reaching the server multiply just as an incident has cut its capacity. In a three-layer stack where each layer makes 3 attempts, one user request can become up to 27 attempts at the bottom. The extra load can keep the server overloaded after the original cause is gone.",
   "aliases": ["retry amplification", "retry explosion", "retryThrottling", "retry budget"]
 }
