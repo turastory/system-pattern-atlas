@@ -48,9 +48,9 @@ export const guide: PatternGuide = {
       sourceUrl: "https://chairnerd.seatgeek.com/transactional-outbox-pattern",
     },
     {
-      title: "Zalando Payments",
+      title: "Zalando Payments: 테이블 변경 스트림을 아웃박스로",
       scenario:
-        "DynamoDB에 결제 데이터를 쓰고 Nakadi에 이벤트를 따로 보내던 서비스를, 데이터 변경과 함께 아웃박스 항목을 쓰고 DynamoDB Streams가 트리거하는 AWS Lambda가 발행하는 방식으로 바꿨습니다. 발행이 실패하면 재시도한 뒤 SQS 데드 레터 큐에 넣고, 이벤트 발행 순서는 보장하지 않는다고 밝힙니다.",
+        "DynamoDB에 쓰고 Nakadi에 따로 발행하던 Order Store를, 업무 테이블의 DynamoDB Streams를 아웃박스로 삼는 방식으로 바꿨습니다. 별도 메시지를 쓰지 않고 Lambda가 변경 전후 항목으로 이벤트를 만들어 발행하므로 로그 테일링에 가깝습니다. 실패하면 재시도한 뒤 SQS 데드 레터 큐에 넣고, 발행 순서는 보장하지 않습니다.",
       sourceLabel:
         "Zalando Engineering: Utilizing Amazon DynamoDB and AWS Lambda for Asynchronous Event Publication",
       sourceUrl:

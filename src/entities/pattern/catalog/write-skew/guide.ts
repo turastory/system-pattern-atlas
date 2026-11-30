@@ -4,7 +4,7 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 // DB 동작은 research/verify/write-skew/results.tsv의 실제 실행 결과입니다 (postgres:17.12, mysql:8.4.13).
 export const guide: PatternGuide = {
   origin:
-    "Berenson 등이 1995년 논문 「A Critique of ANSI SQL Isolation Levels」에서 A5B Write Skew라는 이름을 붙였습니다. T1이 x와 y를 읽고, T2가 x와 y를 읽은 뒤 x를 쓰고 커밋하고, 그다음 T1이 y를 쓰면 x와 y 사이의 제약이 깨질 수 있다는 정의입니다. 같은 논문은 스냅샷 격리가 이 현상을 허용한다고 보였습니다. Hermitage 테스트 모음은 같은 현상을 G2-item으로 분류하고, 당직 의사 예시는 Martin Kleppmann의 『Designing Data-Intensive Applications』 7장에서 널리 알려졌습니다.",
+    "Berenson 등이 1995년 논문 「A Critique of ANSI SQL Isolation Levels」에서 A5B Write Skew라는 이름을 붙였습니다. T1이 x와 y를 읽고, T2가 x와 y를 읽은 뒤 x를 쓰고 커밋하고, 그다음 T1이 y를 쓰면 x와 y 사이의 제약이 깨질 수 있다는 정의입니다. 같은 논문은 스냅샷 격리가 이 현상을 허용한다고 보였습니다. Hermitage 테스트 모음은 같은 현상을 키로 고른 행을 읽는 G2-item과 조건으로 고른 행을 읽는 G2로 나눕니다. 당직 의사 예시는 Martin Kleppmann이 『Designing Data-Intensive Applications』에서 쓰기 스큐를 설명할 때 쓴 예시입니다.",
   whenToUse: [
     "여러 행을 읽어 조건을 확인한 뒤 그 결과로 다른 행을 고치거나 새 행을 넣을 때. 예: 당직 의사가 2명 이상이면 한 명이 빠진다, 같은 시간대 예약이 없으면 예약을 넣는다, 잔액 합계가 충분하면 한 계좌에서 뺀다",
     "PostgreSQL이나 MySQL InnoDB를 기본 격리 수준(PostgreSQL READ COMMITTED, InnoDB REPEATABLE READ)으로 쓰면서 이런 확인을 애플리케이션 코드에서 할 때. 두 DB 모두 이 수준에서 일반 SELECT로는 막지 못합니다",
@@ -22,7 +22,7 @@ export const guide: PatternGuide = {
     "MySQL InnoDB SERIALIZABLE은 autocommit이 꺼져 있으면 일반 SELECT를 SELECT ... FOR SHARE로 바꿉니다. 실행 결과 두 트랜잭션이 모두 공유 잠금을 잡은 상태에서 T1의 UPDATE가 T2의 잠금을 기다렸고, T2의 UPDATE에서 교착 상태가 생겨 InnoDB가 T2를 ERROR 1213 (40001) Deadlock found when trying to get lock; try restarting transaction으로 되돌렸습니다. 그 뒤 T1의 UPDATE가 진행됐습니다. 즉 막기는 하지만 교착 상태와 재시도로 막습니다. autocommit이 켜져 있으면 SELECT가 따로 한 트랜잭션이 되어 이 보호가 없습니다.",
     "판단 근거가 되는 행이 이미 있으면 그 행을 SELECT ... FOR UPDATE로 읽어 막을 수 있습니다. 실행 결과 PostgreSQL READ COMMITTED와 InnoDB의 세 수준에서 T2의 FOR UPDATE가 T1의 커밋까지 기다린 뒤 1명만 읽고 빠지지 않았습니다. PostgreSQL REPEATABLE READ와 SERIALIZABLE에서는 기다린 끝에 40001, could not serialize access due to concurrent update가 났으므로 여기서도 재시도가 필요합니다.",
     "판단 근거가 '아직 없는 행'이면(같은 시간대 예약이 없는지 확인하고 넣기) FOR UPDATE는 잠글 행이 없습니다. 팬텀 때문에 생기는 쓰기 스큐입니다. 실행 결과 PostgreSQL READ COMMITTED와 REPEATABLE READ, InnoDB READ COMMITTED에서는 FOR UPDATE를 붙여도 두 예약이 모두 들어갔습니다. InnoDB REPEATABLE READ는 FOR UPDATE가 훑은 인덱스 범위에 next-key 잠금과 갭 잠금을 걸어 다른 세션의 삽입을 막습니다. 같은 방에 다른 시간대 예약이 있는 실행에서는 T2의 FOR UPDATE가 T1의 커밋까지 기다렸습니다. 빈 테이블 실행에서는 두 FOR UPDATE가 모두 갭 잠금을 잡았고, T1의 INSERT가 T2의 잠금을 기다리다 T2의 INSERT에서 교착 상태가 나 T2가 ERROR 1213 (40001)로 되돌려졌습니다. 잠금 범위는 인덱스와 조건에 따라 달라지므로 실제 쿼리로 확인해야 합니다.",
-    "어떤 방법을 고를지: 조건을 제약으로 쓸 수 있으면 제약이 가장 확실합니다. PostgreSQL은 시간대가 겹치는 예약을 EXCLUDE USING GIST 제약으로 막을 수 있습니다. 근거 행이 이미 있고 몇 개 안 되면 FOR UPDATE가 단순하고 재시도가 적습니다. 조건이 여러 테이블에 걸치거나 아직 없는 행에 대한 것이면 PostgreSQL SERIALIZABLE과 재시도가 빠뜨릴 곳이 가장 적습니다. 잠글 행이 없을 때 잠글 대상을 일부러 만드는 방법(예: 방과 시간대마다 행을 미리 만들어 두기)도 있지만 데이터 모델에 동시성 장치가 섞입니다.",
+    "어떤 방법을 고를지: 조건을 제약으로 쓸 수 있으면 제약이 가장 확실합니다. PostgreSQL은 시간대가 겹치는 예약을 EXCLUDE USING GIST 제약으로 막을 수 있습니다(같은 방 조건을 함께 쓰려면 btree_gist 확장이 필요합니다). 근거 행이 이미 있고 몇 개 안 되면 FOR UPDATE가 단순하고 재시도가 적습니다. 조건이 여러 테이블에 걸치거나 아직 없는 행에 대한 것이면 PostgreSQL SERIALIZABLE과 재시도가 빠뜨릴 곳이 가장 적습니다. 잠글 행이 없을 때 잠글 대상을 일부러 만드는 방법(예: 방과 시간대마다 행을 미리 만들어 두기)도 있지만 데이터 모델에 동시성 장치가 섞입니다.",
     "PostgreSQL 문서는 SERIALIZABLE의 보호가 hot standby나 논리 복제본까지는 미치지 않는다고 적습니다. 복제본에서 읽은 값으로 판단해 주 서버에 쓰는 구조라면 REPEATABLE READ와 명시적 잠금을 주 서버에서 써야 합니다.",
   ],
   cases: [

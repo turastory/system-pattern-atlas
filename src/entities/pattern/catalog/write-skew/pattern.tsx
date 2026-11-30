@@ -8,6 +8,7 @@ export const writeSkewPattern: Pattern = {
     "write skew anomaly",
     "A5B",
     "G2-item",
+    "G2",
     "직렬화 이상",
     "serialization anomaly",
     "40001",

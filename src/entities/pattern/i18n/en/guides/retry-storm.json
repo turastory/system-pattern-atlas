@@ -1,9 +1,9 @@
 {
   "whenToUse": [
-    "During an incident, requests reaching the backend grow much faster than user traffic, and the retry graphs climb with them. The Google SRE book notes that in an emergency, retry graphs are easily mistaken for a symptom rather than a compounding cause.",
+    "During an incident, requests reaching the backend grow much faster than user traffic, and the retry graphs climb with them. The Google SRE book notes that in an emergency, retry graphs may be mistaken for a symptom rather than a compounding cause.",
     "Timeouts and overload continue after the trigger is gone, for example after a rollback or after the network comes back.",
     "Several layers on the call path each have their own retry settings: browser code, frontend, backend and database client.",
-    "Many independent clients each send their own requests. Backing off in each client does not reduce the work that reaches the server."
+    "Many independent clients each send their own requests during a long overload. Backing off in each client does not reduce the work that reaches the server."
   ],
   "whenNotToUse": [
     "User traffic alone exceeds capacity even with every retry turned off. That is plain overload, not a retry storm; add capacity or shed load.",
@@ -11,9 +11,9 @@
     "Everyday retries that hide a few transient failures. Slack wrote that for transient failures, prompt retrying is the best approach because it avoids user impact."
   ],
   "tradeoffs": [
-    "Amplification multiplies across layers. If each layer makes maxAttempts attempts and every attempt fails, the backend n layers down receives maxAttempts to the power of n attempts per request. The Google SRE book's example: three layers that each issue 3 retries (4 attempts) turn one user action into 64 attempts (4^3) on the database. The AWS Builders' Library's example: in a five-deep call stack where each layer retries, the load on the database increases 243x.",
-    "Retry at one layer. The Google SRE book recommends retrying only at the layer immediately above the layer that rejects the request, and answering overload with an 'overloaded; don't retry' error. The AWS Builders' Library also gives retrying at a single point in the stack as its best practice.",
-    "Exponential backoff and jitter spread retries out in time; they don't reduce how many there are. Marc Brooker explains that with many clients independently sending work, backing off in each client does not reduce the work sent to the system. Slack's 2022 incident report says its clients used exponential backoff with jitter, yet automated retries still contributed to the load. In the simulation, backoff alone leaves the backend overloaded after the outage.",
+    "Amplification multiplies across layers. If each layer makes maxAttempts attempts and every attempt fails, the backend n layers down receives maxAttempts to the power of n attempts per request. The Google SRE book's example: three layers that each issue 3 retries (4 attempts) turn one user action into 64 attempts (4^3) on the database. The AWS Builders' Library's example: in a five-deep call stack where each layer makes three tries, the load on the database increases 243x (3^5).",
+    "Retry at one layer. The Google SRE book recommends retrying only at the layer immediately above the layer that rejects the request, and answering overload with an 'overloaded; don't retry' error. For low-cost control-plane and data-plane operations, the AWS Builders' Library also gives retrying at a single point in the stack as its best practice.",
+    "Exponential backoff and jitter spread retries out in time; they don't reduce how many there are. Marc Brooker explains that during a long overload, with many clients independently sending work, backing off in each client does not reduce the work sent to the system; backoff does help with short spikes. Slack's 2022 incident report says its clients used exponential backoff with jitter, yet automated retries still contributed to the load. In the simulation, backoff alone leaves the backend overloaded after the outage.",
     "A retry budget caps the share of retries. Google describes a per-request limit of three attempts plus a per-client retry ratio kept below 10%, which cuts growth from just below 3x to about 1.1x. gRPC's retryThrottling does the same with tokens: each failed attempt takes one token, each successful call adds tokenRatio, and no retries are made while the token count is at or below half of maxTokens. Tokens are counted per server name.",
     "Retries can become the feedback loop that keeps a failure going. Bronson et al. (HotOS 2021) call failures whose bad state persists after the trigger is removed metastable failures, and name request retries as one of the most common sustaining mechanisms. Not every retry storm is metastable, though: if the load still fits capacity after amplification, the system recovers when the trigger goes away. Leaving the stuck state takes a strong push, such as cutting load sharply or changing the retry policy.",
     "Abandoned work is still load. If the server keeps processing requests whose clients have already timed out, it stays busy while goodput drops toward zero. Bronson et al. suggest giving retried requests a lower priority or switching to LIFO during overload.",
@@ -65,7 +65,7 @@
     {
       "name": "Client-side Adaptive Throttling",
       "slug": "adaptive-throttling",
-      "reason": "The client compares recent requests with accepted ones and drops requests locally, before they reach the server, as rejections grow."
+      "reason": "The client compares recent requests with accepted ones and drops a computed share of requests locally, before they reach the server, as rejections grow."
     },
     {
       "name": "Retry-After",

@@ -41,8 +41,8 @@
       "sourceUrl": "https://chairnerd.seatgeek.com/transactional-outbox-pattern"
     },
     {
-      "title": "Zalando Payments",
-      "scenario": "A service that wrote payment data to DynamoDB and then sent events to Nakadi itself was changed to write an outbox entry with the data change, with an AWS Lambda triggered by DynamoDB Streams publishing it. Failed publications are retried and then go to an SQS dead-letter queue, and the team states that events aren't guaranteed to be published in order.",
+      "title": "Zalando Payments: the table's change stream as the outbox",
+      "scenario": "Zalando's Order Store moved from writing DynamoDB and publishing to Nakadi separately to using the business table's DynamoDB Stream as the outbox. No separate message is written; a Lambda builds the event from the old and new item images, which makes it closer to log tailing. Failures are retried and then go to an SQS dead-letter queue, and ordering is not guaranteed.",
       "sourceLabel": "Zalando Engineering: Utilizing Amazon DynamoDB and AWS Lambda for Asynchronous Event Publication",
       "sourceUrl": "https://engineering.zalando.com/posts/2022/02/transactional-outbox-with-aws-lambda-and-dynamodb.html"
     }

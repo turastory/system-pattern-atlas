@@ -17,7 +17,7 @@ const (
 	DeadlockDetected = "40P01"
 )
 
-// sqlStater is implemented by pgx (*pgconn.PgError) and lib/pq (*pq.Error, v1.10.6+).
+// sqlStater is implemented by pgx v5 (*pgconn.PgError) and lib/pq (*pq.Error, v1.10.6+).
 type sqlStater interface{ SQLState() string }
 
 // IsRetryable reports whether err carries SQLSTATE 40001 or 40P01.
