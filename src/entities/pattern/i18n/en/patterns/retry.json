@@ -1,0 +1,12 @@
+{
+  "summary": "Gets past a transient failure by sending the same request again.",
+  "description": "When a remote call fails for a transient reason, the caller sends the same request again. It retries only requests that are safe to repeat and only failures worth another try. The number of attempts and the total time including retries both have a cap, and only one layer of the call path retries.",
+  "aliases": [
+    "retry pattern",
+    "maxAttempts",
+    "retry_policy",
+    "retryExceptions",
+    "transient fault",
+    "automatic retry"
+  ]
+}

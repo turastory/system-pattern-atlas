@@ -1,0 +1,71 @@
+{
+  "whenToUse": [
+    "Use it on remote calls whose failures pass quickly. A momentary loss of connectivity, a service that is briefly unavailable, or a timeout from a busy service often succeeds when sent again after a short delay. In the simulation, half of all attempts fail with 503 from 2 s to 5 s, yet with up to 3 attempts most requests still succeed.",
+    "Use it on requests that have the same effect when repeated. RFC 9110 defines PUT, DELETE and safe methods such as GET as idempotent, and says a client SHOULD NOT automatically retry a non-idempotent request. Retry a POST only with an idempotency key or when you know it never reached the server.",
+    "Use it when you can tell failure types apart. Resend only transient errors such as connection failures, timeouts and 503. The AWS SDKs classify errors as transient, throttling or non-retryable. The Google Cloud Storage docs list 408, 429, 5xx, socket timeouts and TCP disconnects as useful to retry."
+  ],
+  "whenNotToUse": [
+    "For a long-lasting fault, retries only spend time. The Azure Architecture Center says retrying a fault that is likely to be long lasting hurts responsiveness and wastes time and resources. When failures keep coming, fail fast with a circuit breaker.",
+    "For failures caused by overload, retries add load. The AWS Builders' Library says that when failures are caused by overload, retries that increase load can make matters significantly worse. Many clients retrying together become a retry storm, so cap the ratio with a retry budget.",
+    "Don't retry validation or permission errors. The same request gets the same answer. The AWS SDKs return errors such as ValidationException and AccessDeniedException immediately, without retrying."
+  ],
+  "tradeoffs": [
+    "Retry at only one layer of the call path. When every layer retries, attempts multiply layer by layer. The AWS Builders' Library calls retrying at a single point in the stack its best practice. The Azure Architecture Center says it might be better for the lower-level task to fail fast and report why, and let the higher-level task handle it with its own policy. RFC 9110 also says a client SHOULD NOT automatically retry a failed automatic retry.",
+    "Check whether the attempt setting counts the first try. Resilience4j maxAttempts (default 3), AWS SDK max_attempts (default 3) and gRPC maxAttempts include the first attempt. Envoy num_retries (default 1) counts retries only. The same 3 means 4 attempts in Envoy.",
+    "Cap the total time, retries included. Each attempt gets a timeout, and the whole call gets a deadline. A gRPC deadline and the Envoy route timeout cover every attempt. Resilience4j's retry properties have no total-time key. In the Spring Boot default aspect order, @TimeLimiter sits inside @Retry, so each attempt gets a fresh time limit, and it works only on asynchronous return types such as CompletableFuture. In the simulation, a call ends when timeout passes even with maxAttempts left.",
+    "Don't retry a call an open circuit breaker rejected. In Resilience4j's Spring Boot default order, Retry wraps CircuitBreaker, so every attempt passes the breaker. A rejection arrives as CallNotPermittedException, so put it in ignoreExceptions. In the simulation, when the service stops for 5 s, it receives 31 attempts with a breaker and 167 without.",
+    "Resilience4j retries every exception by default. With retryExceptions empty, it retries 4xx errors too. List the exceptions to retry in retryExceptions and those never to retry in ignoreExceptions. When an exception matches both, ignoreExceptions wins."
+  ],
+  "cases": [
+    {
+      "title": "AWS SDKs: error classes and retry modes",
+      "scenario": "The AWS SDKs retry only transient and throttling errors. They classify a failed request as transient, throttling or non-retryable. The max_attempts setting includes the initial request and defaults to 3, and standard mode stops retrying when its retry quota (a token bucket) is depleted. This behavior shipped in May 2026 as an opt-in through AWS_NEW_RETRIES_2026=true, and AWS announced it becomes the default in November 2026. The earlier behavior differs in backoff timing, retry quota costs and DynamoDB defaults.",
+      "sourceLabel": "AWS SDKs and Tools Reference Guide: Retry behavior",
+      "sourceUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+    },
+    {
+      "title": "Google Cloud Storage: retries decided by idempotency",
+      "scenario": "Whether a request is retried depends on its idempotency. The client libraries sort requests into idempotent, conditionally idempotent and never idempotent. An object write is retried only with a precondition such as ifGenerationMatch, and creating a Pub/Sub notification is never retried.",
+      "sourceLabel": "Google Cloud Storage docs: Retry strategy",
+      "sourceUrl": "https://docs.cloud.google.com/storage/docs/retry-strategy"
+    },
+    {
+      "title": "gRPC: transparent retries of requests that never reached server logic",
+      "scenario": "The gRPC library resends RPCs that never reached server logic on its own. This covers RPCs that never left the client or never reached the server application logic, regardless of the retry configuration. The server logic never saw it, so it is always safe to retry. These retries don't count toward maxAttempts or retry throttling.",
+      "sourceLabel": "gRFC A6: gRPC Retry Design",
+      "sourceUrl": "https://github.com/grpc/proposal/blob/master/A6-client-retries.md"
+    },
+    {
+      "title": "Stripe API: retries made safe with idempotency keys",
+      "scenario": "A POST with an idempotency key is not performed twice when repeated. With an Idempotency-Key on a request that creates or updates an object, you can safely repeat it after a connection error. In API v1, Stripe saves the status code and body of the first request with a key and returns them to retries with the same key.",
+      "sourceLabel": "Stripe API Reference: Idempotent requests",
+      "sourceUrl": "https://docs.stripe.com/api/idempotent_requests"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Exponential Backoff",
+      "slug": "exponential-backoff",
+      "reason": "For choosing the gap between retries. Instead of a fixed wait, the gap grows by a multiplier after each failure to give the target time to recover."
+    },
+    {
+      "name": "Idempotency Key",
+      "slug": "idempotency-key",
+      "reason": "When a non-idempotent request such as a POST must be retried. A repeat with the same key gets the stored first result."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "When failures keep coming. Once failures pile up, it stops retries too and fails calls at once."
+    },
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "When many clients retry together. A cap on retries as a share of all requests keeps them from becoming a retry storm."
+    },
+    {
+      "name": "Hedged Requests",
+      "reason": "When slow responses, not failures, are the problem. Instead of waiting for a failure, send one more copy of a slow request."
+    }
+  ]
+}

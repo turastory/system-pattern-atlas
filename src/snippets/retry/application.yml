@@ -1,0 +1,36 @@
+# Spring Boot + Resilience4j 2.4: retry and circuit breaker on calls to the inventory service.
+# Default aspect order is Retry ( CircuitBreaker ( ... ( Function ) ) ): every attempt passes
+# the breaker, and a call the open breaker rejects is not retried.
+# Keys are checked against Resilience4j's property classes (application.test.ts).
+resilience4j:
+  retry:
+    instances:
+      inventory:
+        # Attempts including the first call (default 3). 1 turns retries off.
+        maxAttempts: 3
+        # Fixed wait before each retry (default 500ms). To grow it per attempt, see
+        # enableExponentialBackoff on the exponential backoff page.
+        waitDuration: 100ms
+        # Without retryExceptions, Resilience4j retries every exception.
+        retryExceptions:
+          - java.net.ConnectException
+          - java.net.SocketTimeoutException
+          - org.springframework.web.client.HttpServerErrorException
+        # Ignoring wins over retrying. 4xx answers the same way twice; an open breaker
+        # rejects without calling.
+        ignoreExceptions:
+          - org.springframework.web.client.HttpClientErrorException
+          - io.github.resilience4j.circuitbreaker.CallNotPermittedException
+  circuitbreaker:
+    instances:
+      inventory:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 20
+        minimumNumberOfCalls: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        recordExceptions:
+          - java.net.ConnectException
+          - java.net.SocketTimeoutException
+          - org.springframework.web.client.HttpServerErrorException
