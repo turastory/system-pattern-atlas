@@ -104,12 +104,15 @@ node in that state and an `-ink` variant for text on light ground.
 thumbnail, so roles read at thumbnail size (ByteByteGo style). A node in a state swaps its role
 fill for the state's `-soft` fill and outline, so state always wins.
 
-| Token          | Value     | Role                                  |
-| -------------- | --------- | ------------------------------------- |
-| `role-client`  | `#edf3fc` | Clients, callers, user groups         |
-| `role-gate`    | `#f7f0e6` | Breakers, proxies, limiters, gateways |
-| `role-service` | `#eaf6ee` | Services and workers                  |
-| `role-store`   | `#f2eefb` | Databases, queues, brokers, caches    |
+| Token          | Value     | Role                                        |
+| -------------- | --------- | ------------------------------------------- |
+| `role-client`  | `#edf3fc` | Clients, callers, user groups               |
+| `role-gate`    | `#f7f0e6` | Breakers, proxies, limiters, gateways       |
+| `role-service` | `#eaf6ee` | Services                                    |
+| `role-store`   | `#f2eefb` | Databases and other durable stores          |
+| `role-queue`   | `#eefaf8` | Queues, brokers, topics, logs               |
+| `role-cache`   | `#fdfbe8` | Caches                                      |
+| `role-worker`  | `#f3f4f6` | Workers, relays, consumers, background jobs |
 
 ## Typography
 

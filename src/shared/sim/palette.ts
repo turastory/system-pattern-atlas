@@ -68,8 +68,7 @@ export const ROLE_FILL: Record<Role, string> = {
   gate: "var(--color-role-gate, #f7f0e6)",
   service: "var(--color-role-service, #eaf6ee)",
   store: "var(--color-role-store, #f2eefb)",
-  // No token yet: very light teal, yellow and grey from the default palette.
-  queue: "#eefaf8",
-  cache: "#fdfbe8",
-  worker: "#f3f4f6",
+  queue: "var(--color-role-queue, #eefaf8)",
+  cache: "var(--color-role-cache, #fdfbe8)",
+  worker: "var(--color-role-worker, #f3f4f6)",
 };

@@ -63,6 +63,9 @@
   --color-role-gate: #f7f0e6;
   --color-role-service: #eaf6ee;
   --color-role-store: #f2eefb;
+  --color-role-queue: #eefaf8;
+  --color-role-cache: #fdfbe8;
+  --color-role-worker: #f3f4f6;
 
   /* Type scale: size + line height per role. */
   --text-display-lg: 3rem;
