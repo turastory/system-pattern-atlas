@@ -1,5 +1,9 @@
 import { KEYWORDS, type KeywordDef } from "@/entities/pattern/catalog/generated/taxonomy";
-import { RELATIONS, type RelationKind } from "@/entities/pattern/catalog/generated/relations";
+import {
+  RELATIONS,
+  type RelationDef,
+  type RelationKind,
+} from "@/entities/pattern/catalog/generated/relations";
 
 /**
  * How a relation reads from one page. Directed relations read differently from each end:
@@ -50,6 +54,8 @@ const BACKWARD: Record<RelationKind, RelationRole> = {
 export interface RelatedKeyword {
   readonly role: RelationRole;
   readonly keyword: KeywordDef;
+  /** The relation as stored, for looking up its text in other languages. */
+  readonly relation: RelationDef;
   /** Korean one-line reason from research/mapping.tsv. */
   readonly reason: string;
 }
@@ -69,7 +75,7 @@ export function relatedKeywords(slug: string): readonly RelatedKeyword[] {
     const keyword = other ? keywordsBySlug.get(other) : undefined;
     if (!keyword) continue;
     const role = relation.from === slug ? FORWARD[relation.relation] : BACKWARD[relation.relation];
-    related.push({ role, keyword, reason: relation.reason });
+    related.push({ role, keyword, relation, reason: relation.reason });
   }
   return related.toSorted(
     (left, right) => RELATION_ROLES.indexOf(left.role) - RELATION_ROLES.indexOf(right.role),

@@ -20,11 +20,11 @@ jobs:
     # The production environment also admits only main, and CLOUDFLARE_API_TOKEN and
     # CLOUDFLARE_ACCOUNT_ID are secrets of that environment, not of the repository, so they
     # stay out of reach even if a pull request edits this file.
-    if: github.repository == 'ydj515/ui-pattern-atlas' && github.ref == 'refs/heads/main'
+    if: github.repository == 'turastory/system-pattern-atlas' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://ui-pattern-atlas.pages.dev/
+      url: https://system-pattern-atlas.pages.dev/
     env:
       # Fail instead of resolving tools missing from mise.lock.
       MISE_LOCKED: 1
@@ -49,4 +49,4 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.168.0 pages deploy dist --project-name=ui-pattern-atlas --branch=main
+        run: npx --yes wrangler@4.168.0 pages deploy dist --project-name=system-pattern-atlas --branch=main

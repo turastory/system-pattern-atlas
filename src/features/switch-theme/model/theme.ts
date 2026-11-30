@@ -3,7 +3,7 @@ export type ThemePreference = (typeof THEME_PREFERENCES)[number];
 export type ResolvedTheme = "light" | "dark";
 
 /** Also read by the inline script in index.html that applies the theme before first paint. */
-export const THEME_STORAGE_KEY = "ui-pattern-atlas:theme";
+export const THEME_STORAGE_KEY = "system-pattern-atlas:theme";
 export const DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 
 function isThemePreference(value: unknown): value is ThemePreference {

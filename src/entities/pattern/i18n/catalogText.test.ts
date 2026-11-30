@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { PATTERNS } from "@/entities/pattern/catalog";
+import { RELATIONS } from "@/entities/pattern/catalog/generated/relations";
 import { KEYWORDS } from "@/entities/pattern/catalog/generated/taxonomy";
 import { ROADMAP_TOPICS } from "@/entities/pattern/catalog/roadmap";
 import {
@@ -37,6 +38,11 @@ describe("English catalog text", () => {
     expect(Object.keys(CATALOG_TEXT_EN.keywords).toSorted()).toEqual(
       KEYWORDS.map((keyword) => keyword.slug).toSorted(),
     );
+    expect(Object.keys(CATALOG_TEXT_EN.relations).toSorted()).toEqual(
+      RELATIONS.map(
+        (relation) => `${relation.from}|${relation.relation}|${relation.to}`,
+      ).toSorted(),
+    );
   });
 
   it("has no Korean and no empty text", () => {
@@ -44,6 +50,7 @@ describe("English catalog text", () => {
       ...Object.values(CATALOG_TEXT_EN.patterns).flatMap(strings),
       ...Object.values(CATALOG_TEXT_EN.topics).flatMap(strings),
       ...Object.values(CATALOG_TEXT_EN.keywords),
+      ...Object.values(CATALOG_TEXT_EN.relations),
     ];
     expect(values.filter((value) => HANGUL.test(value))).toEqual([]);
     expect(values.filter((value) => value.trim() === "")).toEqual([]);

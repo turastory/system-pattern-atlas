@@ -4,7 +4,7 @@ Thanks for helping grow the atlas. Bug reports, new patterns, better guidance an
 translation fixes are all welcome.
 
 - **Found a bug or a missing pattern?** Open an issue with the
-  [bug report or pattern request form](https://github.com/ydj515/ui-pattern-atlas/issues/new/choose).
+  [bug report or pattern request form](https://github.com/turastory/system-pattern-atlas/issues/new/choose).
 - **Want to add a pattern?** Open a pattern request first, so we can agree on the name and the
   demo scenario before you build it.
 - **Small fixes** (typos, wording, a broken style) can go straight to a pull request.
@@ -135,5 +135,5 @@ a pattern's Korean summary, description or guide, update its English text as wel
 ## Deployment
 
 Merged changes deploy automatically: [`deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml)
-publishes `main` to <https://ui-pattern-atlas.pages.dev/>, so a pull request needs no deploy
+publishes `main` to <https://system-pattern-atlas.pages.dev/>, so a pull request needs no deploy
 step. To check a production build locally, run `mise run preview`.

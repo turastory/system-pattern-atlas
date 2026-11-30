@@ -11,7 +11,7 @@ import {
   type PatternGuide,
 } from "@/entities/pattern/model/pattern";
 
-import { keywordSummary, localizePattern } from "@/entities/pattern/i18n/catalogText";
+import { localizePattern, relationReason } from "@/entities/pattern/i18n/catalogText";
 import { relatedKeywords, RELATION_ROLES } from "@/entities/pattern/model/relations";
 import { CopyPageButton } from "@/features/copy-page/ui/CopyPageButton";
 import { DemoPanel } from "@/widgets/pattern-detail/ui/DemoPanel";
@@ -141,7 +141,7 @@ function RelatedList({ slug }: { readonly slug: string }) {
             <dt className="text-caption text-graphite">{messages.relations[role]}</dt>
             <dd className="mt-2">
               <ul className="divide-y divide-rule border-y border-rule">
-                {items.map(({ keyword, reason }) => {
+                {items.map(({ keyword, relation, reason }) => {
                   const target = findPatternBySlug(keyword.slug);
                   const name = locale === "en" ? keyword.name : keyword.nameKo;
                   return (
@@ -164,9 +164,7 @@ function RelatedList({ slug }: { readonly slug: string }) {
                         )}
                       </span>
                       <span className="text-graphite">
-                        {locale === "en"
-                          ? keywordSummary(keyword.slug, keyword.summary, locale)
-                          : reason}
+                        {relationReason(relation, reason, locale)}
                       </span>
                     </li>
                   );

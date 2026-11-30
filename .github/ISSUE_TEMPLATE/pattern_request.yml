@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Suggest a pattern or comparison guide to add to UI Pattern Atlas (you may write in English or Korean).
-        Check the [topic index](https://ui-pattern-atlas.pages.dev/roadmap) first to see what is already planned or completed.
+        Suggest a pattern, failure mode or concept to add to System Pattern Atlas (you may write in English or Korean).
+        Check the [topic index](https://system-pattern-atlas.pages.dev/roadmap) first to see what is already planned or completed.
 
   - type: dropdown
     id: category

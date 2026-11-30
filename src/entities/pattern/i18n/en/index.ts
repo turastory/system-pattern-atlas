@@ -2,6 +2,7 @@ import type { CatalogText, PatternText } from "@/entities/pattern/i18n/catalogTe
 import type { PatternGuide } from "@/entities/pattern/model/pattern";
 
 import keywords from "@/entities/pattern/i18n/en/keywords.json";
+import relations from "@/entities/pattern/i18n/en/relations.json";
 import topics from "@/entities/pattern/i18n/en/topics.json";
 
 const guideFiles = import.meta.glob<PatternGuide>("./guides/*.json", { import: "default" });
@@ -26,4 +27,4 @@ const patterns = Object.fromEntries(
 );
 
 /** English catalog text, loaded as its own chunk by `loadCatalogText("en")`. */
-export const CATALOG_TEXT_EN: CatalogText = { patterns, topics, keywords, guides };
+export const CATALOG_TEXT_EN: CatalogText = { patterns, topics, keywords, relations, guides };

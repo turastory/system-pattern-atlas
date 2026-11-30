@@ -51,7 +51,7 @@
         var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
         var preference = "system";
         try {
-          preference = localStorage.getItem("ui-pattern-atlas:theme") || "system";
+          preference = localStorage.getItem("system-pattern-atlas:theme") || "system";
         } catch (error) {}
         var dark = preference === "dark" || (preference !== "light" && prefersDark);
         document.documentElement.dataset.theme = dark ? "dark" : "light";

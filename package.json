@@ -1,9 +1,9 @@
 {
-  "name": "ui-pattern-atlas",
+  "name": "system-pattern-atlas",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Discover, explore, and implement modern UI patterns.",
+  "description": "A bilingual dictionary of development and infrastructure patterns with controllable simulations.",
   "license": "MIT",
   "packageManager": "pnpm@11.28.12",
   "engines": {

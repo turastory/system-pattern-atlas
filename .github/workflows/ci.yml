@@ -35,3 +35,15 @@ jobs:
 
       - name: Verify
         run: mise run verify
+
+      - name: Set up Go for the examples
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: src/snippets/go.mod
+
+      - name: Check the Go examples
+        working-directory: src/snippets
+        run: |
+          test -z "$(gofmt -l .)"
+          go vet ./...
+          go test ./...

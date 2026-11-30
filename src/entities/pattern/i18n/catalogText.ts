@@ -31,6 +31,8 @@ export interface CatalogText {
   readonly topics: Readonly<Record<string, TopicText>>;
   /** One-line definitions of every collected keyword, keyed by slug (roadmap and links). */
   readonly keywords: Readonly<Record<string, string>>;
+  /** Why two keywords are related, keyed by `from|relation|to` from research/mapping.tsv. */
+  readonly relations: Readonly<Record<string, string>>;
   /** Detail guidance loaders, keyed by pattern slug; each guide is its own chunk. */
   readonly guides: Readonly<Record<string, GuideLoader>>;
 }
@@ -114,6 +116,16 @@ export function groupName(id: string, locale: Locale): string {
   const group = PATTERN_GROUPS.find((candidate) => candidate.id === id);
   if (!group) return id;
   return locale === "en" ? group.label : group.labelKo;
+}
+
+/** Why two keywords are related, in the page language, falling back to Korean. */
+export function relationReason(
+  relation: { readonly from: string; readonly relation: string; readonly to: string },
+  reasonKo: string,
+  locale: Locale,
+): string {
+  const key = `${relation.from}|${relation.relation}|${relation.to}`;
+  return catalogText(locale)?.relations[key] || reasonKo;
 }
 
 /** A keyword's one-line definition in the page language, falling back to Korean. */
