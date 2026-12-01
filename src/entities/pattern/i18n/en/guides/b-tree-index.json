@@ -1,0 +1,62 @@
+{
+  "origin": "R. Bayer and E. McCreight, then at Boeing Scientific Research Labs, proposed it in 1972 as an index for external storage and called it a B-tree. In \"The Ubiquitous B-Tree\" (1979), Comer notes that the authors never explained what the B stands for. The same survey describes the B+-tree variant, which keeps all keys in the leaves and links the leaves left to right. A find takes log_d n accesses from root to leaf, and the next key at most one more. PostgreSQL btree has this structure, with leaf pages pointing to table rows and internal pages to the next level, and follows Lehman and Yao's concurrent algorithm, with a high key and links to both siblings on every page. InnoDB indexes are B-trees too, except spatial indexes.",
+  "whenToUse": [
+    "Queries look up the same columns by equality or range, often. A lookup reads one page per level of the tree. In this run (PostgreSQL 17.12, MySQL 8.4.13) the primary key index of a 1,000,000-row PostgreSQL table had 3 levels, 2,733 leaf pages and 11 internal pages. Without an index, customer_id = 4242 made PostgreSQL read all 13,334 pages and discard 999,900 rows, and InnoDB read all 1,000,000 rows (Handler_read_rnd_next 1,000,001). With one, PostgreSQL read 4 index pages and 100 heap pages, and InnoDB read 100 index entries.",
+    "Queries read the first few rows in sorted order. Among PostgreSQL index types only B-tree produces sorted output, and with an index matching the ORDER BY, LIMIT n returns the first n rows without scanning the rest. In this run a customer's latest 10 orders took an Index Scan Backward over 13 pages with no sort step on PostgreSQL, and InnoDB read the index in reverse. Sorting by amount, which had no index, made both databases read and sort the whole table.",
+    "One index serves conditions on several columns. A composite index is sorted by its first column first, so equality on the leading column plus a range on the next narrow the part to read. In this run customer_id = 4242 AND created_at >= ... on (customer_id, created_at) found 57 rows in 3 index pages. When every column the query needs is in the index, the table isn't read: PostgreSQL answered with an Index Only Scan (Heap Fetches: 0, 5 pages) and InnoDB with a Covering index lookup."
+  ],
+  "whenNotToUse": [
+    "The condition skips the leading column of the index. Without it, a B-tree can't bound the part to read. In this run, with (customer_id, created_at) in place, a SELECT * on a created_at range alone made PostgreSQL 17 read all 13,334 pages in a sequential scan and InnoDB read all 1,000,000 rows in a table scan. Since 8.0.13 MySQL can use a skip scan, one range scan per value of the first index column, when the query references only index columns and meets the other conditions. In this run a query reading only index columns on a table with 10,000 customers used a Covering index skip scan with Handler_read_key at 20,001. PostgreSQL added btree skip scans in 18. If such conditions are common, add an index that leads with that column.",
+    "The condition can't be answered from sort order. A PostgreSQL B-tree serves <, <=, =, >=, > and combinations such as BETWEEN and IN, plus IS NULL and LIKE 'foo%' anchored at the start. It can't serve LIKE '%bar'. On PostgreSQL, array containment (@>) uses GIN and two-dimensional geometric queries use GiST; InnoDB spatial indexes are R-trees.",
+    "A table that is written far more than read gets more indexes. Every insert has to add an entry to every index. In this run, adding three secondary indexes took inserting 200,000 rows from 40.5 MB to 87.0 MB of WAL on PostgreSQL and from 26.7 MB to 46.4 MB of redo on InnoDB. The time of this single run also went up, from 165 ms to 644 ms on PostgreSQL and from 342 ms to 2,251 ms on InnoDB, but timings vary from run to run."
+  ],
+  "tradeoffs": [
+    "The two databases point from index to row differently. A PostgreSQL index points to a heap location; an InnoDB secondary index points to the primary key. An InnoDB table is its primary key B-tree (the clustered index), so a row found through a secondary index is looked up again by primary key. A long primary key makes every secondary index larger. A PostgreSQL index entry points straight at a heap page, but rows spread over the table cost one page each. In this run one customer's 100 rows read 100 heap pages, while 100 consecutive ids read 8 pages, index and heap together.",
+    "PostgreSQL adds an entry to every index on every non-HOT update. Changing one indexed column creates new tuples in each and every index on the table; the only exception is a HOT update, which changes no indexed column and fits on the same page. B-tree removes the resulting versions with bottom-up deletion to put off page splits. InnoDB touches only the secondary indexes whose columns changed.",
+    "Keys arriving in random order leave pages less full. When a new largest key splits the rightmost leaf, PostgreSQL fills the old page to fillfactor (90 by default); other splits leave about the same free space on each side. The InnoDB docs say clustered index pages end up about 15/16 full with sequential inserts and 1/2 to 15/16 full with random ones. In this run, inserting the same 200,000 bigint keys in random order grew the PostgreSQL leaves from 547 pages (90% density) to 651 (75.67%), and the InnoDB primary key leaves from 1,191 to 1,692 pages.",
+    "Covering reads still go to the table, depending on MVCC state. A PostgreSQL Index Only Scan skips the heap only for pages marked all-visible in the visibility map, so with VACUUM behind it does no better than a plain index scan. InnoDB doesn't use the covering index when the secondary index record is delete-marked or a newer transaction changed its page, and reads the clustered index instead."
+  ],
+  "cases": [
+    {
+      "title": "Uber: from PostgreSQL to MySQL (2016)",
+      "scenario": "How indexes point to rows was one reason for the move. PostgreSQL indexes hold the physical location (ctid) of a tuple, so when an update moved it every index had to change, which the post calls enormously inefficient for tables with many secondary indexes. InnoDB secondary indexes hold the primary key, so only the indexes on changed columns are touched. In exchange, a secondary key lookup searches two indexes on InnoDB and one on PostgreSQL, which the post calls a slight disadvantage for InnoDB.",
+      "sourceLabel": "Uber Engineering: Why Uber Engineering Switched from Postgres to MySQL",
+      "sourceUrl": "https://www.uber.com/blog/postgres-to-mysql-migration/"
+    },
+    {
+      "title": "Shopify: pagination with relative cursors (2019)",
+      "scenario": "Reading on from the last id seen made deep pages fast. OFFSET reads and discards every earlier row, so a query that took 2,221.60 ms at offset 100,000 took 5.24 ms with the last id. Sorting by title instead of id needs an index on title and id; without one, the post warns, it could be slower than page numbers.",
+      "sourceLabel": "Shopify Engineering: Pagination with Relative Cursors",
+      "sourceUrl": "https://shopify.engineering/pagination-relative-cursors"
+    },
+    {
+      "title": "Percona: random UUID primary keys (2019)",
+      "scenario": "Random UUID primary keys spread inserts over every leaf page of the InnoDB tree. Out-of-order inserts cause page splits and a low fill factor, and the post explains that inserts rapidly become I/O-bound once the table outgrows the buffer pool, and benchmarks insert rates for several storage formats and alternatives. The post also points out that every secondary index copies the primary key, and recommends binary(16) storage, values with a time-ordered prefix, or mapping UUIDs to integer keys.",
+      "sourceLabel": "Percona Blog: UUIDs are Popular, but Bad for Performance",
+      "sourceUrl": "https://www.percona.com/blog/uuids-are-popular-but-bad-for-performance-lets-discuss/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Keyset Pagination",
+      "reason": "Finds the position after the last key seen straight from the index and reads on. It needs a B-tree index on the sort key. It doesn't read and discard earlier rows the way OFFSET does."
+    },
+    {
+      "name": "Composite Index Column Order",
+      "reason": "A later column alone can't narrow the scan without a condition on the columns before it. Put equality columns first, then range and sort columns."
+    },
+    {
+      "name": "Covering Index",
+      "reason": "Puts every column a query needs into the index so the table isn't read. PostgreSQL can add non-key columns with INCLUDE."
+    },
+    {
+      "name": "Clustered Index",
+      "reason": "InnoDB keeps whole rows in the leaves of the primary key B-tree. PostgreSQL CLUSTER rewrites a table in index order once, and later changes don't keep that order."
+    },
+    {
+      "name": "Gap Lock",
+      "slug": "gap-lock",
+      "reason": "InnoDB normally locks the index records it scans and the gaps before them. Locking reads, UPDATE and DELETE do this. With no suitable index, a full table scan locks every row and blocks other users' inserts."
+    }
+  ]
+}

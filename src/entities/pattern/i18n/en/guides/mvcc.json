@@ -1,0 +1,61 @@
+{
+  "origin": "Bernstein, Hadzilacos and Goodman covered multiversion concurrency control in chapter 5 of their 1987 book \"Concurrency Control and Recovery in Database Systems\". Each Write produces a new version of a data item, and a Read that arrives too late reads an old version instead of being rejected. The same chapter names the costs: storage for the versions, and purging them in step with the active transactions. The book's bibliographic notes say multiversion timestamp ordering was introduced in Reed's work of 1978, 1979 and 1983.",
+  "whenToUse": [
+    "Long reads and writes run on the same tables at the same time. The PostgreSQL docs say that under MVCC reading never blocks writing and writing never blocks reading. An InnoDB consistent read sets no locks either, so other sessions are free to modify the tables meanwhile. Which point in time a read sees is covered in Snapshot Isolation and Transaction Isolation Levels.",
+    "A busy table grows faster than cleanup keeps up. Finding the cause means knowing where old versions pile up and what removes them. On PostgreSQL, look at pg_stat_user_tables.n_dead_tup and the \"dead but not yet removable\" count in VACUUM VERBOSE; on InnoDB, at the History list length.",
+    "You are choosing a database engine or designing a table that is updated often. PostgreSQL writes a whole new version of the row on every update and, unless the update is HOT, a new entry in every index. InnoDB changes the row in place in the clustered index and keeps the earlier values in the undo log."
+  ],
+  "whenNotToUse": [
+    "It doesn't stop two writes to the same row. Versions serve reads; both databases order writes to the same row with row locks. Under PostgreSQL READ COMMITTED, an UPDATE waits for the first updater to finish and then applies to the new version. Prevent lost updates in read-modify-write code with pessimistic or optimistic locking.",
+    "A job keeps a transaction open for minutes or hours. Neither VACUUM nor purge can remove a version an open snapshot may still see. The MySQL docs recommend committing regularly, even for transactions that only issue consistent reads, and name mysqldump --single-transaction and a SELECT left without COMMIT as examples. Split batches into small transactions, and find the sessions holding versions with pg_stat_activity.backend_xmin and information_schema.INNODB_TRX.",
+    "A counter row is updated very often. Every update adds a version. On PostgreSQL, until cleanup, even a new transaction's read of that row has to step over them. In this run on PostgreSQL 17.12, after 10,000 updates of one row with a snapshot open, looking the row up by primary key read 46 buffers. It read 2 before the updates and after VACUUM, and a new and an old transaction both read the same 46."
+  ],
+  "tradeoffs": [
+    "PostgreSQL keeps versions inside the table. In this run on PostgreSQL 17.12, three updates of one row left four tuples on the same page, and the t_xmax of the first three was the id of the transaction that wrote the next version (pageinspect). The open REPEATABLE READ transaction read the first version (10) and a new transaction read the last (13). While it stayed open, VACUUM VERBOSE reported \"3 are dead but not yet removable\"; after its commit, VACUUM removed the three tuples.",
+    "Plain VACUUM makes space reusable but usually doesn't shrink the table. It returns space to the operating system only when pages at the end of the table become entirely free and an exclusive lock is easy to get. In this run on PostgreSQL 17.12, updating every row of a 10,000-row table (173 pages) four times with a snapshot open grew it to 863 pages. After the commit, VACUUM removed 40,000 tuples but the table stayed at 863 pages, and a sequential scan still read 863 pages. Four more full updates didn't grow it, and only VACUUM FULL, which rewrites the table, brought it back to 173 pages. VACUUM FULL takes an ACCESS EXCLUSIVE lock on the table. A control run with no open snapshot and a VACUUM after every round ended at 345 pages.",
+    "In InnoDB, old reads pay. Rows change in place, so in this run on MySQL 8.4.13 neither the table file nor the undo tablespaces grew. After 10,000 updates of one row with a snapshot open, the History list length went from 24 to 10,003. Reading that row took the old transaction, which had to walk back through the undo log, several times as long as a new one. The medians of 7 reads in this run were 4.97 ms and 0.73 ms; timings vary from run to run. After the commit the History list length read 1,604 one second later, but in the other scenarios, with only three or four update transactions, it did not shrink within 10 seconds. The MySQL docs say only that purge runs on a periodic schedule and give no rule for when the list shrinks.",
+    "Autovacuum waits until dead tuples cross a threshold. The threshold is autovacuum_vacuum_threshold + autovacuum_vacuum_scale_factor * reltuples, with defaults of 50 and 0.2. A 100-million-row table collects about 20 million dead tuples before it starts, so lower the scale factor per table for large tables. Above the threshold, it still can't remove versions an open snapshot may see.",
+    "PostgreSQL also relies on VACUUM to keep transaction ids from running out. Transaction ids are 32 bits, so every table must be vacuumed at least once every two billion transactions to mark old rows frozen. Even with autovacuum off, this VACUUM runs according to autovacuum_freeze_max_age (200 million by default)."
+  ],
+  "cases": [
+    {
+      "title": "Uber: from PostgreSQL to MySQL (2016)",
+      "scenario": "Inefficient writes on PostgreSQL were one of the reasons for moving to MySQL. PostgreSQL writes each update as a tuple at a new location (ctid), and when a tuple location changes, all indexes must be updated. Uber wrote that on tables with many secondary indexes this causes enormous inefficiencies. InnoDB updates the row in place, copies the old row into the rollback segment, and its secondary indexes point to the primary key, so only the indexes on changed columns are touched. In return, a secondary key lookup searches two indexes, which Uber called a slight disadvantage for InnoDB. The post does not discuss HOT updates.",
+      "sourceLabel": "Uber Engineering: Why Uber Engineering Switched from Postgres to MySQL",
+      "sourceUrl": "https://www.uber.com/blog/postgres-to-mysql-migration/"
+    },
+    {
+      "title": "Sentry: transaction ID wraparound outage (2015)",
+      "scenario": "PostgreSQL reached the transaction id limit and stopped accepting writes. Sentry wrote that it had run with too high an autovacuum_freeze_max_age and far too much delay in vacuuming. It was down for most of the US working day, and when one of the autovacuums it waited for failed or didn't work correctly, it recovered by truncating a large, non-critical table. It then configured autovacuum more aggressively, including autovacuum_naptime = 15s and 6 workers.",
+      "sourceLabel": "Sentry Blog: Transaction ID Wraparound in Postgres",
+      "sourceUrl": "https://blog.sentry.io/transaction-id-wraparound-in-postgres/"
+    },
+    {
+      "title": "Amazon Aurora MySQL: history list length insight (documentation example)",
+      "scenario": "Aurora warns when the History list length grows significantly. A long list slows queries and shutdowns. Long-running transactions, read or write, and a heavy write load are the listed causes. AWS recommends finding and ending long transactions through information_schema.innodb_trx, checking read replicas too, and not starting operations that shut the database down, such as major version upgrades, until the list shrinks.",
+      "sourceLabel": "Amazon Aurora User Guide: The InnoDB history list length increased significantly",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/proactive-insights.history-list.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Two-Phase Locking",
+      "reason": "Enforces order with locks instead of old versions. Reads take locks too, so readers and writers wait for each other. InnoDB combines both: MVCC for plain SELECT, locks for UPDATE and locking reads."
+    },
+    {
+      "name": "Snapshot Isolation",
+      "slug": "snapshot-isolation",
+      "reason": "An isolation level built on MVCC. A transaction reads the versions as of its start, and when two transactions update the same row, only the first to commit succeeds (first-committer-wins)."
+    },
+    {
+      "name": "Transaction Isolation Levels",
+      "slug": "isolation-levels",
+      "reason": "Both databases implement most isolation levels with MVCC snapshots. READ COMMITTED takes a snapshot per statement, REPEATABLE READ at the transaction's first read."
+    },
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "Stops read-modify-write conflicts with FOR UPDATE locks. MVCC doesn't stop them. An InnoDB locking read reads the latest committed row, not the snapshot."
+    }
+  ]
+}

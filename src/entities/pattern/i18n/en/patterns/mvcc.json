@@ -1,0 +1,19 @@
+{
+  "summary": "Keep earlier versions of a row so that reads never wait for writes.",
+  "description": "Every write creates a new version of the row, and a read returns the version its snapshot can see. Readers and writers don't wait for each other, but something has to remove versions nobody can see any more. PostgreSQL keeps every version in the table and VACUUM removes the dead ones. MySQL InnoDB updates the row in place, keeps the earlier version in the undo log, and purge discards it. Updates during a long-running transaction make a PostgreSQL table grow, and makes the InnoDB history list length grow and old reads slow down.",
+  "aliases": [
+    "multi-version concurrency control",
+    "multiversion concurrency control",
+    "row version",
+    "xmin",
+    "xmax",
+    "dead tuple",
+    "VACUUM",
+    "autovacuum",
+    "table bloat",
+    "undo log",
+    "read view",
+    "purge",
+    "history list length"
+  ]
+}

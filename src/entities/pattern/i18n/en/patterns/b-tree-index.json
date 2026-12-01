@@ -1,0 +1,18 @@
+{
+  "summary": "Keep keys sorted in a balanced tree so equality and range lookups take logarithmic time.",
+  "description": "A balanced tree that keeps keys sorted in leaf pages, with upper pages that only route a search to the right leaf. A lookup reads one page per level, and ranges and ORDER BY read along neighbouring leaves. A composite index is sorted by its first column first, so it narrows the scan only when the leading columns are constrained. A PostgreSQL index points to row locations in the table (heap); in MySQL InnoDB the table itself is the primary key B-tree and secondary indexes point to the primary key. Every index adds to the cost of writes.",
+  "aliases": [
+    "B+Tree",
+    "B+-tree",
+    "btree",
+    "B-tree",
+    "index scan",
+    "Index Only Scan",
+    "composite index",
+    "leftmost prefix",
+    "skip scan",
+    "page split",
+    "fillfactor",
+    "secondary index"
+  ]
+}
