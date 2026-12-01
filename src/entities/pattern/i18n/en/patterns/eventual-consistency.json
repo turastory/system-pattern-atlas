@@ -1,0 +1,14 @@
+{
+  "summary": "Once new writes stop, all replicas end up with the same value, but until then a read can return an old one.",
+  "description": "In a store whose replicas receive writes asynchronously, eventual consistency guarantees that if no new updates are made, eventually all reads return the last written value. It does not say what a read returns before then, so a reader can get an old value, a value older than one it already saw, or a result without its own write. Apache Cassandra lets each request choose how many replicas to wait for (the consistency level), and Amazon DynamoDB lets each read set ConsistentRead. The entry contrasts it with linearizability, where every read sees the last completed write.",
+  "aliases": [
+    "eventually consistent",
+    "eventually consistent read",
+    "tunable consistency",
+    "consistency level",
+    "R + W > N",
+    "ConsistentRead",
+    "linearizability",
+    "strong consistency"
+  ]
+}

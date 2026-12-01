@@ -1,0 +1,72 @@
+{
+  "origin": "The definition most people use is the one Werner Vogels set out in \"Eventually Consistent\" (ACM Queue, October 2008; reprinted in Communications of the ACM, January 2009): if no new updates are made to the object, eventually all accesses will return the last updated value. The period between the update and the moment when every observer is guaranteed to see it is the inconsistency window. Bailis and Ghodsi (ACM Queue, 2013) point out that this is purely a liveness property: something good eventually happens, and nothing is ruled out in the meantime.",
+  "whenToUse": [
+    "Use it for reads that may show an old value for a while. Bailis and Ghodsi note that users are unlikely to notice or care if a status update takes seconds to reach followers. The Azure Cosmos DB docs give counts of retweets and likes and non-threaded comments as values that need no ordering guarantee.",
+    "Choose it when latency and availability matter more than freshness. A server that can safely answer while partitioned from the others can also answer without waiting for them when it is not. In the LinkedIn stores Bailis and Ghodsi measured, the eventually consistent configurations were 16.5 percent faster than their strongly consistent counterparts at the 99.9th percentile, and 59.5 percent faster on SSDs.",
+    "Products let each read pick its strength. DynamoDB reads are eventually consistent by default; with ConsistentRead set to true the read reflects the updates from all prior successful writes. Cassandra takes a consistency level per request, such as ONE, QUORUM or ALL, which sets how many replicas must respond.",
+    "Measure how eventual it is before deciding. Probabilistically Bounded Staleness (PBS), from Bailis and colleagues, gives figures such as \"100 milliseconds after a write completes, 99.9 percent of reads will return the most recent version\". LinkedIn's stores returned consistent data 99.9 percent of the time within 13.6 ms, and Yammer's 99.9 percent inconsistency window was 202 ms. Cosmos DB shows a PBS metric in the Azure portal."
+  ],
+  "whenNotToUse": [
+    "It does not fit writes that decide on a value just read. Bailis and Ghodsi note that a highly available, weakly consistent system cannot maintain uniqueness requirements such as \"create bank account with ID 50 if the account does not exist\", and with arbitrary reads and writes not even constraints such as \"the bank account balance should be non-negative\". In Cassandra, use a lightweight transaction (an IF condition, run with Paxos) and do not mix it with normal writes on the same data.",
+    "Don't use it as is for screens that must show what the user just wrote. If the read right after the write acknowledgement goes to a replica that has not received the write yet, the user does not see their own write. In this simulation, writing and reading at ONE, the writer reads v0 from r3 100 ms after its acknowledgement. Raising the write to QUORUM while reading at ONE gives the same result.",
+    "If every read must see the last completed write, you need linearizability. Herlihy and Wing (1990) define it as each operation appearing to take effect instantaneously at some point between its invocation and its response. Jepsen stresses the real-time constraint: if operation A completes before B begins, B must take effect after A; under a network partition, some or all nodes cannot make progress. A linearizable store is also eventually consistent, but not the other way round."
+  ],
+  "tradeoffs": [
+    "Eventual consistency promises convergence, not the values before it. Until replicas converge, a reader can get a stale value, a value older than one it already saw (a monotonic reads violation), or a result without its own write (a read your writes violation). In this simulation, with a 600 ms replication delay and ONE/ONE, 9 of 26 reads are older than the newest acknowledged write and 2 go backwards.",
+    "The consistency level changes what clients see, not how fast replication messages travel. Cassandra always sends writes to all replicas regardless of consistency level; the level only sets how many responses the coordinator waits for. Waiting for more raises latency: in this simulation the first write is acknowledged after 300 ms at ONE and 900 ms at QUORUM. Strong reads also cost more; DynamoDB charges half a read unit for an eventually consistent read.",
+    "R + W > N guarantees overlap, not linearizability. The Cassandra docs explain that QUORUM writes and QUORUM reads always share a replica, so the read sees the acknowledged write. While a write is still in progress, another problem remains. With read_repair set to NONE, Cassandra does not provide monotonic quorum reads: a write that fails to reach a quorum may be visible in one read and then disappear in a subsequent read. In this simulation, with a 1200 ms delay, QUORUM/QUORUM and read_repair NONE, no read is stale but 4 go backwards. BLOCKING, the default, makes the read wait for its repair writes and prevents this; the read_repair table option was added in Cassandra 4.0.",
+    "Concurrent writes lose one side silently by timestamp. Cassandra resolves conflicts with last write wins on write timestamps; without USING TIMESTAMP the coordinator uses its current time in microseconds. S3 also lets the request with the latest timestamp win when two PUTs to one key are concurrent, and does not support object locking. Use a CRDT when values must merge, or a conditional write when order matters.",
+    "Session guarantees only fix what one client sees. Vogels lists read-your-writes, session and monotonic read consistency as variations of eventual consistency. Jepsen notes that read your writes is sticky available: it holds only so long as clients never change which server they talk to. Cosmos DB's session level enforces it with a session token, and a client without a token reads as under eventual consistency.",
+    "The Cassandra Java driver's default consistency level is LOCAL_ONE. In the 4.19 driver's reference.conf, basic.request.consistency defaults to LOCAL_ONE. A misspelled key falls back to that default without an error, as research/verify/eventual-consistency shows. LOCAL_QUORUM only guarantees the latest write within the local datacenter."
+  ],
+  "cases": [
+    {
+      "title": "Amazon DynamoDB: ConsistentRead",
+      "scenario": "Each read chooses between eventual and strong consistency. GetItem, Query and Scan are eventually consistent by default, and repeating the read after a short time should return the more recent item. With ConsistentRead set to true, the read reflects all prior successful writes, but only on tables and local secondary indexes. Reads from global secondary indexes and streams are always eventually consistent.",
+      "sourceLabel": "Amazon DynamoDB Developer Guide: DynamoDB read consistency",
+      "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html"
+    },
+    {
+      "title": "Apache Cassandra: tunable consistency",
+      "scenario": "Each request chooses how many replicas to wait for. With a replication factor of 3, QUORUM is 2, and QUORUM for both reads and writes makes at least one replica take part in both. ONE or LOCAL_ONE trade that guarantee for throughput, latency and availability. Read repair and hinted handoff are best effort; anti-entropy repair, which compares Merkle trees, is what guarantees eventual consistency.",
+      "sourceLabel": "Apache Cassandra docs: Dynamo (Tunable Consistency)",
+      "sourceUrl": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html"
+    },
+    {
+      "title": "Amazon S3: strong read-after-write consistency since December 2020",
+      "scenario": "Reads after overwrites and deletes became strongly consistent too. Before, only PUTs of new objects had read-after-write consistency (with a caveat for keys read by a GET or HEAD first), and overwrite PUTs and DELETEs were eventually consistent. Since December 1, 2020, S3 provides strong read-after-write consistency for PUT and DELETE requests of objects in all AWS Regions, and any GET or LIST initiated after a successful PUT response returns the data written. Reads of ACLs, object tags and object metadata (HEAD) are strongly consistent as well, and AWS stated this came at no additional cost and without changes to performance or availability. Updates are per key, and bucket configurations are still eventually consistent: after enabling versioning for the first time, AWS recommends waiting 15 minutes before writing.",
+      "sourceLabel": "AWS What's New: Amazon S3 strong read-after-write consistency (2020-12-01)",
+      "sourceUrl": "https://aws.amazon.com/about-aws/whats-new/2020/12/amazon-s3-now-delivers-strong-read-after-write-consistency-automatically-for-all-applications/"
+    },
+    {
+      "title": "Azure Cosmos DB: session consistency",
+      "scenario": "A session token keeps read your writes. The client gets an updated session token after every write; on a read, a replica that is behind the token makes the client retry another replica or region. Cosmos DB offers five levels, strong, bounded staleness, session, consistent prefix and eventual, and strong and bounded staleness read from two replicas, which halves read throughput.",
+      "sourceLabel": "Azure Cosmos DB docs: Consistency level choices",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+    },
+    {
+      "title": "LinkedIn and Yammer: inconsistency windows measured with PBS",
+      "scenario": "Production stores were checked for how fast they converge. Bailis and colleagues piggybacked timing information on Cassandra's write path and ran a Monte Carlo simulation over the samples to predict consistency. LinkedIn's stores were consistent 99.9 percent of the time within 13.6 ms, Yammer's within 202 ms. The prediction support shipped in Cassandra 1.2.0.",
+      "sourceLabel": "ACM Queue: Eventual Consistency Today (Bailis, Ghodsi 2013)",
+      "sourceUrl": "http://www.bailis.org/papers/eventual-queue2013.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Linearizability",
+      "reason": "Use it when every read must see the last completed write. Under a partition some nodes cannot answer. Cassandra makes lightweight transactions linearizable with Paxos. With paxos_variant v1, the default in 4.1 and 5.0, a write takes four round trips; v2, added in 4.1, cuts that to two."
+    },
+    {
+      "name": "Read Your Writes",
+      "reason": "Add it on top of eventual consistency when users must see what they just wrote. The client either sticks to one server or carries the newest version it has seen and rejects older reads."
+    },
+    {
+      "name": "CRDT",
+      "reason": "Use it when values written in several places at once must merge without loss. Like a G-counter that collects increments, it converges to the same value in any order, so no write is dropped by last write wins."
+    },
+    {
+      "name": "CAP Theorem",
+      "reason": "The theorem that a system cannot have both availability and linearizable consistency during a partition. Eventual consistency is what a system that chose availability accepts, and it also lowers latency when there is no partition."
+    }
+  ]
+}
