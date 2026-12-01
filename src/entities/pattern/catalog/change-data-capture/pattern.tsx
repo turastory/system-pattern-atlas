@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const changeDataCapturePattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const changeDataCapturePattern: Pattern = {
   slug: "change-data-capture",
   name: "Change Data Capture",
   nameKo: "변경 데이터 캡처",
@@ -21,6 +21,14 @@ export const changeDataCapturePattern: Omit<Pattern, "loadPreview" | "loadThumbn
   tags: ["Debezium", "MySQL", "PostgreSQL", "Kafka Connect", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/change-data-capture/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/change-data-capture/ChangeDataCaptureDemo").then(
+      (m) => m.ChangeDataCaptureDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/change-data-capture/ChangeDataCaptureThumbnail").then(
+      (m) => m.ChangeDataCaptureThumbnail,
+    ),
   sources: [
     {
       fileName: "cdc.ts",
