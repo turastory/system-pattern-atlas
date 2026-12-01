@@ -1,0 +1,13 @@
+{
+  "summary": "Adds randomness to retry times so requests don't arrive at the same moment.",
+  "description": "Mixes a random amount into the wait before each retry. Clients that fail at the same moment compute the same backoff and come back at the same moment; randomizing the wait spreads their retries out over time. Full Jitter, a random value between zero and the backoff cap, is the common form, and the same idea applies to periodic jobs and timers.",
+  "aliases": [
+    "backoff jitter",
+    "full jitter",
+    "equal jitter",
+    "decorrelated jitter",
+    "randomized backoff",
+    "randomizedWaitFactor",
+    "enableRandomizedWait"
+  ]
+}

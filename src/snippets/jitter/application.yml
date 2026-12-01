@@ -1,0 +1,25 @@
+# Spring Boot + Resilience4j 2.4: exponential backoff with randomized wait (jitter) on calls to
+# the inventory service. Waits before retries 1 to 3: 100, 200, 400 ms, each spread +-50%.
+# Resilience4j spreads the uncapped wait first and caps it afterwards, so a wait whose whole
+# spread is above exponentialMaxWaitDuration is exactly the cap for every client: the jitter is
+# gone. Keep the cap above the last wait times (1 + randomizedWaitFactor).
+# Keys are checked against Resilience4j's property class (application.test.ts), and
+# research/verify/jitter/ runs these values through resilience4j-core 2.4.0.
+resilience4j:
+  retry:
+    instances:
+      inventory:
+        # Attempts including the first call (default 3).
+        maxAttempts: 4
+        # First retry's wait before jitter (default 500ms).
+        waitDuration: 100ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        exponentialMaxWaitDuration: 2s
+        enableRandomizedWait: true
+        # Each wait is drawn from [wait * (1 - factor), wait * (1 + factor)] (default 0.5).
+        randomizedWaitFactor: 0.5
+        retryExceptions:
+          - java.net.ConnectException
+          - java.net.SocketTimeoutException
+          - org.springframework.web.client.HttpServerErrorException
