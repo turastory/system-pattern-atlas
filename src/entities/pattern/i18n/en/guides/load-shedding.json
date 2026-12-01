@@ -1,0 +1,69 @@
+{
+  "whenToUse": [
+    "Put it on any server that can receive more requests than it can handle. Given more work than its resources support, a server becomes slow, and once its latency exceeds the client's timeout, requests start to fail. Work finished after the client has left is wasted. The AWS Builders' Library says the last thing a system should do in an overload situation is waste work. In this simulation (capacity about 160/s, 240 requests/s offered), goodput falls to 0 without load shedding and stays close to capacity with Envoy adaptive_concurrency.",
+    "Important and less important requests reach the same server. Dropping only the excess, less important requests first, keeps capacity for the core features. Google tags every request with one of four criticalities from CRITICAL_PLUS to SHEDDABLE, and an overloaded task rejects requests of lower criticality sooner.",
+    "Use it so a backlog doesn't keep the server from recovering after a surge. The server still works through queued requests whose clients have already left. In this simulation without load shedding, goodput stays 0 for 3 seconds after the offered load falls below capacity (120/s). Meanwhile the server only processes requests nobody is waiting for."
+  ],
+  "whenNotToUse": [
+    "To hold each caller to an agreed amount, use rate limiting. Load shedding cuts by the server's current state and doesn't look at who sent the request. Stripe runs a rate limiter that caps each user's requests per second and, separately, load shedders that decide from the state of the whole system.",
+    "When requests must not be lost and can be handled later, queue them. Work that can be accepted asynchronously goes through queue-based load leveling and is processed at the consumers' pace instead of being rejected.",
+    "When rejecting costs nearly as much as serving, dropping inside the server helps little. The Google SRE book says rejected requests still consume resources, and a backend can become overloaded while spending most of its CPU just rejecting requests. Move the rejection to a proxy or to the client. Google uses adaptive throttling, where a client compares its recent requests with accepts and drops requests before sending them."
+  ],
+  "tradeoffs": [
+    "A fixed limit is hard to set; an adaptive limit moves with latency. AWS says that when maximum connections on the load balancer were set too low, it cut off increases in requests, and when set too high, servers became slow and unresponsive. Netflix concurrency-limits builds on Little's Law (limit = average RPS x average latency) and finds the concurrency limit from latency changes, the way TCP congestion control does. Envoy adaptive_concurrency clamps the gradient (minRTT + buffer) / sampleRTT to between 0.5 and 2.0, multiplies the limit by it, then adds the square root.",
+    "Envoy adaptive_concurrency rejects requests on its own while it measures minRTT. During the measurement the limit is pinned to min_concurrency (default 3) until request_count (default 50) requests finish, and then the old limit comes back. The measurement repeats every interval, so jitter keeps hosts from measuring at the same time. While latency stays near minRTT, the limit climbs to max_concurrency_limit (default 1000). In this simulation, when a surge arrives with the limit at 1000, p90 latency rises as high as 270 ms for about 1.5 seconds until the limit comes down. Requests Envoy marks as health checks skip the limit and the latency samples.",
+    "Keep queues short and drop requests that waited too long. The Google SRE book says systems with fairly steady traffic usually do better with queues of 50% or less of the thread pool size. Amazon places an upper bound on the time a request sits on a queue, throws it out when it's taken off the queue too old, and uses a LIFO queue when the protocol allows. Facebook combines a CoDel variant, which limits queue time to M ms (for example 5 ms) when the queue hasn't been empty for the last N ms (for example 100 ms), with adaptive LIFO, which serves the newest requests first once a queue forms. In this simulation, dropping requests that waited over 500 ms keeps goodput, but p90 latency is 560 ms.",
+    "Rejected clients that retry at once bring the load back. The Google SRE book advises failing early and cheaply when overloaded. The rejection is usually a 503; Envoy adaptive_concurrency lets you change it with concurrency_limit_exceeded_status. Give clients a retry budget and backoff.",
+    "Load shedding hides signals from metrics and autoscaling. AWS warns that a service shedding 60 percent of its traffic might have a median latency that looks pretty amazing, so keep failed requests out of latency metrics. If you shed load at the same CPU target that CPU-based autoscaling uses, shedding holds CPU down and new instances launch late or never."
+  ],
+  "cases": [
+    {
+      "title": "Amazon: a cap on queue time, health checks first",
+      "scenario": "Amazon services throw out requests that waited on a queue too long. They put an upper bound on the time a request sits on a queue and check it when they pull work off the queue. The most important request is the load balancer's ping. If a server answers it too late, the load balancer stops sending it new requests for a while. The goal of a load test is for goodput to plateau as the service nears full utilization.",
+      "sourceLabel": "AWS Builders' Library: Using load shedding to avoid overload",
+      "sourceUrl": "https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload"
+    },
+    {
+      "title": "Google: rejecting by request criticality",
+      "scenario": "Every request carries a criticality, and overloaded servers reject the less critical ones first. The levels are CRITICAL_PLUS, CRITICAL, SHEDDABLE_PLUS and SHEDDABLE, and CRITICAL is the default for requests from production jobs. The overload signal is the executor load average, counted as the number of active threads in the process.",
+      "sourceLabel": "Google SRE Book: Handling Overload",
+      "sourceUrl": "https://sre.google/sre-book/handling-overload/"
+    },
+    {
+      "title": "Stripe: load shedders that reserve room for critical requests",
+      "scenario": "Two kinds of rate limiters and two kinds of load shedders sit in front of the API. The fleet usage load shedder reserves a share of infrastructure (for example 20%) for critical requests and rejects non-critical requests beyond the other 80% with 503. The worker utilization load shedder sorts traffic into critical methods, POSTs, GETs and test mode traffic, and sheds test mode first when workers are overloaded.",
+      "sourceLabel": "Stripe Blog: Scaling your API with rate limiters",
+      "sourceUrl": "https://stripe.com/blog/rate-limiters"
+    },
+    {
+      "title": "Uber: priority-aware shedding at the storage nodes",
+      "scenario": "Docstore and Schemaless moved overload decisions to the storage nodes. Both are databases built on MySQL. After static quota-based rate limiting in the query layer failed, a load shedder on the storage nodes took concurrency as its main signal. Cinnamon, a priority-aware load shedder, replaced the priority-agnostic CoDel queues and sheds low-priority requests first. Compared with token bucket limiters, throughput under overload rose 80% (5,400 vs 3,000 QPS on average) and P99 latency fell about 70%.",
+      "sourceLabel": "Uber Blog: From static rate limiting to intelligent load management",
+      "sourceUrl": "https://www.uber.com/blog/from-static-rate-limiting-to-intelligent-load-management/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "When you cut at a limit agreed per caller. Requests over the set rate get 429 whatever the server's headroom. The two are often used together."
+    },
+    {
+      "name": "Queue-Based Load Leveling",
+      "reason": "When the excess doesn't have to be dropped and can wait. Requests go on a queue and come off at the rate they can be handled."
+    },
+    {
+      "name": "Graceful Degradation",
+      "slug": "graceful-degradation",
+      "reason": "When you lower the quality of answers instead of dropping requests. Under overload it returns cheaper, less exact or less complete results."
+    },
+    {
+      "name": "Client-side Adaptive Throttling",
+      "reason": "When even the cost of rejecting must go down. The client drops requests before sending them, based on its recent rejection ratio."
+    },
+    {
+      "name": "Backpressure",
+      "reason": "When the sender can slow down. Instead of dropping, the receiver tells the sender to send more slowly."
+    }
+  ]
+}

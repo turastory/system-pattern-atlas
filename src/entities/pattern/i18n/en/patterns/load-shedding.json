@@ -1,0 +1,15 @@
+{
+  "summary": "Rejects excess requests early when a server is past its capacity, protecting latency for the requests it accepts.",
+  "description": "Rejects the requests a server can't handle before it starts work on them. Rejected requests get a fast error such as 503, and accepted requests finish within normal latency. The limit can be the number of requests in flight, the queue length or the time spent in the queue, and less important requests can be dropped first.",
+  "aliases": [
+    "load shedding",
+    "overload protection",
+    "adaptive concurrency",
+    "adaptive_concurrency",
+    "concurrency limit",
+    "goodput",
+    "CoDel",
+    "LIFO",
+    "503"
+  ]
+}
