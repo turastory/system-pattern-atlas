@@ -423,6 +423,7 @@ export function TxLane({
   tone,
   chipWidth = 36,
   fontSize = 12,
+  gaps = [],
 }: {
   readonly x: number;
   readonly y: number;
@@ -432,12 +433,22 @@ export function TxLane({
   readonly tone?: Tone;
   readonly chipWidth?: number;
   readonly fontSize?: number;
+  /** x ranges where the line breaks, e.g. around a row's end text (`timeRowEndExtent`). */
+  readonly gaps?: readonly (readonly [number, number])[];
 }) {
   const chipHeight = fontSize * 1.9;
   const stateTone = tone === "fail" || tone === "block" || tone === "probe" ? tone : undefined;
+  let line = "";
+  let from = x + chipWidth;
+  for (const [g1, g2] of [...gaps].sort((a, b) => a[0] - b[0])) {
+    if (g2 <= from || g1 >= x + w) continue;
+    if (g1 > from) line += `M${from} ${y}H${g1}`;
+    from = Math.max(from, g2);
+  }
+  if (from < x + w) line += `M${from} ${y}H${x + w}`;
   return (
     <g>
-      <path d={`M${x + chipWidth} ${y}H${x + w}`} stroke={WIRE} strokeWidth={1.4} />
+      {line ? <path d={line} stroke={WIRE} strokeWidth={1.4} /> : null}
       <rect
         x={x}
         y={y - chipHeight / 2}
