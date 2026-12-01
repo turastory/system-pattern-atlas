@@ -66,7 +66,6 @@ export const guide: PatternGuide = {
     },
     {
       name: "이벤트 소싱",
-      slug: "event-sourcing",
       reason:
         "상태를 이벤트의 연속으로 저장해도 될 때 씁니다. 저장한 이벤트가 곧 발행할 메시지라 이중 쓰기가 없습니다.",
     },

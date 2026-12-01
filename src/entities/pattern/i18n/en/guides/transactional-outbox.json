@@ -55,7 +55,6 @@
     },
     {
       "name": "Event Sourcing",
-      "slug": "event-sourcing",
       "reason": "Use it when state can be stored as a sequence of events. The stored events are the messages to publish, so there's no dual write."
     },
     {
