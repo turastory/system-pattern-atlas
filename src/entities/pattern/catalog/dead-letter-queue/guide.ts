@@ -48,7 +48,7 @@ export const guide: PatternGuide = {
     {
       title: "RabbitMQ: dead-letter exchange와 쿼럼 큐 delivery-limit",
       scenario:
-        "dead-letter된 메시지를 다른 exchange로 다시 발행합니다. 사유는 requeue=false 거절, TTL 만료, 큐 길이 제한, 쿼럼 큐의 delivery-limit 초과입니다. 쿼럼 큐는 4.0부터 delivery-limit 기본값이 20이고, 넘긴 메시지는 DLX가 있으면 옮기고 없으면 버립니다. 옮긴 메시지의 x-death 헤더에는 큐, 사유, 횟수, 시각이 쌓입니다.",
+        "dead-letter된 메시지를 다른 exchange로 다시 발행합니다. 사유는 requeue=false 거절, TTL 만료, 큐 길이 제한, 쿼럼 큐의 delivery-limit 초과입니다. 쿼럼 큐는 4.0부터 delivery-limit 기본값이 20이고, 넘긴 메시지는 DLX가 있으면 옮기고 없으면 버립니다. 4.3부터 basic.nack으로 되돌린 전달은 횟수에 세지 않으므로, 반복 실패를 넘기려면 basic.reject를 씁니다. 옮긴 메시지의 x-death 헤더에는 큐, 사유, 횟수, 시각이 쌓입니다.",
       sourceLabel: "RabbitMQ docs: Dead Letter Exchanges",
       sourceUrl: "https://www.rabbitmq.com/docs/dlx",
     },

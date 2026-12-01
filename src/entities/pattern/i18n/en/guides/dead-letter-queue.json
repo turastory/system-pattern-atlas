@@ -37,7 +37,7 @@
     },
     {
       "title": "RabbitMQ: dead-letter exchanges and quorum queue delivery-limit",
-      "scenario": "Dead-lettered messages are republished to another exchange. The triggers are a reject with requeue=false, TTL expiry, a queue length limit and, for quorum queues, exceeding the delivery limit. Since 4.0 the delivery limit of quorum queues defaults to 20; a message over it is dead-lettered if a DLX is configured and dropped otherwise. The x-death header of a dead-lettered message accumulates the queue, reason, count and time.",
+      "scenario": "Dead-lettered messages are republished to another exchange. The triggers are a reject with requeue=false, TTL expiry, a queue length limit and, for quorum queues, exceeding the delivery limit. Since 4.0 the delivery limit of quorum queues defaults to 20; a message over it is dead-lettered if a DLX is configured and dropped otherwise. Since 4.3 a delivery returned with basic.nack does not count toward the limit, so use basic.reject for failures that should reach it. The x-death header of a dead-lettered message accumulates the queue, reason, count and time.",
       "sourceLabel": "RabbitMQ docs: Dead Letter Exchanges",
       "sourceUrl": "https://www.rabbitmq.com/docs/dlx"
     }
