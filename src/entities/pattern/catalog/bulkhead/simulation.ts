@@ -63,6 +63,8 @@ export interface Call {
   readonly dependency: Dependency;
   readonly startedAt: number;
   phase: "waiting" | "running";
+  /** When the call got its permit (drawing only); null while it waits. */
+  permittedAt: number | null;
   /** When the running call answers or times out. */
   endsAt: number;
   /** How the running call ends. */
@@ -73,6 +75,8 @@ export interface Finished {
   readonly id: number;
   readonly dependency: Dependency;
   readonly startedAt: number;
+  /** When it got a permit; null for a rejected call, which never held one. */
+  readonly permittedAt: number | null;
   readonly endedAt: number;
   readonly outcome: Outcome;
 }
@@ -173,6 +177,7 @@ export class BulkheadSimulation {
       dependency,
       startedAt: this.now,
       phase: "waiting",
+      permittedAt: null,
       endsAt: Infinity,
       result: "success",
     };
@@ -187,6 +192,7 @@ export class BulkheadSimulation {
     const answerMs = Math.max(TICK_MS, Math.round(base * (0.75 + 0.5 * this.random())));
     const timedOut = answerMs >= this.params.timeoutMs;
     call.phase = "running";
+    call.permittedAt = this.now;
     call.result = timedOut ? "timeout" : "success";
     call.endsAt =
       this.now + Math.ceil(Math.min(answerMs, this.params.timeoutMs) / TICK_MS) * TICK_MS;
@@ -199,6 +205,7 @@ export class BulkheadSimulation {
       id: call.id,
       dependency: call.dependency,
       startedAt: call.startedAt,
+      permittedAt: call.permittedAt,
       endedAt: this.now,
       outcome,
     });
