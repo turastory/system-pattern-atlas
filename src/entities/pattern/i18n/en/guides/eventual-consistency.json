@@ -48,7 +48,7 @@
       "title": "LinkedIn and Yammer: inconsistency windows measured with PBS",
       "scenario": "Production stores were checked for how fast they converge. Bailis and colleagues piggybacked timing information on Cassandra's write path and ran a Monte Carlo simulation over the samples to predict consistency. LinkedIn's stores were consistent 99.9 percent of the time within 13.6 ms, Yammer's within 202 ms. The prediction support shipped in Cassandra 1.2.0.",
       "sourceLabel": "ACM Queue: Eventual Consistency Today (Bailis, Ghodsi 2013)",
-      "sourceUrl": "http://www.bailis.org/papers/eventual-queue2013.pdf"
+      "sourceUrl": "https://www.bailis.org/papers/eventual-queue2013.pdf"
     }
   ],
   "alternatives": [

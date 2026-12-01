@@ -60,7 +60,7 @@ export const guide: PatternGuide = {
       scenario:
         "운영 중인 저장소가 얼마나 빨리 일치하는지 예측했습니다. Bailis와 동료들은 Cassandra 쓰기 경로에 시간 정보를 붙여 표본을 모으고 몬테카를로 시뮬레이션으로 일관성을 예측했습니다. LinkedIn은 99.9%가 13.6ms 안에, Yammer는 202ms 안에 일치했습니다. 이 기능은 Cassandra 1.2.0에 들어갔습니다.",
       sourceLabel: "ACM Queue: Eventual Consistency Today (Bailis, Ghodsi 2013)",
-      sourceUrl: "http://www.bailis.org/papers/eventual-queue2013.pdf",
+      sourceUrl: "https://www.bailis.org/papers/eventual-queue2013.pdf",
     },
   ],
   alternatives: [

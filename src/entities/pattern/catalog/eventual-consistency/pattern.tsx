@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const eventualConsistencyPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const eventualConsistencyPattern: Pattern = {
   slug: "eventual-consistency",
   name: "Eventual Consistency",
   nameKo: "최종 일관성",
@@ -25,6 +25,14 @@ export const eventualConsistencyPattern: Omit<Pattern, "loadPreview" | "loadThum
   tags: ["Apache Cassandra", "Amazon DynamoDB", "Amazon S3", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/eventual-consistency/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/eventual-consistency/EventualConsistencyDemo").then(
+      (m) => m.EventualConsistencyDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/eventual-consistency/EventualConsistencyThumbnail").then(
+      (m) => m.EventualConsistencyThumbnail,
+    ),
   sources: [
     {
       fileName: "eventualConsistency.ts",
