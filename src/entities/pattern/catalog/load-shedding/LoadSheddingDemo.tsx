@@ -93,7 +93,7 @@ const WIDE_ROWS: Record<Mode, number> = {
 
 const WIDE: Layout = {
   width: 1000,
-  height: 314,
+  height: 320,
   wide: true,
   rows: WIDE_ROWS,
   title: { x: 150, dy: -36, size: 13 },
@@ -500,7 +500,7 @@ function RunRow({
   const shedTop = gated ? cy + L.gate.h / 2 : cy + 2;
   const shedLane: Point[] = [
     [shedX, shedTop],
-    [shedX, cy + (L.wide ? 36 : 28)],
+    [shedX, cy + (L.wide ? 36 : 32)],
   ];
   const admitted = gated ? rates.offered - rates.shed : rates.offered;
   const inWeight = loadWeight(rates.offered, 60, 1.4, 5);
@@ -522,7 +522,7 @@ function RunRow({
     [
       {
         n: 1,
-        at: L.wide ? [160, cy] : [L.queue.x - 12, cy - L.queue.h / 2 - 10],
+        at: L.wide ? [160, cy] : [L.queue.x + 6, cy - L.queue.h / 2 - 10],
         tone: rates.offered > 0 ? "on" : "idle",
         label: copy.steps.admit,
         labelAt: "below",
@@ -620,7 +620,7 @@ function RunRow({
           <Label
             x={L.gate.x}
             y={cy + L.gate.h * 0.2}
-            size={L.wide ? 13 : 11}
+            size={L.wide ? 13 : 9}
             weight={650}
             tone={controller.inFlight >= controller.concurrencyLimit ? "block" : "on"}
             mono
@@ -818,7 +818,7 @@ function LimitTrace({
       </Label>
       <Label
         x={S.x + S.w + 8}
-        y={S.y + S.h * 0.35 + (L.wide ? 17 : 13)}
+        y={S.y + S.h * 0.35 + (L.wide ? 20 : 16)}
         anchor="start"
         size={L.small - 1}
         mono
