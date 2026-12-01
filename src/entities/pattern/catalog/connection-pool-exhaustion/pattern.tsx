@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const connectionPoolExhaustionPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const connectionPoolExhaustionPattern: Pattern = {
   slug: "connection-pool-exhaustion",
   name: "Connection Pool Exhaustion",
   nameKo: "커넥션 풀 고갈",
@@ -26,6 +26,14 @@ export const connectionPoolExhaustionPattern: Omit<Pattern, "loadPreview" | "loa
   tags: ["HikariCP", "PostgreSQL", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/connection-pool-exhaustion/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/connection-pool-exhaustion/ConnectionPoolExhaustionDemo").then(
+      (m) => m.ConnectionPoolExhaustionDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/connection-pool-exhaustion/ConnectionPoolExhaustionThumbnail").then(
+      (m) => m.ConnectionPoolExhaustionThumbnail,
+    ),
   sources: [
     {
       fileName: "pool.ts",
