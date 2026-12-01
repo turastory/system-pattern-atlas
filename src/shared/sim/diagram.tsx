@@ -291,6 +291,19 @@ const GLYPHS: Record<GlyphKind, (state: SwitchState, tone: Tone) => ReactNode> =
   },
 };
 
+/** How far each glyph reaches below its centre, in glyph units. */
+const GLYPH_FOOT: Record<GlyphKind, number> = {
+  client: 8,
+  users: 8,
+  service: 13,
+  database: 12.6,
+  queue: 7,
+  cache: 10,
+  worker: 10.5,
+  clock: 11.5,
+  breaker: 5,
+};
+
 /**
  * A component: rounded rectangle centred on (x, y) with a role pastel, a glyph and a label.
  * `tone` (a state) replaces the role fill and outline. `children` draw extra marks on top.
@@ -335,7 +348,14 @@ export function Node({
   const stateTone = tone === "fail" || tone === "block" || tone === "probe" ? tone : undefined;
   const fill = stateTone ? STATE[stateTone].soft : ROLE_FILL[role];
   const stroke = stateTone ? STATE[stateTone].strong : INK;
-  const glyphY = label ? y - fontSize * 0.55 : y;
+  const labelY = y + h / 2 - fontSize * 1.05;
+  // In a short node the glyph moves up so its foot stays 3 units above the label's glyph box.
+  const glyphY = label
+    ? Math.min(
+        y - fontSize * 0.55,
+        labelY - fontSize * 0.69 - 3 - (GLYPH_FOOT[glyph ?? "client"] + 0.75) * glyphScale,
+      )
+    : y;
   return (
     <g data-tone={stateTone}>
       {countdown !== undefined ? (
@@ -375,7 +395,7 @@ export function Node({
       {label ? (
         <text
           x={x}
-          y={y + h / 2 - fontSize * 1.05}
+          y={labelY}
           fontSize={fontSize}
           fontWeight={600}
           textAnchor="middle"
@@ -671,7 +691,7 @@ export function Meter({
           {thresholdLabel ? (
             <text
               x={tick}
-              y={y + h + labelSize + 2}
+              y={y + 2 * h + 5 + labelSize * 0.66}
               fontSize={labelSize}
               textAnchor="middle"
               dominantBaseline="middle"
