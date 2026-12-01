@@ -43,7 +43,14 @@ import {
 } from "@/shared/sim/panel";
 import type { Tone } from "@/shared/sim/palette";
 import { SlotTracker } from "@/shared/sim/slots";
-import { ClockGlyph, Deadline, TimeAxis, TimeRow, type TimeScale } from "@/shared/sim/timeline";
+import {
+  ClockGlyph,
+  Deadline,
+  TimeAxis,
+  TimeRow,
+  timeRowEndExtent,
+  type TimeScale,
+} from "@/shared/sim/timeline";
 import { useStageClock, type StageStatus } from "@/shared/sim/transport";
 import { useStageWidth } from "@/shared/sim/useStageWidth";
 
@@ -413,6 +420,20 @@ export function TimeoutDemo() {
             const row = shown ? requestRow(holder, sim.now, perTry) : null;
             const elapsed = holder ? (holder.endedAt ?? sim.now) - holder.startedAt : 0;
             const running = holder?.endedAt === null;
+            const end = running
+              ? elapsed > AXIS_MS
+                ? formatMs(elapsed)
+                : undefined
+              : String(holder?.status);
+            const endGap = row
+              ? timeRowEndExtent({
+                  scale: L.scale,
+                  spans: row.spans,
+                  h: L.rowH,
+                  end,
+                  endSize: L.endSize,
+                })
+              : null;
             return (
               <g key={index}>
                 <TxLane
@@ -423,6 +444,7 @@ export function TimeoutDemo() {
                   role="worker"
                   chipWidth={L.chip.w}
                   fontSize={L.chip.font}
+                  gaps={endGap ? [endGap] : []}
                 />
                 {row && holder ? (
                   <TimeRow
@@ -431,13 +453,7 @@ export function TimeoutDemo() {
                     h={L.rowH}
                     spans={row.spans}
                     marks={row.marks}
-                    end={
-                      running
-                        ? elapsed > AXIS_MS
-                          ? formatMs(elapsed)
-                          : undefined
-                        : String(holder.status)
-                    }
+                    {...(end === undefined ? {} : { end })}
                     endTone={running ? "fail" : holder.status === 200 ? "idle" : "fail"}
                     endSize={L.endSize}
                     fade={running ? 1 : Math.max(0.3, 1 - age / LINGER_MS)}
