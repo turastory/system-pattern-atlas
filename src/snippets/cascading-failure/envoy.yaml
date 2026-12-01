@@ -1,0 +1,62 @@
+# Envoy v1.36.4: the caller-side proxy in front of a backend cluster, with the guards that keep one
+# failing replica from taking the cluster and the caller down. Same values as PROTECTED_PARAMS in
+# the simulation; its default scenario turns panic mode off and leaves max_requests at 1024.
+# Checked with `envoy --mode validate` (research/verify/cascading-failure/run.sh).
+static_resources:
+  listeners:
+    - name: egress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: egress
+                route_config:
+                  virtual_hosts:
+                    - name: backend
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route:
+                            cluster: backend
+                            # Covers the first attempt and every retry (default 15s).
+                            timeout: 2s
+                            retry_policy:
+                              retry_on: connect-failure,reset,5xx
+                              # Default 1.
+                              num_retries: 1
+                              # Each attempt gives up after this.
+                              per_try_timeout: 1s
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: backend
+      type: STRICT_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: backend
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: backend-1, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: backend-2, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: backend-3, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: backend-4, port_value: 8080 } } }
+      health_checks:
+        - timeout: 0.5s
+          interval: 0.5s
+          unhealthy_threshold: 2
+          healthy_threshold: 2
+          http_health_check:
+            path: /healthz
+      common_lb_config:
+        # Below 50% healthy hosts, balance over all hosts (the default; 0% turns it off).
+        healthy_panic_threshold: { value: 50 }
+      circuit_breakers:
+        thresholds:
+          - priority: DEFAULT
+            # Requests in flight to the whole cluster (default 1024). The next one fails at once.
+            max_requests: 40

@@ -1,0 +1,69 @@
+{
+  "origin": "Named after metastability in physics. Facebook called a link imbalance problem a metastable failure state on its engineering blog in 2014, and Bronson et al. framed the cases as one class of failure in their HotOS 2021 paper.",
+  "whenToUse": [
+    "The failure continues after the trigger is removed. Bronson et al. define a metastable failure as a bad state that persists when the trigger is removed, with goodput (throughput of useful work) unusably low. What holds the state is a feedback loop they call the sustaining effect.",
+    "The system collapsed at its usual load. Once load rises above an implicit, invisible threshold, a system is in a vulnerable state; it can run there healthily for months or years, then get stuck after a trigger without any increase in load. Bronson et al. note that many systems choose to run in the vulnerable state because it is much more efficient.",
+    "Each outage was blamed on a different cause. Many triggers lead to the same failure state, so fixing one trigger does not stop the next outage. Bronson et al. consider the sustaining effect, not the trigger, the root cause.",
+    "Recovery took a restart or shedding a large share of load. Load shedding was used in over half of the metastable failures Huang et al. (OSDI 2022) found in public incident reports. Bronson et al. write that leaving the state requires a strong corrective push, such as rebooting the system or dramatically reducing the load."
+  ],
+  "whenNotToUse": [
+    "Removing the trigger ends the failure. Bronson et al. note that failures that resolve when the trigger is removed, such as a denial-of-service attack, limplock or livelock, are not metastable. For plain overload, fix the trigger or add capacity.",
+    "The problem is the path a failure spreads along. The cascading failure entry covers how one server's failure travels through shared resources and callers. If overload remains after the spread with no trigger left, it is also a metastable failure.",
+    "Retries are the only feedback loop. The retry storm entry covers retry amplification and its fixes in more detail. In Huang et al.'s study, retries were the sustaining effect in more than half of the incidents."
+  ],
+  "tradeoffs": [
+    "Fixing only the trigger can enlarge the next outage. Huang et al. analyze how, after the 2014 SimpleDB outage, the decision that servers must keep retrying the lock service instead of giving up could make the amplification worse. About a year later, DynamoDB storage nodes that did not back off from retrying membership requests caused a failure of the same kind.",
+    "A sustaining effect raises load or lowers capacity. Huang et al. split the feedback loops into workload amplification (retries, a higher cost per request) and capacity degradation amplification (garbage collection, a cache that stays empty). Bronson et al. give retries, look-aside caches, slow error handling and link imbalance as examples.",
+    "The system heals itself only below its hidden capacity. In Bronson et al.'s example, a database that serves 300 QPS, with a 1 s timeout and one retry, recovers from a trigger only while the load is below 150 QPS. A system serving 3,000 QPS through a 90% hit-rate cache can carry only 300 QPS if it loses the cache. In this simulation, after the same 2 s outage, 100/s recovers in 2 s, 140/s in 7 s, and 280/s never.",
+    "Change policy during overload to keep goodput up. Bronson et al. list disabling retries, a retry budget, LIFO scheduling, smaller internal queues, priorities and load shedding, and suggest telling persistent overload from spikes by the minimum queueing delay over a sliding window. With its defaults, folly's Codel treats the server as overloaded when every request in the last 100 ms waited more than 5 ms, and while overloaded drops requests that waited more than 10 ms. In this simulation, Codel gets out within 2 s after the trigger ends. In the same simulation, Envoy's default retry budget (20%, minimum 3) does not get out at a load of 280 out of 300.",
+    "Who fills the cache decides whether it recovers. A look-aside cache is filled only with answers the application receives, so it stays empty while database responses are late. Bronson et al. explain that a read-through cache with a permissive timeout is filled even when the application gives up, and the hit rate climbs until the system is healthy. In this simulation, the look-aside cache stops at 26% and a database restart does not help, while the read-through cache recovers in 12 s.",
+    "The simulation is a simplified model. The database serves 300 queries per second in arrival order and refuses new ones at once while 600 are queued. It still serves queries whose clients have given up. To fit its 100 ms tick, the simulation's Codel uses a target of 100 ms and an interval of 500 ms, not folly's defaults of 5 ms and 100 ms."
+  ],
+  "cases": [
+    {
+      "title": "Facebook TAO and MySQL, published 2014",
+      "scenario": "A connection pool policy kept one link congested. Queries over a congested link finished last, and the MRU connection pool kept reusing those connections, so traffic piled onto that link. The triggers differed each time (a bulk transfer, a hardware failure, a query spike), and the cause defied explanation for more than two years. Switching to an LRU pool with a maximum connection age made the imbalance disappear within seconds.",
+      "sourceLabel": "Engineering at Meta: Solving the Mystery of Link Imbalance: A Metastable Failure State at Scale",
+      "sourceUrl": "https://engineering.fb.com/2014/11/14/production-engineering/solving-the-mystery-of-link-imbalance-a-metastable-failure-state-at-scale/"
+    },
+    {
+      "title": "Peak load test of a core Twitter service",
+      "scenario": "Bringing the load back down did not bring the success rate back. A peak load test lengthened the queue, more queued work meant more garbage collection, which slowed processing and lengthened the queue further. Operators shed load twice, back to the level before the test, but the success rate kept dropping and stayed below the SLO until the service was restarted.",
+      "sourceLabel": "Huang et al., OSDI 2022: Metastable Failures in the Wild (section 4)",
+      "sourceUrl": "https://www.usenix.org/conference/osdi22/presentation/huang-lexiang"
+    },
+    {
+      "title": "Amazon SimpleDB, June 2014, us-east-1",
+      "scenario": "A short timeout and retries kept the lock service overloaded. Power loss to servers in one data center took multiple storage nodes down at once, and load on the lock service surged. Healthy nodes then exceeded their handshake timeout and, after several retries, removed themselves from the cluster. Recovery came after manually increasing the timeout and restarting a subset of metadata nodes.",
+      "sourceLabel": "AWS: Summary of the Amazon SimpleDB Service Disruption",
+      "sourceUrl": "https://aws.amazon.com/message/65649/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "Caps the load retries can add. The cap must be below the spare capacity to break the loop."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "Drops requests over the limit. Bringing load below the hidden capacity breaks the feedback loop."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "Cuts calls and retries to the overloaded target. Bronson et al. name it as a way to block all requests during overload."
+    },
+    {
+      "name": "Retry Storm",
+      "slug": "retry-storm",
+      "reason": "Covers the most common sustaining effect in detail. It shows how retries multiply across layers and how to stop it."
+    },
+    {
+      "name": "Cascading Failure",
+      "slug": "cascading-failure",
+      "reason": "The spread of a failure through shared resources and callers. A metastable failure is what remains after the spread with no trigger left."
+    }
+  ]
+}

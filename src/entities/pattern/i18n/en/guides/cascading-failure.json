@@ -1,0 +1,68 @@
+{
+  "whenToUse": [
+    "One server drops out and its neighbors fall one after another. The load of the lost server moves to the rest, and they overload too. The Google SRE book defines a cascading failure as one that grows over time as a result of positive feedback, and names overload as its most common cause.",
+    "A slow dependency holds the caller's threads. Requests waiting for it occupy threads and connections, so requests that never touch that dependency fail as well. In the Google SRE book's example, if 5% of requests never complete and the deadline is 100 seconds, the frontend runs out of threads and 80.4% of requests fail.",
+    "Health checks remove servers that could still work. An overloaded, slow server fails its health checks and is taken out, which raises the load on the rest. The Google SRE book explains that failing health checks has an effect very similar to crashing, and that a scheduler restarting unhealthy tasks can make the service itself unhealthy.",
+    "A server that comes back falls over as soon as it takes traffic. While the others are still down, the few servers that are up take the whole load. The Google SRE book notes that servers coming back online are bombarded with an extremely high rate of requests and fail almost immediately, which makes this state hard to escape."
+  ],
+  "whenNotToUse": [
+    "The failure stays inside one component. If neighbors and callers are unaffected, isolation worked. Fix that component's cause.",
+    "Overload continues after the trigger is removed. The problem is then a self-sustaining state rather than the spread, which is closer to a metastable failure. Huang et al. (OSDI 2022) explain that some failures practitioners have called cascading failures or retry storms are metastable failures.",
+    "The core issue is retries multiplying the load. The retry storm entry covers that in more detail. Retries are one of several paths by which a cascade grows."
+  ],
+  "tradeoffs": [
+    "An overloaded server should reject early and cheaply. The Google SRE book recommends that servers protect themselves by rejecting requests when overloaded, and, for a system with fairly steady traffic, keeping queues short, at 50% of the thread pool size or less. In this simulation, when each server answers 503 at once past 10 queued requests, the remaining three stay up and only the excess fails.",
+    "Put limits on waiting and on concurrent requests. Timeouts and deadline propagation shorten how long slow calls hold resources, and a bulkhead caps the threads one dependency can use. Envoy's max_requests is the maximum number of parallel requests to a cluster, 1024 by default. In this simulation, with max_requests at 40 only the excess /search requests fail and every /profile request succeeds.",
+    "Be clear about what a health check checks. The Google SRE book recommends separating process health checks (is this binary responding at all?) from service health checks (can it serve this class of requests right now?). Envoy ignores health status and balances across all hosts when the share of healthy hosts falls below healthy_panic_threshold (50% by default). In this simulation, panic mode alone stops the crashes, but retries and timed-out requests fill the queues and over 40% of /search requests keep failing.",
+    "Retries grow a cascade and keep it going. The Google SRE book recommends limiting retries per request and considering a server-wide retry budget, for example 60 retries per minute in a process. In this simulation, with num_retries at 0 the cluster recovers when the dead server returns; at 1 it keeps crash-looping after that.",
+    "Getting out takes a deep cut in load. In the Google SRE book's example, a service healthy at 10,000 QPS that started a cascading failure at 11,000 QPS will almost certainly not stop crashing at 9,000 QPS, and if 10% of servers are healthy the rate must drop to about 1,000 QPS. In this simulation, cutting /search to 120/s, the capacity left, takes 14.5 s to recover; cutting it to 60/s takes 5 s.",
+    "The simulation is a simplified model. Four servers each serve 40 requests per second in arrival order; a server whose queue passes 120 runs out of memory, dies and comes back empty 8 s later. Both endpoints share 130 frontend threads, and a health check fails when the queue wait passes 0.5 s."
+  ],
+  "cases": [
+    {
+      "title": "Amazon EBS, April 2011, us-east-1",
+      "scenario": "A failure in one Availability Zone spread to EBS APIs across the Region. After a network change, many EBS nodes searching for space for new replicas used up the cluster's capacity, so it could not serve create-volume requests. These calls had a long timeout, backed up and filled the Region-wide control plane's threads, and API requests for other Availability Zones failed too. AWS said it would improve its timeout logic to prevent thread exhaustion.",
+      "sourceLabel": "AWS: Summary of the Amazon EC2 and Amazon RDS Service Disruption in the US East Region",
+      "sourceUrl": "https://aws.amazon.com/message/65648/"
+    },
+    {
+      "title": "Amazon Kinesis, November 2020, us-east-1",
+      "scenario": "The Kinesis outage spread as resource exhaustion in services that use it. Adding front-end capacity pushed every server's thread count past an operating system limit, and the servers could not route requests. Cognito web servers blocked on backlogged Kinesis buffers, and Lambda hosts ran into memory contention from metric data buffered while CloudWatch was failing, and errors rose.",
+      "sourceLabel": "AWS: Summary of the Amazon Kinesis Event in the Northern Virginia (US-EAST-1) Region",
+      "sourceUrl": "https://aws.amazon.com/message/11201/"
+    },
+    {
+      "title": "Slack, January 4, 2021",
+      "scenario": "Health checks and autoscaling took capacity away during the incident. When packet loss in an AWS Transit Gateway saturated the web tier, automation marked instances that could not reach their backends as unhealthy and replaced them, and autoscaling downscaled the web tier. The burst of provisioning pushed provision-service past its open files limit, which blocked the scale-up. After provision-service was fixed, health checks still failed at a very high rate, but the load balancers' panic mode, which balances across all instances when many fail health checks, plus retries and circuit breaking got Slack serving again.",
+      "sourceLabel": "Slack Engineering: Slack's Outage on January 4th 2021",
+      "sourceUrl": "https://slack.engineering/slacks-outage-on-january-4th-2021/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "An overloaded server rejects the excess early. The server stays up, so its load does not move to its neighbors."
+    },
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "Splits threads and connections per dependency. When one dependency slows down, other requests still have resources."
+    },
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "Caps how long a slow call is waited for. With deadline propagation, downstream services also skip requests the caller has already given up on."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "Fails calls to a dependency that keeps failing without sending them. The caller's resources are not tied up with it."
+    },
+    {
+      "name": "Metastable Failure",
+      "slug": "metastable-failure",
+      "reason": "Covers the state that sustains itself after the spread. A cascading failure is the spreading; a metastable failure is overload that remains after the trigger is gone."
+    }
+  ]
+}

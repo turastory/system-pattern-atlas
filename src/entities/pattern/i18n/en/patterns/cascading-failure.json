@@ -1,0 +1,12 @@
+{
+  "summary": "A failure in one place spreads through load and shared resources to neighboring servers and to the services that call it.",
+  "description": "A failure grows over time as one part failing makes other parts more likely to fail. When one server drops out, its load moves to the remaining servers, and a slowed dependency holds its callers' threads and connections. Mechanisms that improve reliability in normal operation, such as retries and removing or restarting unhealthy servers, can make the failure larger.",
+  "aliases": [
+    "cascade",
+    "domino failure",
+    "crash loop",
+    "thread starvation",
+    "healthy_panic_threshold",
+    "max_requests"
+  ]
+}

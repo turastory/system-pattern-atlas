@@ -1,0 +1,12 @@
+{
+  "summary": "After the trigger is gone, a feedback loop such as retries keeps the system overloaded on its own.",
+  "description": "A system whose load is above a hidden threshold works normally, but one short trigger can push it into overload it does not recover from. Feedback such as retries, an empty cache or slow error handling keeps goodput unusably low after the trigger is gone. The root cause is this sustaining effect rather than the trigger, and getting out takes a strong push such as cutting load sharply or changing policy.",
+  "aliases": [
+    "metastable state",
+    "metastable failure state",
+    "sustaining effect",
+    "hidden capacity",
+    "CoDel",
+    "retry_budget"
+  ]
+}

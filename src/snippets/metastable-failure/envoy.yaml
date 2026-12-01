@@ -1,0 +1,51 @@
+# Envoy v1.36.4: the web application's outbound proxy to the database tier, as in the simulation's
+# retry case: each attempt gives up after 1 s and is retried once. The retry budget caps the
+# retries in flight, so a slow database cannot double its own load.
+# Checked with `envoy --mode validate` (research/verify/metastable-failure/run.sh).
+static_resources:
+  listeners:
+    - name: egress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: egress
+                route_config:
+                  virtual_hosts:
+                    - name: db_api
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route:
+                            cluster: db_api
+                            # Covers the first attempt and the retry (default 15s).
+                            timeout: 2s
+                            retry_policy:
+                              retry_on: 5xx,reset
+                              num_retries: 1
+                              per_try_timeout: 1s
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: db_api
+      type: STRICT_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: db_api
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: db-api, port_value: 8080 } } }
+      circuit_breakers:
+        thresholds:
+          - priority: DEFAULT
+            # Retries in flight may be budget_percent of active plus pending requests, never
+            # fewer than min_retry_concurrency. These are Envoy's defaults (20%, 3); setting
+            # either field turns the budget on and replaces max_retries.
+            retry_budget:
+              budget_percent: { value: 20 }
+              min_retry_concurrency: 3
