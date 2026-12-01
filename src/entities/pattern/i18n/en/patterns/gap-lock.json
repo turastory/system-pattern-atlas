@@ -1,0 +1,11 @@
+{
+  "summary": "Locks the gap between index records so no new row can be inserted there.",
+  "description": "A lock MySQL InnoDB places on the gap between index records. At REPEATABLE READ, locking reads, UPDATE and DELETE put next-key locks (the record plus the gap before it) and gap locks on the index range they scan, so another transaction's INSERT into that range waits until commit. A FOR UPDATE that finds no row still locks the gap where the row would go. Gap locks don't conflict with each other, so two transactions that lock the same gap and then both insert deadlock. READ COMMITTED uses gap locks only for foreign-key and duplicate-key checks, and PostgreSQL has no gap locks.",
+  "aliases": [
+    "next-key lock",
+    "gap locking",
+    "insert intention lock",
+    "X,GAP",
+    "supremum pseudo-record"
+  ]
+}

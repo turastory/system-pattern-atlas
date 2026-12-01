@@ -1,0 +1,13 @@
+{
+  "summary": "Two transactions each wait for a lock the other holds, so neither can proceed.",
+  "description": "Two transactions each hold a lock and wait for the other's, so neither finishes. MySQL InnoDB looks for the cycle as soon as a lock request has to wait and tries to pick the transaction that inserted, updated or deleted fewer rows, rolling all of it back with ERROR 1213 (40001). PostgreSQL checks after waiting deadlock_timeout (1 second by default) and aborts one transaction with SQLSTATE 40P01. The application must run the rolled-back transaction again from the start, and locking rows in the same order every time avoids most deadlocks.",
+  "aliases": [
+    "lock wait cycle",
+    "deadlock detected",
+    "ER_LOCK_DEADLOCK",
+    "1213",
+    "40P01",
+    "deadlock_timeout",
+    "innodb_deadlock_detect"
+  ]
+}

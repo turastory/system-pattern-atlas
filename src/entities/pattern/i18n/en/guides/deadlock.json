@@ -1,0 +1,68 @@
+{
+  "origin": "Explained by the four conditions Coffman, Elphick and Shoshani set out in \"System Deadlocks\" (Computing Surveys, 1971). Tasks claim exclusive control of resources (mutual exclusion), hold what they have while waiting for more (wait for), can't have resources forcibly taken away (no preemption), and form a circular chain in which each holds a resource the next one requests (circular wait). The paper also describes Havender's approach: impose a linear order on resources and request them only in that order, and circular wait can't arise. Fixing the lock order in a database is that approach.",
+  "whenToUse": [
+    "One transaction locks several rows in turn. Money transfers, stock deductions for several items and multi-row UPDATEs fit. When two transactions lock them in different orders, each waits for a lock the other holds. In the recorded runs, T1 updated rows 1 then 2 and T2 rows 2 then 1, and on both MySQL 8.4 and PostgreSQL 17 one side was rolled back with a deadlock error.",
+    "Your application sees 1213 or 40P01. MySQL returns ERROR 1213 (40001) Deadlock found when trying to get lock; try restarting transaction, and PostgreSQL returns SQLSTATE 40P01 deadlock detected. Both mean the transaction has to run again from the start.",
+    "On InnoDB you lock a missing row and then insert it. Two transactions that hold the same gap block each other's INSERT. It happens even when both run in the same order, so lock ordering doesn't prevent it.",
+    "Batch upserts or multi-row UPDATEs run concurrently. Rows are locked in input order, and unsorted input gives a different order on every run."
+  ],
+  "whenNotToUse": [
+    "If one side only waits, it is a lock wait, not a deadlock. Without a cycle the waiter waits until the holder finishes. In the recorded runs, when both transactions locked in the same order, T2 waited about 7.5 seconds without an error and then went on. An InnoDB wait ends with ERROR 1205 after innodb_lock_wait_timeout (50 seconds by default); PostgreSQL waits indefinitely unless it is a deadlock or lock_timeout is set.",
+    "A 40001 from PostgreSQL SERIALIZABLE is not a deadlock. It is a serialization failure, and SSI's predicate locks block nothing, so they can't cause a deadlock. Both need a retry, but the cause and the fix differ. MySQL's 1213 also has SQLSTATE 40001, so on MySQL tell them apart by the error number.",
+    "A cycle through a lock the database doesn't know about never comes back as 1213. InnoDB knows about LOCK TABLES table locks only when innodb_table_locks = 1 and autocommit = 0; otherwise it can't detect a deadlock that involves such a table lock or a lock set by another storage engine. The docs say to resolve these with innodb_lock_wait_timeout, so the error is a 1205 timeout."
+  ],
+  "tradeoffs": [
+    "InnoDB detects the deadlock at once and tries to roll back the smaller transaction. Per the docs, size is the number of rows inserted, updated or deleted. In the recorded runs, when each transaction had changed one row, T2, which closed the cycle, got 1213 after 8 ms with no wait. In the run where T2 had changed four rows, T1, which had changed one, was rolled back instead of T2.",
+    "PostgreSQL checks after deadlock_timeout. The default is 1 second, and the check is expensive enough that it doesn't run every time a wait starts. In the recorded runs, T2 got 40P01 about 1 second after it started waiting. The docs say which transaction is aborted is difficult to predict and should not be relied upon. The runs didn't settle on one side either: the recorded runs aborted T2 and the Go check aborted T1.",
+    "After a deadlock error, run the whole transaction again. InnoDB has already rolled back the entire transaction. In the recorded run, T2 read account 2 back as 100, its value before T2's own UPDATE. PostgreSQL rejected the next statement with 25P02 until ROLLBACK, and COMMIT ended as ROLLBACK without an error. The reads and decisions have to run again too, so resending only the failed statement is wrong.",
+    "With InnoDB detection off, only the timeout breaks the deadlock. Turning innodb_deadlock_detect off saves the detection cost under high concurrency. In the recorded run with detection off and innodb_lock_wait_timeout at 2 seconds, both UPDATEs got 1205 after about 2 seconds. A timeout rolls back only that statement, so committing despite the error applied half of each transfer and the total fell from 500 to 480.",
+    "Locking in the same order turns deadlocks into queueing. The PostgreSQL docs call a consistent lock order the best defense, and the MySQL docs say transactions that keep a consistent order form queues and do not deadlock. In the recorded runs, 200 transfers locking by ascending id finished without a retry, while the same transfers locking in call order needed 184 retries. Exceptions such as InnoDB gap-lock deadlocks remain, so keep the retry code."
+  ],
+  "cases": [
+    {
+      "title": "Shopify: one lock order for inventory reservations",
+      "scenario": "Transactions locked two tables in different orders and deadlocked. Reserve inserted into reserved_quantities and then deleted from reservation_units, while claim deleted from reserved_quantities. Making reserve always delete from the units table first removed the circular wait.",
+      "sourceLabel": "Shopify Engineering: Scaling inventory reservations (2026)",
+      "sourceUrl": "https://shopify.engineering/scaling-inventory-reservations"
+    },
+    {
+      "title": "incident.io: an unsorted batch upsert",
+      "scenario": "Two runs of the same batch upsert deadlocked in PostgreSQL. The rows went through a map and back into a slice, so their order was random, and the row locks were taken in different orders. The team found the blocking process and query in the Postgres logs and fixed it by sorting the rows before the upsert.",
+      "sourceLabel": "incident.io Blog: Debugging deadlocks in Postgres (2025)",
+      "sourceUrl": "https://incident.io/blog/debugging-deadlocks-in-postgres"
+    },
+    {
+      "title": "PostgreSQL docs: two account transfers (docs example)",
+      "scenario": "Two transfers UPDATE accounts 11111 and 22222 in opposite orders and deadlock. Each transaction holds the lock on its first row and waits for the other's, and PostgreSQL detects it and aborts one. The docs note that updating the rows in the same order would have avoided the deadlock.",
+      "sourceLabel": "PostgreSQL 17 Docs: Explicit Locking, Deadlocks",
+      "sourceUrl": "https://www.postgresql.org/docs/17/explicit-locking.html#LOCKING-DEADLOCKS"
+    },
+    {
+      "title": "MySQL docs: three sessions inserting the same key (docs example)",
+      "scenario": "INSERTs of the same row alone can deadlock. Session 1 inserts key 1, and sessions 2 and 3 insert the same key, get a duplicate-key error and wait for a shared lock. When session 1 rolls back, both shared locks are granted, and neither session can get the exclusive lock, so they deadlock.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Locks Set by Different SQL Statements in InnoDB",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "A detected deadlock rolls one transaction back, so deadlocks go with retries. Run it again after a backoff with jitter so the two transactions don't meet again."
+    },
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "Locking several rows with FOR UPDATE sets up the conditions for a deadlock. Fixing the order to ascending id turns a deadlock into a wait."
+    },
+    {
+      "name": "Gap Lock",
+      "slug": "gap-lock",
+      "reason": "On InnoDB, a cause of deadlocks that lock order doesn't fix. It happens when two transactions holding the same gap both insert."
+    },
+    {
+      "name": "Two-Phase Locking",
+      "reason": "The rule that splits a transaction into a phase that acquires locks and a phase that releases them. It doesn't prevent deadlocks: transactions that lock in different orders still deadlock under it."
+    }
+  ]
+}
