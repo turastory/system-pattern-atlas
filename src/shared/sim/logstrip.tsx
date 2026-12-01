@@ -122,6 +122,7 @@ export function LogStrip({
             ) : null}
             {entry?.struck ? (
               <path
+                data-strike
                 d={`M${cx + 1.5} ${y + h - 1.5}L${cx + cell - 1.5} ${y + 1.5}`}
                 stroke={INK}
                 strokeWidth={1.3}
