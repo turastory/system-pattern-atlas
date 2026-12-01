@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const gracefulDegradationPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const gracefulDegradationPattern: Pattern = {
   slug: "graceful-degradation",
   name: "Graceful Degradation",
   nameKo: "단계적 기능 축소",
@@ -24,6 +24,14 @@ export const gracefulDegradationPattern: Omit<Pattern, "loadPreview" | "loadThum
   tags: ["nginx", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/graceful-degradation/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/graceful-degradation/GracefulDegradationDemo").then(
+      (m) => m.GracefulDegradationDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/graceful-degradation/GracefulDegradationThumbnail").then(
+      (m) => m.GracefulDegradationThumbnail,
+    ),
   sources: [
     {
       fileName: "degradation.ts",
