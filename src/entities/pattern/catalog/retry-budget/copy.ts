@@ -75,7 +75,7 @@ export const COPY = {
     retriesOpen: "retries allowed",
     retriesClosed: "retries suppressed",
     retriesAllowed: (rate: number) => `retries ${rate}/s`,
-    suppressed: "Suppressed retries",
+    suppressed: "Blocked retries",
     threshold: "maxTokens/2",
     status: {
       outage: (seconds: string) => `outage ${seconds}s, every attempt fails`,
