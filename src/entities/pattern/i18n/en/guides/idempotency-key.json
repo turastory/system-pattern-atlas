@@ -1,0 +1,62 @@
+{
+  "whenToUse": [
+    "Use it when a non-idempotent request must be retried. When the response to a POST that creates a payment or an order is lost, the client can't tell what happened. Stripe separates a connection that fails before reaching the server, a call that fails midway on the server, and a call that succeeds but whose response is lost; to the client all three look the same. Sending again with the same key applies the request once in every case. In this simulation, retrying a payment whose response was lost without a key charges it twice.",
+    "Use it in public APIs where the client decides when to retry. Stripe and Adyen take an Idempotency-Key header, and Amazon EC2 takes a ClientToken parameter. The AWS SDK and CLI generate a token when the caller omits one and reuse it on retries.",
+    "Use it when a retry must get the same answer as the first request. The AWS Builders' Library recommends a semantically equivalent response for the same request identifier. A ResourceAlreadyExists error would leave the caller unsure whether its own request created the resource."
+  ],
+  "whenNotToUse": [
+    "Requests that are already idempotent don't need it. RFC 9110 defines PUT, DELETE and safe methods such as GET as idempotent. Stripe API v1 also says not to send keys with GET and DELETE because they have no effect.",
+    "For messages a broker delivers again, use an idempotent consumer. The broker resends them, not a client, so nobody is there to attach a key. The consumer records message ids and skips the ones it has seen.",
+    "A key can't protect a retry that comes after the retention period. Once the key is deleted, the same key runs as a new request. Stripe says to retry with the same key only within 24 hours, and if the outcome is still unknown after that, to reconcile it by retrieving the object and using webhook events."
+  ],
+  "tradeoffs": [
+    "Make one key per operation and send it on every attempt. With a new key per attempt, the server sees the retry as a new operation. Stripe suggests V4 UUIDs or other random strings with enough entropy, or a value tied to the operation such as a shopping cart id. When retries span separate SDK calls or process restarts, persist the key and reuse it.",
+    "Run only one of concurrent requests with the same key. When a retry arrives before the first request finishes, the IETF draft recommends 409. Stripe also answers 409 while a request with the same key is executing, and the client waits and retries with the same key. The example claims a key with INSERT ... ON CONFLICT DO NOTHING, and PostgreSQL makes it wait while an uncommitted INSERT of the same key is open. In this simulation, the retry that gets 409 receives the stored 201 on its next attempt.",
+    "Reject the same key with a different payload. The server stores a fingerprint of the request payload with the key and compares it. The IETF draft recommends 422 here; Stripe returns an idempotency_error and Amazon EC2 an IdempotentParameterMismatch. Without a fingerprint, a different request would get the first request's result.",
+    "The retention period sets how long a client can retry. Stripe API v1 keeps keys for at least 24 hours, API v2 for 30 days, and Adyen for 7 to 14 days. The IETF draft says a resource should publish its expiration policy. In this simulation, a retry that arrives after the retention period is charged twice even with a key.",
+    "Record the key and the business change in one transaction. The AWS Builders' Library says recording the token and the mutations must be all or nothing. When a change can't join the transaction, such as a call to another API, Brandur Leach's implementation stores a recovery point (recovery_point) on the key row so a retry continues from there. Letting another request take over the key of a server that died holding its lock is safe only with that kind of resumption."
+  ],
+  "cases": [
+    {
+      "title": "Stripe API: stored responses in v1, re-execution in v2",
+      "scenario": "Stripe handles retries differently per API version. API v1 saves the status code and body of the first request once endpoint execution begins and returns them as is, 500 errors included, marking a replayed response with the Idempotent-Replayed: true header. Requests that fail validation or conflict with a concurrent request aren't saved because execution never began. API v2 re-executes failed work for retries within 30 days and returns an updated response.",
+      "sourceLabel": "Stripe docs: Advanced error handling, API v2 overview",
+      "sourceUrl": "https://docs.stripe.com/error-low-level#idempotency"
+    },
+    {
+      "title": "Amazon EC2: ClientToken",
+      "scenario": "Many EC2 API actions run only once per ClientToken. A client token is a unique, case-sensitive string of up to 64 ASCII characters. A retry with the same token but different parameters fails with IdempotentParameterMismatch. RunInstances is idempotent per Availability Zone when one is specified, and per Region otherwise.",
+      "sourceLabel": "Amazon EC2 Developer Guide: Ensuring idempotency in Amazon EC2 API requests",
+      "sourceUrl": "https://docs.aws.amazon.com/ec2/latest/devguide/ec2-api-idempotency.html"
+    },
+    {
+      "title": "Adyen: keys per company account",
+      "scenario": "The payments API prevents duplicate processing with an idempotency-key header. Keys are up to 64 characters, valid for 7 to 14 days after first submission, and stored at the company account level. A request whose key is still being processed gets HTTP 422 or 409 with error code 704. When a response carries transient-error: true, retry later with the same key.",
+      "sourceLabel": "Adyen docs: API idempotency",
+      "sourceUrl": "https://docs.adyen.com/development-resources/api-idempotency"
+    },
+    {
+      "title": "Brandur Leach: Stripe-like idempotency keys in Postgres",
+      "scenario": "One PostgreSQL table holds the keys, their locks and their responses. An idempotency_keys row has locked_at, the request parameters, the response code and body, and a recovery point, with a unique index on (user_id, idempotency_key). A request for a locked key gets 409, and the post suggests a reaper that deletes keys after about 72 hours.",
+      "sourceLabel": "Brandur Leach: Implementing Stripe-like Idempotency Keys in Postgres",
+      "sourceUrl": "https://brandur.org/idempotency-keys"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Idempotent Consumer",
+      "slug": "idempotent-consumer",
+      "reason": "When duplicates come from message redelivery, not API calls. Instead of a client key, the consumer records message ids in a processed-messages table."
+    },
+    {
+      "name": "Optimistic Locking",
+      "slug": "optimistic-locking",
+      "reason": "When the request changes an existing resource rather than creating one. With the version read as the write condition, a repeat of an applied request fails because the version has moved on. The retry gets a conflict instead of the first result, so the client has to read the resource again to see whether its change was applied."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "For deciding which failures to resend and how often. An idempotency key only makes a retry safe; the retry policy sets the number of attempts and the gaps between them."
+    }
+  ]
+}

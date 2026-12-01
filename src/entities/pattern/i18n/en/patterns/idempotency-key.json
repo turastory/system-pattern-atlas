@@ -1,0 +1,13 @@
+{
+  "summary": "Each request carries a unique key, and a repeat with the same key gets the stored first result.",
+  "description": "The client makes one unique key per operation and sends it with the request and every retry. The server runs only a request whose key it hasn't seen, stores the response with the key, and returns the stored response to any repeat with that key. It rejects a request whose key is still running and a request that reuses a key with a different payload, and deletes keys after a published retention period.",
+  "aliases": [
+    "Idempotency-Key header",
+    "Idempotency-Key",
+    "idempotent request",
+    "ClientToken",
+    "client request token",
+    "Idempotent-Replayed",
+    "double charge prevention"
+  ]
+}

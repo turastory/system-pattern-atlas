@@ -1,0 +1,57 @@
+{
+  "whenToUse": [
+    "Use it on messages from a broker that delivers at least once. Kafka guarantees at-least-once delivery by default, and when a consumer crashes after processing messages but before saving its position, the process that takes over receives messages that were already processed. Amazon SQS standard queues can also deliver a message more than once, and AWS says to design applications to be idempotent. In this simulation, when the consumer dies after committing m-2 but before acking it, the balance ends at 230 instead of 180 without a record.",
+    "Use it when a message's effect isn't idempotent by itself. Adding points, sending an email or requesting a payment gives a different result when done twice. Enterprise Integration Patterns names two approaches: explicitly removing duplicate messages, and defining message semantics to be idempotent. This pattern is the first.",
+    "Use it when the broker's deduplication covers only the sending side. SQS FIFO queues prevent the duplicates that a SendMessage retry within the 5-minute deduplication interval would cause. A message that the consumer doesn't delete within the visibility timeout still becomes visible again and is processed again."
+  ],
+  "whenNotToUse": [
+    "When the effect is already idempotent, no record is needed. The Kafka docs say that when messages have a primary key, receiving the same message twice just overwrites a record with another copy of itself. When an event carries the new state and its version, an UPDATE that applies only a newer version is enough. In this simulation, the conditional-update mode passes the duplicate as a 0-row update, with no record.",
+    "When the effect lives in another system, it can't share a transaction with the record. A call to an external API or an email can't be rolled back with a database commit. Pass a value derived from the message id to that API as its idempotency key instead.",
+    "For processing that reads from Kafka and writes to Kafka, use Kafka transactions. Kafka can write the consumer's position in the same transaction as the output topics, and provides exactly-once processing with the transactional producer and read_committed consumers. Kafka Streams works this way."
+  ],
+  "tradeoffs": [
+    "Commit the record and the effect in the same transaction. Microservices.io says that after starting the database transaction, the handler inserts the message id into the PROCESSED_MESSAGE table, and because (subscriberId, messageID) is the primary key, the INSERT fails for a message already processed. Committing the effect first and recording the id separately leaves a duplicate when the consumer dies in between; the simulation's dedup-after-commit mode shows this. Two consumers that receive the same message at once still apply it once because of the unique key, and in PostgreSQL the later transaction waits for the earlier one to end, then inserts 0 rows.",
+    "Ack only after the effect is committed. The Kafka docs explain that saving the position before processing gives at-most-once, and processing before saving the position gives at-least-once. The first order loses a message the consumer dies on, and the second leaves duplicates, so it goes with this pattern. In SQS, the ack is the DeleteMessage after processing.",
+    "Use a message id the producer sets. NServiceBus says that with a custom message id, the sender must keep it the same when the message is sent multiple times. The id a queue system attaches is not guaranteed to match the NServiceBus message id. A value fixed once when the message is made, such as the outbox row id, works well.",
+    "Keep records longer than a redelivery can take. A message whose id was deleted is processed as a new one. The NServiceBus docs also say the retention period must be longer than the maximum time a message can be retried, and SQL persistence keeps the records for 7 days by default and purges every minute. If you may ever reset a consumer's offset to read again, cover that range too. In this simulation, when retention is shorter than the redelivery, the balance ends at 230 even with a record.",
+    "Removing duplicates doesn't restore order. Kafka guarantees that a consumer reads a partition's events in the order they were written, and SQS standard queues may occasionally deliver messages out of order. When order matters, send one aggregate's messages with the same key, or update only on a newer version so a late, older event is ignored."
+  ],
+  "cases": [
+    {
+      "title": "NServiceBus Outbox",
+      "scenario": "The id of an incoming message is recorded in the same transaction as the business data. Before processing, the outbox storage is checked for the same MessageId and the message is skipped if it is there; otherwise the handler's business changes and the outbox record of the outgoing messages commit in one transaction. SQL persistence keeps these records for 7 days by default, and a duplicate arriving after the retention period is processed as the first of its kind.",
+      "sourceLabel": "Particular Software docs: Outbox, SQL Persistence Outbox",
+      "sourceUrl": "https://docs.particular.net/nservicebus/outbox/"
+    },
+    {
+      "title": "Powertools for AWS Lambda: idempotent processing per SQS record",
+      "scenario": "Records of an SQS batch are processed once per messageId. The idempotency records live in a separate store such as DynamoDB, and a second invocation with a key still in progress gets IdempotencyAlreadyInProgressError. Records expire after one hour by default, and when the function throws, the record is deleted so a retry runs again. Because the record doesn't commit with the business effect, a function that times out after its effect but before recording completion runs again on the next retry.",
+      "sourceLabel": "Powertools for AWS Lambda (TypeScript): Idempotency",
+      "sourceUrl": "https://docs.aws.amazon.com/powertools/typescript/latest/features/idempotency/"
+    },
+    {
+      "title": "Kafka Connect HDFS connector: data and offsets stored together",
+      "scenario": "Instead of a processed-messages table, the offsets read are written to the same place as the output. The Kafka docs describe a Kafka Connect connector that populates data in HDFS along with the offsets of the data it reads, so that either both are updated or neither is. The output system doesn't need to support two-phase commit.",
+      "sourceLabel": "Apache Kafka 4.1 docs: Design, Message Delivery Semantics",
+      "sourceUrl": "https://kafka.apache.org/41/design/design/"
+    },
+    {
+      "title": "Amazon SQS: duplicates the queue prevents and duplicates it leaves",
+      "scenario": "Whatever the queue type, duplicates on the consumer side remain. Standard queues may deliver more than one copy of a message or deliver messages out of order. FIFO queues prevent duplicate sends within 5 minutes, but a message not deleted within the visibility timeout (30 seconds by default) becomes visible again and can be received by another consumer.",
+      "sourceLabel": "Amazon SQS Developer Guide: Visibility timeout",
+      "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Idempotency Key",
+      "slug": "idempotency-key",
+      "reason": "When duplicates come from a client retrying an API call, not from message redelivery. The server stores the first response under the key the client sent and returns it."
+    },
+    {
+      "name": "Delivery Semantics",
+      "slug": "delivery-semantics",
+      "reason": "When both reading and writing stay inside Kafka. Transactions commit the offsets and the output together for exactly-once processing."
+    }
+  ]
+}
