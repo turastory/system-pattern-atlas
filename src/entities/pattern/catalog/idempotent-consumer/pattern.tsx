@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const idempotentConsumerPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const idempotentConsumerPattern: Pattern = {
   slug: "idempotent-consumer",
   name: "Idempotent Consumer",
   nameKo: "멱등 컨슈머",
@@ -22,6 +22,14 @@ export const idempotentConsumerPattern: Omit<Pattern, "loadPreview" | "loadThumb
   tags: ["PostgreSQL", "Kafka", "Amazon SQS", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/idempotent-consumer/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/idempotent-consumer/IdempotentConsumerDemo").then(
+      (m) => m.IdempotentConsumerDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/idempotent-consumer/IdempotentConsumerThumbnail").then(
+      (m) => m.IdempotentConsumerThumbnail,
+    ),
   sources: [
     {
       fileName: "idempotentConsumer.ts",
