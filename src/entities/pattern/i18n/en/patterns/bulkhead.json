@@ -1,0 +1,14 @@
+{
+  "summary": "Splits resources into compartments so one dependency can't use them all.",
+  "description": "Gives each dependency or consumer its own share of resources such as threads, connections or concurrent calls. When one dependency slows down, it uses up only its own share, and calls beyond it wait briefly or fail at once. Calls to other dependencies keep running on their own shares.",
+  "aliases": [
+    "thread pool isolation",
+    "resource isolation",
+    "maxConcurrentCalls",
+    "BulkheadFullException",
+    "ThreadPoolBulkhead",
+    "max_pending_requests",
+    "connectionPool",
+    "compartments"
+  ]
+}

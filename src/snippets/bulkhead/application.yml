@@ -1,0 +1,22 @@
+# Spring Boot + Resilience4j: a bulkhead per dependency, the same rules as the TypeScript and
+# Go examples. Use with @Bulkhead(name = "inventory") on the method that calls inventory.
+resilience4j:
+  bulkhead:
+    instances:
+      inventory:
+        maxConcurrentCalls: 10
+        # Fail at once with BulkheadFullException instead of blocking the caller's thread.
+        maxWaitDuration: 0ms
+      pricing:
+        maxConcurrentCalls: 10
+        maxWaitDuration: 0ms
+  # The thread pool kind runs calls on the bulkhead's own threads. Only for methods that return
+  # a CompletionStage such as CompletableFuture; others get IllegalStateException.
+  # @Bulkhead(name = "reportExport", type = Bulkhead.Type.THREADPOOL)
+  thread-pool-bulkhead:
+    instances:
+      reportExport:
+        coreThreadPoolSize: 2
+        maxThreadPoolSize: 4
+        queueCapacity: 20
+        keepAliveDuration: 20ms
