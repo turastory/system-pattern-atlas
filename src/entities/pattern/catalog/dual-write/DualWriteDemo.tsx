@@ -65,6 +65,9 @@ interface Box {
 }
 
 /** Positions for one diagram size. */
+/** A packet's price hides this close to a lane end or to its step badge. */
+const PRICE_CLEARANCE = 14;
+
 interface Layout {
   readonly width: number;
   readonly height: number;
@@ -144,7 +147,7 @@ function wideLayout(): Layout {
     text: 13,
     steps: {
       "A-db": { badge: [250, 62], label: { at: [250, 40], anchor: "middle" } },
-      "A-index": { badge: [238, 124], label: { at: [222, 132], anchor: "end" } },
+      "A-index": { badge: [360, 199], label: { at: [376, 190], anchor: "start" } },
       "B-db": { badge: [238, 216], label: { at: [222, 208], anchor: "end" } },
       "B-index": { badge: [250, 278], label: { at: [250, 301], anchor: "middle" } },
       log: { badge: [520, 124], label: { at: [538, 124], anchor: "start" } },
@@ -206,7 +209,7 @@ function narrowLayout(): Layout {
     text: 12,
     steps: {
       "A-db": { badge: [158, 42], label: { at: [158, 20], anchor: "middle" } },
-      "A-index": { badge: [141, 104], label: { at: [126, 128], anchor: "end" } },
+      "A-index": { badge: [181, 210], label: { at: [196, 214], anchor: "start" } },
       "B-db": { badge: [141, 236], label: { at: [126, 212], anchor: "end" } },
       "B-index": { badge: [158, 298], label: { at: [158, 321], anchor: "middle" } },
       log: { badge: [262, 112], label: { at: [276, 112], anchor: "start" } },
@@ -381,25 +384,34 @@ export function DualWriteDemo() {
 
           {/* Requests in flight, with the price each carries */}
           {packets.map((packet) => {
-            const [x, y] = pointAt(L.lanes[packet.hop], packet.t);
+            const lane = L.lanes[packet.hop];
+            const [x, y] = pointAt(lane, packet.t);
+            // The price shows while the packet is clear of the nodes and of its step badge.
+            const [first, last] = [lane[0]!, lane.at(-1)!];
+            const [bx, by] = L.steps[packet.hop].badge;
+            const labelY = y - L.packetR - 8;
+            const halfW = String(packet.price).length * L.text * 0.31 + 2;
+            const halfH = L.text * 0.6 + 2;
+            const nearBadge =
+              Math.hypot(
+                Math.max(0, Math.abs(x - bx) - halfW),
+                Math.max(0, Math.abs(labelY - by) - halfH),
+              ) <
+              L.badgeR + 2;
+            const clear =
+              !nearBadge &&
+              Math.min(
+                Math.hypot(x - first[0], y - first[1]),
+                Math.hypot(x - last[0], y - last[1]),
+              ) >= PRICE_CLEARANCE;
             return (
               <g key={packet.id}>
-                <Packet
-                  points={L.lanes[packet.hop]}
-                  t={packet.t}
-                  tone={packet.tone}
-                  r={L.packetR}
-                />
-                <Label
-                  x={x}
-                  y={y - L.packetR - 8}
-                  size={L.text - 1}
-                  weight={600}
-                  tone={packet.tone}
-                  mono
-                >
-                  {packet.price}
-                </Label>
+                <Packet points={lane} t={packet.t} tone={packet.tone} r={L.packetR} />
+                {clear ? (
+                  <Label x={x} y={labelY} size={L.text - 1} weight={600} tone={packet.tone} mono>
+                    {packet.price}
+                  </Label>
+                ) : null}
               </g>
             );
           })}
