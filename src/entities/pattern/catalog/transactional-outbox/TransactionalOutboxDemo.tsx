@@ -227,7 +227,7 @@ function narrowLayout(): Layout {
     steps: {
       insert: { badge: [x, 97], label: { at: [x + 16, 97], anchor: "start" } },
       commit: { badge: [x, 120], label: { at: [x + 16, 120], anchor: "start" } },
-      "publish-direct": { badge: [12, 222], label: { at: [12, 196], anchor: "start" } },
+      "publish-direct": { badge: [12, 222], label: { at: [24, 222], anchor: "start" } },
       poll: { badge: [x - 13, 212], label: { at: [x + 30, 212], anchor: "start" } },
       "read-log": { badge: [x - 13, 222], label: { at: [x + 30, 222], anchor: "start" } },
       "mark-sent": { badge: [x + 13, 236], label: { at: [x + 30, 236], anchor: "start" } },
