@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const cascadingFailurePattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const cascadingFailurePattern: Pattern = {
   slug: "cascading-failure",
   name: "Cascading Failure",
   nameKo: "연쇄 장애",
@@ -22,6 +22,14 @@ export const cascadingFailurePattern: Omit<Pattern, "loadPreview" | "loadThumbna
   tags: ["Envoy", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/cascading-failure/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/cascading-failure/CascadingFailureDemo").then(
+      (m) => m.CascadingFailureDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/cascading-failure/CascadingFailureThumbnail").then(
+      (m) => m.CascadingFailureThumbnail,
+    ),
   sources: [
     {
       fileName: "cluster.ts",
