@@ -1,0 +1,5 @@
+{
+  "summary": "Re-running the same query returns a different set of rows because another transaction inserted rows and committed.",
+  "description": "A transaction re-runs a query with the same search condition and finds that the set of matching rows changed because another transaction committed. At READ COMMITTED both PostgreSQL and MySQL InnoDB allow it. At REPEATABLE READ plain queries read a snapshot in both, but InnoDB locking reads and UPDATE see the latest rows, so an UPDATE can change a row the earlier SELECT didn't return. InnoDB blocks inserts into a locked range with next-key locks; PostgreSQL's FOR UPDATE does not lock the range.",
+  "aliases": ["phantom", "phantom row", "P3", "A3", "next-key lock", "range lock", "predicate read"]
+}

@@ -1,0 +1,13 @@
+{
+  "summary": "Two transactions read the same value and each writes back its own result, so one change disappears.",
+  "description": "Two transactions read the same row and each writes a value computed from what it read, so the later write overwrites the earlier commit. At READ COMMITTED neither PostgreSQL nor MySQL InnoDB prevents it. PostgreSQL REPEATABLE READ rolls the later writer back with a serialization failure (40001); InnoDB REPEATABLE READ does not detect it. An atomic UPDATE, SELECT ... FOR UPDATE or a version check prevents it.",
+  "aliases": [
+    "lost update",
+    "P4",
+    "read-modify-write",
+    "read-modify-write race",
+    "40001",
+    "lock_version",
+    "concurrent update"
+  ]
+}

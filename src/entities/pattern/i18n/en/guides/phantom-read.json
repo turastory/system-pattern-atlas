@@ -1,0 +1,74 @@
+{
+  "origin": "It is one of the three phenomena the ANSI SQL standard uses to define isolation levels. Berenson et al. formalized it as P3 Phantom in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 reads a set of data items satisfying a search condition, T2 creates data items that satisfy it and commits, and T1 repeats its read and gets a different set. The standard allows it up to REPEATABLE READ and forbids it only at SERIALIZABLE. The same paper showed that Snapshot Isolation has no such phantoms (A3), because a reread still sees the old set, but that it does not preclude the broad phantom P3, where transactions read by a condition and each insert a new row.",
+  "whenToUse": [
+    "One transaction runs the same search condition more than once. A report that queries a total and a list separately, or a batch that reads a range in pages, fits. A row committed between the queries can make the total and the list disagree.",
+    "You read a range and then update by the same condition. A batch that sums a day's orders and marks them settled with the same WHERE is typical. In MySQL InnoDB REPEATABLE READ the UPDATE also catches orders the first SELECT never saw.",
+    "You check that no row matches and then insert one. Overlapping booking checks and duplicate sign-up checks fit. There is no row to lock, which leads to write skew.",
+    "You're about to switch InnoDB to READ COMMITTED. That level mostly disables gap locking, so inserts that FOR UPDATE kept out of the range at REPEATABLE READ get in."
+  ],
+  "whenNotToUse": [
+    "A changed value in the same row is a non-repeatable read. A phantom is a change in the set of rows satisfying the condition; a non-repeatable read is a row already read that was modified or deleted.",
+    "You query only once. A PostgreSQL READ COMMITTED SELECT sees only data committed before the query began, and InnoDB READ COMMITTED takes a fresh snapshot for each read. The set doesn't change within one statement.",
+    "Seeing the latest rows is the point. Polling a queue or a progress view should show new rows."
+  ],
+  "tradeoffs": [
+    "READ COMMITTED allows phantoms in both databases. In the recorded runs on PostgreSQL 17 and MySQL 8.4 InnoDB, T1's first query returned orders 1 and 2; after T2 inserted order 4 and committed, the same query returned 1, 2 and 4. At InnoDB READ COMMITTED, T2's INSERT didn't wait even when the first query used FOR UPDATE.",
+    "PostgreSQL REPEATABLE READ hides phantoms with its snapshot. The standard allows phantoms at this level, but the PostgreSQL docs mark them as not possible. In the recorded runs at REPEATABLE READ and SERIALIZABLE, plain SELECT, FOR UPDATE and UPDATE all ignored order 4. The UPDATE settled only 2 rows and raised no error, so order 4 is left for the next batch.",
+    "In InnoDB REPEATABLE READ only plain SELECTs read the snapshot. Plain SELECTs in a transaction share the snapshot established by the first read. Locking reads, UPDATE and DELETE work on the latest committed rows. In the recorded run a FOR UPDATE after a plain SELECT returned 1, 2 and 4, and the plain SELECT after it returned 1 and 2 again.",
+    "In InnoDB an UPDATE changes rows the SELECT couldn't see. In the recorded run a transaction whose plain SELECT saw 1 and 2 ran an UPDATE with the same condition that changed 3 rows, and order 4 then appeared in its plain SELECT. Rows a transaction updates itself become visible to it. To change only the rows you summed, update by the ids you read instead of repeating the condition.",
+    "InnoDB blocks inserts into the range with next-key locks. In the recorded runs at REPEATABLE READ, a FOR UPDATE first query made T2's INSERT wait until T1 committed. SERIALIZABLE converts plain SELECT to FOR SHARE when autocommit is disabled, so all four modes waited. Only the scanned index range is locked; an INSERT for a date outside it didn't wait. A waiting INSERT gives up after innodb_lock_wait_timeout (default 50 seconds) with ERROR 1205, and only that statement is rolled back.",
+    "In PostgreSQL FOR UPDATE does not protect the range. In the recorded runs T2's INSERT never waited at any level. If a decision rests on rows that don't exist, use SERIALIZABLE with retries, or a constraint."
+  ],
+  "cases": [
+    {
+      "title": "MySQL docs: consistent reads and DML (docs example)",
+      "scenario": "An UPDATE by a condition whose COUNT returned 0 changes 10 rows. The UPDATE applies to rows another transaction just committed, and COUNT then returns 10. The docs explain that the snapshot applies to SELECT statements, not necessarily to DML.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Consistent Nonlocking Reads",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html"
+    },
+    {
+      "title": "MySQL docs: preventing phantoms with next-key locks (docs example)",
+      "scenario": "A range locking read also locks the gaps to keep inserts out. On a table with ids 90 and 102, SELECT * FROM child WHERE id > 100 FOR UPDATE locks the gap so another session can't insert id 101. It also locks the gap after 102.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Phantom Rows",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-next-key-locking.html"
+    },
+    {
+      "title": "Jepsen: REPEATABLE READ in MySQL 8.0.34",
+      "scenario": "A row appeared after the transaction's own UPDATE. Under MySQL 8.0.34 REPEATABLE READ, the 2023 Jepsen analysis saw a SELECT miss the id = 0 row another transaction had inserted, then return it after an UPDATE on that id. That example reads by key, and Jepsen notes it had not yet observed a row vanishing due to a concurrent delete. It quotes the MySQL manual's note that the snapshot applies to SELECT and not necessarily to DML, and says MySQL Repeatable Read appears to prohibit certain phantoms. It left evaluating predicate safety for future work.",
+      "sourceLabel": "Jepsen: MySQL 8.0.34",
+      "sourceUrl": "https://jepsen.io/analyses/mysql-8.0.34"
+    },
+    {
+      "title": "PostgreSQL docs: the isolation level table (docs example)",
+      "scenario": "PostgreSQL implements more than the standard requires. The standard allows phantoms at REPEATABLE READ, but the PostgreSQL table marks that cell Allowed, but not in PG. The standard only says which anomalies must not occur, so stronger guarantees conform.",
+      "sourceLabel": "PostgreSQL 17 Docs: Transaction Isolation",
+      "sourceUrl": "https://www.postgresql.org/docs/17/transaction-iso.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Transaction Isolation Levels",
+      "slug": "isolation-levels",
+      "reason": "The standard forbids phantoms only at SERIALIZABLE. PostgreSQL and InnoDB already stop them for plain queries at REPEATABLE READ."
+    },
+    {
+      "name": "Snapshot Isolation",
+      "slug": "snapshot-isolation",
+      "reason": "A reread sees the set as of the start. It doesn't stop writes that rest on rows that don't exist yet."
+    },
+    {
+      "name": "Gap Lock",
+      "slug": "gap-lock",
+      "reason": "InnoDB locks the gaps between index records so new rows can't slip in."
+    },
+    {
+      "name": "Non-Repeatable Read",
+      "reason": "A changed value in a row already read is a non-repeatable read; more rows matching the condition is a phantom."
+    },
+    {
+      "name": "Write Skew",
+      "slug": "write-skew",
+      "reason": "Deciding on rows that don't exist yet and inserting turns a phantom into write skew."
+    }
+  ]
+}

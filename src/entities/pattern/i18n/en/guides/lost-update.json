@@ -1,0 +1,75 @@
+{
+  "origin": "Berenson et al. defined it as P4 Lost Update in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 reads x, T2 updates x, then T1 updates x based on its earlier read and commits, and T2's update is lost. The same paper showed that it can happen at READ COMMITTED and that Snapshot Isolation's First-committer-wins rule prevents it.",
+  "whenToUse": [
+    "Code reads a value, computes in the application and writes the result back. Decrementing stock, adding points, bumping a counter or editing part of a JSON column all fit. So does ORM code that loads an entity, changes a field and saves it.",
+    "You do this at MySQL InnoDB's default level. The default is REPEATABLE READ, and in the recorded runs MySQL 8.4 did not detect lost updates at this level.",
+    "Several requests change the same row at almost the same time. Stock of a popular item, a shared counter and a document several people edit are typical.",
+    "The read and the write happen in different requests. A user edits a value shown on screen and saves it. No transaction can stay open between the two requests, so a version column does the check."
+  ],
+  "whenNotToUse": [
+    "The transactions change different rows: that is write skew. With no same-row conflict, PostgreSQL REPEATABLE READ doesn't stop it either.",
+    "The later write is meant to win. A last-seen timestamp is overwritten on purpose.",
+    "A single SQL statement changes the value without a read. UPDATE ... SET value = value + 1 has no application-side computation, so the read-modify-write never happens. At PostgreSQL REPEATABLE READ and above this statement can still fail with 40001."
+  ],
+  "tradeoffs": [
+    "READ COMMITTED and InnoDB REPEATABLE READ don't prevent it. In the recorded runs on PostgreSQL 17 READ COMMITTED and MySQL 8.4 InnoDB READ COMMITTED and REPEATABLE READ, both transactions read 0. T2's UPDATE waited for T1's row lock and then wrote 1; both committed and the counter ended at 1, not 2. According to the MySQL manual, InnoDB's snapshot applies to SELECT statements within a transaction, not necessarily to DML. An UPDATE can change rows another transaction just committed, so nothing checks whether the row changed since it was read.",
+    "PostgreSQL REPEATABLE READ prevents it, but you must retry. In the recorded run T2's UPDATE waited for T1 to commit and then failed with SQLSTATE 40001, could not serialize access due to concurrent update. The atomic value = value + 1, FOR UPDATE and the version check got the same error at this level and at SERIALIZABLE. The application must rerun the whole transaction from the start.",
+    "An atomic UPDATE is the simplest fix. In the recorded runs SET value = value + 1 at READ COMMITTED in both databases and at InnoDB REPEATABLE READ made T2 wait for T1's commit and add to 1, giving 2. It only works when the new value can be written as an SQL expression. Put conditions such as stock not going below zero into the statement (WHERE stock >= 1) and judge success by the affected row count.",
+    "When the application must compute the value, use SELECT ... FOR UPDATE. In the recorded runs on PostgreSQL READ COMMITTED and all three InnoDB levels, T2's FOR UPDATE waited for T1's commit, read 1 and wrote 2. The lock is held until commit, so don't call external services inside the transaction. To cap the wait, PostgreSQL has lock_timeout (55P03) and InnoDB has innodb_lock_wait_timeout.",
+    "A version column reports the conflict without locking. In the recorded runs on PostgreSQL READ COMMITTED and InnoDB READ COMMITTED and REPEATABLE READ, T2's UPDATE ... WHERE version = 0 changed 0 rows. There is no error, so always check the affected row count; on 0, read again and retry or tell the user. The read and the write may sit in different requests.",
+    "InnoDB SERIALIZABLE stops it through a deadlock when both read first. With autocommit disabled, plain SELECTs become SELECT ... FOR SHARE. In the recorded MySQL 8.4 run both transactions took shared locks with their plain SELECT, and while T1's UPDATE waited for T2, T2's UPDATE was rolled back with ERROR 1213 (40001) Deadlock found when trying to get lock. Because that plain SELECT came first, value = value + 1 and the version check ended the same way in these runs, while the run that read with SELECT ... FOR UPDATE made T2 wait and then write 2. The MySQL manual also warns that two users reading a counter with FOR SHARE at the same time end in deadlock, and recommends FOR UPDATE."
+  ],
+  "cases": [
+    {
+      "title": "Jepsen: REPEATABLE READ in MySQL 8.0.34",
+      "scenario": "Jepsen found lost updates under MySQL REPEATABLE READ. The 2023 analysis found 198 lost updates in one run and concluded that this level does not satisfy Snapshot Isolation. It recommends SERIALIZABLE or SELECT ... FOR UPDATE and warns about read-modify-write ORM code.",
+      "sourceLabel": "Jepsen: MySQL 8.0.34",
+      "sourceUrl": "https://jepsen.io/analyses/mysql-8.0.34"
+    },
+    {
+      "title": "MariaDB: innodb_snapshot_isolation",
+      "scenario": "MariaDB added lost update detection to InnoDB. With innodb_snapshot_isolation on, a REPEATABLE READ transaction that tries to lock a record version missing from its read view gets an error and is rolled back. It shipped in MariaDB 10.6.18, 10.11.8, 11.4.2 and others, and is ON by default from MariaDB 11.6.2. The MySQL 8.4 manual's InnoDB variable list has no such variable, and SHOW VARIABLES on mysql:8.4.13 returned 0 rows for it.",
+      "sourceLabel": "MariaDB Docs: InnoDB System Variables",
+      "sourceUrl": "https://mariadb.com/docs/server/server-usage/storage-engines/innodb/innodb-system-variables"
+    },
+    {
+      "title": "Hermitage: lost update by isolation level (test suite)",
+      "scenario": "One test suite marks which databases prevent lost updates. In the P4 (Lost Update) column, PostgreSQL prevents it from REPEATABLE READ up, MySQL InnoDB only at SERIALIZABLE.",
+      "sourceLabel": "GitHub: ept/hermitage",
+      "sourceUrl": "https://github.com/ept/hermitage"
+    },
+    {
+      "title": "Ruby on Rails: lock_version (docs example)",
+      "scenario": "An ORM rejects overwrites with a version column. If a table has a lock_version column, Active Record increments it on every save and raises ActiveRecord::StaleObjectError when someone else saved in between.",
+      "sourceLabel": "Rails API: ActiveRecord::Locking::Optimistic",
+      "sourceUrl": "https://api.rubyonrails.org/classes/ActiveRecord/Locking/Optimistic.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Transaction Isolation Levels",
+      "slug": "isolation-levels",
+      "reason": "The same level name means different things per database. PostgreSQL stops it from REPEATABLE READ, InnoDB only at SERIALIZABLE."
+    },
+    {
+      "name": "Snapshot Isolation",
+      "slug": "snapshot-isolation",
+      "reason": "The first committer of a row wins. PostgreSQL REPEATABLE READ follows this rule; InnoDB REPEATABLE READ has no such check."
+    },
+    {
+      "name": "Optimistic Locking",
+      "slug": "optimistic-locking",
+      "reason": "A write fails if the version changed. There is no lock wait, and it works for edits that span requests."
+    },
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "SELECT ... FOR UPDATE locks the row as it is read. A second request waits and then reads the new value."
+    },
+    {
+      "name": "Write Skew",
+      "slug": "write-skew",
+      "reason": "Changing the same row is a lost update; changing different rows is write skew."
+    }
+  ]
+}
