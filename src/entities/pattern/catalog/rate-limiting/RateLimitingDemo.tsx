@@ -73,13 +73,13 @@ interface Layout {
 
 const WIDE_ROWS: Record<Algorithm, number> = {
   "token-bucket": 80,
-  "fixed-window": 188,
-  "sliding-window": 296,
+  "fixed-window": 196,
+  "sliding-window": 312,
 };
 
 const WIDE: Layout = {
   width: 1000,
-  height: 344,
+  height: 360,
   wide: true,
   rows: WIDE_ROWS,
   title: { x: 170, dy: -46, size: 13 },
@@ -534,7 +534,7 @@ function LimiterRow({
 
       {/* Step badges over the packets */}
       <StepBadge
-        x={L.wide ? 150 : gateLeft - 2}
+        x={L.wide ? 154 : gateLeft - 2}
         y={L.wide ? cy : cy - L.gate.h / 2 - 2}
         n={1}
         r={L.badgeR}
@@ -542,7 +542,7 @@ function LimiterRow({
         {...(labelled && L.wide ? { label: copy.steps.arrive, labelAt: "below" as const } : {})}
       />
       <StepBadge
-        x={L.gate.x}
+        x={L.wide ? L.gate.x : L.gate.x - L.gate.w * 0.25}
         y={cy + L.gate.h / 2}
         n={2}
         r={L.badgeR}
