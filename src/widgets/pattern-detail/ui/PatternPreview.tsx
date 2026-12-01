@@ -35,8 +35,8 @@ function usePreviewComponent(
 /**
  * The simulation stage: one light surface across the full width, ruled top and bottom, with
  * the transport row (play, step, speed, clock, start over) on top and the demo under it. It
- * stays light in both site themes. Start over remounts the demo. The minimum height keeps the
- * page from jumping while the demo loads.
+ * stays light in both site themes. Start over remounts the demo. The minimum height applies
+ * only while the demo loads, so the page doesn't jump and a short demo leaves no empty band.
  */
 export function PatternPreview({ Preview, loadPreview }: PatternPreviewProps) {
   const messages = useMessages();
@@ -44,7 +44,9 @@ export function PatternPreview({ Preview, loadPreview }: PatternPreviewProps) {
   const component = usePreviewComponent(Preview, loadPreview);
 
   return (
-    <div className="min-h-preview border-y border-rule bg-stage px-2 pt-1 pb-5 text-stage-ink sm:px-4">
+    <div
+      className={`${component ? "" : "min-h-preview "}border-y border-rule bg-stage px-2 pt-1 pb-5 text-stage-ink sm:px-4`}
+    >
       {messages.detail.demoLanguageNote ? (
         <p className="px-2 pt-2 text-caption text-stage-muted">
           {messages.detail.demoLanguageNote}

@@ -152,7 +152,7 @@ titles. The detail article is at most `max-w-article` (46rem, about 55 Korean ch
   for the article text; `max-w-search` (42rem) for the search palette. Gutters `px-4` / `sm:px-6`.
 - Detail page: title strip, then the stage across the full width between two `rule` lines,
   then the article. Sections sit `space-y-16` apart, headings `mt-4` above their content.
-- The legacy stage height `h-preview` (44rem) keeps a changing demo from moving the page.
+- The stage keeps `min-h-preview` (44rem) only while its demo loads, so the page doesn't jump.
 - Catalog: group navigation in a 12rem left column from `lg`, search and results to its right.
 
 ## Shape and depth

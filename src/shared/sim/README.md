@@ -22,7 +22,6 @@ Building blocks for an entry's simulation stage and card thumbnail. Circuit Brea
 | `transport.tsx`                                                   | `SimStage` (used by the detail page wrapper) and `useStageClock(advance, nowMs, status?)` for demos                                                                                                                                                                     |
 | `useStageWidth.ts`                                                | Container width, to switch between a wide and a narrow diagram layout                                                                                                                                                                                                   |
 | `useTicker.ts`, `useLoopTime.ts`, `useReducedMotion.ts`, `rng.ts` | Clock and randomness, unchanged                                                                                                                                                                                                                                         |
-| `visuals.tsx`, `controls.tsx`                                     | The old primitives. Kept only for outbox and write skew until they are ported; don't use them in new entries                                                                                                                                                            |
 
 ## Building a demo
 
