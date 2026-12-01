@@ -12,8 +12,8 @@ import { createRng } from "@/shared/sim/rng";
  *   after 1 s and is retried once. Everything succeeds (vulnerable, but healthy).
  * - Event: the database stops for 2 s (the trigger). When it comes back, the load is 280/s again.
  * - Notice: goodput stays near zero after the trigger is gone, because timeouts and retries keep
- *   about 560/s arriving. Only when the load is cut below 150/s for a few seconds does the loop
- *   break; then the same 280/s is served fine again.
+ *   430 to 700/s arriving (1 s window). Only when the load is cut below 150/s for a few seconds
+ *   does the loop break; then the same 280/s is served fine again.
  */
 
 /**

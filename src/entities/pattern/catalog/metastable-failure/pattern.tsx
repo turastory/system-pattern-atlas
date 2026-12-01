@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const metastableFailurePattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const metastableFailurePattern: Pattern = {
   slug: "metastable-failure",
   name: "Metastable Failure",
   nameKo: "준안정 장애",
@@ -22,6 +22,14 @@ export const metastableFailurePattern: Omit<Pattern, "loadPreview" | "loadThumbn
   tags: ["Envoy", "folly", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/metastable-failure/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/metastable-failure/MetastableFailureDemo").then(
+      (m) => m.MetastableFailureDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/metastable-failure/MetastableFailureThumbnail").then(
+      (m) => m.MetastableFailureThumbnail,
+    ),
   sources: [
     {
       fileName: "overload.ts",
