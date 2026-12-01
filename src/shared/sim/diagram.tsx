@@ -163,7 +163,7 @@ export function ValueLabel({
 /* ---------- Nodes and glyphs ---------- */
 
 export type GlyphKind =
-  "client" | "users" | "service" | "database" | "queue" | "cache" | "worker" | "breaker";
+  "client" | "users" | "service" | "database" | "queue" | "cache" | "worker" | "clock" | "breaker";
 
 /** The breaker switch: lever flat (closed), raised (open), dashed half-raised (half-open). */
 export type SwitchState = "closed" | "open" | "half";
@@ -261,6 +261,14 @@ const GLYPHS: Record<GlyphKind, (state: SwitchState, tone: Tone) => ReactNode> =
           />
         );
       })}
+    </>
+  ),
+  /** A stopwatch: a component that enforces a time limit. `ClockGlyph` animates the hand. */
+  clock: () => (
+    <>
+      <circle cx={0} cy={2} r={9.5} />
+      <path d="M-2.5 -10.5H2.5M0 -10.5V-7.5M7.5 -6l1.8 -1.8" />
+      <path d="M0 2V-4" />
     </>
   ),
   breaker: (state, tone) => {

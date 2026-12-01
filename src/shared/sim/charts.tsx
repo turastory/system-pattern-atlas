@@ -305,7 +305,10 @@ export function Legend({
             className="inline-block w-2.5"
             style={
               item.shape === "dashed"
-                ? { height: 0, borderTop: `2px dashed ${FAINT}` }
+                ? {
+                    height: 0,
+                    borderTop: `2px dashed ${item.tone === "on" ? FAINT : toneColor(item.tone)}`,
+                  }
                 : {
                     height: item.shape === "line" ? 3 : 8,
                     borderRadius: 1,
