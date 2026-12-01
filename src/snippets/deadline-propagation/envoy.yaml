@@ -1,0 +1,103 @@
+# Envoy sidecar of service B in a chain A > B > C (Envoy v1.36).
+# Ingress: the egress Envoy of A wrote x-envoy-expected-rq-timeout-ms (A's time left).
+#   respect_expected_rq_timeout makes this Envoy use it instead of the route timeout and pass
+#   it on to B unchanged. The route timeout (2s) applies only when the header is missing.
+# Egress: B sends x-envoy-upstream-rq-timeout-ms (its own time left) with calls to C, which
+#   overrides the 1s route timeout. gRPC calls carry grpc-timeout instead:
+#   grpc_timeout_header_max caps it, grpc_timeout_header_offset keeps 20ms back so this
+#   Envoy is more likely to time out before the caller cancels. On a route with
+#   max_stream_duration Envoy ignores the route timeout, so it writes
+#   x-envoy-expected-rq-timeout-ms only when B sent x-envoy-upstream-rq-timeout-ms.
+# Envoy strips x-envoy-*-timeout headers from requests it does not treat as internal, and since
+#   v1.33 no address is internal unless internal_address_config lists it.
+#   Egress: use_remote_address checks the connection's address (the local app on 127.0.0.1)
+#   and appends this Envoy's own address to x-forwarded-for. The app must not copy an incoming
+#   x-forwarded-for onto its outgoing calls: with use_remote_address on, a request that already
+#   has one is external.
+#   Ingress: use_remote_address stays off, so Envoy checks the single address the caller's
+#   egress Envoy put in x-forwarded-for. 10.0.0.0/8 is an example pod range; use your own.
+static_resources:
+  listeners:
+    - name: ingress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: ingress
+                use_remote_address: false
+                internal_address_config:
+                  cidr_ranges:
+                    - { address_prefix: 10.0.0.0, prefix_len: 8 }
+                route_config:
+                  virtual_hosts:
+                    - name: service_b
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route:
+                            cluster: service_b_local
+                            timeout: 2s
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+                      respect_expected_rq_timeout: true
+    - name: egress
+      address:
+        socket_address: { address: 127.0.0.1, port_value: 10001 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: egress
+                use_remote_address: true
+                internal_address_config:
+                  cidr_ranges:
+                    - { address_prefix: 127.0.0.1, prefix_len: 32 }
+                route_config:
+                  virtual_hosts:
+                    - name: service_c
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/", grpc: {} }
+                          route:
+                            cluster: service_c
+                            max_stream_duration:
+                              grpc_timeout_header_max: 1s
+                              grpc_timeout_header_offset: 0.02s
+                        - match: { prefix: "/" }
+                          route:
+                            cluster: service_c
+                            timeout: 1s
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: service_b_local
+      type: STATIC
+      load_assignment:
+        cluster_name: service_b_local
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: 127.0.0.1, port_value: 8080 }
+    - name: service_c
+      type: STRICT_DNS
+      typed_extension_protocol_options:
+        envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+          "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+          explicit_http_config:
+            http2_protocol_options: {}
+      load_assignment:
+        cluster_name: service_c
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: service-c, port_value: 8080 }

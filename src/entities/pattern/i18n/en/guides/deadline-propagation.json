@@ -1,0 +1,62 @@
+{
+  "whenToUse": [
+    "Calls pass through several services. A timeout fixed at each layer doesn't know that a layer above has already given up. In the Google SRE book's example, A picks a 30-second deadline and spends 7 seconds before calling B, so B gets 23 seconds; B spends 4 seconds, so C gets 19.",
+    "Requests wait in queues under overload. If a request with a 10-second deadline spent 11 seconds in a queue, no client is left to take the answer. Check the time left when dequeuing and before each stage, and drop the request when it's gone. In this simulation, when C slows down without propagation, C's workers process requests the client has given up on.",
+    "gRPC or Envoy already carries it. In gRPC the grpc-timeout header carries the time left, and Java and Go propagate it by default (C++ needs it enabled). A gRPC client without a deadline can wait effectively forever, so the gRPC docs recommend always setting one."
+  ],
+  "whenNotToUse": [
+    "It's a single call with nothing below it. There's nowhere to pass the deadline, so one timeout is enough.",
+    "Some work must continue past the deadline. The SRE book says a catch-up operation that checkpoints its progress should check the deadline after writing a checkpoint, not right after the expensive step.",
+    "Waiting is the point of the call. A watch method that follows changes to a resource is one. Dropbox Courier makes deadlines mandatory for every method but lets such methods disable them explicitly."
+  ],
+  "tradeoffs": [
+    "Send the time left, not an absolute time. The gRPC docs say gRPC converts the deadline to a timeout with the elapsed time already deducted, which shields the system from clock skew. A grpc-timeout value is an integer of at most 8 digits plus a unit (H, M, S, m, u, n). With an absolute deadline, a receiver whose clock runs ahead of the sender's sees it pass early, and one whose clock runs behind keeps working late. In this simulation, the clock skew control compares the two.",
+    "Hold a little back before sending. The receiver starts counting when the request arrives, so time spent crossing the network isn't deducted. The SRE book suggests reducing the outgoing deadline by a few hundred milliseconds for network transit and post-processing in the client. Envoy's grpc_timeout_header_offset subtracts a set amount from grpc-timeout so Envoy is more likely to time out before the caller cancels.",
+    "Receiving a deadline doesn't stop the work by itself. A gRPC server cancels the call once the deadline passes, but stopping any activity spawned for that RPC is the application's job. Long-running work should check for cancellation periodically, and in Go the handler passes its context to every call below.",
+    "Envoy doesn't know how long the service took. Envoy writes the expected time in x-envoy-expected-rq-timeout-ms, and the next Envoy uses it as the route timeout when respect_expected_rq_timeout is on. The service has to send its own time left with calls below it in x-envoy-upstream-rq-timeout-ms for the egress Envoy to use that as the route timeout.",
+    "Envoy strips the timeout headers unless the request is internal. Both x-envoy-expected-rq-timeout-ms and x-envoy-upstream-rq-timeout-ms are removed. Whether a request is internal depends on x-forwarded-for, use_remote_address and internal_address_config, and as of v1.33 no IP address is internal unless internal_address_config lists it. An Envoy with use_remote_address on treats a request that already carries x-forwarded-for as external. On a sidecar's ingress, leave use_remote_address off and put the address the caller's egress Envoy appended to x-forwarded-for in internal_address_config."
+  ],
+  "cases": [
+    {
+      "title": "Google: deadline propagation through an RPC tree",
+      "scenario": "The whole tree of RPCs from the initial request shares the same absolute deadline. It is set high in the stack, such as in the frontend. Without propagation, B gives C a hardcoded 20 seconds, and C works on an already expired request thinking it has 15 seconds to spare.",
+      "sourceLabel": "Google SRE Book: Addressing Cascading Failures",
+      "sourceUrl": "https://sre.google/sre-book/addressing-cascading-failures/"
+    },
+    {
+      "title": "Dropbox Courier: mandatory deadlines and killed queries",
+      "scenario": "Every method must have a deadline, and it propagates automatically. Stubs of Courier, Dropbox's gRPC framework, carry the deadline across API boundaries. In Go it becomes a context from WithDeadline, and the MySQL ORM serializes it into a SQL comment so SQLProxy can KILL queries when the deadline is exceeded.",
+      "sourceLabel": "Dropbox Tech Blog: Courier: Dropbox migration to gRPC",
+      "sourceUrl": "https://dropbox.tech/infrastructure/courier-dropbox-migration-to-grpc"
+    },
+    {
+      "title": "Twitter Finagle: Deadline context and DeadlineFilter",
+      "scenario": "A request's Deadline travels as a broadcast context. The context crosses process boundaries, and the Deadline is marshalled as two timestamps: when it was set and when it expires. With DeadlineFilter in Enabled mode, requests whose deadline has passed are rejected, but by default no more than 20% of requests over 10 seconds. The default DarkMode only collects stats.",
+      "sourceLabel": "GitHub: twitter/finagle Deadline.scala, DeadlineFilter.scala",
+      "sourceUrl": "https://github.com/twitter/finagle/blob/develop/finagle-core/src/main/scala/com/twitter/finagle/service/DeadlineFilter.scala"
+    },
+    {
+      "title": "Envoy docs: expected timeout between sidecars (documented feature)",
+      "scenario": "Envoy adds an expected-timeout header to upstream requests. With x-envoy-expected-rq-timeout-ms the receiving host can decide based on the request timeout, for example exit early. The value comes from the x-envoy-upstream-rq-timeout-ms header or the route timeout.",
+      "sourceLabel": "Envoy Docs: Router filter, x-envoy-expected-rq-timeout-ms",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/router_filter#x-envoy-expected-rq-timeout-ms"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "When the call is a single hop. Deadline propagation turns the timeout set on the original request into time left and passes it down."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When requests beyond capacity must go regardless of their deadline. Used together, expired requests go first."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "When failures are transient. Used together, a retry that wouldn't fit in the time left fails at once instead."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "summary": "Passes the time left on the original request down to every call below it, so work nobody waits for stops.",
+  "description": "The first service sets a deadline for the whole request, and every call it makes to a service below carries the time left at that moment. The receiver turns that into a deadline on its own clock, drops requests whose deadline has passed instead of processing them, and stops work in progress. Because it sends time left rather than an absolute time, clock skew between servers doesn't move the deadline.",
+  "aliases": [
+    "deadline",
+    "context deadline",
+    "grpc deadline",
+    "grpc-timeout",
+    "DEADLINE_EXCEEDED",
+    "context.WithDeadline",
+    "x-envoy-expected-rq-timeout-ms",
+    "respect_expected_rq_timeout",
+    "time budget"
+  ]
+}
