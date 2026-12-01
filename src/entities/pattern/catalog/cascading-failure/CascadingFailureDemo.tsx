@@ -164,7 +164,7 @@ function wideLayout(count: number): Layout {
     ]),
     meters: ys.map((y) => ({ x: 48, y: y + 34, w: 124, h: 4 })),
     queueLabels: ys.map((y) => ({ at: [182, y + 36] as Point, anchor: "start" as const })),
-    crashes: { at: [110, 40], size: 30, anchor: "middle" },
+    crashes: { at: [110, 43], size: 30, anchor: "middle" },
     balancer,
     healthNote: [balancer.x, balancer.y + balancer.h / 2 + 16],
     call: [
@@ -224,7 +224,7 @@ function narrowLayout(count: number): Layout {
     ]),
     meters: xs.map((x) => ({ x: x - 36, y: 62, w: 72, h: 3 })),
     queueLabels: xs.map((x) => ({ at: [x, 54] as Point, anchor: "middle" as const })),
-    crashes: { at: [392, 30], size: 22, anchor: "end" },
+    crashes: { at: [392, 33], size: 22, anchor: "end" },
     balancer,
     healthNote: null,
     call: [
