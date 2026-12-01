@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const snapshotIsolationPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const snapshotIsolationPattern: Pattern = {
   slug: "snapshot-isolation",
   name: "Snapshot Isolation",
   nameKo: "스냅샷 격리",
@@ -24,6 +24,14 @@ export const snapshotIsolationPattern: Omit<Pattern, "loadPreview" | "loadThumbn
   tags: ["PostgreSQL", "MySQL", "InnoDB", "Oracle", "SQL Server", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/snapshot-isolation/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/snapshot-isolation/SnapshotIsolationDemo").then(
+      (m) => m.SnapshotIsolationDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/snapshot-isolation/SnapshotIsolationThumbnail").then(
+      (m) => m.SnapshotIsolationThumbnail,
+    ),
   sources: [
     {
       fileName: "snapshotIsolation.ts",
