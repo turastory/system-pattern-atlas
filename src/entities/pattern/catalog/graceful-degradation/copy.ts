@@ -20,7 +20,7 @@ export const COPY = {
       stale: (age: string) => (age ? `${age} 전 사본` : "오래된 사본"),
       omitted: "빠짐",
     },
-    steps: { request: "요청", fanOut: "동시 호출", fallback: "대체", answer: "응답" },
+    steps: { request: "요청", fanOut: "호출", fallback: "대체", answer: "응답" },
     faultStatus: { slow: "느림", error: "오류" },
     stripTitle: (run: string) => `${run}: 페이지 결과, 0.5초마다`,
     legendFull: "전체",
