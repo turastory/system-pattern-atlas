@@ -37,7 +37,7 @@ import {
   Segmented,
   SwitchControl,
 } from "@/shared/sim/panel";
-import { GRID, toneColor, WIRE, type Tone } from "@/shared/sim/palette";
+import { MUTED, toneColor, WIRE, type Tone } from "@/shared/sim/palette";
 import { useStageClock, type StageStatus } from "@/shared/sim/transport";
 import { useStageWidth } from "@/shared/sim/useStageWidth";
 
@@ -515,13 +515,11 @@ export function IdempotencyKeyDemo() {
             ) : null,
           )}
 
-          {/* Playhead */}
+          {/* Playhead: a caret on the time axis, so it never runs through the labels above */}
           {finished ? null : (
             <path
-              d={`M${playX} ${y.client - 26}V${L.axisY}`}
-              stroke={GRID}
-              strokeWidth={1}
-              fill="none"
+              d={`M${playX - 4} ${L.axisY - 6}L${playX + 4} ${L.axisY - 6}L${playX} ${L.axisY}Z`}
+              fill={MUTED}
             />
           )}
 
