@@ -120,7 +120,7 @@ export function ValueLabel({
       {caption ? (
         <text
           x={x}
-          y={y - size * 0.62 - captionSize * 0.7}
+          y={y - size * 0.77 - captionSize * 0.7}
           fontSize={captionSize}
           textAnchor={anchor}
           dominantBaseline="middle"
