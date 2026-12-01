@@ -167,6 +167,12 @@ function PageError({
   );
 }
 
+/** Rough width of mono text: Latin characters at 0.62 em, wide (CJK) ones at 1 em. */
+function textWidth(text: string, size: number): number {
+  let em = 0;
+  for (const char of text) em += (char.codePointAt(0) ?? 0) >= 0x2e80 ? 1 : 0.62;
+  return em * size;
+}
 function Block({
   block,
   x,
@@ -190,6 +196,10 @@ function Block({
   const fill = stateTone ? STATE[stateTone].soft : GRID;
   const mark = state ? toneColor(block.tone) : FAINT;
   const radius = Math.min(2, h / 6);
+  // A tag sits at the block's top right; the marks under it stop short of it or start below it.
+  const tagged = block.tag !== undefined && block.tag !== null && !block.missing;
+  const tagW = tagged ? textWidth(String(block.tag), tagSize) + 4 : 0;
+  const tagBottom = tagged ? tagSize * 1.2 + 2 : 0;
 
   const content = () => {
     if (block.shape === "hero") {
@@ -200,7 +210,14 @@ function Block({
       return (
         <>
           <rect x={x} y={y} width={image} height={h} rx={radius} fill={fill} />
-          <rect x={tx} y={y + h * 0.05} width={tw * 0.9} height={line} rx={line / 2} fill={INK} />
+          <rect
+            x={tx}
+            y={y + h * 0.05}
+            width={Math.max(line, Math.min(tw * 0.9, x + w - tagW - tx))}
+            height={line}
+            rx={line / 2}
+            fill={INK}
+          />
           <rect x={tx} y={y + h * 0.27} width={tw * 0.6} height={line} rx={line / 2} fill={mark} />
           <rect
             x={tx}
@@ -230,7 +247,10 @@ function Block({
           key={index}
           x={x}
           y={y + step * index + (step - line) / 2}
-          width={w * [0.92, 0.78, 0.55][index]!}
+          width={Math.min(
+            w * [0.92, 0.78, 0.55][index]!,
+            step * index + (step - line) / 2 < tagBottom ? w - tagW : w,
+          )}
           height={line}
           rx={line / 2}
           fill={mark}
@@ -244,9 +264,9 @@ function Block({
       <rect
         key={index}
         x={x + index * (tile + tileGap)}
-        y={y}
+        y={y + tagBottom}
         width={tile}
-        height={h}
+        height={h - tagBottom}
         rx={radius}
         fill={fill}
         stroke={state ? toneColor(block.tone) : "none"}
