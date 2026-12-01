@@ -56,7 +56,7 @@ export const COPY = {
     clients: (count: number) => `${count} clients`,
     server: (perSecond: number) => `Server ${perSecond}/s`,
     steps: { burst: "call at once", reject: "reject", wait: "wait", retry: "retry" },
-    received: "In this simulation, attempts received",
+    received: "Attempts received in this run",
     left: (count: number) => `${count} left`,
     allDone: (time: string) => `all done ${time}`,
     binsTitle: (bin: string) => `Retries reaching the server per ${bin}`,

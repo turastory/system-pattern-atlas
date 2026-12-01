@@ -139,7 +139,7 @@ const WIDE: Layout = {
 
 const NARROW: Layout = {
   width: 400,
-  height: 486,
+  height: 492,
   rowTops: [8, 246],
   maxBins: 44,
   title: { x: 8, dy: 10, size: 13 },
@@ -382,10 +382,17 @@ export function JitterDemo() {
             );
           })}
 
-          {/* Where the replay is now, across both rows */}
+          {/* Where the replay is now: across both rows when the charts sit side by side with the
+              diagrams, over each chart when they stack under them */}
           {!finished ? (
             <path
-              d={`M${cursorX} ${L.rowTops[0] + L.base - L.barH}V${lastTop + L.base}`}
+              d={
+                L === WIDE
+                  ? `M${cursorX} ${L.rowTops[0] + L.base - L.barH}V${lastTop + L.base}`
+                  : L.rowTops
+                      .map((top) => `M${cursorX} ${top + L.base - L.barH}V${top + L.base}`)
+                      .join("")
+              }
               stroke={FAINT}
               strokeWidth={1}
             />
