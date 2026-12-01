@@ -1,0 +1,11 @@
+{
+  "summary": "Many waiting clients wake up on one event at the same moment and rush the same resource.",
+  "description": "Many clients or processes wait for the same trigger: a timer at the top of the hour, reconnecting after an outage, one new connection on a shared socket. When it comes, they all wake at the same moment and go to the same resource. The request count may be no higher than usual, but arriving at once it causes rejections and delays, and most of the woken waiters do wasted work.",
+  "aliases": [
+    "herd effect",
+    "reconnect storm",
+    "RandomizedDelaySec",
+    "EPOLLEXCLUSIVE",
+    "accept_mutex"
+  ]
+}

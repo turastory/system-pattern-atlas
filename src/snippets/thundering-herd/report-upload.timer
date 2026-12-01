@@ -1,0 +1,19 @@
+# Every host uploads its report once an hour. Without RandomizedDelaySec all of them would
+# call the report service at hh:00:00.
+[Unit]
+Description=Upload the hourly report to the report service
+
+[Timer]
+OnCalendar=hourly
+# Spread the hosts over the first 15 minutes of the hour.
+RandomizedDelaySec=15min
+# Keep each host's delay the same every hour. systemd derives it from the machine ID, the
+# manager's user and the unit name, so hosts still get different delays.
+FixedRandomDelay=true
+# AccuracySec defaults to 1min and coalesces wake-ups, the opposite of a spread; systemd.timer(5)
+# suggests AccuracySec=1us with a large RandomizedDelaySec=.
+AccuracySec=1us
+Persistent=true
+
+[Install]
+WantedBy=timers.target

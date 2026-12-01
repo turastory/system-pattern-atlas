@@ -1,0 +1,67 @@
+{
+  "whenToUse": [
+    "Load spikes at a specific moment and drains soon after. The trigger is clear: the top of the hour, right after a deploy, right after recovery from an outage. Average load is within capacity, yet rejections and timeouts appear only at that moment.",
+    "Many hosts or teams share the same schedule. The Google SRE book notes that many people schedule daily cron jobs at midnight. One job can spawn a MapReduce with thousands of workers, so when several teams in the same datacenter do this, usage spikes.",
+    "After an outage, client schedules line up with each other. In the Google CRE post's example, an app that syncs every 15 minutes and retries 60 seconds after an error puts 2/15ths of its users on the same sync schedule after a one-minute backend outage. The longer the outage, the more users lock together.",
+    "Processes waiting on the same resource all wake up at once. By default, Linux epoll delivers an event to every epoll instance attached to the same file descriptor. The nginx docs say that with accept_mutex off, all worker processes are notified about new connections, and when new connections are few, some workers just waste system resources."
+  ],
+  "whenNotToUse": [
+    "If retries multiply the request count, it's a retry storm. A thundering herd is the same number of requests arriving at one moment. When failed requests come back and the total grows several times over, cap the retry ratio with a retry budget first.",
+    "If the trigger is one hot cache key expiring, it's a cache stampede. Many requests recompute the expired key together, and it has its own defenses such as locking or serving the stale value. Facebook's memcache paper calls heavy reads on a key that writes keep invalidating a thundering herd.",
+    "If even load spread evenly exceeds capacity, it's plain overload. Spreading requests over time lowers only the peak. If the per-second rate after spreading still exceeds capacity, add capacity or shed load."
+  ],
+  "tradeoffs": [
+    "Spreading makes the work finish later. With RandomizedDelaySec=15min, the last host runs up to 15 minutes after the hour. In this simulation, 200 hosts with no delay finish 2 seconds after the hour but 160 calls are rejected; with RandomizedDelaySec=10 every call succeeds and the run takes 10.3 seconds. Arrivals per second must drop below capacity once spread, so make the window wider than the host count divided by the per-second capacity.",
+    "systemd's AccuracySec gathers runs together instead. AccuracySec is a power-saving setting that coalesces wake-ups, and it defaults to 1 minute. RandomizedDelaySec does the opposite and stretches runs over a longer period to reduce workload spikes. The systemd docs suggest AccuracySec=1us with a large RandomizedDelaySec to spread timers.",
+    "The delay can be fixed per host. FixedRandomDelay=true (since systemd 247) derives the delay from the machine ID, the user and the unit name, so it stays the same on every run. The systemd docs describe RandomizedDelaySec= as preventing resource congestion on the local system, and say RandomizedOffsetSec= (systemd 258) is most useful to prevent resource congestion on a remote service from a fleet of similarly configured clients. RandomizedOffsetSec= applies only to OnCalendar timers and adds its offset with no regard to manager startup time, so the calendar period holds across manager restarts. Google's cron hashes the job configuration to pick the run time.",
+    "Kernel and server settings reduce how many waiters wake. Since Linux 4.5, registering with EPOLLEXCLUSIVE means one or more of the epoll instances attached to the same target receive the event, rather than all of them. Since nginx 1.11.3, accept_mutex defaults to off, and the docs say it isn't needed on systems that support EPOLLEXCLUSIVE or when using reuseport.",
+    "The simulation is a simplified model. Each host sends one call, and the service handles capacity/s calls per second in arrival order. When the queue already holds queue limit calls, a new call is rejected at once, and rejected calls are not sent again."
+  ],
+  "cases": [
+    {
+      "title": "Google distributed cron",
+      "scenario": "Google spread midnight cron jobs with a hash. When many teams schedule daily jobs at midnight, datacenter usage can spike. Google extended the crontab format with a question mark meaning any value is acceptable, and the cron system hashes the job configuration to choose a time within the allowed range.",
+      "sourceLabel": "Google SRE book: Distributed Periodic Scheduling with Cron",
+      "sourceUrl": "https://sre.google/sre-book/distributed-periodic-scheduling/"
+    },
+    {
+      "title": "Google polling system",
+      "scenario": "Polling clients synchronized after short outages. Clients that started polling at random times became more synchronized during short outages or degraded operation, and peak load was easily 3x the average. Adding a random factor of ±1 minute (20%) to each retry flattened the traffic almost immediately.",
+      "sourceLabel": "Google Cloud Blog: How to avoid a self-inflicted DDoS attack (CRE life lessons)",
+      "sourceUrl": "https://cloud.google.com/blog/products/gcp/how-to-avoid-a-self-inflicted-ddos-attack-cre-life-lessons"
+    },
+    {
+      "title": "Clerk, September 2025",
+      "scenario": "Containers refreshed their database connections all at once every 15 minutes. After an automatic minor database upgrade on September 14, expired connections were recreated together, and connection recycling stayed synchronized, so load spiked every 15 minutes. On September 18, adding jitter to the connection pooling strategy brought database load below pre-incident levels.",
+      "sourceLabel": "Clerk: Postmortem of the database incident, September 2025",
+      "sourceUrl": "https://clerk.com/blog/2025-09-18-database-incident-postmortem"
+    },
+    {
+      "title": "Convex, T3 Chat, June 1 2025",
+      "scenario": "Dropped clients reconnected immediately and sent the same queries. A search index compaction invalidated subscriptions, the query spike overflowed a queue, and the server dropped WebSocket connections. The client reset its backoff after any successful connection, so connecting, expensive queries and disconnects repeated. Convex called it a thundering herd and listed a client library with more comprehensive backoff as an action item.",
+      "sourceLabel": "Convex: How Convex took down T3 Chat, June 1 2025 postmortem",
+      "sourceUrl": "https://news.convex.dev/how-convex-took-down-t3-chat-june-1-2025-postmortem/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Jitter",
+      "slug": "jitter",
+      "reason": "Add a random value to run, reconnect and connection-recycle times. Clients woken by the same event stop landing at the same moment. The systemd RandomizedDelaySec and pgxpool's MaxConnLifetimeJitter are examples."
+    },
+    {
+      "name": "Exponential Backoff",
+      "slug": "exponential-backoff",
+      "reason": "Delay each further attempt of a failed connection or request more. Fewer waves arrive after an outage. Without jitter, clients that failed at the same moment come back at the same moment."
+    },
+    {
+      "name": "Request Coalescing",
+      "reason": "Merge concurrent requests for the same resource into one. However many requests wake up, the origin sees one. The form used in front of a cache is covered under cache stampede."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "Reject work that can't be served, early. Accepted requests keep their response time even at the peak. It doesn't remove the burst, so pair it with spreading."
+    }
+  ]
+}

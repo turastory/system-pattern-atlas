@@ -1,0 +1,13 @@
+{
+  "summary": "The moment a popular cache key expires, many requests miss together and all recompute it against the database.",
+  "description": "A cache answers reads for a hot key until it expires or the cache empties. In the window before the first request puts a new value back, every request misses and runs the same expensive query. The number of requests in that window is the request rate times the recomputation time, and concurrent recomputations slow each other down, which widens the window. Locking, serving the stale value and early recomputation keep that crowd from reaching the database.",
+  "aliases": [
+    "dog-pile",
+    "dogpile",
+    "cache miss storm",
+    "cache choking",
+    "proxy_cache_lock",
+    "XFetch",
+    "singleflight"
+  ]
+}
