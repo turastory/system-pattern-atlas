@@ -421,7 +421,7 @@ export function ThunderingHerdDemo() {
               n={index + 1}
               r={L.badgeR}
               tone={steps[index] ?? "idle"}
-              {...(L.labelled
+              {...(L.labelled && index > 0
                 ? {
                     label: stepLabels[index],
                     labelAt: index === 2 ? ("below" as const) : ("above" as const),
@@ -429,6 +429,18 @@ export function ThunderingHerdDemo() {
                 : {})}
             />
           ))}
+          {/* The first step sits on the top row, so its name goes beside it */}
+          {L.labelled ? (
+            <Label
+              x={L.badges[0][0] + L.badgeR + 6}
+              y={L.badges[0][1]}
+              anchor="start"
+              size={L.badgeR + 0.5}
+              tone={(steps[0] ?? "idle") === "idle" ? "idle" : "on"}
+            >
+              {stepLabels[0]}
+            </Label>
+          ) : null}
 
           {/* Values next to what they measure */}
           <Measure
