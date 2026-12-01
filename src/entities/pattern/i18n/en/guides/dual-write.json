@@ -1,0 +1,61 @@
+{
+  "whenToUse": [
+    "Search results or cached values differ from the database and never catch up. It shows up where request-handling code commits to the database and then writes to Elasticsearch, Redis or Kafka separately. The wrong value stays until the same row is updated again.",
+    "Requests update the same row concurrently. Kleppmann describes two clients setting the same key to A and B: when the writes reach two datastores in different orders, one ends with A, the other with B, and they remain inconsistent permanently. In this simulation the database commits A then B, but A's index write lands after B's, so the database ends at 120 and the index at 100.",
+    "The process can die between the commit and the second write. Confluent's course describes an application that fails after the save completes but before the emit: the database is updated, but the event is never emitted. Nothing records what still has to be sent, so a restart doesn't repair it.",
+    "The second write happens first, inside the transaction. Confluent's course points out that no transaction spans both the database and the messaging platform, so a failure after the emit and before the commit leaves the event out while the state rolls back. In this simulation's index-first order, a rolled-back B leaves 120 in the index, a price the database never had."
+  ],
+  "whenNotToUse": [
+    "The second store isn't authoritative and can lose data. Facebook treats memcache as not the authoritative source, so it is allowed to evict data, and it deletes cached values instead of updating them. Deletes are idempotent, so sending one twice does no harm. Requests that refill the deleted key can still set a stale value, which is why Facebook added leases.",
+    "Both stores can join one transaction. Two tables in the same database commit together in one local transaction. When both stores support a distributed transaction such as XA, two-phase commit (two-phase-commit) can tie them together, but Kleppmann points out that many datastores don't support it.",
+    "Only one store is written and the others read its log. When a separate process moves committed changes, as change data capture or an outbox relay does, there is no dual write. Changes arrive later, but committed changes stay in the log so none is skipped, and changes to one row arrive in commit order."
+  ],
+  "tradeoffs": [
+    "Retrying the second write doesn't fix it. If the process dies, nothing is left to retry and nothing records what to resend. Confluent's course says the key is to separate the two writes so that one becomes dependent on the other. The outbox, CDC, event sourcing and listen to yourself are the ways to do that.",
+    "A version on the second write fixes only the ordering race. With version_type=external, Elasticsearch indexes a document only if the given version is strictly higher than the stored one, and rejects a lower or equal one with a 409 conflict. Sending the committed row version makes a late, older write fail. In this simulation's versioned mode the index stays at 120 when the writes are reordered, but stays at 100 when B dies after its commit.",
+    "Write only the database and derive the rest from its commit log. Kleppmann notes that writing to a single database and getting the log of writes from it works as well as writing to a log directly, and calls this change data capture (change-data-capture). When the broker messages must be a contract separate from the table layout, use a transactional outbox (transactional-outbox). The outbox entry's simulation shows step by step how commit-then-publish and publish-then-commit go wrong.",
+    "A sink that reads the log keeps order with versions too. With key.ignore=false, Confluent's Elasticsearch sink connector uses the record key as the document ID and the Kafka offset as the external version, so a repeated or out-of-order write is rejected. Upserts (write.method=upsert) carry no version. The default of behavior.on.null.values is FAIL, which stops the task at the first delete tombstone, so set it to delete.",
+    "Listen to yourself narrows the writes to the broker. The service writes only to Kafka and consumes its own event to update its database. Confluent's course notes that a caller reading right after its reply may not see the update yet, and that a validation failing later can't reach a caller that has moved on."
+  ],
+  "cases": [
+    {
+      "title": "Facebook memcache: leases and invalidation from the commit log",
+      "scenario": "Leases handle racing cache sets, and the commit log carries invalidations. A stale set happens when reordered concurrent updates leave an out-of-date value in memcache; a 64-bit lease token handed out on a cache miss is invalidated by a delete in between, and the late set is refused. Keys to invalidate are attached to the SQL statements that commit, and an mcsqueal daemon on every database extracts them from committed statements and broadcasts the deletes. Invalidation sent by web servers batches less effectively and gives little recourse when deletes are misrouted.",
+      "sourceLabel": "NSDI 2013: Scaling Memcache at Facebook",
+      "sourceUrl": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala"
+    },
+    {
+      "title": "Netflix: DBLog and Delta instead of dual writes",
+      "scenario": "Several stores are kept in sync with CDC instead of dual writes. A service can use MySQL, PostgreSQL, Aurora or Cassandra for operational data and Elasticsearch for indexing. Netflix found that dual writes and distributed transactions had limitations in feasibility, robustness and maintenance, and built the Delta synchronization platform and the DBLog CDC framework. DBLog runs in production for tens of microservices.",
+      "sourceLabel": "arXiv: DBLog: A Watermark Based Change-Data-Capture Framework",
+      "sourceUrl": "https://arxiv.org/abs/2010.12597"
+    },
+    {
+      "title": "Airbnb SpinalTap: search indexing pipelines",
+      "scenario": "Search indexes are fed from the changelog instead of dual writes. Airbnb noted that dual writes, which emit an event or schedule an RPC during the request, can't give ordering on commit time or keep transaction boundaries, and built SpinalTap to read the log. It keeps changes to each row in commit order and delivers at least once. Review, inbox and support ticket search use it to feed search backends such as Elasticsearch.",
+      "sourceLabel": "Airbnb Tech Blog: Capturing Data Evolution in a Service-Oriented Architecture",
+      "sourceUrl": "https://medium.com/airbnb-engineering/capturing-data-evolution-in-a-service-oriented-architecture-72f7c643ee6f"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Transactional Outbox",
+      "slug": "transactional-outbox",
+      "reason": "Use it when other services need a message. The message is stored in the same transaction as the business change, and a relay publishes it after the commit."
+    },
+    {
+      "name": "Change Data Capture",
+      "slug": "change-data-capture",
+      "reason": "Use it when a table's contents can move as they are, as for a search index or a cache. The application writes only to the database, and a connector reads the commit log and sends the changes."
+    },
+    {
+      "name": "Event Sourcing",
+      "reason": "Use it when events can be the source of truth for state. Subscribers read the stored events, so there is nothing to publish separately."
+    },
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "Use it when the write must be synchronously atomic. Both stores must support a distributed transaction such as XA. Participants take locks in the prepare phase and can't expose the data until the decision."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "Database changes must reach a search index, a cache or a data lake. The application writes only to the database, and a connector reads the commit log and sends the changes to Kafka. The two stores can't drift apart the way they do with a dual write (dual-write).",
+    "Deletes and intermediate states must not be missed. Shopify found that its earlier hourly queries on updated_at missed all hard deletes, missed changes that didn't touch updated_at, and lost intermediate states between runs. The commit log holds every row change.",
+    "The write path is hard to change. Reading the log adds no publishing code to the application. Airbnb saw reading the log as asynchronous and non-intrusive compared with triggers and polling, and as keeping ordering on commit time and transaction boundaries."
+  ],
+  "whenNotToUse": [
+    "Other services need an event contract. CDC events carry the table layout as it is, so a column change reaches consumers directly. Shopify noted that breaking changes, such as turning an integer column into a string, require consumers to update. To keep a separate contract, read a transactional outbox (transactional-outbox) with CDC.",
+    "Another system must read a write right after it. Changes arrive asynchronously after the commit. At Shopify, the p99 latency from a MySQL insert to the record being available in Kafka was under 10 seconds.",
+    "The database's log settings or grants can't be changed. The Debezium MySQL connector needs binlog_format=ROW, binlog_row_image=FULL and a server-id unique in the cluster. The PostgreSQL connector needs wal_level=logical and a replication slot, and on Amazon RDS the instance may have to be restarted after the parameter group change."
+  ],
+  "tradeoffs": [
+    "Delivery is at-least-once. Debezium delivers every change exactly once when operating normally, but may repeat some events while recovering from a fault. When a Kafka Connect process crashes, the connector resumes from the last recorded offset. Offsets are recorded every offset.flush.interval.ms (default 60000 ms), a Kafka Connect worker setting. The binlog file, position and GTID in each event identify duplicates. In this simulation the connector records position 1100 at 3 s and crashes at 3.5 s, so after the restart the delete at position 1200 and its tombstone go out again.",
+    "Order holds only per row. Debezium uses the primary key as the message key by default, and Kafka writes events with the same key to the same partition and serves them in the order written. Each table has its own topic, so order across tables is left to the consumer. The example replica remembers the last binlog position applied for each row and skips anything older. Binlog file names and positions belong to one MySQL server, so after a failover to another server, use GTIDs, which are unique across the replication topology.",
+    "Existing rows come first, in a snapshot. The binlog doesn't hold the full history. With snapshot.mode=initial, the Debezium MySQL connector reads the current binlog position under a global read lock, reads the rows in a REPEATABLE READ transaction as events with op r, and streams from that position. If the binlog is purged while the connector is stopped, it can't resume from its stored position; snapshot.mode=when_needed takes a new snapshot then. In this simulation, starting with no_data leaves row 2, which never changes, out of the replica.",
+    "A delete arrives as two records: a delete event and a tombstone. The delete event's before holds the deleted row, and the tombstone that follows has the same key and a null value (tombstones.on.delete, default true). Kafka log compaction treats the tombstone as a delete of every earlier message with that key and removes the tombstone itself after a while. In PostgreSQL, a table whose REPLICA IDENTITY is DEFAULT puts only the primary key columns in before, so set it to FULL when the whole deleted row is needed.",
+    "Schema changes work differently per database. The MySQL binlog also holds DDL: the connector parses it and records it with its binlog position in the schema history topic (schema.history.internal.kafka.topic), and on restart reads it back to rebuild the table structure at that position. PostgreSQL logical decoding doesn't support DDL, so the connector can't report DDL change events."
+  ],
+  "cases": [
+    {
+      "title": "Shopify: a sharded MySQL monolith",
+      "scenario": "Debezium captures more than 100 MySQL shards. One connector per shard sends the changes to Kafka, about 150 connectors on 12 Kubernetes pods. Over Black Friday and Cyber Monday 2020 the system averaged about 65,000 records per second, with spikes to 100,000. Initial snapshots take a read lock, so they run against read replicas, and topics are partitioned by primary key so one row's events stay in one partition.",
+      "sourceLabel": "Shopify Engineering: Capturing Every Change From Shopify's Sharded Monolith",
+      "sourceUrl": "https://shopify.engineering/capturing-every-change-shopify-sharded-monolith"
+    },
+    {
+      "title": "Netflix DBLog: mixing the snapshot into the log with watermarks",
+      "scenario": "Snapshot chunks are interleaved with log events, so streaming never stalls. Log processing pauses briefly, a low watermark is written to a watermark table, a chunk is selected in primary key order, and a high watermark is written. Primary keys that changed in the log between the two watermarks are removed from the chunk, so an older selected value can't overwrite a newer change. It takes no locks, and it stores the last completed chunk so it can pause and resume.",
+      "sourceLabel": "arXiv: DBLog: A Watermark Based Change-Data-Capture Framework",
+      "sourceUrl": "https://arxiv.org/abs/2010.12597"
+    },
+    {
+      "title": "LinkedIn Databus",
+      "scenario": "Changes are delivered in the source's commit order, grouped by transaction. Databus captures from Oracle and MySQL. A consumer that falls too far behind gets a consolidated snapshot of changes, and a new consumer with no data gets a snapshot from the Bootstrap service and then catches up from the relay. When it was open-sourced in 2013, its latest revision had run in production at LinkedIn since 2011.",
+      "sourceLabel": "LinkedIn Engineering: Open sourcing Databus: LinkedIn's low latency change data capture system",
+      "sourceUrl": "https://engineering.linkedin.com/data-replication/open-sourcing-databus-linkedins-low-latency-change-data-capture-system"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Transactional Outbox",
+      "slug": "transactional-outbox",
+      "reason": "Use it to keep the event contract apart from the table layout. Events go to an outbox table in the same transaction as the business change, and a relay reads only that table. The relay can be CDC."
+    },
+    {
+      "name": "Event Sourcing",
+      "reason": "Use it when events are the source of truth for state. CDC derives changes from table state; event sourcing stores the events first and builds state from them."
+    },
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "Use it when another store must change at the same moment as the source. Both stores must support a distributed transaction such as XA, and participants hold locks until the decision."
+    }
+  ]
+}

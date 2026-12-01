@@ -1,0 +1,5 @@
+{
+  "summary": "Writes to a database and to a broker, cache or search index with no shared transaction, so only one side changes or the writes land out of order.",
+  "description": "Request-handling code commits to the database and writes the same change to a broker, cache or search index separately. If the process dies between the two writes, only one side changes, and two requests that update the same row at once can reach the two stores in different orders. Either way there is no record to reconcile from, so the stores stay out of sync.",
+  "aliases": ["dual write problem", "dual writes", "stale set", "version_type=external"]
+}

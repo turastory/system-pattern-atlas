@@ -1,0 +1,12 @@
+{
+  "summary": "Reads the database's commit log and emits row changes as events.",
+  "description": "A connector reads the database's commit log, such as the MySQL binlog or the PostgreSQL WAL, and emits committed row changes as create, update and delete events to a log such as Kafka. It first reads the existing rows in a snapshot, then follows the log from that position. A restarted connector reads again from the last recorded position, so delivery is at-least-once, and order holds per row.",
+  "aliases": [
+    "CDC",
+    "transaction log tailing",
+    "log-based CDC",
+    "binlog",
+    "logical decoding",
+    "Debezium"
+  ]
+}
