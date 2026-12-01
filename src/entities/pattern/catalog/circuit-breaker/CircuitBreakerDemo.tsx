@@ -158,7 +158,7 @@ const NARROW: Layout = {
   rejected: { at: [117, 362], size: 28 },
 };
 
-/** The compact state diagram's positions (280 x 128). */
+/** The compact state diagram's positions (292 x 128). */
 const STATE_EDGES = (labels: (typeof COPY)["ko" | "en"]["edges"]): EdgeSpec[] => [
   {
     from: "CLOSED",
@@ -177,21 +177,23 @@ const STATE_EDGES = (labels: (typeof COPY)["ko" | "en"]["edges"]): EdgeSpec[] =>
     to: "HALF_OPEN",
     label: labels.wait,
     path: quad([236, 38], [232, 92], [196, 100]),
-    labelAt: [248, 78],
+    labelAt: [240, 62],
+    anchor: "start",
   },
   {
     from: "HALF_OPEN",
     to: "OPEN",
     label: labels.reopen,
     path: quad([168, 90], [196, 66], [212, 40]),
-    labelAt: [176, 58],
+    labelAt: [184, 56],
+    anchor: "end",
   },
   {
     from: "HALF_OPEN",
     to: "CLOSED",
     label: labels.close,
     path: quad([86, 100], [50, 92], [46, 40]),
-    labelAt: [8, 80],
+    labelAt: [6, 116],
     anchor: "start",
   },
 ];
@@ -407,7 +409,7 @@ export function CircuitBreakerDemo() {
           <ControlColumn title={copy.stateTitle} className="max-sm:order-3">
             <div className="max-w-[280px]">
               <StateDiagram
-                width={280}
+                width={292}
                 height={128}
                 title={copy.stateTitle}
                 current={state}
