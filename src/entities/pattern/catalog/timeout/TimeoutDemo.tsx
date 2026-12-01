@@ -218,6 +218,9 @@ export function TimeoutDemo() {
   const [, setFrame] = useState(0);
   const diagramRef = useRef<HTMLDivElement>(null);
   const narrow = useStageWidth(diagramRef) < 640;
+  const controlsRef = useRef<HTMLDivElement>(null);
+  // Four control columns leave the load values no room below this width, so they go two by two.
+  const twoByTwo = useStageWidth(controlsRef) < 1000;
   const { sim, slots } = run;
   const { config, workers } = sim.params;
 
@@ -505,8 +508,14 @@ export function TimeoutDemo() {
           )}
         </div>
 
-        <div className="mt-5 border-t border-slate-300/70 pt-4">
-          <ControlColumns template="minmax(0, 22fr) minmax(0, 44fr) minmax(0, 17fr) minmax(0, 17fr)">
+        <div ref={controlsRef} className="mt-5 border-t border-slate-300/70 pt-4">
+          <ControlColumns
+            template={
+              twoByTwo
+                ? "repeat(2, minmax(0, 1fr))"
+                : "minmax(0, 22fr) minmax(0, 44fr) minmax(0, 17fr) minmax(0, 17fr)"
+            }
+          >
             <ControlColumn title={copy.serviceTitle} className="max-sm:order-first">
               <ChoiceControl<FaultId>
                 label={copy.fault}
@@ -519,7 +528,7 @@ export function TimeoutDemo() {
               />
             </ControlColumn>
             <ControlColumn title={copy.routeTitle} restarts>
-              <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              <div className={`grid gap-x-6 gap-y-3 ${twoByTwo ? "" : "sm:grid-cols-2"}`}>
                 <RangeControl
                   label={copy.timeout}
                   param={CONFIG_NAMES.timeoutMs}
