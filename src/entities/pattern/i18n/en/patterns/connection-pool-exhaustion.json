@@ -1,0 +1,14 @@
+{
+  "summary": "Slow queries or connections never given back use up the pool, so other requests wait for a connection and slow down or fail.",
+  "description": "A connection pool lends a fixed number of database connections and takes them back. When slow queries or unclosed connections hold all of them, even requests with fast queries wait for a connection. The wait becomes response latency, and past the wait limit the request fails. The database itself can be idle at the time.",
+  "aliases": [
+    "pool exhaustion",
+    "connection timeout",
+    "connection leak",
+    "maximumPoolSize",
+    "connectionTimeout",
+    "leakDetectionThreshold",
+    "max_connections",
+    "SQLTransientConnectionException"
+  ]
+}

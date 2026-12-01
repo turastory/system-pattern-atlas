@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "Requests slow down or fail only while another tenant is busy. When the same request succeeds at other times and appears to fail randomly, suspect a noisy neighbor. The Azure Architecture Center names failures for a tenant that isn't consuming a large share of the resources as a sign of this problem. In this simulation, when tenant-a rises to 60 requests per second, most requests from tenants that send only 3 per second get 429, and those that are served wait up to about 1.4 s.",
+    "One shared queue fills with one tenant's requests. With a single queue, a request waits behind every earlier request, whichever tenant sent it. The Kubernetes API Priority and Fairness documentation explains that setting queues to 1 effectively disables the fair-queuing logic.",
+    "One workload takes over a shared database or cache. When one tenant's heavy queries use the database's connections, CPU or disk, other features on the same database slow down. The Azure Architecture Center recommends restricting the resource-intensive queries tenants can run, with a maximum returnable record count or a query time limit.",
+    "Containers on one node compete for CPU and memory. In Kubernetes, a container approaching its CPU limit is throttled, and a container over its memory limit may be killed by the kernel (OOM) once the kernel detects memory pressure. A container without a limit can use all the CPU and memory of the node, unless its namespace sets a default limit (LimitRange)."
+  ],
+  "whenNotToUse": [
+    "Isolation does not help when total load exceeds capacity. This is the case where each tenant uses a little but the sum exceeds the system's capacity. The Azure Architecture Center suggests scaling up or out, or placing tenants with complementary usage patterns across stamps.",
+    "Using spare capacity is not the problem. In Kubernetes a container may use more than its request when the node has room, and under contention containers with larger CPU requests get more CPU time. The problem is taking other tenants' share when there is contention.",
+    "If only one tenant is slow and its neighbors are fine, look elsewhere. Check that tenant's data size and request pattern first. Recording usage per tenant is what lets you tell the two apart."
+  ],
+  "tradeoffs": [
+    "Put a limit on each tenant. The Azure Architecture Center recommends quotas through throttling or rate limiting so that one tenant cannot overwhelm the system, and being transparent with clients about those limits. A Kubernetes ResourceQuota limits the total resources a namespace can consume.",
+    "Shuffle sharding shrinks the blast radius. In the AWS Builders' Library example, splitting 8 workers into 4 shards of 2 limits one customer's problem to 25% of the service. Shuffle shards of 2 out of 8 workers come in 28 combinations, so the scope of impact drops to 1/28. In this simulation, with queues=8 and handSize=2, tenant-b, tenant-f and tenant-h, which share one queue with tenant-a, use their other queue and finish within 240 ms.",
+    "Fair queuing gives every waiting flow its turn. Kubernetes API Priority and Fairness dispatches requests from its queues with fair queuing so that a poorly-behaved controller need not starve others. A larger handSize makes collisions between two flows less likely, but makes it more likely that a small number of flows can dominate the server. In this simulation, raising handSize to 4 lets tenant-a get more served while four other tenants wait over 1.5 s.",
+    "Give containers both requests and limits. The kube-scheduler uses requests to pick a node for the Pod, and the kubelet keeps a container from using more than its limit. With only a limit set, Kubernetes copies the limit as the request. In cgroup v2, cpu.max defaults to 'max 100000' (no limit) and cpu.weight defaults to 100.",
+    "Splitting costs efficiency. The AWS Builders' Library notes that with only two workers per shard more slack capacity must be kept for failures. When a bulkhead fixes each side's share, one side cannot use what the other leaves idle. Kubernetes APF reduces this loss by letting under-utilized priority levels lend concurrency to busy ones.",
+    "The simulation is a simplified model. Eight tenants share one server that runs 4 requests at once. Every request takes 100 ms, and a free seat goes to the queues with requests in turn (round robin). Kubernetes picks the queue with the earliest finish time in virtual time, so this order is a simplification of the model. Tenant names are hashed with FNV-1a instead of Kubernetes' SHA-256, and hands are dealt the same way Kubernetes deals them. Requests arrive at even intervals, so with a single queue some tenants' requests always reach it while it is full and every one of them is rejected. This too comes from the model."
+  ],
+  "cases": [
+    {
+      "title": "GitHub, October 6, 2026",
+      "scenario": "A migration workload used up a shared database's connections. GitHub Enterprise Importer sent a burst of very large queries; together with normal traffic they used all of the database's connections, so github.com features relying on the same database failed or slowed down. At the peak about 1.3% of all requests failed or timed out. GitHub made each importer query small and fixed in size and is automating importer backoff when the database is under strain.",
+      "sourceLabel": "GitHub Blog: GitHub availability report: October 2026",
+      "sourceUrl": "https://github.blog/news-insights/company-news/github-availability-report-october-2026/"
+    },
+    {
+      "title": "Discord, Cassandra message cluster",
+      "scenario": "Heavy reads on one channel slowed other queries on the same node. When the node serving a hot partition fell behind, other queries to that node were affected, and quorum reads and writes widened the impact to more users. Discord put data services in front of the database that coalesce concurrent requests for the same row into one query.",
+      "sourceLabel": "Discord Blog: How Discord Stores Trillions of Messages",
+      "sourceUrl": "https://discord.com/blog/how-discord-stores-trillions-of-messages"
+    },
+    {
+      "title": "Amazon Route 53: shuffle sharding",
+      "scenario": "A domain under DDoS attack does not affect other domains. Route 53 arranges its capacity into 2048 virtual name servers and assigns every domain a shuffle shard of four of them. There are about 730 billion possible shuffle shards, and no domain shares more than two virtual name servers with any other.",
+      "sourceLabel": "AWS Builders' Library: Workload isolation using shuffle-sharding",
+      "sourceUrl": "https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "Splits resources per tenant or kind of work. One side cannot use the other side's share."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "Caps requests per tenant. Excess requests are rejected before one tenant takes over the shared capacity."
+    },
+    {
+      "name": "Shuffle Sharding",
+      "reason": "Assigns each tenant a different combination of workers. Few other tenants share every worker that one tenant breaks."
+    },
+    {
+      "name": "Cell-Based Architecture",
+      "reason": "Splits tenants into cells. A problem in one cell does not reach tenants in other cells."
+    },
+    {
+      "name": "Resource Requests and Limits",
+      "reason": "Sets CPU and memory requests and limits per Pod. One Pod cannot take another Pod's share on the same node."
+    }
+  ]
+}

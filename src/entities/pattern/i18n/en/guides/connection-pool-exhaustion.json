@@ -1,0 +1,62 @@
+{
+  "whenToUse": [
+    "Queries are fast but responses are slow. The time spent waiting for a connection is added to the response. When HikariCP's pool has reached maximumPoolSize (default 10) and no connection is idle, getConnection() blocks for up to connectionTimeout (default 30000 ms). In this simulation, when the /reports query slows to 8 s, the mean latency of /orders, whose query takes 20 ms, rises to about 4 s.",
+    "Requests fail because no connection is available. Past connectionTimeout HikariCP throws SQLTransientConnectionException with the pool state in the message. In our run with maximumPoolSize=2 and connectionTimeout=1000 the message, after the pool name, was 'Connection is not available, request timed out after 1001ms (total=2, active=2, idle=0, waiting=0)'. When active equals total, the pool is used up.",
+    "The database is idle but the pool has nothing to lend. A connection that was never closed shows up in PostgreSQL as an idle session, while the pool still counts it as lent. In our run, with two connections left unclosed, pg_stat_activity showed both sessions idle and the next request failed after 1000 ms.",
+    "The database refuses new connections. Every app instance has its own pool, so when instances times maximumPoolSize exceeds the server's limit, connecting fails first. PostgreSQL's max_connections is typically 100 by default, and superuser_reserved_connections (default 3) of them are kept for superusers. In our run with max_connections=8, a regular role opened 5 connections, 8 minus the 3 reserved, and the sixth was refused with SQLSTATE 53300. A superuser could still connect after that."
+  ],
+  "whenNotToUse": [
+    "A saturated database is not a pool problem. When CPU or disk is at its limit, more connections only move the wait into the database. The HikariCP wiki shows a PostgreSQL benchmark whose TPS flattens out at around 50 connections, and gives ((core_count * 2) + effective_spindle_count) as a starting point.",
+    "Threads waiting for a connection are normal. The HikariCP wiki recommends a small pool saturated with threads waiting for connections. Exhaustion starts when the wait passes connectionTimeout or the caller's timeout.",
+    "Failing to open new connections gives the same timeout. When the network, authentication or the server keeps connections from being made, getConnection() fails after connectionTimeout even though nothing is lent. HikariCP attaches the last connection failure as the cause of the timeout exception, so check that cause first."
+  ],
+  "tradeoffs": [
+    "Cap how long a query can hold a connection. PostgreSQL's statement_timeout (default 0, off) aborts any statement that runs longer, and the connection goes back to the pool. In our run with statement_timeout=1000, a 3 s query was cancelled at 1000 ms with SQLSTATE 57014, and the waiting request got a connection 800 ms after it asked. In this simulation, statement_timeout at 2000 makes only /reports fail, and /orders stay at 20 ms.",
+    "connectionTimeout defaults to 30 seconds. With the default a request waits up to 30 s for a connection, and 0 makes it wait practically forever. HikariCP rejects values below 250 ms. In this simulation, with connectionTimeout at 1000 /orders fail after 1 s with the same message HikariCP gives.",
+    "Give long-running work its own pool. For systems that mix long-running and very short transactions, the HikariCP wiki suggests two pool instances, one for long-running jobs and another for realtime queries. In this simulation, giving /reports a separate pool of 3 connections keeps /orders at 20 ms while only /reports queue.",
+    "Leak detection only logs. With leakDetectionThreshold (default 0, off), a connection out of the pool longer than that is logged at WARN with the borrower's stack trace. Below 2000 ms the setting is disabled with a warning. The connection is not taken back, so the borrower must close it in finally or try-with-resources. In our run the warning appeared about 2000 ms after the borrow, and the pool stayed empty afterwards.",
+    "Work out the database's limit before growing the pool. The sum of maximumPoolSize over all instances must stay below max_connections minus the reserved slots. With many instances, put a pooler such as PgBouncer in front. With pool_mode=transaction PgBouncer releases a server connection back to the pool when the transaction finishes, and default_pool_size (default 20) is the maximum number of server connections per user and database pair.",
+    "The simulation is a simplified model. One app instance serves /orders (100 per second, 20 ms) and /reports (2 per second, 200 ms) through one HikariCP pool. A returned connection goes to the longest waiter. HikariCP also hands connections to waiting threads through a fair (FIFO) queue, but a thread that has just asked can take an idle connection first. A query takes the same time however many run at once."
+  ],
+  "cases": [
+    {
+      "title": "GitHub, May 4, 2023",
+      "scenario": "The connection pool of the database proxy layer ran out. Git operations, APIs, Issues, Pull Requests, Actions and other services were degraded for 30 minutes. Earlier updates to the proxy layer's pool configuration had been applied inconsistently. GitHub recovered by failing over the primary of the repositories database cluster, then audited and fixed the pool configuration and changed its configuration automation.",
+      "sourceLabel": "GitHub Blog: GitHub Availability Report: May 2023",
+      "sourceUrl": "https://github.blog/news-insights/company-news/github-availability-report-may-2023/"
+    },
+    {
+      "title": "GitHub, February 25, 2020",
+      "scenario": "Active connections in the connection pooling layer crossed a critical threshold. Active database connections in ProxySQL, which does connection pooling, stayed above the threshold after remediation, so writes to the mysql1 cluster stalled and services were degraded for 2 hours 12 minutes. GitHub said its earlier investigation had found the file descriptor limits on the ProxySQL nodes far lower than intended and insufficient to maintain throughput at high load. The process manager had silently reduced LimitNOFILE from 1073741824 to 65536.",
+      "sourceLabel": "GitHub Blog: February service disruptions post-incident analysis",
+      "sourceUrl": "https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/"
+    },
+    {
+      "title": "Buttondown, March 31, 2026",
+      "scenario": "The database was healthy, but it hit its connection limit. Queries, CPU and memory were fine, and new requests failed because they could not acquire a connection. In the second outage the tool used to kill queries could not connect either, so the database was restarted. The health check mostly returned 200 because its requests landed on workers that already held connections. Buttondown's follow-ups include reserved administrative connections, an alert on connection count as a share of the maximum, and a health check that runs a query.",
+      "sourceLabel": "Buttondown: Database connection exhaustion",
+      "sourceUrl": "https://buttondown.com/blog/incident-0024"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "Puts limits on queries and on getting a connection. Connections are not tied up for long, and waiting requests give up at a set time."
+    },
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "Splits pools by use. One slow kind of work cannot take every connection."
+    },
+    {
+      "name": "Cascading Failure",
+      "slug": "cascading-failure",
+      "reason": "Covers pool exhaustion spreading to callers. Requests waiting for a connection hold threads, so the services that call this one slow down and fail too."
+    },
+    {
+      "name": "Little's Law",
+      "reason": "Works out how many connections are needed. Connections in use at once equal queries per second times query time, so slower queries exhaust the pool at the same traffic."
+    }
+  ]
+}

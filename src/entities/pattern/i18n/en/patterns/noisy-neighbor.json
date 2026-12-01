@@ -1,0 +1,12 @@
+{
+  "summary": "One tenant on a shared resource uses so much of it that other tenants slow down or fail.",
+  "description": "When tenants or workloads share CPU, disk, a database or a queue, one side's usage degrades the other side's performance. The sign is slow or rejected requests from tenants that use little. Sharing cannot be removed, so per-tenant limits, isolation, fair queuing and shuffle sharding shrink how far one tenant's load reaches.",
+  "aliases": [
+    "noisy neighbour",
+    "tenant isolation",
+    "API Priority and Fairness",
+    "handSize",
+    "queueLengthLimit",
+    "shuffle sharding"
+  ]
+}

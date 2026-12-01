@@ -1,0 +1,44 @@
+# Kubernetes API Priority and Fairness: requests from the members of group "tenants" share one
+# priority level, and each user is its own flow, so one busy tenant cannot starve the others.
+# Field reference: https://kubernetes.io/docs/reference/kubernetes-api/policy-resources/priority-level-configuration-v1/
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: PriorityLevelConfiguration
+metadata:
+  name: tenants
+spec:
+  type: Limited
+  limited:
+    # This level's share of the API server's concurrency (--max-requests-inflight plus
+    # --max-mutating-requests-inflight), relative to the other levels' shares.
+    nominalConcurrencyShares: 30
+    limitResponse:
+      type: Queue
+      queuing:
+        # 8 queues and hands of 2 give 28 different hands; a tenant waits behind the busy one
+        # only if both of its queues are in the busy tenant's hand.
+        queues: 8
+        handSize: 2
+        # When every seat is taken, a queue holding this many requests answers 429.
+        queueLengthLimit: 50
+---
+apiVersion: flowcontrol.apiserver.k8s.io/v1
+kind: FlowSchema
+metadata:
+  name: tenants
+spec:
+  priorityLevelConfiguration:
+    name: tenants
+  matchingPrecedence: 1000
+  # One flow per requesting user.
+  distinguisherMethod:
+    type: ByUser
+  rules:
+    - subjects:
+        - kind: Group
+          group:
+            name: tenants
+      resourceRules:
+        - verbs: ["*"]
+          apiGroups: ["*"]
+          resources: ["*"]
+          namespaces: ["*"]
