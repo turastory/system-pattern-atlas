@@ -55,7 +55,7 @@
     {
       "name": "Two-Phase Commit",
       "slug": "two-phase-commit",
-      "reason": "Use it when the write must be synchronously atomic. Both stores must support a distributed transaction such as XA. Participants take locks in the prepare phase and can't expose the data until the decision."
+      "reason": "Use it when the write must be synchronously atomic. Both stores must support a distributed transaction such as XA. Participants keep the locks they took while working until the decision, and can't expose the data before it."
     }
   ]
 }

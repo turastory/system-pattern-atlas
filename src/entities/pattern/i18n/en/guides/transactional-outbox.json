@@ -51,7 +51,7 @@
     {
       "name": "Two-Phase Commit",
       "slug": "two-phase-commit",
-      "reason": "Use it when the publish must be synchronously atomic. The database and the broker must both support a distributed transaction such as XA. Participants hold locks from the prepare phase and can't expose changed data until the decision."
+      "reason": "Use it when the publish must be synchronously atomic. The database and the broker must both support a distributed transaction such as XA. Participants keep the locks they took while working until the decision, and can't expose changed data before it."
     },
     {
       "name": "Event Sourcing",

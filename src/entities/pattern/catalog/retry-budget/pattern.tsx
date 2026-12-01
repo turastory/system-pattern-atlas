@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const retryBudgetPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const retryBudgetPattern: Pattern = {
   slug: "retry-budget",
   name: "Retry Budget",
   nameKo: "재시도 예산",
@@ -23,6 +23,14 @@ export const retryBudgetPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> 
     "재시도할 수 있는 양을 전체 요청이나 성공 수에 비례하게 묶습니다. 실패가 드물면 재시도가 평소대로 나가고, 많은 요청이 함께 실패하면 예산이 바닥나 재시도 없이 바로 실패합니다. 장애 중 재시도로 부하가 몇 배로 불어나는 것을 막는 대신, 다시 보냈으면 성공했을 요청 일부를 포기합니다.",
   tags: ["gRPC", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/retry-budget/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/retry-budget/RetryBudgetDemo").then(
+      (m) => m.RetryBudgetDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/retry-budget/RetryBudgetThumbnail").then(
+      (m) => m.RetryBudgetThumbnail,
+    ),
   sources: [
     {
       fileName: "budget.ts",
