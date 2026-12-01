@@ -32,7 +32,7 @@ export const guide: PatternGuide = {
     {
       title: "Kafka Connect: errors.deadletterqueue.topic.name",
       scenario:
-        "싱크 커넥터가 처리하지 못한 레코드를 DLQ 토픽에 씁니다. errors.tolerance=all과 함께 쓰고, 컨텍스트 헤더를 켜면 원래 토픽, 파티션, 오프셋과 예외가 __connect.errors.* 헤더로 붙습니다. 처음에는 변환과 컨버터 단계의 실패만 다뤘고, Kafka 2.6부터 ErrantRecordReporter로 싱크 태스크가 put()에서 실패한 레코드도 보냅니다. 소스 커넥터에는 DLQ가 없습니다.",
+        "싱크 커넥터가 처리하지 못한 레코드를 DLQ 토픽에 씁니다. 보통 errors.tolerance=all과 함께 쓰지만, Kafka Connect 4.1.1에서는 none이어도 레코드를 DLQ에 쓴 뒤 태스크가 실패했습니다. 컨텍스트 헤더를 켜면 원래 토픽, 파티션, 오프셋과 예외가 __connect.errors.* 헤더로 붙습니다. 처음에는 변환과 컨버터 단계의 실패만 다뤘고, Kafka 2.6부터 ErrantRecordReporter로 싱크 태스크가 put()에서 실패한 레코드도 보냅니다. 소스 커넥터에는 DLQ가 없습니다.",
       sourceLabel: "Confluent blog: Kafka Connect Deep Dive, Error Handling and Dead Letter Queues",
       sourceUrl:
         "https://www.confluent.io/blog/kafka-connect-deep-dive-error-handling-dead-letter-queues/",

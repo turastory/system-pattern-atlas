@@ -1,0 +1,62 @@
+{
+  "whenToUse": [
+    "In an ordered partition, every message behind it stops. Kafka remembers a consumer's position in each partition as a single integer, the offset of the next message to consume. Unless the failing record is skipped, the position stays in front of it, and the records that arrive behind it pile up unprocessed. In this simulation, with errors.tolerance=none the task turns FAILED at o-3 and consumer lag grows by one each step, reaching 14 at step 16.",
+    "A restart fails again at the same place. With errors.tolerance=none (the default), Kafka Connect fails the task immediately on any error. On Kafka Connect 4.1.1, a task reading a topic whose third record was truncated JSON went FAILED with \"Tolerance exceeded in error handler\". Restarting the task through the REST API failed it again at the same offset.",
+    "A requeued message comes back without end and burns resources. RabbitMQ places a requeued message back at its original position in the queue when possible. The docs warn that if all consumers requeue, they create a requeue/redelivery loop that can be costly in network bandwidth and CPU. Classic queues have no poison message handling; quorum queues compare failed delivery attempts with delivery-limit.",
+    "A skipping default can also drop the poison message with only a log line. By default, Spring Kafka's DefaultErrorHandler uses FixedBackOff(0L, 9): after ten failures the record is logged at ERROR and skipped. In Kafka Connect, turning on errors.tolerance=all alone drops failed records with no record of them. In this simulation, errors.tolerance=all alone leaves o-3 neither in the sink nor in the log."
+  ],
+  "whenNotToUse": [
+    "When every message fails, the problem is downstream. If a database or an external API is down, healthy messages fail with the same error. Skipping or moving messages then takes healthy ones out of the flow too. Lengthen the retry interval or stop consuming with a circuit breaker.",
+    "A message that succeeds after a few attempts is a transient failure. Set the attempt threshold high enough for transient failures to clear. Spring Kafka hands only exceptions unlikely to be resolved on a retried delivery, such as DeserializationException and MessageConversionException, to the recoverer on the first failure.",
+    "A successful message that comes again is duplicate processing. A poison message is a failure that repeats. A successful processing that happens once more is covered in the duplicate-processing entry."
+  ],
+  "tradeoffs": [
+    "Decide where attempts are counted. In SQS the broker counts with the redrive policy's maxReceiveCount, and in RabbitMQ quorum queues with delivery-limit (default 20 since 4.0; -1 disables it). A quorum queue dead-letters a message past the limit if a dead-letter exchange is configured and drops it otherwise. Since 4.3, with AMQP 0.9.1 only basic.reject and lost connections count, not a basic.nack requeue, so return messages with basic.reject when the limit should end the loop. Kafka only remembers a position per partition, so a consumer-side setting decides, such as Spring Kafka's FixedBackOff or Kafka Connect's errors.tolerance.",
+    "Leave a trace when skipping. In Kafka Connect, turn on errors.log.enable and errors.deadletterqueue.topic.name together. On Kafka Connect 4.1.1 with errors.deadletterqueue.context.headers.enable=true, the DLQ record carried the original topic, partition, offset, failed stage (VALUE_CONVERTER) and exception class as __connect.errors.* headers. For a sink connector, the error log holds only the record's topic, partition, offset and timestamp, never its key or value, even with errors.log.include.messages=true. Handling moved messages is covered in the dead-letter-queue entry.",
+    "Take exceptions that no retry fixes out on the first failure. Spring Kafka doesn't retry deserialization and conversion exceptions by default. A deserialization failure happens before poll() returns, so Spring can't handle it. Wrapping the deserializer in ErrorHandlingDeserializer brings the failed record to the listener with the exception in a header, and the error handler can send it to the DLT.",
+    "Even with errors.tolerance=none, a copy goes to the DLQ. On Kafka Connect 4.1.1 with a DLQ topic set and errors.tolerance=none, the broken record was written to the DLQ and then the task went FAILED. Restarting the task added another copy of the same record. In the 4.1.1 source, RetryWithToleranceOperator sends the failed record to the log and DLQ reporters before it applies errors.tolerance. Counting poison messages by DLQ size overcounts by the number of restarts.",
+    "One failure in a batch holds back the good records before it. Kafka Connect converts the whole batch from a poll before handing it to the connector. On Kafka Connect 4.1.1, when six records arrived in one batch, the failure of the third kept the first two from being written as well. AWS Lambda's BisectBatchOnFunctionError splits a failed batch in two and retries, isolating bad records."
+  ],
+  "cases": [
+    {
+      "title": "Spring Kafka: a record that can't be deserialized",
+      "scenario": "A consumer can loop endlessly on one record it can't deserialize. The post, by an engineer at ING, explains that such records appear when a producer changes its serializer or a different producer writes to the topic. The offset doesn't move, so the consumer tries again and again very rapidly, logging a line on every failure, and can write gigabytes of logs until the disk fills. The post recommends Spring Kafka's ErrorHandlingDeserializer and, since 2.3, a DeadLetterPublishingRecoverer that publishes the record to a dead letter topic.",
+      "sourceLabel": "Confluent blog: Spring for Apache Kafka, Beyond the Basics: Can Your Kafka Consumers Handle a Poison Pill?",
+      "sourceUrl": "https://www.confluent.io/blog/spring-kafka-can-your-kafka-consumers-handle-a-poison-pill/"
+    },
+    {
+      "title": "AWS Lambda: a record that blocks a Kinesis shard",
+      "scenario": "With default settings, Lambda retries a failed batch until the records expire. The event source mapping's MaximumRetryAttempts and MaximumRecordAgeInSeconds default to -1 (infinite), so the AWS docs say a bad record can block processing on the affected shard for up to one week with the default settings. The docs advise a reasonable number of retries and maximum record age, and an on-failure destination keeps the discarded records.",
+      "sourceLabel": "AWS Lambda docs: Retain discarded batch records for a Kinesis Data Streams event source",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/kinesis-on-failure-destination.html"
+    },
+    {
+      "title": "Azure Functions: the queue trigger's poison queue",
+      "scenario": "When a function fails five times on the same queue message, the runtime moves the message aside. If all five attempts, including the first, fail, it adds the message to a queue named <originalqueuename>-poison; to handle poison messages manually, check the message's dequeueCount. A failed message becomes visible again after the visibilityTimeout in host.json, whose default of zero makes it reappear for reprocessing immediately.",
+      "sourceLabel": "Microsoft Learn: Azure Queue storage trigger for Azure Functions",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-storage-queue-trigger#poison-messages"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Dead Letter Queue",
+      "slug": "dead-letter-queue",
+      "reason": "Moves a message that failed a set number of times to a separate queue. The messages behind it keep flowing, and the moved one is processed again after the cause is fixed."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "Gets past transient failures by trying again. A poison message needs a cap on attempts for the repetition to end."
+    },
+    {
+      "name": "Exponential Backoff",
+      "slug": "exponential-backoff",
+      "reason": "Lengthens the interval between retries. When a downstream outage fails every message, it keeps healthy messages from being mistaken for poison and moved out."
+    },
+    {
+      "name": "Duplicate Processing",
+      "slug": "duplicate-processing",
+      "reason": "A different failure in which the same message comes again. A poison message repeats a failure; duplicate processing leaves a successful effect twice."
+    }
+  ]
+}

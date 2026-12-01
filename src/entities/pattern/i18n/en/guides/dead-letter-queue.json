@@ -25,7 +25,7 @@
     },
     {
       "title": "Kafka Connect: errors.deadletterqueue.topic.name",
-      "scenario": "A sink connector writes records it can't process to a dead-letter topic. It is used with errors.tolerance=all, and with context headers enabled the original topic, partition, offset and exception arrive as __connect.errors.* headers. At first it covered only failures in transformations and converters; since Kafka 2.6, ErrantRecordReporter lets sink tasks report records that fail in put() too. Source connectors have no dead letter queue.",
+      "scenario": "A sink connector writes records it can't process to a dead-letter topic. It is usually paired with errors.tolerance=all, but on Kafka Connect 4.1.1 the record also went to the DLQ with errors.tolerance=none, and then the task failed. With context headers enabled the original topic, partition, offset and exception arrive as __connect.errors.* headers. At first it covered only failures in transformations and converters; since Kafka 2.6, ErrantRecordReporter lets sink tasks report records that fail in put() too. Source connectors have no dead letter queue.",
       "sourceLabel": "Confluent blog: Kafka Connect Deep Dive, Error Handling and Dead Letter Queues",
       "sourceUrl": "https://www.confluent.io/blog/kafka-connect-deep-dive-error-handling-dead-letter-queues/"
     },

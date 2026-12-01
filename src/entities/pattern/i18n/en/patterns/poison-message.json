@@ -1,0 +1,12 @@
+{
+  "summary": "A message that fails every time it is processed keeps being retried and blocks the queue.",
+  "description": "One message that fails however often it is received stops a consumer or makes it repeat the same failure. In an ordered partition or message group, every message behind it waits. Common causes are a corrupted body, a changed serialization format and a value the code doesn't know, and it goes on until the broker or the consumer counts the attempts and moves or skips the message.",
+  "aliases": [
+    "poison pill",
+    "poison queue",
+    "poison record",
+    "head-of-line blocking",
+    "errors.tolerance",
+    "delivery-limit"
+  ]
+}

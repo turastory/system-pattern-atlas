@@ -1,0 +1,12 @@
+{
+  "summary": "A retry or redelivery applies the same work twice.",
+  "description": "The same message or request is processed twice, so a charge, an email or a counter increment happens twice. An at-least-once broker hands a message out again when its consumer leaves the group or dies after processing but before committing its position. A client retrying after a lost response, a webhook resent after a timeout and an outbox relay republishing a row have the same effect.",
+  "aliases": [
+    "double charge",
+    "double processing",
+    "duplicate delivery",
+    "redelivery",
+    "max.poll.interval.ms",
+    "CommitFailedException"
+  ]
+}
