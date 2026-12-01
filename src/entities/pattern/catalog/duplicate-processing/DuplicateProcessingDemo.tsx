@@ -71,8 +71,6 @@ import { useStageWidth } from "@/shared/sim/useStageWidth";
 
 /** Time the stage keeps showing the end of a run before the clock stops. */
 const END_PAUSE_MS = 800;
-/** A ChoiceControl header whose config name may shrink instead of leaving its column. */
-const CHOICE_FIT = "[&_span[id]]:min-w-0";
 const RELATED = ["idempotency-key", "idempotent-consumer", "delivery-semantics"] as const;
 const RECORD_OPTIONS = [1, 2, 3, 6] as const;
 
@@ -648,12 +646,7 @@ export function DuplicateProcessingDemo() {
                 : "minmax(0, 1.4fr) minmax(0, 1fr)"
             }
           >
-            <ControlColumn
-              title={copy.consumerTitle}
-              tip={copy.consumerTip}
-              restarts
-              className={CHOICE_FIT}
-            >
+            <ControlColumn title={copy.consumerTitle} tip={copy.consumerTip} restarts>
               <ChoiceControl
                 label={copy.records}
                 param={CONFIG_NAMES.maxPollRecords}

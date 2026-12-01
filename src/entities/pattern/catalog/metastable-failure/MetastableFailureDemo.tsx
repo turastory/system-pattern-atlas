@@ -59,8 +59,6 @@ const TRIGGERS: Record<Trigger["kind"], { factor: number; durationMs: number }> 
   capacity: { factor: 0, durationMs: 2000 },
   load: { factor: 1.5, durationMs: 3000 },
 };
-/** A ChoiceControl header whose config name may shrink instead of leaving its column. */
-const CHOICE_FIT = "[&_span[id]]:min-w-0";
 const RELATED = ["retry-storm", "cascading-failure", "load-shedding"] as const;
 
 const seconds = (ms: number) => (ms / 1000).toFixed(1);
@@ -697,7 +695,7 @@ export function MetastableFailureDemo() {
                 : "repeat(2, minmax(0, 1fr))"
             }
           >
-            <ControlColumn title={copy.loadTitle} className={CHOICE_FIT}>
+            <ControlColumn title={copy.loadTitle}>
               <RangeControl
                 label={copy.usersPerSecond}
                 tip={copy.usersTip}
@@ -756,7 +754,7 @@ export function MetastableFailureDemo() {
                 </ActionButton>
               </div>
             </ControlColumn>
-            <ControlColumn title={copy.retryTitle} className={CHOICE_FIT}>
+            <ControlColumn title={copy.retryTitle}>
               <ChoiceControl
                 label={copy.retries}
                 param={CONFIG_NAMES.numRetries}

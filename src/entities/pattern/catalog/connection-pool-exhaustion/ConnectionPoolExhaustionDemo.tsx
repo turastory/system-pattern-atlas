@@ -59,8 +59,6 @@ import { useStageWidth } from "@/shared/sim/useStageWidth";
 const CHART_BUCKETS = 60; // 30 s of 0.5 s buckets
 const QUEUE_CELLS = 12;
 const REPORT_POOL_SIZE = 3;
-/** A ChoiceControl header whose config name may shrink instead of leaving its column. */
-const CHOICE_FIT = "[&_span[id]]:min-w-0";
 const RELATED = ["bulkhead", "timeout", "cascading-failure"] as const;
 
 type FaultKind = "slow" | "leak";
@@ -739,7 +737,7 @@ export function ConnectionPoolExhaustionDemo() {
                 : "repeat(2, minmax(0, 1fr))"
             }
           >
-            <ControlColumn title={copy.poolTitle} restarts className={CHOICE_FIT}>
+            <ControlColumn title={copy.poolTitle} restarts>
               <RangeControl
                 label={copy.poolSize}
                 param={CONFIG_NAMES.maximumPoolSize}
@@ -767,7 +765,7 @@ export function ConnectionPoolExhaustionDemo() {
                 onChange={(checked) => restart({ isSplit: checked })}
               />
             </ControlColumn>
-            <ControlColumn title={copy.pgTitle} restarts tip={copy.pgTip} className={CHOICE_FIT}>
+            <ControlColumn title={copy.pgTitle} restarts tip={copy.pgTip}>
               <ChoiceControl
                 label={copy.statementTimeout}
                 param={CONFIG_NAMES.statementTimeout}
@@ -780,12 +778,7 @@ export function ConnectionPoolExhaustionDemo() {
                 onChange={(value) => restart({ statementTimeout: value })}
               />
             </ControlColumn>
-            <ControlColumn
-              title={copy.faultTitle}
-              restarts
-              tip={copy.faultTip}
-              className={CHOICE_FIT}
-            >
+            <ControlColumn title={copy.faultTitle} restarts tip={copy.faultTip}>
               <ChoiceControl<FaultKind>
                 label={copy.trigger}
                 tip={copy.triggersTip}

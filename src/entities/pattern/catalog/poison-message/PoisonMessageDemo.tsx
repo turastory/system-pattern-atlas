@@ -59,8 +59,6 @@ import { useStageWidth } from "@/shared/sim/useStageWidth";
 /** Time the stage keeps showing the end of a run before the clock stops. */
 const END_PAUSE_MS = 800;
 const END_MS = STEPS * STEP_MS;
-/** A ChoiceControl header whose config name may shrink instead of leaving its column. */
-const CHOICE_FIT = "[&_span[id]]:min-w-0";
 const RELATED = ["dead-letter-queue", "delivery-semantics", "duplicate-processing"] as const;
 const TOLERANCES = ["none", "all"] as const;
 
@@ -543,12 +541,7 @@ export function PoisonMessageDemo() {
 
         <div className="mt-4 border-t border-slate-300/70 pt-4">
           <ControlColumns template="minmax(0, 1.6fr) minmax(0, 1fr)">
-            <ControlColumn
-              title={copy.errorsTitle}
-              restarts
-              tip={copy.errorsTip}
-              className={CHOICE_FIT}
-            >
+            <ControlColumn title={copy.errorsTitle} restarts tip={copy.errorsTip}>
               <div className="grid gap-x-6 gap-y-3 lg:grid-cols-2">
                 <ChoiceControl
                   label={copy.tolerance}

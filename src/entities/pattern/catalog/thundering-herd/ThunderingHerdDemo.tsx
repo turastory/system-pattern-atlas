@@ -60,8 +60,6 @@ const DELAYS = [0, 3, 6, 12, 30] as const;
 const HOSTS = [60, 200] as const;
 const CAPACITIES = [10, 20] as const;
 const QUEUE_LIMITS = [10, 40] as const;
-/** See CascadingFailureDemo: lets a ChoiceControl's label line shrink so the config name truncates. */
-const CHOICE_FIT = "[&_span[id]]:min-w-0";
 /** Extra room between a value and its caption, in diagram units. */
 const CAPTION_GAP = 3;
 const RELATED = ["jitter", "retry-storm", "cache-stampede"] as const;
@@ -530,12 +528,7 @@ export function ThunderingHerdDemo() {
 
         <div className="mt-4 border-t border-slate-300/70 pt-4">
           <ControlColumns template="minmax(0, 1.15fr) minmax(0, 1fr)">
-            <ControlColumn
-              title={copy.timerTitle}
-              tip={copy.timerTip}
-              restarts
-              className={CHOICE_FIT}
-            >
+            <ControlColumn title={copy.timerTitle} tip={copy.timerTip} restarts>
               <ChoiceControl<number>
                 label={copy.delay}
                 param={CONFIG_NAMES.randomizedDelaySec}
@@ -559,12 +552,7 @@ export function ThunderingHerdDemo() {
                 <InfoTip text={copy.nextHourTip} />
               </span>
             </ControlColumn>
-            <ControlColumn
-              title={copy.fleetTitle}
-              tip={copy.fleetTip}
-              restarts
-              className={CHOICE_FIT}
-            >
+            <ControlColumn title={copy.fleetTitle} tip={copy.fleetTip} restarts>
               <div className="grid gap-x-6 gap-y-3 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
                 <ChoiceControl<number>
                   label={copy.hostsLabel}

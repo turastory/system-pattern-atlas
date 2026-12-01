@@ -60,12 +60,6 @@ import { useStageWidth } from "@/shared/sim/useStageWidth";
 const CHART_BUCKETS = 60; // 30 s of 0.5 s buckets
 const THREAD_CELLS = 26; // 5 threads per cell
 const SHED_QUEUE = 10;
-/**
- * ChoiceControl wraps its label line in a grid item that keeps its min-content width, so a long
- * config name pushes the line past a narrow column. Letting that item shrink truncates the name
- * instead.
- */
-const CHOICE_FIT = "[&_span[id]]:min-w-0";
 const RELATED = [
   "load-shedding",
   "bulkhead",
@@ -709,7 +703,7 @@ export function CascadingFailureDemo() {
                 </ActionButton>
               </div>
             </ControlColumn>
-            <ControlColumn title={copy.routeTitle} restarts className={CHOICE_FIT}>
+            <ControlColumn title={copy.routeTitle} restarts>
               <ChoiceControl
                 label={copy.retries}
                 param={CONFIG_NAMES.numRetries}
@@ -719,7 +713,7 @@ export function CascadingFailureDemo() {
                 onChange={(value) => restart({ numRetries: value })}
               />
             </ControlColumn>
-            <ControlColumn title={copy.clusterTitle} restarts className={CHOICE_FIT}>
+            <ControlColumn title={copy.clusterTitle} restarts>
               <ChoiceControl
                 label={copy.maxRequests}
                 param={CONFIG_NAMES.maxRequests}

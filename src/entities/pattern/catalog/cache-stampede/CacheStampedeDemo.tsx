@@ -52,8 +52,6 @@ import { useStageWidth } from "@/shared/sim/useStageWidth";
 const CHART_BUCKETS = 80; // 20 s of 0.25 s buckets
 const QUEUE_CELLS = 20;
 const PER_QUEUE_CELL = 5;
-/** A ChoiceControl header whose config name may shrink instead of leaving its column. */
-const CHOICE_FIT = "[&_span[id]]:min-w-0";
 const RELATED = ["thundering-herd", "graceful-degradation", "load-shedding"] as const;
 
 interface Box {
@@ -597,7 +595,7 @@ export function CacheStampedeDemo() {
                 : "repeat(2, minmax(0, 1fr))"
             }
           >
-            <ControlColumn title={copy.cacheTitle} restarts className={CHOICE_FIT}>
+            <ControlColumn title={copy.cacheTitle} restarts>
               <ChoiceControl<Scenario>
                 label={copy.scenario}
                 tip={copy.scenarioTip}
@@ -630,7 +628,7 @@ export function CacheStampedeDemo() {
                 onChange={(value) => restart({ proxyCacheValidMs: value * 1000 })}
               />
             </ControlColumn>
-            <ControlColumn title={copy.lockTitle} restarts className={CHOICE_FIT}>
+            <ControlColumn title={copy.lockTitle} restarts>
               <SwitchControl
                 label={copy.lock}
                 spec={`${CONFIG_NAMES.proxyCacheLock} on`}
@@ -656,7 +654,7 @@ export function CacheStampedeDemo() {
                 onChange={(useStaleUpdating) => restart({ useStaleUpdating })}
               />
             </ControlColumn>
-            <ControlColumn title={copy.dbTitle} restarts className={CHOICE_FIT}>
+            <ControlColumn title={copy.dbTitle} restarts>
               <ChoiceControl
                 label={copy.recompute}
                 tip={copy.recomputeTip}

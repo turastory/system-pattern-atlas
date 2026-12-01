@@ -67,7 +67,10 @@ export function ControlColumn({
   );
 }
 
-/** A label line: name, config key in mono (truncated), value in mono at the right. */
+/**
+ * A label line: name, config key in mono, value in mono at the right. In a narrow column the
+ * config key truncates first and the name after it; both keep their full text in `title`.
+ */
 function ControlHead({
   htmlFor,
   label,
@@ -84,13 +87,17 @@ function ControlHead({
   const Name = htmlFor ? "label" : "span";
   return (
     <span className="flex min-w-0 items-baseline gap-2 text-[13px] leading-tight">
-      <Name htmlFor={htmlFor} className="whitespace-nowrap font-medium text-slate-900">
+      <Name
+        htmlFor={htmlFor}
+        title={typeof label === "string" ? label : undefined}
+        className="min-w-0 truncate font-medium text-slate-900"
+      >
         {label}
       </Name>
       {param ? (
         <span
           title={param}
-          className="min-w-0 truncate font-mono text-[11px] text-slate-400"
+          className="min-w-0 shrink-[1000] truncate font-mono text-[11px] text-slate-400"
           translate="no"
         >
           {param}
@@ -171,7 +178,7 @@ export function ChoiceControl<T extends string | number>({
   const id = useId();
   return (
     <div className="grid min-w-0 gap-1.5">
-      <span id={id}>
+      <span id={id} className="block min-w-0">
         <ControlHead label={label} param={param} tip={tip} />
       </span>
       <Segmented labelledBy={id} value={value} options={options} onChange={onChange} />
@@ -209,7 +216,7 @@ export function Segmented<T extends string | number>({
           role="radio"
           aria-checked={option.value === value}
           onClick={() => onChange(option.value)}
-          className={`h-7 min-w-8 rounded px-2 text-[12px] text-slate-500 hover:text-slate-900 aria-checked:bg-white aria-checked:text-slate-900 aria-checked:shadow-[inset_0_0_0_1px_#d4d7dc] ${mono ? "font-mono" : ""}`}
+          className={`min-h-7 max-w-full min-w-8 rounded px-2 py-1 text-[12px] leading-tight text-slate-500 hover:text-slate-900 aria-checked:bg-white aria-checked:text-slate-900 aria-checked:shadow-[inset_0_0_0_1px_#d4d7dc] ${mono ? "font-mono" : ""}`}
         >
           {option.label}
         </button>

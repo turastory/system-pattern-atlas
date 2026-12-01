@@ -51,8 +51,6 @@ import { useStageWidth } from "@/shared/sim/useStageWidth";
 
 /** tenant-a turns noisy here, as in the card's scenario. */
 const TRIGGER_MS = THUMBNAIL_SCENARIO.trigger.atMs;
-/** A ChoiceControl header whose config name may shrink instead of leaving its column. */
-const CHOICE_FIT = "[&_span[id]]:min-w-0";
 const RELATED = ["bulkhead", "rate-limiting", "load-shedding"] as const;
 
 interface Box {
@@ -558,12 +556,7 @@ export function NoisyNeighborDemo() {
               isWideControls ? "minmax(0, 2.4fr) minmax(0, 1fr)" : "minmax(0, 1.4fr) minmax(0, 1fr)"
             }
           >
-            <ControlColumn
-              title={copy.queuingTitle}
-              restarts
-              tip={copy.queuingTip}
-              className={CHOICE_FIT}
-            >
+            <ControlColumn title={copy.queuingTitle} restarts tip={copy.queuingTip}>
               <div
                 className={`grid gap-x-6 gap-y-3 ${isWideControls ? "grid-cols-3" : "grid-cols-1"}`}
               >
