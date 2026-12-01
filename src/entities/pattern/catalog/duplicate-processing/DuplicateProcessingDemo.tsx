@@ -774,8 +774,14 @@ function ConsumerRow({
           const x2 = x(charge.end);
           const running = now < charge.end;
           const width = x2 - x1 - 1;
-          const label =
-            width >= (L.short ? 22 : 30) ? charge.order : width >= 9 ? charge.order.slice(2) : null;
+          // The order id shows once the charge is done, in full when it fits with room to spare.
+          const label = running
+            ? null
+            : width >= (L.short ? 26 : 34)
+              ? charge.order
+              : width >= 12
+                ? charge.order.slice(2)
+                : null;
           const strong = !running && charge.tone === "fail";
           return (
             <g key={charge.id} data-tone={running ? "running" : charge.tone}>
