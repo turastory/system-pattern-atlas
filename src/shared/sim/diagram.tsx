@@ -558,7 +558,11 @@ export function StepBadge({
   readonly labelAt?: "above" | "below";
 }) {
   const lit = tone !== "idle";
-  const labelY = labelAt === "above" ? y - r - r * 0.95 : y + r + r * 0.95;
+  // The label clears a ring drawn at r + 4 around the current step by 3 units: its glyph box
+  // runs 0.51 em below and 0.69 em above the middle baseline.
+  const labelSize = r + 0.5;
+  const labelY =
+    labelAt === "above" ? y - r - 7.7 - labelSize * 0.51 : y + r + 7.7 + labelSize * 0.69;
   return (
     <g data-step={n} data-lit={lit || undefined}>
       <circle
@@ -585,7 +589,7 @@ export function StepBadge({
         <text
           x={x}
           y={labelY}
-          fontSize={r + 0.5}
+          fontSize={labelSize}
           textAnchor="middle"
           dominantBaseline="middle"
           fill={lit ? (tone === "on" ? INK : toneInk(tone)) : FAINT}
