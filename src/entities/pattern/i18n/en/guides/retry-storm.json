@@ -1,7 +1,7 @@
 {
   "whenToUse": [
     "During an incident, backend requests grow much faster than user traffic. Retry graphs climb with them. The Google SRE book notes that in an emergency, retry graphs may be mistaken for a symptom rather than a compounding cause.",
-    "Timeouts and overload continue after the trigger is gone. The system doesn't recover even after a rollback or once the network is back.",
+    "Retries keep the overload going after the trigger is gone. The retry graph stays up even after a rollback or once the network is back. For feedback loops other than retries, see the metastable failure entry.",
     "Several layers on the call path each retry. Browser code, frontend, backend and database client are examples.",
     "Many clients keep sending requests during a long overload. The clients don't know about each other."
   ],
