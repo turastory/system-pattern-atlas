@@ -119,8 +119,8 @@ export function SnapshotIsolationThumbnail() {
                       x={x + 1 + at * 19}
                       y={BOX.y + BOX.h + 2}
                       width={17}
-                      height={9}
-                      rx={4.5}
+                      height={10}
+                      rx={5}
                       fill={ROLE_FILL.store}
                       stroke={GRID}
                       strokeWidth={0.8}
@@ -128,7 +128,7 @@ export function SnapshotIsolationThumbnail() {
                     <text
                       x={x + 9.5 + at * 19}
                       y={BOX.y + BOX.h + 7}
-                      fontSize={6.5}
+                      fontSize={6}
                       fontWeight={700}
                       textAnchor="middle"
                       dominantBaseline="middle"
