@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const lostUpdatePattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const lostUpdatePattern: Pattern = {
   slug: "lost-update",
   name: "Lost Update",
   nameKo: "갱신 손실",
@@ -22,6 +22,12 @@ export const lostUpdatePattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> =
     "두 트랜잭션이 같은 행을 읽고, 각자 읽은 값으로 계산한 결과를 씁니다. 나중 쓰기가 먼저 커밋된 변경을 덮어 한쪽 변경이 사라집니다. PostgreSQL과 MySQL InnoDB 모두 READ COMMITTED에서는 막지 못합니다. PostgreSQL REPEATABLE READ는 나중 쓰기를 직렬화 오류(40001)로 되돌리지만, InnoDB REPEATABLE READ는 감지하지 않습니다. 원자적 UPDATE, SELECT ... FOR UPDATE, 버전 비교로 막습니다.",
   tags: ["PostgreSQL", "MySQL", "InnoDB", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/lost-update/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/lost-update/LostUpdateDemo").then((m) => m.LostUpdateDemo),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/lost-update/LostUpdateThumbnail").then(
+      (m) => m.LostUpdateThumbnail,
+    ),
   sources: [
     {
       fileName: "lostUpdate.ts",
