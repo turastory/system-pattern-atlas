@@ -1,0 +1,14 @@
+{
+  "summary": "Moves a message that keeps failing aside after a set number of attempts, so it doesn't block the rest of the queue.",
+  "description": "When the same message fails a set number of times, it moves to a separate queue and the consumer goes on to the next message. SQS, Azure Service Bus and RabbitMQ count receives on the broker and move the message; with Kafka, the consumer or Kafka Connect writes to a dead-letter topic. Moved messages are sent back for processing once the cause is fixed, and they then arrive out of order.",
+  "aliases": [
+    "DLQ",
+    "dead-letter",
+    "dead letter topic",
+    "DLT",
+    "redrive policy",
+    "maxReceiveCount",
+    "dead-letter exchange",
+    "DLX"
+  ]
+}

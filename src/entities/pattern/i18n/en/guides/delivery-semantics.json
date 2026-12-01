@@ -1,0 +1,66 @@
+{
+  "whenToUse": [
+    "Consider it when deciding where a consumer commits its offset. The Kafka docs explain that saving the position and then processing gives at-most-once, and processing and then saving the position gives at-least-once. The first order loses the message if the consumer dies in between; the second receives it again. In this simulation, a crash at the same point leaves zero receipts for o-2 with the first order and two with the second.",
+    "Automatic commits move the position regardless of processing. The Kafka consumer's enable.auto.commit defaults to true and commits the position every auto.commit.interval.ms (default 5000 ms). To commit when processing is done, turn it off and call commitSync yourself.",
+    "The idempotent producer stops duplicates from producer resends. If the broker writes a message and crashes before sending the ack, the producer can't tell this from a failed write, resends, and the log holds the message twice. Since 0.11 the broker assigns each producer an ID and deduplicates messages using a sequence number. Idempotence is enabled by default if no conflicting configurations are set. In this simulation a lost ack writes p-1 twice with enable.idempotence off and once with it on.",
+    "Reading from Kafka and writing to Kafka become exactly-once with transactions. A producer with a transactional.id commits the output records and the input position (sendOffsetsToTransaction) in one transaction. The offsets count as committed only if the transaction commits. Readers of the output use isolation.level=read_committed to receive only messages from committed transactions."
+  ],
+  "whenNotToUse": [
+    "Kafka's exactly-once doesn't cover effects outside Kafka. Confluent explains that the guarantee holds within the scope of Kafka Streams, and that side effects of remote calls or external stores are not included. The Kafka docs also say other destination systems generally require their cooperation. In this simulation's transactional mode, a crash before the commit leaves one visible receipt but sends the email twice.",
+    "A consumer that isn't read_committed also sees aborted transactions. The default isolation.level is read_uncommitted, where poll() returns messages from aborted transactions too. Every consumer of the output topic has to change the setting.",
+    "The idempotent producer only filters retries within one session. The KafkaProducer docs say idempotence is guaranteed only for messages sent within a single session. When an application sends the same content again after a restart, the transport sees a different message. Saltzer and his coauthors point out that only the application can recognize such duplicates."
+  ],
+  "tradeoffs": [
+    "At-least-once delivery plus idempotent handling is the default pairing. Kafka guarantees at-least-once unless configured otherwise, and the SQS docs for standard queues tell you to make applications idempotent because the same message can come again. The end-to-end arguments paper reasons that if the application has to suppress duplicates anyway, that mechanism also suppresses the network's. The processed-messages table is in the idempotent-consumer entry.",
+    "Transactions add latency on the reading side. A read_committed consumer reads only up to the first offset of an open transaction, and messages after it are withheld until the transaction completes. Kafka Streams lowers the commit.interval.ms default from 30000 ms to 100 ms under exactly_once_v2. The coordinator aborts a transaction that stays open longer than transaction.timeout.ms (default 60000 ms).",
+    "A transactional.id differs per instance and stays the same across restarts. Calling initTransactions() completes transactions started by previous instances with the same id. When two producers share an id, one fails with ProducerFencedException. If the id changes on every restart, a transaction the previous instance left open is aborted by the coordinator only after transaction.timeout.ms.",
+    "The idempotent producer needs matching settings. It requires acks=all, retries above 0 and max.in.flight.requests.per.connection of 5 or less. With enable.idempotence=true set explicitly, a conflicting value fails at startup with a ConfigException. Without the explicit setting, a conflicting value starts the producer with idempotence off."
+  ],
+  "cases": [
+    {
+      "title": "Kafka Streams: processing.guarantee=exactly_once_v2",
+      "scenario": "One setting switches a Streams application to exactly-once processing. The default is at_least_once; exactly_once_v2 requires brokers 2.5 or newer and, by default, a cluster of at least three brokers, the recommended setting for production. Consumers are then configured with read_committed, producers are idempotent, and the commit interval becomes 100 ms.",
+      "sourceLabel": "Apache Kafka 4.1 docs: Configuring a Streams Application",
+      "sourceUrl": "https://kafka.apache.org/41/streams/developer-guide/config-streams/"
+    },
+    {
+      "title": "Apache Flink: TwoPhaseCommitSinkFunction",
+      "scenario": "Two-phase commit extends exactly-once to an external sink. Before Flink 1.4, exactly-once was limited to the scope of a Flink application. The sink pre-commits its external transaction at checkpoint time and commits it once notified that the checkpoint succeeded. The sink for the Kafka 0.11 producer is built on it.",
+      "sourceLabel": "Apache Flink blog: An Overview of End-to-End Exactly-Once Processing",
+      "sourceUrl": "https://flink.apache.org/2018/02/28/an-overview-of-end-to-end-exactly-once-processing-in-apache-flink-with-apache-kafka-too/"
+    },
+    {
+      "title": "Google Cloud Pub/Sub: exactly-once delivery",
+      "scenario": "Exactly-once delivery that stops redelivery on the subscription side only. It is based on a Pub/Sub-defined message ID, holds within a cloud region and applies only to pull subscriptions. A successful acknowledgment means no redelivery; a failed one can be followed by one. Duplicates from publish retries carry different message IDs and are delivered.",
+      "sourceLabel": "Google Cloud docs: Exactly-once delivery",
+      "sourceUrl": "https://docs.cloud.google.com/pubsub/docs/exactly-once-delivery"
+    },
+    {
+      "title": "Amazon SQS: standard and FIFO queues",
+      "scenario": "Exactly-once processing in FIFO queues is a 5-minute deduplication on the sending side. A standard queue can return a message copy that a briefly unavailable server failed to delete, so delivery is at least once. A FIFO queue introduces no duplicates when SendMessage is retried within the 5-minute deduplication interval. The deduplication ID is supplied by the sender or derived as a SHA-256 hash of the body.",
+      "sourceLabel": "Amazon SQS Developer Guide: Exactly-once processing",
+      "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Idempotent Consumer",
+      "slug": "idempotent-consumer",
+      "reason": "Use it when the effect lands in a database or an external system. It takes at-least-once delivery and records each processed message id with the effect, so copies are skipped."
+    },
+    {
+      "name": "Transactional Outbox",
+      "slug": "transactional-outbox",
+      "reason": "Use it so the sender doesn't lose a message between the database commit and the publish. The relay publishes at least once, so the receiver still prepares for duplicates."
+    },
+    {
+      "name": "Duplicate Processing",
+      "slug": "duplicate-processing",
+      "reason": "The failure you get from at-least-once delivery without idempotent handling. The same charge or credit is applied twice."
+    },
+    {
+      "name": "End-to-End Principle",
+      "reason": "The design principle that the transport can't suppress duplicates the application creates. Applying a message exactly once is the job of the applications at both ends."
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "whenToUse": [
+    "One failing message holds up the messages behind it. An SQS FIFO queue doesn't reorder messages, so a failed message blocks its message group until it is deleted or expires; with a DLQ configured, it is sent there once the receive threshold is met. Uber describes a Kafka consumer that can't commit a new offset past a failing message, so the batches behind it are blocked. In this simulation m-4 is processed at step 19 without a DLQ and at step 12 with maxReceiveCount 3.",
+    "Failures that no retry fixes need to be collected and examined. A malformed body or a value the code doesn't know fails however often it is received. The AWS docs suggest isolating such messages in a DLQ and checking logs for the exceptions to find out why processing failed. Retrying such a message forever is covered in the poison-message entry.",
+    "Brokers that count receives make it a matter of configuration. SQS moves a message past the redrive policy's maxReceiveCount (1 to 1,000), Azure Service Bus past MaxDeliveryCount (default 10), and RabbitMQ quorum queues past delivery-limit (default 20 since 4.0). With Kafka, a consumer library such as Spring Kafka or Kafka Connect writes to the dead-letter topic itself."
+  ],
+  "whenNotToUse": [
+    "Messages whose order must not change. The AWS docs say not to use a dead-letter queue with a FIFO queue if you don't want to break the exact order of messages or operations. Their example is an edit decision list for video editing, where changing the order of edits changes the context of later ones. In this simulation, redriving m-3 processes the messages as m-1, m-2, m-4, m-5, m-6, m-3.",
+    "A low maxReceiveCount where failures are only transient. The AWS docs warn that a value of 1 moves a message after one failure, and say to set maxReceiveCount high enough to allow for sufficient retries. In this simulation, a message that fails twice and succeeds on the third receive goes to the DLQ with maxReceiveCount 2 and is processed in order with 3.",
+    "Outages where every message fails for the same reason. The redrive policy moves every message past maxReceiveCount, whatever the cause. If a downstream service is down, healthy messages pile into the DLQ one after another and all of them need reprocessing after recovery. For such outages this entry recommends longer retry intervals or pausing consumption instead. Spring Kafka provides ContainerPausingBackOffHandler, which pauses the listener container until the back off time passes, and CommonContainerStoppingErrorHandler, which stops the container when the listener throws."
+  ],
+  "tradeoffs": [
+    "The moved message alone may not say why it failed. An SQS redrive policy moves the message as it is, so the consumer logs the message id and the exception when it fails. When the consumer moves the message itself, it can attach context. Spring Kafka's DeadLetterPublishingRecoverer adds the original topic, partition, offset, consumer group and exception as headers, and by default sends to <originalTopic>-dlt on the same partition. Azure Service Bus recommends putting the exception type in the dead-letter reason and the stack trace in the description when you dead-letter a message yourself.",
+    "Keep dead letters longer than the source queue keeps messages. In an SQS standard queue the original enqueue timestamp stays on the move, so a message that spent 1 day in the source queue is deleted after 3 days from a DLQ with a 4-day retention. FIFO queues reset the timestamp on the move. An Azure Service Bus DLQ doesn't observe time-to-live and keeps messages until they are retrieved and completed.",
+    "Alarm on the DLQ's depth. AWS recommends ApproximateNumberOfMessagesVisible for a DLQ, and messages moved by a redrive policy don't show up in NumberOfMessagesSent. Kafka Connect with errors.tolerance=all skips failed records without logging them by default, so count the records in the dead-letter topic and alarm on that.",
+    "Reprocess after fixing the cause, at a limited rate. SQS StartMessageMoveTask moves messages back to the source queue by default, oldest first, and they interleave with new messages arriving meanwhile. Redriven messages get a new message ID, and they can't be filtered or modified on the way. The console's custom max velocity is at most 500 messages per second, and AWS recommends starting small. Some may already have been applied, so the receiver should be an idempotent consumer.",
+    "Moving a message to the DLQ can fail too. By default RabbitMQ republishes dead letters without publisher confirms internally, so they can be lost if the target queue is unavailable, and if the dead-letter exchange doesn't exist the messages are silently dropped. Quorum queues support at-least-once dead-lettering with confirms. A consumer that writes to the DLQ itself commits the offset only after the publish succeeded."
+  ],
+  "cases": [
+    {
+      "title": "Uber: retry topics and a DLQ topic",
+      "scenario": "Failed messages in a premium deduction pipeline were moved out of the main flow. The pipeline deducts per-mile Driver Injury Protection premiums per trip. After a set number of retries the consumer publishes the message to the next retry topic and commits its offset. Each retry level adds a longer delay, and a message that still fails at the last level lands in a dead letter topic. Dead-lettered messages re-enter processing by being published back into the first retry topic.",
+      "sourceLabel": "Uber Engineering: Building Reliable Reprocessing and Dead Letter Queues with Apache Kafka",
+      "sourceUrl": "https://www.uber.com/blog/reliable-reprocessing/"
+    },
+    {
+      "title": "Kafka Connect: errors.deadletterqueue.topic.name",
+      "scenario": "A sink connector writes records it can't process to a dead-letter topic. It is used with errors.tolerance=all, and with context headers enabled the original topic, partition, offset and exception arrive as __connect.errors.* headers. At first it covered only failures in transformations and converters; since Kafka 2.6, ErrantRecordReporter lets sink tasks report records that fail in put() too. Source connectors have no dead letter queue.",
+      "sourceLabel": "Confluent blog: Kafka Connect Deep Dive, Error Handling and Dead Letter Queues",
+      "sourceUrl": "https://www.confluent.io/blog/kafka-connect-deep-dive-error-handling-dead-letter-queues/"
+    },
+    {
+      "title": "Azure Service Bus: a DLQ on every queue",
+      "scenario": "Every queue and subscription has a dead-letter subqueue that doesn't need to be created. When the delivery count exceeds MaxDeliveryCount (default 10), the message moves with the reason MaxDeliveryCountExceeded, and this can't be disabled. Time-to-live isn't observed in the DLQ and nothing is cleaned up automatically. Service Bus Explorer lets you inspect, edit and resend the messages.",
+      "sourceLabel": "Microsoft Learn: Service Bus dead-letter queues",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues"
+    },
+    {
+      "title": "RabbitMQ: dead-letter exchanges and quorum queue delivery-limit",
+      "scenario": "Dead-lettered messages are republished to another exchange. The triggers are a reject with requeue=false, TTL expiry, a queue length limit and, for quorum queues, exceeding the delivery limit. Since 4.0 the delivery limit of quorum queues defaults to 20; a message over it is dead-lettered if a DLX is configured and dropped otherwise. The x-death header of a dead-lettered message accumulates the queue, reason, count and time.",
+      "sourceLabel": "RabbitMQ docs: Dead Letter Exchanges",
+      "sourceUrl": "https://www.rabbitmq.com/docs/dlx"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "Retry first when the failure is transient. The DLQ is where a message goes after the attempts run out, so the two are used together."
+    },
+    {
+      "name": "Exponential Backoff",
+      "slug": "exponential-backoff",
+      "reason": "Lengthens the gap between attempts so the same message isn't received again right away. Healthy messages are less likely to pile into the DLQ while a downstream outage passes."
+    },
+    {
+      "name": "Poison Message",
+      "slug": "poison-message",
+      "reason": "The failure a DLQ handles. A message that fails every time is retried and blocks consumption."
+    },
+    {
+      "name": "Idempotent Consumer",
+      "slug": "idempotent-consumer",
+      "reason": "Applies a message reprocessed from the DLQ only once, even if it had already been applied."
+    }
+  ]
+}

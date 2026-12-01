@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  FIFO queue for one customer's order events, with a dead-letter queue, a redrive policy and an
+  alarm on the dead-letter queue's depth.
+
+Resources:
+  OrdersDeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      # A FIFO queue can only use a FIFO dead-letter queue.
+      QueueName: orders-dlq.fifo
+      FifoQueue: true
+      # 14 days, the maximum: time to notice, fix and redrive.
+      MessageRetentionPeriod: 1209600
+      # Only orders.fifo may use this queue as its dead-letter queue.
+      RedriveAllowPolicy:
+        redrivePermission: byQueue
+        sourceQueueArns:
+          - !Sub arn:${AWS::Partition}:sqs:${AWS::Region}:${AWS::AccountId}:orders.fifo
+
+  OrdersQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: orders.fifo
+      FifoQueue: true
+      # Longer than the consumer's slowest successful run, or a healthy message is received
+      # again while still being processed and burns a receive.
+      VisibilityTimeout: 60
+      MessageRetentionPeriod: 345600
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt OrdersDeadLetterQueue.Arn
+        # Five receives, about five minutes at this visibility timeout, before the message
+        # stops blocking its message group. 1 would dead-letter a message on its first failure.
+        maxReceiveCount: 5
+
+  OrdersDeadLetterAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: orders-dlq-not-empty
+      AlarmDescription: Messages moved to orders-dlq.fifo. Check the consumer logs by message id.
+      Namespace: AWS/SQS
+      # NumberOfMessagesSent doesn't count messages moved by the redrive policy.
+      MetricName: ApproximateNumberOfMessagesVisible
+      Dimensions:
+        - Name: QueueName
+          Value: !GetAtt OrdersDeadLetterQueue.QueueName
+      Statistic: Maximum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 0
+      ComparisonOperator: GreaterThanThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref OnCallTopic
+
+  OnCallTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: orders-on-call
+
+Outputs:
+  OrdersQueueUrl:
+    Value: !Ref OrdersQueue
+  OrdersDeadLetterQueueArn:
+    Value: !GetAtt OrdersDeadLetterQueue.Arn

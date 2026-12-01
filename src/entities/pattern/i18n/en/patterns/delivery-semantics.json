@@ -1,0 +1,13 @@
+{
+  "summary": "Committing before processing gives at-most-once, committing after gives at-least-once, and exactly-once only holds within a stated scope.",
+  "description": "A consumer that commits its offset before processing loses the message if it dies in between (at most once); one that commits after processing receives the message again (at least once). A producer that loses an ack resends and can write the same message twice. Kafka's idempotent producer, transactions and read_committed make reads and writes inside Kafka exactly once, but effects such as an email or an external API call are outside that scope.",
+  "aliases": [
+    "at-most-once",
+    "at-least-once",
+    "exactly-once",
+    "exactly-once semantics",
+    "EOS",
+    "idempotent producer",
+    "read_committed"
+  ]
+}
