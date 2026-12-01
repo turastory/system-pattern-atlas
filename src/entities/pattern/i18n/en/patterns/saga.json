@@ -1,0 +1,13 @@
+{
+  "summary": "Splits a long-lived transaction into a sequence of local transactions, undoing completed steps with compensating transactions when one fails.",
+  "description": "A business transaction that spans services runs as a sequence of local transactions, each committed in its own service. When a step fails, the compensating transactions of the steps that already committed run, newest first. A compensation is not a rollback but a new transaction with the opposite effect, and the intermediate states between steps are visible to other requests.",
+  "aliases": [
+    "saga pattern",
+    "orchestration saga",
+    "choreography saga",
+    "compensating transaction",
+    "pivot transaction",
+    "semantic lock",
+    "long-lived transaction"
+  ]
+}

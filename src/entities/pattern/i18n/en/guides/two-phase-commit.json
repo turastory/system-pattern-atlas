@@ -1,0 +1,56 @@
+{
+  "origin": "In their 2004 paper \"Consensus on Transaction Commit\", Jim Gray and Leslie Lamport present Two-Phase Commit as the classic transaction commit protocol and cite Gray's 1978 lecture notes \"Notes on Data Base Operating Systems\" for it. The same paper points out that it uses a single coordinator, whose failure can cause the protocol to block. As an alternative it proposes Paxos Commit, which uses 2F+1 coordinators and makes progress while F+1 of them work, and shows Two-Phase Commit to be its F = 0 case.",
+  "whenToUse": [
+    "Use it when changes in several databases must commit together or not at all. The MySQL docs describe it this way: if all branches indicated they were able to commit, all are told to commit; if any branch could not, all are told to roll back. Prepared changes stay invisible to other sessions until commit. In this entry's verification, PostgreSQL kept returning the old balance after PREPARE until COMMIT PREPARED.",
+    "Use it to tie shards or partitions together inside one system. Spanner uses a coordinator-based two-phase commit for transactions that span splits, and Kafka for transactions that write to several partitions. Citus ties changes on several workers together with PostgreSQL's PREPARE TRANSACTION. In all three, one system runs both the coordinator and the participants, and the coordinator's state is replicated or can be read back.",
+    "Use it when every participant supports XA or PREPARE TRANSACTION. MySQL supports XA for InnoDB, and PostgreSQL provides PREPARE TRANSACTION, COMMIT PREPARED and ROLLBACK PREPARED. The PostgreSQL docs say these commands exist for an external transaction manager and are not intended for use in applications."
+  ],
+  "whenNotToUse": [
+    "Don't use it between independently deployed services. For transactions that span services, microservices.io rules 2PC out and uses a saga. It notes that the database or the message broker might not support 2PC, and that coupling a service to both the database and the broker is often undesirable.",
+    "Avoid it where locks must not outlast a coordinator failure. Gray and Lamport explain that if the coordinator fails after every participant has sent Prepared, the participants have no way of knowing whether it committed or aborted. The PostgreSQL docs warn that a prepared transaction keeps holding its locks, and that leaving it prepared for long interferes with VACUUM and in extreme cases can shut the database down to prevent transaction ID wraparound. In this simulation, when the coordinator is down for 3000 ms, both participants stay prepared, holding their locks, for 3800 ms and a write to the same row waits 3200 ms.",
+    "Don't leave it enabled without a transaction manager. The PostgreSQL docs say that without an external transaction manager tracking prepared transactions and closing them out promptly, max_prepared_transactions is best left at zero. That prevents prepared transactions from being created by accident and then forgotten."
+  ],
+  "tradeoffs": [
+    "A prepared participant can't decide on its own. In Gray and Lamport's definition, a resource manager in the prepared state can commit only if all the others also decided to commit. In PostgreSQL, a transaction after PREPARE TRANSACTION is stored on disk and detached from its session. In this entry's verification, a prepared transaction stayed in pg_prepared_xacts with its row lock after every session was ended and after the server was killed with SIGKILL and restarted.",
+    "The decision goes into the coordinator's log before phase 2. Gray and Lamport describe the coordinator writing its decision to stable storage before it sends Commit. If the coordinator dies after that write, the example resends the logged decision on recovery. If it died before the write, it never sent Commit, so the example treats the transaction as aborted (presumed abort). Kafka likewise says that once prepare_commit is written to the transaction log, the transaction is guaranteed to be committed.",
+    "There must be a way to find and finish in-doubt transactions. PostgreSQL lists prepared transactions in pg_prepared_xacts, and COMMIT PREPARED and ROLLBACK PREPARED can be issued from any session. In MySQL, XA RECOVER lists XA transactions in the PREPARED state, and in 8.4 xa_detach_on_prepare is on by default, so another connection can commit or roll them back. The Citus blog warns that if the coordinator fails permanently, worker transactions may never be resolved.",
+    "PostgreSQL ships with prepared transactions turned off. The max_prepared_transactions setting defaults to 0 and changes only at server start. In this entry's verification at 0, PREPARE TRANSACTION failed with \"prepared transactions are disabled\" and the transaction was rolled back. The docs suggest at least max_connections if you use it, and a standby needs the same or a higher value than its primary or it won't accept queries. The gid is a string literal shorter than 200 bytes, and a gid already used by another prepared transaction is rejected.",
+    "Bound the wait on a locked row with lock_timeout. A statement blocked on a prepared transaction's lock waits forever under PostgreSQL's default (lock_timeout = 0). In this entry's verification, a session with lock_timeout at 1 second got a lock timeout error on an UPDATE of the same row, while an UPDATE of another row went through. In this simulation, with lock_timeout at 1000 ms the write fails before the coordinator comes back."
+  ],
+  "cases": [
+    {
+      "title": "Google Spanner: writes across splits",
+      "scenario": "Only transactions that span splits use two-phase commit. All splits involved become participants, and one of them becomes the coordinator, which makes sure the transaction commits or aborts atomically across all of them. Participants acquire locks in the first phase and record them in their own Paxos log, and the transaction is committed once a majority of the coordinator split's replicas record the commit decision.",
+      "sourceLabel": "Google Cloud docs: Spanner, Life of Spanner reads and writes",
+      "sourceUrl": "https://docs.cloud.google.com/spanner/docs/whitepapers/life-of-reads-and-writes"
+    },
+    {
+      "title": "Apache Kafka transactions",
+      "scenario": "A transaction coordinator commits writes across partitions in two phases. It records prepare_commit in the transaction log, an internal topic, then writes commit markers to each partition and marks the transaction complete. Consumers set to read_committed receive messages only from committed transactions. When a broker fails, a new leader for its transaction log partitions becomes the coordinator and rebuilds the state from the log.",
+      "sourceLabel": "Confluent blog: Transactions in Apache Kafka",
+      "sourceUrl": "https://www.confluent.io/blog/transactions-apache-kafka/"
+    },
+    {
+      "title": "Citus: transactions across PostgreSQL workers",
+      "scenario": "Workers are tied together with PostgreSQL's PREPARE TRANSACTION. The coordinator node sends PREPARE TRANSACTION to the workers and, once they vote to commit, sends COMMIT PREPARED. It saves the PREPAREs it sent in metadata tables and checks them during crash recovery and at regular intervals to recover worker transactions left incomplete.",
+      "sourceLabel": "Citus Data blog: How Citus Executes Distributed Transactions on Postgres",
+      "sourceUrl": "https://www.citusdata.com/blog/2017/11/22/how-citus-executes-distributed-transactions/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Saga",
+      "slug": "saga",
+      "reason": "Use it when each service owns its database and intermediate states may be visible. Each step commits and releases its locks at once, and a failure is undone with compensating transactions. Countermeasures such as a semantic lock bring back only part of the isolation."
+    },
+    {
+      "name": "Transactional Outbox",
+      "slug": "transactional-outbox",
+      "reason": "Use it to tie a database change to a published message. Instead of joining the database and the broker in an XA transaction, the message is stored in the same database transaction and published asynchronously after commit."
+    },
+    {
+      "name": "Paxos",
+      "reason": "Use it when a coordinator failure must not block the protocol. Paxos Commit replicates the coordinator as 2F+1 acceptors and makes progress while a majority works, at the cost of one extra message delay in the fault-free case."
+    }
+  ]
+}

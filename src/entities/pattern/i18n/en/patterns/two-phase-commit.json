@@ -1,0 +1,15 @@
+{
+  "summary": "Commits a distributed transaction only after every participant votes that it is prepared, otherwise aborts it everywhere.",
+  "description": "A coordinator asks every participant to prepare; each participant makes its changes durable, keeps its locks and votes. If all vote yes, the coordinator logs the commit decision and then sends commit; if any votes no, everyone rolls back. A prepared participant can't decide on its own, so if the coordinator dies before telling it the decision, it waits while holding its locks.",
+  "aliases": [
+    "2PC",
+    "XA",
+    "XA transaction",
+    "prepare commit",
+    "PREPARE TRANSACTION",
+    "COMMIT PREPARED",
+    "max_prepared_transactions",
+    "in-doubt transaction",
+    "distributed transaction"
+  ]
+}

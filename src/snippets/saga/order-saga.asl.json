@@ -1,0 +1,235 @@
+{
+  "Comment": "Order saga. Business errors (OutOfStock, CardDeclined, Undeliverable) go to Catch and run the compensations of the committed steps, newest first. Transient errors are retried first. ShipOrder is the pivot: after it, ApproveOrder only retries.",
+  "StartAt": "CreateOrder",
+  "States": {
+    "CreateOrder": {
+      "Type": "Task",
+      "Comment": "Compensatable: inserts the order as PENDING (a semantic lock). Undone by RejectOrder.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "order-create",
+        "Payload": { "sagaId.$": "$$.Execution.Name", "order.$": "$.order" }
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 10,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "OrderFailed" }],
+      "Next": "ReserveStock"
+    },
+    "ReserveStock": {
+      "Type": "Task",
+      "Comment": "Compensatable. Undone by ReleaseStock.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "inventory-reserve",
+        "Payload": { "sagaId.$": "$$.Execution.Name", "order.$": "$.order" }
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 10,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "RejectOrder" }],
+      "Next": "ChargePayment"
+    },
+    "ChargePayment": {
+      "Type": "Task",
+      "Comment": "Compensatable. Undone by RefundPayment.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "payment-charge",
+        "Payload": { "sagaId.$": "$$.Execution.Name", "order.$": "$.order" }
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 10,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [{ "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "ReleaseStock" }],
+      "Next": "ShipOrder"
+    },
+    "ShipOrder": {
+      "Type": "Task",
+      "Comment": "Pivot: hands the parcel to the carrier. If it fails, everything before it is undone; once it succeeds, nothing is.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "shipping-ship",
+        "Payload": { "sagaId.$": "$$.Execution.Name", "order.$": "$.order" }
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 10,
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException",
+            "States.Timeout"
+          ],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        { "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "RefundPayment" }
+      ],
+      "Next": "ApproveOrder"
+    },
+    "ApproveOrder": {
+      "Type": "Task",
+      "Comment": "Retriable: PENDING to APPROVED. Retries every error; when the retries run out a person finishes it.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "order-approve",
+        "Payload": { "sagaId.$": "$$.Execution.Name", "order.$": "$.order" }
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 10,
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        { "ErrorEquals": ["States.ALL"], "ResultPath": "$.error", "Next": "NeedsOperator" }
+      ],
+      "Next": "OrderApproved"
+    },
+    "OrderApproved": { "Type": "Succeed" },
+    "RefundPayment": {
+      "Type": "Task",
+      "Comment": "Compensation for ChargePayment: a new refund, not a rollback of the charge.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "payment-refund",
+        "Payload": { "sagaId.$": "$$.Execution.Name", "order.$": "$.order" }
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 10,
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.compensationError",
+          "Next": "NeedsOperator"
+        }
+      ],
+      "Next": "ReleaseStock"
+    },
+    "ReleaseStock": {
+      "Type": "Task",
+      "Comment": "Compensation for ReserveStock: adds the reserved quantity back, so other orders' reservations stay.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "inventory-release",
+        "Payload": { "sagaId.$": "$$.Execution.Name", "order.$": "$.order" }
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 10,
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.compensationError",
+          "Next": "NeedsOperator"
+        }
+      ],
+      "Next": "RejectOrder"
+    },
+    "RejectOrder": {
+      "Type": "Task",
+      "Comment": "Compensation for CreateOrder: PENDING to REJECTED.",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "order-reject",
+        "Payload": { "sagaId.$": "$$.Execution.Name", "order.$": "$.order" }
+      },
+      "ResultPath": null,
+      "TimeoutSeconds": 10,
+      "Retry": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "IntervalSeconds": 1,
+          "MaxAttempts": 3,
+          "BackoffRate": 2,
+          "JitterStrategy": "FULL"
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.compensationError",
+          "Next": "NeedsOperator"
+        }
+      ],
+      "Next": "OrderFailed"
+    },
+    "OrderFailed": {
+      "Type": "Fail",
+      "Error": "OrderRejected",
+      "Cause": "A step refused; the committed steps were compensated."
+    },
+    "NeedsOperator": {
+      "Type": "Fail",
+      "Error": "SagaStuck",
+      "Cause": "A retriable step or a compensation kept failing; the saga needs a person to finish it."
+    }
+  }
+}

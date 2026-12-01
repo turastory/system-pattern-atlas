@@ -1,0 +1,61 @@
+{
+  "origin": "Hector Garcia-Molina and Kenneth Salem named it in their 1987 paper \"Sagas\". They started from long lived transactions (LLTs) that hold on to database resources for long periods and delay other transactions. An LLT is written as a sequence of transactions T1...Tn that can be interleaved with other transactions, and each Ti gets a compensating transaction Ci. The system guarantees that either T1...Tn runs, or T1...Tj followed by Cj...C1. The paper's example is an airline reservation.",
+  "whenToUse": [
+    "Use it when one business transaction spans services with their own databases. With a database per service, one local ACID transaction can't cover the change. The microservices.io saga page rules 2PC out in this situation and uses a saga. Each step commits to its own database and starts the next step with a message or event.",
+    "Use it when every step has a business-level undo. A stock reservation is undone by releasing it, a charge by a refund. The paper says a compensation undoes Ti from a semantic point of view but does not necessarily return the database to the state that existed when Ti began.",
+    "Use it when a long operation must not hold locks for long. The paper addresses LLTs that hold locks until they commit while other transactions wait. Each step of a saga releases its locks as soon as it commits."
+  ],
+  "whenNotToUse": [
+    "Avoid it when intermediate states must stay invisible. A saga commits at every step, so other requests see the states in between. The paper notes that other transactions might see the effects of a partial saga execution, and that they are not notified when a compensation runs. In this simulation, a reader that looks after the charge sees a PLACED order that ends REJECTED.",
+    "Avoid it when more than one step can neither be undone nor finished by retrying. The Azure docs describe the pivot as the point of no return, and the steps after it must reach the final state by retrying. Everything before the pivot must be compensatable, so only the pivot can be such a step. If both shipping and a final external payment capture are irreversible, one of them has to become retriable.",
+    "High-risk updates may call for a distributed transaction. The Azure docs suggest choosing by business risk, for example sagas for low-risk updates and distributed transactions for high-risk ones. Every participant must support XA or PREPARE TRANSACTION, and locks stay held while the coordinator is down."
+  ],
+  "tradeoffs": [
+    "A compensation doesn't write back the old value. In the paper, compensating a seat reservation subtracts one from the number of reservations. It doesn't store and restore the seat count from when the reservation ran, because other transactions may have changed it in between. In this simulation, restore-snapshot writes back the pre-reservation stock of 2, and the unit another order took in the meantime disappears from the count.",
+    "Countermeasures bring back only part of the isolation. The Azure docs list lost updates, dirty reads and fuzzy (nonrepeatable) reads as saga anomalies, and semantic lock, commutative updates, pessimistic view, reread values and version files as countermeasures. Richardson's example creates the order as PENDING as a semantic lock, and a cancel request on a PENDING order gets an error telling the client to try again later. A pessimistic view moves updates into retryable transactions to eliminate dirty reads. In this simulation's semantic-lock mode the reader sees PENDING.",
+    "After the pivot a saga only moves forward. The Azure docs describe the pivot as the point of no return, and the steps after it as idempotent retryable transactions that reach the final state despite temporary failures. They also note that compensating transactions might not always succeed, which can leave the system inconsistent. In Step Functions, Retry handles an error first, and only an error it doesn't resolve goes to the Catch's Next state, which is where the compensation chain starts. States.ALL doesn't catch States.Runtime errors, so such an error fails the execution with no compensation. In this simulation, approveOrder succeeds after two transient errors, and with MaxAttempts at 1 the saga ends stuck and a person has to finish it.",
+    "Choreography spreads the flow across services. Each service publishes domain events and the next service picks them up, so no coordinator is needed. The Azure docs say the workflow gets confusing as steps are added, there's a risk of cyclic dependency between participants, and integration testing is hard. In orchestration, an orchestrator stores the state, sends commands and runs the compensations, but it becomes a point of failure. Workflow engines such as AWS Step Functions, Temporal and Camunda play the orchestrator. Camunda, on reaching a compensation throw event, invokes the compensation handlers for all completed activities. In this simulation orchestration waits for a reply at every step, so the same failure ends twice as late as with choreography.",
+    "Steps and compensations can run more than once. The Azure docs say the system must handle transient failures and ensure idempotence. The orchestrator in this example resends a command after a timeout or a restart, so participants deduplicate by saga id. The Temporal docs say all compensations must be idempotent and handle the case where the forward step never ran. Registering a compensation before running its step makes it run even when the step fails after partial completion."
+  ],
+  "cases": [
+    {
+      "title": "AWS Step Functions sample: a travel booking saga",
+      "scenario": "When payment fails, it refunds, then cancels the rental car and the flight. The state machine reserves a flight, reserves a rental car, processes the payment, confirms the flight, confirms the car rental and sends a success notification. If any step fails it starts to fail backward and ends with a failure message. A run_type value in the test request simulates a failure at each step.",
+      "sourceLabel": "GitHub: aws-samples/step-functions-workflows-collection, saga-pattern-cdk",
+      "sourceUrl": "https://github.com/aws-samples/step-functions-workflows-collection/tree/main/saga-pattern-cdk"
+    },
+    {
+      "title": "FTGO CreateOrderSaga (Eventuate Tram)",
+      "scenario": "Payment authorization is the pivot and the steps after it have no compensation. In the example application for Microservices Patterns, the order service saves the order and then starts the create order saga. The saga's first step holds only that order's compensation (reject the order). The next steps validate the consumer, create a kitchen ticket (compensation: cancel the ticket), authorize payment, confirm the ticket and approve the order. The orchestrator sends commands to the participants and picks the next step from their replies.",
+      "sourceLabel": "GitHub: microservices-patterns/ftgo-application, CreateOrderSaga.java",
+      "sourceUrl": "https://github.com/microservices-patterns/ftgo-application/blob/master/ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/sagas/createorder/CreateOrderSaga.java"
+    },
+    {
+      "title": "Temporal: sagas written as workflow code",
+      "scenario": "Compensations are registered before each step runs and run in reverse on failure. In every SDK they run in reverse order of registration (LIFO). Temporal's durable execution guarantees that compensations run even after Worker failures, and the docs advise generous retry policies for compensations and no workflow-level timeouts.",
+      "sourceLabel": "Temporal docs: Saga Pattern",
+      "sourceUrl": "https://docs.temporal.io/design-patterns/saga-pattern"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "Use it when intermediate states must stay invisible and every participant supports 2PC. Each participant has to support a prepare phase through XA or PREPARE TRANSACTION. Locks are held until commit, which keeps isolation, but if the coordinator dies after the participants prepared and before it tells them the decision, they wait while holding their locks."
+    },
+    {
+      "name": "Transactional Outbox",
+      "slug": "transactional-outbox",
+      "reason": "Use it together with a saga. Each step stores its local change and the message for the next step in one transaction, so a committed step never loses its message."
+    },
+    {
+      "name": "Idempotent Consumer",
+      "slug": "idempotent-consumer",
+      "reason": "Use it together with a saga. Participants record a message id built from the saga id and step, so a resent command or compensation takes effect once."
+    },
+    {
+      "name": "Compensating Transaction",
+      "reason": "Use it to undo a single operation without coordinating several steps. A saga keeps one per step and runs them in reverse from the point of failure."
+    }
+  ]
+}
