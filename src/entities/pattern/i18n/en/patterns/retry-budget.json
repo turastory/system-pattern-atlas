@@ -1,0 +1,15 @@
+{
+  "summary": "Caps retries as a share of all requests.",
+  "description": "Limits how much a client may retry in proportion to its requests or successes. When failures are rare, retries go out as usual; when many requests fail together, the budget runs out and calls fail without retrying. It keeps retries from multiplying load during an incident, at the cost of giving up some requests that a retry would have saved.",
+  "aliases": [
+    "retry ratio",
+    "retry limit",
+    "retry throttling",
+    "retry quota",
+    "retryThrottling",
+    "maxTokens",
+    "tokenRatio",
+    "retry_budget",
+    "RetryBudget"
+  ]
+}

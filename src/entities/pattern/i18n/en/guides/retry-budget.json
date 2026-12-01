@@ -1,0 +1,76 @@
+{
+  "whenToUse": [
+    "Use it to keep retries from multiplying load when many requests fail together. With up to 3 attempts per request, a backend that rejects most requests sees close to 3 times the attempts. The Google SRE book says that adding a per-client condition, retry only while retries are under 10% of requests, reduces the growth to 1.1x in the general case. In this page's simulation (100 calls/s, maxAttempts 3), during a 3 s outage a call sends 2.9 attempts without a budget, 1.13 with gRPC retryThrottling and 1.59 with a Finagle-style ratio budget.",
+    "Use it when you still want rare transient failures retried as usual. With few failures the budget stays full and retries go out normally. The AWS SDK documentation says the retry quota stays full and has no effect during normal operation. In this page's simulation, with 5% of attempts failing, retryThrottling suppresses no retries.",
+    "Use it to reduce retries without switching on and off like a circuit breaker. The Amazon Builders' Library says circuit breakers introduce modal behavior that is hard to test and can add time to recovery, so Amazon limits retries locally with a token bucket. AWS added this behavior to the AWS SDK in 2016."
+  ],
+  "whenNotToUse": [
+    "A budget does not fix overload that exceeds capacity even without retries. It stops retries only and still sends every first attempt. That takes load shedding on the receiving side or rate limiting on the sending side.",
+    "With little traffic per client, a budget reacts late. Each client counts on its own. gRPC counts per server name on a channel, and the AWS SDKs typically per SDK client instance, never across processes or hosts. In Marc Brooker's simulation, when the same requests were split over 1,000 clients the token bucket did not deplete fast enough and behaved close to N retries.",
+    "Turn retries off, rather than budgeting them, at layers that should not retry. A budget at every layer still multiplies its allowance per layer. The Google SRE book says to retry only at the layer immediately above the one rejecting, and to send an \"overloaded; don't retry\" error up when that layer gives up."
+  ],
+  "tradeoffs": [
+    "gRPC retryThrottling nearly stops retrying once the failure ratio rises. Each attempt that fails with a retryable status takes a token, and each successful call gives back tokenRatio. With tokens at or below half of maxTokens, nothing is retried. With maxTokens 10 and tokenRatio 0.1, throttling starts when the ratio of failures to successes exceeds about 10%. Retries that would have succeeded are dropped too. In this page's simulation, where the backend has no capacity limit, with 20% of attempts failing, success is 99.1% without a budget and 79.9% with retryThrottling.",
+    "A ratio budget gives retries a fixed share of requests whatever the failure ratio. Finagle's default RetryBudget allows retries up to about 20% of the requests in the last 10 seconds plus 10 per second. This page's simulation deposits on every request, as Finagle's RetryFilter does. There, with 20% of attempts failing, success stays at 99.1%, but during a full outage that share is added load too: 1.3 attempts per call.",
+    "Once a token bucket runs dry, retries stay off for a while after recovery. In gRPC, failed first attempts also take tokens, so an outage drains them to 0. Only successes refill them. With this page's config (maxTokens 100, tokenRatio 0.1) and 100 successful calls per second, tokens grow by 10 a second, so climbing from 0 to above 51, where retries go out again, takes about 5 seconds. The AWS SDKs refund the cost of a successful retry and add 1 token for each request that succeeds without retrying.",
+    "Watch the retries a budget suppresses. A rising count means a dependency is failing beyond the budget. Envoy increments upstream_rq_retry_overflow, and Finagle a retries/budget_exhausted counter."
+  ],
+  "cases": [
+    {
+      "title": "Google: 3 attempts per request, 10% retry ratio per client",
+      "scenario": "Google decides in two steps whether a client that got an overload error retries. A request is tried at most 3 times, and a client retries only while retries are below 10% of its requests. In the worst case, where a datacenter rejects most requests, attempts that would grow to just under 3x grow to about 1.1x in the general case.",
+      "sourceLabel": "Google SRE Book: Handling Overload",
+      "sourceUrl": "https://sre.google/sre-book/handling-overload/"
+    },
+    {
+      "title": "AWS SDKs: the retry quota (token bucket)",
+      "scenario": "AWS SDK standard mode spends tokens from a retry quota on every retry. It spends 14 tokens per transient-error retry and 5 per throttling retry from a 500-token quota. When the quota is empty the SDK returns the error without retrying. With the default 3 attempts, the quota starts to drain when more than about 22% of requests keep failing with transient errors. This 2026 behavior needs AWS_NEW_RETRIES_2026=true until it becomes the default.",
+      "sourceLabel": "AWS SDKs and Tools Reference Guide: Retry behavior",
+      "sourceUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+    },
+    {
+      "title": "Envoy: a cluster's retry_budget",
+      "scenario": "Envoy limits concurrent retries in proportion to active requests. It allows up to budget_percent (default 20%) of active and pending requests, and always allows at least min_retry_concurrency (default 3). The Envoy docs recommend retry budgets over the static max_retries limit (default 3).",
+      "sourceLabel": "Envoy docs: Circuit breaking",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/intro/arch_overview/upstream/circuit_breaking"
+    },
+    {
+      "title": "Finagle: a RetryBudget on by default",
+      "scenario": "Finagle clients have a retry budget on by default. The default RetryBudget allows retries of about 20% of requests plus 10 per second, and deposits expire after 10 seconds. RetryFilter deposits on every request, RequeueFilter on every successful response, and both withdraw for each retry. The docs recommend sharing one budget between RetryFilter and RequeueFilter to prevent retry storms.",
+      "sourceLabel": "Finagle User Guide: Clients, Retries",
+      "sourceUrl": "https://twitter.github.io/finagle/guide/Clients.html"
+    },
+    {
+      "title": "gRPC: retryThrottling",
+      "scenario": "gRPC limits retries with retryThrottling in the service config. With maxTokens and tokenRatio under retryThrottling in the service config, the client library counts tokens per server name. Loaded into grpc-go v1.85.0 against a server that kept failing, this page's config made 3 attempts per call for the first 16 calls and 1 once the tokens reached 50. After 45 successes brought the tokens to 51.5, a retry went out again.",
+      "sourceLabel": "gRFC A6: gRPC Retry Design",
+      "sourceUrl": "https://github.com/grpc/proposal/blob/master/A6-client-retries.md"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "When both retries and first attempts must stop under heavy failure. It adds no load but switches between open and closed modes."
+    },
+    {
+      "name": "Exponential Backoff",
+      "slug": "exponential-backoff",
+      "reason": "To space out one client's retries. The total stays the same, so use it with a budget."
+    },
+    {
+      "name": "Client-side Adaptive Throttling",
+      "reason": "When first requests must also shrink as rejections rise. It compares recent requests with accepts and drops some before sending."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When the receiving side must protect itself. It rejects requests above capacity before doing the work."
+    },
+    {
+      "name": "Retry Storm",
+      "slug": "retry-storm",
+      "reason": "The failure a retry budget prevents. Retries multiply load during an incident and keep the system from recovering."
+    }
+  ]
+}
