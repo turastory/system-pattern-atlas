@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const deliverySemanticsPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const deliverySemanticsPattern: Pattern = {
   slug: "delivery-semantics",
   name: "Delivery Semantics",
   nameKo: "전달 보장 수준",
@@ -26,6 +26,14 @@ export const deliverySemanticsPattern: Omit<Pattern, "loadPreview" | "loadThumbn
   tags: ["Kafka", "Amazon SQS", "Google Pub/Sub", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/delivery-semantics/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/delivery-semantics/DeliverySemanticsDemo").then(
+      (m) => m.DeliverySemanticsDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/delivery-semantics/DeliverySemanticsThumbnail").then(
+      (m) => m.DeliverySemanticsThumbnail,
+    ),
   sources: [
     {
       fileName: "deliverySemantics.ts",
