@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const loadSheddingPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const loadSheddingPattern: Pattern = {
   slug: "load-shedding",
   name: "Load Shedding",
   nameKo: "부하 차단",
@@ -24,6 +24,14 @@ export const loadSheddingPattern: Omit<Pattern, "loadPreview" | "loadThumbnail">
     "서버가 처리할 수 있는 양을 넘는 요청을 일을 시작하기 전에 거절합니다. 거절된 요청은 503 같은 빠른 오류를 받고, 받은 요청은 평소 지연 안에서 끝납니다. 한도는 동시 처리 수, 큐 길이, 큐에서 기다린 시간으로 정하고, 덜 중요한 요청부터 버리기도 합니다.",
   tags: ["Envoy", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/load-shedding/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/load-shedding/LoadSheddingDemo").then(
+      (m) => m.LoadSheddingDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/load-shedding/LoadSheddingThumbnail").then(
+      (m) => m.LoadSheddingThumbnail,
+    ),
   sources: [
     {
       fileName: "loadShedding.ts",
