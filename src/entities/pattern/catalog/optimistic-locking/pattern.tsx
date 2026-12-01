@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const optimisticLockingPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const optimisticLockingPattern: Pattern = {
   slug: "optimistic-locking",
   name: "Optimistic Locking",
   nameKo: "낙관적 잠금",
@@ -26,6 +26,14 @@ export const optimisticLockingPattern: Omit<Pattern, "loadPreview" | "loadThumbn
   tags: ["PostgreSQL", "MySQL", "JPA", "HTTP", "DynamoDB", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/optimistic-locking/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/optimistic-locking/OptimisticLockingDemo").then(
+      (m) => m.OptimisticLockingDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/optimistic-locking/OptimisticLockingThumbnail").then(
+      (m) => m.OptimisticLockingThumbnail,
+    ),
   sources: [
     {
       fileName: "optimisticLocking.ts",
