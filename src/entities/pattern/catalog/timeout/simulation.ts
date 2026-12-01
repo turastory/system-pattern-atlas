@@ -3,6 +3,7 @@ import {
   CONFIG_NAMES,
   percentile,
   TimedRequest,
+  type Attempt,
   type ResultKind,
   type TimeoutConfig,
 } from "@/snippets/timeout/timeouts";
@@ -71,6 +72,8 @@ export interface Finished {
   /** 200, Envoy's 503/504, or null when the client rejected the request itself. */
   readonly status: 200 | 503 | 504 | null;
   readonly attempts: number;
+  /** The attempts as Envoy ran them, for drawing; empty when the client rejected the request. */
+  readonly log: readonly Attempt[];
 }
 
 export type Counters = Record<Outcome, number> & { retries: number };
@@ -158,6 +161,7 @@ export class TimeoutSimulation {
         outcome: "rejected",
         status: null,
         attempts: 0,
+        log: [],
       });
       return;
     }
@@ -189,6 +193,7 @@ export class TimeoutSimulation {
       outcome: result.kind,
       status: result.status,
       attempts: request.attempts.length,
+      log: request.attempts,
     });
   }
 
