@@ -79,7 +79,7 @@ interface StripSpot {
 
 interface ValueSpot {
   readonly at: Point;
-  readonly anchor: "start" | "middle";
+  readonly anchor: "start" | "middle" | "end";
 }
 
 /** Positions for one diagram size. */
@@ -271,7 +271,7 @@ function narrowLayout(): Layout {
     },
     values: {
       receipts: { at: [200, 136], anchor: "middle" },
-      emails: { at: [318, 380], anchor: "start" },
+      emails: { at: [396, 380], anchor: "end" },
       logged: { at: [166, 562], anchor: "start" },
     },
     valueSize: 26,
