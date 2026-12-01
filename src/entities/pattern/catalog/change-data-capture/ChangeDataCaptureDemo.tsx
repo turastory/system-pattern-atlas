@@ -62,6 +62,8 @@ import { toneColor, type Role, type Tone } from "@/shared/sim/palette";
 import { useStageClock, type StageStatus, type StageStatusTone } from "@/shared/sim/transport";
 import { useStageWidth } from "@/shared/sim/useStageWidth";
 
+/** A record's text hides while its packet is this close to either end of its lane. */
+const PACKET_TEXT_CLEARANCE = 16;
 /** Time the stage keeps showing the end of a run before the clock stops. */
 const END_PAUSE_MS = 800;
 const DEFAULT_PARAMS: SimulationParams = THUMBNAIL_SCENARIO.params;
@@ -420,7 +422,14 @@ export function ChangeDataCaptureDemo() {
 
           {/* Records in flight */}
           {packets.map((packet) => {
-            const [x, y] = pointAt(L.lanes[packet.hop], packet.t);
+            const lane = L.lanes[packet.hop];
+            const [x, y] = pointAt(lane, packet.t);
+            // The record's text shows once the packet is clear of the nodes at the lane's ends.
+            const [first, last] = [lane[0]!, lane.at(-1)!];
+            const clear = Math.min(
+              Math.hypot(x - first[0], y - first[1]),
+              Math.hypot(x - last[0], y - last[1]),
+            );
             return (
               <g key={packet.id}>
                 <Packet
@@ -429,17 +438,19 @@ export function ChangeDataCaptureDemo() {
                   tone={packet.tone}
                   r={L.packetR}
                 />
-                <Label
-                  x={x + L.packetText.dx}
-                  y={y + L.packetText.dy}
-                  anchor={L.packetText.anchor}
-                  size={L.text - 1}
-                  weight={600}
-                  tone={packet.tone}
-                  mono
-                >
-                  {packet.text}
-                </Label>
+                {clear < PACKET_TEXT_CLEARANCE ? null : (
+                  <Label
+                    x={x + L.packetText.dx}
+                    y={y + L.packetText.dy}
+                    anchor={L.packetText.anchor}
+                    size={L.text - 1}
+                    weight={600}
+                    tone={packet.tone}
+                    mono
+                  >
+                    {packet.text}
+                  </Label>
+                )}
               </g>
             );
           })}
