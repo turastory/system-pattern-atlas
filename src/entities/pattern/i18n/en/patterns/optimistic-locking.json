@@ -1,0 +1,17 @@
+{
+  "summary": "Lock nothing; compare the version you read when you write, and fail the write if it changed in between.",
+  "description": "Each record carries a version. A write succeeds only if the version is still the one that was read, and it increments the version. In SQL, zero affected rows from UPDATE ... WHERE id = ? AND version = ? means someone else wrote first. The loser reads again, recomputes and retries. Because nothing is locked while reading, it also works when the read and the write are in different requests; HTTP does the same check with ETag and If-Match, and DynamoDB with a condition expression.",
+  "aliases": [
+    "optimistic concurrency control",
+    "OCC",
+    "version column",
+    "compare-and-set",
+    "CAS",
+    "@Version",
+    "OptimisticLockException",
+    "ETag",
+    "If-Match",
+    "412 Precondition Failed",
+    "condition expression"
+  ]
+}

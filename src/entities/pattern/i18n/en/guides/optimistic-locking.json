@@ -1,0 +1,73 @@
+{
+  "origin": "Patterns of Enterprise Application Architecture by Martin Fowler includes Optimistic Offline Lock, written by David Rice. It is defined as preventing conflicts between concurrent business transactions by detecting a conflict and rolling back the transaction. The Jakarta Persistence specification defines it with a version number or timestamp per item, read with the data and verified and updated when the data is written.",
+  "whenToUse": [
+    "Conflicting writes are rare. Nothing is locked while reading, so other requests don't wait. The Jakarta Persistence specification also says optimistic locking is typically appropriate for moderate contention. In this simulation, eight writers arriving spread over 5 seconds had no conflicts at all.",
+    "The read and the write are in different requests. An example is a value shown on screen and saved after the user edits it. Over HTTP the client sends the ETag from the GET response back in the PUT's If-Match, and the server refuses the write with 412 Precondition Failed when the tag doesn't match. RFC 9110 names preventing the lost update problem as what If-Match is for, and 428 Precondition Required from RFC 6585 lets a server refuse unconditional writes.",
+    "The store doesn't offer row locks. DynamoDB condition expressions, Amazon S3 If-Match, Kubernetes resourceVersion and Elasticsearch if_seq_no all compare at write time. The same method prevents overwrites in APIs where no transaction can be held open."
+  ],
+  "whenNotToUse": [
+    "Writes pile onto the same record. Only one writer wins each time, and the rest redo their read and their work. Marc Brooker (AWS) explains that with N contending writers one succeeds per round, so the total work grows with N². In this simulation, 16 writers with 200 ms of work arriving within 100 ms hit 62 conflicts, and 9 of them gave up after 5 attempts. In this simulation, pessimistic locking under the same conditions queued the writers without conflicts, and the longest wait was 2.9 s.",
+    "Something irreversible happens between the read and the write. If a payment or an email goes out and the version check then fails, the retry does it again. Order such work with pessimistic locking, or make the external call after the write has won.",
+    "The new value fits in one SQL statement. UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock >= 1 reads nothing, so no version is needed. The affected row count tells whether it worked."
+  ],
+  "tradeoffs": [
+    "Always check the affected row count. An UPDATE whose version doesn't match ends with 0 rows changed, not with an error. In the recorded runs on PostgreSQL 17 READ COMMITTED and MySQL 8.4 InnoDB REPEATABLE READ and READ COMMITTED, T2's UPDATE ... WHERE version = 1 changed 0 rows without an error. MySQL returns the number of rows actually changed by default, and the number of matched rows with CLIENT_FOUND_ROWS. When every write bumps the version, the two are the same.",
+    "If the other writer hasn't committed yet, the UPDATE waits first. The UPDATE itself takes a row lock. In the recorded runs, while T1's write was uncommitted, T2's UPDATE waited about 1.35 s and changed 0 rows once T1 committed. PostgreSQL READ COMMITTED re-evaluates the WHERE clause against the updated row after the wait. Only the stretch from the read to the write is lock-free, so commit right after writing.",
+    "At PostgreSQL REPEATABLE READ the conflict is an error. In the recorded runs T2's UPDATE failed with 40001, could not serialize access due to concurrent update, instead of changing 0 rows, whether the other writer had committed already or was still uncommitted. Treat both 0 rows and 40001 as a conflict, and read again in a new transaction. In every recorded run the retry in a new transaction read version 2 and won, ending at version 3.",
+    "On a conflict, read again and recompute. Writing the first computed value against the new version would overwrite the other change. JPA compares the @Version field automatically and, on a conflict, throws OptimisticLockException and marks the transaction for rollback. The specification names reloading in a new transaction and retrying as a response. The check may be deferred until flush or commit, so call flush to get the exception early when you handle it yourself.",
+    "Cap the retries and add jitter to the delay. Retrying at the same interval makes the same writers collide again. In Brooker's simulation with 100 contending clients, Full Jitter cut the call count by more than half compared to un-jittered exponential backoff. When the cap is reached, report the conflict with 409 or 412 so the user can look at the new value and decide again."
+  ],
+  "cases": [
+    {
+      "title": "Kubernetes: resourceVersion and 409 Conflict",
+      "scenario": "The API server rejects a PUT with a stale resourceVersion. A PUT must carry the resourceVersion of the object the client read, and if the object has changed since, the API server returns 409 Conflict. The docs describe this as how the server detects lost updates.",
+      "sourceLabel": "Kubernetes docs: Kubernetes API Concepts",
+      "sourceUrl": "https://kubernetes.io/docs/reference/using-api/api-concepts/"
+    },
+    {
+      "title": "Amazon S3: conditional writes with If-Match",
+      "scenario": "An object is overwritten only while its ETag is unchanged. With the ETag in an If-Match header on PutObject, S3 compares it with the current object's ETag and fails with 412 Precondition Failed when they differ. Concurrent requests can also get 409 Conflict, and a bucket policy can enforce conditional writes.",
+      "sourceLabel": "Amazon S3 User Guide: How to prevent object overwrites with conditional writes",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/conditional-writes.html"
+    },
+    {
+      "title": "Amazon DynamoDB: version attribute and condition expressions",
+      "scenario": "The SDK builds conditional writes from a version attribute. DynamoDBMapper in the Java SDK increments the @DynamoDBVersionAttribute property on every save, and an update or delete succeeds only if the client's version matches the one in the table. When the condition doesn't hold, UpdateItem fails with ConditionalCheckFailedException.",
+      "sourceLabel": "Amazon DynamoDB Developer Guide: Optimistic locking with version number",
+      "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBMapper.OptimisticLocking.html"
+    },
+    {
+      "title": "Elasticsearch: if_seq_no and if_primary_term",
+      "scenario": "A document is changed only if nothing changed it since it was read. Every operation gets a sequence number from the primary shard, plus the primary term. Passing the two values read earlier as if_seq_no and if_primary_term to the index, update or delete API makes sure the document is changed only if no other change was made since.",
+      "sourceLabel": "Elasticsearch Reference: Optimistic concurrency control",
+      "sourceUrl": "https://www.elastic.co/guide/en/elasticsearch/reference/current/optimistic-concurrency-control.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "When writes pile onto the same row or the work is expensive to redo. SELECT ... FOR UPDATE locks up front, so others wait instead of failing."
+    },
+    {
+      "name": "Lost Update",
+      "slug": "lost-update",
+      "reason": "The problem optimistic locking prevents. A write fails if the version has changed, so it can't overwrite."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "A write that lost on the version has to be read and retried to finish. The retry policy sets how many times and how far apart."
+    },
+    {
+      "name": "Jitter",
+      "slug": "jitter",
+      "reason": "Keeps writers that collided from colliding again at the same interval. The higher the contention, the more it helps."
+    },
+    {
+      "name": "Idempotency Key",
+      "slug": "idempotency-key",
+      "reason": "When the request creates a resource, or a retry must get the first result. A version check answers a retry whose response was lost with a conflict, so the client has to read the resource again to see whether its change was applied."
+    }
+  ]
+}

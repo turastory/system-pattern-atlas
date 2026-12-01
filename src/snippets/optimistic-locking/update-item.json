@@ -1,0 +1,14 @@
+{
+  "TableName": "Documents",
+  "Key": { "id": { "S": "42" } },
+  "UpdateExpression": "SET #body = :body, #version = #version + :one",
+  "ConditionExpression": "#version = :expected",
+  "ExpressionAttributeNames": { "#body": "body", "#version": "version" },
+  "ExpressionAttributeValues": {
+    ":body": { "S": "B" },
+    ":expected": { "N": "1" },
+    ":one": { "N": "1" }
+  },
+  "ReturnValues": "ALL_NEW",
+  "ReturnValuesOnConditionCheckFailure": "ALL_OLD"
+}

@@ -1,0 +1,16 @@
+{
+  "summary": "Lock the rows you will change as you read them, so no other transaction can change them until you commit.",
+  "description": "A transaction reads the rows it will change with SELECT ... FOR UPDATE, which locks them, then decides, writes and commits, which releases the locks. Another transaction that tries to lock the same row waits and then reads the new value. To avoid waiting, NOWAIT fails at once and SKIP LOCKED leaves locked rows out. PostgreSQL locks the rows the query returns; MySQL InnoDB locks the index records the query scans.",
+  "aliases": [
+    "SELECT FOR UPDATE",
+    "FOR UPDATE",
+    "FOR SHARE",
+    "row lock",
+    "row-level lock",
+    "NOWAIT",
+    "SKIP LOCKED",
+    "PESSIMISTIC_WRITE",
+    "lock_timeout",
+    "innodb_lock_wait_timeout"
+  ]
+}

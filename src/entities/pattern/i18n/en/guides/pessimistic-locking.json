@@ -1,0 +1,74 @@
+{
+  "origin": "The Jakarta Persistence specification calls database locks that are obtained immediately and kept until the transaction ends \"pessimistic\" locks. They are taken up front to avoid the often late failure of optimistic transactions. In SQL, SELECT ... FOR UPDATE and FOR SHARE take these locks.",
+  "whenToUse": [
+    "You decide from what you read and write in the same transaction. Examples are checking a balance before a transfer, or checking that a seat is free before booking it. In the recorded runs on both PostgreSQL 17 and MySQL 8.4 InnoDB, T2's SELECT ... FOR UPDATE waited about 1.9 s for T1 to commit, then read the balance of 70 that T1 had written. The final balance was 40, with both deductions applied.",
+    "Many requests often change the same row. With frequent conflicts, optimistic locking produces more failures and retries. The Jakarta Persistence specification also says optimistic locking is typically appropriate for moderate contention, and that locking up front can be useful because optimistic transactions often fail late.",
+    "Several workers share the work in one table. FOR UPDATE SKIP LOCKED passes over rows that another transaction has locked. The PostgreSQL and MySQL docs both name a queue-like table as the use case. In the recorded runs on both databases, T2 did not wait and got the next job, job 2."
+  ],
+  "whenNotToUse": [
+    "The read and the write are in different requests. If a value is shown on screen and saved after the user edits it, holding the lock in between makes every other request wait. The PostgreSQL docs also warn against holding transactions open while waiting for user input. Use optimistic locking with a version check instead.",
+    "The new value fits in one SQL statement. With the condition inside the statement, as in UPDATE accounts SET balance = balance - 30 WHERE id = 1 AND balance >= 30, no separate read is needed. The affected row count tells whether it worked.",
+    "The rows the decision depends on don't exist yet. An example is inserting a booking only if no overlapping booking exists. PostgreSQL's FOR UPDATE locks only the rows the query returns, so there is nothing to lock. Use a UNIQUE or EXCLUDE constraint, or SERIALIZABLE."
+  ],
+  "tradeoffs": [
+    "Put a limit on how long a request waits. By default PostgreSQL's lock_timeout is 0 (no limit) and InnoDB's innodb_lock_wait_timeout is 50 seconds. In the recorded runs with a 1 s limit, PostgreSQL failed after 1 s with SQLSTATE 55P03, canceling statement due to lock timeout, and InnoDB with ERROR 1205, Lock wait timeout exceeded. The PostgreSQL docs advise against setting lock_timeout in postgresql.conf, so set it per role or per transaction (SET LOCAL).",
+    "What a failed lock leaves behind differs by database. In the recorded runs PostgreSQL put the whole transaction into the failed state, and the next statement was rejected with 25P02. InnoDB rolled back only the waiting statement and kept the transaction open, and the next SELECT ran normally. InnoDB rolls back the whole transaction on a deadlock (1213), and also on a timeout when innodb_rollback_on_timeout is on. Jakarta Persistence separates the two cases as PessimisticLockException (transaction rolled back) and LockTimeoutException (statement rolled back).",
+    "NOWAIT and SKIP LOCKED don't wait. In the recorded runs NOWAIT failed at once, with 55P03, could not obtain lock on row in relation \"accounts\" on PostgreSQL and ERROR 3572 on MySQL 8.4.13. SKIP LOCKED leaves locked rows out, so it returns an inconsistent view of the data. Both databases' docs say it is not suitable for general transactional work and is meant for queue-like tables.",
+    "InnoDB locks the index records a query scans. Rows that the WHERE clause rejects are locked too if they were scanned, and with no suitable index every row of the table is locked. In the recorded runs, after T1 locked alice's row through the unindexed owner column with FOR UPDATE, T2's FOR UPDATE NOWAIT on bob's row failed with 3572 at REPEATABLE READ. It succeeded with an index on owner or at READ COMMITTED, and PostgreSQL succeeded in both cases. Range conditions also take gap locks on the space between rows.",
+    "At InnoDB's default isolation level, queue workers can still block each other. In the recorded runs on MySQL 8.4.13 at REPEATABLE READ, after SKIP LOCKED gave the two workers different jobs, T2's UPDATE jobs SET status = 'done' still waited for T1 to commit. Without SKIP LOCKED, T2 was waiting on FOR UPDATE when T1 changed status, and InnoDB rolled T2 back with ERROR 1213, a deadlock. At READ COMMITTED the UPDATE after SKIP LOCKED did not wait, and T2 waiting on FOR UPDATE got job 2 without a deadlock. PostgreSQL READ COMMITTED behaved the same.",
+    "Locks last until commit, so keep the transaction short. Calling an external API while holding a lock makes other requests wait for its response. When locking several rows, make every code path lock them in the same order (for example by id) to avoid deadlocks. At PostgreSQL REPEATABLE READ the wait ends in 40001, could not serialize access due to concurrent update (recorded run), so run FOR UPDATE flows at READ COMMITTED or add a retry."
+  ],
+  "cases": [
+    {
+      "title": "Solid Queue: claiming jobs with FOR UPDATE SKIP LOCKED",
+      "scenario": "A Rails job queue uses SKIP LOCKED to avoid lock waits while polling. Workers take jobs from the solid_queue_ready_executions table and use FOR UPDATE SKIP LOCKED, if available, to avoid blocking and waiting on locks when polling. The README says it also works on older databases without SKIP LOCKED, but multiple workers on the same queue may then run into lock waits.",
+      "sourceLabel": "GitHub: rails/solid_queue README",
+      "sourceUrl": "https://github.com/rails/solid_queue"
+    },
+    {
+      "title": "Hibernate: PESSIMISTIC_WRITE and the lock timeout hint (documentation example)",
+      "scenario": "JPA lock modes turn into SQL locking clauses. PESSIMISTIC_WRITE locks with SELECT ... FOR UPDATE; with jakarta.persistence.lock.timeout set to 0 the request fails fast (UPGRADE_NOWAIT), and with -2 it skips locked rows (UPGRADE_SKIPLOCKED). In Spring Data JPA the @Lock annotation on a repository method sets the lock mode.",
+      "sourceLabel": "Hibernate ORM 6.6 User Guide: Locking",
+      "sourceUrl": "https://docs.hibernate.org/orm/6.6/userguide/html_single/Hibernate_User_Guide.html#locking-pessimistic"
+    },
+    {
+      "title": "Django: select_for_update (documentation example)",
+      "scenario": "The ORM refuses a locking query outside a transaction. Calling select_for_update() generates SELECT ... FOR UPDATE; with nowait=True a locked row raises DatabaseError, and with skip_locked=True locked rows are ignored. Evaluating it in autocommit mode raises TransactionManagementError, because the rows would not be locked.",
+      "sourceLabel": "Django docs: QuerySet API, select_for_update()",
+      "sourceUrl": "https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update"
+    },
+    {
+      "title": "Ruby on Rails: lock and with_lock (documentation example)",
+      "scenario": "The ORM reloads a record together with the lock. The lock method adds FOR UPDATE by default and also takes database-specific clauses such as 'FOR UPDATE NOWAIT'. The with_lock method opens a transaction, reloads the record with a lock and then runs the block.",
+      "sourceLabel": "Rails API: ActiveRecord::Locking::Pessimistic",
+      "sourceUrl": "https://api.rubyonrails.org/classes/ActiveRecord/Locking/Pessimistic.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Optimistic Locking",
+      "slug": "optimistic-locking",
+      "reason": "When conflicts are rare or the read and the write are in different requests. Nothing is locked; the write compares a version and the conflicting side fails."
+    },
+    {
+      "name": "Lost Update",
+      "slug": "lost-update",
+      "reason": "The main problem pessimistic locking prevents. With FOR UPDATE the second transaction waits and then reads the new value."
+    },
+    {
+      "name": "Write Skew",
+      "slug": "write-skew",
+      "reason": "FOR UPDATE prevents it when the rows behind the decision exist. When they don't exist yet, PostgreSQL and InnoDB READ COMMITTED have nothing to lock."
+    },
+    {
+      "name": "Gap Lock",
+      "slug": "gap-lock",
+      "reason": "A range FOR UPDATE at InnoDB REPEATABLE READ also locks the gaps between rows. It blocks inserts of rows that don't exist yet, at the cost of more waits and deadlocks."
+    },
+    {
+      "name": "Deadlock",
+      "slug": "deadlock",
+      "reason": "It happens when transactions lock several rows in different orders. Both databases detect it and roll one side back, so a retry is needed."
+    }
+  ]
+}
