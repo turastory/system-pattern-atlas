@@ -1,0 +1,64 @@
+{
+  "whenToUse": [
+    "Keep one client from using up shared capacity. Each client gets a cap on requests per period, and requests over it are rejected with 429. Stripe limits each user to N requests per second and says this limiter rejected millions of requests in a month. Most were test mode requests from a script that had gotten out of hand.",
+    "Use it to state the usage a public API promises. Returning the limit and what's left in response headers lets clients pace themselves. The GitHub REST API gives an authenticated user 5,000 requests per hour and reports usage in the x-ratelimit-limit, x-ratelimit-remaining and x-ratelimit-reset headers.",
+    "Pace your own calls to a service that has a limit. Resending requests that were rejected for going over the other side's limit only adds traffic. In the Azure docs example, an application sends 10,000 records at once to a Cosmos DB instance with 20,000 RUs and resends the rejected ones, sending 30,000 records before the job completes."
+  ],
+  "whenNotToUse": [
+    "Don't rely on it alone to protect a server from overload. Rate limiting cuts at a set limit and doesn't look at how much the server can take right now. Stripe leaves dropping low-priority requests during incidents to load shedders, which decide from the state of the whole system.",
+    "It doesn't fit real-time traffic whose pace can't change. Stripe says a rate limiter is appropriate when users can change their pace without affecting the outcome of their requests; otherwise, most of the time you need more infrastructure capacity.",
+    "When requests differ widely in cost, counting requests isn't enough. A light request and a heavy one each count as one. Stripe adds a separate limiter that allows 20 requests in progress at the same time for its resource-intensive endpoints. GitHub puts a secondary, points-based limit of 900 points per minute on REST endpoints."
+  ],
+  "tradeoffs": [
+    "A token bucket lets an idle client burst up to the bucket size. The bucket starts full and refills at a steady rate. Over any span T, at most max_tokens + rate x T requests get through. Envoy v1.36 local_ratelimit refills tokens continuously at tokens_per_fill / fill_interval. Go's golang.org/x/time/rate is a token bucket of size b refilled at r tokens per second. In this simulation (10 per second, max_tokens 10), the token bucket lets 14 of a 20-request burst in 0.5 s through, then spaces a steady 20/s out to 1 every 100 ms.",
+    "Window algorithms differ at the boundary. A fixed window is one counter per window and simple, but a client can spend the limit just before and just after a boundary, getting up to twice the limit through in a short time. The envoyproxy/ratelimit service counts requests_per_unit in fixed windows (second, minute, hour, day) aligned to the Unix epoch. Cloudflare's sliding window counter adds the previous window's count weighted by how much of it still overlaps, needs two numbers, and in an analysis of 400 million requests wrongly allowed or limited 0.003% of them. In this simulation, of 20 requests straddling the 2 s boundary, the fixed window lets 18 through and the sliding window counter 10.",
+    "Decide whether to reject or delay. Nginx limit_req uses the leaky bucket method: excess requests within burst are delayed to match rate, and beyond burst they are rejected. With nodelay, requests within burst go through at once. The default rejection status, limit_req_status, is 503, not 429.",
+    "Local limits grow with the number of instances. An Envoy local_ratelimit bucket is per Envoy process by default, so with N Envoys a client can send up to N times the limit. For a global limit, the Envoy ratelimit filter asks an external gRPC service (reference implementation envoyproxy/ratelimit, backed by Redis). The call times out after 20 ms by default, and if it fails the request goes through unless failure_mode_deny is set. The Envoy docs suggest a local limit in front to absorb large bursts and reduce load on the global service.",
+    "Run it in record-only mode before enforcing. Stripe advises dark launching each limiter to watch the traffic it would block, and making limiter bugs or a Redis outage fail open. Nginx has limit_req_dry_run, and Envoy local_ratelimit does the same with filter_enabled on and filter_enforced off. Both Envoy values default to 0%, so without them nothing is limited."
+  ],
+  "cases": [
+    {
+      "title": "Stripe: token buckets in Redis",
+      "scenario": "API requests are limited to N per second per user. Stripe implements the token bucket algorithm on Redis and later let users briefly burst above the cap for real-time events such as a flash sale. Test and live modes get the same limits, so scripts don't change behavior when moving from development to production.",
+      "sourceLabel": "Stripe Blog: Scaling your API with rate limiters",
+      "sourceUrl": "https://stripe.com/blog/rate-limiters"
+    },
+    {
+      "title": "GitHub REST API: primary and secondary limits",
+      "scenario": "A per-user hourly limit sits alongside secondary limits against bursts of use. Authenticated users get 5,000 requests per hour and unauthenticated requests 60. Secondary limits allow 100 concurrent requests and 900 points per minute for REST endpoints. Over a limit the client gets 403 or 429. The docs say to wait the retry-after seconds if present, until the x-ratelimit-reset time if x-ratelimit-remaining is 0, and otherwise at least one minute.",
+      "sourceLabel": "GitHub Docs: Rate limits for the REST API",
+      "sourceUrl": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+    },
+    {
+      "title": "Cloudflare: sliding window counters per PoP",
+      "scenario": "Counting uses a sliding window approximation instead of a fixed window. Fixed window counters reset at regular intervals and let traffic spikes through. The approximation adds the previous window's count, weighted by the share still overlapping, to the current window's count. Counters live in memcache in each PoP, and the method assumes requests in the previous window came at a constant rate.",
+      "sourceLabel": "Cloudflare Blog: How we built rate limiting capable of scaling to millions of domains",
+      "sourceUrl": "https://blog.cloudflare.com/counting-things-a-lot-of-different-things/"
+    },
+    {
+      "title": "Envoy: a local token bucket and a global rate limit service",
+      "scenario": "Envoy offers both a local and a global limit. The local limit is an in-process token bucket (local_ratelimit), and the global one asks an external service (ratelimit). This site measured this page's config on Envoy v1.36.4: 15 concurrent requests with one API key got 10 responses of 200 and 5 of 429 with retry-after: 1. Another key went through on its own bucket, and about 0.5 s later the first key got some requests through again.",
+      "sourceLabel": "Envoy docs: Local rate limit filter",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/configuration/http/http_filters/local_rate_limit_filter"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When the cut must follow the server's current headroom. It rejects the excess with 503 based on whether the server can take it now, not on who sent it. The two are often used together."
+    },
+    {
+      "name": "Adaptive Concurrency Limit",
+      "reason": "When requests in flight matter more than requests per second. It adjusts the concurrency limit on its own from latency changes."
+    },
+    {
+      "name": "API Gateway",
+      "reason": "When you apply the limits of many services in one place. The gateway every request passes through enforces per-client limits."
+    },
+    {
+      "name": "Retry-After",
+      "reason": "When a rejection should say when to come back. A 429 carries the time to wait, so clients don't rush back at once."
+    }
+  ]
+}
