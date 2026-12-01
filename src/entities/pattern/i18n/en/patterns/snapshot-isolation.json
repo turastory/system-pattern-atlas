@@ -1,0 +1,15 @@
+{
+  "summary": "A transaction reads only the snapshot taken when it started, and the first writer of a row wins.",
+  "description": "A transaction reads a snapshot of the data committed when it started and doesn't see later commits by others. When two transactions update the same row, only the one that commits or updates first keeps its write; the other is rolled back. It prevents dirty reads, non-repeatable reads and lost updates, but not write skew, where the two write different rows, or the read-only transaction anomaly. PostgreSQL offers it as REPEATABLE READ and Oracle as SERIALIZABLE.",
+  "aliases": [
+    "SI",
+    "first-committer-wins",
+    "first-updater-wins",
+    "could not serialize access due to concurrent update",
+    "ORA-08177",
+    "SNAPSHOT isolation",
+    "consistent read",
+    "WITH CONSISTENT SNAPSHOT",
+    "read-only transaction anomaly"
+  ]
+}

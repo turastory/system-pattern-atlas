@@ -1,0 +1,17 @@
+{
+  "summary": "Four levels that set how much concurrent transactions see of each other's changes.",
+  "description": "The SQL standard defines READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ and SERIALIZABLE by whether dirty reads, non-repeatable reads and phantoms may occur. The same name gives different guarantees in different products. PostgreSQL's REPEATABLE READ is snapshot isolation and its SERIALIZABLE is SSI. MySQL InnoDB's REPEATABLE READ reads a snapshot only for plain SELECT, so it doesn't prevent lost updates or write skew. The default is READ COMMITTED in PostgreSQL and REPEATABLE READ in InnoDB.",
+  "aliases": [
+    "isolation level",
+    "READ UNCOMMITTED",
+    "READ COMMITTED",
+    "REPEATABLE READ",
+    "SERIALIZABLE",
+    "ANSI SQL-92",
+    "transaction_isolation",
+    "default_transaction_isolation",
+    "SET TRANSACTION ISOLATION LEVEL",
+    "PL-2.99",
+    "Adya"
+  ]
+}
