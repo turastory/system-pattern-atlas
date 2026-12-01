@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const deadlinePropagationPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const deadlinePropagationPattern: Pattern = {
   slug: "deadline-propagation",
   name: "Deadline Propagation",
   nameKo: "데드라인 전파",
@@ -23,6 +23,14 @@ export const deadlinePropagationPattern: Omit<Pattern, "loadPreview" | "loadThum
   tags: ["gRPC", "Envoy", "TypeScript", "Go", "context"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/deadline-propagation/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/deadline-propagation/DeadlinePropagationDemo").then(
+      (m) => m.DeadlinePropagationDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/deadline-propagation/DeadlinePropagationThumbnail").then(
+      (m) => m.DeadlinePropagationThumbnail,
+    ),
   sources: [
     {
       fileName: "deadline.ts",
