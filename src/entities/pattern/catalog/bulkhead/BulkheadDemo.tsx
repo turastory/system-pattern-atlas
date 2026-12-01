@@ -356,7 +356,7 @@ export function BulkheadDemo() {
                 sim={runs[id]}
                 trackers={trackers[id]}
                 layout={L}
-                labelled={index === 0}
+                labelled={index === 0 && !narrow}
                 slow={slow}
               />
             </g>
