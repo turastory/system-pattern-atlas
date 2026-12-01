@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const exponentialBackoffPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const exponentialBackoffPattern: Pattern = {
   slug: "exponential-backoff",
   name: "Exponential Backoff",
   nameKo: "지수 백오프",
@@ -23,6 +23,14 @@ export const exponentialBackoffPattern: Omit<Pattern, "loadPreview" | "loadThumb
   tags: ["gRPC", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/exponential-backoff/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/exponential-backoff/ExponentialBackoffDemo").then(
+      (m) => m.ExponentialBackoffDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/exponential-backoff/ExponentialBackoffThumbnail").then(
+      (m) => m.ExponentialBackoffThumbnail,
+    ),
   sources: [
     {
       fileName: "backoff.ts",
