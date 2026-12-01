@@ -515,7 +515,7 @@ export function RetryDemo() {
               { label: copy.legendAttempt, tone: "on" },
               { label: copy.legendRetry, tone: "probe" },
               { label: copy.legendWait, tone: "probe", shape: "dashed" },
-              { label: copy.legendFail, tone: "fail", shape: "line" },
+              { label: copy.legendFail, tone: "fail", shape: "dot" },
               { label: copy.legendCut, tone: "block", shape: "line" },
             ]}
           />

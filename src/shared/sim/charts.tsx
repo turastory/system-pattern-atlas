@@ -286,14 +286,14 @@ export function StripAxis({ top, height }: { readonly top: ReactNode; readonly h
   );
 }
 
-/** Legend under a strip: a box (bars, bands) or a short line (lines) per item. */
+/** Legend under a strip: a box (bars, bands), a short line (lines) or a dot (point marks) per item. */
 export function Legend({
   items,
 }: {
   readonly items: readonly {
     readonly label: ReactNode;
     readonly tone: Tone;
-    readonly shape?: "box" | "line" | "dashed";
+    readonly shape?: "box" | "line" | "dashed" | "dot";
   }[];
 }) {
   return (
@@ -311,7 +311,8 @@ export function Legend({
                   }
                 : {
                     height: item.shape === "line" ? 3 : 8,
-                    borderRadius: 1,
+                    width: item.shape === "dot" ? 8 : undefined,
+                    borderRadius: item.shape === "dot" ? "50%" : 1,
                     background: stripColor(item.tone),
                   }
             }

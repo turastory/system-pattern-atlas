@@ -241,7 +241,7 @@ export function RateLimitingDemo() {
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
           <Legend
             items={[
-              { label: copy.rejected, tone: "block" },
+              { label: copy.rejected, tone: "block", shape: "dot" },
               { label: copy.legendBoundary, tone: "idle", shape: "dashed" },
               { label: copy.legendPrevious, tone: "on" },
             ]}
