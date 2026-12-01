@@ -84,6 +84,8 @@ interface Layout {
   readonly stepX: (n: number) => number;
   readonly badgeR: number;
   readonly verbs: boolean;
+  /** Step notes start beside the badge instead of centring on it, clear of its read line. */
+  readonly noteBeside: boolean;
   readonly noteY: Record<Session, number>;
   readonly noteSize: number;
   readonly statement: { at: Point; size: number };
@@ -113,12 +115,14 @@ function wideLayout(slots: number): Layout {
   const valueY = store.y + store.h + 64;
   return {
     width: 1000,
-    height: valueY + 46,
+    // The statement line can sit lower than the outcome when the table is short.
+    height: Math.max(valueY + 46, 296 + 13),
     lane: { x: 20, w: 600, chip: 44, font: 14 },
     laneY,
     stepX: (n) => 112 + (n - 1) * 68,
     badgeR: 14,
     verbs: true,
+    noteBeside: false,
     noteY: { T1: laneY.T1 + 31, T2: laneY.T2 - 31 },
     noteSize: 12,
     statement: { at: [20, 296], size: 13 },
@@ -137,7 +141,7 @@ function wideLayout(slots: number): Layout {
   };
 }
 
-/** Lanes on top, the statement line, the table full width under them, then the outcome. */
+/** Lanes on top, the table full width under them, the statement line, then the outcome. */
 function narrowLayout(slots: number): Layout {
   const header = 38;
   const rowH = 32;
@@ -145,7 +149,9 @@ function narrowLayout(slots: number): Layout {
   const laneY = { T1: 44, T2: 124 };
   const store = { x: 8, y: 196, w: 384, h: storeHeight(slots, header, rowH, rowGap) };
   const stepX = (n: number) => 70 + (n - 1) * 44;
-  const valueY = store.y + store.h + 56;
+  // The statement line sits under the table, where no read or write crosses it.
+  const statementY = store.y + store.h + 20;
+  const valueY = statementY + 52;
   return {
     width: 400,
     height: valueY + 42,
@@ -154,9 +160,10 @@ function narrowLayout(slots: number): Layout {
     stepX,
     badgeR: 12,
     verbs: false,
+    noteBeside: true,
     noteY: { T1: laneY.T1 + 25, T2: laneY.T2 - 25 },
     noteSize: 10.5,
-    statement: { at: [8, 166], size: 10.5 },
+    statement: { at: [8, statementY], size: 10.5 },
     store,
     header,
     rowH,
@@ -414,8 +421,9 @@ function RunDiagram({
             />
             {note ? (
               <Label
-                x={x}
+                x={L.noteBeside ? x + 5 : x}
                 y={L.noteY[session]}
+                anchor={L.noteBeside ? "start" : "middle"}
                 size={L.noteSize}
                 weight={500}
                 tone={noteTone(note)}
