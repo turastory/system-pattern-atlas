@@ -77,7 +77,7 @@ export const COPY = {
     hop: (name: string) => `Service ${name}`,
     steps: {
       send: "send deadline",
-      forward: "forward time left",
+      forward: "send time left",
       drop: "drop expired",
       stop: "stop at deadline",
     },

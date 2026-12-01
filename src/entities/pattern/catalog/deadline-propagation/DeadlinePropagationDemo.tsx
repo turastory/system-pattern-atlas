@@ -44,7 +44,14 @@ import {
   SwitchControl,
 } from "@/shared/sim/panel";
 import type { Tone } from "@/shared/sim/palette";
-import { ClockGlyph, Deadline, TimeAxis, TimeRow, type TimeScale } from "@/shared/sim/timeline";
+import {
+  ClockGlyph,
+  Deadline,
+  TimeAxis,
+  TimeRow,
+  timeRowEndExtent,
+  type TimeScale,
+} from "@/shared/sim/timeline";
 import { useStageClock, type StageStatus } from "@/shared/sim/transport";
 import { useStageWidth } from "@/shared/sim/useStageWidth";
 
@@ -140,35 +147,35 @@ const WIDE: Layout = {
 
 const NARROW: Layout = {
   width: 400,
-  height: 312,
+  height: 320,
   nodes: [
-    { x: 40, y: 98, w: 66, h: 50 },
-    { x: 145, y: 98, w: 66, h: 50 },
-    { x: 250, y: 98, w: 66, h: 50 },
-    { x: 355, y: 98, w: 66, h: 50 },
+    { x: 40, y: 106, w: 66, h: 50 },
+    { x: 145, y: 106, w: 66, h: 50 },
+    { x: 250, y: 106, w: 66, h: 50 },
+    { x: 355, y: 106, w: 66, h: 50 },
   ],
-  out: 90,
-  back: 106,
+  out: 98,
+  back: 114,
   nodeFont: 11,
   glyphScale: 0.7,
   packetR: 3.5,
   caption: 11,
   badgeR: 8,
   badgeLabels: false,
-  headerY: 120,
+  headerY: 128,
   headerName: false,
-  cells: { y: 131, w: 50, h: 8 },
-  queueY: 150,
+  cells: { y: 139, w: 50, h: 8 },
+  queueY: 158,
   counters: { x: 8, y: 22, gap: 14, anchor: "start" },
   wasted: { at: [392, 40], size: 26, anchor: "end" },
-  traceTitle: [4, 186],
+  traceTitle: [4, 194],
   chip: { x: 4, w: 40, font: 9 },
   scaleX: 52,
   scaleW: 290,
-  rowY: (index) => 208 + index * 20,
+  rowY: (index) => 216 + index * 20,
   rowH: 7,
-  deadline: { y1: 197, y2: 276 },
-  axisY: 280,
+  deadline: { y1: 205, y2: 284 },
+  axisY: 288,
   endSize: 9.5,
   ticks: 5,
 };
@@ -382,7 +389,7 @@ export function DeadlinePropagationDemo() {
                   </Label>
                 ) : null}
                 {hop === 0 && L.headerName ? (
-                  <Label x={x} y={L.headerY + L.caption + 2} size={L.caption - 2} mono>
+                  <Label x={x} y={L.headerY + L.caption + 4} size={L.caption - 2} mono>
                     {header === "absolute" ? "deadline" : "grpc-timeout"}
                   </Label>
                 ) : null}
@@ -486,6 +493,9 @@ export function DeadlinePropagationDemo() {
                   : lastTo > scale.maxMs
                     ? formatMs(lastTo)
                     : undefined;
+            const endGap = row
+              ? timeRowEndExtent({ scale, spans: row.spans, h: L.rowH, end, endSize: L.endSize })
+              : null;
             const endTone: Tone =
               client?.result === "ok"
                 ? "idle"
@@ -504,6 +514,7 @@ export function DeadlinePropagationDemo() {
                   role={role}
                   chipWidth={L.chip.w}
                   fontSize={L.chip.font}
+                  gaps={endGap ? [endGap] : []}
                 />
                 {row ? (
                   <TimeRow
