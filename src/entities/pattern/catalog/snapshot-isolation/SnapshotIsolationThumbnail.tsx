@@ -117,10 +117,10 @@ export function SnapshotIsolationThumbnail() {
                   <g key={reader.session}>
                     <rect
                       x={x + 1 + at * 19}
-                      y={BOX.y + BOX.h + 2}
+                      y={BOX.y + BOX.h + 1.5}
                       width={17}
-                      height={10}
-                      rx={5}
+                      height={11}
+                      rx={5.5}
                       fill={ROLE_FILL.store}
                       stroke={GRID}
                       strokeWidth={0.8}
