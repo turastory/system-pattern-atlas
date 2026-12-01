@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const thunderingHerdPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const thunderingHerdPattern: Pattern = {
   slug: "thundering-herd",
   name: "Thundering Herd",
   nameKo: "썬더링 허드",
@@ -20,6 +20,14 @@ export const thunderingHerdPattern: Omit<Pattern, "loadPreview" | "loadThumbnail
     "많은 클라이언트나 프로세스가 같은 계기를 기다립니다. 정각의 타이머, 장애 뒤의 재연결, 소켓에 들어온 연결 하나가 그 계기입니다. 계기가 오면 모두 같은 순간에 깨어나 같은 자원으로 갑니다. 요청 수는 평소와 같아도 한순간에 몰려 거절과 지연이 생기고, 깨어난 대부분은 헛일을 합니다.",
   tags: ["systemd", "Linux epoll", "nginx", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/thundering-herd/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/thundering-herd/ThunderingHerdDemo").then(
+      (m) => m.ThunderingHerdDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/thundering-herd/ThunderingHerdThumbnail").then(
+      (m) => m.ThunderingHerdThumbnail,
+    ),
   sources: [
     {
       fileName: "timer.ts",
