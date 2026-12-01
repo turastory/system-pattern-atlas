@@ -42,7 +42,8 @@ export const COPY = {
       consistent: "복제본이 테이블과 같은 행으로 끝났습니다. 레코드는 한 번씩 나갔습니다.",
       replayed:
         "커넥터가 기록된 오프셋부터 다시 읽어 일부 레코드를 두 번 보냈습니다. 복제본은 binlog 위치로 중복을 건너뛰고 테이블과 같아졌습니다.",
-      mismatch: "복제본이 테이블과 다릅니다. 스냅샷 없이 시작해 바뀌지 않은 행이 오지 않았습니다.",
+      mismatch:
+        "복제본이 테이블과 다릅니다. 스냅샷 없이 시작하면 바뀌지 않은 행이 오지 않습니다. 오프셋을 기록하기 전에 커넥터가 죽으면 스냅샷을 다시 찍고, 그 사이 지워진 행의 삭제는 오지 않습니다.",
     } satisfies Record<Outcome, string>,
     topicTip:
       "회색은 한 번 보낸 레코드, 주황은 재시작 뒤 다시 보낸 레코드, 점선은 삭제 뒤의 tombstone, 사선은 복제본이 건너뛴 중복입니다.",
@@ -103,7 +104,7 @@ export const COPY = {
       replayed:
         "The connector re-read from the recorded offset and sent some records twice. The replica skipped them by binlog position and matches the table.",
       mismatch:
-        "The replica differs from the table. Without a snapshot, rows that never changed were never sent.",
+        "The replica differs from the table. Without a snapshot, rows that never change are never sent. If the connector dies before any offset is recorded, it takes a new snapshot, and rows deleted in between never get a delete event.",
     } satisfies Record<Outcome, string>,
     topicTip:
       "Grey: sent once. Amber: sent again after the restart. Dashed: the tombstone after a delete. Struck: a duplicate the replica skipped.",
