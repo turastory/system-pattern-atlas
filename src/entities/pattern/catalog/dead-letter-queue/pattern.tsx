@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const deadLetterQueuePattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const deadLetterQueuePattern: Pattern = {
   slug: "dead-letter-queue",
   name: "Dead Letter Queue",
   nameKo: "데드 레터 큐",
@@ -23,6 +23,14 @@ export const deadLetterQueuePattern: Omit<Pattern, "loadPreview" | "loadThumbnai
   tags: ["Amazon SQS", "Kafka", "RabbitMQ", "CloudFormation", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/dead-letter-queue/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/dead-letter-queue/DeadLetterQueueDemo").then(
+      (m) => m.DeadLetterQueueDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/dead-letter-queue/DeadLetterQueueThumbnail").then(
+      (m) => m.DeadLetterQueueThumbnail,
+    ),
   sources: [
     {
       fileName: "deadLetterQueue.ts",
