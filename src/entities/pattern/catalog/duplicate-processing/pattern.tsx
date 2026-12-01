@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const duplicateProcessingPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const duplicateProcessingPattern: Pattern = {
   slug: "duplicate-processing",
   name: "Duplicate Processing",
   nameKo: "중복 처리",
@@ -22,6 +22,14 @@ export const duplicateProcessingPattern: Omit<Pattern, "loadPreview" | "loadThum
   tags: ["Kafka", "Amazon SQS", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/duplicate-processing/guide").then((m) => m.guide),
+  loadPreview: () =>
+    import("@/entities/pattern/catalog/duplicate-processing/DuplicateProcessingDemo").then(
+      (m) => m.DuplicateProcessingDemo,
+    ),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/duplicate-processing/DuplicateProcessingThumbnail").then(
+      (m) => m.DuplicateProcessingThumbnail,
+    ),
   sources: [
     {
       fileName: "billing.ts",
