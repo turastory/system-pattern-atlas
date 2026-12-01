@@ -1,0 +1,59 @@
+{
+  "whenToUse": [
+    "One response is built from several dependencies. AWS Well-Architected's example is a product page that loses its recommendation service but should still show the product, the price and the buy button. When partial results are still useful, degraded pathways should return the most critical data instead of an error page. In this simulation, with every part essential under one 2 s timeout, every page waits 2 s and fails while recommendations is slow.",
+    "Core features can be told apart from the rest. Shopify noted that the only part relying on the session store is user sign-in, so customers should still be able to buy as guests when the session store is unavailable. Any other behaviour, it says, would be an unfortunate coupling of components.",
+    "Capacity can run short without warning. Turning off optional features or lowering result quality cuts the work done per request. The Google SRE book's examples are searching only the subset of data in an in-memory cache, or using a less accurate but faster ranking algorithm, when overloaded. Rejecting requests outright is covered by load shedding (load-shedding)."
+  ],
+  "whenNotToUse": [
+    "A partial result would be a wrong result. AWS Well-Architected says a payment system usually favors consistency over availability. It lists a partial transaction failure that leaves the system in an inconsistent state as a common anti-pattern. For a transaction that spans multiple systems, it points to the saga pattern, which rolls back completed operations to preserve consistency.",
+    "The fallback path can't be exercised day to day. The Amazon Builders' Library says fallback logic is hard to test and that it's easy to build fallback strategies that rarely trigger in production. Amazon says it almost never uses fallback and spends engineering effort on making the primary code more reliable instead.",
+    "The fallback puts more load on another system. Amazon.com web servers queried the supply chain database directly when their cache failed. When the caches all failed around the same time, every web server hit the database and locked it up. A partial website outage became a full-site outage, and fulfillment centers worldwide that used the same database ground to a halt."
+  ],
+  "tradeoffs": [
+    "What to turn off is decided with the business. AWS Well-Architected calls the split between critical and non-critical functionality a joint business and technical decision. It recommends mapping each technical component to its business function and ranking it as critical or non-critical. Meta keeps core product functionality intact and runs A/B tests on the non-core features to weigh resource savings against user impact before picking what to degrade.",
+    "Optional parts get their own short timeout. Otherwise the slowest optional part sets the response time. In this simulation, giving recommendations a proxy_read_timeout of 300 ms keeps the page answering within 300 ms while it is slow. Note that nginx's proxy_read_timeout applies between two successive reads, not to the whole response. Choosing timeouts is covered by Timeout (timeout) and Deadline Propagation (deadline-propagation).",
+    "A fallback is a stale value, a fixed value or nothing. The Hystrix docs separate failing silently (an empty response or removed functionality), static defaults embedded in code, and stale data from a remote cache. A remote cache can fail too, so it should be wrapped in its own command and run on a separate thread pool. With error and timeout in proxy_cache_use_stale, nginx returns a stale cached response on errors and timeouts. AWS lists a failed cache refresh that empties local state, losing data the component could have kept serving, as a common anti-pattern.",
+    "A kill switch stops the call itself. Pete Hodgson calls the long-lived Ops Toggles that let operators degrade non-vital functionality under unusually high load kill switches, with a home page Recommendations panel as the example. He says they can be seen as a manually-managed circuit breaker. In this simulation, turning the kill switch on drops recommendations calls to zero and pages stop waiting for the timeout. The Google SRE book notes that keeping such configuration in a consistent store such as Chubby speeds deployment but also brings a risk of synchronized failure.",
+    "A degraded mode works only if it runs often. The Google SRE book says the code path you never use is the code path that often doesn't work. It suggests regularly running a small subset of servers near overload, alerting when too many servers enter degraded mode, and checking that a server leaves it without human intervention. Amazon says that when fallback is essential, it exercises it as often as possible in production."
+  ],
+  "cases": [
+    {
+      "title": "Meta Defcon: feature knobs and four levels",
+      "scenario": "Knobs turn off less-critical features step by step under overload. The example knob Feed/DisableCommentsRanking ranks comments chronologically instead of with a model. Level 3 targets 5% of a product's demand for spikes such as New Year's Eve, Level 2 targets 10% for full region failures, and Level 1 targets 20% for global outages. Small A/B tests on 0.01 to 2% of users run often, and a test on all users runs quarterly.",
+      "sourceLabel": "OSDI 2023: Defcon: Preventing Overload with Graceful Feature Degradation",
+      "sourceUrl": "https://www.usenix.org/conference/osdi23/presentation/meza"
+    },
+    {
+      "title": "Amazon.com Search: an emergency lever",
+      "scenario": "Pulling the emergency lever disables all non-critical services. That conserves resources so critical services remain available. Search results keep critical information such as title, image and price, and nothing else. Search would rather show that than fail to return any results. Chaos experiments add synthetic load and then pull the lever to check that errors and latency stay within acceptable limits.",
+      "sourceLabel": "AWS Builder Center: Any Day Can Be Prime Day: How Amazon.com Search Uses Chaos Engineering to Handle Over 84K Requests Per Second",
+      "sourceUrl": "https://builder.aws.com/content/2dvVG1dk8rSnrDHekhjk09CjXVP"
+    },
+    {
+      "title": "Shopify: a resiliency matrix and Toxiproxy",
+      "scenario": "A resiliency matrix records how external service failures affect each section of the application. Separate matrices cover services that are somewhat degraded and completely unavailable. Rows are external services and columns are sections of the application. Decorators around data stores provide fallbacks, and resiliency integration tests use Toxiproxy, a TCP proxy that simulates network conditions.",
+      "sourceLabel": "Shopify Engineering: Building and Testing Resilient Ruby on Rails Applications",
+      "sourceUrl": "https://shopify.engineering/building-and-testing-resilient-ruby-on-rails-applications"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "To cut off a dependency that keeps failing, automatically. While the breaker is open, only the features tied to that dependency switch to a fallback. They're used together."
+    },
+    {
+      "name": "Fallback",
+      "reason": "To handle the failure of a single call. A fallback works per call; graceful degradation is a state in which the service runs with some features reduced."
+    },
+    {
+      "name": "Feature Flag",
+      "reason": "When people need to turn a feature off and on by hand. A kill switch turns off a heavy optional feature and leaves the core."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When the number of requests, not features, has to go down. Dropping less important requests first keeps capacity for the core."
+    }
+  ]
+}

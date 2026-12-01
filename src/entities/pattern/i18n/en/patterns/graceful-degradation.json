@@ -1,0 +1,14 @@
+{
+  "summary": "Under load or failure, cuts less important features and keeps the core working.",
+  "description": "Splits the features that make up a response into core and optional ones. When an optional feature's dependency fails or slows down, only that part is replaced with a stale cached copy, a fixed default or an empty value, or left out. When a core feature fails, the response fails.",
+  "aliases": [
+    "degraded mode",
+    "soft dependency",
+    "kill switch",
+    "emergency lever",
+    "fail silent",
+    "stale-if-error",
+    "proxy_cache_use_stale",
+    "feature degradation"
+  ]
+}
