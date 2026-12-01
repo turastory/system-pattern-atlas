@@ -48,7 +48,13 @@ import {
 } from "@/shared/sim/panel";
 import { PAPER, type Tone } from "@/shared/sim/palette";
 import { SlotTracker } from "@/shared/sim/slots";
-import { Deadline, TimeAxis, TimeRow, type TimeScale } from "@/shared/sim/timeline";
+import {
+  Deadline,
+  TimeAxis,
+  TimeRow,
+  timeRowEndExtent,
+  type TimeScale,
+} from "@/shared/sim/timeline";
 import { useStageClock, type StageStatus } from "@/shared/sim/transport";
 import { useStageWidth } from "@/shared/sim/useStageWidth";
 
@@ -140,8 +146,8 @@ const WIDE: Layout = {
   caption: 13,
   loopSize: 22,
   breaker: { at: [722, 89], scale: 0.9, labelY: 68 },
-  success: { at: [110, 40], size: 30, anchor: "middle" },
-  perRequest: { at: [860, 40], size: 30, anchor: "middle" },
+  success: { at: [110, 43], size: 30, anchor: "middle" },
+  perRequest: { at: [860, 43], size: 30, anchor: "middle" },
   below: { x: 860, y: 154, gap: 17, anchor: "middle" },
   scale: { x: 64, w: 840, maxMs: AXIS_MS },
   sinceStart: [64, 192],
@@ -445,6 +451,23 @@ export function RetryDemo() {
             const row = shown ? requestRow(holder, sim.now, sim.params.perTryTimeoutMs) : null;
             const running = holder?.endedAt === null;
             const failed = holder?.result != null && holder.result !== "success";
+            const end =
+              row && holder && !running
+                ? holder.duplicate
+                  ? copy.duplicate
+                  : failed && holder.result
+                    ? copy.stop[holder.result]
+                    : "200"
+                : undefined;
+            const endGap = row
+              ? timeRowEndExtent({
+                  scale: L.scale,
+                  spans: row.spans,
+                  h: L.rowH,
+                  end,
+                  endSize: L.endSize,
+                })
+              : null;
             return (
               <g key={index}>
                 <TxLane
@@ -456,6 +479,7 @@ export function RetryDemo() {
                   {...(shown && holder.duplicate ? { tone: "fail" as const } : {})}
                   chipWidth={L.chip.w}
                   fontSize={L.chip.font}
+                  gaps={endGap ? [endGap] : []}
                 />
                 {row && holder ? (
                   <TimeRow
@@ -464,15 +488,7 @@ export function RetryDemo() {
                     h={L.rowH}
                     spans={row.spans}
                     marks={row.marks}
-                    {...(running
-                      ? {}
-                      : {
-                          end: holder.duplicate
-                            ? copy.duplicate
-                            : failed && holder.result
-                              ? copy.stop[holder.result]
-                              : "200",
-                        })}
+                    {...(end === undefined ? {} : { end })}
                     endTone={holder.duplicate || failed ? "fail" : "idle"}
                     endSize={L.endSize}
                     fade={running ? 1 : Math.max(0.3, 1 - age / LINGER_MS)}
