@@ -167,7 +167,7 @@ function wideLayout(): Layout {
     readSteps: { A: [762, readerY.A], B: [762, readerY.B] },
     readLabel: [762, 36],
     repairStep: { badge: [600, 15], label: [618, 15] },
-    overlap: { x: replicaX, y: 250, anchor: "middle", size: 28 },
+    overlap: { x: replicaX, y: 254, anchor: "middle", size: 28 },
     stale: { x: 860, y: 230, anchor: "middle", size: 28 },
     plot: {
       x: 150,
