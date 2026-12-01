@@ -47,7 +47,7 @@ describe("English pages", () => {
     expect(screen.getByRole("link", { name: "All topics" })).toHaveAttribute("href", "/en/roadmap");
     // Planned keywords read in English too.
     expect(
-      screen.getByText(CATALOG_TEXT_EN.keywords["exponential-backoff"] ?? ""),
+      screen.getByText(CATALOG_TEXT_EN.keywords["queue-backlog"] ?? ""),
     ).toBeInTheDocument();
 
     // The language menu names Korean in Korean; everything else in the chrome is English.
