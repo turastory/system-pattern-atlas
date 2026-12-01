@@ -1,6 +1,6 @@
 import type { Pattern } from "@/entities/pattern/model/pattern";
 
-export const sagaPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
+export const sagaPattern: Pattern = {
   slug: "saga",
   name: "Saga",
   nameKo: "사가",
@@ -24,6 +24,9 @@ export const sagaPattern: Omit<Pattern, "loadPreview" | "loadThumbnail"> = {
     "여러 서비스에 걸친 업무를 서비스마다 커밋하는 로컬 트랜잭션의 순서로 실행합니다. 한 단계가 실패하면 이미 커밋한 단계의 보상 트랜잭션을 최근 것부터 실행합니다. 보상은 롤백이 아니라 반대 효과를 내는 새 트랜잭션이고, 단계 사이의 중간 상태는 다른 요청에 보입니다.",
   tags: ["AWS Step Functions", "Temporal", "Camunda", "Eventuate Tram", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/saga/guide").then((m) => m.guide),
+  loadPreview: () => import("@/entities/pattern/catalog/saga/SagaDemo").then((m) => m.SagaDemo),
+  loadThumbnail: () =>
+    import("@/entities/pattern/catalog/saga/SagaThumbnail").then((m) => m.SagaThumbnail),
   sources: [
     {
       fileName: "saga.ts",

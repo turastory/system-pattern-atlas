@@ -153,6 +153,35 @@ describe("saga simulation", () => {
     },
   );
 
+  it("a lost compensation reply resends it; only an idempotent participant runs it once", () => {
+    const idempotent = run({ isCompensationReplyLost: true });
+    expect(actions(idempotent).slice(5, 7)).toEqual([
+      "3600 compensate refundPayment",
+      "4800 duplicate refundPayment",
+    ]);
+    expect(idempotent.events.find((e) => e.lost)).toMatchObject({ kind: "reply", at: 4000 });
+    expect(idempotent.final.payment).toEqual({ charged: 50, refunded: 50 });
+    expect(idempotent.outcome).toMatchObject({ status: "compensated", paymentConsistent: true });
+
+    const repeated = run({ isCompensationReplyLost: true, isIdempotent: false });
+    expect(repeated.final.payment).toEqual({ charged: 50, refunded: 100 });
+    expect(repeated.outcome.paymentConsistent).toBe(false);
+
+    const choreographed = run({ coordination: "choreography", isCompensationReplyLost: true });
+    expect(choreographed.events.find((e) => e.lost)).toMatchObject({
+      kind: "compensate",
+      action: "refundPayment",
+    });
+    expect(choreographed.events.find((e) => e.kind === "duplicate")).toMatchObject({
+      from: "payment",
+      to: "payment",
+    });
+
+    const gaveUp = run({ isCompensationReplyLost: true, maxAttempts: 0 });
+    expect(gaveUp.outcome.status).toBe("stuck");
+    expect(gaveUp.final.stock.holds).toContainEqual({ owner: "saga", pending: false });
+  });
+
   it("is deterministic", () => {
     expect(run()).toEqual(run());
   });

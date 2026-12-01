@@ -37,6 +37,10 @@ import {
  * - "semantic-lock" creates the order as PENDING and marks the saga's reservation pending until
  *   approveOrder; "none" creates it as PLACED.
  * - The reader reads the order and the stock at `readAtMs`, after any event at the same time.
+ * - `isCompensationReplyLost`: the first compensation commits but its reply (orchestration) or
+ *   its ack to the broker (choreography) is lost once, so the same compensation is delivered
+ *   again after RETRY_INTERVAL_MS. With `isIdempotent` the participant finds the saga id it
+ *   already handled and skips the work (`duplicate`); without it the work runs twice.
  */
 
 export type Coordination = "orchestration" | "choreography";
@@ -66,6 +70,10 @@ export interface SimulationParams {
   readonly maxAttempts: number;
   /** When the concurrent reader looks at the order and the stock. */
   readonly readAtMs: number;
+  /** The first compensation's reply is lost once, so it is delivered again. */
+  readonly isCompensationReplyLost: boolean;
+  /** Participants remember the saga ids they handled and skip a repeated command. */
+  readonly isIdempotent: boolean;
 }
 
 /** The parameter names the stage labels with (order-saga.asl.json). */
@@ -81,6 +89,8 @@ export const DEFAULT_PARAMS: SimulationParams = {
   countermeasure: "none",
   maxAttempts: ORDER_SAGA.maxAttempts,
   readAtMs: 2600,
+  isCompensationReplyLost: false,
+  isIdempotent: true,
 };
 
 /** One message hop on the stage. */
@@ -141,6 +151,8 @@ export type EventKind =
   | "transient-error"
   /** A compensation committed. */
   | "compensate"
+  /** A repeated compensation the participant recognised by its saga id and skipped. */
+  | "duplicate"
   /** Orchestration only: the service's reply reached the orchestrator. */
   | "reply"
   | "other-reserve"
@@ -156,6 +168,8 @@ export interface TraceEvent {
   readonly kind: EventKind;
   readonly action?: string;
   readonly attempt?: number;
+  /** A reply (or broker ack) that never arrived. */
+  readonly lost?: boolean;
   readonly state: StageState;
 }
 
@@ -170,6 +184,8 @@ export interface Outcome {
   readonly status: Exclude<SagaStatus, "running" | "compensating">;
   /** available + held units equals the starting stock. */
   readonly stockConsistent: boolean;
+  /** Refunds don't exceed charges. */
+  readonly paymentConsistent: boolean;
   readonly reader: ReaderVerdict;
   readonly compensations: readonly string[];
 }
@@ -201,6 +217,7 @@ interface Planned {
   readonly kind: EventKind;
   readonly action?: string;
   readonly attempt?: number;
+  readonly lost?: boolean;
   /** Ties at the same time keep plan order; the reader goes last. */
   readonly last?: boolean;
   readonly apply: (state: StageState) => StageState;
@@ -219,6 +236,10 @@ export function runScenario(params: SimulationParams): Trace {
   let snapshot = INITIAL_STOCK;
   let failuresLeft = TRANSIENT_FAILURES;
   let firstReserveAt: number | undefined;
+  /** Whether the lost reply of the first compensation is still to come. */
+  let replyToLose = params.isCompensationReplyLost;
+  /** Compensations that already ran their work once. */
+  const handled = new Set<string>();
 
   let { state: saga, command } = start(definition);
   let from: Actor = orchestrated ? "orchestrator" : "client";
@@ -248,8 +269,14 @@ export function runScenario(params: SimulationParams): Trace {
       } else ok = false;
     }
     if (action === "reserveStock" && firstReserveAt === undefined) firstReserveAt = at;
+    // The participant commits, but the orchestrator (or broker) never hears back.
+    const lost = !forward && replyToLose;
+    if (lost) replyToLose = false;
+    const repeated = !forward && handled.has(action);
+    if (!forward) handled.add(action);
 
-    const transition = next(definition, saga, ok ? { ok: true } : { ok: false, retryable });
+    const reply = ok && !lost ? { ok: true as const } : { ok: false as const, retryable: true };
+    const transition = next(definition, saga, ok ? reply : { ok: false, retryable });
     const after = transition.state;
     const kind: EventKind = !ok
       ? retryable
@@ -257,9 +284,11 @@ export function runScenario(params: SimulationParams): Trace {
         : "refuse"
       : forward
         ? "commit"
-        : "compensate";
+        : repeated && params.isIdempotent
+          ? "duplicate"
+          : "compensate";
     if (kind === "compensate") compensations.push(action);
-    const effect = ok ? EFFECTS[action] : undefined;
+    const effect = ok && kind !== "duplicate" ? EFFECTS[action] : undefined;
     planned.push({
       at,
       sentAt,
@@ -268,6 +297,7 @@ export function runScenario(params: SimulationParams): Trace {
       kind,
       action,
       attempt,
+      ...(lost && !orchestrated ? { lost } : {}),
       apply: (state) => {
         const changed = effect ? effect(state, params, snapshot) : state;
         if (action === "reserveStock" && ok) snapshot = state.stock.available;
@@ -296,6 +326,7 @@ export function runScenario(params: SimulationParams): Trace {
         kind: "reply",
         action,
         attempt,
+        ...(lost ? { lost } : {}),
         apply: (state) => ({ ...state, saga: sagaView(replied, action, attempt) }),
       });
       from = "orchestrator";
@@ -376,6 +407,7 @@ export function runScenario(params: SimulationParams): Trace {
       kind: item.kind,
       ...(item.action === undefined ? {} : { action: item.action }),
       ...(item.attempt === undefined ? {} : { attempt: item.attempt }),
+      ...(item.lost ? { lost: true } : {}),
       state,
     });
   }
@@ -391,6 +423,7 @@ export function runScenario(params: SimulationParams): Trace {
     outcome: {
       status,
       stockConsistent: state.stock.available + held === INITIAL_STOCK,
+      paymentConsistent: state.payment.refunded <= state.payment.charged,
       reader: verdict(read.order, status),
       compensations,
     },
