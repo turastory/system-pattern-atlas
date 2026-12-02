@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "Calls pass through several services. A timeout fixed at each layer doesn't know that a layer above has already given up. In the Google SRE book's example, A picks a 30-second deadline and spends 7 seconds before calling B, so B gets 23 seconds; B spends 4 seconds, so C gets 19.",
-    "Requests wait in queues under overload. If a request with a 10-second deadline spent 11 seconds in a queue, no client is left to take the answer. Check the time left when dequeuing and before each stage, and drop the request when it's gone. In this simulation, when C slows down without propagation, C's workers process requests the client has given up on.",
-    "gRPC or Envoy already carries it. In gRPC the grpc-timeout header carries the time left, and Java and Go propagate it by default (C++ needs it enabled). A gRPC client without a deadline can wait effectively forever, so the gRPC docs recommend always setting one."
+    "When calls pass through several services. A timeout fixed at each layer doesn't know that a layer above has already given up. In the Google SRE book's example, A picks a 30-second deadline and spends 7 seconds before calling B, so B gets 23 seconds; B spends 4 seconds, so C gets 19.",
+    "When requests wait in queues under overload. If a request with a 10-second deadline spent 11 seconds in a queue, no client is left to take the answer. Check the time left when dequeuing and before each stage, and drop the request when it's gone. In this simulation, when C slows down without propagation, C's workers process requests the client has given up on.",
+    "When gRPC or Envoy already carries the deadline. In gRPC the grpc-timeout header carries the time left, and Java and Go propagate it by default (C++ needs it enabled). A gRPC client without a deadline can wait effectively forever, so the gRPC docs recommend always setting one."
   ],
   "whenNotToUse": [
-    "It's a single call with nothing below it. There's nowhere to pass the deadline, so one timeout is enough.",
-    "Some work must continue past the deadline. The SRE book says a catch-up operation that checkpoints its progress should check the deadline after writing a checkpoint, not right after the expensive step.",
-    "Waiting is the point of the call. A watch method that follows changes to a resource is one. Dropbox Courier makes deadlines mandatory for every method but lets such methods disable them explicitly."
+    "When a single call has nothing below it. There's nowhere to pass the deadline, so one timeout is enough.",
+    "When some work must continue past the deadline. The SRE book says a catch-up operation that checkpoints its progress should check the deadline after writing a checkpoint, not right after the expensive step.",
+    "When waiting is the point of the call. A watch method that follows changes to a resource is one. Dropbox Courier makes deadlines mandatory for every method but lets such methods disable them explicitly."
   ],
   "cases": [
     {

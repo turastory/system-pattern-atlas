@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { replayScene, STORY } from "@/entities/pattern/catalog/deadline-propagation/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const ending = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return replayScene(chapter.scene, Infinity).sim;
 };
@@ -37,9 +38,15 @@ describe("deadline propagation story", () => {
     expect(skewed.client).toEqual(inSync.client);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
