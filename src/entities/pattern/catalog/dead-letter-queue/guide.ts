@@ -17,7 +17,6 @@ export const guide: PatternGuide = {
     "옮긴 메시지만으로는 실패 이유를 알 수 없을 수 있습니다. SQS redrive policy는 메시지를 그대로 옮기므로 컨슈머가 실패할 때 메시지 id와 예외를 로그에 남깁니다. 컨슈머가 직접 옮기는 방식은 맥락을 함께 싣습니다. Spring Kafka DeadLetterPublishingRecoverer는 원래 토픽, 파티션, 오프셋, 컨슈머 그룹, 예외를 헤더로 붙이고, 기본으로 <원래 토픽>-dlt의 같은 파티션에 보냅니다. Azure Service Bus는 직접 옮길 때 사유에 예외 종류를, 설명에 스택 트레이스를 넣으라고 권합니다.",
     "DLQ 보관 기간은 원본 큐보다 길게 둡니다. SQS 표준 큐는 옮겨도 처음 넣은 시각이 그대로라, 원본에서 1일 있던 메시지는 보관 기간 4일인 DLQ에서 3일 뒤 지워집니다. FIFO 큐는 옮길 때 시각이 새로 정해집니다. Azure Service Bus의 DLQ는 만료가 없고, 꺼내서 완료할 때까지 남습니다.",
     "DLQ 깊이에 알람을 겁니다. AWS는 DLQ 상태를 ApproximateNumberOfMessagesVisible로 보라고 하고, redrive policy가 옮긴 메시지는 NumberOfMessagesSent에 잡히지 않습니다. Kafka Connect에서 errors.tolerance=all만 켜면 실패한 레코드를 기본으로 로그도 없이 건너뛰므로, DLQ 토픽의 건수를 따로 세어 알람을 겁니다.",
-    "재처리는 원인을 고친 뒤 속도를 제한해 합니다. SQS의 StartMessageMoveTask는 기본으로 원래 큐로 오래된 메시지부터 옮기고, 그 사이 들어온 새 메시지와 섞입니다. 옮긴 메시지는 새 메시지 id를 받으며, 옮기는 중에 거르거나 고칠 수 없습니다. 콘솔의 최대 속도는 초당 500개이고 AWS는 작은 값에서 시작하라고 합니다. 이미 처리된 메시지가 섞일 수 있으니 받는 쪽은 멱등 컨슈머(idempotent-consumer)로 만듭니다.",
     "DLQ로 옮기는 일도 실패할 수 있습니다. RabbitMQ는 기본으로 내부 publisher confirm 없이 다시 발행해 대상 큐를 못 쓰면 메시지를 잃을 수 있고, 지정한 dead-letter exchange가 없으면 조용히 버립니다. 쿼럼 큐는 confirm을 켠 최소 한 번 dead-lettering을 지원합니다. 컨슈머가 직접 DLQ에 쓸 때는 발행이 성공한 뒤에 오프셋을 커밋합니다.",
   ],
   cases: [

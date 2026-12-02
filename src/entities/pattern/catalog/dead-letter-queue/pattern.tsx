@@ -27,6 +27,10 @@ export const deadLetterQueuePattern: Pattern = {
     import("@/entities/pattern/catalog/dead-letter-queue/DeadLetterQueueDemo").then(
       (m) => m.DeadLetterQueueDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/dead-letter-queue/DeadLetterQueueStory").then(
+      (m) => m.DeadLetterQueueStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/dead-letter-queue/DeadLetterQueueThumbnail").then(
       (m) => m.DeadLetterQueueThumbnail,
