@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { stageRun, stateAt } from "@/entities/pattern/catalog/mvcc/stage";
 import { STORY } from "@/entities/pattern/catalog/mvcc/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const runOf = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return stageRun(chapter.scene);
 };
@@ -47,13 +48,19 @@ describe("mvcc story", () => {
   });
 
   it("keeps every scene loop under 9 s", () => {
-    for (const index of STORY.ko.keys())
+    for (const index of STORY.ko.chapters.keys())
       expect(runOf(index).events.length * 520 + 2_000).toBeLessThan(9_000);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
