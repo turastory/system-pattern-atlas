@@ -1,15 +1,15 @@
 {
   "origin": "Berenson et al. defined it as P4 Lost Update in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 reads x, T2 updates x, then T1 updates x based on its earlier read and commits, and T2's update is lost. The same paper showed that it can happen at READ COMMITTED and that Snapshot Isolation's First-committer-wins rule prevents it.",
   "whenToUse": [
-    "Code reads a value, computes in the application and writes the result back. Decrementing stock, adding points, bumping a counter or editing part of a JSON column all fit. So does ORM code that loads an entity, changes a field and saves it.",
-    "You do this at MySQL InnoDB's default level. The default is REPEATABLE READ, and in the recorded runs MySQL 8.4 did not detect lost updates at this level.",
-    "Several requests change the same row at almost the same time. Stock of a popular item, a shared counter and a document several people edit are typical.",
-    "The read and the write happen in different requests. A user edits a value shown on screen and saves it. No transaction can stay open between the two requests, so a version column does the check."
+    "When code reads a value, computes in the application and writes the result back. Decrementing stock, adding points, bumping a counter or editing part of a JSON column all fit. So does ORM code that loads an entity, changes a field and saves it.",
+    "When you do this at MySQL InnoDB's default level. The default is REPEATABLE READ, and in the recorded runs MySQL 8.4 did not detect lost updates at this level.",
+    "When several requests change the same row at almost the same time. Stock of a popular item, a shared counter and a document several people edit are typical.",
+    "When the read and the write happen in different requests. A user edits a value shown on screen and saves it. No transaction can stay open between the two requests, so a version column does the check."
   ],
   "whenNotToUse": [
-    "The transactions change different rows: that is write skew. With no same-row conflict, PostgreSQL REPEATABLE READ doesn't stop it either.",
-    "The later write is meant to win. A last-seen timestamp is overwritten on purpose.",
-    "A single SQL statement changes the value without a read. UPDATE ... SET value = value + 1 has no application-side computation, so the read-modify-write never happens. At PostgreSQL REPEATABLE READ and above this statement can still fail with 40001."
+    "When the transactions change different rows. That is write skew. With no same-row conflict, PostgreSQL REPEATABLE READ doesn't stop it either.",
+    "When the later write is meant to win. A last-seen timestamp is overwritten on purpose.",
+    "When a single SQL statement changes the value without a read. UPDATE ... SET value = value + 1 has no application-side computation, so the read-modify-write never happens. At PostgreSQL REPEATABLE READ and above this statement can still fail with 40001."
   ],
   "cases": [
     {
