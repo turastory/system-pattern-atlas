@@ -4,14 +4,14 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 // orders-queue.yaml은 research/verify/dead-letter-queue가 cfn-lint로 확인합니다.
 export const guide: PatternGuide = {
   whenToUse: [
-    "실패하는 메시지 하나가 뒤 메시지를 막을 때 씁니다. SQS FIFO 큐는 순서를 지키려고 실패한 메시지를 지우거나 만료될 때까지 그 메시지 그룹을 막고, DLQ가 있으면 수신 횟수 기준을 채운 뒤 그리로 보냅니다. Uber는 Kafka 컨슈머가 실패한 메시지 때문에 새 오프셋을 커밋하지 못해 배치가 막힌다고 설명합니다. 이 시뮬레이션에서 DLQ가 없으면 m-4는 19단계에, maxReceiveCount가 3이면 12단계에 처리됩니다.",
-    "재시도로 고쳐지지 않는 실패를 따로 모아 조사할 때 씁니다. 형식이 깨진 본문이나 코드가 모르는 값은 몇 번을 다시 받아도 실패합니다. AWS 문서는 DLQ에 격리한 메시지와 로그의 예외를 보고 처리가 실패한 이유를 찾으라고 합니다. 이런 메시지를 계속 재시도하는 문제는 독 메시지(poison-message) 항목에 있습니다.",
-    "브로커가 수신 횟수를 세 주면 설정만으로 붙습니다. SQS는 redrive policy의 maxReceiveCount(1~1,000), Azure Service Bus는 MaxDeliveryCount(기본 10), RabbitMQ 쿼럼 큐는 delivery-limit(4.0부터 기본 20)을 넘긴 메시지를 옮깁니다. Kafka에서는 Spring Kafka 같은 컨슈머 라이브러리나 Kafka Connect가 DLQ 토픽에 직접 씁니다.",
+    "실패하는 메시지 하나가 뒤 메시지를 막을 때. SQS FIFO 큐는 순서를 지키려고 실패한 메시지를 지우거나 만료될 때까지 그 메시지 그룹을 막고, DLQ가 있으면 수신 횟수 기준을 채운 뒤 그리로 보냅니다. Uber는 Kafka 컨슈머가 실패한 메시지 때문에 새 오프셋을 커밋하지 못해 배치가 막힌다고 설명합니다. 이 시뮬레이션에서 DLQ가 없으면 m-4는 19단계에, maxReceiveCount가 3이면 12단계에 처리됩니다.",
+    "재시도로 고쳐지지 않는 실패를 따로 모아 조사할 때. 형식이 깨진 본문이나 코드가 모르는 값은 몇 번을 다시 받아도 실패합니다. AWS 문서는 DLQ에 격리한 메시지와 로그의 예외를 보고 처리가 실패한 이유를 찾으라고 합니다. 이런 메시지를 계속 재시도하는 문제는 독 메시지(poison-message) 항목에 있습니다.",
+    "브로커가 수신 횟수를 세 줄 때. 설정만으로 붙습니다. SQS는 redrive policy의 maxReceiveCount(1~1,000), Azure Service Bus는 MaxDeliveryCount(기본 10), RabbitMQ 쿼럼 큐는 delivery-limit(4.0부터 기본 20)을 넘긴 메시지를 옮깁니다. Kafka에서는 Spring Kafka 같은 컨슈머 라이브러리나 Kafka Connect가 DLQ 토픽에 직접 씁니다.",
   ],
   whenNotToUse: [
-    "순서가 바뀌면 안 되는 메시지에는 쓰지 않습니다. AWS 문서는 메시지나 작업의 정확한 순서를 깨고 싶지 않으면 FIFO 큐에 DLQ를 쓰지 말라고 합니다. 앞의 편집이 뒤 편집의 맥락을 바꾸는 영상 편집 지시 목록을 예로 듭니다. 이 시뮬레이션에서 m-3를 재처리하면 m-1, m-2, m-4, m-5, m-6, m-3 순서로 처리됩니다.",
-    "일시적 실패만 있으면 maxReceiveCount를 낮게 두지 않습니다. AWS 문서는 1로 두면 한 번만 실패해도 DLQ로 옮겨지니 재시도할 만큼 높게 잡으라고 합니다. 이 시뮬레이션에서 두 번 실패하고 세 번째에 성공할 메시지는 maxReceiveCount 2면 DLQ로 가고, 3이면 순서대로 처리됩니다.",
-    "모든 메시지가 같은 원인으로 실패하는 장애에는 맞지 않습니다. redrive policy는 원인을 가리지 않고 maxReceiveCount를 넘긴 메시지를 모두 옮깁니다. 하류 서비스가 내려가면 정상 메시지가 줄줄이 DLQ로 가고, 복구 뒤 전부 재처리해야 합니다. 이 항목은 이런 장애에서 재시도 간격을 늘리거나 소비를 멈추기를 권합니다. Spring Kafka에는 백오프 동안 리스너 컨테이너를 멈춰 두는 ContainerPausingBackOffHandler와, 예외가 나면 컨테이너를 멈추는 CommonContainerStoppingErrorHandler가 있습니다.",
+    "순서가 바뀌면 안 되는 메시지일 때. AWS 문서는 메시지나 작업의 정확한 순서를 깨고 싶지 않으면 FIFO 큐에 DLQ를 쓰지 말라고 합니다. 앞의 편집이 뒤 편집의 맥락을 바꾸는 영상 편집 지시 목록을 예로 듭니다. 이 시뮬레이션에서 m-3를 재처리하면 m-1, m-2, m-4, m-5, m-6, m-3 순서로 처리됩니다.",
+    "일시적 실패만 있는데 maxReceiveCount를 낮게 둘 때. AWS 문서는 1로 두면 한 번만 실패해도 DLQ로 옮겨지니 재시도할 만큼 높게 잡으라고 합니다. 이 시뮬레이션에서 두 번 실패하고 세 번째에 성공할 메시지는 maxReceiveCount 2면 DLQ로 가고, 3이면 순서대로 처리됩니다.",
+    "모든 메시지가 같은 원인으로 실패하는 장애일 때. redrive policy는 원인을 가리지 않고 maxReceiveCount를 넘긴 메시지를 모두 옮깁니다. 하류 서비스가 내려가면 정상 메시지가 줄줄이 DLQ로 가고, 복구 뒤 전부 재처리해야 합니다. 이 항목은 이런 장애에서 재시도 간격을 늘리거나 소비를 멈추기를 권합니다. Spring Kafka에는 백오프 동안 리스너 컨테이너를 멈춰 두는 ContainerPausingBackOffHandler와, 예외가 나면 컨테이너를 멈추는 CommonContainerStoppingErrorHandler가 있습니다.",
   ],
   cases: [
     {
