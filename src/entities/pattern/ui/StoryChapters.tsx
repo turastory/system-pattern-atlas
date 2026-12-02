@@ -40,14 +40,21 @@ export interface StoryKeyword {
   readonly slug?: string;
 }
 
-/** The keyword a `**term**` span names: it starts with the keyword, or the keyword starts with it. */
+/**
+ * The keyword a `**term**` span names, ignoring case: the longest keyword the span starts with
+ * as a whole word ("retry" doesn't name "retryThrottling"), or one that starts with the span's
+ * words before a parenthesis ("최소 한 번(at-least-once)" names "최소 한 번 전달").
+ */
 function keywordOf(span: string, keywords: readonly StoryKeyword[]): StoryKeyword | undefined {
   const text = span.toLowerCase();
   const head = text.split("(")[0]?.trim() ?? text;
-  return keywords.find((keyword) => {
+  const matches = keywords.filter((keyword) => {
     const term = keyword.term.toLowerCase();
-    return text.startsWith(term) || (head.length > 1 && term.startsWith(head));
+    const next = text.charAt(term.length);
+    const wholeWord = text.startsWith(term) && !/[\p{L}\p{N}]/u.test(next);
+    return wholeWord || (head.length > 1 && term.startsWith(head));
   });
+  return matches.sort((a, b) => b.term.length - a.term.length)[0];
 }
 
 /**

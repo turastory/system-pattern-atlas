@@ -57,4 +57,19 @@ describe("StoryChapters marked text", () => {
       "/patterns/x#chapter-1",
     );
   });
+
+  it("doesn't take a keyword that is only the start of a longer word", () => {
+    render(
+      <MemoryRouter>
+        <StoryChapters
+          keywords={[
+            { term: "retry", gloss: "", slug: "retry" },
+            { term: "retryThrottling", gloss: "" },
+          ]}
+          chapters={[{ title: "장", scene: null, body: ["**retryThrottling** caps retries."] }]}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText("retryThrottling", { selector: "mark" }).querySelector("a")).toBeNull();
+  });
 });
