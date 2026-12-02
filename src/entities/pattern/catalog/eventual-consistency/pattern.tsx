@@ -29,6 +29,10 @@ export const eventualConsistencyPattern: Pattern = {
     import("@/entities/pattern/catalog/eventual-consistency/EventualConsistencyDemo").then(
       (m) => m.EventualConsistencyDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/eventual-consistency/EventualConsistencyStory").then(
+      (m) => m.EventualConsistencyStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/eventual-consistency/EventualConsistencyThumbnail").then(
       (m) => m.EventualConsistencyThumbnail,
