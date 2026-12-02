@@ -4,15 +4,15 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 // Kafka Connect 동작과 orders-sink.properties는 research/verify/poison-message가 Kafka 4.1.1에서 확인합니다.
 export const guide: PatternGuide = {
   whenToUse: [
-    "순서를 지키는 파티션에서는 뒤 메시지가 모두 멈춥니다. Kafka는 파티션마다 컨슈머 위치를 다음에 읽을 오프셋 하나로만 기억합니다. 실패한 레코드를 건너뛰지 않는 한 위치가 그 앞에 머물고, 뒤에 들어온 레코드는 처리되지 않은 채 쌓입니다. 이 시뮬레이션에서 errors.tolerance=none이면 o-3에서 태스크가 FAILED가 되고, 컨슈머 지연이 단계마다 1씩 늘어 16단계에 14가 됩니다.",
-    '재시작해도 같은 자리에서 다시 실패합니다. Kafka Connect는 errors.tolerance=none(기본값)이면 오류 하나로 태스크를 바로 실패시킵니다. Kafka Connect 4.1.1에서 세 번째 레코드가 깨진 JSON인 토픽을 읽게 하자 태스크가 "Tolerance exceeded in error handler"로 FAILED가 됐습니다. REST API로 태스크를 재시작해도 같은 오프셋에서 다시 FAILED가 됐습니다.',
-    "다시 넣은 메시지가 끝없이 돌아오며 자원을 씁니다. RabbitMQ는 requeue한 메시지를 가능하면 큐의 원래 자리에 다시 넣습니다. 문서는 모든 컨슈머가 requeue하면 requeue와 재전달이 반복되어 네트워크 대역폭과 CPU를 쓴다고 경고합니다. 클래식 큐에는 독 메시지 처리 기능이 없고, 쿼럼 큐는 실패한 전달 횟수를 delivery-limit과 비교합니다.",
-    "건너뛰는 기본값이 독 메시지를 로그만 남기고 버리기도 합니다. Spring Kafka의 DefaultErrorHandler는 기본으로 FixedBackOff(0L, 9), 즉 10번 실패한 레코드를 ERROR 로그로 남기고 넘어갑니다. Kafka Connect에서 errors.tolerance=all만 켜면 실패한 레코드는 기록 없이 빠집니다. 이 시뮬레이션에서 errors.tolerance=all만 켜면 o-3이 sink에도 로그에도 남지 않습니다.",
+    "순서를 지키는 파티션에서 메시지 하나가 실패할 때. 뒤 메시지가 모두 멈춥니다. Kafka는 파티션마다 컨슈머 위치를 다음에 읽을 오프셋 하나로만 기억합니다. 실패한 레코드를 건너뛰지 않는 한 위치가 그 앞에 머물고, 뒤에 들어온 레코드는 처리되지 않은 채 쌓입니다. 이 시뮬레이션에서 errors.tolerance=none이면 o-3에서 태스크가 FAILED가 되고, 컨슈머 지연이 단계마다 1씩 늘어 16단계에 14가 됩니다.",
+    '재시작해도 같은 자리에서 다시 실패할 때. Kafka Connect는 errors.tolerance=none(기본값)이면 오류 하나로 태스크를 바로 실패시킵니다. Kafka Connect 4.1.1에서 세 번째 레코드가 깨진 JSON인 토픽을 읽게 하자 태스크가 "Tolerance exceeded in error handler"로 FAILED가 됐습니다. REST API로 태스크를 재시작해도 같은 오프셋에서 다시 FAILED가 됐습니다.',
+    "다시 넣은 메시지가 끝없이 돌아오며 자원을 쓸 때. RabbitMQ는 requeue한 메시지를 가능하면 큐의 원래 자리에 다시 넣습니다. 문서는 모든 컨슈머가 requeue하면 requeue와 재전달이 반복되어 네트워크 대역폭과 CPU를 쓴다고 경고합니다. 클래식 큐에는 독 메시지 처리 기능이 없고, 쿼럼 큐는 실패한 전달 횟수를 delivery-limit과 비교합니다.",
+    "건너뛰는 기본값을 쓸 때. 이 기본값은 독 메시지를 로그만 남기고 버리기도 합니다. Spring Kafka의 DefaultErrorHandler는 기본으로 FixedBackOff(0L, 9), 즉 10번 실패한 레코드를 ERROR 로그로 남기고 넘어갑니다. Kafka Connect에서 errors.tolerance=all만 켜면 실패한 레코드는 기록 없이 빠집니다. 이 시뮬레이션에서 errors.tolerance=all만 켜면 o-3이 sink에도 로그에도 남지 않습니다.",
   ],
   whenNotToUse: [
-    "모든 메시지가 실패하면 하류 장애입니다. DB나 외부 API가 내려가면 정상 메시지도 같은 오류로 실패합니다. 이때 메시지를 건너뛰거나 옮기면 정상 메시지까지 흐름에서 빠집니다. 재시도 간격을 늘리거나 서킷 브레이커로 소비를 멈춥니다.",
-    "몇 번 만에 성공하는 메시지는 일시적 실패입니다. 시도 횟수 기준은 일시적 실패가 풀릴 만큼 넉넉하게 둡니다. Spring Kafka는 DeserializationException, MessageConversionException처럼 다시 받아도 풀리지 않을 예외만 첫 실패에 바로 복구기로 넘깁니다.",
-    "성공한 메시지가 다시 오는 것은 중복 처리입니다. 독 메시지는 처리가 실패하며 반복되는 경우입니다. 성공한 처리가 한 번 더 일어나는 문제는 중복 처리(duplicate-processing) 항목에서 다룹니다.",
+    "모든 메시지가 실패할 때. 하류 장애입니다. DB나 외부 API가 내려가면 정상 메시지도 같은 오류로 실패합니다. 이때 메시지를 건너뛰거나 옮기면 정상 메시지까지 흐름에서 빠집니다. 재시도 간격을 늘리거나 서킷 브레이커로 소비를 멈춥니다.",
+    "몇 번 만에 성공하는 메시지일 때. 일시적 실패입니다. 시도 횟수 기준은 일시적 실패가 풀릴 만큼 넉넉하게 둡니다. Spring Kafka는 DeserializationException, MessageConversionException처럼 다시 받아도 풀리지 않을 예외만 첫 실패에 바로 복구기로 넘깁니다.",
+    "성공한 메시지가 다시 올 때. 중복 처리입니다. 독 메시지는 처리가 실패하며 반복되는 경우입니다. 성공한 처리가 한 번 더 일어나는 문제는 중복 처리(duplicate-processing) 항목에서 다룹니다.",
   ],
   cases: [
     {

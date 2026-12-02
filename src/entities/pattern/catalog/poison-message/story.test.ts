@@ -3,16 +3,17 @@ import { describe, expect, it } from "vitest";
 import { runScenario } from "@/entities/pattern/catalog/poison-message/simulation";
 import { poisonFate } from "@/entities/pattern/catalog/poison-message/stage";
 import { STORY } from "@/entities/pattern/catalog/poison-message/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const run = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return runScenario(chapter.scene);
 };
 
 describe("poison message story", () => {
   it("ends each chapter the way its text says", () => {
-    expect(STORY.ko.map((chapter) => runScenario(chapter.scene).outcome)).toEqual([
+    expect(STORY.ko.chapters.map((chapter) => runScenario(chapter.scene).outcome)).toEqual([
       "stuck",
       "stuck",
       "skipped",
@@ -20,14 +21,9 @@ describe("poison message story", () => {
       "stuck",
       "parked",
     ]);
-    expect(STORY.ko.map((chapter) => poisonFate(runScenario(chapter.scene).final))).toEqual([
-      "failed",
-      "failed",
-      "lost",
-      "logged",
-      "failed",
-      "parked",
-    ]);
+    expect(
+      STORY.ko.chapters.map((chapter) => poisonFate(runScenario(chapter.scene).final)),
+    ).toEqual(["failed", "failed", "lost", "logged", "failed", "parked"]);
   });
 
   it("stops at o-3 and lets the lag reach 14 by step 16", () => {
@@ -56,9 +52,15 @@ describe("poison message story", () => {
     expect(run(5).final.deadLetter.map((record) => record.key)).toEqual(["o-3"]);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
