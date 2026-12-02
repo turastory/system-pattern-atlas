@@ -17,8 +17,6 @@ export const guide: PatternGuide = {
     "원인을 추적해야 하는 예약 작업에는 매번 새 난수를 뽑지 않습니다. AWS는 예약 작업의 지터를 호스트마다 같은 값이 나오는 방법으로 정합니다. 과부하나 경쟁 조건이 같은 패턴으로 다시 나야 사람이 원인을 찾기 쉽기 때문입니다.",
   ],
   tradeoffs: [
-    "full jitter는 대기가 0에 가까울 수 있습니다. equal jitter는 계산한 간격의 절반을 항상 남겨 이를 막습니다. Brooker의 비교에서는 equal jitter가 full jitter보다 일을 조금 더 하고 시간은 훨씬 오래 걸렸습니다. 이 시뮬레이션에서도 equal은 252번 시도에 0.55초, full은 239번 시도에 0.4초입니다.",
-    "decorrelated jitter는 직전 대기에서 다음 범위를 정합니다. 다음 대기는 min(상한, random(처음 간격, 직전 대기 × 3))입니다. Brooker의 비교에서는 full jitter보다 호출이 많고 시간은 조금 짧았습니다. 이 시뮬레이션에서는 반대로 호출이 가장 적습니다(195번). 완료 시간은 난수 시드에 따라 full jitter보다 짧기도 하고 길기도 합니다. 모델이 다르면 순위도 달라질 수 있습니다.",
     "제품마다 지터의 폭이 다릅니다. AWS SDK와 Envoy는 0부터 계산한 간격 사이에서 고릅니다. gRPC는 재시도 간격에 0.8에서 1.2 사이 값을 곱하고, 연결 백오프에는 ±20%를 씁니다. Resilience4j randomizedWaitFactor는 기본 0.5로 ±50%입니다. Polly는 고정 간격과 선형 간격에 ±25%를 씁니다.",
     "Resilience4j는 지터를 넣은 뒤에 상한을 적용합니다. 늘어난 간격의 (1 - randomizedWaitFactor)배가 exponentialMaxWaitDuration을 넘으면 모든 클라이언트가 정확히 상한만큼 기다립니다. resilience4j 2.4.0에 상한 300ms를 넣어 보니 세 번째 재시도의 75%가 300ms였고, 네 번째 재시도는 전부 300ms였습니다. 상한은 마지막 재시도 간격의 (1 + randomizedWaitFactor)배보다 크게 둡니다.",
   ],

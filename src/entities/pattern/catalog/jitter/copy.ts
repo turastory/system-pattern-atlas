@@ -50,6 +50,10 @@ export const COPY = {
     clientsLabel: "동시 클라이언트",
     capacityLabel: "서버 처리량",
     perSecond: (count: number) => `${count}/s`,
+    story: {
+      attempts: (count: number) => `받은 시도 ${count}`,
+      outcome: (attempts: number, time: string) => `시도 ${attempts}, 모두 성공 ${time}`,
+    },
   },
   en: {
     title: "Jitter simulation",
@@ -98,5 +102,9 @@ export const COPY = {
     clientsLabel: "Clients at once",
     capacityLabel: "Server capacity",
     perSecond: (count: number) => `${count}/s`,
+    story: {
+      attempts: (count: number) => `attempts received ${count}`,
+      outcome: (attempts: number, time: string) => `${attempts} attempts, all done ${time}`,
+    },
   },
 } as const satisfies Record<Locale, unknown>;

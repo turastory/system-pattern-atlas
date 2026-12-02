@@ -23,6 +23,8 @@ export const jitterPattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/jitter/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/jitter/JitterDemo").then((m) => m.JitterDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/jitter/JitterStory").then((m) => m.JitterStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/jitter/JitterThumbnail").then((m) => m.JitterThumbnail),
   sources: [
