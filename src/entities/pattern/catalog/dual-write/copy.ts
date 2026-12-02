@@ -81,6 +81,15 @@ export const COPY = {
       "b-rollback": "B의 COMMIT 실패",
     } satisfies Record<Fault, string>,
     cdcReorder: "싱크가 A의 레코드를 다시 보냄",
+    /** Captions of the story scenes: what the request in flight does. */
+    scene: {
+      sink: "싱크",
+      put: (price: number, version: number | undefined) =>
+        version === undefined ? `PUT ${price}` : `PUT ${price} v${version}`,
+      rejected: "409 거절",
+      readLog: (price: number) => `로그 읽기 ${price}`,
+      resend: "재전송",
+    },
   },
   en: {
     title: "Dual write simulation",
@@ -149,6 +158,14 @@ export const COPY = {
       "b-rollback": "B's COMMIT fails",
     } satisfies Record<Fault, string>,
     cdcReorder: "The sink resends A's record",
+    scene: {
+      sink: "Sink",
+      put: (price: number, version: number | undefined) =>
+        version === undefined ? `PUT ${price}` : `PUT ${price} v${version}`,
+      rejected: "409 rejected",
+      readLog: (price: number) => `read log ${price}`,
+      resend: "resend",
+    },
   },
 } as const satisfies Record<Locale, unknown>;
 

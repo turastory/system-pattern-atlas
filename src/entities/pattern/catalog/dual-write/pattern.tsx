@@ -22,6 +22,8 @@ export const dualWritePattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/dual-write/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/dual-write/DualWriteDemo").then((m) => m.DualWriteDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/dual-write/DualWriteStory").then((m) => m.DualWriteStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/dual-write/DualWriteThumbnail").then(
       (m) => m.DualWriteThumbnail,
