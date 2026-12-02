@@ -24,6 +24,8 @@ export const timeoutPattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/timeout/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/timeout/TimeoutDemo").then((m) => m.TimeoutDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/timeout/TimeoutStory").then((m) => m.TimeoutStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/timeout/TimeoutThumbnail").then((m) => m.TimeoutThumbnail),
   sources: [

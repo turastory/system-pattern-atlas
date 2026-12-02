@@ -14,10 +14,6 @@ export const guide: PatternGuide = {
     "여러 층을 거치는 호출에 층마다 고정 값만 두면 부족합니다. 위 층이 이미 포기한 요청을 아래 층이 계속 처리할 수 있습니다. 처음 요청의 남은 시간을 넘기는 데드라인 전파를 함께 씁니다.",
   ],
   tradeoffs: [
-    "값은 하위 서비스의 지연 백분위에서 고릅니다. Amazon은 허용할 거짓 타임아웃 비율(예: 0.1%)을 먼저 정하고, 그에 맞는 하위 서비스 지연 백분위(p99.9)를 타임아웃으로 씁니다. 너무 길면 타임아웃이 쓸모없어지고, 너무 짧으면 재시도가 늘어 백엔드 트래픽과 지연이 커집니다. 시뮬레이션은 응답 지연의 p50, p99, p99.9를 보여 줍니다.",
-    "연결 타임아웃과 요청 타임아웃은 재는 구간이 다릅니다. Envoy의 cluster connect_timeout(기본 5초)은 TCP 연결과 upstream TLS 핸드셰이크까지 잽니다. per_try_timeout은 연결이 준비된 뒤 시작하고, 응답이 downstream으로 나가기 시작하면 더 적용되지 않습니다. Go net/http에서는 net.Dialer.Timeout과 Transport.TLSHandshakeTimeout이 새 연결에만 걸리고, Client.Timeout은 연결, 리다이렉트, 본문 읽기까지 전부 잽니다. AWS는 DNS나 TLS 핸드셰이크를 재지 않는 구현도 있다고 경고합니다.",
-    "재시도까지 합친 전체 예산을 정해 둡니다. Envoy route timeout(기본 15초)은 모든 재시도를 포함하고, 이 시간이 지나면 504로 끝내며 더 재시도하지 않습니다. per_try_timeout을 비워 두면 첫 시도가 route timeout을 다 써서 타임아웃 난 요청은 재시도되지 않습니다. per_try_timeout이 route timeout 이상이면 Envoy가 무시합니다. 재시도를 다 쓰면 연결 실패는 503, 시도 타임아웃은 504로 끝납니다.",
-    "타임아웃은 기다림만 멈추고 상대의 작업은 멈추지 않습니다. 서버는 이미 요청을 처리했을 수 있어, 응답이 늦은 쓰기를 다시 보내면 두 번 반영될 수 있습니다. Stripe 클라이언트는 재시도에 멱등 키를 붙입니다. Envoy retry_on의 reset은 요청을 보낸 뒤 끊긴 시도도 재시도하므로, 보내기 전 실패만 재시도하려면 reset-before-request를 씁니다.",
     "기본값은 제품마다 다르므로 명시합니다. Go의 http.DefaultClient와 http.Get은 전체 타임아웃이 없습니다. Envoy route timeout은 15초지만, Istio는 HTTP 요청 타임아웃을 기본으로 끕니다. Envoy connect_timeout 기본값은 5초, Go DefaultTransport의 연결 타임아웃은 30초, TLS 핸드셰이크 타임아웃은 10초입니다.",
   ],
   cases: [
