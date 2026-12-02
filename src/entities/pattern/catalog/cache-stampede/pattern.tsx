@@ -26,6 +26,10 @@ export const cacheStampedePattern: Pattern = {
     import("@/entities/pattern/catalog/cache-stampede/CacheStampedeDemo").then(
       (m) => m.CacheStampedeDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/cache-stampede/CacheStampedeStory").then(
+      (m) => m.CacheStampedeStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/cache-stampede/CacheStampedeThumbnail").then(
       (m) => m.CacheStampedeThumbnail,

@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "The same query piles up the moment a popular key expires. Vattani et al. explain that the number of requests seeing the miss depends on both the request rate and the recomputation time. If an item is read 10 times a second and takes 3 seconds to recompute, 30 requests recompute it. In this simulation, 200 reads a second and a 0.5-second recompute send 100 queries to the database.",
-    "The database can't cope the moment the cache empties. Restarts, flushes and cache node replacements are the usual triggers. Vattani et al. note that concurrent recomputations bog down the system, so each one takes longer and even more requests join the stampede.",
-    "A frequently written key is read heavily. Facebook hit this on keys whose writes kept invalidating the recently set value, sending many reads down the more costly path. The Facebook paper calls this a thundering herd."
+    "When the same query piles up the moment a popular key expires. Vattani et al. explain that the number of requests seeing the miss depends on both the request rate and the recomputation time. If an item is read 10 times a second and takes 3 seconds to recompute, 30 requests recompute it. In this simulation, 200 reads a second and a 0.5-second recompute send 100 queries to the database.",
+    "When the database can't cope the moment the cache empties. Restarts, flushes and cache node replacements are the usual triggers. Vattani et al. note that concurrent recomputations bog down the system, so each one takes longer and even more requests join the stampede.",
+    "When a frequently written key is read heavily. Facebook hit this on keys whose writes kept invalidating the recently set value, sending many reads down the more costly path. The Facebook paper calls this a thundering herd."
   ],
   "whenNotToUse": [
-    "If many keys expire at the same time, it's closer to a thundering herd. AWS's caching best practices page warns that a consistent TTL can make many keys expire within the same time window and suggests adding some randomness to the TTL. A per-key lock still sends one query per key, so spread the expiry times first.",
-    "If retries add to the load, look at retry storm as well. Requests slowed by the miss come back after their timeout and add queries for the same key. Cap the retry ratio alongside the cache-side defense.",
-    "If misses are spread over many rarely read keys, it's a hit-rate problem. One key seldom sees concurrent misses, so a lock or coalescing has no queries to remove. Look at cache size or key design."
+    "A thundering herd, where many keys expire at the same time. AWS's caching best practices page warns that a consistent TTL can make many keys expire within the same time window and suggests adding some randomness to the TTL. A per-key lock still sends one query per key, so spread the expiry times first.",
+    "When retries add to the load too. Look at retry storm as well. Requests slowed by the miss come back after their timeout and add queries for the same key. Cap the retry ratio alongside the cache-side defense.",
+    "A hit-rate problem, where misses are spread over many rarely read keys. One key seldom sees concurrent misses, so a lock or coalescing has no queries to remove. Look at cache size or key design."
   ],
   "cases": [
     {

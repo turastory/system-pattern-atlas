@@ -65,6 +65,10 @@ export const COPY = {
     recomputeTip: "쿼리 하나가 DB에서 실행되는 시간입니다.",
     pool: "동시 쿼리",
     poolTip: "DB가 한 번에 실행하는 쿼리 수입니다. 넘는 쿼리는 대기열에서 순서를 기다립니다.",
+    story: {
+      at: (seconds: string) => `${seconds}초`,
+      waiting: "응답 대기",
+    },
     related: "관련 항목",
     links: {
       "thundering-herd": "썬더링 허드",
@@ -135,6 +139,10 @@ export const COPY = {
     recomputeTip: "How long one query runs on the database.",
     pool: "Concurrent queries",
     poolTip: "Queries the database runs at once. The rest wait in its queue in order.",
+    story: {
+      at: (seconds: string) => `${seconds} s`,
+      waiting: "Waiting",
+    },
     related: "Related",
     links: {
       "thundering-herd": "Thundering herd",
