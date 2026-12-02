@@ -156,7 +156,8 @@ describe("model against the measurements", () => {
     expect(Math.abs((rand?.leaves ?? 0) / Number(measuredRand.leaf_pages) - 1)).toBeLessThan(0.1);
     const pk = JSON.parse(measured("postgresql", "reads", "pk-shape"))[0] as { leaf_pages: string };
     expect(Math.ceil(1_000_000 / Math.floor((407 * 90) / 100))).toBe(Number(pk.leaf_pages));
-  });
+    // Two full runs of a million inserts take several seconds on a loaded or small CI machine.
+  }, 60_000);
 
   it("measured more WAL and redo, and slower inserts, with three more indexes", () => {
     const pg = (key: string) => JSON.parse(measured("postgresql", "writes", key));

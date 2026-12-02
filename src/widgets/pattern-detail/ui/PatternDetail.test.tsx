@@ -13,6 +13,17 @@ function requireBreaker() {
   return breaker;
 }
 
+// The story and its scenes load lazily; let them finish before the test environment is torn down.
+async function waitForStory() {
+  expect(
+    await screen.findByRole(
+      "heading",
+      { name: /장애 난 의존성을 계속 부르기/ },
+      { timeout: 10_000 },
+    ),
+  ).toBeInTheDocument();
+}
+
 describe("PatternDetail", () => {
   it("shows the header first, then offers a retry when the guidance fails to load", async () => {
     const breaker = requireBreaker();
@@ -36,7 +47,8 @@ describe("PatternDetail", () => {
     expect(await screen.findByRole("region", { name: "When to use" })).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
     expect(loadGuide).toHaveBeenCalledTimes(2);
-  });
+    await waitForStory();
+  }, 20_000);
 
   it("lists sourced cases and the failures the pattern prevents, linked both ways", async () => {
     render(
@@ -54,5 +66,6 @@ describe("PatternDetail", () => {
 
     const related = screen.getByRole("region", { name: "Related" });
     expect(within(related).getByText("재시도 폭주")).toBeInTheDocument();
-  });
+    await waitForStory();
+  }, 20_000);
 });
