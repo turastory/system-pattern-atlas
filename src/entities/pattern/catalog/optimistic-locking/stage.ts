@@ -1,10 +1,16 @@
 import {
+  committedVersion,
   conflictOf,
   DEFAULT_ISOLATION,
   findRun,
+  losingWrite,
   simulate,
+  stepView,
   THUMBNAIL_PARAMS,
   type Database,
+  type RecordedRun,
+  type RecordedStep,
+  type StepView,
   type StrategyRun,
   type VerifiedData,
 } from "@/entities/pattern/catalog/optimistic-locking/simulation";
@@ -301,4 +307,104 @@ export const THUMBNAIL_SCENARIO = {
 /** Model time at a point of the card loop. */
 export function thumbnailNow(loopMs: number): number {
   return Math.min(loopMs, THUMBNAIL_SCENARIO.playMs) / SLOWDOWN;
+}
+
+/* ---------- Story: one recorded run, step by step ---------- */
+
+export type RecordedSession = "T1" | "T2";
+
+/** The short result under a badge once its step has run (or while it waits). */
+export type RecordedNote =
+  | { readonly kind: "version"; readonly version: number }
+  | { readonly kind: "rows"; readonly affected: number }
+  | { readonly kind: "wait" }
+  | { readonly kind: "error"; readonly code: string };
+
+export function recordedNote(step: RecordedStep, view: StepView): RecordedNote | null {
+  if (view.kind === "pending" || view.kind === "skipped") return null;
+  if (view.kind === "waiting") return { kind: "wait" };
+  if (view.kind === "failed") return { kind: "error", code: step.errorCode || step.sqlstate };
+  if (step.action.endsWith("read")) {
+    const version = /version=(\d+)/.exec(step.rows)?.[1];
+    return version ? { kind: "version", version: Number(version) } : null;
+  }
+  if (step.action.endsWith("write") && step.affected !== null)
+    return { kind: "rows", affected: step.affected };
+  return null;
+}
+
+/** A write that waited for the other session's lock, as far as it has got at `cursor`. */
+export function recordedWait(
+  run: RecordedRun,
+  cursor: number,
+  progress = 0,
+): { readonly session: RecordedSession; readonly from: number; readonly to: number } | null {
+  for (const [index, step] of run.steps.entries()) {
+    const issued = index + 1;
+    const finished = step.finishedAtStep;
+    if (finished === null || issued > cursor) continue;
+    const to = finished > cursor ? Math.min(finished, cursor + progress) : finished;
+    return { session: step.session as RecordedSession, from: issued, to };
+  }
+  return null;
+}
+
+/** A version-checked write that changed the row but isn't committed yet, at `cursor`. */
+export function uncommittedWrite(
+  run: RecordedRun,
+  cursor: number,
+): { readonly session: RecordedSession; readonly version: number } | null {
+  const committed = committedVersion(run, cursor);
+  let pending: RecordedSession | null = null;
+  run.steps.forEach((step, index) => {
+    if (stepView(step, index, cursor).kind !== "done") return;
+    if (step.action.endsWith("write") && step.affected === 1)
+      pending = step.session as RecordedSession;
+    if (
+      (step.action.endsWith("commit") || step.action.endsWith("rollback")) &&
+      pending === step.session
+    )
+      pending = null;
+  });
+  return pending ? { session: pending, version: committed + 1 } : null;
+}
+
+/** The version the final check read, e.g. 3 from "body=B version=3". */
+export function finalVersion(run: RecordedRun): number {
+  return Number(/version=(\d+)/.exec(run.final)?.[1] ?? 0);
+}
+
+/** How the run ended: how T2's first write lost, how long it waited, and the final version. */
+export function recordedOutcome(run: RecordedRun): {
+  readonly kind: "zero-rows" | "serialization-failure";
+  readonly code: string;
+  readonly waitedMs: number;
+  readonly version: number;
+} {
+  const lost = losingWrite(run);
+  return {
+    kind: conflictOf(run).kind,
+    code: lost.sqlstate,
+    waitedMs: lost.finishedAtStep === null ? 0 : lost.waitedMs,
+    version: finalVersion(run),
+  };
+}
+
+/** The statement as the caption shows it: a write keeps only its version check. */
+export function captionStatement(step: RecordedStep): string {
+  if (step.action.endsWith("begin")) return step.statement.split(";")[0] ?? step.statement;
+  const check = /WHERE id = 1 AND version = \d+/.exec(step.statement)?.[0];
+  return check ? `UPDATE documents ... ${check}` : step.statement;
+}
+
+/* ---------- Story: the contention model ---------- */
+
+/** The longest lock wait so far on the pessimistic lane, in model ms. */
+export function longestWaitAt(run: StrategyRun, now: number): number {
+  return Math.max(
+    0,
+    ...run.segments
+      .filter((segment) => segment.phase === "waiting" && segment.start <= now)
+      .map((segment) => Math.min(segment.end, now) - segment.start),
+  );
 }

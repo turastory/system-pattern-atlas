@@ -17,11 +17,7 @@ export const guide: PatternGuide = {
     "새 값을 SQL 한 문장으로 쓸 수 있습니다. UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock >= 1은 읽지 않으므로 버전이 필요 없습니다. 바뀐 행 수로 성공을 판단합니다.",
   ],
   tradeoffs: [
-    "바뀐 행 수를 반드시 확인합니다. 버전이 맞지 않는 UPDATE는 오류가 아니라 0행 변경으로 끝납니다. 실행 결과 PostgreSQL 17 READ COMMITTED와 MySQL 8.4 InnoDB REPEATABLE READ, READ COMMITTED에서 T2의 UPDATE ... WHERE version = 1이 오류 없이 0행을 바꿨습니다. MySQL은 기본으로 실제로 바뀐 행 수를 돌려주고, CLIENT_FOUND_ROWS를 켜면 조건에 맞은 행 수를 돌려줍니다. 버전을 매번 올리면 두 값이 같습니다.",
-    "상대가 아직 커밋하지 않았으면 먼저 기다립니다. UPDATE 자체는 행 잠금을 잡기 때문입니다. 실행 결과 T1의 쓰기가 커밋 전일 때 T2의 UPDATE는 약 1.35초 기다렸다가, T1이 커밋하자 0행을 바꿨습니다. PostgreSQL READ COMMITTED는 기다린 뒤 새 버전의 행으로 WHERE를 다시 평가합니다. 잠그지 않는 구간은 읽기부터 쓰기 직전까지이므로, 쓴 뒤에는 바로 커밋합니다.",
-    "PostgreSQL REPEATABLE READ에서는 충돌이 오류로 납니다. 실행 결과 상대가 먼저 커밋했든 커밋 전이었든 T2의 UPDATE가 0행 변경 대신 40001 could not serialize access due to concurrent update로 실패했습니다. 0행과 40001을 모두 충돌로 다루고, 새 트랜잭션에서 다시 읽어야 합니다. 실행 결과 모든 경우에 새 트랜잭션의 재시도가 버전 2를 읽고 이겨 최종 버전이 3이 됐습니다.",
     "충돌하면 다시 읽고 다시 계산합니다. 처음 계산한 값을 새 버전에 그대로 쓰면 상대의 변경을 덮어씁니다. JPA는 @Version 필드를 자동으로 비교하고, 충돌하면 OptimisticLockException을 던지며 트랜잭션을 롤백 대상으로 표시합니다. 명세는 새 트랜잭션에서 다시 읽고 재시도하는 것을 대응으로 듭니다. 검사가 flush나 커밋 때까지 미뤄질 수 있으므로, 직접 처리하려면 flush를 호출해 예외를 앞당깁니다.",
-    "재시도 횟수에 상한을 두고 간격에 지터를 넣습니다. 같은 간격으로 다시 시도하면 같은 작성자들이 다시 부딪힙니다. Brooker의 시뮬레이션에서 경합하는 클라이언트 100개에 Full Jitter를 쓰자 지터 없는 지수 백오프보다 호출 수가 절반 넘게 줄었습니다. 상한에 닿으면 409나 412로 충돌을 알려 사용자가 새 값을 보고 다시 결정하게 합니다.",
   ],
   cases: [
     {

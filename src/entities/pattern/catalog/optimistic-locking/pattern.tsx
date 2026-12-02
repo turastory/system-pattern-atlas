@@ -30,6 +30,10 @@ export const optimisticLockingPattern: Pattern = {
     import("@/entities/pattern/catalog/optimistic-locking/OptimisticLockingDemo").then(
       (m) => m.OptimisticLockingDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/optimistic-locking/OptimisticLockingStory").then(
+      (m) => m.OptimisticLockingStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/optimistic-locking/OptimisticLockingThumbnail").then(
       (m) => m.OptimisticLockingThumbnail,
