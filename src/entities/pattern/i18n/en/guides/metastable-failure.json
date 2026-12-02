@@ -1,15 +1,15 @@
 {
   "origin": "Named after metastability in physics. Facebook called a link imbalance problem a metastable failure state on its engineering blog in 2014, and Bronson et al. framed the cases as one class of failure in their HotOS 2021 paper.",
   "whenToUse": [
-    "The failure continues after the trigger is removed. Bronson et al. define a metastable failure as a bad state that persists when the trigger is removed, with goodput (throughput of useful work) unusably low. What holds the state is a feedback loop they call the sustaining effect.",
-    "The system collapsed at its usual load. Once load rises above an implicit, invisible threshold, a system is in a vulnerable state; it can run there healthily for months or years, then get stuck after a trigger without any increase in load. Bronson et al. note that many systems choose to run in the vulnerable state because it is much more efficient.",
-    "Each outage was blamed on a different cause. Many triggers lead to the same failure state, so fixing one trigger does not stop the next outage. Bronson et al. consider the sustaining effect, not the trigger, the root cause.",
-    "Recovery took a restart or shedding a large share of load. Load shedding was used in over half of the metastable failures Huang et al. (OSDI 2022) found in public incident reports. Bronson et al. write that leaving the state requires a strong corrective push, such as rebooting the system or dramatically reducing the load."
+    "When the failure continues after the trigger is removed. Bronson et al. define a metastable failure as a bad state that persists when the trigger is removed, with goodput (throughput of useful work) unusably low. What holds the state is a feedback loop they call the sustaining effect.",
+    "When the system collapsed at its usual load. Once load rises above an implicit, invisible threshold, a system is in a vulnerable state; it can run there healthily for months or years, then get stuck after a trigger without any increase in load. Bronson et al. note that many systems choose to run in the vulnerable state because it is much more efficient.",
+    "When each outage was blamed on a different cause. Many triggers lead to the same failure state, so fixing one trigger does not stop the next outage. Bronson et al. consider the sustaining effect, not the trigger, the root cause.",
+    "When recovery took a restart or shedding a large share of load. Load shedding was used in over half of the metastable failures Huang et al. (OSDI 2022) found in public incident reports. Bronson et al. write that leaving the state requires a strong corrective push, such as rebooting the system or dramatically reducing the load."
   ],
   "whenNotToUse": [
-    "Removing the trigger ends the failure. Bronson et al. note that failures that resolve when the trigger is removed, such as a denial-of-service attack, limplock or livelock, are not metastable. For plain overload, fix the trigger or add capacity.",
-    "The problem is the path a failure spreads along. The cascading failure entry covers how one server's failure travels through shared resources and callers. If overload remains after the spread with no trigger left, it is also a metastable failure.",
-    "Retries are the only feedback loop. The retry storm entry covers retry amplification and its fixes in more detail. In Huang et al.'s study, retries were the sustaining effect in more than half of the incidents."
+    "When removing the trigger ends the failure. Bronson et al. note that failures that resolve when the trigger is removed, such as a denial-of-service attack, limplock or livelock, are not metastable. For plain overload, fix the trigger or add capacity.",
+    "When the problem is the path a failure spreads along. The cascading failure entry covers how one server's failure travels through shared resources and callers. If overload remains after the spread with no trigger left, it is also a metastable failure.",
+    "When retries are the only feedback loop. The retry storm entry covers retry amplification and its fixes in more detail. In Huang et al.'s study, retries were the sustaining effect in more than half of the incidents."
   ],
   "cases": [
     {
