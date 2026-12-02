@@ -121,6 +121,7 @@ describe("pattern detail page", () => {
   it("renders the sections in the documented order", async () => {
     await renderDetailAt("/patterns/circuit-breaker");
     const labels = [
+      "How it works",
       "When to use",
       "When not to use",
       "Trade-offs",
@@ -134,7 +135,7 @@ describe("pattern detail page", () => {
     const toc = within(screen.getByRole("navigation", { name: "이 페이지의 섹션" }));
     expect(toc.getAllByRole("link")[0]).toHaveAttribute(
       "href",
-      "/patterns/circuit-breaker#preview",
+      "/patterns/circuit-breaker#how-it-works",
     );
   });
 

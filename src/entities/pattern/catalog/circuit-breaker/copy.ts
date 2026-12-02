@@ -39,6 +39,20 @@ export const COPY = {
     legendFailed: "실패",
     legendRejected: "거절",
     edges: { open: "실패율 ≥ 기준", wait: "대기 후", close: "시험 통과", reopen: "시험 실패" },
+    story: {
+      noBreaker: "브레이커 없음",
+      allThrough: "모든 호출이 서비스까지 감",
+      closed: "CLOSED, 실패율 집계",
+      open: (seconds: string) => `OPEN, 즉시 실패, 대기 ${seconds}s`,
+      halfOpen: (sent: number, total: number) => `HALF_OPEN, 시험 ${sent}/${total}`,
+      rate: (rate: number, threshold: number) =>
+        rate < 0
+          ? `집계 중, 기준 ${threshold}%`
+          : `실패율 ${Math.round(rate)}%, 기준 ${threshold}%`,
+      calls: "호출",
+      outcome: (reached: number, failed: number, rejected: number, opened: number) =>
+        `도달 ${reached}, 실패 ${failed}, 거절 ${rejected}, 열림 ${opened}`,
+    },
   },
   en: {
     title: "Circuit breaker simulation",
@@ -81,6 +95,20 @@ export const COPY = {
       wait: "after wait",
       close: "trials pass",
       reopen: "trials fail",
+    },
+    story: {
+      noBreaker: "no breaker",
+      allThrough: "every call reaches the service",
+      closed: "CLOSED, counting failures",
+      open: (seconds: string) => `OPEN, failing fast, wait ${seconds}s`,
+      halfOpen: (sent: number, total: number) => `HALF_OPEN, trial ${sent}/${total}`,
+      rate: (rate: number, threshold: number) =>
+        rate < 0
+          ? `collecting, threshold ${threshold}%`
+          : `${Math.round(rate)}% failed, threshold ${threshold}%`,
+      calls: "calls",
+      outcome: (reached: number, failed: number, rejected: number, opened: number) =>
+        `reached ${reached}, failed ${failed}, rejected ${rejected}, opened ${opened}`,
     },
   },
 } as const satisfies Record<Locale, unknown>;

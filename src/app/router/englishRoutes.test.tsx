@@ -46,9 +46,7 @@ describe("English pages", () => {
     ]);
     expect(screen.getByRole("link", { name: "All topics" })).toHaveAttribute("href", "/en/roadmap");
     // Planned keywords read in English too.
-    expect(
-      screen.getByText(CATALOG_TEXT_EN.keywords["queue-backlog"] ?? ""),
-    ).toBeInTheDocument();
+    expect(screen.getByText(CATALOG_TEXT_EN.keywords["queue-backlog"] ?? "")).toBeInTheDocument();
 
     // The language menu names Korean in Korean; everything else in the chrome is English.
     const header = screen.getByRole("banner").cloneNode(true) as HTMLElement;
@@ -68,11 +66,11 @@ describe("English pages", () => {
     const related = screen.getByRole("region", { name: "Related" });
     expect(within(related).getByText("Prevents")).toBeInTheDocument();
     expect(within(related).getByText("Retry Storm")).toBeInTheDocument();
-    const simulation = screen.getByRole("region", { name: "Simulation" });
+    const story = screen.getByRole("region", { name: "How it works" });
     expect(
-      await within(simulation).findByRole("button", { name: "Start outage" }),
+      await within(story).findByRole("heading", { name: /Wait, then close on trial calls/ }),
     ).toBeInTheDocument();
-    expect(simulation.textContent).not.toMatch(HANGUL);
+    expect(story.textContent).not.toMatch(HANGUL);
   });
 
   it("keeps the Korean pages as they were", async () => {

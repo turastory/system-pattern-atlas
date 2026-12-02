@@ -11,8 +11,6 @@
     "Calls are rare. The minimum number of calls is hardly ever reached, so the breaker can't decide. Timeouts and retry limits do the work instead."
   ],
   "tradeoffs": [
-    "While open, it rejects healthy requests too. It blocks requests that would have succeeded, so without a fallback users see the error.",
-    "The window and minimum number of calls decide the outcome. Small values open on chance failures; large ones notice outages late. Shopify used an equation to show that bad parameters can push required worker utilization during an outage so high that the breaker is about as bad as none. One configuration change dropped it from 263% to 4%.",
     "Count only failures of the dependency. Timeouts, connection errors and 5xx count; request errors such as 4xx don't.",
     "A slow response is often worse than a failed one. Resilience4j can also open on the rate of slow calls. The simulation on this page covers failures only.",
     "Put retry outside the breaker. That's Resilience4j's Spring Boot default, and the *AspectOrder properties change it. Don't retry calls the open circuit rejected (CallNotPermittedException).",

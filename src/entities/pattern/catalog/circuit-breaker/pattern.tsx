@@ -16,6 +16,10 @@ export const circuitBreakerPattern: Pattern = {
     import("@/entities/pattern/catalog/circuit-breaker/CircuitBreakerDemo").then(
       (m) => m.CircuitBreakerDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/circuit-breaker/CircuitBreakerStory").then(
+      (m) => m.CircuitBreakerStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/circuit-breaker/CircuitBreakerThumbnail").then(
       (m) => m.CircuitBreakerThumbnail,
