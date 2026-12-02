@@ -176,8 +176,7 @@ export class GradientController {
 
   private setLimit(next: number, now: number): void {
     const { minConcurrency } = this.config;
-    const atMin =
-      !this.inMinRttWindow && this.limit === minConcurrency && next === minConcurrency;
+    const atMin = !this.inMinRttWindow && this.limit === minConcurrency && next === minConcurrency;
     this.consecutiveMin = atMin ? this.consecutiveMin + 1 : 0;
     this.limit = next;
     if (this.consecutiveMin >= 5) this.nextMinRttAt = now;
