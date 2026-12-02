@@ -3,9 +3,10 @@ import { describe, expect, it } from "vitest";
 import { run } from "@/entities/pattern/catalog/eventual-consistency/simulation";
 import { anomaliesUntil } from "@/entities/pattern/catalog/eventual-consistency/stage";
 import { STORY } from "@/entities/pattern/catalog/eventual-consistency/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 describe("eventual consistency story", () => {
-  const traces = STORY.ko.map((chapter) => run(chapter.scene));
+  const traces = STORY.ko.chapters.map((chapter) => run(chapter.scene));
   const counts = traces.map((trace) => anomaliesUntil(trace, trace.endsAt));
   const writerFirstRead = (index: number) =>
     traces[index]?.reads.find((read) => read.client === "writer");
@@ -32,9 +33,15 @@ describe("eventual consistency story", () => {
     for (const trace of traces) expect(trace.endsAt).toBeLessThanOrEqual(7_000);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
