@@ -65,6 +65,10 @@ export const COPY = {
     thumb: {
       onCall: "당직",
     },
+    story: {
+      booked: "12:00 예약",
+      forUpdate: "FOR UPDATE",
+    },
   },
   en: {
     title: "Write skew simulation",
@@ -131,6 +135,10 @@ export const COPY = {
       "Every step replays a run recorded on a real server. A transaction that gets an error runs again from the start, sees the other commit and keeps the rule.",
     thumb: {
       onCall: "on call",
+    },
+    story: {
+      booked: "12:00 bookings",
+      forUpdate: "FOR UPDATE",
     },
   },
 } as const satisfies Record<Locale, unknown>;

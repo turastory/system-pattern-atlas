@@ -23,6 +23,8 @@ export const writeSkewPattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/write-skew/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/write-skew/WriteSkewDemo").then((m) => m.WriteSkewDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/write-skew/WriteSkewStory").then((m) => m.WriteSkewStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/write-skew/WriteSkewThumbnail").then(
       (m) => m.WriteSkewThumbnail,

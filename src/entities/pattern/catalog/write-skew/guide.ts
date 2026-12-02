@@ -16,12 +16,6 @@ export const guide: PatternGuide = {
     "읽기만 하는 트랜잭션입니다. 맞지 않는 값을 보는 것은 읽기 스큐이고, 그 판단으로 쓸 때 쓰기 스큐가 됩니다.",
   ],
   tradeoffs: [
-    "READ COMMITTED와 REPEATABLE READ는 막지 못합니다. 실행 결과 PostgreSQL 17과 MySQL 8.4 InnoDB의 두 수준 모두 일반 SELECT로는 막지 못했습니다. 두 트랜잭션이 각각 2명을 읽고 빠진 뒤 둘 다 커밋해 당직이 0명이 됐습니다.",
-    "스냅샷 격리는 다른 행 쓰기를 충돌로 보지 않습니다. PostgreSQL REPEATABLE READ는 스냅샷 격리라, 문서상 직렬화 이상(serialization anomaly)만 막지 못합니다. 쓰기 스큐는 다른 행을 고치므로 같은 행 충돌 오류가 나지 않습니다.",
-    "PostgreSQL SERIALIZABLE은 막지만 재시도가 필요합니다. 방식은 SSI(Serializable Snapshot Isolation)입니다. 실행 결과 T1은 커밋했고, T2의 COMMIT은 잠금 대기 없이 SQLSTATE 40001, could not serialize access due to read/write dependencies among transactions로 실패했습니다. 이상이 없어도 되돌리는 false positive가 있으므로, 40001을 받으면 트랜잭션을 처음부터 다시 실행하는 코드가 반드시 필요합니다. 관련 트랜잭션이 모두 SERIALIZABLE이어야 보호됩니다.",
-    "MySQL InnoDB SERIALIZABLE은 교착 상태와 재시도로 막습니다. autocommit이 꺼져 있으면 일반 SELECT가 SELECT ... FOR SHARE로 바뀌기 때문입니다. 실행 결과 두 트랜잭션이 공유 잠금을 잡았고, T1의 UPDATE가 T2를 기다리는 동안 T2의 UPDATE에서 교착 상태가 났습니다. InnoDB는 T2를 ERROR 1213 (40001) Deadlock found when trying to get lock; try restarting transaction으로 되돌렸고, T1의 UPDATE가 진행됐습니다. autocommit이 켜져 있으면 SELECT가 따로 한 트랜잭션이라 이 보호가 없습니다.",
-    "근거 행이 이미 있으면 FOR UPDATE로 막습니다. 실행 결과 PostgreSQL READ COMMITTED와 InnoDB 세 수준에서는 T2의 SELECT ... FOR UPDATE가 T1의 커밋까지 기다린 뒤 1명을 읽고 빠지지 않았습니다. PostgreSQL REPEATABLE READ와 SERIALIZABLE에서는 기다린 끝에 40001, could not serialize access due to concurrent update가 나므로 재시도가 필요합니다.",
-    "근거 행이 아직 없으면 FOR UPDATE가 잠글 행이 없습니다. 겹치는 예약이 없는지 확인하고 넣는 경우로, 팬텀으로 생기는 쓰기 스큐입니다. 실행 결과 PostgreSQL READ COMMITTED, REPEATABLE READ와 InnoDB READ COMMITTED에서는 FOR UPDATE를 붙여도 두 예약이 모두 들어갔습니다. InnoDB REPEATABLE READ는 FOR UPDATE가 훑은 인덱스 범위에 next-key 잠금과 갭 잠금을 걸어 다른 세션의 삽입을 막습니다. 같은 방에 다른 시간대 예약이 있으면 T2의 FOR UPDATE가 T1의 커밋까지 기다렸습니다. 빈 테이블에서는 두 FOR UPDATE가 모두 갭 잠금을 잡았고, T1의 INSERT가 T2를 기다리는 동안 T2의 INSERT에서 교착 상태가 나 T2가 ERROR 1213 (40001)로 되돌려졌습니다. 잠금 범위는 인덱스와 조건에 따라 다르므로 실제 쿼리로 확인합니다.",
     "제약으로 쓸 수 있으면 제약이 가장 확실합니다. PostgreSQL은 겹치는 예약을 EXCLUDE USING GIST 제약으로 막습니다(같은 방 조건까지 쓰려면 btree_gist 확장 필요). 근거 행이 있고 적으면 FOR UPDATE가 단순하고 재시도가 적습니다. 여러 테이블에 걸치거나 아직 없는 행이 대상이면 PostgreSQL SERIALIZABLE과 재시도가 가장 덜 빠뜨립니다. 잠글 행을 미리 만드는 방법(예: 방과 시간대마다 행 하나)도 있지만, 데이터 모델에 동시성 장치가 섞입니다.",
     "PostgreSQL SERIALIZABLE은 복제본 읽기를 보호하지 않습니다. hot standby와 논리 복제본에는 아직 이 보호가 미치지 않습니다. 복제본에서 읽고 주 서버에 쓴다면, 주 서버에서 REPEATABLE READ와 명시적 잠금을 씁니다.",
   ],
