@@ -6,15 +6,15 @@ export const guide: PatternGuide = {
   origin:
     "Coffman, Elphick, Shoshani가 1971년 Computing Surveys 논문 System Deadlocks에서 정리한 네 조건으로 설명합니다. 작업이 자원을 독점하고(상호 배제), 가진 자원을 쥔 채 더 기다리고(점유 대기), 자원을 빼앗을 수 없고(비선점), 각 작업이 다음 작업이 원하는 자원을 쥔 순환이 있으면(순환 대기) 교착입니다. 논문은 자원에 선형 순서를 정해 그 순서로만 요청하게 하면 순환 대기가 생기지 않는다는 Havender의 방법도 소개합니다. DB에서 잠금 순서를 고정하는 대책이 이 방법입니다.",
   whenToUse: [
-    "한 트랜잭션이 여러 행을 차례로 잠급니다. 계좌 이체, 여러 상품의 재고 차감, 다건 UPDATE가 해당합니다. 두 트랜잭션이 다른 순서로 잠그면 서로가 가진 잠금을 기다립니다. 실행 결과 T1이 1, 2 순서로, T2가 2, 1 순서로 UPDATE하자 MySQL 8.4와 PostgreSQL 17 모두 한쪽이 교착 오류로 되돌려졌습니다.",
-    "애플리케이션에 1213이나 40P01이 보입니다. MySQL은 ERROR 1213 (40001) Deadlock found when trying to get lock; try restarting transaction, PostgreSQL은 SQLSTATE 40P01 deadlock detected를 돌려줍니다. 트랜잭션을 처음부터 다시 실행하라는 뜻입니다.",
-    "InnoDB에서 없는 행을 잠근 뒤 넣습니다. 같은 갭을 잡은 두 트랜잭션의 INSERT가 서로를 막습니다. 같은 순서로 실행해도 생기므로 잠금 순서로는 막지 못합니다.",
-    "일괄 upsert나 다건 UPDATE를 동시에 돌립니다. 행을 잠그는 순서가 입력 순서를 따르는데, 정렬하지 않으면 실행마다 순서가 달라집니다.",
+    "한 트랜잭션이 여러 행을 차례로 잠글 때. 계좌 이체, 여러 상품의 재고 차감, 다건 UPDATE가 해당합니다. 두 트랜잭션이 다른 순서로 잠그면 서로가 가진 잠금을 기다립니다. 실행 결과 T1이 1, 2 순서로, T2가 2, 1 순서로 UPDATE하자 MySQL 8.4와 PostgreSQL 17 모두 한쪽이 교착 오류로 되돌려졌습니다.",
+    "애플리케이션에 1213이나 40P01이 보일 때. MySQL은 ERROR 1213 (40001) Deadlock found when trying to get lock; try restarting transaction, PostgreSQL은 SQLSTATE 40P01 deadlock detected를 돌려줍니다. 트랜잭션을 처음부터 다시 실행하라는 뜻입니다.",
+    "InnoDB에서 없는 행을 잠근 뒤 넣을 때. 같은 갭을 잡은 두 트랜잭션의 INSERT가 서로를 막습니다. 같은 순서로 실행해도 생기므로 잠금 순서로는 막지 못합니다.",
+    "일괄 upsert나 다건 UPDATE를 동시에 돌릴 때. 행을 잠그는 순서가 입력 순서를 따르는데, 정렬하지 않으면 실행마다 순서가 달라집니다.",
   ],
   whenNotToUse: [
-    "한쪽이 기다리기만 하면 교착이 아니라 잠금 대기입니다. 순환이 없으면 먼저 잡은 쪽이 끝날 때까지 기다립니다. 실행 결과 두 트랜잭션이 같은 순서로 잠그자 T2가 오류 없이 약 7.5초 기다린 뒤 진행했습니다. InnoDB의 대기는 innodb_lock_wait_timeout(기본 50초) 뒤 ERROR 1205로 끝나고, PostgreSQL은 lock_timeout을 두지 않으면 교착이 아닌 한 계속 기다립니다.",
-    "PostgreSQL SERIALIZABLE의 40001은 교착이 아닙니다. 직렬화 실패이고, SSI의 술어 잠금은 아무것도 막지 않아 교착을 만들지 않습니다. 둘 다 재시도해야 하지만 원인과 대책이 다릅니다. MySQL의 1213도 SQLSTATE는 40001이라, MySQL에서는 오류 번호로 구분합니다.",
-    "DB가 모르는 잠금이 낀 순환은 1213으로 오지 않습니다. InnoDB는 innodb_table_locks = 1이고 autocommit = 0일 때만 LOCK TABLES의 표 잠금을 알고, 그 밖의 표 잠금이나 다른 스토리지 엔진의 잠금이 낀 교착은 감지하지 못합니다. 문서는 이때 innodb_lock_wait_timeout으로 풀라고 하므로, 오류는 1205 시간 초과로 나타납니다.",
+    "한쪽이 기다리기만 할 때. 교착이 아니라 잠금 대기입니다. 순환이 없으면 먼저 잡은 쪽이 끝날 때까지 기다립니다. 실행 결과 두 트랜잭션이 같은 순서로 잠그자 T2가 오류 없이 약 7.5초 기다린 뒤 진행했습니다. InnoDB의 대기는 innodb_lock_wait_timeout(기본 50초) 뒤 ERROR 1205로 끝나고, PostgreSQL은 lock_timeout을 두지 않으면 교착이 아닌 한 계속 기다립니다.",
+    "PostgreSQL SERIALIZABLE에서 40001을 받을 때. 이 오류는 교착이 아닙니다. 직렬화 실패이고, SSI의 술어 잠금은 아무것도 막지 않아 교착을 만들지 않습니다. 둘 다 재시도해야 하지만 원인과 대책이 다릅니다. MySQL의 1213도 SQLSTATE는 40001이라, MySQL에서는 오류 번호로 구분합니다.",
+    "DB가 모르는 잠금이 순환에 낄 때. 이 순환은 1213으로 오지 않습니다. InnoDB는 innodb_table_locks = 1이고 autocommit = 0일 때만 LOCK TABLES의 표 잠금을 알고, 그 밖의 표 잠금이나 다른 스토리지 엔진의 잠금이 낀 교착은 감지하지 못합니다. 문서는 이때 innodb_lock_wait_timeout으로 풀라고 하므로, 오류는 1205 시간 초과로 나타납니다.",
   ],
   cases: [
     {

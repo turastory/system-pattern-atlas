@@ -6,16 +6,17 @@ import { outcomeOf, runFor, victimOf } from "@/entities/pattern/catalog/deadlock
 import { balancesAt, closingStep } from "@/entities/pattern/catalog/deadlock/stage";
 import { STORY } from "@/entities/pattern/catalog/deadlock/story";
 import { VERIFIED } from "@/entities/pattern/catalog/deadlock/verifiedRuns";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const runOf = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return runFor(VERIFIED, chapter.scene);
 };
 
 describe("deadlock story", () => {
   it("ends each recorded run the way its chapter says", () => {
-    expect(STORY.ko.map((_, index) => outcomeOf(runOf(index)))).toEqual([
+    expect(STORY.ko.chapters.map((_, index) => outcomeOf(runOf(index)))).toEqual([
       "retried",
       "retried",
       "retried",
@@ -51,9 +52,15 @@ describe("deadlock story", () => {
     expect(endText(runOf(1), COPY.ko)).toBe("교착 오류 뒤 재시도: T1 ERROR 1213");
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
