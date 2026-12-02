@@ -5,7 +5,7 @@ import { STORY } from "@/entities/pattern/catalog/transactional-outbox/story";
 
 describe("transactional outbox story", () => {
   it("shows the outcome each chapter's text describes", () => {
-    expect(STORY.ko.chapters.map((chapter) => runScenario(chapter.scene).outcome)).toEqual([
+    expect(STORY.ko.map((chapter) => runScenario(chapter.scene).outcome)).toEqual([
       "lost",
       "phantom",
       "consistent",
@@ -16,8 +16,8 @@ describe("transactional outbox story", () => {
   });
 
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.chapters.map((chapter) => chapter.scene),
+    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.map((chapter) => chapter.scene),
     );
   });
 });
