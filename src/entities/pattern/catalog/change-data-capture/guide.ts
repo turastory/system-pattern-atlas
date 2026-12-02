@@ -3,14 +3,14 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 // 사실 주장의 출처: research/claims/change-data-capture.tsv
 export const guide: PatternGuide = {
   whenToUse: [
-    "DB 변경을 검색 인덱스, 캐시, 데이터 레이크로 옮겨야 합니다. 애플리케이션은 DB에만 쓰고, 커넥터가 커밋 로그를 읽어 Kafka로 보냅니다. 이중 쓰기(dual-write)처럼 두 저장소가 어긋날 일이 없습니다.",
-    "삭제와 중간 상태까지 놓치면 안 됩니다. Shopify는 updated_at으로 한 시간마다 조회하던 이전 방식이 하드 삭제를 모두 놓치고, updated_at을 바꾸지 않은 변경과 실행 사이의 중간 상태도 잃는다고 했습니다. 커밋 로그에는 행 변경이 모두 남습니다.",
-    "쓰기 경로의 코드를 고치기 어렵습니다. 로그를 읽으므로 애플리케이션에 발행 코드를 더하지 않습니다. Airbnb는 로그 읽기가 트리거나 폴링과 달리 비동기이고 쓰기 경로에 끼어들지 않으며, 커밋 시점 순서와 트랜잭션 경계를 보존한다고 봤습니다.",
+    "DB 변경을 검색 인덱스, 캐시, 데이터 레이크로 옮겨야 할 때. 애플리케이션은 DB에만 쓰고, 커넥터가 커밋 로그를 읽어 Kafka로 보냅니다. 이중 쓰기(dual-write)처럼 두 저장소가 어긋날 일이 없습니다.",
+    "삭제와 중간 상태까지 놓치면 안 될 때. Shopify는 updated_at으로 한 시간마다 조회하던 이전 방식이 하드 삭제를 모두 놓치고, updated_at을 바꾸지 않은 변경과 실행 사이의 중간 상태도 잃는다고 했습니다. 커밋 로그에는 행 변경이 모두 남습니다.",
+    "쓰기 경로의 코드를 고치기 어려울 때. 로그를 읽으므로 애플리케이션에 발행 코드를 더하지 않습니다. Airbnb는 로그 읽기가 트리거나 폴링과 달리 비동기이고 쓰기 경로에 끼어들지 않으며, 커밋 시점 순서와 트랜잭션 경계를 보존한다고 봤습니다.",
   ],
   whenNotToUse: [
-    "다른 서비스와 주고받을 이벤트 계약이 필요합니다. CDC 이벤트는 테이블 구조를 그대로 담아 컬럼 변경이 컨슈머에 바로 닿습니다. Shopify는 정수 컬럼을 문자열로 바꾸는 것처럼 호환되지 않는 변경에는 컨슈머가 함께 바뀌어야 한다고 했습니다. 계약을 따로 두려면 트랜잭셔널 아웃박스(transactional-outbox)를 CDC로 읽습니다.",
-    "쓴 직후 다른 시스템에서 바로 읽어야 합니다. 변경은 커밋 뒤 비동기로 전달됩니다. Shopify에서 MySQL에 넣은 행이 Kafka에 나타나기까지 p99 지연은 10초 미만이었습니다.",
-    "DB의 로그 설정이나 권한을 바꿀 수 없습니다. Debezium MySQL 커넥터는 binlog_format=ROW, binlog_row_image=FULL과 클러스터에서 고유한 server-id가 필요합니다. PostgreSQL 커넥터는 wal_level=logical과 복제 슬롯이 필요하고, Amazon RDS에서는 파라미터 그룹을 바꾼 뒤 인스턴스를 재시작해야 할 수 있습니다.",
+    "다른 서비스와 주고받을 이벤트 계약이 필요할 때. CDC 이벤트는 테이블 구조를 그대로 담아 컬럼 변경이 컨슈머에 바로 닿습니다. Shopify는 정수 컬럼을 문자열로 바꾸는 것처럼 호환되지 않는 변경에는 컨슈머가 함께 바뀌어야 한다고 했습니다. 계약을 따로 두려면 트랜잭셔널 아웃박스(transactional-outbox)를 CDC로 읽습니다.",
+    "쓴 직후 다른 시스템에서 바로 읽어야 할 때. 변경은 커밋 뒤 비동기로 전달됩니다. Shopify에서 MySQL에 넣은 행이 Kafka에 나타나기까지 p99 지연은 10초 미만이었습니다.",
+    "DB의 로그 설정이나 권한을 바꿀 수 없을 때. Debezium MySQL 커넥터는 binlog_format=ROW, binlog_row_image=FULL과 클러스터에서 고유한 server-id가 필요합니다. PostgreSQL 커넥터는 wal_level=logical과 복제 슬롯이 필요하고, Amazon RDS에서는 파라미터 그룹을 바꾼 뒤 인스턴스를 재시작해야 할 수 있습니다.",
   ],
   cases: [
     {

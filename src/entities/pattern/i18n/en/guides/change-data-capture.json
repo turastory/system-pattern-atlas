@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "Database changes must reach a search index, a cache or a data lake. The application writes only to the database, and a connector reads the commit log and sends the changes to Kafka. The two stores can't drift apart the way they do with a dual write (dual-write).",
-    "Deletes and intermediate states must not be missed. Shopify found that its earlier hourly queries on updated_at missed all hard deletes, missed changes that didn't touch updated_at, and lost intermediate states between runs. The commit log holds every row change.",
-    "The write path is hard to change. Reading the log adds no publishing code to the application. Airbnb saw reading the log as asynchronous and non-intrusive compared with triggers and polling, and as keeping ordering on commit time and transaction boundaries."
+    "When database changes must reach a search index, a cache or a data lake. The application writes only to the database, and a connector reads the commit log and sends the changes to Kafka. The two stores can't drift apart the way they do with a dual write (dual-write).",
+    "When deletes and intermediate states must not be missed. Shopify found that its earlier hourly queries on updated_at missed all hard deletes, missed changes that didn't touch updated_at, and lost intermediate states between runs. The commit log holds every row change.",
+    "When the write path is hard to change. Reading the log adds no publishing code to the application. Airbnb saw reading the log as asynchronous and non-intrusive compared with triggers and polling, and as keeping ordering on commit time and transaction boundaries."
   ],
   "whenNotToUse": [
-    "Other services need an event contract. CDC events carry the table layout as it is, so a column change reaches consumers directly. Shopify noted that breaking changes, such as turning an integer column into a string, require consumers to update. To keep a separate contract, read a transactional outbox (transactional-outbox) with CDC.",
-    "Another system must read a write right after it. Changes arrive asynchronously after the commit. At Shopify, the p99 latency from a MySQL insert to the record being available in Kafka was under 10 seconds.",
-    "The database's log settings or grants can't be changed. The Debezium MySQL connector needs binlog_format=ROW, binlog_row_image=FULL and a server-id unique in the cluster. The PostgreSQL connector needs wal_level=logical and a replication slot, and on Amazon RDS the instance may have to be restarted after the parameter group change."
+    "When other services need an event contract. CDC events carry the table layout as it is, so a column change reaches consumers directly. Shopify noted that breaking changes, such as turning an integer column into a string, require consumers to update. To keep a separate contract, read a transactional outbox (transactional-outbox) with CDC.",
+    "When another system must read a write right after it. Changes arrive asynchronously after the commit. At Shopify, the p99 latency from a MySQL insert to the record being available in Kafka was under 10 seconds.",
+    "When the database's log settings or grants can't be changed. The Debezium MySQL connector needs binlog_format=ROW, binlog_row_image=FULL and a server-id unique in the cluster. The PostgreSQL connector needs wal_level=logical and a replication slot, and on Amazon RDS the instance may have to be restarted after the parameter group change."
   ],
   "cases": [
     {

@@ -3,9 +3,10 @@ import { describe, expect, it } from "vitest";
 import { runScenario } from "@/entities/pattern/catalog/change-data-capture/simulation";
 import { outcomeOf, TOPIC_SLOTS } from "@/entities/pattern/catalog/change-data-capture/stage";
 import { STORY } from "@/entities/pattern/catalog/change-data-capture/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 describe("change data capture story", () => {
-  const traces = STORY.ko.map((chapter) => runScenario(chapter.scene));
+  const traces = STORY.ko.chapters.map((chapter) => runScenario(chapter.scene));
 
   it("shows the outcome each chapter's text describes", () => {
     expect(traces.map(outcomeOf)).toEqual(["mismatch", "consistent", "consistent", "replayed"]);
@@ -26,9 +27,15 @@ describe("change data capture story", () => {
     for (const trace of traces) expect(trace.final.topic.length).toBeLessThanOrEqual(TOPIC_SLOTS);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
