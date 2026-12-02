@@ -82,6 +82,18 @@ export const COPY = {
       "changed-payload": "재시도가 다른 금액을 보냄",
       "late-retry": "클라이언트가 4초 뒤에 다시 보냄",
     } satisfies Record<Scenario, string>,
+    /** Captions of the story scenes. */
+    scene: {
+      store: "키 저장소",
+      attempt: (n: number) => `시도 ${n}`,
+      sent: "POST 전송",
+      arrived: "도착",
+      charged: "카드 결제",
+      responded: (status: number) => `${status} 응답`,
+      received: (status: number) => `${status} 받음`,
+      waited: "응답 대기 초과",
+      gaveUp: "재시도 포기",
+    },
   },
   en: {
     title: "Idempotency key simulation",
@@ -157,6 +169,17 @@ export const COPY = {
       "changed-payload": "The retry sends another amount",
       "late-retry": "The client resends 4 s later",
     } satisfies Record<Scenario, string>,
+    scene: {
+      store: "Key store",
+      attempt: (n: number) => `Attempt ${n}`,
+      sent: "POST sent",
+      arrived: "arrives",
+      charged: "card charged",
+      responded: (status: number) => `${status} sent back`,
+      received: (status: number) => `${status} received`,
+      waited: "timed out",
+      gaveUp: "gave up",
+    },
   },
 } as const satisfies Record<Locale, unknown>;
 

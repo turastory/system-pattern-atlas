@@ -25,6 +25,10 @@ export const idempotencyKeyPattern: Pattern = {
     import("@/entities/pattern/catalog/idempotency-key/IdempotencyKeyDemo").then(
       (m) => m.IdempotencyKeyDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/idempotency-key/IdempotencyKeyStory").then(
+      (m) => m.IdempotencyKeyStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/idempotency-key/IdempotencyKeyThumbnail").then(
       (m) => m.IdempotencyKeyThumbnail,
