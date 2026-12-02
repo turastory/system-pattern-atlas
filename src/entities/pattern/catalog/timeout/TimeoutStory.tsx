@@ -5,9 +5,10 @@ import { useLocale } from "@/shared/i18n/locale";
 
 /** The entry as chapters, each looping one fixed run of the timeout model. */
 export function TimeoutStory() {
-  const chapters = STORY[useLocale()].map((chapter) => ({
+  const story = STORY[useLocale()];
+  const chapters = story.chapters.map((chapter) => ({
     ...chapter,
     scene: <TimeoutScene scene={chapter.scene} />,
   }));
-  return <StoryChapters chapters={chapters} />;
+  return <StoryChapters chapters={chapters} keywords={story.keywords} />;
 }

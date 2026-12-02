@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "Put one on every call that crosses the network. When the other side stalls, the caller's threads and connections sit waiting for a response, and it runs out of resources for new requests. In the simulation, turning off timeout and per_try_timeout fills all workers and new requests are rejected.",
-    "Limit connecting and waiting for the response separately. A connection timeout covers only the TCP connection and TLS handshake; a request timeout covers waiting for the response. The AWS Builders' Library describes using both. A short connection timeout gives up on an unresponsive host quickly and moves on to another attempt.",
-    "Cap the total wait when you also retry. Each attempt gets a timeout, and the whole call, retries and backoff included, gets one more. In Envoy these are per_try_timeout and the route timeout."
+    "Every call that crosses the network. When the other side stalls, the caller's threads and connections sit waiting for a response, and it runs out of resources for new requests. In the simulation, turning off timeout and per_try_timeout fills all workers and new requests are rejected.",
+    "When connecting and waiting for the response need separate limits. A connection timeout covers only the TCP connection and TLS handshake; a request timeout covers waiting for the response. The AWS Builders' Library describes using both. A short connection timeout gives up on an unresponsive host quickly and moves on to another attempt.",
+    "When you retry and still need a cap on the total wait. Each attempt gets a timeout, and the whole call, retries and backoff included, gets one more. In Envoy these are per_try_timeout and the route timeout."
   ],
   "whenNotToUse": [
-    "A cap on total time doesn't fit streaming or large uploads. Taking long is normal there, so use an idle timeout that measures only time without progress. Envoy leaves the limit on receiving the whole request (request_timeout) off by default because it isn't compatible with streaming, and offers stream_idle_timeout (default 5 minutes) and per_try_idle_timeout.",
-    "Don't apply server-side percentiles as is to clients across the internet. The AWS Builders' Library says choosing the value from downstream latency percentiles doesn't work for clients with substantial network latency.",
-    "Fixed values at each layer aren't enough when a call passes through several layers. A lower layer can keep working on a request an upper layer already gave up on. Pair timeouts with deadline propagation, which passes the remaining time of the original request down."
+    "Streaming or large uploads. Taking long is normal there, so a cap on total time doesn't fit. Use an idle timeout that measures only time without progress. Envoy leaves the limit on receiving the whole request (request_timeout) off by default because it isn't compatible with streaming, and offers stream_idle_timeout (default 5 minutes) and per_try_idle_timeout.",
+    "Clients across the internet. Don't apply server-side latency percentiles to them as is. The AWS Builders' Library says choosing the value from downstream latency percentiles doesn't work for clients with substantial network latency.",
+    "When a call passes through several layers with only a fixed value at each. A lower layer can keep working on a request an upper layer already gave up on. Pair timeouts with deadline propagation, which passes the remaining time of the original request down."
   ],
   "cases": [
     {
