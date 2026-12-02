@@ -16,7 +16,7 @@ export const retryPattern: Pattern = {
   ],
   kind: "pattern",
   category: "retry",
-  summary: "일시적인 실패를 같은 요청을 다시 보내 넘긴다",
+  summary: "일시적인 실패를 같은 요청을 다시 보내 넘깁니다",
   description:
     "원격 호출이 일시적인 이유로 실패하면 같은 요청을 다시 보냅니다. 다시 보내도 결과가 같은 요청만, 다시 시도해 볼 만한 실패에만 재시도합니다. 시도 횟수와 재시도까지 합친 전체 시간에 상한을 두고, 호출 경로의 한 층에서만 재시도합니다.",
   tags: ["Resilience4j", "Spring Boot", "TypeScript", "Go"],

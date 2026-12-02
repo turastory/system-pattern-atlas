@@ -17,7 +17,7 @@ export const deadlinePropagationPattern: Pattern = {
   ],
   kind: "pattern",
   category: "timeout",
-  summary: "처음 요청의 남은 시간을 하위 호출까지 넘겨 의미 없는 작업을 멈춘다",
+  summary: "처음 요청의 남은 시간을 하위 호출까지 넘겨 의미 없는 작업을 멈춥니다",
   description:
     "첫 서비스가 요청 전체의 기한을 정하고, 하위 서비스를 부를 때마다 그때까지 남은 시간을 함께 보냅니다. 받는 쪽은 그 시간을 자기 시계로 데드라인으로 바꾸고, 기한이 지난 요청은 처리하지 않고 버리며 진행 중인 작업도 멈춥니다. 절대 시각이 아니라 남은 시간을 보내므로 서버 사이 시계 차이에 흔들리지 않습니다.",
   tags: ["gRPC", "Envoy", "TypeScript", "Go", "context"],

@@ -16,7 +16,7 @@ export const cascadingFailurePattern: Pattern = {
   ],
   kind: "failure",
   category: "overload",
-  summary: "한 곳의 장애가 부하와 공유 자원을 타고 이웃 서버와 호출하는 서비스로 번진다",
+  summary: "한 곳의 장애가 부하와 공유 자원을 타고 이웃 서버와 호출하는 서비스로 번집니다",
   description:
     "한 부분이 실패하면 다른 부분이 실패할 가능성이 커지면서 장애가 시간이 갈수록 커집니다. 서버 하나가 빠지면 그 부하가 남은 서버로 옮겨 가고, 느려진 의존성은 호출하는 쪽의 스레드와 커넥션을 붙잡습니다. 재시도, 비정상 서버 제외와 재시작처럼 평소에는 안정성을 높이는 장치가 장애를 키우기도 합니다.",
   tags: ["Envoy", "TypeScript", "Go"],

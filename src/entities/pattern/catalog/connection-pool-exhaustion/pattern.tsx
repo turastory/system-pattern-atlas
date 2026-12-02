@@ -20,7 +20,7 @@ export const connectionPoolExhaustionPattern: Pattern = {
   kind: "failure",
   category: "resource",
   summary:
-    "느린 쿼리나 반납하지 않은 커넥션이 풀을 다 써서, 다른 요청이 커넥션을 기다리다 늦어지거나 실패한다",
+    "느린 쿼리나 반납하지 않은 커넥션이 풀을 다 써서, 다른 요청이 커넥션을 기다리다 늦어지거나 실패합니다",
   description:
     "커넥션 풀은 정해진 수의 DB 커넥션을 빌려주고 돌려받습니다. 느린 쿼리나 닫지 않은 커넥션이 그 수를 다 쥐면, 쿼리가 빠른 요청도 커넥션을 기다립니다. 기다린 시간이 그대로 응답 지연이 되고, 대기 한도를 넘으면 요청이 실패합니다. 이때 DB는 한가할 수 있습니다.",
   tags: ["HikariCP", "PostgreSQL", "TypeScript", "Go"],

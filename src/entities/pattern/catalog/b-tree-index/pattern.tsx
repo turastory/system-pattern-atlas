@@ -23,7 +23,7 @@ export const bTreeIndexPattern: Pattern = {
   ],
   kind: "concept",
   category: "index",
-  summary: "정렬된 키를 균형 트리로 두어 등호와 범위 조회를 로그 시간에 찾는다",
+  summary: "정렬된 키를 균형 트리로 두어 등호와 범위 조회를 로그 시간에 찾습니다",
   description:
     "키를 정렬해 잎 페이지에 두고, 위쪽 페이지는 어느 잎으로 갈지만 알려 주는 균형 트리입니다. 한 번 찾는 데 트리 높이만큼의 페이지를 읽고, 범위와 정렬은 이웃 잎을 따라 읽습니다. 복합 인덱스는 앞 컬럼부터 정렬되므로 앞 컬럼 조건이 있어야 읽을 구간을 좁힙니다. PostgreSQL 인덱스는 테이블(힙)의 행 위치를 가리키고, MySQL InnoDB는 테이블 자체가 기본 키 B-tree이며 보조 인덱스는 기본 키를 가리킵니다. 인덱스마다 쓰기 비용이 늘어납니다.",
   tags: ["PostgreSQL", "MySQL", "InnoDB", "SQL", "TypeScript", "Go"],

@@ -17,7 +17,7 @@ export const bulkheadPattern: Pattern = {
   ],
   kind: "pattern",
   category: "isolation",
-  summary: "자원을 칸막이로 나눠 한 의존성이 모든 자원을 쓰지 못하게 한다",
+  summary: "자원을 칸막이로 나눠 한 의존성이 모든 자원을 쓰지 못하게 합니다",
   description:
     "스레드, 커넥션, 동시 호출 수 같은 자원을 의존성이나 소비자마다 따로 나눠 줍니다. 한 의존성이 느려지면 자기 몫의 자원만 다 쓰고, 넘치는 호출은 잠시 기다리거나 바로 실패합니다. 다른 의존성을 부르는 호출은 자기 몫으로 계속 돌아갑니다.",
   tags: ["Resilience4j", "Spring Boot", "Envoy", "TypeScript", "Go"],

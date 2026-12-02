@@ -16,7 +16,7 @@ export const idempotentConsumerPattern: Pattern = {
   ],
   kind: "pattern",
   category: "idempotency",
-  summary: "처리한 메시지 id를 기록해 같은 메시지가 다시 와도 한 번만 반영한다",
+  summary: "처리한 메시지 id를 기록해 같은 메시지가 다시 와도 한 번만 반영합니다",
   description:
     "최소 한 번 전달에서는 컨슈머가 반영한 뒤 ack 전에 죽으면 같은 메시지가 다시 옵니다. 컨슈머는 메시지 id를 처리 기록 테이블에 넣는 일과 메시지의 효과를 한 트랜잭션으로 커밋하고, 이미 기록된 id는 건너뜁니다. 효과가 그 자체로 멱등하면(업서트, 버전 조건 갱신) 기록 없이도 같은 결과를 얻습니다.",
   tags: ["PostgreSQL", "Kafka", "Amazon SQS", "TypeScript", "Go"],

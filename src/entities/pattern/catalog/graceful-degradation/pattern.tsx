@@ -18,7 +18,7 @@ export const gracefulDegradationPattern: Pattern = {
   ],
   kind: "pattern",
   category: "degradation",
-  summary: "부하나 장애 때 덜 중요한 기능을 줄이고 핵심 기능을 유지한다",
+  summary: "부하나 장애 때 덜 중요한 기능을 줄이고 핵심 기능을 유지합니다",
   description:
     "응답을 이루는 기능을 핵심과 부가로 나눠 둡니다. 부가 기능의 의존성이 실패하거나 느려지면 그 부분만 오래된 캐시, 고정 기본값, 빈 값으로 바꾸거나 빼고 응답합니다. 핵심 기능이 실패하면 응답도 실패합니다.",
   tags: ["nginx", "TypeScript", "Go"],

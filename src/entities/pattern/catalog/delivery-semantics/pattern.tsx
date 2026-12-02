@@ -20,7 +20,7 @@ export const deliverySemanticsPattern: Pattern = {
   kind: "concept",
   category: "messaging",
   summary:
-    "커밋을 처리 앞에 두면 최대 한 번, 뒤에 두면 최소 한 번이고, 정확히 한 번은 범위가 정해져 있다",
+    "커밋을 처리 앞에 두면 최대 한 번, 뒤에 두면 최소 한 번이고, 정확히 한 번은 범위가 정해져 있습니다",
   description:
     "컨슈머가 오프셋을 처리 전에 커밋하면 그 사이에 죽을 때 메시지를 잃고(최대 한 번), 처리 뒤에 커밋하면 같은 메시지를 다시 받습니다(최소 한 번). 프로듀서도 ack를 잃으면 다시 보내 같은 메시지를 두 번 쓸 수 있습니다. Kafka는 멱등 프로듀서와 트랜잭션, read_committed로 Kafka 안의 읽기와 쓰기를 정확히 한 번으로 만들지만, 메일이나 외부 API 호출 같은 효과는 그 범위 밖입니다.",
   tags: ["Kafka", "Amazon SQS", "Google Pub/Sub", "TypeScript", "Go"],
