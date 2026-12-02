@@ -25,6 +25,8 @@ import { FairQueueSet, type QueuingConfig } from "@/snippets/noisy-neighbor/fair
  *   taken and that queue holds queueLengthLimit requests.
  * - A freed seat goes to the next non-empty queue in turn (round robin; Kubernetes picks the
  *   queue with the earliest virtual finish time).
+ * - With noisyLimitPerSecond, a token bucket of one request lets the noisy tenant through at
+ *   that rate; its other requests get 429 before reaching a queue.
  */
 
 export const TICK_MS = 10;
@@ -59,6 +61,11 @@ export interface SimulationParams {
   readonly perTenantPerSecond: number;
   /** Requests per second from the noisy tenant after the trigger. */
   readonly noisyPerSecond: number;
+  /**
+   * A per-tenant rate limit in front of the queues, applied to the noisy tenant: requests over
+   * this many a second get 429 before they reach a queue. Unset means no limit.
+   */
+  readonly noisyLimitPerSecond?: number;
 }
 
 /** The Kubernetes field each parameter maps to, for labels. */
@@ -121,6 +128,7 @@ export class NoisyNeighborSimulation {
   private readonly set: FairQueueSet<Request>;
   private running: Running[] = [];
   private readonly credit = new Map<Tenant, number>();
+  private limitCredit = 1;
 
   constructor(params: SimulationParams = DEFAULT_PARAMS) {
     this.params = { ...params };
@@ -213,6 +221,9 @@ export class NoisyNeighborSimulation {
   }
 
   private tick(): void {
+    const limit = this.params.noisyLimitPerSecond;
+    if (limit !== undefined)
+      this.limitCredit = Math.min(1, this.limitCredit + (limit * TICK_MS) / 1000);
     const ended = this.running.filter((run) => run.endsAt <= this.now + 1e-9);
     this.running = this.running.filter((run) => run.endsAt > this.now + 1e-9);
     for (const run of ended) {
@@ -235,6 +246,13 @@ export class NoisyNeighborSimulation {
 
   private arrive(tenant: Tenant): void {
     const request: Request = { tenant, arrivedAt: this.now };
+    if (tenant === NOISY && this.params.noisyLimitPerSecond !== undefined) {
+      if (this.limitCredit < 1 - 1e-9) {
+        this.bucket().tenants[tenant].rejected += 1;
+        return;
+      }
+      this.limitCredit -= 1;
+    }
     const { admission } = this.set.admit(tenant, request);
     if (admission === "running") this.start(request);
     if (admission === "rejected") this.bucket().tenants[tenant].rejected += 1;

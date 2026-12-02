@@ -25,6 +25,10 @@ export const noisyNeighborPattern: Pattern = {
     import("@/entities/pattern/catalog/noisy-neighbor/NoisyNeighborDemo").then(
       (m) => m.NoisyNeighborDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/noisy-neighbor/NoisyNeighborStory").then(
+      (m) => m.NoisyNeighborStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/noisy-neighbor/NoisyNeighborThumbnail").then(
       (m) => m.NoisyNeighborThumbnail,

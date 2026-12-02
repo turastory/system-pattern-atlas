@@ -45,6 +45,12 @@ export const COPY = {
     noisyTitle: "tenant-a",
     noisyRate: "급증 후 요청",
     noisyRateTip: "2초에 tenant-a가 이 속도로 보내기 시작합니다. 다른 테넌트는 초당 3건입니다.",
+    story: {
+      at: (seconds: string) => `${seconds}초`,
+      neighborWait: "이웃 최대 대기",
+      neighbor429: "이웃 429",
+      noisy429: "tenant-a 429",
+    },
     related: "관련 항목",
     links: {
       bulkhead: "벌크헤드",
@@ -94,6 +100,12 @@ export const COPY = {
     noisyRate: "Rate after the surge",
     noisyRateTip:
       "At 2 s tenant-a starts sending at this rate. The other tenants send 3 per second.",
+    story: {
+      at: (seconds: string) => `${seconds} s`,
+      neighborWait: "Neighbors' max wait",
+      neighbor429: "Neighbors' 429s",
+      noisy429: "tenant-a 429s",
+    },
     related: "Related",
     links: {
       bulkhead: "Bulkhead",
