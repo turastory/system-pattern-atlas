@@ -64,6 +64,12 @@ export const COPY = {
     shedSpec: "queue > 10: 503",
     shedTip:
       "서버가 대기열 10건을 넘는 요청에 바로 503을 돌려줍니다. 이 시뮬레이션에서 남은 세 대가 쓰러지지 않고 넘친 요청만 실패합니다.",
+    story: {
+      steady: "정상",
+      at: (seconds: string) => `${seconds}초`,
+      crashes: (count: number) => `크래시 ${count}`,
+      queue: "대기열",
+    },
     related: "관련 항목",
     links: {
       "load-shedding": "부하 차단",
@@ -135,6 +141,12 @@ export const COPY = {
     shedSpec: "queue > 10: 503",
     shedTip:
       "Each server answers 503 at once past 10 queued requests. In this simulation the three servers left stay up and only the excess fails.",
+    story: {
+      steady: "steady",
+      at: (seconds: string) => `${seconds} s`,
+      crashes: (count: number) => `crashes ${count}`,
+      queue: "queue",
+    },
     related: "Related",
     links: {
       "load-shedding": "Load shedding",

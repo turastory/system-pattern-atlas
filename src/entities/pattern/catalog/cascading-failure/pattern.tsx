@@ -26,6 +26,10 @@ export const cascadingFailurePattern: Pattern = {
     import("@/entities/pattern/catalog/cascading-failure/CascadingFailureDemo").then(
       (m) => m.CascadingFailureDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/cascading-failure/CascadingFailureStory").then(
+      (m) => m.CascadingFailureStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/cascading-failure/CascadingFailureThumbnail").then(
       (m) => m.CascadingFailureThumbnail,
