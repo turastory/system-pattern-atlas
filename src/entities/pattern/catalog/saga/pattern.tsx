@@ -25,6 +25,7 @@ export const sagaPattern: Pattern = {
   tags: ["AWS Step Functions", "Temporal", "Camunda", "Eventuate Tram", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/saga/guide").then((m) => m.guide),
   loadPreview: () => import("@/entities/pattern/catalog/saga/SagaDemo").then((m) => m.SagaDemo),
+  loadStory: () => import("@/entities/pattern/catalog/saga/SagaStory").then((m) => m.SagaStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/saga/SagaThumbnail").then((m) => m.SagaThumbnail),
   sources: [
