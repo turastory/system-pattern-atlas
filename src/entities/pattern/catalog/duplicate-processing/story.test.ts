@@ -3,9 +3,10 @@ import { describe, expect, it } from "vitest";
 import { sceneEnd } from "@/entities/pattern/catalog/duplicate-processing/DuplicateProcessingScene";
 import { runScenario, stateAt } from "@/entities/pattern/catalog/duplicate-processing/simulation";
 import { STORY } from "@/entities/pattern/catalog/duplicate-processing/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const run = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return runScenario(chapter.scene);
 };
@@ -42,9 +43,15 @@ describe("duplicate processing story", () => {
     expect(trace.final.counters).toMatchObject({ duplicateCharges: 0, replayed: 2 });
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
