@@ -16,10 +16,6 @@ export const guide: PatternGuide = {
     "읽기 전용 결과가 다른 트랜잭션의 판단과 맞아야 합니다. 스냅샷 격리에서는 읽기만 하는 트랜잭션도 어떤 직렬 순서와도 맞지 않는 상태를 볼 수 있습니다. PostgreSQL에서는 SERIALIZABLE READ ONLY DEFERRABLE로 읽습니다.",
   ],
   tradeoffs: [
-    "스냅샷은 BEGIN이 아니라 첫 문장에서 잡힙니다. PostgreSQL은 BEGIN 뒤 첫 문장에서, InnoDB는 첫 일반 읽기에서 스냅샷을 만듭니다. 실행 결과 두 DB 모두 BEGIN과 첫 읽기 사이에 커밋된 값(11)을 읽었고, 첫 읽기 뒤에 커밋된 값(12)은 끝까지 보지 않았습니다. InnoDB에서 시작 시점에 고정하려면 START TRANSACTION WITH CONSISTENT SNAPSHOT을 씁니다.",
-    "PostgreSQL에서는 같은 행을 먼저 고친 쪽이 이깁니다. 늦게 고친 쪽은 먼저 고친 트랜잭션이 끝날 때까지 기다리고, 그쪽이 커밋하면 40001 could not serialize access due to concurrent update로 되돌려집니다. 실행 결과 먼저 고친 쪽이 롤백하자 기다리던 쓰기가 진행됐고, 이미 커밋된 뒤 고치려 하자 기다림 없이 바로 실패했습니다. 값을 계산하지 않는 UPDATE ... SET v = v + 1도 40001로 거부됐으므로, 이 수준의 쓰기 트랜잭션에는 모두 재시도 코드가 필요합니다. READ COMMITTED에서는 같은 갱신을 두 DB 모두 최신 값에 더해 12가 됐습니다.",
-    "InnoDB REPEATABLE READ는 스냅샷 격리가 아닙니다. 실행 결과 같은 행을 읽고 고친 두 트랜잭션이 모두 커밋해 갱신 하나가 사라졌습니다. v = v + 1로 고친 쪽은 10을 읽었지만 쓰기 뒤에는 12를 봐, 같은 트랜잭션 안에서도 스냅샷과 최신 행이 섞입니다.",
-    "읽기만 하는 트랜잭션도 이상한 결과를 봅니다. Fekete 등의 예시를 실행한 결과, 두 DB의 REPEATABLE READ에서 리포트는 예금 20만 반영된 x=0, y=20을 출력했는데 출금은 잔액 부족 수수료 1을 물어 x=-11로 끝났습니다. PostgreSQL SERIALIZABLE은 출금 트랜잭션의 쓰기를 40001 read/write dependencies로 거부했습니다. InnoDB SERIALIZABLE은 리포트의 읽기를 교착 상태(ERROR 1213)로 되돌렸습니다.",
     "오래 열린 스냅샷은 지워야 할 행 버전을 붙잡습니다. PostgreSQL에서 열린 트랜잭션은 그 트랜잭션만 볼 수 있는 dead tuple을 VACUUM이 지우지 못하게 해 테이블이 커질 수 있습니다. idle_in_transaction_session_timeout과 PostgreSQL 17의 transaction_timeout으로 끝냅니다. 오래 도는 쓰기 트랜잭션은 그사이 다른 트랜잭션이 고친 행을 만날 가능성이 커 되돌려지기 쉽습니다.",
   ],
   cases: [

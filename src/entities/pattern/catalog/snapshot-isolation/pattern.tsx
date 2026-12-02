@@ -28,6 +28,10 @@ export const snapshotIsolationPattern: Pattern = {
     import("@/entities/pattern/catalog/snapshot-isolation/SnapshotIsolationDemo").then(
       (m) => m.SnapshotIsolationDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/snapshot-isolation/SnapshotIsolationStory").then(
+      (m) => m.SnapshotIsolationStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/snapshot-isolation/SnapshotIsolationThumbnail").then(
       (m) => m.SnapshotIsolationThumbnail,
