@@ -1,14 +1,14 @@
 {
   "whenToUse": [
-    "Load spikes at a specific moment and drains soon after. The trigger is clear: the top of the hour, right after a deploy, right after recovery from an outage. Average load is within capacity, yet rejections and timeouts appear only at that moment.",
-    "Many hosts or teams share the same schedule. The Google SRE book notes that many people schedule daily cron jobs at midnight. One job can spawn a MapReduce with thousands of workers, so when several teams in the same datacenter do this, usage spikes.",
-    "After an outage, client schedules line up with each other. In the Google CRE post's example, an app that syncs every 15 minutes and retries 60 seconds after an error puts 2/15ths of its users on the same sync schedule after a one-minute backend outage. The longer the outage, the more users lock together.",
-    "Processes waiting on the same resource all wake up at once. By default, Linux epoll delivers an event to every epoll instance attached to the same file descriptor. The nginx docs say that with accept_mutex off, all worker processes are notified about new connections, and when new connections are few, some workers just waste system resources."
+    "When load spikes at a specific moment and drains soon after. The trigger is clear: the top of the hour, right after a deploy, right after recovery from an outage. Average load is within capacity, yet rejections and timeouts appear only at that moment.",
+    "When many hosts or teams share the same schedule. The Google SRE book notes that many people schedule daily cron jobs at midnight. One job can spawn a MapReduce with thousands of workers, so when several teams in the same datacenter do this, usage spikes.",
+    "When client schedules line up with each other after an outage. In the Google CRE post's example, an app that syncs every 15 minutes and retries 60 seconds after an error puts 2/15ths of its users on the same sync schedule after a one-minute backend outage. The longer the outage, the more users lock together.",
+    "When processes waiting on the same resource all wake up at once. By default, Linux epoll delivers an event to every epoll instance attached to the same file descriptor. The nginx docs say that with accept_mutex off, all worker processes are notified about new connections, and when new connections are few, some workers just waste system resources."
   ],
   "whenNotToUse": [
-    "If retries multiply the request count, it's a retry storm. A thundering herd is the same number of requests arriving at one moment. When failed requests come back and the total grows several times over, cap the retry ratio with a retry budget first.",
-    "If the trigger is one hot cache key expiring, it's a cache stampede. Many requests recompute the expired key together, and it has its own defenses such as locking or serving the stale value. Facebook's memcache paper calls heavy reads on a key that writes keep invalidating a thundering herd.",
-    "If even load spread evenly exceeds capacity, it's plain overload. Spreading requests over time lowers only the peak. If the per-second rate after spreading still exceeds capacity, add capacity or shed load."
+    "A retry storm, where retries multiply the request count. A thundering herd is the same number of requests arriving at one moment. When failed requests come back and the total grows several times over, cap the retry ratio with a retry budget first.",
+    "A cache stampede, triggered by one hot cache key expiring. Many requests recompute the expired key together, and it has its own defenses such as locking or serving the stale value. Facebook's memcache paper calls heavy reads on a key that writes keep invalidating a thundering herd.",
+    "Plain overload, where even load spread evenly exceeds capacity. Spreading requests over time lowers only the peak. If the per-second rate after spreading still exceeds capacity, add capacity or shed load."
   ],
   "cases": [
     {

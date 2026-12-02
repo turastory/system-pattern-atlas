@@ -24,6 +24,10 @@ export const thunderingHerdPattern: Pattern = {
     import("@/entities/pattern/catalog/thundering-herd/ThunderingHerdDemo").then(
       (m) => m.ThunderingHerdDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/thundering-herd/ThunderingHerdStory").then(
+      (m) => m.ThunderingHerdStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/thundering-herd/ThunderingHerdThumbnail").then(
       (m) => m.ThunderingHerdThumbnail,

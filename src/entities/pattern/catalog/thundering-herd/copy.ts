@@ -42,6 +42,13 @@ export const COPY = {
     capacityLabel: "서비스 처리량",
     queueLabel: "대기열 한도",
     perSecond: (count: number) => `${count}/s`,
+    story: {
+      waiting: "정각 대기",
+      calling: "호출 중",
+      served: (count: number) => `성공 ${count}`,
+      rejected: (count: number) => `503 ${count}`,
+      sameDelay: (count: number, hosts: number) => `지난 정각과 같은 지연 ${count}/${hosts}`,
+    },
     related: "관련 항목",
     links: {
       jitter: "지터",
@@ -89,6 +96,13 @@ export const COPY = {
     capacityLabel: "Service capacity",
     queueLabel: "Queue limit",
     perSecond: (count: number) => `${count}/s`,
+    story: {
+      waiting: "before the hour",
+      calling: "calling",
+      served: (count: number) => `ok ${count}`,
+      rejected: (count: number) => `503 ${count}`,
+      sameDelay: (count: number, hosts: number) => `same delay as last hour ${count}/${hosts}`,
+    },
     related: "Related",
     links: {
       jitter: "Jitter",
