@@ -135,5 +135,5 @@ a pattern's Korean summary, description or guide, update its English text as wel
 ## Deployment
 
 Merged changes deploy automatically: [`deploy-cloudflare.yml`](.github/workflows/deploy-cloudflare.yml)
-publishes `main` to <https://system-pattern-atlas.pages.dev/>, so a pull request needs no deploy
+publishes `main` to <https://atlas.turastory.com/>, so a pull request needs no deploy
 step. To check a production build locally, run `mise run preview`.
