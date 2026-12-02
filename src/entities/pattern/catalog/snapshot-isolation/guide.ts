@@ -6,14 +6,14 @@ export const guide: PatternGuide = {
   origin:
     "Berenson 등이 1995년 「A Critique of ANSI SQL Isolation Levels」에서 정의했습니다. 트랜잭션은 시작 시점(Start-Timestamp)에 커밋된 데이터의 스냅샷을 읽고, 자기 실행 구간에 커밋된 다른 트랜잭션과 같은 데이터를 썼다면 커밋하지 못합니다. 논문은 이 규칙을 first-committer-wins라고 불렀습니다. Fekete, O'Neil, O'Neil은 2004년 Oracle이 이를 SERIALIZABLE이라는 이름으로 구현하며 커밋 때가 아니라 갱신 때 검사한다고 설명하고, 이 변형을 first-updater-wins라고 불렀습니다. 같은 글은 읽기만 하는 트랜잭션도 직렬화되지 않는 결과를 볼 수 있음을 보였습니다. Cahill, Röhm, Fekete는 2008년 이 위에 위험한 읽기/쓰기 의존을 찾는 SSI를 더했고, PostgreSQL 9.1이 이를 SERIALIZABLE로 처음 제품에 넣었습니다(Ports, Grittner 2012).",
   whenToUse: [
-    "여러 쿼리로 읽는 값이 서로 맞아야 합니다. 합계와 상세를 따로 읽는 리포트, 백업, 내보내기가 그렇습니다. 스냅샷 하나에서 읽으면 중간에 커밋된 이체가 한쪽 쿼리에만 보이는 읽기 스큐가 없습니다.",
-    "읽고 같은 행을 고치는 트랜잭션에서 갱신 손실을 막아야 합니다. PostgreSQL REPEATABLE READ에서는 늦게 고친 쪽이 40001로 되돌려지므로, 재시도하면 새 스냅샷에서 다시 계산합니다.",
-    "긴 읽기가 쓰기를 막거나 쓰기를 기다리면 안 됩니다. 스냅샷 읽기는 잠금을 잡지 않아, 읽기와 쓰기가 서로 기다리지 않습니다.",
+    "여러 쿼리로 읽는 값이 서로 맞아야 할 때. 합계와 상세를 따로 읽는 리포트, 백업, 내보내기가 그렇습니다. 스냅샷 하나에서 읽으면 중간에 커밋된 이체가 한쪽 쿼리에만 보이는 읽기 스큐가 없습니다.",
+    "읽고 같은 행을 고치는 트랜잭션에서 갱신 손실을 막아야 할 때. PostgreSQL REPEATABLE READ에서는 늦게 고친 쪽이 40001로 되돌려지므로, 재시도하면 새 스냅샷에서 다시 계산합니다.",
+    "긴 읽기가 쓰기를 막거나 쓰기를 기다리면 안 될 때. 스냅샷 읽기는 잠금을 잡지 않아, 읽기와 쓰기가 서로 기다리지 않습니다.",
   ],
   whenNotToUse: [
-    "판단의 근거가 된 행과 고치는 행이 다릅니다. 이것은 쓰기 스큐이며 스냅샷 격리는 다른 행 쓰기를 충돌로 보지 않습니다. PostgreSQL SERIALIZABLE이나 근거 행의 FOR UPDATE를 씁니다.",
-    "InnoDB REPEATABLE READ에 쓰기 충돌 검사를 기대합니다. InnoDB의 UPDATE와 잠금 읽기는 최신 커밋 행에 작동하고, 동시 갱신을 쓰기 충돌 오류로 거부하지 않습니다. 읽고 고치는 코드는 SELECT ... FOR UPDATE로 먼저 잠급니다.",
-    "읽기 전용 결과가 다른 트랜잭션의 판단과 맞아야 합니다. 스냅샷 격리에서는 읽기만 하는 트랜잭션도 어떤 직렬 순서와도 맞지 않는 상태를 볼 수 있습니다. PostgreSQL에서는 SERIALIZABLE READ ONLY DEFERRABLE로 읽습니다.",
+    "판단의 근거가 된 행과 고치는 행이 다를 때. 이것은 쓰기 스큐이며 스냅샷 격리는 다른 행 쓰기를 충돌로 보지 않습니다. PostgreSQL SERIALIZABLE이나 근거 행의 FOR UPDATE를 씁니다.",
+    "InnoDB REPEATABLE READ에 쓰기 충돌 검사를 기대할 때. InnoDB의 UPDATE와 잠금 읽기는 최신 커밋 행에 작동하고, 동시 갱신을 쓰기 충돌 오류로 거부하지 않습니다. 읽고 고치는 코드는 SELECT ... FOR UPDATE로 먼저 잠급니다.",
+    "읽기 전용 결과가 다른 트랜잭션의 판단과 맞아야 할 때. 스냅샷 격리에서는 읽기만 하는 트랜잭션도 어떤 직렬 순서와도 맞지 않는 상태를 볼 수 있습니다. PostgreSQL에서는 SERIALIZABLE READ ONLY DEFERRABLE로 읽습니다.",
   ],
   cases: [
     {

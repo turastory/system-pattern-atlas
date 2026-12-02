@@ -1,14 +1,14 @@
 {
   "origin": "Berenson et al. defined it in \"A Critique of ANSI SQL Isolation Levels\" (1995). A transaction reads a snapshot of the data committed as of its Start-Timestamp, and it can't commit if another transaction that committed during its execution interval wrote data it also wrote. The paper called this rule First-committer-wins. In 2004 Fekete, O'Neil and O'Neil described Oracle's implementation, offered as SERIALIZABLE, which checks at update time rather than at commit, and called this variant First Updater Wins. The same note showed that even a read-only transaction can see a result no serial execution could produce. In 2008 Cahill, Röhm and Fekete added Serializable Snapshot Isolation (SSI), which detects dangerous read/write dependencies on top of it, and PostgreSQL 9.1 was the first production release to ship it, as SERIALIZABLE (Ports and Grittner 2012).",
   "whenToUse": [
-    "Values read by several queries must agree with each other. Reports that read totals and details separately, backups and exports are examples. Reading from one snapshot rules out read skew, where a transfer committed in between shows up in only one query.",
-    "A transaction reads a row and updates it, and lost updates must not happen. At PostgreSQL REPEATABLE READ the later updater is rolled back with 40001, so a retry recomputes on a new snapshot.",
-    "Long reads must not block writes or wait for them. Snapshot reads take no locks, so readers and writers don't wait for each other."
+    "When values read by several queries must agree with each other. Reports that read totals and details separately, backups and exports are examples. Reading from one snapshot rules out read skew, where a transfer committed in between shows up in only one query.",
+    "When a transaction reads a row and updates it, and lost updates must not happen. At PostgreSQL REPEATABLE READ the later updater is rolled back with 40001, so a retry recomputes on a new snapshot.",
+    "When long reads must not block writes or wait for them. Snapshot reads take no locks, so readers and writers don't wait for each other."
   ],
   "whenNotToUse": [
-    "The rows the decision is based on differ from the rows being written. That is write skew, and snapshot isolation doesn't treat writes to different rows as a conflict. Use PostgreSQL SERIALIZABLE or FOR UPDATE on the rows the decision depends on.",
-    "You expect a write conflict check from InnoDB REPEATABLE READ. InnoDB's UPDATE and locking reads act on the latest committed rows and never reject a concurrent update as a write conflict. Lock first with SELECT ... FOR UPDATE in code that reads and then writes.",
-    "A read-only result must agree with other transactions' decisions. Under snapshot isolation even a read-only transaction can see a state that matches no serial order. In PostgreSQL, read with SERIALIZABLE READ ONLY DEFERRABLE."
+    "When the rows the decision is based on differ from the rows being written. That is write skew, and snapshot isolation doesn't treat writes to different rows as a conflict. Use PostgreSQL SERIALIZABLE or FOR UPDATE on the rows the decision depends on.",
+    "When you expect a write conflict check from InnoDB REPEATABLE READ. InnoDB's UPDATE and locking reads act on the latest committed rows and never reject a concurrent update as a write conflict. Lock first with SELECT ... FOR UPDATE in code that reads and then writes.",
+    "When a read-only result must agree with other transactions' decisions. Under snapshot isolation even a read-only transaction can see a state that matches no serial order. In PostgreSQL, read with SERIALIZABLE READ ONLY DEFERRABLE."
   ],
   "cases": [
     {
