@@ -5,9 +5,10 @@ import { useLocale } from "@/shared/i18n/locale";
 
 /** The entry as chapters, each looping one fixed run of the model. */
 export function WriteSkewStory() {
-  const chapters = STORY[useLocale()].map((chapter) => ({
+  const story = STORY[useLocale()];
+  const chapters = story.chapters.map((chapter) => ({
     ...chapter,
     scene: <WriteSkewScene params={chapter.scene} />,
   }));
-  return <StoryChapters chapters={chapters} />;
+  return <StoryChapters chapters={chapters} keywords={story.keywords} />;
 }

@@ -1,14 +1,14 @@
 {
   "origin": "Berenson et al. named it A5B Write Skew in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 and T2 both read x and y, T2 writes x and commits, then T1 writes y, and a constraint between x and y may break. The same paper showed that Snapshot Isolation allows it. The Hermitage test suite splits it into G2-item (disjoint read) and G2 (predicate read). The on-call doctors example comes from Martin Kleppmann's Designing Data-Intensive Applications.",
   "whenToUse": [
-    "You check a condition across several rows, then update or insert a different row. For example, a doctor goes off call if two or more are on call, a booking goes in if none overlaps, or money leaves one account if the combined balance is enough.",
-    "Application code runs the check at the default isolation level. The defaults are READ COMMITTED for PostgreSQL and REPEATABLE READ for MySQL InnoDB. Neither stops it there for a plain SELECT.",
-    "Two requests can pass the same check at almost the same moment. A double click, a retry or several server instances can cause it."
+    "When you check a condition across several rows, then update or insert a different row. For example, a doctor goes off call if two or more are on call, a booking goes in if none overlaps, or money leaves one account if the combined balance is enough.",
+    "When application code runs the check at the default isolation level. The defaults are READ COMMITTED for PostgreSQL and REPEATABLE READ for MySQL InnoDB. Neither stops it there for a plain SELECT.",
+    "When two requests can pass the same check at almost the same moment. A double click, a retry or several server instances can cause it."
   ],
   "whenNotToUse": [
-    "Both transactions update the same row: a lost update. PostgreSQL REPEATABLE READ stops it with a serialization error.",
-    "The rule fits a single-row constraint. The database enforces UNIQUE and CHECK constraints at every isolation level.",
-    "The transaction only reads. Seeing values that don't fit together is read skew; it becomes write skew when that decision leads to a write."
+    "When both transactions update the same row. That is a lost update. PostgreSQL REPEATABLE READ stops it with a serialization error.",
+    "When the rule fits a single-row constraint. The database enforces UNIQUE and CHECK constraints at every isolation level.",
+    "When the transaction only reads. Seeing values that don't fit together is read skew; it becomes write skew when that decision leads to a write."
   ],
   "cases": [
     {

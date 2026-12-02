@@ -6,14 +6,14 @@ export const guide: PatternGuide = {
   origin:
     "Berenson 등이 1995년 논문 「A Critique of ANSI SQL Isolation Levels」에서 A5B Write Skew라고 이름 붙였습니다. T1과 T2가 모두 x와 y를 읽고, T2가 x를 써서 커밋한 뒤 T1이 y를 쓰면 x와 y 사이의 제약이 깨질 수 있습니다. 같은 논문은 스냅샷 격리가 이를 허용한다고 보였습니다. Hermitage 테스트 모음은 키로 읽는 G2-item과 조건으로 읽는 G2로 나눕니다. 당직 의사 예시는 Martin Kleppmann의 『Designing Data-Intensive Applications』에서 왔습니다.",
   whenToUse: [
-    "여러 행으로 조건을 확인하고 다른 행을 고치거나 넣습니다. 당직 의사가 2명 이상이면 한 명이 빠지거나, 겹치는 예약이 없으면 넣거나, 잔액 합계가 충분하면 한 계좌에서 빼는 경우입니다.",
-    "애플리케이션이 기본 격리 수준에서 이 확인을 합니다. 기본값은 PostgreSQL이 READ COMMITTED, MySQL InnoDB가 REPEATABLE READ입니다. 두 DB 모두 이 수준의 일반 SELECT로는 막지 못합니다.",
-    "두 요청이 같은 확인을 거의 동시에 통과할 수 있습니다. 버튼 두 번 누르기, 재시도, 여러 서버 인스턴스가 원인입니다.",
+    "여러 행으로 조건을 확인하고 다른 행을 고치거나 넣을 때. 당직 의사가 2명 이상이면 한 명이 빠지거나, 겹치는 예약이 없으면 넣거나, 잔액 합계가 충분하면 한 계좌에서 빼는 경우입니다.",
+    "애플리케이션이 기본 격리 수준에서 이 확인을 할 때. 기본값은 PostgreSQL이 READ COMMITTED, MySQL InnoDB가 REPEATABLE READ입니다. 두 DB 모두 이 수준의 일반 SELECT로는 막지 못합니다.",
+    "두 요청이 같은 확인을 거의 동시에 통과할 수 있을 때. 버튼 두 번 누르기, 재시도, 여러 서버 인스턴스가 원인입니다.",
   ],
   whenNotToUse: [
-    "같은 행을 고치는 갱신 손실입니다. PostgreSQL REPEATABLE READ가 직렬화 오류로 막습니다.",
-    "조건을 행 하나의 제약으로 쓸 수 있습니다. UNIQUE나 CHECK 제약은 격리 수준과 관계없이 DB가 지킵니다.",
-    "읽기만 하는 트랜잭션입니다. 맞지 않는 값을 보는 것은 읽기 스큐이고, 그 판단으로 쓸 때 쓰기 스큐가 됩니다.",
+    "같은 행을 고치는 갱신 손실일 때. PostgreSQL REPEATABLE READ가 직렬화 오류로 막습니다.",
+    "조건을 행 하나의 제약으로 쓸 수 있을 때. UNIQUE나 CHECK 제약은 격리 수준과 관계없이 DB가 지킵니다.",
+    "읽기만 하는 트랜잭션일 때. 맞지 않는 값을 보는 것은 읽기 스큐이고, 그 판단으로 쓸 때 쓰기 스큐가 됩니다.",
   ],
   cases: [
     {

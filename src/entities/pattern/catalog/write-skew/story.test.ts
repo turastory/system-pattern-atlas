@@ -3,17 +3,18 @@ import { describe, expect, it } from "vitest";
 import { findRun, outcomeOf } from "@/entities/pattern/catalog/write-skew/simulation";
 import { liveOutcome, storeAt } from "@/entities/pattern/catalog/write-skew/stage";
 import { STORY } from "@/entities/pattern/catalog/write-skew/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 import { VERIFIED } from "@/entities/pattern/catalog/write-skew/verifiedRuns";
 
 const runOf = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return findRun(VERIFIED, chapter.scene);
 };
 
 describe("write skew story", () => {
   it("ends each recorded run the way its chapter says", () => {
-    expect(STORY.ko.map((_, index) => outcomeOf(runOf(index)))).toEqual([
+    expect(STORY.ko.chapters.map((_, index) => outcomeOf(runOf(index)))).toEqual([
       "anomaly",
       "anomaly",
       "waited",
@@ -48,9 +49,15 @@ describe("write skew story", () => {
     expect(runOf(6).steps[4]?.result).toBe("ok-after-wait");
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
