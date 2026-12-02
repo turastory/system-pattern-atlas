@@ -96,20 +96,6 @@ export function hopTones(packets: readonly MovingPacket[]): Partial<Record<Hop, 
 }
 
 /**
- * How each wire's last request ended by `now`, once it has landed: a rollback, a version
- * conflict or a resent copy keeps its tone on the step badge.
- */
-export function landedTones(trace: Trace, now: number): Partial<Record<Hop, Tone>> {
-  const tones: Partial<Record<Hop, Tone>> = {};
-  for (const event of trace.events) {
-    if (event.at > now) break;
-    const hop = hopOf(event);
-    if (hop) tones[hop] = eventTone(event);
-  }
-  return tones;
-}
-
-/**
  * Steps a crashed writer never sends: its hops in this run that carry no event. Empty until a
  * writer is down.
  */
@@ -122,8 +108,3 @@ export function missedHops(trace: Trace, state: StageState, steps: readonly Hop[
 
 /** True while the two stores hold different prices. */
 export const disagree = (state: StageState) => state.db.price !== state.index.price;
-
-/** Topic records as cells, one per offset. */
-export function topicCells(state: StageState): Tone[] {
-  return state.topic.map(() => "on");
-}

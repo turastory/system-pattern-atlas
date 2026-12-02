@@ -13,10 +13,6 @@ export const TRIGGER_MS = 2000;
 /** A connection held longer than this is drawn red: healthy queries take 20 to 200 ms. */
 export const LONG_HOLD_MS = 1000;
 
-/** PostgreSQL's defaults for the server-side ceiling (drawn, not modelled). */
-export const PG_MAX_CONNECTIONS = 100;
-export const PG_SUPERUSER_RESERVED = 3;
-
 /** The letter inside a connection cell naming the endpoint that holds it. */
 export const TAG = { orders: "O", reports: "R" } as const;
 
@@ -82,29 +78,6 @@ export function inUse(sim: ConnectionPoolSimulation, pool: "main" | "reports"): 
 /** Requests waiting on `pool`. */
 export function waitingOn(sim: ConnectionPoolSimulation, pool: "main" | "reports"): number {
   return sim.waiters().filter((wait) => wait.pool === pool).length;
-}
-
-/**
- * Positions (0 to 1) of the dots moving along a lane: one per `perDot` requests per second, at
- * most `maxDots`, all at the same speed so a busier lane looks denser.
- */
-export function laneDots(rate: number, now: number, perDot = 25, maxDots = 5): number[] {
-  const dots = rate <= 0 ? 0 : Math.min(maxDots, Math.ceil(rate / perDot));
-  return Array.from({ length: dots }, (_, dot) => (now / 900 + dot / dots) % 1);
-}
-
-/** How each numbered step looks now: lit while that part of the failure is happening. */
-export function stepTones(sim: ConnectionPoolSimulation, isLeak: boolean): readonly Tone[] {
-  const recent = recentTotals(sim, 1000);
-  const triggered = sim.triggeredAt !== null;
-  const ordersWaiting = sim.waiters().some((wait) => wait.endpoint === "orders");
-  const full = inUse(sim, "main") >= sim.params.maximumPoolSize;
-  return [
-    triggered ? (isLeak ? "fail" : sim.params.statementTimeout > 0 ? "block" : "fail") : "idle",
-    full && waitingOn(sim, "main") > 0 ? "block" : "idle",
-    ordersWaiting ? "block" : "idle",
-    recent.ordersFailed > 0 ? "fail" : "idle",
-  ];
 }
 
 export type StagePhase = "steady" | "waiting" | "timing-out" | "held";

@@ -15,19 +15,12 @@ import type { Tone } from "@/shared/sim/palette";
 
 /** The wires: the app's commit, the connector's read, its produce, the consumer's apply. */
 export type Hop = "commit" | "read" | "produce" | "consume";
-export const HOPS: readonly Hop[] = ["commit", "read", "produce", "consume"];
-
-/** Step numbers in the order of events; 4 is Kafka Connect recording the offset. */
-export const STEP_NUMBER: Record<Hop, number> = { commit: 1, read: 2, produce: 3, consume: 5 };
-export const FLUSH_STEP = 4;
 
 /** Drawing times for a packet on each wire, ending when the model records the step. */
 const COMMIT_TRAVEL_MS = 250;
 const READ_TRAVEL_MS = 100;
 const PRODUCE_TRAVEL_MS = 80;
 const CONSUME_TRAVEL_MS = 100;
-/** How long the offset-flush badge stays lit after Kafka Connect records an offset. */
-const FLUSH_LIT_MS = 300;
 
 /** Binlog cells: one per scheduled commit. */
 export const BINLOG_SLOTS = COMMITS.length;
@@ -147,11 +140,6 @@ export function hopTones(packets: readonly MovingPacket[]): Partial<Record<Hop, 
     if (current === undefined || current === "on") tones[packet.hop] = packet.tone;
   }
   return tones;
-}
-
-/** True for a short while after Kafka Connect records an offset. */
-export function flushLit(timeline: Timeline, now: number): boolean {
-  return timeline.flushes.some((at) => now >= at && now < at + FLUSH_LIT_MS);
 }
 
 /** Binlog slot of a position, or the boundary after it for markers. */

@@ -15,7 +15,7 @@ import {
   type SimulationParams,
   type Structure,
 } from "@/entities/pattern/catalog/b-tree-index/simulation";
-import { measured, VERIFIED } from "@/entities/pattern/catalog/b-tree-index/verifiedRuns";
+import { measured } from "@/entities/pattern/catalog/b-tree-index/verifiedRuns";
 import { BPlusTree } from "@/snippets/b-tree-index/bTree";
 
 /** Helpers shared by the detail simulation and the card thumbnail. */
@@ -25,7 +25,6 @@ import { BPlusTree } from "@/snippets/b-tree-index/bTree";
 export type Operation = "select" | "insert";
 
 export const DATABASES: readonly Database[] = ["postgresql", "mysql"];
-export const OPERATIONS: readonly Operation[] = ["select", "insert"];
 export const STAGE_QUERIES: readonly Query[] = [
   "customer",
   "customer-range",
@@ -174,9 +173,6 @@ export const pageKey = (structure: Structure, pageId: number) => `${structure}:$
 export const cellKey = (structure: Structure, pageId: number, key: string) =>
   `${structure}:${pageId}:${key}`;
 
-/** The customer of an order id, as `ordersOf` assigns it. */
-export const customerOf = (params: SimulationParams, id: number) => (id % params.customers) + 1;
-
 /** The id an index or primary key entry points to: the last column of its key text. */
 export const entryId = (key: string) => Number(key.split(":").at(-1));
 
@@ -315,14 +311,6 @@ export function thumbAt(timeMs: number): { readonly sel: SelectRun; readonly cur
   return { sel, cursor: Math.min(sel.steps.length, Math.floor(local / THUMB.readMs) + 1) };
 }
 
-/* ---------- Recorded runs ---------- */
-
-/** The recorded run's version string, e.g. "PostgreSQL 17.12". */
-export function engineName(db: Database): string {
-  const version = VERIFIED.versions[db].image.split(":")[1] ?? "";
-  return `${db === "postgresql" ? "PostgreSQL" : "MySQL"} ${version}`;
-}
-
 const num = (text: string, pattern: RegExp) => Number(pattern.exec(text)?.[1] ?? Number.NaN);
 
 /** The recorded step for each stage query (the recorded table has 100 orders per customer). */
@@ -386,23 +374,4 @@ export function observedLeaves(db: Database): ObservedLeaves[] {
     const leaves = rows.find((row) => row.stat_name === "n_leaf_pages")?.stat_value;
     return { key: order, leaves: Number(leaves), density: null };
   });
-}
-
-/** Rows in the recorded tables, from their setup and insert statements. */
-export function recordedRows(): { readonly reads: number; readonly inserts: number } {
-  const reads = Number(measured("postgresql", "reads", "setup").split(" ")[0]);
-  const statement =
-    VERIFIED.runs
-      .find((run) => run.db === "postgresql" && run.scenario === "writes")
-      ?.steps.find((step) => step.key === "key-order-k_seq")?.statement ?? "";
-  return { reads, inserts: num(statement, /generate_series\(1, (\d+)\)/) };
-}
-
-/** Orders per customer in the recorded table: rows over the 10,000 customers of its setup. */
-export function recordedPerCustomer(): number {
-  const setup =
-    VERIFIED.runs
-      .find((run) => run.db === "postgresql" && run.scenario === "reads")
-      ?.steps.find((step) => step.key === "setup")?.statement ?? "";
-  return recordedRows().reads / num(setup, /n % (\d+) \+ 1/);
 }

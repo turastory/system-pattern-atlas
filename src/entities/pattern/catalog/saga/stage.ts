@@ -1,7 +1,6 @@
 import {
   INITIAL_STOCK,
   SERVICES,
-  stateAt,
   type Actor,
   type EventKind,
   type OrderStatus,
@@ -225,9 +224,4 @@ export function readerView(trace: Trace, now: number): StageState | null {
   return now >= (trace.events.find((event) => event.kind === "read")?.at ?? Infinity)
     ? trace.read
     : null;
-}
-
-/** The saga's status at `now`. */
-export function sagaStatusAt(trace: Trace, now: number) {
-  return stateAt(trace, now).state.saga.status;
 }

@@ -194,17 +194,6 @@ export function loopAt(run: StrategyRun, now: number): LoopView {
   };
 }
 
-/** The tone of a loop step's badge once it has happened. */
-export function loopTone(view: LoopView, step: LoopStep): Tone {
-  if (step === 1) return view.read ? "on" : "idle";
-  if (step === 2) {
-    if (!view.write) return "idle";
-    if (view.write.ok) return "on";
-    return view.write.gaveUp ? "fail" : "block";
-  }
-  return view.backoff ? "block" : "idle";
-}
-
 /* ---------- Statements, as the TypeScript example and the recorded runs send them ---------- */
 
 /** The read of `updateDocument`, with the id the recorded runs use. */
@@ -213,14 +202,6 @@ export const READ_SQL = "SELECT body, version FROM documents WHERE id = 1";
 /** The version-checked write of `updateDocument`, for a writer that read `version`. */
 export function writeSql(version: number): string {
   return `UPDATE documents SET body = $2, version = version + 1 WHERE id = 1 AND version = ${version}`;
-}
-
-/** The same write broken where the stage wraps it. */
-export function writeSqlLines(version: number): string[] {
-  const text = writeSql(version);
-  const set = text.indexOf(" version = version");
-  const where = text.indexOf(" WHERE ");
-  return [text.slice(0, set), text.slice(set + 1, where), text.slice(where + 1)];
 }
 
 /** The strong ETag `etag.go` gives a version, e.g. "v3" with its quotes. */
@@ -275,12 +256,6 @@ export function countsAt(run: StrategyRun, now: number): { retries: number; conf
     retries: past.filter((event) => event.kind === "read" && event.attempt > 1).length,
     conflicts: past.filter((event) => event.kind === "conflict").length,
   };
-}
-
-/** How a finished run reads on an option dot: red if anyone gave up, amber if anyone retried. */
-export function runTone(run: StrategyRun): Tone {
-  if (run.summary.gaveUp > 0) return "fail";
-  return run.summary.conflicts > 0 ? "block" : "on";
 }
 
 /* ---------- Thumbnail ---------- */

@@ -147,37 +147,6 @@ export function shortStatement(step: RecordedStep): string {
     : `SET TRANSACTION ISOLATION LEVEL ${level}`;
 }
 
-/** SQL broken before WHERE, ORDER BY and the locking clause, at most `chars` per line. */
-export function statementLines(text: string, chars: number): string[] {
-  const parts = text.split(/ (?=WHERE |ORDER BY |FOR UPDATE|FOR SHARE)/);
-  const lines: string[] = [];
-  for (const part of parts) {
-    const last = lines.at(-1);
-    if (last !== undefined && last.length + 1 + part.length <= chars)
-      lines[lines.length - 1] = `${last} ${part}`;
-    else lines.push(part);
-  }
-  return lines;
-}
-
-/** The error as the client printed it, wrapped at spaces to `chars` per line. */
-export function errorLines(step: RecordedStep, chars: number): string[] {
-  const text = step.message.split(";")[0] ?? step.message;
-  const full = step.errorCode
-    ? `ERROR ${step.errorCode} (${step.sqlstate}): ${text}`
-    : `ERROR ${step.sqlstate}: ${text}`;
-  const lines: string[] = [];
-  let line = "";
-  for (const word of full.split(" ")) {
-    if (line && line.length + 1 + word.length > chars) {
-      lines.push(line);
-      line = word;
-    } else line = line ? `${line} ${word}` : word;
-  }
-  if (line) lines.push(line);
-  return lines;
-}
-
 /** Badge tone: ink once it ran, amber while it waits or when it failed, grey before or skipped. */
 export function stepTone(view: TimedStepView): Tone {
   switch (view.kind) {

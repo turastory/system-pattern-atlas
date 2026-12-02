@@ -14,24 +14,6 @@ import {
 } from "@/entities/pattern/catalog/gap-lock/simulation";
 import type { Tone } from "@/shared/sim/palette";
 
-/** Helpers shared by the detail simulation and the card thumbnail. */
-
-/* ---------- Steps ---------- */
-
-/** The verb of a step, as the label over its badge shows it. */
-export function stepVerb(step: RecordedStep): string {
-  switch (step.action) {
-    case "begin":
-      return "BEGIN";
-    case "read":
-      return step.statement.endsWith("FOR UPDATE") ? "FOR UPDATE" : "SELECT";
-    case "insert":
-      return "INSERT";
-    default:
-      return "COMMIT";
-  }
-}
-
 /** The values an INSERT writes: id and room. */
 export function insertedRow(step: RecordedStep): { id: number; room: number } | null {
   const match = /VALUES \((\d+), (\d+),/.exec(step.statement);
@@ -56,14 +38,6 @@ export function shortStatement(step: RecordedStep): string {
   return step.statement.startsWith("BEGIN")
     ? `BEGIN ISOLATION LEVEL ${level}`
     : `SET TRANSACTION ISOLATION LEVEL ${level}`;
-}
-
-/** The client's error line: `ERROR 1213 (40001): Deadlock found when trying to get lock`. */
-export function errorLine(step: RecordedStep): string {
-  const text = step.message.split(";")[0] ?? step.message;
-  return step.errorCode
-    ? `ERROR ${step.errorCode} (${step.sqlstate}): ${text}`
-    : `ERROR ${step.sqlstate}: ${text}`;
 }
 
 /** Ink once it ran, amber while it waits for a lock, red for the deadlock victim, grey before. */

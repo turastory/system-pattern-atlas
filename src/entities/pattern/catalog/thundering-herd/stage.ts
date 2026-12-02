@@ -13,8 +13,6 @@ import type { Tone } from "@/shared/sim/palette";
 
 /** Arrivals are counted per second after the calendar time, as the model's peakPerSecond does. */
 export const BIN_MS = 1000;
-/** How long a call takes to cross the stage (drawing only; the model has no network time). */
-export const HOP_MS = 400;
 /** How far back "now" looks for the step badges. */
 const RECENT_MS = 1000;
 
@@ -63,37 +61,6 @@ export function arrivalBins(sim: ThunderingHerdSimulation, axisMs: number): (Tim
   );
 }
 
-/** The fullest second so far and where it is (bin index), or null before any call. */
-export function peakSoFar(
-  bins: readonly (TimeBin | null)[],
-): { count: number; bin: number } | null {
-  let best: { count: number; bin: number } | null = null;
-  bins.forEach((bin, index) => {
-    if (!bin) return;
-    const count = bin.segments.reduce((sum, segment) => sum + segment.value, 0);
-    if (!best || count > best.count) best = { count, bin: index };
-  });
-  return best;
-}
-
-const TICK_STEPS = [1000, 2000, 5000, 10_000] as const;
-/** Even a run that ends in two seconds gets this much axis, so the herd shows as one narrow bar. */
-const MIN_AXIS_MS = 10_000;
-
-/** A time axis from the calendar time that fits the whole run with at most 8 ticks. */
-export interface Axis {
-  readonly maxMs: number;
-  readonly ticks: readonly number[];
-}
-
-export function axisFor(params: SimulationParams, totals: Totals): Axis {
-  const end =
-    Math.max(totals.doneAt - ELAPSE_MS, params.randomizedDelaySec * 1000, MIN_AXIS_MS) + 500;
-  const step = TICK_STEPS.find((candidate) => end / candidate <= 7) ?? 10_000;
-  const maxMs = Math.ceil(end / step) * step;
-  return { maxMs, ticks: Array.from({ length: maxMs / step + 1 }, (_, index) => index * step) };
-}
-
 /** Ticks whose start lies in the last `ms` before now. */
 function recentTicks(sim: ThunderingHerdSimulation, ms: number) {
   return sim.ticks.filter((tick) => tick.at >= sim.now - ms);
@@ -117,52 +84,6 @@ export function stepTones(sim: ThunderingHerdSimulation): readonly [Tone, Tone, 
   const reject: Tone = rejected > 0 ? "fail" : "idle";
   return [elapse, calls, queue, reject];
 }
-
-export interface LanePacket {
-  readonly key: string;
-  readonly lane: "out" | "back";
-  readonly t: number;
-  readonly tone: Tone;
-  /** How many calls the packet stands for; the stage sizes it by this. */
-  readonly count: number;
-  readonly mark?: "x";
-}
-
-/**
- * One packet per tick with arrivals, sized by how many calls it carries, out to the service for
- * HOP_MS; the rejected part comes back in red. Without a spread the herd is one big blob; with
- * one it is a trickle of small dots.
- */
-export function lanePackets(sim: ThunderingHerdSimulation): LanePacket[] {
-  const packets: LanePacket[] = [];
-  for (const tick of recentTicks(sim, 2 * HOP_MS)) {
-    if (tick.arrived === 0) continue;
-    const age = sim.now - tick.at;
-    if (age < HOP_MS) {
-      packets.push({
-        key: `${tick.at}o`,
-        lane: "out",
-        t: age / HOP_MS,
-        tone: "on",
-        count: tick.arrived,
-      });
-    } else if (tick.rejected > 0 && age < 2 * HOP_MS) {
-      packets.push({
-        key: `${tick.at}b`,
-        lane: "back",
-        t: (age - HOP_MS) / HOP_MS,
-        tone: "fail",
-        count: tick.rejected,
-        mark: "x",
-      });
-    }
-  }
-  return packets;
-}
-
-/** Packet radius for `count` calls, between `min` and `max`. */
-export const packetRadius = (count: number, min: number, max: number): number =>
-  Math.min(max, min + Math.sqrt(Math.max(0, count - 1)) * ((max - min) / 12));
 
 /** Columns and rows for a host grid that is about `aspect` times wider than tall. */
 export function gridShape(count: number, aspect: number): { cols: number; rows: number } {

@@ -1,7 +1,6 @@
 import {
   INITIAL_IDS,
   INSERTED_ID,
-  stepView,
   tickAt,
   type RecordedRun,
   type RecordedStep,
@@ -34,26 +33,6 @@ export function stepVerb(step: RecordedStep): string {
 /** Whether a read locks what it reads (`SELECT ... FOR UPDATE`). */
 export function isLockingRead(step: RecordedStep): boolean {
   return step.action === "read" && step.statement.endsWith("FOR UPDATE");
-}
-
-/** The recorded SQL, shortened to one line. */
-export function shortStatement(step: RecordedStep): string {
-  switch (step.action) {
-    case "begin": {
-      const level = /ISOLATION LEVEL ([A-Z ]+?)(;|$)/.exec(step.statement)?.[1] ?? "";
-      return step.statement.startsWith("BEGIN")
-        ? `BEGIN ISOLATION LEVEL ${level}`
-        : `SET TRANSACTION ISOLATION LEVEL ${level}`;
-    }
-    case "read":
-      return `SELECT id … WHERE created_at 12-01${isLockingRead(step) ? " FOR UPDATE" : ""}`;
-    case "insert":
-      return "INSERT … VALUES (4, '2026-12-01 15:00', …)";
-    case "update":
-      return "UPDATE … SET settled = true WHERE created_at 12-01";
-    default:
-      return step.statement;
-  }
 }
 
 /**
@@ -103,40 +82,6 @@ export function waitSpans(run: RecordedRun, cursor: number, progress = 0): WaitS
     spans.push({ session: step.session as Session, from: issued, to, open });
   });
   return spans;
-}
-
-/**
- * Steps that reach the table at `cursor`: the one just issued, a wait that just ended, and
- * every wait still open. `begin` touches nothing.
- */
-export interface Hop {
-  readonly index: number;
-  readonly session: Session;
-  /** Reads come back from the table; inserts, updates and commits go to it. */
-  readonly direction: "from-store" | "to-store";
-  readonly waiting: boolean;
-}
-
-export function activeHops(run: RecordedRun, cursor: number): Hop[] {
-  const hops: Hop[] = [];
-  run.steps.forEach((step, index) => {
-    if (step.action === "begin") return;
-    const view = stepView(step, index, cursor);
-    const issuedNow = index + 1 === cursor;
-    const releasedNow =
-      (view.kind === "done" || view.kind === "failed") &&
-      view.waited &&
-      view.finishedAtStep === cursor;
-    if (view.kind === "skipped" || view.kind === "pending") return;
-    if (!issuedNow && !releasedNow && view.kind !== "waiting") return;
-    hops.push({
-      index,
-      session: step.session as Session,
-      direction: step.action === "read" ? "from-store" : "to-store",
-      waiting: view.kind === "waiting",
-    });
-  });
-  return hops;
 }
 
 /* ---------- The table ---------- */

@@ -159,27 +159,6 @@ export function axisFor(traces: readonly RunTrace[], maxBins: number): Axis {
   return { maxMs, step, ticks, binMs };
 }
 
-export interface StepTones {
-  readonly burst: Tone;
-  readonly reject: Tone;
-  readonly wait: Tone;
-  readonly retry: Tone;
-}
-
-/**
- * The four steps, in order: 1 every client calls at once, 2 the server turns away what it
- * cannot take, 3 the rejected clients wait their backoff, 4 they retry.
- */
-export function stepTones(trace: RunTrace, now: number, state: RunState): StepTones {
-  const recent = trace.records.filter((record) => record.at <= now && now - record.at < HOP_MS);
-  return {
-    burst: recent.some((record) => record.arrivals > record.retries) ? "on" : "idle",
-    reject: recent.some((record) => record.rejected > 0) ? "fail" : "idle",
-    wait: !state.done && state.attempts > 0 ? "probe" : "idle",
-    retry: recent.some((record) => record.retries > 0) ? "probe" : "idle",
-  };
-}
-
 /** Whether the server turned something away in the last FLASH_MS. */
 export const rejecting = (trace: RunTrace, now: number): boolean =>
   trace.records.some((record) => record.at <= now && now - record.at < FLASH_MS && record.rejected);

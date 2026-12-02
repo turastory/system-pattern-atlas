@@ -5,7 +5,6 @@ import {
   type DeadlineSimulation,
 } from "@/entities/pattern/catalog/deadline-propagation/simulation";
 import type { Tone } from "@/shared/sim/palette";
-import type { TimeMark, TimeSpan } from "@/shared/sim/timeline";
 
 /** Drawing helpers shared by the detail simulation and the card thumbnail. */
 
@@ -221,72 +220,4 @@ function finish(hop: HopTrace, at: number, outcome: HopOutcome): void {
   hop.arrivedAt ??= at;
   hop.endedAt = at;
   hop.outcome = outcome;
-}
-
-/** One timeline row: the client's wait, or one hop's queue wait and work. */
-export interface Row {
-  readonly spans: TimeSpan[];
-  readonly marks: TimeMark[];
-  /** The work ran on after the client gave up. */
-  readonly wasted: boolean;
-}
-
-/** The client's row: waiting until the reply or until it gives up at its timeout. */
-export function clientRow(
-  trace: Trace,
-  now: number,
-): Row & { readonly result: "ok" | "timeout" | null } {
-  const { call } = trace;
-  const sent = call.sentAt;
-  const timeout = call.clientDeadline - sent;
-  const inTime = trace.repliedAt !== null && trace.repliedAt < call.clientDeadline;
-  const end = inTime ? trace.repliedAt! : Math.min(now, call.clientDeadline);
-  const marks: TimeMark[] = [];
-  if (inTime) marks.push({ at: trace.repliedAt! - sent, shape: "dot" });
-  else if (now >= call.clientDeadline) marks.push({ at: timeout, shape: "cut", tone: "fail" });
-  return {
-    spans: [{ from: 0, to: end - sent, style: "thin" }],
-    marks,
-    wasted: false,
-    result: inTime ? "ok" : now >= call.clientDeadline ? "timeout" : null,
-  };
-}
-
-/**
- * A hop's row: a thin line while queued, a bar while working. Work after the client gave up is
- * red (wasted). A dropped or stopped request ends with a cut; the hop's deadline is a due tick.
- */
-export function hopRow(trace: Trace, hop: number, now: number): Row | null {
-  const h = trace.hops[hop]!;
-  if (h.arrivedAt === null) return null;
-  const sent = trace.call.sentAt;
-  const giveUp = trace.call.clientDeadline;
-  const rel = (at: number) => at - sent;
-  const end = h.endedAt ?? now;
-  const spans: TimeSpan[] = [];
-  const queueEnd = h.startedAt ?? end;
-  if (queueEnd > h.arrivedAt)
-    spans.push({ from: rel(h.arrivedAt), to: rel(queueEnd), style: "thin" });
-  let wasted = false;
-  if (h.startedAt !== null) {
-    const split = Math.min(Math.max(giveUp, h.startedAt), end);
-    if (split > h.startedAt) spans.push({ from: rel(h.startedAt), to: rel(split) });
-    if (end > split) {
-      spans.push({ from: rel(split), to: rel(end), tone: "fail" });
-      wasted = true;
-    }
-  }
-  const marks: TimeMark[] = [];
-  if (h.deadlineAt !== null) marks.push({ at: rel(h.deadlineAt), shape: "due", tone: "probe" });
-  if (h.outcome === "dropped" || h.outcome === "cancelled" || h.outcome === "spent") {
-    marks.push({ at: rel(end), shape: "cut", tone: "block" });
-  }
-  if (spans.length === 0) spans.push({ from: rel(h.arrivedAt), to: rel(end), style: "thin" });
-  return { spans, marks, wasted };
-}
-
-/** Axis ticks for a time axis that runs to `maxMs`: at most seven, at a round step. */
-export function axisTicks(maxMs: number, most = 7): number[] {
-  const step = [50, 100, 200, 250, 500, 1000].find((value) => maxMs / value <= most - 1) ?? 1000;
-  return Array.from({ length: Math.floor(maxMs / step) + 1 }, (_, index) => index * step);
 }

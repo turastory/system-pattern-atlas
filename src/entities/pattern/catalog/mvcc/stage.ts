@@ -200,8 +200,6 @@ function innodbState(
 export type EventKind = "begin" | "update" | "commit" | "vacuum" | "purge";
 export type LaneName = "L" | "W" | "cleanup";
 
-export const LANES: readonly LaneName[] = ["L", "W", "cleanup"];
-
 /** Where an event sits inside its tick, so badges read left to right in number order. */
 const OFFSET: Record<EventKind, number> = {
   begin: -0.32,
@@ -352,12 +350,6 @@ function vacuumCounts(report: string) {
     removed: num(report, /tuples: (\d+) removed/),
     held: num(report, /(\d+) are dead but not yet removable/),
   };
-}
-
-/** The recorded run's version string, e.g. "PostgreSQL 17.12". */
-export function engineName(db: Database): string {
-  const version = VERIFIED.versions[db].image.split(":")[1] ?? "";
-  return `${db === "postgresql" ? "PostgreSQL" : "MySQL"} ${version}`;
 }
 
 /**

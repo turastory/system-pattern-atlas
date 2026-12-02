@@ -112,13 +112,6 @@ export function laneDots(
   }));
 }
 
-/** The last `count` finished buckets, oldest first, padded at the start with nulls. */
-export function recentBuckets(sim: RetryBudgetSimulation, count: number): (Bucket | null)[] {
-  const finished = sim.buckets.filter((bucket) => bucket.start + BUCKET_MS <= sim.now + 1e-9);
-  const values = finished.slice(-count);
-  return [...Array.from({ length: count - values.length }, () => null), ...values];
-}
-
 /**
  * One chart column: first attempts (grey), allowed retries (blue) and, on top, retries the budget
  * refused (amber, never sent).
@@ -129,11 +122,4 @@ export function bucketSegments(bucket: Bucket): { value: number; tone: Tone }[] 
     { value: perSecond(bucket.retriesAllowed), tone: "probe" },
     { value: perSecond(bucket.retriesSuppressed), tone: "block" },
   ];
-}
-
-/** The share of attempts that failed in a bucket, as a band cell. */
-export function failureCell(bucket: Bucket | null): { tone: Tone; strength?: number } | null {
-  if (!bucket || bucket.attempts === 0) return null;
-  const share = (bucket.attempts - bucket.callsSucceeded) / bucket.attempts;
-  return share === 0 ? { tone: "on" } : { tone: "fail", strength: share };
 }

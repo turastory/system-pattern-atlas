@@ -130,14 +130,3 @@ export function laneDots(rate: number, now: number, perDot = 40, maxDots = 8, pe
   const dots = rate <= 0 ? 0 : Math.min(maxDots, Math.ceil(rate / perDot));
   return Array.from({ length: dots }, (_, dot) => (now / periodMs + dot / dots) % 1);
 }
-
-/** Runs of equal bands on the timeline, as [first index, last index] per run. */
-export function bandRuns(bands: readonly (Band | null)[]) {
-  const runs: { band: Band; first: number; last: number }[] = [];
-  bands.forEach((band, index) => {
-    const last = runs.at(-1);
-    if (band && last && last.band === band && last.last === index - 1) last.last = index;
-    else if (band) runs.push({ band, first: index, last: index });
-  });
-  return runs;
-}

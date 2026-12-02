@@ -1,25 +1,10 @@
 import {
-  NOISY,
   NoisyNeighborSimulation,
   TENANTS,
   TICK_MS,
-  type QueueView,
   type SimulationParams,
   type Tenant,
 } from "@/entities/pattern/catalog/noisy-neighbor/simulation";
-import type { Tone } from "@/shared/sim/palette";
-
-/*
- * Drawing helpers the detail stage and the card thumbnail share. They read the model's buckets,
- * queues and hands; nothing here changes the model.
- */
-
-/** A tenant's sending rate now. */
-export function rateOf(sim: NoisyNeighborSimulation, tenant: Tenant): number {
-  return tenant === NOISY && sim.triggeredAt !== null
-    ? sim.params.noisyPerSecond
-    : sim.params.perTenantPerSecond;
-}
 
 /** What one tenant has seen so far: its slowest reply and its 429s, and 429s in the last 0.5 s. */
 export interface TenantView {
@@ -38,25 +23,6 @@ export function tenantViews(sim: NoisyNeighborSimulation): TenantView[] {
     rejected: all[tenant].rejected,
     rejectedNow: recent[tenant].rejected > 0,
   }));
-}
-
-/** The queue a tenant's next request would join: the shortest in its hand (first on ties). */
-export function nextQueue(hand: readonly number[], queues: readonly QueueView[]): number {
-  let best = hand[0] ?? 0;
-  for (const queue of hand)
-    if ((queues[queue]?.waiting.length ?? 0) < (queues[best]?.waiting.length ?? 0)) best = queue;
-  return best;
-}
-
-/** One cell per waiting request, oldest first: tenant-a's in the block tone, others grey. */
-export function queueTones(view: QueueView): Tone[] {
-  return view.waiting.map((wait) => (wait.tenant === NOISY ? "block" : "on"));
-}
-
-/** Packets spread along a lane for a rate, moving with time. */
-export function laneDots(rate: number, now: number, perDot = 15, maxDots = 5, periodMs = 900) {
-  const dots = rate <= 0 ? 0 : Math.min(maxDots, Math.ceil(rate / perDot));
-  return Array.from({ length: dots }, (_, dot) => (now / periodMs + dot / dots) % 1);
 }
 
 /** The first letter after "tenant-", for seat tags. */

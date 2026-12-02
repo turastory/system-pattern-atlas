@@ -1,5 +1,4 @@
 import {
-  crashPointsFor,
   RESTART_MS,
   STEP_MS,
   type Actor,
@@ -67,11 +66,6 @@ export function hopsFor(mode: Mode): readonly Hop[] {
   return ["write", "direct", "consume"];
 }
 
-/** The steps of a mode in order; their position plus one is the number on the stage. */
-export function stepsFor(mode: Mode): readonly StepId[] {
-  return crashPointsFor(mode).filter((point): point is StepId => point !== "none");
-}
-
 export interface MovingPacket {
   readonly id: number;
   readonly hop: Hop;
@@ -113,12 +107,6 @@ export function hopTones(packets: readonly MovingPacket[]): Partial<Record<Hop, 
     if (tones[packet.hop] !== "block") tones[packet.hop] = packet.tone;
   }
   return tones;
-}
-
-/** When the run crashes, if it does: the crash event's time and actor. */
-export function crashOf(trace: Trace): { readonly at: number; readonly actor: Actor } | null {
-  const crash = trace.events.find((event) => event.kind === "crash");
-  return crash ? { at: crash.at, actor: crash.actor } : null;
 }
 
 /**

@@ -1,8 +1,4 @@
-import type {
-  Call,
-  CircuitBreakerSimulation,
-  SecondBucket,
-} from "@/entities/pattern/catalog/circuit-breaker/simulation";
+import type { Call, SecondBucket } from "@/entities/pattern/catalog/circuit-breaker/simulation";
 import type { CircuitState } from "@/snippets/circuit-breaker/circuitBreaker";
 import type { SwitchState } from "@/shared/sim/diagram";
 import type { Tone } from "@/shared/sim/palette";
@@ -72,16 +68,6 @@ export function hopTones(packets: readonly HopPacket[]): Record<Hop, Tone> {
   for (const packet of packets)
     if (RANK[packet.tone] > RANK[tones[packet.hop]]) tones[packet.hop] = packet.tone;
   return tones;
-}
-
-/** The transition that happened within the last `ms`, with the state it left. */
-export function recentTransition(
-  sim: CircuitBreakerSimulation,
-  ms = 1600,
-): { from: CircuitState; to: CircuitState } | undefined {
-  const last = sim.transitions.at(-1);
-  if (!last || sim.now - last.at >= ms) return undefined;
-  return { from: sim.transitions.at(-2)?.to ?? "CLOSED", to: last.to };
 }
 
 /** A second of the chart as stacked bars: healthy calls, failures, rejections. */

@@ -99,34 +99,6 @@ export function freshShare(sim: CacheStampedeSimulation): number | undefined {
   return (entry.expiresAt - sim.now) / sim.params.proxyCacheValidMs;
 }
 
-/** One chart point per `bucketMs`, the last `count` of them, each the peak within it. */
-export interface ChartPoint {
-  readonly db: number;
-  readonly waiting: number;
-  /** The key was expired or empty during the bucket. */
-  readonly missing: boolean;
-}
-
-export function chartPoints(
-  sim: CacheStampedeSimulation,
-  count: number,
-  bucketMs = 250,
-): ChartPoint[] {
-  const per = Math.max(1, Math.round(bucketMs / TICK_MS));
-  const whole = Math.floor(sim.ticks.length / per);
-  const from = Math.max(0, whole - count);
-  const points: ChartPoint[] = [];
-  for (let bucket = from; bucket < whole; bucket += 1) {
-    const ticks = sim.ticks.slice(bucket * per, bucket * per + per);
-    points.push({
-      db: Math.max(...ticks.map((tick) => tick.dbRunning + tick.dbQueued)),
-      waiting: Math.max(...ticks.map((tick) => tick.waiting)),
-      missing: ticks.some((tick) => tick.cache !== "fresh"),
-    });
-  }
-  return points;
-}
-
 /**
  * The thumbnail replays its runs from 0 whenever the loop time goes back and advances them
  * otherwise, so a frame costs only the ticks since the last one.

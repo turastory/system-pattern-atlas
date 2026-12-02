@@ -65,17 +65,6 @@ export function timeMapFor(trace: Trace): TimeMap {
   return { endMs, gaps, share: (ms) => Math.min(1, Math.max(0, shown(ms) / total)) };
 }
 
-/** Axis ticks every `every` ms, outside the compressed stretches. */
-export function ticksFor(map: TimeMap, every: number): number[] {
-  const ticks: number[] = [];
-  for (let ms = 0; ms <= map.endMs; ms += every) {
-    if (!map.gaps.some((gap) => ms > gap.from - every * 0.4 && ms < gap.to + every * 0.4)) {
-      ticks.push(ms);
-    }
-  }
-  return ticks;
-}
-
 export type MessageKind = "prepare" | "vote-yes" | "vote-no" | "commit" | "rollback";
 
 /** A message between the coordinator and a participant. */

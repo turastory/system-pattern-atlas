@@ -24,8 +24,6 @@ export const FAULTS: Record<FaultId, Fault> = {
 export const HOP_MS = 140;
 /** How long a timer that just fired keeps its step lit. */
 export const FLASH_MS = 300;
-/** A finished request stays on its row this long, fading. */
-export const LINGER_MS = 2500;
 
 /** A request as the stage draws it: in flight or recently finished. */
 export interface RequestView extends SlotItem {
@@ -107,11 +105,6 @@ export function requestRow(
 /** The per-try timeout Envoy applies for this run's config. */
 export function perTryMs(sim: TimeoutSimulation): number {
   return effectivePerTryTimeoutMs(sim.params.config);
-}
-
-/** The longest any request in flight has waited so far. */
-export function longestWaitMs(sim: TimeoutSimulation): number {
-  return Math.max(0, ...sim.inFlight.map((item) => sim.now - item.request.startedAt));
 }
 
 /** The most recent finished request that reached Envoy, if it ended within `withinMs`. */

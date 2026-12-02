@@ -16,15 +16,6 @@ export const FLASH_MS = 300;
 /** Window for the attempts-per-second rate. */
 export const RATE_WINDOW_MS = 1000;
 
-/** A stretch of time the service is down. */
-export interface Outage {
-  readonly from: number;
-  readonly to: number;
-}
-
-export const isDown = (outages: readonly Outage[], at: number): boolean =>
-  outages.some((outage) => at >= outage.from && at < outage.to);
-
 /** Retries are trial calls: blue. A call's first attempt is ordinary traffic. */
 export const attemptTone = (attempt: number): Tone => (attempt > 1 ? "probe" : "on");
 
@@ -69,27 +60,6 @@ export function clientRow(
 /** Attempts the service received in the last second. */
 export const attemptsPerSecond = (sim: BackoffSimulation): number =>
   sim.attemptsInLast(RATE_WINDOW_MS);
-
-/** The longest wait a client is sitting out now (jitter included), or null when none waits. */
-export function longestWait(sim: BackoffSimulation): number | null {
-  const waits = sim.clients
-    .filter((client) => client.phase === "backoff" && client.lastDelayMs !== null)
-    .map((client) => client.lastDelayMs ?? 0);
-  return waits.length === 0 ? null : Math.max(...waits);
-}
-
-/** How many clients wait before each retry now: index 0 is the first retry. */
-export function waitingPerRetry(sim: BackoffSimulation): number[] {
-  const counts = sim.curve.map(() => 0);
-  for (const client of sim.clients) {
-    // A client that made `attempt` attempts waits before retry number `attempt`.
-    if (client.phase === "backoff" && client.attempt >= 1) {
-      const index = client.attempt - 1;
-      counts[index] = (counts[index] ?? 0) + 1;
-    }
-  }
-  return counts;
-}
 
 export interface StepTones {
   readonly attempt: Tone;

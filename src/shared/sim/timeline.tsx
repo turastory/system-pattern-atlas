@@ -65,30 +65,6 @@ function endTextX(scale: TimeScale, spans: readonly TimeSpan[], h: number): numb
 }
 
 /**
- * The x range a row's `end` text covers (mono, estimated from its length), with `pad` on both
- * sides, or null without text. Pass it to `TxLane`'s `gaps` so the lane line stops short of it.
- */
-export function timeRowEndExtent({
-  scale,
-  spans,
-  h = 10,
-  end,
-  endSize = 12,
-  pad = 3,
-}: {
-  readonly scale: TimeScale;
-  readonly spans: readonly TimeSpan[];
-  readonly h?: number;
-  readonly end?: string | number | null;
-  readonly endSize?: number;
-  readonly pad?: number;
-}): readonly [number, number] | null {
-  if (end === undefined || end === null || end === "") return null;
-  const x = endTextX(scale, spans, h);
-  return [x - pad, x + String(end).length * endSize * 0.62 + pad];
-}
-
-/**
  * One request on the axis. A span past `maxMs` stops at the axis end with an arrow, so a wait
  * without a limit reads as running off the stage. `end` is short text after the row (a status
  * code, the elapsed time); `fade` (0 to 1) dims a finished row.

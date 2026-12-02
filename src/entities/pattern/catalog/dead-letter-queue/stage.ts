@@ -1,5 +1,4 @@
 import {
-  FIX_AT_MS,
   HORIZON_MS,
   STEP_MS,
   type Outcome,
@@ -13,7 +12,6 @@ import type { Tone } from "@/shared/sim/palette";
 
 /** The numbered steps on the stage, in the order they first happen. */
 export type StepId = "receive" | "delete" | "move" | "alarm" | "redrive";
-export const STEP_IDS: readonly StepId[] = ["receive", "delete", "move", "alarm", "redrive"];
 
 /** The wires: receive and delete between queue and consumer, move and redrive to and from the DLQ. */
 export type Hop = "receive" | "delete" | "move" | "redrive";
@@ -26,11 +24,6 @@ export const OUTCOME_TONE: Record<Outcome, Tone> = {
 
 /** Number of ReceiveMessage calls the run can make: one per step up to the horizon. */
 export const RECEIVE_SLOTS = HORIZON_MS / STEP_MS;
-
-/** The boundary on the receive strip where the fix lands (before the fix step's receive). */
-export const FIX_BOUNDARY = FIX_AT_MS / STEP_MS - 1;
-
-const short = (body: string) => body.replace("m-", "");
 
 /** Something moving on a wire: a step runs during the STEP_MS before its event. */
 export interface Flight {
@@ -62,17 +55,6 @@ export function flightsAt(trace: Trace, now: number): Flight[] {
     }
   }
   return flights;
-}
-
-/** Steps lit at `now`: one whose event runs now, or the alarm while it fires. */
-export function litSteps(trace: Trace, now: number, state: StageState): Map<StepId, Tone> {
-  const lit = new Map<StepId, Tone>();
-  for (const flight of flightsAt(trace, now)) {
-    const step: StepId = flight.hop;
-    if (!lit.has(step) || flight.tone === "fail") lit.set(step, flight.tone);
-  }
-  if (state.alarm) lit.set("alarm", "fail");
-  return lit;
 }
 
 /** Tone of each wire: the tone of what is on it now. */
@@ -128,14 +110,6 @@ export function receivesOf(trace: Trace): ReceiveResult[] {
     }
   }
   return results;
-}
-
-/** A receive as a strip cell: grey processed, red failed, amber dashed blocked, grey dashed empty. */
-export function receiveCell(result: ReceiveResult, withText = true): LogCell {
-  const text = withText && result.body ? short(result.body) : undefined;
-  if (result.kind === "processed") return { tone: "on", ...(text ? { text } : {}) };
-  if (result.kind === "failed") return { tone: "fail", ...(text ? { text } : {}) };
-  return { tone: result.kind === "blocked" ? "block" : "on", dashed: true };
 }
 
 /** Processed messages as cells; a redriven message that came back last is amber. */

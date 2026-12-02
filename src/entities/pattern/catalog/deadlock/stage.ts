@@ -71,21 +71,6 @@ export function errorCode(step: RecordedStep): string {
   return step.errorCode || step.sqlstate;
 }
 
-/** A COMMIT that PostgreSQL answered with ROLLBACK (the transaction had already failed). */
-export function commitRolledBack(step: RecordedStep): boolean {
-  return step.action === "commit" && step.message === "command=ROLLBACK";
-}
-
-/**
- * The recorded SQL as the statements a client sends, one per part. MySQL's session setup before
- * START TRANSACTION is left out (the isolation level is the server default).
- */
-export function statementParts(step: RecordedStep): string[] {
-  const parts = step.statement.split("; ");
-  const start = parts.indexOf("START TRANSACTION");
-  return start > 0 ? parts.slice(start) : parts;
-}
-
 /** Ink once it ran, amber while it waits for a lock, red when it failed, grey before. */
 export function stepTone(view: StepView): Tone {
   switch (view.kind) {
@@ -386,8 +371,6 @@ export const ORDER_CHECK = {
   transfers: 200,
   retries: { "call-order": 184, "id-order": 0 },
 } as const;
-
-export type LockOrder = keyof typeof ORDER_CHECK.retries;
 
 /**
  * The code that ended `session`'s request for `row` (1213, 40P01 or 1205), while that attempt is

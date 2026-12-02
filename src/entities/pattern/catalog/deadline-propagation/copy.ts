@@ -1,4 +1,3 @@
-import type { DeadlineHeader } from "@/entities/pattern/catalog/deadline-propagation/simulation";
 import type { Locale } from "@/shared/i18n/locale";
 
 /** Words on the deadline propagation stage and thumbnail, in both page languages. */
@@ -6,69 +5,19 @@ export const COPY = {
   ko: {
     title: "데드라인 전파 시뮬레이션",
     client: "클라이언트",
-    clientChip: "client",
     hop: (name: string) => `서비스 ${name}`,
     steps: {
-      send: "기한 실어 보냄",
-      forward: "남은 시간 전달",
       drop: "만료 요청 버림",
       stop: "기한에 작업 중단",
     },
-    wasted: "포기된 요청에 쓴 작업",
-    wastedUnit: "워커 시간",
     success: (count: number) => `성공 ${count}`,
     timedOut: (count: number) => `시간 초과 ${count}`,
     late: (count: number) => `늦은 응답 ${count}`,
     queued: (count: number) => `대기 ${count}`,
-    noHeader: "기한 안 보냄",
-    traceTitle: (id: number) => `요청 #${id}, 보낸 뒤 시간`,
-    clientTimeout: (ms: number) => `timeout ${ms}ms`,
-    outcome: {
-      ok: "OK",
-      timeout: "DEADLINE_EXCEEDED",
-      dropped: "버림",
-      cancelled: "중단",
-      spent: "시간 없음",
-      rejected: "대기열 가득",
-    },
     status: {
       slow: (factor: number) => `C ${factor}배 느림`,
       wasting: "C가 포기된 요청 처리 중",
     },
-    legendWork: "작업",
-    legendQueue: "대기열",
-    legendWasted: "포기된 뒤 작업",
-    legendDeadline: "홉의 데드라인",
-    legendCut: "버림, 중단",
-    modelSpec: (rate: number) => `${rate} req/s  workers 4  network 10ms`,
-    modelTip:
-      "이 시뮬레이션에서 클라이언트는 초당 20개를 보내고, 요청은 A, B, C를 차례로 거칩니다. 홉마다 워커 4개가 요청을 처리하고 나머지는 대기열에서 기다립니다. 네트워크 한 구간은 10ms입니다. 행 하나는 요청 10개 중 하나를 따라갑니다.",
-    serviceTitle: "서비스 C",
-    slow: "처리 시간",
-    slowTip: "C의 작업 시간을 이 배수로 늘립니다. 실행 중에 바꿀 수 있습니다.",
-    slowName: (factor: number) => (factor === 1 ? "정상" : `×${factor}`),
-    burst: "3초 동안 ×10",
-    propagationTitle: "데드라인 전파",
-    propagate: "전파",
-    propagateSpec: "grpc-timeout  respect_expected_rq_timeout",
-    propagateTip:
-      "켜면 홉마다 받은 기한에서 남은 시간을 다음 홉에 넘깁니다. 기한이 지난 요청은 대기열에서 버리고, 작업 중에 기한이 지나면 멈춥니다.",
-    header: "보내는 값",
-    headerTip:
-      "남은 시간은 받는 쪽 시계로 다시 재므로 시계 차이에 흔들리지 않습니다. 절대 시각은 C의 시계가 어긋난 만큼 기한이 당겨지거나 밀립니다.",
-    headerName: { "grpc-timeout": "남은 시간", absolute: "절대 시각" } satisfies Record<
-      DeadlineHeader,
-      string
-    >,
-    reserve: "홉마다 떼어 두기",
-    reserveTip: "다음 홉에 보내는 시간에서 네트워크와 응답 처리 몫으로 이만큼 뺍니다.",
-    skew: "C 시계 차이",
-    skewTip: "C의 시계가 다른 서버보다 앞선 시간입니다. 음수면 뒤처집니다.",
-    clientTitle: "클라이언트",
-    timeout: "타임아웃",
-    timeoutTip: "클라이언트는 이 시간이 지나면 응답을 기다리지 않습니다.",
-    thumbOff: "전파 없음",
-    thumbOn: "전파",
     story: {
       sends: {
         none: "데드라인 안 보냄",
@@ -85,69 +34,19 @@ export const COPY = {
   en: {
     title: "Deadline propagation simulation",
     client: "Client",
-    clientChip: "client",
     hop: (name: string) => `Service ${name}`,
     steps: {
-      send: "send deadline",
-      forward: "send time left",
       drop: "drop expired",
       stop: "stop at deadline",
     },
-    wasted: "Work on abandoned requests",
-    wastedUnit: "worker time",
     success: (count: number) => `ok ${count}`,
     timedOut: (count: number) => `timed out ${count}`,
     late: (count: number) => `late replies ${count}`,
     queued: (count: number) => `queued ${count}`,
-    noHeader: "no deadline sent",
-    traceTitle: (id: number) => `Request #${id}, time since sent`,
-    clientTimeout: (ms: number) => `timeout ${ms}ms`,
-    outcome: {
-      ok: "OK",
-      timeout: "DEADLINE_EXCEEDED",
-      dropped: "dropped",
-      cancelled: "stopped",
-      spent: "no time left",
-      rejected: "queue full",
-    },
     status: {
       slow: (factor: number) => `C ${factor}x slower`,
       wasting: "C works on abandoned requests",
     },
-    legendWork: "Work",
-    legendQueue: "Queued",
-    legendWasted: "Work after the client gave up",
-    legendDeadline: "Deadline at the hop",
-    legendCut: "Dropped or stopped",
-    modelSpec: (rate: number) => `${rate} req/s  workers 4  network 10ms`,
-    modelTip:
-      "In this simulation the client sends 20 requests per second through A, B and C in turn. Each hop has 4 workers; other requests wait in its queue. One network leg takes 10 ms. The rows follow one request in every 10.",
-    serviceTitle: "Service C",
-    slow: "Work time",
-    slowTip: "Multiplies C's work time. You can change it while the run goes on.",
-    slowName: (factor: number) => (factor === 1 ? "Normal" : `×${factor}`),
-    burst: "×10 for 3 s",
-    propagationTitle: "Deadline propagation",
-    propagate: "Propagate",
-    propagateSpec: "grpc-timeout  respect_expected_rq_timeout",
-    propagateTip:
-      "Each hop forwards the time left from the deadline it received. Expired requests are dropped from the queue, and work stops when the deadline passes.",
-    header: "Sends",
-    headerTip:
-      "Time left is measured again on the receiver's clock, so clock skew does not move it. An absolute time moves earlier or later by however far C's clock is off.",
-    headerName: { "grpc-timeout": "Time left", absolute: "Absolute time" } satisfies Record<
-      DeadlineHeader,
-      string
-    >,
-    reserve: "Kept back per hop",
-    reserveTip: "Taken off the time sent to the next hop, for the network and handling the reply.",
-    skew: "C clock skew",
-    skewTip: "How far C's clock runs ahead of the other servers. Negative: behind.",
-    clientTitle: "Client",
-    timeout: "Timeout",
-    timeoutTip: "The client stops waiting for a reply after this long.",
-    thumbOff: "no propagation",
-    thumbOn: "propagation",
     story: {
       sends: {
         none: "no deadline sent",

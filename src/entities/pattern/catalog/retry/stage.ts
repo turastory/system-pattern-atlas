@@ -36,8 +36,6 @@ export const BREAKER: CircuitBreakerConfig = {
 export const HOP_MS = 140;
 /** How long a step stays lit after something passed it. */
 export const FLASH_MS = 300;
-/** A finished request stays on its row this long, fading. */
-export const LINGER_MS = 2500;
 /** Window for the rates on the stage. */
 export const WINDOW_MS = 2000;
 
@@ -191,22 +189,6 @@ export function requestRow(
 /** Finished requests whose service replies or results fall in the last `windowMs`. */
 function finishedWithin(sim: RetrySimulation, windowMs: number): Finished[] {
   return sim.recent.filter((item) => item.endedAt > sim.now - windowMs);
-}
-
-/** Share of requests that ended in success in the last `WINDOW_MS`, or null with none. */
-export function successShare(sim: RetrySimulation): number | null {
-  const done = finishedWithin(sim, WINDOW_MS);
-  if (done.length === 0) return null;
-  return done.filter((item) => item.result === "success").length / done.length;
-}
-
-/** Share of attempts the service answered with success in the last `WINDOW_MS`. */
-export function attemptSuccessShare(sim: RetrySimulation): number | null {
-  const sent = sim.recentAttempts.filter(
-    (record) => record.at > sim.now - WINDOW_MS && record.outcome !== "breaker-open",
-  );
-  if (sent.length === 0) return null;
-  return sent.filter((record) => record.outcome === "success").length / sent.length;
 }
 
 /**

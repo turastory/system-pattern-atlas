@@ -14,7 +14,6 @@ import type { Tone } from "@/shared/sim/palette";
 
 /** The numbered steps of one batch, in the order Kafka Connect runs them. */
 export type StepId = "poll" | "report" | "put";
-export const STEP_IDS: readonly StepId[] = ["poll", "report", "put"];
 
 /** Slots on the partition strip: one record arrives per step. */
 export const LOG_SLOTS = STEPS;
@@ -68,13 +67,6 @@ export function motionAt(trace: Trace, now: number): StepMotion {
   };
 }
 
-/** Steps lit now, in the tone of what is on their wire. */
-export function litSteps(motion: StepMotion): Map<StepId, Tone> {
-  const lit = new Map<StepId, Tone>();
-  for (const flight of motion.flights) lit.set(flight.hop, flight.tone);
-  return lit;
-}
-
 /** How the poison record left the partition, once the task is past it. */
 export type PoisonFate = "pending" | "failed" | "parked" | "logged" | "lost";
 
@@ -103,26 +95,7 @@ export function partitionCells(state: StageState, text?: (offset: number) => str
     return { tone: entry.offset < state.position ? "on" : "block", ...label };
   });
 }
-
-/** Number of the order at an offset without the "o-" prefix, for narrow cells. */
-export const orderNumber = (offset: number) => String(offset + 1);
 export const orderKey = (offset: number) => `o-${offset + 1}`;
-
-/** Records written to the sink, grey. */
-export function writtenCells(state: StageState, short: boolean): LogCell[] {
-  return state.written.map((key) => ({ tone: "on", text: short ? key.replace("o-", "") : key }));
-}
-
-/** Copies in the dead-letter topic, amber, with their headers as hover text. */
-export function deadLetterCells(state: StageState): LogCell[] {
-  return state.deadLetter.map((record) => ({
-    tone: "block",
-    text: record.key,
-    title: Object.entries(record.headers)
-      .map(([name, value]) => `${name}: ${value}`)
-      .join("\n"),
-  }));
-}
 
 /** The newest `max` lines of the Connect log, a task failure split after its position. */
 export function logRows(state: StageState, max: number): string[] {

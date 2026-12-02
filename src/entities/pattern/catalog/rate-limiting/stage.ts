@@ -2,7 +2,6 @@ import {
   RateLimitingSimulation,
   THUMBNAIL_SCENARIO,
   type Algorithm,
-  type Segment,
 } from "@/entities/pattern/catalog/rate-limiting/simulation";
 import type { LevelPart } from "@/shared/sim/level";
 import type { Tone } from "@/shared/sim/palette";
@@ -11,84 +10,6 @@ import type { Tone } from "@/shared/sim/palette";
 
 /** How much decision history the stage draws (the model keeps 3 s of arrivals). */
 export const SPAN_MS = 3000;
-/** A burst lasts this long and is centred on a window boundary. */
-export const BURST_MS = 500;
-
-/** A stretch of time when the client sends at its own rate instead of the base rate. */
-export interface Episode {
-  readonly fromMs: number;
-  readonly toMs: number;
-  readonly kind: "burst" | "flood";
-  rps: number;
-}
-
-/**
- * The client's sending schedule. `segments` is the array the simulation reads every tick, so a
- * new base rate or a burst changes the load at once. The first episodes are the thumbnail's
- * (a burst of 40/s across the 2 s boundary, then 20/s from 4 s to 6 s).
- */
-export class TrafficPlan {
-  readonly segments: Segment[] = [];
-  readonly episodes: Episode[] = [
-    { fromMs: 1750, toMs: 2250, kind: "burst", rps: 40 },
-    { fromMs: 4000, toMs: 6000, kind: "flood", rps: 20 },
-  ];
-
-  constructor(
-    public base = 2,
-    public burstRps = 40,
-  ) {
-    this.rebuild();
-  }
-
-  /** The episode under way at `now`, if any. */
-  current(now: number): Episode | undefined {
-    return this.episodes.find((e) => e.fromMs <= now && now < e.toMs);
-  }
-
-  /** True while an episode is under way or still to come. */
-  busy(now: number): boolean {
-    return this.episodes.some((e) => e.toMs > now);
-  }
-
-  /** A burst at `burstRps` for BURST_MS, centred on the next whole second at least 250 ms away. */
-  burst(now: number, windowMs: number): void {
-    if (this.busy(now)) return;
-    const half = BURST_MS / 2;
-    const boundary = Math.ceil((now + half) / windowMs) * windowMs;
-    this.episodes.push({
-      fromMs: boundary - half,
-      toMs: boundary + half,
-      kind: "burst",
-      rps: this.burstRps,
-    });
-    this.rebuild();
-  }
-
-  setBase(rps: number): void {
-    this.base = rps;
-    this.rebuild();
-  }
-
-  /** A new burst rate applies to a burst under way or pending, and to later ones. */
-  setBurst(now: number, rps: number): void {
-    this.burstRps = rps;
-    for (const episode of this.episodes) {
-      if (episode.kind === "burst" && episode.toMs > now) episode.rps = rps;
-    }
-    this.rebuild();
-  }
-
-  /** Rewrites `segments` in place, oldest first, as the simulation's `rateAt` expects. */
-  private rebuild(): void {
-    const next: Segment[] = [{ fromMs: 0, rps: this.base }];
-    for (const episode of this.episodes.toSorted((a, b) => a.fromMs - b.fromMs)) {
-      next.push({ fromMs: episode.fromMs, rps: episode.rps });
-      next.push({ fromMs: episode.toMs, rps: this.base });
-    }
-    this.segments.splice(0, this.segments.length, ...next);
-  }
-}
 
 /** Requests let through and rejected with 429 by `algorithm` in the last `spanMs`. */
 export function recentCounts(
@@ -190,17 +111,6 @@ export function decisions(
   return sim.recent
     .filter((a) => a.at > sim.now - spanMs)
     .map((a) => ({ age: sim.now - a.at, allowed: a.allowed[algorithm], id: a.id }));
-}
-
-/**
- * Dots moving along a lane at a rate (drawing only): up to `max` evenly spaced, as many as
- * `rate` per `per`, crossing in `hopMs`.
- */
-export function flowDots(rate: number, now: number, hopMs: number, per = 5, max = 6): number[] {
-  const count = Math.min(max, Math.round(rate / per));
-  if (count <= 0) return [];
-  const phase = (now % hopMs) / hopMs;
-  return Array.from({ length: count }, (_, k) => (phase + k / count) % 1);
 }
 
 /** Tone of a limiter's node: amber while it answers 429. */

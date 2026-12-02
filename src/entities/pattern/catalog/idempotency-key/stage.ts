@@ -1,9 +1,7 @@
 import {
   NETWORK_MS,
   type Outcome,
-  type Scenario,
   type Trace,
-  type TraceEvent,
 } from "@/entities/pattern/catalog/idempotency-key/simulation";
 import type { Tone } from "@/shared/sim/palette";
 
@@ -67,20 +65,6 @@ export function timeMapFor(trace: Trace): TimeMap {
     gaps,
     share: (ms) => Math.min(1, Math.max(0, shown(ms) / total)),
   };
-}
-
-/** Axis ticks every 500 ms, outside the compressed stretches. */
-export function ticksFor(map: TimeMap): number[] {
-  const ticks: number[] = [];
-  for (let ms = 0; ms <= map.endMs; ms += 500) {
-    if (!map.gaps.some((gap) => ms > gap.from - 150 && ms < gap.to + 150)) ticks.push(ms);
-  }
-  return ticks;
-}
-
-/** The request body each attempt sends: "changed-payload" resends another amount. */
-export function bodyOf(scenario: Scenario, attempt: number): string {
-  return scenario === "changed-payload" && attempt > 1 ? "9900" : "4200";
 }
 
 /** A request (client to server) or a response (server to client). */
@@ -218,120 +202,4 @@ export function keyOpsOf(trace: Trace): KeyOp[] {
       },
     ];
   });
-}
-
-/** One life of the key's row: locked from its claim, stored from the charge, gone at expiry. */
-export interface KeyRowSpan {
-  readonly from: number;
-  /** When the response was stored; null while it is still locked. */
-  readonly storedAt: number | null;
-  readonly expiresAt: number;
-}
-
-export function keyRowSpans(trace: Trace, retentionMs: number): KeyRowSpan[] {
-  const spans: KeyRowSpan[] = [];
-  for (const event of trace.events) {
-    if (event.kind === "claim" || event.kind === "expired") {
-      spans.push({ from: event.at, storedAt: null, expiresAt: event.at + retentionMs });
-    }
-    const last = spans.at(-1);
-    if (event.kind === "store" && last) {
-      spans[spans.length - 1] = { ...last, storedAt: event.at };
-    }
-  }
-  return spans;
-}
-
-/** How long the client waited on each attempt, and when it waited to send again. */
-export interface ClientSpan {
-  readonly from: number;
-  readonly to: number;
-  readonly kind: "wait" | "backoff";
-}
-
-export function clientSpans(trace: Trace): ClientSpan[] {
-  const spans: ClientSpan[] = [];
-  let waitFrom: number | null = null;
-  let backoffFrom: number | null = null;
-  for (const event of trace.events) {
-    if (event.actor !== "client") continue;
-    if (event.kind === "send") {
-      if (backoffFrom !== null) spans.push({ from: backoffFrom, to: event.at, kind: "backoff" });
-      backoffFrom = null;
-      waitFrom = event.at;
-    }
-    const ends = event.kind === "timeout" || event.kind === "give-up" || event.kind === "receive";
-    if (ends && waitFrom !== null) {
-      spans.push({ from: waitFrom, to: event.at, kind: "wait" });
-      waitFrom = null;
-      if (event.state.client === "backoff") backoffFrom = event.at;
-    }
-  }
-  return spans;
-}
-
-/** Client timeouts, where the client stopped waiting for an attempt. */
-export function timeoutsOf(trace: Trace): TraceEvent[] {
-  return trace.events.filter((event) => event.kind === "timeout" || event.kind === "give-up");
-}
-
-/**
- * A numbered step: requests, key-store decisions, charges and responses the client reads, in
- * event order.
- */
-export type StepKind = "request" | "key" | "charge" | "response";
-
-export interface Step {
-  readonly n: number;
-  readonly kind: StepKind;
-  readonly at: number;
-  readonly attempt: number;
-  readonly tone: Tone;
-  readonly message?: Message;
-  readonly keyOp?: KeyOp;
-  readonly charge?: Charge;
-}
-
-export function stepsOf(trace: Trace): Step[] {
-  const messages = messagesOf(trace);
-  const keyOps = keyOpsOf(trace).filter((op) => op.kind !== "store");
-  const charges = chargesOf(trace);
-  const steps: Omit<Step, "n">[] = [];
-  for (const event of trace.events) {
-    if (event.kind === "send" || event.kind === "respond") {
-      const direction = event.kind === "send" ? "request" : "response";
-      const message = messages.find(
-        (item) => item.attempt === event.attempt && item.direction === direction,
-      );
-      // A response the client no longer waits for is drawn faded, without a number.
-      if (message && !message.ignored) {
-        steps.push({
-          kind: direction,
-          at: event.at,
-          attempt: event.attempt,
-          tone: message.tone,
-          message,
-        });
-      }
-    }
-    if (event.actor === "db" && event.kind !== "store") {
-      const keyOp = keyOps.find((op) => op.attempt === event.attempt && op.at === event.at);
-      if (keyOp) {
-        steps.push({ kind: "key", at: event.at, attempt: event.attempt, tone: keyOp.tone, keyOp });
-      }
-    }
-    if (event.kind === "charge") {
-      const charge = charges.find((item) => item.attempt === event.attempt);
-      if (charge) {
-        steps.push({
-          kind: "charge",
-          at: event.at,
-          attempt: event.attempt,
-          tone: charge.tone,
-          charge,
-        });
-      }
-    }
-  }
-  return steps.map((step, index) => ({ ...step, n: index + 1 }));
 }

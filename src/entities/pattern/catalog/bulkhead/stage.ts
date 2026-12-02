@@ -1,35 +1,10 @@
-import {
+import type {
   BulkheadSimulation,
-  HEALTHY,
-  type Dependency,
-  type Fault,
-  type Isolation,
-  type SimulationParams,
+  Dependency,
 } from "@/entities/pattern/catalog/bulkhead/simulation";
 import type { Tone } from "@/shared/sim/palette";
 import type { Permit } from "@/shared/sim/permits";
 import type { SlotItem } from "@/shared/sim/slots";
-
-/** Drawing helpers shared by the detail simulation and the card thumbnail. */
-
-/** How long a slowdown lasts, as in the thumbnail scenario (2 s to 5.5 s). */
-export const SLOWDOWN_MS = 3500;
-
-/** Inventory answers slowly from `from` to `until`, taking about `latencyMs` per call. */
-export interface Slowdown {
-  readonly from: number;
-  readonly until: number;
-  readonly latencyMs: number;
-}
-
-/** The run starts with the thumbnail's slowdown so the contrast shows without a click. */
-export const FIRST_SLOWDOWN: Slowdown = { from: 2000, until: 5500, latencyMs: 3000 };
-
-export function faultAt(slowdown: Slowdown | null, ms: number): Fault {
-  return slowdown && ms >= slowdown.from && ms < slowdown.until
-    ? { slow: "inventory", slowLatencyMs: slowdown.latencyMs }
-    : HEALTHY;
-}
 
 /** How long a call takes to cross a lane on the stage (drawing only). */
 export const HOP_MS = 140;
@@ -175,48 +150,4 @@ export function callPackets(sim: BulkheadSimulation): CallPacket[] {
     }
   }
   return packets;
-}
-
-/** Pricing rejections per bucket in both runs, for the strip under the diagram. */
-export const BUCKET_MS = 250;
-export const HISTORY_BUCKETS = 40;
-
-export interface Bucket {
-  readonly shared: number;
-  readonly split: number;
-  readonly slow: boolean;
-}
-
-/** Records pricing rejections of the two runs per BUCKET_MS; call after every tick. */
-export class History {
-  readonly buckets: Bucket[] = [];
-  private nextAt = BUCKET_MS;
-  private last = { shared: 0, split: 0 };
-
-  record(shared: BulkheadSimulation, split: BulkheadSimulation, slow: boolean): void {
-    if (shared.now < this.nextAt) return;
-    const now = {
-      shared: shared.counters.pricing.rejected,
-      split: split.counters.pricing.rejected,
-    };
-    this.buckets.push({
-      shared: now.shared - this.last.shared,
-      split: now.split - this.last.split,
-      slow,
-    });
-    if (this.buckets.length > HISTORY_BUCKETS) this.buckets.shift();
-    this.last = now;
-    this.nextAt += BUCKET_MS;
-  }
-}
-
-/** The two runs the stage compares: one shared pool and a pool per dependency. */
-export interface Runs {
-  readonly shared: BulkheadSimulation;
-  readonly split: BulkheadSimulation;
-}
-
-export function newRuns(params: SimulationParams): Runs {
-  const run = (isolation: Isolation) => new BulkheadSimulation({ ...params, isolation });
-  return { shared: run("shared"), split: run("per-dependency") };
 }

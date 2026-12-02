@@ -16,7 +16,6 @@ import type { Tone } from "@/shared/sim/palette";
 /** Helpers shared by the detail simulation and the card thumbnail. */
 
 export type Session = "T1" | "T2";
-export const SESSIONS: readonly Session[] = ["T1", "T2"];
 
 /* ---------- Steps ---------- */
 
@@ -239,15 +238,6 @@ export function outcomeTone(outcome: LiveOutcome): Tone {
       return "block";
   }
 }
-
-/** Tone of a finished run, for the matrix cells and the dots on the option buttons. */
-export const RUN_TONE: Record<Outcome, Tone> = {
-  anomaly: "fail",
-  hidden: "on",
-  waited: "block",
-  aborted: "block",
-  "waited-aborted": "block",
-};
 
 /** One cell of the matrix: how a recorded run ended, with the error code when one was rolled back. */
 export interface Cell {

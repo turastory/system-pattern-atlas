@@ -53,15 +53,6 @@ export function stepVerb(step: RecordedStep): string {
   }
 }
 
-/** The recorded SQL as sent; MySQL's two-statement begin shows its isolation part only. */
-export function shortStatement(step: RecordedStep): string {
-  if (step.action !== "begin") return step.statement;
-  const level = /ISOLATION LEVEL ([A-Z ]+?)(;|$)/.exec(step.statement)?.[1] ?? "";
-  return step.statement.startsWith("BEGIN")
-    ? `BEGIN ISOLATION LEVEL ${level}`
-    : `SET TRANSACTION ISOLATION LEVEL ${level}`;
-}
-
 /** Badge tone: ink once it ran, amber while it waits or when it was rejected, grey otherwise. */
 export function stepTone(view: StepView): Tone {
   switch (view.kind) {
@@ -206,12 +197,6 @@ export function snapshotBand(
 /** The rows each scenario starts with (research/verify/snapshot-isolation/run.mjs). */
 export function initialRows(run: RecordedRun): Readonly<Record<string, number>> {
   return run.scenario === "read-only-anomaly" ? { x: 0, y: 0 } : { x: 10 };
-}
-
-export function tableOf(run: RecordedRun): { readonly name: string; readonly column: string } {
-  return run.scenario === "read-only-anomaly"
-    ? { name: "accounts", column: "balance" }
-    : { name: "kv", column: "v" };
 }
 
 /** The rows a statement names in its WHERE clause, or every row. */
@@ -446,8 +431,6 @@ export type LiveOutcome =
   | { readonly kind: "both"; readonly state: string }
   | { readonly kind: "rolled-back"; readonly state: string };
 
-export type OutcomeKind = LiveOutcome["kind"];
-
 function readsOf(run: RecordedRun, session: string): string[] {
   return run.steps
     .filter((step) => step.session === session && step.action === "read" && step.result === "ok")
@@ -510,24 +493,4 @@ export function outcomeTone(outcome: LiveOutcome): Tone {
 /** How a whole run ends, for the dots on the option buttons. */
 export function endOf(run: RecordedRun): LiveOutcome {
   return liveOutcome(run, run.steps.length);
-}
-
-/**
- * The step whose note turns red once the anomaly is final: the write that overwrote the other
- * (lost update), T1's second read (non-repeatable read) or T3's report (read-only anomaly).
- */
-export function anomalyStep(run: RecordedRun): number | null {
-  if (!run.final.anomaly) return null;
-  const last = (match: (step: RecordedStep) => boolean) => {
-    const index = run.steps.findLastIndex(match);
-    return index < 0 ? null : index;
-  };
-  switch (run.scenario) {
-    case "snapshot-start":
-      return last((step) => step.session === "T1" && step.action === "read");
-    case "read-only-anomaly":
-      return last((step) => step.session === "T3" && step.action === "read");
-    default:
-      return last((step) => step.session === "T2" && step.action === "write");
-  }
 }

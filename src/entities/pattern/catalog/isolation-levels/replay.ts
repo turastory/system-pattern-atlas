@@ -11,7 +11,6 @@
  */
 
 export type Database = "postgresql" | "mysql";
-export type StepAction = "begin" | "read" | "write" | "commit" | "rollback";
 
 export interface RecordedStep {
   readonly session: string;

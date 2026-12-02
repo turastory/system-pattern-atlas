@@ -1,8 +1,6 @@
 import {
-  HORIZON_MS,
   ORDERS,
   type ConsumerId,
-  type EventKind,
   type StageState,
   type Trace,
 } from "@/entities/pattern/catalog/duplicate-processing/simulation";
@@ -15,63 +13,6 @@ import type { Tone } from "@/shared/sim/palette";
 
 /** How long a poll or a commit takes to cross its wire on the stage. */
 export const HOP_MS = 400;
-
-/** The numbered steps; a run shows the ones it reaches, in the order they first happen. */
-export type StepId = "poll" | "charge" | "leave" | "crash" | "assign" | "commit" | "commitFailed";
-
-const KIND_STEP: Record<EventKind, StepId> = {
-  poll: "poll",
-  charged: "charge",
-  replayed: "charge",
-  "left-group": "leave",
-  crash: "crash",
-  assigned: "assign",
-  commit: "commit",
-  "commit-failed": "commitFailed",
-};
-
-export const STEP_TONE: Record<StepId, Tone> = {
-  poll: "on",
-  charge: "on",
-  leave: "block",
-  crash: "fail",
-  assign: "block",
-  commit: "on",
-  commitFailed: "fail",
-};
-
-/** Steps of the whole run, in the order of their first event. */
-export function stepsOf(trace: Trace): StepId[] {
-  const steps: StepId[] = [];
-  for (const event of trace.events) {
-    const step = KIND_STEP[event.kind];
-    if (!steps.includes(step)) steps.push(step);
-  }
-  return steps;
-}
-
-/** How many times each step has happened by `now`. */
-export function stepCounts(trace: Trace, now: number): Record<StepId, number> {
-  const counts: Record<StepId, number> = {
-    poll: 0,
-    charge: 0,
-    leave: 0,
-    crash: 0,
-    assign: 0,
-    commit: 0,
-    commitFailed: 0,
-  };
-  for (const event of trace.events) {
-    if (event.at > now) break;
-    counts[KIND_STEP[event.kind]] += 1;
-  }
-  return counts;
-}
-
-/** The run is over: every order committed, or the model's horizon. */
-export function endOf(trace: Trace): number {
-  return trace.drained ? (trace.events.at(-1)?.at ?? 0) : HORIZON_MS;
-}
 
 /** One payment call: it runs from `start` to `end`, when the provider answered. */
 export interface Charge {
@@ -188,38 +129,6 @@ export function mostCharged(state: StageState): { readonly order: string; readon
 /** Partition cell tone: grey before its first charge, ink once, red once money moved again. */
 export function orderTone(times: number): Tone {
   return times > 1 ? "fail" : times === 1 ? "on" : "idle";
-}
-
-/** Times a consumer left the group, and its CommitFailedException and commits, for the rows. */
-export interface RowMarks {
-  readonly leaves: readonly { readonly at: number; readonly until: number }[];
-  readonly commits: readonly number[];
-  readonly commitFailures: readonly number[];
-  /** A crash and the assignment of its partition to the other member. */
-  readonly crash: { readonly at: number; readonly takeoverAt: number } | null;
-}
-
-export function rowMarks(trace: Trace, consumer: ConsumerId, now: number): RowMarks {
-  const leaves: { at: number; until: number }[] = [];
-  const commits: number[] = [];
-  const commitFailures: number[] = [];
-  let crash: { at: number; takeoverAt: number } | null = null;
-  for (const event of trace.events) {
-    if (event.at > now) break;
-    if (event.consumer !== consumer && event.kind !== "assigned") continue;
-    if (event.kind === "left-group") leaves.push({ at: event.at, until: now });
-    if (event.kind === "commit") commits.push(event.at);
-    if (event.kind === "commit-failed" && event.consumer === consumer) {
-      commitFailures.push(event.at);
-      const open = leaves.at(-1);
-      if (open && open.until === now) leaves[leaves.length - 1] = { ...open, until: event.at };
-    }
-    if (event.kind === "crash") crash = { at: event.at, takeoverAt: now };
-    if (event.kind === "assigned" && crash && crash.takeoverAt === now) {
-      crash = { ...crash, takeoverAt: event.at };
-    }
-  }
-  return { leaves, commits, commitFailures, crash };
 }
 
 /** Share of the crashed member's session timeout still left, while nobody owns the partition. */

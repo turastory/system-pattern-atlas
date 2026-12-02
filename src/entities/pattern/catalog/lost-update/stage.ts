@@ -3,7 +3,6 @@ import {
   STEP_COUNT,
   stepView,
   tickAt,
-  type Outcome,
   type RecordedRun,
   type RecordedStep,
   type Session,
@@ -43,15 +42,6 @@ export function stepVerb(step: RecordedStep): string {
     default:
       return "COMMIT";
   }
-}
-
-/** The recorded SQL as sent; MySQL's two-statement begin shows its isolation part only. */
-export function shortStatement(step: RecordedStep): string {
-  if (step.action !== "begin") return step.statement;
-  const level = /ISOLATION LEVEL ([A-Z ]+?)(;|$)/.exec(step.statement)?.[1] ?? "";
-  return step.statement.startsWith("BEGIN")
-    ? `BEGIN ISOLATION LEVEL ${level}`
-    : `SET TRANSACTION ISOLATION LEVEL ${level}`;
 }
 
 /**
@@ -196,9 +186,6 @@ export interface CounterView {
   readonly lost: boolean;
 }
 
-/** Rows the table keeps room for: the committed row and up to two uncommitted writes. */
-export const TABLE_SLOTS = 3;
-
 export function counterAt(run: RecordedRun, cursor: number): CounterView {
   const tick = tickAt(run, cursor);
   const value = tick.committed;
@@ -279,11 +266,3 @@ export function outcomeTone(outcome: LiveOutcome): Tone {
       return "block";
   }
 }
-
-/** Tone of a finished run, for the dots on the option buttons. */
-export const RUN_TONE: Record<Outcome, Tone> = {
-  lost: "fail",
-  both: "on",
-  aborted: "block",
-  conflict: "block",
-};
