@@ -87,6 +87,19 @@ export const COPY = {
     lockTimeoutTip:
       "이 시간 안에 행 잠금을 얻지 못하면 UPDATE가 실패합니다. 0이면 PostgreSQL처럼 끝없이 기다립니다.",
     forever: "0 (무한)",
+    story: {
+      prepare: "PREPARE 전송",
+      votesYes: "모두 yes",
+      voteNo: "no 투표",
+      log: (decision: string) => `${decision} 기록`,
+      crash: "코디네이터 장애",
+      restartLogged: (decision: string) => `재시작, 로그의 ${decision} 전송`,
+      restartPresumed: "재시작, 기록 없어 ABORT",
+      phase2: (command: string) => `${command} 전송`,
+      wait: "다른 쓰기 UPDATE 대기",
+      granted: "다른 쓰기 행 잠금 획득",
+      timeout: "다른 쓰기 lock_timeout",
+    },
   },
   en: {
     title: "Two-phase commit simulation",
@@ -166,6 +179,19 @@ export const COPY = {
     lockTimeoutTip:
       "If the UPDATE can't get the row lock in this time, it fails. 0 waits forever, as in PostgreSQL.",
     forever: "0 (forever)",
+    story: {
+      prepare: "PREPARE sent",
+      votesYes: "all vote yes",
+      voteNo: "a no vote",
+      log: (decision: string) => `log ${decision}`,
+      crash: "coordinator crashes",
+      restartLogged: (decision: string) => `restart, resend logged ${decision}`,
+      restartPresumed: "restart, nothing logged: ABORT",
+      phase2: (command: string) => `${command} sent`,
+      wait: "other writer's UPDATE waits",
+      granted: "other writer gets the row",
+      timeout: "other writer hits lock_timeout",
+    },
   },
 } as const satisfies Record<Locale, unknown>;
 

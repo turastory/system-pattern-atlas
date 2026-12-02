@@ -16,11 +16,7 @@ export const guide: PatternGuide = {
     "트랜잭션 관리자 없이 켜 두지 않습니다. PostgreSQL 문서는 준비된 트랜잭션을 추적해 바로 끝내 줄 외부 관리자가 없다면 max_prepared_transactions를 0으로 두라고 합니다. 실수로 만들어진 뒤 잊힌 준비된 트랜잭션이 문제를 일으키는 것을 막기 위해서입니다.",
   ],
   tradeoffs: [
-    "준비를 마친 참여자는 혼자 결정하지 못합니다. Gray와 Lamport의 정의에서 준비 상태의 참여자는 다른 모든 참여자도 커밋하기로 했을 때만 커밋할 수 있습니다. PostgreSQL에서 PREPARE TRANSACTION 뒤의 트랜잭션은 디스크에 저장되고 세션에서 떨어집니다. 이 항목의 검증에서 준비된 트랜잭션은 세션을 모두 끊어도, 서버를 SIGKILL로 죽였다 살려도 pg_prepared_xacts에 남고 행 잠금도 유지됐습니다.",
-    "결정은 2단계 전에 코디네이터 로그에 남깁니다. Gray와 Lamport는 코디네이터가 커밋을 보내기 전에 결정을 안정 저장소에 쓴다고 설명합니다. 코디네이터가 이 기록 뒤에 죽으면 예제는 복구 때 로그의 결정을 다시 보냅니다. 기록 전에 죽었다면 커밋을 보낸 적이 없으므로 예제는 중단으로 처리합니다(presumed abort). Kafka도 트랜잭션 로그에 prepare_commit을 쓴 뒤에는 그 트랜잭션이 반드시 커밋된다고 설명합니다.",
     "in-doubt 트랜잭션을 찾아 끝내는 경로가 있어야 합니다. PostgreSQL은 pg_prepared_xacts에 준비된 트랜잭션을 보여 주고, COMMIT PREPARED와 ROLLBACK PREPARED는 어느 세션에서나 실행할 수 있습니다. MySQL은 XA RECOVER가 PREPARED 상태의 XA 트랜잭션을 보여 주고, 8.4에서는 xa_detach_on_prepare가 기본으로 켜져 다른 연결이 커밋하거나 롤백할 수 있습니다. Citus 블로그는 코디네이터가 영구히 사라지면 워커의 트랜잭션이 끝내 해결되지 않을 수 있다고 경고합니다.",
-    "PostgreSQL은 준비 기능이 기본으로 꺼져 있습니다. max_prepared_transactions는 기본 0이고 서버를 재시작해야 바뀝니다. 이 항목의 검증에서 0일 때 PREPARE TRANSACTION은 prepared transactions are disabled 오류를 내고 트랜잭션은 롤백됐습니다. 문서는 쓸 거라면 max_connections 이상으로 두라고 하고, 스탠바이는 프라이머리와 같거나 큰 값이어야 쿼리를 받습니다. gid는 200바이트 미만의 문자열 리터럴이고, 준비 중인 다른 트랜잭션과 겹치면 거절됩니다.",
-    "같은 행을 기다리는 쪽은 lock_timeout으로 끊습니다. 준비된 트랜잭션의 잠금에 막힌 문장은 PostgreSQL 기본값(lock_timeout = 0)에서 끝없이 기다립니다. 이 항목의 검증에서 lock_timeout을 1초로 둔 세션은 같은 행 UPDATE가 lock timeout 오류로 끝났고, 다른 행 UPDATE는 막히지 않았습니다. 이 시뮬레이션에서 lock_timeout을 1000ms로 두면 쓰기는 코디네이터가 돌아오기 전에 실패합니다.",
   ],
   cases: [
     {

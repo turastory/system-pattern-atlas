@@ -28,6 +28,10 @@ export const twoPhaseCommitPattern: Pattern = {
     import("@/entities/pattern/catalog/two-phase-commit/TwoPhaseCommitDemo").then(
       (m) => m.TwoPhaseCommitDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/two-phase-commit/TwoPhaseCommitStory").then(
+      (m) => m.TwoPhaseCommitStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/two-phase-commit/TwoPhaseCommitThumbnail").then(
       (m) => m.TwoPhaseCommitThumbnail,
