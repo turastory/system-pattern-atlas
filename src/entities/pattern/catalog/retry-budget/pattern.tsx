@@ -27,6 +27,10 @@ export const retryBudgetPattern: Pattern = {
     import("@/entities/pattern/catalog/retry-budget/RetryBudgetDemo").then(
       (m) => m.RetryBudgetDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/retry-budget/RetryBudgetStory").then(
+      (m) => m.RetryBudgetStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/retry-budget/RetryBudgetThumbnail").then(
       (m) => m.RetryBudgetThumbnail,
