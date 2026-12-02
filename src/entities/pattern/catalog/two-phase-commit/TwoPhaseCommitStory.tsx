@@ -5,9 +5,10 @@ import { useLocale } from "@/shared/i18n/locale";
 
 /** The entry as chapters, each looping one fixed run of the two-phase commit model. */
 export function TwoPhaseCommitStory() {
-  const chapters = STORY[useLocale()].map((chapter) => ({
+  const story = STORY[useLocale()];
+  const chapters = story.chapters.map((chapter) => ({
     ...chapter,
     scene: <TwoPhaseCommitScene params={chapter.scene} />,
   }));
-  return <StoryChapters chapters={chapters} />;
+  return <StoryChapters chapters={chapters} keywords={story.keywords} />;
 }

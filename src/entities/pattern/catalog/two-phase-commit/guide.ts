@@ -6,14 +6,14 @@ export const guide: PatternGuide = {
   origin:
     "Jim Gray와 Leslie Lamport는 2004년 논문 「Consensus on Transaction Commit」에서 2단계 커밋을 고전적인 트랜잭션 커밋 프로토콜로 소개하며 Gray의 1978년 강의록 「Notes on Data Base Operating Systems」를 출처로 듭니다. 같은 논문은 코디네이터가 하나뿐이라 그 장애가 프로토콜을 막는다(block)고 지적합니다. 대안으로 코디네이터 2F+1개 중 F+1개만 살아 있으면 진행하는 Paxos Commit을 제안하고, 2단계 커밋을 F = 0인 경우로 보였습니다.",
   whenToUse: [
-    "여러 DB의 변경이 함께 커밋되거나 함께 취소돼야 합니다. MySQL 문서는 모든 브랜치가 준비됐다고 답하면 모두 커밋하고, 하나라도 못 한다고 답하면 모두 롤백한다고 설명합니다. 준비된 변경은 커밋 전까지 다른 세션에 보이지 않습니다. 이 항목의 검증에서 PostgreSQL은 PREPARE 뒤에도 COMMIT PREPARED 전까지 이전 잔액을 돌려줍니다.",
-    "한 시스템 안에서 샤드나 파티션을 묶습니다. Spanner는 split에 걸친 트랜잭션에, Kafka는 여러 파티션에 쓰는 트랜잭션에 코디네이터 기반 2단계 커밋을 씁니다. Citus는 PostgreSQL의 PREPARE TRANSACTION으로 여러 워커의 변경을 묶습니다. 셋 다 코디네이터와 참여자를 한 시스템이 운영하고, 코디네이터의 상태도 복제하거나 다시 읽을 수 있게 둡니다.",
-    "모든 참여자가 XA나 PREPARE TRANSACTION을 지원합니다. MySQL은 InnoDB에서 XA를 지원하고, PostgreSQL은 PREPARE TRANSACTION, COMMIT PREPARED, ROLLBACK PREPARED를 제공합니다. PostgreSQL 문서는 이 명령이 외부 트랜잭션 관리자를 위한 것이라 애플리케이션이 직접 쓰지 말라고 합니다.",
+    "여러 DB의 변경이 함께 커밋되거나 함께 취소돼야 할 때. MySQL 문서는 모든 브랜치가 준비됐다고 답하면 모두 커밋하고, 하나라도 못 한다고 답하면 모두 롤백한다고 설명합니다. 준비된 변경은 커밋 전까지 다른 세션에 보이지 않습니다. 이 항목의 검증에서 PostgreSQL은 PREPARE 뒤에도 COMMIT PREPARED 전까지 이전 잔액을 돌려줍니다.",
+    "한 시스템 안에서 샤드나 파티션을 묶을 때. Spanner는 split에 걸친 트랜잭션에, Kafka는 여러 파티션에 쓰는 트랜잭션에 코디네이터 기반 2단계 커밋을 씁니다. Citus는 PostgreSQL의 PREPARE TRANSACTION으로 여러 워커의 변경을 묶습니다. 셋 다 코디네이터와 참여자를 한 시스템이 운영하고, 코디네이터의 상태도 복제하거나 다시 읽을 수 있게 둡니다.",
+    "모든 참여자가 XA나 PREPARE TRANSACTION을 지원할 때. MySQL은 InnoDB에서 XA를 지원하고, PostgreSQL은 PREPARE TRANSACTION, COMMIT PREPARED, ROLLBACK PREPARED를 제공합니다. PostgreSQL 문서는 이 명령이 외부 트랜잭션 관리자를 위한 것이라 애플리케이션이 직접 쓰지 말라고 합니다.",
   ],
   whenNotToUse: [
-    "독립적으로 배포하는 서비스 사이에는 쓰지 않습니다. microservices.io는 서비스에 걸친 트랜잭션에서 2PC를 선택지에서 빼고 사가를 씁니다. DB나 메시지 브로커가 2PC를 지원하지 않을 수 있고, 서비스를 DB와 브로커 모두에 묶는 것도 바람직하지 않다고 설명합니다.",
-    "코디네이터 장애 동안 잠금이 남으면 안 됩니다. Gray와 Lamport는 모든 참여자가 준비됐다고 답한 뒤 코디네이터가 죽으면, 참여자들이 커밋인지 중단인지 알 방법이 없다고 설명합니다. PostgreSQL 문서는 준비된 트랜잭션이 쥔 잠금을 계속 유지하고, 오래 두면 VACUUM을 방해하며 극단적으로는 트랜잭션 ID wraparound를 막으려 DB가 멈출 수 있다고 경고합니다. 이 시뮬레이션에서 코디네이터가 3000ms 멈추면 두 참여자는 3800ms 동안 준비 상태로 잠금을 쥐고, 같은 행을 바꾸려는 쓰기는 3200ms를 기다립니다.",
-    "트랜잭션 관리자 없이 켜 두지 않습니다. PostgreSQL 문서는 준비된 트랜잭션을 추적해 바로 끝내 줄 외부 관리자가 없다면 max_prepared_transactions를 0으로 두라고 합니다. 실수로 만들어진 뒤 잊힌 준비된 트랜잭션이 문제를 일으키는 것을 막기 위해서입니다.",
+    "독립적으로 배포하는 서비스 사이의 트랜잭션. microservices.io는 서비스에 걸친 트랜잭션에서 2PC를 선택지에서 빼고 사가를 씁니다. DB나 메시지 브로커가 2PC를 지원하지 않을 수 있고, 서비스를 DB와 브로커 모두에 묶는 것도 바람직하지 않다고 설명합니다.",
+    "코디네이터 장애 동안 잠금이 남으면 안 될 때. Gray와 Lamport는 모든 참여자가 준비됐다고 답한 뒤 코디네이터가 죽으면, 참여자들이 커밋인지 중단인지 알 방법이 없다고 설명합니다. PostgreSQL 문서는 준비된 트랜잭션이 쥔 잠금을 계속 유지하고, 오래 두면 VACUUM을 방해하며 극단적으로는 트랜잭션 ID wraparound를 막으려 DB가 멈출 수 있다고 경고합니다. 이 시뮬레이션에서 코디네이터가 3000ms 멈추면 두 참여자는 3800ms 동안 준비 상태로 잠금을 쥐고, 같은 행을 바꾸려는 쓰기는 3200ms를 기다립니다.",
+    "준비된 트랜잭션을 관리할 트랜잭션 관리자가 없을 때. PostgreSQL 문서는 준비된 트랜잭션을 추적해 바로 끝내 줄 외부 관리자가 없다면 max_prepared_transactions를 0으로 두라고 합니다. 실수로 만들어진 뒤 잊힌 준비된 트랜잭션이 문제를 일으키는 것을 막기 위해서입니다.",
   ],
   cases: [
     {

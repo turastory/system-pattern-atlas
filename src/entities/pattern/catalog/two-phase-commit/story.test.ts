@@ -3,16 +3,17 @@ import { describe, expect, it } from "vitest";
 import { runScenario } from "@/entities/pattern/catalog/two-phase-commit/simulation";
 import { endingOf } from "@/entities/pattern/catalog/two-phase-commit/stage";
 import { STORY } from "@/entities/pattern/catalog/two-phase-commit/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const run = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return runScenario(chapter.scene);
 };
 
 describe("two-phase commit story", () => {
   it("ends each chapter the way its text says", () => {
-    expect(STORY.ko.map((chapter) => endingOf(runScenario(chapter.scene)))).toEqual([
+    expect(STORY.ko.chapters.map((chapter) => endingOf(runScenario(chapter.scene)))).toEqual([
       "committed",
       "aborted",
       "aborted-after-restart",
@@ -20,7 +21,9 @@ describe("two-phase commit story", () => {
       "writer-timeout",
       "aborted",
     ]);
-    expect(STORY.ko.every((chapter) => runScenario(chapter.scene).outcome.atomic)).toBe(true);
+    expect(STORY.ko.chapters.every((chapter) => runScenario(chapter.scene).outcome.atomic)).toBe(
+      true,
+    );
   });
 
   it("makes the writer wait 200 ms for COMMIT PREPARED without a crash", () => {
@@ -65,9 +68,15 @@ describe("two-phase commit story", () => {
     expect(trace.outcome.inDoubtMs).toEqual({ "accounts-1": 0, "accounts-2": 0 });
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
