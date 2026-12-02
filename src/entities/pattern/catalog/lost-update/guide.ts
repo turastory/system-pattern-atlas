@@ -17,11 +17,6 @@ export const guide: PatternGuide = {
     "읽지 않고 SQL 한 문장으로 고칩니다. UPDATE ... SET value = value + 1은 애플리케이션 계산이 없어 이 순서가 생기지 않습니다. PostgreSQL REPEATABLE READ 이상에서는 이 문장도 40001로 실패할 수 있습니다.",
   ],
   tradeoffs: [
-    "READ COMMITTED와 InnoDB REPEATABLE READ는 막지 못합니다. 실행 결과 PostgreSQL 17의 READ COMMITTED와 MySQL 8.4 InnoDB의 READ COMMITTED, REPEATABLE READ에서 두 트랜잭션이 0을 읽었습니다. T2의 UPDATE는 T1의 행 잠금을 기다린 뒤 1을 썼고, 둘 다 커밋해 카운터가 2가 아니라 1이 됐습니다. MySQL 문서에 따르면 InnoDB의 스냅샷은 트랜잭션 안의 SELECT에 적용되고 DML에는 꼭 적용되지 않습니다. UPDATE는 다른 트랜잭션이 막 커밋한 행을 고칠 수 있으므로, 읽은 뒤 바뀌었는지 확인하지 않습니다.",
-    "PostgreSQL REPEATABLE READ는 막지만 재시도가 필요합니다. 실행 결과 T2의 UPDATE가 T1의 커밋까지 기다린 뒤 SQLSTATE 40001, could not serialize access due to concurrent update로 실패했습니다. value = value + 1, FOR UPDATE, 버전 비교도 이 수준과 SERIALIZABLE에서는 같은 오류가 났습니다. 애플리케이션은 트랜잭션 전체를 처음부터 다시 실행해야 합니다.",
-    "원자적 UPDATE가 가장 단순합니다. 실행 결과 SET value = value + 1은 두 DB의 READ COMMITTED와 InnoDB REPEATABLE READ에서 T2가 T1의 커밋을 기다린 뒤 1에 더해 2가 됐습니다. 새 값을 SQL 식으로 쓸 수 있을 때만 됩니다. 재고가 0 아래로 내려가면 안 되는 조건은 WHERE stock >= 1처럼 문장에 넣고, 바뀐 행 수로 성공을 판단합니다.",
-    "애플리케이션 계산이 필요하면 SELECT ... FOR UPDATE를 씁니다. 실행 결과 PostgreSQL READ COMMITTED와 InnoDB 세 수준에서 T2의 FOR UPDATE가 T1의 커밋까지 기다린 뒤 1을 읽어 2를 썼습니다. 잠금은 커밋까지 유지되므로 트랜잭션 안에서 외부 호출을 하지 않습니다. 대기를 제한하려면 PostgreSQL은 lock_timeout(55P03), InnoDB는 innodb_lock_wait_timeout을 씁니다.",
-    "버전 컬럼은 잠그지 않고 충돌을 알려 줍니다. 실행 결과 PostgreSQL READ COMMITTED와 InnoDB READ COMMITTED, REPEATABLE READ에서 T2의 UPDATE ... WHERE version = 0이 0행을 바꿨습니다. 오류가 나지 않으므로 바뀐 행 수를 반드시 확인하고, 0이면 다시 읽어 재시도하거나 사용자에게 알립니다. 읽기와 쓰기가 다른 요청에 있어도 됩니다.",
     "InnoDB SERIALIZABLE은 둘 다 먼저 읽으면 교착 상태로 막습니다. autocommit이 꺼져 있으면 일반 SELECT가 SELECT ... FOR SHARE로 바뀌기 때문입니다. 실행 결과 MySQL 8.4에서 두 트랜잭션이 일반 SELECT로 공유 잠금을 잡았고, T1의 UPDATE가 T2를 기다리는 동안 T2의 UPDATE가 ERROR 1213 (40001) Deadlock found when trying to get lock으로 되돌려졌습니다. 이 실행에서는 앞에 일반 SELECT가 있었으므로 value = value + 1과 버전 비교도 같았고, SELECT ... FOR UPDATE로 읽은 실행은 T2가 기다린 뒤 2를 썼습니다. MySQL 문서도 두 사용자가 카운터를 FOR SHARE로 동시에 읽으면 교착 상태가 난다며 FOR UPDATE를 권합니다.",
   ],
   cases: [

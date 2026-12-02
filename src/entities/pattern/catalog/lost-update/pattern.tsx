@@ -24,6 +24,8 @@ export const lostUpdatePattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/lost-update/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/lost-update/LostUpdateDemo").then((m) => m.LostUpdateDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/lost-update/LostUpdateStory").then((m) => m.LostUpdateStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/lost-update/LostUpdateThumbnail").then(
       (m) => m.LostUpdateThumbnail,
