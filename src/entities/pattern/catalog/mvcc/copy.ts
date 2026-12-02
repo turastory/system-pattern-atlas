@@ -84,6 +84,11 @@ export const COPY = {
     related: "관련 항목",
     links: { "snapshot-isolation": "스냅샷 격리", "isolation-levels": "격리 수준" },
     thumb: { pages: "페이지" },
+    story: {
+      begin: "L  BEGIN ISOLATION LEVEL REPEATABLE READ, SELECT a",
+      update: (tick: number) => `W  틱 ${tick}: 모든 행 UPDATE, COMMIT`,
+      commit: "L  COMMIT",
+    },
   },
   en: {
     title: "MVCC simulation",
@@ -163,5 +168,10 @@ export const COPY = {
     related: "Related",
     links: { "snapshot-isolation": "Snapshot isolation", "isolation-levels": "Isolation levels" },
     thumb: { pages: "pages" },
+    story: {
+      begin: "L  BEGIN ISOLATION LEVEL REPEATABLE READ, SELECT a",
+      update: (tick: number) => `W  tick ${tick}: UPDATE every row, COMMIT`,
+      commit: "L  COMMIT",
+    },
   },
 } as const satisfies Record<Locale, unknown>;

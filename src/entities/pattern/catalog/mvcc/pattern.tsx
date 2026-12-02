@@ -29,6 +29,7 @@ export const mvccPattern: Pattern = {
   tags: ["PostgreSQL", "MySQL", "InnoDB", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/mvcc/guide").then((m) => m.guide),
   loadPreview: () => import("@/entities/pattern/catalog/mvcc/MvccDemo").then((m) => m.MvccDemo),
+  loadStory: () => import("@/entities/pattern/catalog/mvcc/MvccStory").then((m) => m.MvccStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/mvcc/MvccThumbnail").then((m) => m.MvccThumbnail),
   sources: [
