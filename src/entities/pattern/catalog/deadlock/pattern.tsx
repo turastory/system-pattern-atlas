@@ -24,6 +24,8 @@ export const deadlockPattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/deadlock/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/deadlock/DeadlockDemo").then((m) => m.DeadlockDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/deadlock/DeadlockStory").then((m) => m.DeadlockStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/deadlock/DeadlockThumbnail").then(
       (m) => m.DeadlockThumbnail,
