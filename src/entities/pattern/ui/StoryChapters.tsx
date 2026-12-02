@@ -119,15 +119,21 @@ function ChapterLink({
   );
 }
 
-/** Index of the chapter that introduces `term`: by its keyword, else by a marked term in its text. */
+/**
+ * Index of the chapter that introduces `term`, ignoring case: by its keyword, else by a marked
+ * term in its text.
+ */
 export function chapterOfKeyword(
   chapters: readonly Pick<StoryChapterView, "keyword" | "body" | "note">[],
   term: string,
 ): number {
-  const byKeyword = chapters.findIndex((chapter) => chapter.keyword === term);
+  const wanted = term.toLowerCase();
+  const byKeyword = chapters.findIndex((chapter) => chapter.keyword?.toLowerCase() === wanted);
   if (byKeyword >= 0) return byKeyword;
   return chapters.findIndex((chapter) =>
-    [...chapter.body, chapter.note?.text ?? ""].some((text) => text.includes(`**${term}`)),
+    [...chapter.body, chapter.note?.text ?? ""].some((text) =>
+      text.toLowerCase().includes(`**${wanted}`),
+    ),
   );
 }
 
