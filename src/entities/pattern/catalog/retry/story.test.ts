@@ -6,12 +6,13 @@ import {
   STORY,
   type RetryScene,
 } from "@/entities/pattern/catalog/retry/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const ending = (scene: RetryScene) => replayScene(scene, Infinity).sim;
 
 describe("retry story", () => {
   it("plays the chapters in the order the text tells them", () => {
-    expect(STORY.ko.map((chapter) => chapter.scene)).toEqual([
+    expect(STORY.ko.chapters.map((chapter) => chapter.scene)).toEqual([
       SCENES.noRetry,
       SCENES.retry,
       SCENES.retryPosts,
@@ -55,9 +56,15 @@ describe("retry story", () => {
     expect(without.counters.attempts).toBe(167);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });

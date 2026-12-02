@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "Use it on remote calls whose failures pass quickly. A momentary loss of connectivity, a service that is briefly unavailable, or a timeout from a busy service often succeeds when sent again after a short delay. In the simulation, half of all attempts fail with 503 from 2 s to 5 s, yet with up to 3 attempts most requests still succeed.",
-    "Use it on requests that have the same effect when repeated. RFC 9110 defines PUT, DELETE and safe methods such as GET as idempotent, and says a client SHOULD NOT automatically retry a non-idempotent request. Retry a POST only with an idempotency key or when you know it never reached the server.",
-    "Use it when you can tell failure types apart. Resend only transient errors such as connection failures, timeouts and 503. The AWS SDKs classify errors as transient, throttling or non-retryable. The Google Cloud Storage docs list 408, 429, 5xx, socket timeouts and TCP disconnects as useful to retry."
+    "Remote calls whose failures pass quickly. A momentary loss of connectivity, a service that is briefly unavailable, or a timeout from a busy service often succeeds when sent again after a short delay. In the simulation, half of all attempts fail with 503 from 2 s to 5 s, yet with up to 3 attempts most requests still succeed.",
+    "Requests that have the same effect when repeated. RFC 9110 defines PUT, DELETE and safe methods such as GET as idempotent, and says a client SHOULD NOT automatically retry a non-idempotent request. Retry a POST only with an idempotency key or when you know it never reached the server.",
+    "When you can tell failure types apart. Resend only transient errors such as connection failures, timeouts and 503. The AWS SDKs classify errors as transient, throttling or non-retryable. The Google Cloud Storage docs list 408, 429, 5xx, socket timeouts and TCP disconnects as useful to retry."
   ],
   "whenNotToUse": [
-    "For a long-lasting fault, retries only spend time. The Azure Architecture Center says retrying a fault that is likely to be long lasting hurts responsiveness and wastes time and resources. When failures keep coming, fail fast with a circuit breaker.",
-    "For failures caused by overload, retries add load. The AWS Builders' Library says that when failures are caused by overload, retries that increase load can make matters significantly worse. Many clients retrying together become a retry storm, so cap the ratio with a retry budget.",
-    "Don't retry validation or permission errors. The same request gets the same answer. The AWS SDKs return errors such as ValidationException and AccessDeniedException immediately, without retrying."
+    "A long-lasting fault. Retries only spend time. The Azure Architecture Center says retrying a fault that is likely to be long lasting hurts responsiveness and wastes time and resources. When failures keep coming, fail fast with a circuit breaker.",
+    "Failures caused by overload. Retries add load. The AWS Builders' Library says that when failures are caused by overload, retries that increase load can make matters significantly worse. Many clients retrying together become a retry storm, so cap the ratio with a retry budget.",
+    "Validation or permission errors. The same request gets the same answer, so don't retry them. The AWS SDKs return errors such as ValidationException and AccessDeniedException immediately, without retrying."
   ],
   "cases": [
     {
