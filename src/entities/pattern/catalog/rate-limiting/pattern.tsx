@@ -30,6 +30,10 @@ export const rateLimitingPattern: Pattern = {
     import("@/entities/pattern/catalog/rate-limiting/RateLimitingDemo").then(
       (m) => m.RateLimitingDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/rate-limiting/RateLimitingStory").then(
+      (m) => m.RateLimitingStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/rate-limiting/RateLimitingThumbnail").then(
       (m) => m.RateLimitingThumbnail,

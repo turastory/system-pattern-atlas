@@ -15,10 +15,7 @@ export const guide: PatternGuide = {
     "요청마다 비용이 크게 다르면 요청 수만 세서는 부족합니다. 가벼운 요청과 무거운 요청을 같은 1건으로 셉니다. Stripe는 비싼 엔드포인트에 동시에 처리 중인 요청 수를 20개로 제한하는 limiter를 따로 둡니다. GitHub는 REST 엔드포인트에 분당 900점이라는 점수 기반 2차 한도를 둡니다.",
   ],
   tradeoffs: [
-    "토큰 버킷은 쉬던 클라이언트의 몰림을 버킷 크기만큼 허용합니다. 버킷은 가득 찬 채 시작하고, 일정 속도로 다시 찹니다. 길이 T인 어느 구간에서든 최대 max_tokens + 속도 x T까지 통과합니다. Envoy v1.36의 local_ratelimit은 tokens_per_fill / fill_interval 속도로 토큰을 연속해서 채웁니다. Go의 golang.org/x/time/rate도 크기 b, 초당 r개의 토큰 버킷입니다. 이 시뮬레이션(초당 10, max_tokens 10)에서 0.5초 동안 20건이 몰리면 토큰 버킷은 14건을 통과시키고, 이어지는 초당 20건에는 100ms마다 1건씩 고르게 통과시킵니다.",
-    "윈도 방식은 경계를 다루는 법이 다릅니다. 고정 윈도는 창마다 카운터 하나라 단순하지만, 경계 직전과 직후에 한도를 한 번씩 쓰면 짧은 시간에 최대 2배까지 통과합니다. envoyproxy/ratelimit은 Unix epoch에 맞춘 고정 창(second, minute, hour, day)마다 requests_per_unit을 셉니다. Cloudflare의 슬라이딩 윈도 카운터는 직전 창의 수를 아직 겹치는 비율만큼 더해 숫자 두 개로 근사하고, 4억 건 분석에서 잘못 허용하거나 막은 요청이 0.003%였습니다. 이 시뮬레이션에서 2초 경계에 걸친 20건 중 고정 윈도는 18건, 슬라이딩 윈도 카운터는 10건을 통과시킵니다.",
     "거절할지 늦출지 정합니다. Nginx limit_req는 리키 버킷 방식으로, burst 안의 초과 요청을 rate에 맞춰 지연시키고 burst를 넘으면 거절합니다. nodelay를 주면 burst 안의 요청을 바로 통과시킵니다. 거절 상태 코드 limit_req_status의 기본값은 429가 아니라 503입니다.",
-    "로컬 한도는 인스턴스 수만큼 커집니다. Envoy local_ratelimit 버킷은 기본으로 Envoy 프로세스마다 하나라, Envoy가 N개면 한 클라이언트가 최대 N배를 보냅니다. 전역 한도는 Envoy ratelimit 필터가 외부 gRPC 서비스(참조 구현 envoyproxy/ratelimit, Redis 사용)에 묻습니다. 이 호출의 기본 타임아웃은 20ms이고, 실패하면 failure_mode_deny를 켜지 않는 한 요청을 통과시킵니다. Envoy 문서는 로컬 한도를 앞에 두어 큰 몰림을 먼저 흡수하고 전역 서비스의 부하를 줄이라고 권합니다.",
     "켜기 전에 기록만 하는 단계를 둡니다. Stripe는 limiter마다 먼저 dark launch로 막았을 트래픽을 지켜보라고 권하고, limiter 오류나 Redis 장애에는 요청을 통과시키게(fail open) 만들라고 합니다. Nginx는 limit_req_dry_run, Envoy local_ratelimit은 filter_enabled만 켜고 filter_enforced를 끄는 방식으로 같은 일을 합니다. Envoy의 두 값은 기본이 0%라, 설정하지 않으면 아무 요청도 제한하지 않습니다.",
   ],
   cases: [
