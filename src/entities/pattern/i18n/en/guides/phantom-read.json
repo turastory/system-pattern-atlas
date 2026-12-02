@@ -12,12 +12,7 @@
     "Seeing the latest rows is the point. Polling a queue or a progress view should show new rows."
   ],
   "tradeoffs": [
-    "READ COMMITTED allows phantoms in both databases. In the recorded runs on PostgreSQL 17 and MySQL 8.4 InnoDB, T1's first query returned orders 1 and 2; after T2 inserted order 4 and committed, the same query returned 1, 2 and 4. At InnoDB READ COMMITTED, T2's INSERT didn't wait even when the first query used FOR UPDATE.",
-    "PostgreSQL REPEATABLE READ hides phantoms with its snapshot. The standard allows phantoms at this level, but the PostgreSQL docs mark them as not possible. In the recorded runs at REPEATABLE READ and SERIALIZABLE, plain SELECT, FOR UPDATE and UPDATE all ignored order 4. The UPDATE settled only 2 rows and raised no error, so order 4 is left for the next batch.",
-    "In InnoDB REPEATABLE READ only plain SELECTs read the snapshot. Plain SELECTs in a transaction share the snapshot established by the first read. Locking reads, UPDATE and DELETE work on the latest committed rows. In the recorded run a FOR UPDATE after a plain SELECT returned 1, 2 and 4, and the plain SELECT after it returned 1 and 2 again.",
-    "In InnoDB an UPDATE changes rows the SELECT couldn't see. In the recorded run a transaction whose plain SELECT saw 1 and 2 ran an UPDATE with the same condition that changed 3 rows, and order 4 then appeared in its plain SELECT. Rows a transaction updates itself become visible to it. To change only the rows you summed, update by the ids you read instead of repeating the condition.",
-    "InnoDB blocks inserts into the range with next-key locks. In the recorded runs at REPEATABLE READ, a FOR UPDATE first query made T2's INSERT wait until T1 committed. SERIALIZABLE converts plain SELECT to FOR SHARE when autocommit is disabled, so all four modes waited. Only the scanned index range is locked; an INSERT for a date outside it didn't wait. A waiting INSERT gives up after innodb_lock_wait_timeout (default 50 seconds) with ERROR 1205, and only that statement is rolled back.",
-    "In PostgreSQL FOR UPDATE does not protect the range. In the recorded runs T2's INSERT never waited at any level. If a decision rests on rows that don't exist, use SERIALIZABLE with retries, or a constraint."
+    "In InnoDB REPEATABLE READ only plain SELECTs read the snapshot. Plain SELECTs in a transaction share the snapshot established by the first read. Locking reads, UPDATE and DELETE work on the latest committed rows. In the recorded run a FOR UPDATE after a plain SELECT returned 1, 2 and 4, and the plain SELECT after it returned 1 and 2 again."
   ],
   "cases": [
     {

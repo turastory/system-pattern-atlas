@@ -17,12 +17,7 @@ export const guide: PatternGuide = {
     "매번 최신 행을 보는 것이 목적입니다. 대기열 폴링이나 진행 상황 조회는 새 행이 보여야 맞습니다.",
   ],
   tradeoffs: [
-    "READ COMMITTED는 두 DB 모두 팬텀을 허용합니다. 실행 결과 PostgreSQL 17과 MySQL 8.4 InnoDB 모두 T1의 첫 조회는 주문 1, 2였고, T2가 주문 4를 넣고 커밋한 뒤 다시 조회하자 1, 2, 4가 나왔습니다. InnoDB READ COMMITTED에서는 첫 조회에 FOR UPDATE를 붙여도 T2의 INSERT가 기다리지 않았습니다.",
-    "PostgreSQL REPEATABLE READ는 스냅샷으로 팬텀을 숨깁니다. 표준은 이 수준에서 팬텀을 허용하지만 PostgreSQL 문서는 허용하지 않는다고 표시합니다. 실행 결과 REPEATABLE READ와 SERIALIZABLE에서 일반 SELECT, FOR UPDATE, UPDATE 모두 주문 4를 보지 않았습니다. UPDATE는 2행만 정산 완료로 바꿨고 오류도 없었으므로, 주문 4는 다음 배치가 처리해야 합니다.",
     "InnoDB REPEATABLE READ에서 일반 SELECT만 스냅샷을 봅니다. 트랜잭션의 일반 SELECT는 첫 읽기 때 만든 스냅샷을 함께 씁니다. 잠금 읽기와 UPDATE, DELETE는 최신 커밋된 행을 봅니다. 실행 결과 일반 SELECT 뒤 FOR UPDATE는 1, 2, 4를 돌려줬고, 그다음 일반 SELECT는 다시 1, 2를 돌려줬습니다.",
-    "InnoDB에서는 UPDATE가 SELECT에 안 보이던 행을 고칩니다. 실행 결과 일반 SELECT가 1, 2를 본 트랜잭션에서 같은 조건의 UPDATE가 3행을 바꿨고, 이후 일반 SELECT에 주문 4가 나타났습니다. 트랜잭션이 직접 고친 행은 그 트랜잭션에 보이기 때문입니다. 합산한 행만 고치려면 조건을 되풀이하지 말고 읽은 id로 UPDATE합니다.",
-    "InnoDB는 next-key 잠금으로 범위 삽입을 막습니다. 실행 결과 REPEATABLE READ에서 첫 조회가 FOR UPDATE면 T2의 INSERT가 T1의 커밋까지 기다렸습니다. SERIALIZABLE은 autocommit이 꺼져 있으면 일반 SELECT를 FOR SHARE로 바꾸므로 네 방식 모두 기다렸습니다. 잠금은 훑은 인덱스 범위에만 걸려, 범위 밖 날짜의 INSERT는 기다리지 않았습니다. 기다리는 INSERT는 innodb_lock_wait_timeout(기본 50초) 뒤 ERROR 1205로 그 문장만 되돌려집니다.",
-    "PostgreSQL에서는 FOR UPDATE가 범위를 지키지 않습니다. 실행 결과 어느 수준에서도 T2의 INSERT가 기다리지 않았습니다. 없는 행을 근거로 판단한다면 SERIALIZABLE과 재시도, 또는 제약 조건을 씁니다.",
   ],
   cases: [
     {

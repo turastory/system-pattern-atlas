@@ -26,6 +26,10 @@ export const phantomReadPattern: Pattern = {
     import("@/entities/pattern/catalog/phantom-read/PhantomReadDemo").then(
       (m) => m.PhantomReadDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/phantom-read/PhantomReadStory").then(
+      (m) => m.PhantomReadStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/phantom-read/PhantomReadThumbnail").then(
       (m) => m.PhantomReadThumbnail,
