@@ -23,7 +23,7 @@ import {
 import { VERIFIED } from "@/entities/pattern/catalog/phantom-read/verifiedRuns";
 
 // Vitest runs from site/; the recorded runs live in the project's research folder.
-const RESULTS = resolve(process.cwd(), "../research/verify/phantom-read/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/phantom-read/results.tsv");
 
 /** results.tsv read on its own, without the generator, so the two can't share a parsing bug. */
 function readResults() {

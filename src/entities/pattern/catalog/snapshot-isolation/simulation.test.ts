@@ -24,7 +24,7 @@ import {
 } from "@/entities/pattern/catalog/snapshot-isolation/simulation";
 import { VERIFIED } from "@/entities/pattern/catalog/snapshot-isolation/verifiedRuns";
 
-const RESULTS = resolve(process.cwd(), "../research/verify/snapshot-isolation/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/snapshot-isolation/results.tsv");
 
 /** results.tsv read on its own, without the generator, so the two can't share a parsing bug. */
 function readResults() {

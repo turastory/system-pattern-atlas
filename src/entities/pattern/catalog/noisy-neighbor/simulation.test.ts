@@ -14,7 +14,7 @@ import {
 import { dealHand, flowHash } from "@/snippets/noisy-neighbor/fairQueue";
 
 /** Hands dealt by Kubernetes' own shufflesharding.Dealer (research/verify/noisy-neighbor/run.sh). */
-const DEALT = resolve(process.cwd(), "../research/verify/noisy-neighbor/dealer.tsv");
+const DEALT = resolve(process.cwd(), "evidence/verify/noisy-neighbor/dealer.tsv");
 
 describe("fairQueue.ts deals the hands Kubernetes deals", () => {
   it("matches every row of dealer.tsv", () => {

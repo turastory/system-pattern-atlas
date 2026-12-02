@@ -31,7 +31,7 @@ import {
 import { VERIFIED as WRITE_SKEW } from "@/entities/pattern/catalog/write-skew/verifiedRuns";
 
 // Vitest runs from site/; the recorded runs live in the project's research folder.
-const RESULTS = resolve(process.cwd(), "../research/verify/isolation-levels/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/isolation-levels/results.tsv");
 
 /** results.tsv read on its own, without the generator, so the two can't share a parsing bug. */
 function readResults() {

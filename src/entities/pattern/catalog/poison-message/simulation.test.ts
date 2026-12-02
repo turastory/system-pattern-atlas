@@ -23,7 +23,7 @@ import {
 } from "@/snippets/poison-message/sinkErrors";
 
 const run = (change: Partial<SimulationParams>) => runScenario({ ...DEFAULT_PARAMS, ...change });
-const RESULTS = resolve(process.cwd(), "../research/verify/poison-message/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/poison-message/results.tsv");
 
 function results(): Map<string, string> {
   const rows = readFileSync(RESULTS, "utf8").trim().split("\n").slice(1);

@@ -19,7 +19,7 @@ import {
 } from "@/entities/pattern/catalog/deadlock/simulation";
 import { VERIFIED } from "@/entities/pattern/catalog/deadlock/verifiedRuns";
 
-const RESULTS = resolve(process.cwd(), "../research/verify/deadlock/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/deadlock/results.tsv");
 
 /** results.tsv read on its own, without the generator, so the two can't share a parsing bug. */
 function readResults() {

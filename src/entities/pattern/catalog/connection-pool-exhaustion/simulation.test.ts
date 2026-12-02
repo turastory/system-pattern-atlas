@@ -12,7 +12,7 @@ import {
 import { VERIFIED } from "@/entities/pattern/catalog/connection-pool-exhaustion/verifiedRuns";
 import { ConnectionPool, type Ticket } from "@/snippets/connection-pool-exhaustion/pool";
 
-const RESULTS = resolve(process.cwd(), "../research/verify/connection-pool-exhaustion/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/connection-pool-exhaustion/results.tsv");
 
 /** HikariCP prints the measured wait, which varies by a millisecond or so between runs. */
 const anyWait = (message: string) => message.replace(/after \d+ms/, "after <wait>ms");

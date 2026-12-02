@@ -17,7 +17,7 @@ import {
 import { VERIFIED } from "@/entities/pattern/catalog/duplicate-processing/verifiedRuns";
 
 const run = (change: Partial<SimulationParams>) => runScenario({ ...DEFAULT_PARAMS, ...change });
-const RESULTS = resolve(process.cwd(), "../research/verify/duplicate-processing/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/duplicate-processing/results.tsv");
 
 /** results.tsv read on its own, so the summary in verifiedRuns.ts can't drift from the run. */
 function summarize(scenario: string) {

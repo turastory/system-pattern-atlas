@@ -1,0 +1,71 @@
+scenario	consumer	event	order	offset	epoch_ms	detail
+poll-timeout	c2	assigned		-1	1796125440310	[orders-poll-timeout-0]
+poll-timeout	c2	charge	o-1	0	1796125441347	
+poll-timeout	c2	charge	o-2	1	1796125442349	
+poll-timeout	c1	assigned		-1	1796125443311	[orders-poll-timeout-0]
+poll-timeout	c2	charge	o-3	2	1796125443349	
+poll-timeout	c2	commit-failed		-1	1796125443350	CommitFailedException
+poll-timeout	c2	lost		-1	1796125443351	[orders-poll-timeout-0]
+poll-timeout	c1	charge	o-1	0	1796125444339	
+poll-timeout	c1	charge	o-2	1	1796125445339	
+poll-timeout	c2	assigned		-1	1796125445868	[orders-poll-timeout-0]
+poll-timeout	c1	charge	o-3	2	1796125446340	
+poll-timeout	c1	commit-failed		-1	1796125446349	CommitFailedException
+poll-timeout	c1	lost		-1	1796125446350	[orders-poll-timeout-0]
+poll-timeout	c2	charge	o-1	0	1796125446873	
+poll-timeout	c2	charge	o-2	1	1796125447874	
+poll-timeout	c1	assigned		-1	1796125448393	[orders-poll-timeout-0]
+poll-timeout	c2	charge	o-3	2	1796125448876	
+poll-timeout	c2	commit-failed		-1	1796125448876	CommitFailedException
+poll-timeout	c2	lost		-1	1796125448877	[orders-poll-timeout-0]
+poll-timeout	c1	charge	o-1	0	1796125449398	
+poll-timeout	c1	charge	o-2	1	1796125450398	
+poll-timeout	c2	assigned		-1	1796125450928	[orders-poll-timeout-0]
+poll-timeout	c1	charge	o-3	2	1796125451399	
+poll-timeout	c1	commit-failed		-1	1796125451400	CommitFailedException
+poll-timeout	c1	lost		-1	1796125451400	[orders-poll-timeout-0]
+poll-timeout	c2	charge	o-1	0	1796125451932	
+poll-timeout	c2	charge	o-2	1	1796125452933	
+poll-timeout	c1	assigned		-1	1796125453462	[orders-poll-timeout-0]
+poll-timeout	c2	charge	o-3	2	1796125453933	
+poll-timeout	c2	commit-failed		-1	1796125453934	CommitFailedException
+poll-timeout	c2	lost		-1	1796125453934	[orders-poll-timeout-0]
+poll-timeout	c1	charge	o-1	0	1796125454466	
+poll-timeout	c1	charge	o-2	1	1796125455468	
+poll-timeout	c2	assigned		-1	1796125456004	[orders-poll-timeout-0]
+poll-timeout	c1	charge	o-3	2	1796125456469	
+poll-timeout	c1	commit-failed		-1	1796125456471	CommitFailedException
+poll-timeout	c1	lost		-1	1796125456471	[orders-poll-timeout-0]
+poll-timeout	c2	charge	o-1	0	1796125457014	
+poll-timeout	c2	charge	o-2	1	1796125458015	
+poll-timeout	c1	stop		-1	1796125458530	charges=9
+poll-timeout	c2	charge	o-3	2	1796125459015	
+poll-timeout	c2	commit-failed		-1	1796125459016	CommitFailedException
+poll-timeout	c2	lost		-1	1796125459019	[orders-poll-timeout-0]
+poll-timeout	c2	stop		-1	1796125459028	charges=12
+fits	c1	assigned		-1	1796125463330	[orders-fits-0]
+fits	c1	charge	o-1	0	1796125464369	
+fits	c1	charge	o-2	1	1796125465370	
+fits	c1	commit		-1	1796125465397	
+fits	c1	charge	o-3	2	1796125466398	
+fits	c1	charge	o-4	3	1796125467399	
+fits	c1	commit		-1	1796125467412	
+fits	c1	charge	o-5	4	1796125468414	
+fits	c1	charge	o-6	5	1796125469414	
+fits	c1	commit		-1	1796125469426	
+fits	c1	revoked		-1	1796125474882	[orders-fits-0]
+fits	c1	stop		-1	1796125475000	charges=6
+fits	c2	assigned		-1	1796125475344	[orders-fits-0]
+fits	c2	revoked		-1	1796125476016	[orders-fits-0]
+fits	c2	stop		-1	1796125476394	charges=0
+crash	c1	assigned		-1	1796125483798	[orders-crash-0]
+crash	c1	charge	o-1	0	1796125485838	
+crash	c1	charge	o-2	1	1796125487838	
+crash	c1	crash	o-2	1	1796125487838	halt before commitSync
+crash	c2	assigned		-1	1796125494836	[orders-crash-0]
+crash	c2	charge	o-1	0	1796125496870	
+crash	c2	charge	o-2	1	1796125498871	
+crash	c2	charge	o-3	2	1796125500872	
+crash	c2	commit		-1	1796125500890	
+crash	c2	revoked		-1	1796125500899	[orders-crash-0]
+crash	c2	stop		-1	1796125500916	charges=3

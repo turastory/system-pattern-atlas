@@ -1,0 +1,24 @@
+variant	metric	value
+none	task_state_first	FAILED
+none	sink_lines_first	0
+none	trace	Tolerance exceeded in error handler
+none	task_state_after_restart	FAILED
+none	sink_lines_after_restart	0
+none	task_failures_logged	2
+all-log	task_state	RUNNING
+all-log	sink_lines	5
+all-log	sink_orders	o-1,o-2,o-4,o-5,o-6
+all-log	error_log_lines	1
+all-dlq	task_state	RUNNING
+all-dlq	sink_lines	5
+all-dlq	dlq_records	1
+all-dlq	header:__connect.errors.topic	orders
+all-dlq	header:__connect.errors.partition	0
+all-dlq	header:__connect.errors.offset	2
+all-dlq	header:__connect.errors.stage	VALUE_CONVERTER
+all-dlq	header:__connect.errors.exception.class.name	org.apache.kafka.connect.errors.DataException
+none-dlq	task_state	FAILED
+none-dlq	dlq_records	1
+none-dlq	error_log_lines	1
+none-dlq	task_state_after_restart	FAILED
+none-dlq	dlq_records_after_restart	2

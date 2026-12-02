@@ -1,0 +1,88 @@
+scenario	key	value
+versions	date	2026-12-01
+versions	postgres_image	postgres:17.12
+versions	jdk_image	eclipse-temurin:21-jdk
+versions	hikaricp_jar	7.1.0
+versions	pgjdbc_jar	42.7.15
+versions	postgresql	PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+versions	pgjdbc	PostgreSQL JDBC Driver 42.7.15
+versions	java	21.0.13.1
+config	file	hikari.properties
+config	maximumPoolSize	10
+config	minimumIdle	-1
+config	connectionTimeout	1000
+config	leakDetectionThreshold	5000
+config	maxLifetime	1800000
+config	poolName	app
+config	dataSource.options	-c statement_timeout=2000
+config	validate	ok
+config	validated.connectionTimeout	1000
+config	validated.leakDetectionThreshold	5000
+config	session.statement_timeout	2s
+config	typo.result	java.lang.RuntimeException
+config	typo.message	Property maxPoolSize does not exist on target class com.zaxxer.hikari.HikariConfig
+timeout	maximumPoolSize	2
+timeout	connectionTimeout	1000
+timeout	holder1.borrowed_ms	2
+timeout	holder2.borrowed_ms	3
+timeout	borrower.asked_ms	203
+timeout	borrower.result	java.sql.SQLTransientConnectionException
+timeout	borrower.waited_ms	1005
+timeout	borrower.message	atlas-timeout - Connection is not available, request timed out after 1001ms (total=2, active=2, idle=0, waiting=0)
+timeout	holder1.query	ok
+timeout	holder2.query	ok
+timeout	holder2.query_end_ms	3009
+timeout	holder2.returned_ms	3009
+timeout	holder1.query_end_ms	3009
+timeout	holder1.returned_ms	3010
+wait	maximumPoolSize	2
+wait	connectionTimeout	5000
+wait	holder1.borrowed_ms	0
+wait	holder2.borrowed_ms	0
+wait	borrower.asked_ms	200
+wait	holder2.query	ok
+wait	holder1.query	ok
+wait	holder2.query_end_ms	3009
+wait	holder1.query_end_ms	3009
+wait	holder2.returned_ms	3010
+wait	holder1.returned_ms	3010
+wait	borrower.result	connection
+wait	borrower.waited_ms	2811
+statement-timeout	maximumPoolSize	2
+statement-timeout	connectionTimeout	5000
+statement-timeout	connectionInitSql	SET statement_timeout = 1000
+statement-timeout	holder1.borrowed_ms	1
+statement-timeout	holder2.borrowed_ms	1
+statement-timeout	borrower.asked_ms	202
+statement-timeout	holder2.query	error sqlstate=57014 message=ERROR: canceling statement due to statement timeout
+statement-timeout	holder2.query_end_ms	1010
+statement-timeout	holder2.returned_ms	1010
+statement-timeout	borrower.result	connection
+statement-timeout	borrower.waited_ms	808
+statement-timeout	holder1.query	error sqlstate=57014 message=ERROR: canceling statement due to statement timeout
+statement-timeout	holder1.query_end_ms	1010
+statement-timeout	holder1.returned_ms	1010
+leak	maximumPoolSize	2
+leak	connectionTimeout	1000
+leak	leakDetectionThreshold	2000
+leak	leaked.borrowed_ms	1
+leak	borrower.asked_ms	2500
+leak	borrower.result	java.sql.SQLTransientConnectionException
+leak	borrower.waited_ms	1002
+leak	borrower.message	atlas-leak - Connection is not available, request timed out after 1001ms (total=2, active=2, idle=0, waiting=0)
+leak	pg_stat_activity.app_states	idle=2
+leak	leaked.closed_ms	4000
+leak	log.0	2003ms [atlas-leak:housekeeper] WARN com.zaxxer.hikari.pool.ProxyLeakTask - Connection leak detection triggered for org.postgresql.jdbc.PgConnection@2692b61e on thread main, stack trace follows
+leak	log.1	2004ms java.lang.Exception: Apparent connection leak detected
+leak	log.2	2004ms  at Run.leak(Run.java:141)
+leak	log.3	2004ms [atlas-leak:housekeeper] WARN com.zaxxer.hikari.pool.ProxyLeakTask - Connection leak detection triggered for org.postgresql.jdbc.PgConnection@7e3060d8 on thread main, stack trace follows
+leak	log.4	2004ms java.lang.Exception: Apparent connection leak detected
+leak	log.5	2004ms  at Run.leak(Run.java:143)
+max-connections	max_connections	8
+max-connections	superuser_reserved_connections	3
+max-connections	reserved_connections	0
+max-connections	client_backends_before	1
+max-connections	app.opened	5
+max-connections	app.refused_sqlstate	53300
+max-connections	app.refused_message	FATAL: remaining connection slots are reserved for roles with the SUPERUSER attribute
+max-connections	superuser.connect	ok

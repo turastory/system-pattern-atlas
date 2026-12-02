@@ -23,10 +23,7 @@ function parseProperties(text: string): Record<string, string> {
  * 4.1.1, printed by research/verify/poison-message/run.sh (CheckSinkConfig.java). The same run
  * validates this file's values with configDef().validate() and runs it against a broker.
  */
-const KEYS_FILE = resolve(
-  process.cwd(),
-  "../research/verify/poison-message/sink-connector-keys.txt",
-);
+const KEYS_FILE = resolve(process.cwd(), "evidence/verify/poison-message/sink-connector-keys.txt");
 const known = new Set(
   readFileSync(KEYS_FILE, "utf8")
     .trim()

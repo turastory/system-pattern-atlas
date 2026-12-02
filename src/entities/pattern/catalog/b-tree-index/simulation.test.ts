@@ -15,7 +15,7 @@ import {
 } from "@/entities/pattern/catalog/b-tree-index/simulation";
 import { measured, VERIFIED } from "@/entities/pattern/catalog/b-tree-index/verifiedRuns";
 
-const RESULTS = resolve(process.cwd(), "../research/verify/b-tree-index/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/b-tree-index/results.tsv");
 
 /** results.tsv read on its own, without the generator, so the two can't share a parsing bug. */
 function readResults() {

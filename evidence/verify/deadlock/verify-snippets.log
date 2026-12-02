@@ -1,0 +1,26 @@
+step=validate image=mysql:8.4.13 cnf=site/src/snippets/deadlock/my.cnf
+check=print-defaults file=my.cnf result=pass
+2026-12-01T10:36:33.720132Z 0 [Note] [MY-013667] [Server] Error-log destination "stderr" is not a file. Can not restore error log messages from previous run.
+2026-12-01T10:36:33.721102Z 0 [Note] [MY-010747] [Server] Plugin 'FEDERATED' is disabled.
+2026-12-01T10:36:33.721156Z 0 [Note] [MY-010747] [Server] Plugin 'ndbcluster' is disabled.
+2026-12-01T10:36:33.721179Z 0 [Note] [MY-010747] [Server] Plugin 'ndbinfo' is disabled.
+2026-12-01T10:36:33.721182Z 0 [Note] [MY-010747] [Server] Plugin 'ndb_transid_mysql_connection_map' is disabled.
+2026-12-01T10:36:33.721222Z 0 [Note] [MY-010747] [Server] Plugin 'mysql_native_password' is disabled.
+2026-12-01T10:36:33.721319Z 0 [Note] [MY-015019] [Server] MySQL Server: Plugins Shutdown - start.
+2026-12-01T10:36:33.721326Z 0 [Note] [MY-010733] [Server] Shutting down plugin 'MyISAM'
+2026-12-01T10:36:33.721329Z 0 [Note] [MY-010733] [Server] Shutting down plugin 'CSV'
+2026-12-01T10:36:33.721333Z 0 [Note] [MY-015020] [Server] MySQL Server: Plugins Shutdown - end.
+check=validate-config file=my.cnf exit=0 result=pass
+check=validate-config file=misspelled exit=nonzero result=pass
+check=stock-defaults innodb-deadlock-detect=TRUE innodb-lock-wait-timeout=50 innodb-print-all-deadlocks=FALSE innodb-rollback-on-timeout=FALSE 
+step=start images=mysql:8.4.13,postgres:17.12
+step=ready
+check=mysql-settings innodb_deadlock_detect=1 innodb_lock_wait_timeout=10 innodb_print_all_deadlocks=1 log_error_verbosity=3 result=pass
+check=mysql-deadlock victim=T2 errno=1213 sqlstate=40001 isDeadlock=true result=pass
+check=mysql-error-log header="2026-12-01T10:36:55.852734Z 0 [Note] [MY-012468] [InnoDB] Transactions deadlock detected, dumping detailed information." rollback="2026-12-01T10:36:55.864590Z 0 [Note] [MY-012469] [InnoDB] *** WE ROLL BACK TRANSACTION (2)" result=pass
+check=typescript-transfer-ordered transfers=200 balances=1000,1000 result=pass
+check=typescript-retry-unordered transfers=200 deadlock_retries=184 balances=1000,1000 result=pass
+check=go-IsDeadlock victim=T1 waited_ms=813 err="ERROR: deadlock detected (SQLSTATE 40P01)" result=pass
+check=go-Transfer transfers=200 failures=0 balances=1000,1000 result=pass
+check=go-InTxWithRetry-unordered transfers=60 deadlock_retries=50 failures=0 balances=1000,1000 result=pass
+step=done

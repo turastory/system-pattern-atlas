@@ -12,7 +12,7 @@ import {
 } from "@/entities/pattern/catalog/mvcc/simulation";
 import { measured, VERIFIED } from "@/entities/pattern/catalog/mvcc/verifiedRuns";
 
-const RESULTS = resolve(process.cwd(), "../research/verify/mvcc/results.tsv");
+const RESULTS = resolve(process.cwd(), "evidence/verify/mvcc/results.tsv");
 
 /** results.tsv read on its own, without the generator, so the two can't share a parsing bug. */
 function readResults() {

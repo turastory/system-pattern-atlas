@@ -60,14 +60,14 @@ describe("deadlock story", () => {
 
   it("quotes the lock-order check from the snippet log", () => {
     const log = readFileSync(
-      resolve(process.cwd(), "../research/verify/deadlock/verify-snippets.log"),
+      resolve(process.cwd(), "evidence/verify/deadlock/verify-snippets.log"),
       "utf8",
     );
     expect(log).toContain(
       `check=typescript-retry-unordered transfers=${ORDER_CHECK.transfers} deadlock_retries=${ORDER_CHECK.retries["call-order"]} `,
     );
     expect(log).toContain(`check=typescript-transfer-ordered transfers=${ORDER_CHECK.transfers} `);
-    const claims = readFileSync(resolve(process.cwd(), "../research/claims/deadlock.tsv"), "utf8");
+    const claims = readFileSync(resolve(process.cwd(), "evidence/claims/deadlock.tsv"), "utf8");
     expect(claims).toContain("lock_deadlocks delta 0");
     expect(VERIFIED.versions.mysql?.version).toBe("8.4.13");
     const last = (story: typeof STORY.ko) => story.chapters.at(-1)?.body.join(" ") ?? "";
