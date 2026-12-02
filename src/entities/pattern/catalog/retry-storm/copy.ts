@@ -47,6 +47,12 @@ export const COPY = {
     mitigationTitle: "완화",
     backoff: "지수 백오프와 full jitter",
     budget: "재시도 예산",
+    story: {
+      healthy: "정상",
+      chart: "백엔드 초당 시도",
+      wasted: (count: number) => `버려진 시도 ${count}`,
+      perSecond: (value: number) => `${value}/s`,
+    },
   },
   en: {
     title: "Retry storm simulation",
@@ -93,5 +99,11 @@ export const COPY = {
     mitigationTitle: "Mitigation",
     backoff: "Exponential backoff, full jitter",
     budget: "Retry budget",
+    story: {
+      healthy: "healthy",
+      chart: "backend attempts per second",
+      wasted: (count: number) => `wasted attempts ${count}`,
+      perSecond: (value: number) => `${value}/s`,
+    },
   },
 } as const satisfies Record<Locale, unknown>;

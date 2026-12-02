@@ -21,6 +21,8 @@ export const retryStormPattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/retry-storm/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/retry-storm/RetryStormDemo").then((m) => m.RetryStormDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/retry-storm/RetryStormStory").then((m) => m.RetryStormStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/retry-storm/RetryStormThumbnail").then(
       (m) => m.RetryStormThumbnail,
