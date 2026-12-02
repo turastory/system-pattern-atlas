@@ -5,9 +5,10 @@ import { useLocale } from "@/shared/i18n/locale";
 
 /** The entry as chapters, each looping one fixed run of the retry budget model. */
 export function RetryBudgetStory() {
-  const chapters = STORY[useLocale()].map((chapter) => ({
+  const story = STORY[useLocale()];
+  const chapters = story.chapters.map((chapter) => ({
     ...chapter,
     scene: <RetryBudgetScene scene={chapter.scene} />,
   }));
-  return <StoryChapters chapters={chapters} />;
+  return <StoryChapters chapters={chapters} keywords={story.keywords} />;
 }
