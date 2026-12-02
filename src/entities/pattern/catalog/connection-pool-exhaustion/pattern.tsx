@@ -30,6 +30,10 @@ export const connectionPoolExhaustionPattern: Pattern = {
     import("@/entities/pattern/catalog/connection-pool-exhaustion/ConnectionPoolExhaustionDemo").then(
       (m) => m.ConnectionPoolExhaustionDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/connection-pool-exhaustion/ConnectionPoolExhaustionStory").then(
+      (m) => m.ConnectionPoolExhaustionStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/connection-pool-exhaustion/ConnectionPoolExhaustionThumbnail").then(
       (m) => m.ConnectionPoolExhaustionThumbnail,

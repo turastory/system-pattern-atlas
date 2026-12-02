@@ -4,15 +4,15 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 // 실측: research/verify/connection-pool-exhaustion/results.tsv (HikariCP 7.1.0, PostgreSQL 17.12)
 export const guide: PatternGuide = {
   whenToUse: [
-    "쿼리는 빠른데 응답이 느려집니다. 커넥션을 기다린 시간이 응답 지연에 더해진 것입니다. HikariCP는 풀이 maximumPoolSize(기본 10)에 이르고 유휴 커넥션이 없으면 getConnection()을 connectionTimeout(기본 30000ms)까지 기다리게 합니다. 이 시뮬레이션에서 /reports 쿼리가 8초로 느려지자, 쿼리가 20ms인 /orders의 평균 지연이 약 4초가 됩니다.",
-    "커넥션을 얻지 못했다는 오류가 납니다. HikariCP는 connectionTimeout을 넘기면 SQLTransientConnectionException을 던지고 메시지에 풀 상태를 적습니다. 실측에서 maximumPoolSize=2, connectionTimeout=1000일 때 메시지에는 풀 이름 뒤에 'Connection is not available, request timed out after 1001ms (total=2, active=2, idle=0, waiting=0)'가 찍혔습니다. active가 total과 같으면 풀이 바닥난 것입니다.",
-    "DB는 한가한데 풀에 남은 커넥션이 없습니다. 닫지 않은 커넥션은 PostgreSQL에서 idle 세션으로 보이지만, 풀은 빌려준 것으로 셉니다. 실측에서 커넥션 2개를 닫지 않자 pg_stat_activity는 두 세션을 모두 idle로 보였고, 다음 요청은 1000ms 뒤 실패했습니다.",
-    "DB가 새 연결을 거절합니다. 인스턴스마다 풀이 따로 있으므로 인스턴스 수와 maximumPoolSize의 곱이 서버 한도를 넘으면 연결부터 실패합니다. PostgreSQL max_connections 기본값은 보통 100이고, 그중 superuser_reserved_connections(기본 3)개는 슈퍼유저만 씁니다. 실측에서 max_connections=8이면 일반 롤은 예약분 3개를 뺀 5개까지 열렸고, 6번째는 SQLSTATE 53300으로 거절됐습니다. 슈퍼유저는 그 뒤에도 접속했습니다.",
+    "쿼리는 빠른데 응답이 느려질 때. 커넥션을 기다린 시간이 응답 지연에 더해진 것입니다. HikariCP는 풀이 maximumPoolSize(기본 10)에 이르고 유휴 커넥션이 없으면 getConnection()을 connectionTimeout(기본 30000ms)까지 기다리게 합니다. 이 시뮬레이션에서 /reports 쿼리가 8초로 느려지자, 쿼리가 20ms인 /orders의 평균 지연이 약 4초가 됩니다.",
+    "커넥션을 얻지 못했다는 오류가 날 때. HikariCP는 connectionTimeout을 넘기면 SQLTransientConnectionException을 던지고 메시지에 풀 상태를 적습니다. 실측에서 maximumPoolSize=2, connectionTimeout=1000일 때 메시지에는 풀 이름 뒤에 'Connection is not available, request timed out after 1001ms (total=2, active=2, idle=0, waiting=0)'가 찍혔습니다. active가 total과 같으면 풀이 바닥난 것입니다.",
+    "DB는 한가한데 풀에 남은 커넥션이 없을 때. 닫지 않은 커넥션은 PostgreSQL에서 idle 세션으로 보이지만, 풀은 빌려준 것으로 셉니다. 실측에서 커넥션 2개를 닫지 않자 pg_stat_activity는 두 세션을 모두 idle로 보였고, 다음 요청은 1000ms 뒤 실패했습니다.",
+    "DB가 새 연결을 거절할 때. 인스턴스마다 풀이 따로 있으므로 인스턴스 수와 maximumPoolSize의 곱이 서버 한도를 넘으면 연결부터 실패합니다. PostgreSQL max_connections 기본값은 보통 100이고, 그중 superuser_reserved_connections(기본 3)개는 슈퍼유저만 씁니다. 실측에서 max_connections=8이면 일반 롤은 예약분 3개를 뺀 5개까지 열렸고, 6번째는 SQLSTATE 53300으로 거절됐습니다. 슈퍼유저는 그 뒤에도 접속했습니다.",
   ],
   whenNotToUse: [
-    "DB가 포화됐다면 풀은 원인이 아닙니다. CPU나 디스크가 한계면 커넥션을 늘려도 대기가 DB 안으로 옮겨 갈 뿐입니다. HikariCP 위키는 PostgreSQL 벤치마크에서 TPS가 커넥션 약 50개에서 평평해졌다고 설명하고, 시작점으로 (코어 수 × 2) + 유효 스핀들 수를 제시합니다.",
-    "커넥션을 기다리는 스레드 자체는 정상입니다. HikariCP 위키는 작은 풀에 커넥션을 기다리는 스레드가 늘 있는 상태를 권합니다. 대기가 connectionTimeout이나 호출하는 쪽의 타임아웃을 넘을 때가 고갈입니다.",
-    "새 연결을 맺지 못해도 같은 타임아웃이 납니다. 네트워크, 인증, 서버 장애로 연결이 안 되면 풀이 비어 있어도 getConnection()이 connectionTimeout 뒤 실패합니다. HikariCP는 이때 마지막 연결 실패를 타임아웃 예외의 원인으로 붙이므로, 원인 예외부터 확인합니다.",
+    "풀이 원인이 아닌 DB 포화. CPU나 디스크가 한계면 커넥션을 늘려도 대기가 DB 안으로 옮겨 갈 뿐입니다. HikariCP 위키는 PostgreSQL 벤치마크에서 TPS가 커넥션 약 50개에서 평평해졌다고 설명하고, 시작점으로 (코어 수 × 2) + 유효 스핀들 수를 제시합니다.",
+    "커넥션을 기다리는 스레드가 있을 뿐일 때. 그 자체는 정상입니다. HikariCP 위키는 작은 풀에 커넥션을 기다리는 스레드가 늘 있는 상태를 권합니다. 대기가 connectionTimeout이나 호출하는 쪽의 타임아웃을 넘을 때가 고갈입니다.",
+    "새 연결을 맺지 못해 나는 같은 타임아웃. 네트워크, 인증, 서버 장애로 연결이 안 되면 풀이 비어 있어도 getConnection()이 connectionTimeout 뒤 실패합니다. HikariCP는 이때 마지막 연결 실패를 타임아웃 예외의 원인으로 붙이므로, 원인 예외부터 확인합니다.",
   ],
   cases: [
     {

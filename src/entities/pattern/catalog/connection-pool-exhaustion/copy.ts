@@ -87,6 +87,16 @@ export const COPY = {
     triggers: { slow: "/reports 쿼리 8s", leak: "누수 1/50" },
     triggersTip:
       "느린 쿼리: /reports 쿼리가 200ms에서 8초가 됩니다. 누수: /orders 50건 중 1건이 close()를 건너뜁니다.",
+    story: {
+      at: (seconds: string) => `${seconds}초`,
+      steady: "정상",
+      running: (count: number) => `실행 ${count}`,
+      failed: "/orders 실패",
+      waiting: "커넥션 대기",
+      reportsWaiting: "/reports 대기",
+      cancelled: "문장 취소",
+      leaks: "누수 경고",
+    },
     related: "관련 항목",
     links: {
       bulkhead: "벌크헤드",
@@ -160,6 +170,16 @@ export const COPY = {
     triggers: { slow: "/reports query 8s", leak: "Leak 1/50" },
     triggersTip:
       "Slow query: the /reports query goes from 200 ms to 8 s. Leak: one /orders request in 50 skips close().",
+    story: {
+      at: (seconds: string) => `${seconds} s`,
+      steady: "steady",
+      running: (count: number) => `running ${count}`,
+      failed: "/orders failed",
+      waiting: "Waiting",
+      reportsWaiting: "/reports waiting",
+      cancelled: "Cancelled",
+      leaks: "Leak warnings",
+    },
     related: "Related",
     links: {
       bulkhead: "Bulkhead",
