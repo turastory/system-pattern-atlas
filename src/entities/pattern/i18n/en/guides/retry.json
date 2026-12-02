@@ -11,9 +11,6 @@
   ],
   "tradeoffs": [
     "Retry at only one layer of the call path. When every layer retries, attempts multiply layer by layer. The AWS Builders' Library calls retrying at a single point in the stack its best practice. The Azure Architecture Center says it might be better for the lower-level task to fail fast and report why, and let the higher-level task handle it with its own policy. RFC 9110 also says a client SHOULD NOT automatically retry a failed automatic retry.",
-    "Check whether the attempt setting counts the first try. Resilience4j maxAttempts (default 3), AWS SDK max_attempts (default 3) and gRPC maxAttempts include the first attempt. Envoy num_retries (default 1) counts retries only. The same 3 means 4 attempts in Envoy.",
-    "Cap the total time, retries included. Each attempt gets a timeout, and the whole call gets a deadline. A gRPC deadline and the Envoy route timeout cover every attempt. Resilience4j's retry properties have no total-time key. In the Spring Boot default aspect order, @TimeLimiter sits inside @Retry, so each attempt gets a fresh time limit, and it works only on asynchronous return types such as CompletableFuture. In the simulation, a call ends when timeout passes even with maxAttempts left.",
-    "Don't retry a call an open circuit breaker rejected. In Resilience4j's Spring Boot default order, Retry wraps CircuitBreaker, so every attempt passes the breaker. A rejection arrives as CallNotPermittedException, so put it in ignoreExceptions. In the simulation, when the service stops for 5 s, it receives 31 attempts with a breaker and 167 without.",
     "Resilience4j retries every exception by default. With retryExceptions empty, it retries 4xx errors too. List the exceptions to retry in retryExceptions and those never to retry in ignoreExceptions. When an exception matches both, ignoreExceptions wins."
   ],
   "cases": [

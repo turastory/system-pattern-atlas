@@ -15,9 +15,6 @@ export const guide: PatternGuide = {
   ],
   tradeoffs: [
     "재시도는 호출 경로의 한 층에서만 합니다. 층마다 재시도하면 시도 수가 층마다 곱해집니다. AWS Builders' Library는 스택의 한 지점에서만 재시도하는 것을 모범 사례로 듭니다. Azure 아키텍처 센터는 아래 층은 빨리 실패해 이유를 알리고, 위 층이 자기 정책으로 처리하는 편이 나을 수 있다고 말합니다. RFC 9110도 자동 재시도가 실패한 요청을 다시 자동 재시도하지 말라고 합니다.",
-    "횟수 설정이 첫 시도를 포함하는지 확인합니다. Resilience4j maxAttempts(기본 3), AWS SDK max_attempts(기본 3), gRPC maxAttempts는 첫 시도를 포함합니다. Envoy num_retries(기본 1)는 재시도만 셉니다. 같은 3이어도 Envoy에서는 시도가 4번입니다.",
-    "재시도까지 합친 전체 시간에 상한을 둡니다. 시도마다 타임아웃을 두고, 호출 전체에도 데드라인을 둡니다. gRPC 데드라인과 Envoy route timeout은 모든 시도를 포함합니다. Resilience4j 재시도 설정에는 전체 시간 키가 없습니다. Spring Boot 기본 애스펙트 순서에서 @TimeLimiter는 @Retry 안쪽이라 시도마다 새로 걸리고, CompletableFuture 같은 비동기 반환 타입에만 쓸 수 있습니다. 시뮬레이션에서 maxAttempts가 남아 있어도 timeout이 지나면 호출이 끝납니다.",
-    "열린 서킷 브레이커가 거절한 호출은 재시도하지 않습니다. Resilience4j Spring Boot의 기본 순서는 Retry가 CircuitBreaker를 감싸, 시도마다 브레이커를 지납니다. 거절은 CallNotPermittedException으로 오므로 ignoreExceptions에 넣습니다. 시뮬레이션에서 서비스가 5초 동안 멈추면 브레이커가 있을 때 서비스가 받은 시도가 31번, 없을 때 167번입니다.",
     "Resilience4j는 기본으로 모든 예외를 재시도합니다. retryExceptions를 비워 두면 4xx도 재시도합니다. 재시도할 예외를 retryExceptions에 적고, 재시도하지 않을 예외를 ignoreExceptions에 적습니다. 둘 다에 해당하면 ignoreExceptions가 이깁니다.",
   ],
   cases: [

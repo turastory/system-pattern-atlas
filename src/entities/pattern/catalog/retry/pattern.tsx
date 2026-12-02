@@ -22,6 +22,7 @@ export const retryPattern: Pattern = {
   tags: ["Resilience4j", "Spring Boot", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/retry/guide").then((m) => m.guide),
   loadPreview: () => import("@/entities/pattern/catalog/retry/RetryDemo").then((m) => m.RetryDemo),
+  loadStory: () => import("@/entities/pattern/catalog/retry/RetryStory").then((m) => m.RetryStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/retry/RetryThumbnail").then((m) => m.RetryThumbnail),
   sources: [
