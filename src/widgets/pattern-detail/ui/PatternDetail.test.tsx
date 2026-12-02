@@ -53,7 +53,6 @@ describe("PatternDetail", () => {
     ).toHaveAttribute("href", "https://shopify.engineering/circuit-breaker-misconfigured");
 
     const related = screen.getByRole("region", { name: "Related" });
-    expect(within(related).getByText("막는 문제")).toBeInTheDocument();
     expect(within(related).getByText("재시도 폭주")).toBeInTheDocument();
   });
 });

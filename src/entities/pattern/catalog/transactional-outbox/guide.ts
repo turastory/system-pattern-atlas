@@ -3,14 +3,14 @@ import type { PatternGuide } from "@/entities/pattern/model/pattern";
 // 사실 주장의 출처: research/claims/transactional-outbox.tsv
 export const guide: PatternGuide = {
   whenToUse: [
-    "커밋된 변경의 메시지가 빠지면 안 됩니다. DB 변경을 다른 서비스에 메시지로 알려야 하는 경우입니다.",
-    "DB와 브로커를 2PC로 묶을 수 없거나 묶기 싫습니다. 둘 중 하나가 2PC를 지원하지 않을 수 있고, 지원해도 서비스가 둘 모두에 묶입니다",
-    "사가처럼 단계마다 커밋과 발행을 함께 보장해야 합니다. 각 단계의 로컬 트랜잭션 커밋과 다음 단계로의 발행이 둘 다 일어나야 합니다.",
+    "커밋된 변경의 메시지가 빠지면 안 될 때. DB 변경을 다른 서비스에 메시지로 알려야 하는 경우입니다.",
+    "DB와 브로커를 2PC로 묶을 수 없거나 묶기 싫을 때. 둘 중 하나가 2PC를 지원하지 않을 수 있고, 지원해도 서비스가 둘 모두에 묶입니다.",
+    "사가처럼 단계마다 커밋과 발행을 함께 보장해야 할 때. 각 단계의 로컬 트랜잭션 커밋과 다음 단계로의 발행이 둘 다 일어나야 합니다.",
   ],
   whenNotToUse: [
-    "가끔 빠져도 되는 알림이나 지표입니다. 아웃박스 테이블, 릴레이, 중복 처리의 운영 비용이 더 큽니다",
-    "다른 서비스가 같은 요청 안에서 변경을 봐야 합니다. 메시지는 커밋 뒤 비동기로 나가 릴레이 지연만큼 늦습니다",
-    "이벤트 소싱처럼 저장한 이벤트가 곧 상태의 원본입니다.",
+    "가끔 빠져도 되는 알림이나 지표. 아웃박스 테이블, 릴레이, 중복 처리의 운영 비용이 더 큽니다.",
+    "다른 서비스가 같은 요청 안에서 변경을 봐야 할 때. 메시지는 커밋 뒤 비동기로 나가 릴레이 지연만큼 늦습니다.",
+    "이벤트 소싱처럼 저장한 이벤트가 곧 상태의 원본일 때.",
   ],
   tradeoffs: [
     "Debezium Outbox Event Router는 정해진 열을 읽습니다. 이 SMT의 기본 열은 id, aggregatetype, aggregateid, payload입니다. aggregatetype이 토픽 outbox.event.<aggregatetype>을 정하고, aggregateid는 메시지 키, id는 헤더 id가 됩니다. type 열은 table.fields.additional.placement로 헤더나 봉투에 넣습니다.",

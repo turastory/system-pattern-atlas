@@ -1,4 +1,3 @@
-import { useId, useState } from "react";
 import { Link } from "react-router";
 
 import { findPatternBySlug } from "@/entities/pattern/catalog";
@@ -31,103 +30,44 @@ export function LeadText({
   );
 }
 
-const marks = {
-  do: {
-    className: "text-positive",
-    path: "M10 4a1 1 0 0 1 1 1v4h4a1 1 0 1 1 0 2h-4v4a1 1 0 1 1-2 0v-4H5a1 1 0 1 1 0-2h4V5a1 1 0 0 1 1-1Z",
-  },
-  dont: {
-    className: "text-negative",
-    path: "M4 10a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z",
-  },
-} as const;
-
-/** When to use / when not to use: a plus or minus mark, then the item in two levels. */
-export function GuidanceList({
-  items,
-  tone,
-}: {
-  readonly items: readonly string[];
-  readonly tone: keyof typeof marks;
-}) {
+/**
+ * When to use / when not to use as a bullet list: the lead in note form (its closing dot
+ * dropped), the detail as a sentence under it.
+ */
+export function GuidanceList({ items }: { readonly items: readonly string[] }) {
   return (
-    <ul className="border-b border-rule">
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 border-t border-rule py-3 text-body">
-          <svg
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
-            className={`mt-1.5 size-4 shrink-0 ${marks[tone].className}`}
-          >
-            <path d={marks[tone].path} />
-          </svg>
-          <LeadText text={item} className="min-w-0" />
-        </li>
-      ))}
+    <ul className="list-disc space-y-4 pl-5 text-body text-ink marker:text-subtle">
+      {items.map((item) => {
+        const { lead, rest } = splitLead(item);
+        return (
+          <li key={item}>
+            <p className="font-semibold">{lead.replace(/\.$/, "")}</p>
+            {rest ? <p className="mt-0.5">{rest}</p> : null}
+          </li>
+        );
+      })}
     </ul>
   );
 }
 
-const CHEVRON_DOWN =
-  "M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z";
-
-function Tradeoff({ index, text }: { readonly index: number; readonly text: string }) {
-  const [open, setOpen] = useState(false);
-  const panelId = useId();
-  const { lead, rest } = splitLead(text);
-  const number = (
-    <span
-      aria-hidden="true"
-      className="font-serif text-body font-semibold text-subtle tabular-nums"
-    >
-      {index + 1}
-    </span>
-  );
-  if (!rest) {
-    return (
-      <li className="grid grid-cols-[1.75rem_minmax(0,1fr)] border-t border-rule py-3 text-body">
-        {number}
-        <span className="font-medium">{lead}</span>
-      </li>
-    );
-  }
-  return (
-    <li className="border-t border-rule text-body">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={() => setOpen((value) => !value)}
-        className="group grid min-h-12 w-full grid-cols-[1.75rem_minmax(0,1fr)_1.25rem] items-start gap-y-1 py-3 text-left"
-      >
-        {number}
-        <span className="font-medium group-hover:underline group-hover:decoration-rule-strong group-hover:underline-offset-4">
-          {lead}
-        </span>
-        <svg
-          viewBox="0 0 20 20"
-          fill="currentColor"
-          aria-hidden="true"
-          className="mt-1 size-4 text-subtle transition-transform group-hover:text-ink group-aria-expanded:rotate-180 motion-reduce:transition-none"
-        >
-          <path d={CHEVRON_DOWN} />
-        </svg>
-      </button>
-      <div id={panelId} hidden={!open} className="pr-5 pb-4 pl-7 text-body-sm text-graphite">
-        {rest}
-      </div>
-    </li>
-  );
-}
-
-/** Trade-offs show their lead sentence; the detail opens on click. */
+/** Trade-offs as a numbered list: the lead sentence in bold, the detail under it, all open. */
 export function TradeoffList({ items }: { readonly items: readonly string[] }) {
   return (
-    <ol className="border-b border-rule">
-      {items.map((item, index) => (
-        <Tradeoff key={item} index={index} text={item} />
-      ))}
+    <ol className="space-y-6">
+      {items.map((item, index) => {
+        const { lead, rest } = splitLead(item);
+        return (
+          <li key={item} className="grid grid-cols-[1.75rem_minmax(0,1fr)] text-body">
+            <span aria-hidden="true" className="font-serif font-semibold text-subtle tabular-nums">
+              {index + 1}
+            </span>
+            <div>
+              <p className="font-semibold text-ink">{lead}</p>
+              {rest ? <p className="mt-1 text-ink">{rest}</p> : null}
+            </div>
+          </li>
+        );
+      })}
     </ol>
   );
 }

@@ -190,55 +190,47 @@ function similarPatterns(pattern: Pattern, locale: Locale): readonly Pattern[] {
     .map((candidate) => localizePattern(candidate, locale));
 }
 
-/** Links from the mapping, grouped by how they read from this page. */
+/** Links from the mapping as one list, alternatives and look-alikes first. */
 function RelatedList({ slug }: { readonly slug: string }) {
   const locale = useLocale();
   const messages = useMessages();
-  const related = relatedKeywords(slug);
+  const related = RELATION_ROLES.flatMap((role) =>
+    relatedKeywords(slug).filter((item) => item.role === role),
+  ).filter(
+    (item, index, all) =>
+      all.findIndex((other) => other.keyword.slug === item.keyword.slug) === index,
+  );
   return (
-    <dl className="space-y-6">
-      {RELATION_ROLES.map((role) => {
-        const items = related.filter((item) => item.role === role);
-        if (items.length === 0) return null;
+    <ul className="border-b border-rule">
+      {related.map(({ keyword, relation, reason }) => {
+        const target = findPatternBySlug(keyword.slug);
+        const name = locale === "en" ? keyword.name : keyword.nameKo;
         return (
-          <div key={role}>
-            <dt className="text-meta text-subtle">{messages.relations[role]}</dt>
-            <dd className="mt-2">
-              <ul className="border-b border-rule">
-                {items.map(({ keyword, relation, reason }) => {
-                  const target = findPatternBySlug(keyword.slug);
-                  const name = locale === "en" ? keyword.name : keyword.nameKo;
-                  return (
-                    <li
-                      key={keyword.slug}
-                      className="grid gap-1 border-t border-rule py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8"
-                    >
-                      <span className="font-semibold">
-                        {target ? (
-                          <Link to={patternPath(target)} className={textLinkClassName}>
-                            {name}
-                          </Link>
-                        ) : (
-                          <>
-                            {name}{" "}
-                            <span className="text-meta font-normal text-subtle">
-                              {messages.detail.planned}
-                            </span>
-                          </>
-                        )}
-                      </span>
-                      <span className="text-body-sm text-graphite">
-                        {relationReason(relation, reason, locale)}
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </dd>
-          </div>
+          <li
+            key={keyword.slug}
+            className="grid gap-1 border-t border-rule py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-8"
+          >
+            <span className="font-semibold">
+              {target ? (
+                <Link to={patternPath(target)} className={textLinkClassName}>
+                  {name}
+                </Link>
+              ) : (
+                <>
+                  {name}{" "}
+                  <span className="text-meta font-normal text-subtle">
+                    {messages.detail.planned}
+                  </span>
+                </>
+              )}
+            </span>
+            <span className="text-body-sm text-ink">
+              {relationReason(relation, reason, locale)}
+            </span>
+          </li>
         );
       })}
-    </dl>
+    </ul>
   );
 }
 
@@ -482,14 +474,13 @@ export function PatternDetail({
 
           {guide ? (
             <div className="mt-14 space-y-14 sm:mt-16 sm:space-y-16">
-              <div className="grid gap-y-14 md:grid-cols-2 md:gap-x-10">
-                <Section id="when-to-use">
-                  <GuidanceList items={guide.whenToUse} tone="do" />
-                </Section>
-                <Section id="when-not-to-use">
-                  <GuidanceList items={guide.whenNotToUse} tone="dont" />
-                </Section>
-              </div>
+              <Section id="when-to-use">
+                <GuidanceList items={guide.whenToUse} />
+              </Section>
+
+              <Section id="when-not-to-use">
+                <GuidanceList items={guide.whenNotToUse} />
+              </Section>
 
               <Section id="tradeoffs">
                 <TradeoffList items={guide.tradeoffs} />

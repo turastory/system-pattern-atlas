@@ -132,7 +132,7 @@ export const STORY: Record<
       },
       {
         keyword: "최소 한 번 전달",
-        title: "릴레이가 죽으면 다시 보낸다",
+        title: "릴레이가 죽으면 다시 보내기",
         scene: SCENES.relayCrash,
         body: [
           "릴레이가 발행하고 sent_at을 기록하기 전에 죽으면, 재시작한 뒤 같은 행을 다시 발행합니다. 기록을 먼저 하면 메시지를 잃을 수 있어 순서를 바꾸지 않습니다.",
@@ -144,7 +144,7 @@ export const STORY: Record<
       },
       {
         keyword: "멱등 컨슈머",
-        title: "컨슈머가 중복을 거른다",
+        title: "컨슈머에서 중복 거르기",
         scene: SCENES.dedup,
         body: [
           "컨슈머는 메시지 id를 업무 변경과 같은 트랜잭션으로 처리 기록 테이블에 넣고, 이미 있는 id면 건너뜁니다. 같은 메시지를 여러 번 받아도 한 번 처리한 것과 결과가 같은 이런 컨슈머를 **멱등 컨슈머(idempotent consumer)**라고 합니다.",

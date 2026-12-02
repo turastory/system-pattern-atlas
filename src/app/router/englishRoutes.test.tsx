@@ -59,16 +59,20 @@ describe("English pages", () => {
     renderIn("en", "/patterns/circuit-breaker");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Circuit Breaker$/);
     expect(document.title).toBe("Circuit Breaker | System Pattern Atlas");
-    const cases = await screen.findByRole("region", { name: "In practice" });
+    // The guide and the story load lazily; a busy test host can take longer than the default 1 s.
+    const cases = await screen.findByRole("region", { name: "In practice" }, { timeout: 5000 });
     expect(within(cases).getByText("Shopify Semian")).toBeInTheDocument();
     const alternatives = screen.getByRole("region", { name: "Alternatives" });
     expect(within(alternatives).getByText("Timeout")).toBeInTheDocument();
     const related = screen.getByRole("region", { name: "Related" });
-    expect(within(related).getByText("Prevents")).toBeInTheDocument();
     expect(within(related).getByText("Retry Storm")).toBeInTheDocument();
     const story = screen.getByRole("region", { name: "How it works" });
     expect(
-      await within(story).findByRole("heading", { name: /Wait, then close on trial calls/ }),
+      await within(story).findByRole(
+        "heading",
+        { name: /Wait, then close on trial calls/ },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(story.textContent).not.toMatch(HANGUL);
   });

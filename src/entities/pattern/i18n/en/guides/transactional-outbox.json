@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "A committed change must never lose its message. Other services must hear about the database change by message.",
-    "You can't, or don't want to, join the database and the broker with 2PC. Either side might not support it, and even when both do, the service gets coupled to both.",
-    "Each step must commit and publish together, as in a saga. The step's local transaction commit and its publish to the next step must both happen."
+    "When a committed change must never lose its message. Other services must hear about the database change by message.",
+    "When you can't, or don't want to, join the database and the broker with 2PC. Either side might not support it, and even when both do, the service gets coupled to both.",
+    "When each step must commit and publish together, as in a saga. The step's local transaction commit and its publish to the next step must both happen."
   ],
   "whenNotToUse": [
-    "The messages are notifications or metrics that may occasionally go missing. Running an outbox table, a relay and duplicate handling costs more.",
-    "Other services must see the change within the same request. Messages leave asynchronously after the commit, late by the relay's delay.",
-    "Stored events are already the source of truth, as in event sourcing."
+    "Notifications or metrics that may occasionally go missing. Running an outbox table, a relay and duplicate handling costs more.",
+    "When other services must see the change within the same request. Messages leave asynchronously after the commit, late by the relay's delay.",
+    "When stored events are already the source of truth, as in event sourcing."
   ],
   "tradeoffs": [
     "Debezium's Outbox Event Router reads a fixed set of columns. This SMT uses the id, aggregatetype, aggregateid and payload columns by default. aggregatetype picks the topic outbox.event.<aggregatetype>, aggregateid becomes the message key, and id goes into the id header. The type column goes into a header or the envelope through table.fields.additional.placement.",
