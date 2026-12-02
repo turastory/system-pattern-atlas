@@ -64,16 +64,6 @@ export function buildPatternMarkdown(
 
   parts.push("## When to use", bulletList(guide.whenToUse));
   parts.push("## When not to use", bulletList(guide.whenNotToUse));
-  parts.push("## Trade-offs", bulletList(guide.tradeoffs));
-  parts.push(
-    "## In practice",
-    bulletList(
-      guide.cases.map(
-        (item) => `${item.title}: ${item.scenario} ([${item.sourceLabel}](${item.sourceUrl}))`,
-      ),
-    ),
-  );
-
   parts.push(
     "## Alternatives",
     bulletList(
@@ -84,6 +74,16 @@ export function buildPatternMarkdown(
           : alternative.name;
         return `${name}: ${alternative.reason}`;
       }),
+    ),
+  );
+
+  parts.push("## Trade-offs", bulletList(guide.tradeoffs));
+  parts.push(
+    "## In practice",
+    bulletList(
+      guide.cases.map(
+        (item) => `${item.title}: ${item.scenario} ([${item.sourceLabel}](${item.sourceUrl}))`,
+      ),
     ),
   );
 

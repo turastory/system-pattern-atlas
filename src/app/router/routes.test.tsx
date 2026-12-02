@@ -124,10 +124,10 @@ describe("pattern detail page", () => {
       "How it works",
       "When to use",
       "When not to use",
-      "Trade-offs",
-      "In practice",
       "Alternatives",
       "Related",
+      "Trade-offs",
+      "In practice",
       "Code",
     ];
     const headings = screen.getAllByRole("heading", { level: 2 });

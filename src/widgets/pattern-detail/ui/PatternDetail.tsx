@@ -43,10 +43,10 @@ const GUIDE_SECTIONS = [
   { id: "how-it-works", label: "How it works" },
   { id: "when-to-use", label: "When to use" },
   { id: "when-not-to-use", label: "When not to use" },
-  { id: "tradeoffs", label: "Trade-offs" },
-  { id: "in-practice", label: "In practice" },
   { id: "alternatives", label: "Alternatives" },
   { id: "related", label: "Related" },
+  { id: "tradeoffs", label: "Trade-offs" },
+  { id: "in-practice", label: "In practice" },
   { id: "code", label: "Code" },
 ] as const;
 
@@ -482,20 +482,20 @@ export function PatternDetail({
                 <GuidanceList items={guide.whenNotToUse} />
               </Section>
 
-              <Section id="tradeoffs">
-                <TradeoffList items={guide.tradeoffs} />
-              </Section>
-
-              <Section id="in-practice">
-                <CaseList cases={guide.cases} />
-              </Section>
-
               <Section id="alternatives">
                 <AlternativeList alternatives={guide.alternatives} />
               </Section>
 
               <Section id="related">
                 <RelatedList slug={pattern.slug} />
+              </Section>
+
+              <Section id="tradeoffs">
+                <TradeoffList items={guide.tradeoffs} />
+              </Section>
+
+              <Section id="in-practice">
+                <CaseList cases={guide.cases} />
               </Section>
 
               {sources ? (
