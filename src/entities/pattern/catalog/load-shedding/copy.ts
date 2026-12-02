@@ -60,6 +60,18 @@ export const COPY = {
     maxLimit: "최대 한도",
     maxLimitTip:
       "한도의 상한입니다. 지연이 낮은 동안 한도는 여기까지 오르고, 몰림이 오면 내려오는 데 시간이 걸립니다.",
+    story: {
+      envoy: "Envoy",
+      limit: (value: number) => `한도 ${value}`,
+      capacity: "용량 ~160/s",
+      seconds: (value: number) => `${value}s`,
+      healthy: "정상",
+      wasting: "클라이언트가 떠난 요청 처리 중",
+      dropping: "오래 기다린 요청에 503",
+      rejecting: "한도 넘는 요청에 503",
+      outcome: (during: number, after: number) => `240/s 5초 goodput ${during}, 그 뒤 3초 ${after}`,
+      minRttOutcome: (rejected: number, ok: number) => `503 ${rejected}, 성공 ${ok}`,
+    },
   },
   en: {
     title: "Load shedding simulation",
@@ -120,5 +132,18 @@ export const COPY = {
     maxLimit: "Highest limit",
     maxLimitTip:
       "The cap on the limit. While latency is low the limit climbs to it, and coming down takes time when a surge hits.",
+    story: {
+      envoy: "Envoy",
+      limit: (value: number) => `limit ${value}`,
+      capacity: "capacity ~160/s",
+      seconds: (value: number) => `${value}s`,
+      healthy: "healthy",
+      wasting: "working on requests whose clients left",
+      dropping: "503 to requests that waited too long",
+      rejecting: "503 to requests over the limit",
+      outcome: (during: number, after: number) =>
+        `goodput 5 s at 240/s ${during}, next 3 s ${after}`,
+      minRttOutcome: (rejected: number, ok: number) => `503 ${rejected}, ok ${ok}`,
+    },
   },
 } as const satisfies Record<Locale, unknown>;

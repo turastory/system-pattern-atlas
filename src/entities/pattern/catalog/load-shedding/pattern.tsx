@@ -28,6 +28,10 @@ export const loadSheddingPattern: Pattern = {
     import("@/entities/pattern/catalog/load-shedding/LoadSheddingDemo").then(
       (m) => m.LoadSheddingDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/load-shedding/LoadSheddingStory").then(
+      (m) => m.LoadSheddingStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/load-shedding/LoadSheddingThumbnail").then(
       (m) => m.LoadSheddingThumbnail,
