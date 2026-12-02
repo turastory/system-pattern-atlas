@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { BUDGET } from "@/entities/pattern/catalog/retry-storm/simulation";
 import { INCIDENT, replayScene, STORY } from "@/entities/pattern/catalog/retry-storm/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const chapter = (index: number) => {
-  const found = STORY.ko[index];
+  const found = STORY.ko.chapters[index];
   if (!found) throw new Error(`no chapter ${index}`);
   return found;
 };
@@ -54,7 +55,15 @@ describe("retry storm story", () => {
     expect(ending(4).recoveredAt()).toBe(OUTAGE_END + 1500);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((item) => item.scene)).toEqual(STORY.ko.map((item) => item.scene));
+    expect(STORY.en.chapters.map((item) => item.scene)).toEqual(
+      STORY.ko.chapters.map((item) => item.scene),
+    );
   });
 });

@@ -1,14 +1,14 @@
 {
   "whenToUse": [
-    "During an incident, backend requests grow much faster than user traffic. Retry graphs climb with them. The Google SRE book notes that in an emergency, retry graphs may be mistaken for a symptom rather than a compounding cause.",
-    "Retries keep the overload going after the trigger is gone. The retry graph stays up even after a rollback or once the network is back. For feedback loops other than retries, see the metastable failure entry.",
-    "Several layers on the call path each retry. Browser code, frontend, backend and database client are examples.",
-    "Many clients keep sending requests during a long overload. The clients don't know about each other."
+    "When backend requests grow much faster than user traffic during an incident. Retry graphs climb with them. The Google SRE book notes that in an emergency, retry graphs may be mistaken for a symptom rather than a compounding cause.",
+    "When retries keep the overload going after the trigger is gone. The retry graph stays up even after a rollback or once the network is back. For feedback loops other than retries, see the metastable failure entry.",
+    "When several layers on the call path each retry. Browser code, frontend, backend and database client are examples.",
+    "When many clients keep sending requests during a long overload. The clients don't know about each other."
   ],
   "whenNotToUse": [
-    "If load exceeds capacity with every retry off, it's plain overload. User traffic alone is too much, so add capacity or shed load.",
-    "The request count stays the same; clients just arrive at once. They come together after the same event (a cache expiry, a restart, a batch on the hour), which is closer to a thundering herd.",
-    "Everyday retries hide a few transient failures. Slack wrote that for transient failures, prompt retrying is the best way to avoid user impact."
+    "When load exceeds capacity with every retry off. That's plain overload. User traffic alone is too much, so add capacity or shed load.",
+    "When the request count stays the same and clients just arrive at once. They come together after the same event (a cache expiry, a restart, a batch on the hour), which is closer to a thundering herd.",
+    "When everyday retries hide a few transient failures. Slack wrote that for transient failures, prompt retrying is the best way to avoid user impact."
   ],
   "cases": [
     {
