@@ -90,6 +90,10 @@ export const COPY = {
       wait: "T2 대기",
       balance: "balance",
     },
+    story: {
+      holds: (session: string, mode: string) => `${session} ${mode}`,
+      scanned: (session: string) => `${session} 훑어서 잠금`,
+    },
   },
   en: {
     title: "Pessimistic locking simulation",
@@ -179,6 +183,10 @@ export const COPY = {
     thumb: {
       wait: "T2 wait",
       balance: "balance",
+    },
+    story: {
+      holds: (session: string, mode: string) => `${session} ${mode}`,
+      scanned: (session: string) => `${session} locked by scan`,
     },
   },
 } as const satisfies Record<Locale, unknown>;

@@ -28,6 +28,10 @@ export const pessimisticLockingPattern: Pattern = {
     import("@/entities/pattern/catalog/pessimistic-locking/PessimisticLockingDemo").then(
       (m) => m.PessimisticLockingDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/pessimistic-locking/PessimisticLockingStory").then(
+      (m) => m.PessimisticLockingStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/pessimistic-locking/PessimisticLockingThumbnail").then(
       (m) => m.PessimisticLockingThumbnail,
