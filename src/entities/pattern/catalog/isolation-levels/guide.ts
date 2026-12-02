@@ -63,7 +63,7 @@ export const guide: PatternGuide = {
         "ANSI는 SERIALIZABLE에서만 막으라고 정했습니다. PostgreSQL REPEATABLE READ는 막고, InnoDB REPEATABLE READ는 일반 SELECT만 막습니다.",
     },
     {
-      name: "갭 락",
+      name: "갭 잠금",
       slug: "gap-lock",
       reason:
         "InnoDB 잠금 읽기가 팬텀을 막는 방법입니다. REPEATABLE READ와 SERIALIZABLE에서 쓰이고, READ COMMITTED에서는 외래 키와 중복 키 검사에만 쓰입니다.",

@@ -3,7 +3,7 @@ import type { Pattern } from "@/entities/pattern/model/pattern";
 export const gapLockPattern: Pattern = {
   slug: "gap-lock",
   name: "Gap Lock",
-  nameKo: "갭 락",
+  nameKo: "갭 잠금",
   aliases: [
     "next-key lock",
     "gap locking",

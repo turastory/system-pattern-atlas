@@ -112,7 +112,7 @@ export const COPY = {
     recordedTip:
       "관찰 값은 실제 서버의 orders 1,000,000행(고객 10,000명)에서 실행한 결과입니다. PostgreSQL은 EXPLAIN ANALYZE의 Buffers, MySQL은 Handler_read_* 상태 변수입니다. 시뮬레이션은 페이지 용량을 키 개수로 세는 모델이고, 실제 8 kB(PostgreSQL)나 16 kB(InnoDB) 페이지에는 키가 수백 개 들어갑니다.",
     related: "관련 항목",
-    links: { "gap-lock": "갭 락" },
+    links: { "gap-lock": "갭 잠금" },
     thumb: { pages: "페이지" },
   },
   en: {

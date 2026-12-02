@@ -3,7 +3,7 @@ import type { Locale } from "@/shared/i18n/locale";
 /** Words on the gap lock stage and thumbnail, in both page languages. */
 export const COPY = {
   ko: {
-    title: "갭 락 시뮬레이션",
+    title: "갭 잠금 시뮬레이션",
     wait: "대기",
     waiting: "WAITING",
     supremum: "supremum",

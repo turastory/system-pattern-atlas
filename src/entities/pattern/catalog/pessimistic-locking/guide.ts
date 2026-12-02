@@ -67,7 +67,7 @@ export const guide: PatternGuide = {
         "근거 행이 있으면 FOR UPDATE로 막습니다. 근거 행이 아직 없으면 PostgreSQL과 InnoDB READ COMMITTED에서는 잠글 대상이 없습니다.",
     },
     {
-      name: "갭 락",
+      name: "갭 잠금",
       slug: "gap-lock",
       reason:
         "InnoDB REPEATABLE READ의 범위 FOR UPDATE는 행 사이 빈 구간까지 잠급니다. 아직 없는 행의 삽입도 막지만 대기와 교착이 늘어납니다.",

@@ -60,7 +60,7 @@ export const guide: PatternGuide = {
         "다시 읽어도 시작 시점의 집합을 봅니다. 대신 없는 행을 근거로 한 쓰기는 막지 못합니다.",
     },
     {
-      name: "갭 락",
+      name: "갭 잠금",
       slug: "gap-lock",
       reason: "InnoDB가 인덱스 레코드 사이 빈 구간을 잠가 새 행이 끼어들지 못하게 합니다.",
     },

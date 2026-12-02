@@ -60,7 +60,7 @@ export const guide: PatternGuide = {
         "여러 행을 FOR UPDATE로 잠그면 교착의 조건이 생깁니다. 잠그는 순서를 id 순으로 고정하면 교착 대신 대기가 됩니다.",
     },
     {
-      name: "갭 락",
+      name: "갭 잠금",
       slug: "gap-lock",
       reason:
         "InnoDB에서 잠금 순서와 무관하게 교착을 만드는 원인입니다. 같은 갭을 잡은 두 트랜잭션이 각자 INSERT하면 생깁니다.",

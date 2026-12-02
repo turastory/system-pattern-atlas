@@ -62,7 +62,7 @@ export const guide: PatternGuide = {
         "InnoDB는 행 전체를 기본 키 B-tree의 잎에 둡니다. PostgreSQL의 CLUSTER는 테이블을 인덱스 순서로 한 번 다시 쓸 뿐, 이후 바뀐 행은 그 순서를 따르지 않습니다.",
     },
     {
-      name: "갭 락",
+      name: "갭 잠금",
       slug: "gap-lock",
       reason:
         "InnoDB는 보통 스캔한 인덱스 레코드와 그 앞 간격을 잠급니다. 잠금 읽기와 UPDATE, DELETE가 그렇습니다. 맞는 인덱스가 없어 테이블 전체를 스캔하면 모든 행이 잠겨 다른 사용자의 INSERT가 막힙니다.",

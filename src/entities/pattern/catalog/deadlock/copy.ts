@@ -80,7 +80,7 @@ export const COPY = {
     recordedTip:
       "모든 단계는 실제 서버에서 실행해 기록한 결과를 재생합니다. accounts에는 id 1부터 5까지 잔액 100이 있습니다. 잠금은 각 문장이 고친 행에서 읽었고, MySQL에서는 performance_schema.data_locks와 같습니다. 이체 200건 재시도 수는 TypeScript 예제를 MySQL 8.4.13에서 실행한 값입니다.",
     related: "관련 항목",
-    links: { retry: "재시도", "pessimistic-locking": "비관적 잠금", "gap-lock": "갭 락" },
+    links: { retry: "재시도", "pessimistic-locking": "비관적 잠금", "gap-lock": "갭 잠금" },
   },
   en: {
     title: "Deadlock simulation",
