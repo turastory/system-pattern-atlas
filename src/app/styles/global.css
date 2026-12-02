@@ -24,6 +24,8 @@
   --color-field-hover: #e8eaed;
   --color-marker: #ffe45c;
   --color-marker-ink: #1d1f23;
+  /* Highlighter stroke under key terms in running text: the marker, toned down. */
+  --color-highlight: rgb(255 228 92 / 0.42);
   --color-positive: #047857;
   --color-negative: #be123c;
   --color-scrim: rgb(0 0 0 / 0.45);
@@ -134,6 +136,7 @@
     --color-canvas: #dfe2e6;
     --color-canvas-raised: #f5f6f7;
     --color-stage: #ecedea;
+    --color-highlight: rgb(255 228 92 / 0.22);
     --shadow-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.6);
   }
   html {
@@ -154,6 +157,23 @@
 
   mark {
     @apply rounded-tag bg-marker px-px text-marker-ink;
+  }
+}
+
+@layer components {
+  /* A highlighter stroke over the lower part of the line, not a filled tag. */
+  .highlight {
+    background: linear-gradient(
+      transparent 52%,
+      var(--color-highlight) 52%,
+      var(--color-highlight) 94%,
+      transparent 94%
+    );
+    color: inherit;
+    border-radius: 0;
+    padding: 0 0.1em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 }
 

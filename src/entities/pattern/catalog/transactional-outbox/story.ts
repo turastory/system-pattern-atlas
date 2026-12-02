@@ -122,8 +122,8 @@ export const STORY: Record<
         title: "메시지도 같은 트랜잭션으로 저장하기",
         scene: SCENES.polling,
         body: [
-          "보낼 메시지를 같은 DB의 **아웃박스(outbox) 테이블**에 주문과 같은 트랜잭션으로 넣습니다. 로컬 트랜잭션 하나라서 커밋되면 둘 다 있고, 롤백되면 둘 다 없습니다.",
-          "별도 **릴레이**가 sent_at이 비어 있는 행을 폴링해 브로커에 발행하고, ack를 받으면 sent_at을 기록합니다. 이렇게 테이블을 폴링하는 릴레이를 **폴링 퍼블리셔(polling publisher)**라고 합니다.",
+          "보낼 메시지를 같은 DB의 __아웃박스(outbox) 테이블__에 주문과 같은 트랜잭션으로 넣습니다. 로컬 트랜잭션 하나라서 커밋되면 둘 다 있고, 롤백되면 둘 다 없습니다.",
+          "별도 __릴레이__가 sent_at이 비어 있는 행을 폴링해 브로커에 발행하고, ack를 받으면 sent_at을 기록합니다. 이렇게 테이블을 폴링하는 릴레이를 __폴링 퍼블리셔(polling publisher)__라고 합니다.",
         ],
         note: {
           kind: "cost",
@@ -160,7 +160,7 @@ export const STORY: Record<
         title: "폴링 대신 로그 읽기",
         scene: SCENES.cdc,
         body: [
-          "**CDC(변경 데이터 캡처)**는 DB의 커밋 로그를 읽어 변경을 내보냅니다. 아웃박스에서는 **로그 테일링(transaction log tailing)**이라고도 부릅니다.",
+          "**CDC(변경 데이터 캡처)**는 DB의 커밋 로그를 읽어 변경을 내보냅니다. 아웃박스에서는 __로그 테일링(transaction log tailing)__이라고도 부릅니다.",
           "Debezium 같은 릴레이가 PostgreSQL WAL이나 MySQL binlog에서 커밋된 INSERT를 커밋 순서대로 읽고, sent_at 대신 읽은 로그 위치를 저장합니다. 위치를 저장하기 전에 죽으면 다시 보내는 것은 같아서, 멱등 컨슈머는 그대로 필요합니다.",
         ],
         note: {
@@ -233,8 +233,8 @@ export const STORY: Record<
         title: "Store the message in the same transaction",
         scene: SCENES.polling,
         body: [
-          "The message goes into an **outbox table** in the same database, in the same transaction as the order. It is one local transaction: if it commits, both exist; if it rolls back, neither does.",
-          "A separate **relay** polls for rows whose sent_at is empty, publishes them to the broker, and sets sent_at once the broker acknowledges. A relay that polls the table like this is a **polling publisher**.",
+          "The message goes into an __outbox table__ in the same database, in the same transaction as the order. It is one local transaction: if it commits, both exist; if it rolls back, neither does.",
+          "A separate __relay__ polls for rows whose sent_at is empty, publishes them to the broker, and sets sent_at once the broker acknowledges. A relay that polls the table like this is a __polling publisher__.",
         ],
         note: {
           kind: "cost",
@@ -271,7 +271,7 @@ export const STORY: Record<
         title: "Read the log instead of polling",
         scene: SCENES.cdc,
         body: [
-          "**CDC (change data capture)** reads the database's commit log and sends the changes on. For an outbox it is also called **transaction log tailing**.",
+          "**CDC (change data capture)** reads the database's commit log and sends the changes on. For an outbox it is also called __transaction log tailing__.",
           "A relay such as Debezium reads committed INSERTs from the PostgreSQL WAL or MySQL binlog in commit order, and stores the log position it has read instead of sent_at. A crash before storing it still sends again, so the idempotent consumer stays.",
         ],
         note: {

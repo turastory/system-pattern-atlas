@@ -27,7 +27,7 @@ export interface StoryChapterView {
   readonly title: string;
   /** The chapter's looping animation, drawn on the light stage surface. */
   readonly scene: ReactNode;
-  /** Paragraphs; `**term**` marks a key term. */
+  /** Paragraphs; `**term**`, `[label](slug)` and `__name__` mark spans (see Marked). */
   readonly body: readonly string[];
   readonly note?: { readonly kind: StoryNoteKind; readonly text: string };
 }
@@ -40,17 +40,63 @@ export interface StoryKeyword {
   readonly slug?: string;
 }
 
-/** Text with `**term**` spans drawn as marked key terms. */
-function Marked({ text }: { readonly text: string }) {
-  return text.split(/\*\*(.+?)\*\*/).map((part, index) =>
-    index % 2 === 1 ? (
-      <mark key={index} className="font-semibold">
-        {part}
-      </mark>
-    ) : (
-      part
-    ),
-  );
+/** The keyword a `**term**` span names: it starts with the keyword, or the keyword starts with it. */
+function keywordOf(span: string, keywords: readonly StoryKeyword[]): StoryKeyword | undefined {
+  const text = span.toLowerCase();
+  const head = text.split("(")[0]?.trim() ?? text;
+  return keywords.find((keyword) => {
+    const term = keyword.term.toLowerCase();
+    return text.startsWith(term) || (head.length > 1 && term.startsWith(head));
+  });
+}
+
+/**
+ * Text with three kinds of marked spans, each with its own look:
+ * - `**term**`: one of this page's key terms, a highlighter stroke. When the term has its own
+ *   entry, the stroke also carries the usual text link to it.
+ * - `[label](slug)`: a link to another entry, the usual text link.
+ * - `__name__`: a name worth noticing that is neither, bold only.
+ */
+function Marked({
+  text,
+  keywords,
+}: {
+  readonly text: string;
+  readonly keywords: readonly StoryKeyword[];
+}) {
+  return text.split(/(\*\*.+?\*\*|__.+?__|\[[^\]]+\]\([a-z0-9-]+\))/).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      const label = part.slice(2, -2);
+      const slug = keywordOf(label, keywords)?.slug;
+      const entry = slug ? findPatternBySlug(slug) : undefined;
+      return (
+        <mark key={index} className="highlight font-semibold">
+          {entry ? (
+            <Link to={patternPath(entry)} className={textLinkClassName}>
+              {label}
+            </Link>
+          ) : (
+            label
+          )}
+        </mark>
+      );
+    }
+    if (part.startsWith("__") && part.endsWith("__"))
+      return (
+        <strong key={index} className="font-semibold">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    const link = /^\[([^\]]+)\]\(([a-z0-9-]+)\)$/.exec(part);
+    const entry = link?.[2] ? findPatternBySlug(link[2]) : undefined;
+    if (link && entry)
+      return (
+        <Link key={index} to={patternPath(entry)} className={textLinkClassName}>
+          {link[1]}
+        </Link>
+      );
+    return link ? link[1] : part;
+  });
 }
 
 const chapterId = (index: number) => `chapter-${index + 1}`;
@@ -144,7 +190,7 @@ export function StoryChapters({
               <span className="font-mono text-body-sm font-medium text-subtle">{index + 1}</span>
               {chapter.keyword ? (
                 <span>
-                  <mark>{chapter.keyword}</mark>
+                  <mark className="highlight">{chapter.keyword}</mark>
                   <span aria-hidden="true" className="ml-3 font-normal text-subtle">
                     -
                   </span>
@@ -158,13 +204,13 @@ export function StoryChapters({
             <div className="mt-4 space-y-3 text-body text-ink">
               {chapter.body.map((paragraph) => (
                 <p key={paragraph}>
-                  <Marked text={paragraph} />
+                  <Marked text={paragraph} keywords={keywords ?? []} />
                 </p>
               ))}
               {chapter.note ? (
                 <p>
                   <span className="mr-2 font-bold">{text.note[chapter.note.kind]}</span>
-                  <Marked text={chapter.note.text} />
+                  <Marked text={chapter.note.text} keywords={keywords ?? []} />
                 </p>
               ) : null}
             </div>

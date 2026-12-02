@@ -40,29 +40,30 @@ sun/moon toggle in the header; the choice is stored per browser and applied to `
 paint (inline script in `index.html`). Only colour values change between themes, never class
 names. Use the `dark:` variant only when a role genuinely needs a different utility.
 
-| Token           | Light                   | Dark      | Role                                                |
-| --------------- | ----------------------- | --------- | --------------------------------------------------- |
-| `paper`         | `#ffffff`               | `#141517` | Page background, text on `ink`                      |
-| `ink`           | `#1d1f23`               | `#e8e9eb` | Primary text, primary button, focus outline         |
-| `graphite`      | `#5f6670`               | `#a2a8b1` | Secondary text, meta, inactive navigation (≥ 5.9:1) |
-| `subtle`        | `#8b919a`               | `#6f757e` | Placeholders and disabled text only                 |
-| `rule`          | `#e3e5e8`               | `#2a2d31` | Dividers and section rules                          |
-| `rule-strong`   | `#c4c9d0`               | `#43474e` | Input borders, resting link underline               |
-| `field`         | `#f1f2f4`               | `#1d1f22` | Thumbnail placeholder, hover surface                |
-| `field-hover`   | `#e8eaed`               | `#25282c` | `field` under the pointer                           |
-| `marker`        | `#ffe45c`               | same      | Highlighter: search matches                         |
-| `marker-ink`    | `#1d1f23`               | same      | Text on `marker`                                    |
-| `positive`      | `#047857`               | `#34d399` | "When to use" marks                                 |
-| `negative`      | `#be123c`               | `#fb7185` | "When not to use" marks                             |
-| `canvas`        | `#f1f2f4`               | `#dfe2e6` | Legacy demo stage (being replaced by `stage`)       |
-| `canvas-raised` | `#ffffff`               | `#f5f6f7` | Hover on `canvas`                                   |
-| `canvas-ink`    | `#1d1f23`               | same      | Text on `canvas`                                    |
-| `canvas-muted`  | `#5f6670`               | same      | Secondary text on `canvas`                          |
-| `scrim`         | `rgb(0 0 0 / .45)`      | same      | Backdrop behind modal UI (search palette)           |
-| `code-bg`       | `#1e1e1e`               | same      | Code block surface (VS Code Dark+)                  |
-| `code-fg`       | `#d4d4d4`               | same      | Plain code and code toolbar text                    |
-| `code-muted`    | `#8b8b8b`               | same      | Secondary code toolbar text                         |
-| `code-rule`     | `rgb(255 255 255 / .1)` | same      | Dividers and borders on `code-bg`                   |
+| Token           | Light                   | Dark                    | Role                                                |
+| --------------- | ----------------------- | ----------------------- | --------------------------------------------------- |
+| `paper`         | `#ffffff`               | `#141517`               | Page background, text on `ink`                      |
+| `ink`           | `#1d1f23`               | `#e8e9eb`               | Primary text, primary button, focus outline         |
+| `graphite`      | `#5f6670`               | `#a2a8b1`               | Secondary text, meta, inactive navigation (≥ 5.9:1) |
+| `subtle`        | `#8b919a`               | `#6f757e`               | Placeholders and disabled text only                 |
+| `rule`          | `#e3e5e8`               | `#2a2d31`               | Dividers and section rules                          |
+| `rule-strong`   | `#c4c9d0`               | `#43474e`               | Input borders, resting link underline               |
+| `field`         | `#f1f2f4`               | `#1d1f22`               | Thumbnail placeholder, hover surface                |
+| `field-hover`   | `#e8eaed`               | `#25282c`               | `field` under the pointer                           |
+| `marker`        | `#ffe45c`               | same                    | Highlighter: search matches                         |
+| `marker-ink`    | `#1d1f23`               | same                    | Text on `marker`                                    |
+| `highlight`     | `rgb(255 228 92 / .42)` | `rgb(255 228 92 / .22)` | Highlighter stroke under key terms in story text    |
+| `positive`      | `#047857`               | `#34d399`               | "When to use" marks                                 |
+| `negative`      | `#be123c`               | `#fb7185`               | "When not to use" marks                             |
+| `canvas`        | `#f1f2f4`               | `#dfe2e6`               | Legacy demo stage (being replaced by `stage`)       |
+| `canvas-raised` | `#ffffff`               | `#f5f6f7`               | Hover on `canvas`                                   |
+| `canvas-ink`    | `#1d1f23`               | same                    | Text on `canvas`                                    |
+| `canvas-muted`  | `#5f6670`               | same                    | Secondary text on `canvas`                          |
+| `scrim`         | `rgb(0 0 0 / .45)`      | same                    | Backdrop behind modal UI (search palette)           |
+| `code-bg`       | `#1e1e1e`               | same                    | Code block surface (VS Code Dark+)                  |
+| `code-fg`       | `#d4d4d4`               | same                    | Plain code and code toolbar text                    |
+| `code-muted`    | `#8b8b8b`               | same                    | Secondary code toolbar text                         |
+| `code-rule`     | `rgb(255 255 255 / .1)` | same                    | Dividers and borders on `code-bg`                   |
 
 Green and red appear in chrome only as the plus and minus marks of "when to use" and "when not
 to use". Syntax colours come from the shiki Dark+ theme and are not tokens. The copy-paste
