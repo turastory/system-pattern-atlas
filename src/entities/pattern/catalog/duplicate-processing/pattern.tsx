@@ -26,6 +26,10 @@ export const duplicateProcessingPattern: Pattern = {
     import("@/entities/pattern/catalog/duplicate-processing/DuplicateProcessingDemo").then(
       (m) => m.DuplicateProcessingDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/duplicate-processing/DuplicateProcessingStory").then(
+      (m) => m.DuplicateProcessingStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/duplicate-processing/DuplicateProcessingThumbnail").then(
       (m) => m.DuplicateProcessingThumbnail,

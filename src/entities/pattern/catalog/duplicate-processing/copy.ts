@@ -88,6 +88,21 @@ export const COPY = {
     crash: "c1이 커밋 전에 중단",
     crashTip:
       "c1이 두 건을 결제한 뒤 commitSync() 전에 멈춥니다. 하트비트가 끊기고 session.timeout.ms가 지나야 c2가 파티션을 받습니다. 이 값은 classic 그룹 프로토콜(4.1 기본값)의 설정이고, consumer 프로토콜에서는 브로커의 group.consumer.session.timeout.ms가 정합니다.",
+    story: {
+      clock: (ms: number) => `t ${seconds(ms)}`,
+      times: "주문별 결제 횟수",
+      poll: (consumer: string, records: number) => `${consumer} poll() ${records}건`,
+      charged: (consumer: string, order: string, again: boolean) =>
+        again ? `${consumer} ${order} 다시 결제` : `${consumer} ${order} 결제`,
+      replayed: (order: string) => `${order} 재요청, 첫 결과 반환`,
+      left: (consumer: string) => `${consumer} 그룹 이탈, 결제는 계속`,
+      crash: "c1 커밋 전에 중단",
+      assigned: (consumer: string, offset: number) => `${consumer} offset ${offset}부터 읽음`,
+      commit: (consumer: string, offset: number) => `${consumer} commitSync() offset ${offset}`,
+      commitFailed: (consumer: string) => `${consumer} CommitFailedException`,
+      noCommit: (n: number) => `중복 결제 ${n}건, 커밋 0`,
+      replayedEnd: (n: number) => `중복 결제 0, 재요청 ${n}`,
+    },
     related: "관련 항목",
     links: {
       "idempotency-key": "멱등 키",
@@ -176,6 +191,21 @@ export const COPY = {
     crash: "c1 crashes before commit",
     crashTip:
       "c1 stops after two charges, before commitSync(). Its heartbeats end, and c2 gets the partition once session.timeout.ms passes. That setting belongs to the classic group protocol (the 4.1 default); with the consumer protocol the broker's group.consumer.session.timeout.ms decides.",
+    story: {
+      clock: (ms: number) => `t ${seconds(ms)}`,
+      times: "Charges per order",
+      poll: (consumer: string, records: number) => `${consumer} poll() ${records}`,
+      charged: (consumer: string, order: string, again: boolean) =>
+        again ? `${consumer} charges ${order} again` : `${consumer} charges ${order}`,
+      replayed: (order: string) => `${order} repeated, first result back`,
+      left: (consumer: string) => `${consumer} left the group, still charging`,
+      crash: "c1 stops before commit",
+      assigned: (consumer: string, offset: number) => `${consumer} reads from offset ${offset}`,
+      commit: (consumer: string, offset: number) => `${consumer} commitSync() offset ${offset}`,
+      commitFailed: (consumer: string) => `${consumer} CommitFailedException`,
+      noCommit: (n: number) => `${n} duplicate charges, 0 commits`,
+      replayedEnd: (n: number) => `0 duplicate charges, ${n} replayed`,
+    },
     related: "Related",
     links: {
       "idempotency-key": "Idempotency key",

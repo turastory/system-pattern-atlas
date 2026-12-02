@@ -15,11 +15,8 @@ export const guide: PatternGuide = {
     "Kafka 토픽끼리 읽고 쓰는 처리는 트랜잭션으로 막습니다. Kafka는 컨슈머 위치를 출력 토픽과 같은 트랜잭션으로 쓸 수 있어 정확히 한 번 처리가 됩니다. 이 방법은 전달 보장 수준(delivery-semantics) 항목에 있습니다. 외부 결제 API나 메일처럼 Kafka 밖의 효과에는 쓸 수 없습니다.",
   ],
   tradeoffs: [
-    "한 번 받은 레코드는 max.poll.interval.ms 안에 끝내야 합니다. max.poll.records(기본 500)에 레코드 하나의 최악 처리 시간을 곱한 값이 max.poll.interval.ms보다 작아야 합니다. Kafka 문서는 poll 한 번이 돌려주는 레코드 수를 max.poll.records로 줄이라고 안내합니다. 이 시뮬레이션에서 max.poll.records를 2로 내리거나 max.poll.interval.ms를 3,500으로 올리면 주문마다 한 번씩 결제하고 모두 커밋합니다.",
-    "재전송은 막을 수 없으니 효과를 멱등하게 만듭니다. 주문 id에서 만든 멱등 키를 결제 API에 넘기면 같은 요청이 다시 와도 돈은 한 번만 움직입니다(멱등 키, 멱등 컨슈머 항목). 이 시뮬레이션에서 Idempotency-Key를 켜면 이중 결제는 0건이 되지만, 배치가 시간 안에 끝나지 않는 한 커밋은 여전히 실패하고 o-4 이후는 처리되지 않습니다.",
     "CommitFailedException은 배치 재처리의 신호입니다. Kafka 문서는 poll 간격을 넘긴 컨슈머가 그룹을 떠나 다른 컨슈머가 파티션을 넘겨받고, 그 컨슈머의 커밋이 CommitFailedException으로 실패할 수 있다고 설명합니다. 이 예외를 삼키면 같은 배치가 반복되는 동안 아무 경보도 울리지 않습니다. 예외 횟수와 리밸런스 횟수를 지표로 남깁니다.",
     "SQS 가시성 타임아웃은 처리 시간에 맞추고 연장합니다. AWS 문서는 메시지 처리에 걸리는 최대 시간으로 잡고, 길어지면 처리 중에 ChangeMessageVisibility로 늘리라고 합니다. 연장해도 처음 받은 때부터 12시간을 넘길 수 없습니다.",
-    "자동 커밋은 처리 완료와 무관하게 위치를 저장합니다. enable.auto.commit의 기본값은 true이고, auto.commit.interval.ms(기본 5,000ms)마다 백그라운드에서 커밋합니다. 처리 뒤 직접 커밋하려면 enable.auto.commit=false로 두고 처리를 마친 다음 commitSync()를 부릅니다.",
   ],
   cases: [
     {
