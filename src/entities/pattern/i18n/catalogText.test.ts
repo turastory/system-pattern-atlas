@@ -80,10 +80,6 @@ describe("English guidance", () => {
       expect(Boolean(english.origin)).toBe(Boolean(korean.origin));
       expect(english.whenToUse).toHaveLength(korean.whenToUse.length);
       expect(english.whenNotToUse).toHaveLength(korean.whenNotToUse.length);
-      expect(english.tradeoffs).toHaveLength(korean.tradeoffs.length);
-      expect(english.tradeoffGroups?.map((group) => group.size)).toEqual(
-        korean.tradeoffGroups?.map((group) => group.size),
-      );
       // Cases cite the same sources in the same order.
       expect(english.cases.map((item) => item.sourceUrl)).toEqual(
         korean.cases.map((item) => item.sourceUrl),

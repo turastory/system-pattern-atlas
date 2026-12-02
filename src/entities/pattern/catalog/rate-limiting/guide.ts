@@ -14,10 +14,6 @@ export const guide: PatternGuide = {
     "요청 간격을 늦출 수 없는 실시간 흐름에는 맞지 않습니다. Stripe는 사용자가 요청 속도를 바꿔도 결과가 같을 때 rate limiter가 맞고, 그렇지 않으면 보통 인프라 용량이 더 필요하다고 말합니다.",
     "요청마다 비용이 크게 다르면 요청 수만 세서는 부족합니다. 가벼운 요청과 무거운 요청을 같은 1건으로 셉니다. Stripe는 비싼 엔드포인트에 동시에 처리 중인 요청 수를 20개로 제한하는 limiter를 따로 둡니다. GitHub는 REST 엔드포인트에 분당 900점이라는 점수 기반 2차 한도를 둡니다.",
   ],
-  tradeoffs: [
-    "거절할지 늦출지 정합니다. Nginx limit_req는 리키 버킷 방식으로, burst 안의 초과 요청을 rate에 맞춰 지연시키고 burst를 넘으면 거절합니다. nodelay를 주면 burst 안의 요청을 바로 통과시킵니다. 거절 상태 코드 limit_req_status의 기본값은 429가 아니라 503입니다.",
-    "켜기 전에 기록만 하는 단계를 둡니다. Stripe는 limiter마다 먼저 dark launch로 막았을 트래픽을 지켜보라고 권하고, limiter 오류나 Redis 장애에는 요청을 통과시키게(fail open) 만들라고 합니다. Nginx는 limit_req_dry_run, Envoy local_ratelimit은 filter_enabled만 켜고 filter_enforced를 끄는 방식으로 같은 일을 합니다. Envoy의 두 값은 기본이 0%라, 설정하지 않으면 아무 요청도 제한하지 않습니다.",
-  ],
   cases: [
     {
       title: "Stripe: Redis 위의 토큰 버킷",

@@ -80,7 +80,7 @@ describe("English pages", () => {
   it("keeps the Korean pages as they were", async () => {
     renderIn("ko", "/patterns/circuit-breaker");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("서킷 브레이커");
-    expect(await screen.findByRole("region", { name: "Trade-offs" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "When to use" })).toBeInTheDocument();
   });
 
   it("links back to the roadmap in English", async () => {

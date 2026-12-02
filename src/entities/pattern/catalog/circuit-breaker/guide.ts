@@ -14,12 +14,6 @@ export const guide: PatternGuide = {
     "비즈니스 예외를 처리하려 합니다. 브레이커는 비즈니스 로직의 예외 처리를 대신하지 않습니다. 입력 오류나 권한 없음은 장애가 아니므로 실패로 세지 않습니다.",
     "호출이 드뭅니다. 최소 호출 수가 거의 차지 않아 브레이커가 판단하지 못합니다. 타임아웃과 재시도 제한이 대신 일합니다.",
   ],
-  tradeoffs: [
-    "대상의 장애만 실패로 셉니다. 타임아웃, 연결 오류, 5xx는 세고, 4xx 같은 요청 오류는 뺍니다.",
-    "느린 응답이 실패보다 위험할 때가 많습니다. Resilience4j는 느린 호출 비율로도 회로를 엽니다. 이 페이지의 시뮬레이션은 실패만 다룹니다.",
-    "재시도는 브레이커 바깥에 둡니다. Resilience4j Spring Boot의 기본 순서이고 *AspectOrder 속성으로 바꿀 수 있습니다. 열린 회로가 거절한 호출(CallNotPermittedException)은 재시도하지 않습니다.",
-    "Envoy와 Istio의 circuit breaking은 다른 개념입니다. 이 상태 기계가 아니라 연결 수, 대기 요청 수, 재시도 수 같은 상한입니다. 실패한 호스트를 잠시 빼는 기능은 outlier detection입니다.",
-  ],
   cases: [
     {
       title: "Netflix API와 Hystrix의 전신",

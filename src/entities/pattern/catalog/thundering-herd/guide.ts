@@ -15,13 +15,6 @@ export const guide: PatternGuide = {
     "인기 캐시 키 하나의 만료가 계기면 캐시 스탬피드입니다. 만료된 키를 많은 요청이 함께 다시 계산하는 경우로, 잠금이나 만료 값 응답처럼 따로 막는 방법이 있습니다. Facebook의 memcache 논문은 쓰기로 자주 무효화되는 키에 읽기가 몰리는 경우를 thundering herd라 부릅니다.",
     "고르게 와도 용량을 넘으면 단순 과부하입니다. 요청을 시간에 펴는 것은 순간 최고치만 낮춥니다. 펼친 뒤의 초당 요청도 용량을 넘으면 용량을 늘리거나 부하를 차단합니다.",
   ],
-  tradeoffs: [
-    "흩으면 일이 늦게 끝납니다. RandomizedDelaySec=15min이면 마지막 호스트는 정각보다 최대 15분 늦게 실행합니다. 이 시뮬레이션에서 호스트 200개는 지연 없이 정각부터 2초 만에 끝나지만 160개가 거절되고, RandomizedDelaySec=10이면 모두 성공하는 대신 10.3초가 걸립니다. 펼친 뒤 초당 도착 수가 처리량 아래로 내려가야 하므로, 폭은 호스트 수를 초당 처리량으로 나눈 값보다 넓게 잡습니다.",
-    "systemd의 AccuracySec는 실행을 오히려 모읍니다. AccuracySec는 깨어나는 시각을 모아 전력을 아끼는 설정이고 기본값이 1분입니다. RandomizedDelaySec는 반대로 실행을 넓은 구간에 펴서 부하 급증을 줄입니다. systemd 문서는 펴려면 AccuracySec=1us와 큰 RandomizedDelaySec를 함께 쓰라고 권합니다.",
-    "지연을 호스트마다 고정할 수 있습니다. FixedRandomDelay=true(systemd 247부터)는 지연을 머신 ID, 사용자, 유닛 이름에서 정해 매번 같게 둡니다. systemd 문서는 RandomizedDelaySec=를 한 시스템 안의 자원 혼잡을 막는 설정으로 설명하고, 여러 클라이언트가 원격 서비스에 몰리는 경우에는 systemd 258의 RandomizedOffsetSec=가 가장 쓸모 있다고 적습니다. RandomizedOffsetSec=는 OnCalendar 타이머에만 적용되고, 매니저 시작 시각과 상관없이 오프셋을 더해 매니저가 재시작해도 주기를 지킵니다. Google cron은 작업 설정을 해시해 실행 시각을 고릅니다.",
-    "커널과 서버 설정으로 깨우는 수를 줄입니다. Linux 4.5부터 EPOLLEXCLUSIVE로 등록하면 같은 대상에 묶인 epoll 인스턴스 중 하나 이상만 이벤트를 받습니다. nginx는 1.11.3부터 accept_mutex 기본값이 off이고, EPOLLEXCLUSIVE를 지원하는 시스템이나 reuseport에서는 accept_mutex가 필요 없다고 적습니다.",
-    "시뮬레이션은 단순화한 모델입니다. 호스트마다 호출을 한 번 보내고, 서비스는 초당 capacity/s건을 도착 순서대로 처리합니다. 대기열이 queue limit에 차 있으면 새 호출을 바로 거절하고, 거절된 호출은 다시 보내지 않습니다.",
-  ],
   cases: [
     {
       title: "Google 분산 cron",

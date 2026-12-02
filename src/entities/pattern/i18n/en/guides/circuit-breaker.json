@@ -10,12 +10,6 @@
     "You want to handle business exceptions. A breaker is no substitute for exception handling in business logic. Invalid input or a missing permission isn't a failure; don't count it.",
     "Calls are rare. The minimum number of calls is hardly ever reached, so the breaker can't decide. Timeouts and retry limits do the work instead."
   ],
-  "tradeoffs": [
-    "Count only failures of the dependency. Timeouts, connection errors and 5xx count; request errors such as 4xx don't.",
-    "A slow response is often worse than a failed one. Resilience4j can also open on the rate of slow calls. The simulation on this page covers failures only.",
-    "Put retry outside the breaker. That's Resilience4j's Spring Boot default, and the *AspectOrder properties change it. Don't retry calls the open circuit rejected (CallNotPermittedException).",
-    "Circuit breaking in Envoy and Istio is a different thing. It isn't this state machine but limits such as maximum connections, pending requests and retries. Temporarily ejecting failing hosts is outlier detection."
-  ],
   "cases": [
     {
       "title": "Netflix API and the precursor of Hystrix",

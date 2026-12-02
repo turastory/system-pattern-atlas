@@ -16,9 +16,6 @@ export const guide: PatternGuide = {
     "조회를 한 번만 합니다. PostgreSQL READ COMMITTED의 SELECT는 시작 시점에 커밋된 데이터만 보고, InnoDB READ COMMITTED도 읽을 때마다 새 스냅샷을 씁니다. 문장 하나 안에서는 집합이 바뀌지 않습니다.",
     "매번 최신 행을 보는 것이 목적입니다. 대기열 폴링이나 진행 상황 조회는 새 행이 보여야 맞습니다.",
   ],
-  tradeoffs: [
-    "InnoDB REPEATABLE READ에서 일반 SELECT만 스냅샷을 봅니다. 트랜잭션의 일반 SELECT는 첫 읽기 때 만든 스냅샷을 함께 씁니다. 잠금 읽기와 UPDATE, DELETE는 최신 커밋된 행을 봅니다. 실행 결과 일반 SELECT 뒤 FOR UPDATE는 1, 2, 4를 돌려줬고, 그다음 일반 SELECT는 다시 1, 2를 돌려줬습니다.",
-  ],
   cases: [
     {
       title: "MySQL 문서: 일관 읽기와 DML (문서 예시)",

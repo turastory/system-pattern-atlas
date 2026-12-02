@@ -15,10 +15,6 @@ export const guide: PatternGuide = {
     "트랜잭션을 몇 분, 몇 시간씩 열어 두는 작업입니다. 열린 스냅샷이 볼 수 있는 버전은 VACUUM도 purge도 지우지 못합니다. MySQL 문서는 일관된 읽기만 하는 트랜잭션도 주기적으로 커밋하라고 권하고, mysqldump --single-transaction과 커밋을 잊은 SELECT를 예로 듭니다. 배치는 작은 트랜잭션으로 나눠 커밋하고, 붙잡고 있는 세션은 pg_stat_activity.backend_xmin과 information_schema.INNODB_TRX로 찾습니다.",
     "한 행을 아주 자주 고치는 카운터입니다. 갱신마다 버전이 하나씩 생깁니다. PostgreSQL에서는 정리되기 전까지 새 트랜잭션의 읽기도 이전 버전을 건너야 합니다. PostgreSQL 17.12에서 실행한 결과 스냅샷이 열린 채 한 행을 10,000번 고치자 기본 키로 그 행을 찾는 데 버퍼 46개를 읽었습니다. 갱신 전과 VACUUM 뒤에는 2개였고, 새 트랜잭션과 오래된 트랜잭션이 똑같이 46개를 읽었습니다.",
   ],
-  tradeoffs: [
-    "autovacuum은 dead tuple이 임계값을 넘어야 돕니다. 임계값은 autovacuum_vacuum_threshold + autovacuum_vacuum_scale_factor × reltuples이고 기본값은 50과 0.2입니다. 1억 행 테이블이면 약 2,000만 개가 쌓여야 시작하므로 큰 테이블은 테이블별로 scale factor를 낮춥니다. 임계값을 넘어도 열린 스냅샷이 볼 수 있는 버전은 지우지 못합니다.",
-    "PostgreSQL은 트랜잭션 id 소진도 VACUUM으로 막습니다. 트랜잭션 id는 32비트라, 테이블마다 적어도 20억 트랜잭션에 한 번은 VACUUM이 오래된 행을 frozen으로 표시해야 합니다. autovacuum을 꺼도 이 VACUUM은 autovacuum_freeze_max_age(기본 2억)에 따라 실행됩니다.",
-  ],
   cases: [
     {
       title: "Uber: PostgreSQL에서 MySQL로 (2016)",

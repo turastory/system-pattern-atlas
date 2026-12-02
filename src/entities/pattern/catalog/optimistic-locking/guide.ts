@@ -16,9 +16,6 @@ export const guide: PatternGuide = {
     "읽기와 쓰기 사이에 되돌릴 수 없는 일을 합니다. 결제나 메일 발송을 한 뒤 버전 검사에서 지면, 재시도가 그 일을 한 번 더 합니다. 이런 작업은 비관적 잠금으로 순서를 세우거나, 쓰기가 이긴 뒤에 외부 호출을 합니다.",
     "새 값을 SQL 한 문장으로 쓸 수 있습니다. UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock >= 1은 읽지 않으므로 버전이 필요 없습니다. 바뀐 행 수로 성공을 판단합니다.",
   ],
-  tradeoffs: [
-    "충돌하면 다시 읽고 다시 계산합니다. 처음 계산한 값을 새 버전에 그대로 쓰면 상대의 변경을 덮어씁니다. JPA는 @Version 필드를 자동으로 비교하고, 충돌하면 OptimisticLockException을 던지며 트랜잭션을 롤백 대상으로 표시합니다. 명세는 새 트랜잭션에서 다시 읽고 재시도하는 것을 대응으로 듭니다. 검사가 flush나 커밋 때까지 미뤄질 수 있으므로, 직접 처리하려면 flush를 호출해 예외를 앞당깁니다.",
-  ],
   cases: [
     {
       title: "Kubernetes: resourceVersion과 409 Conflict",

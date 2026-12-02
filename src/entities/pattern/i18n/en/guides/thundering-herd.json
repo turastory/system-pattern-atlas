@@ -10,13 +10,6 @@
     "If the trigger is one hot cache key expiring, it's a cache stampede. Many requests recompute the expired key together, and it has its own defenses such as locking or serving the stale value. Facebook's memcache paper calls heavy reads on a key that writes keep invalidating a thundering herd.",
     "If even load spread evenly exceeds capacity, it's plain overload. Spreading requests over time lowers only the peak. If the per-second rate after spreading still exceeds capacity, add capacity or shed load."
   ],
-  "tradeoffs": [
-    "Spreading makes the work finish later. With RandomizedDelaySec=15min, the last host runs up to 15 minutes after the hour. In this simulation, 200 hosts with no delay finish 2 seconds after the hour but 160 calls are rejected; with RandomizedDelaySec=10 every call succeeds and the run takes 10.3 seconds. Arrivals per second must drop below capacity once spread, so make the window wider than the host count divided by the per-second capacity.",
-    "systemd's AccuracySec gathers runs together instead. AccuracySec is a power-saving setting that coalesces wake-ups, and it defaults to 1 minute. RandomizedDelaySec does the opposite and stretches runs over a longer period to reduce workload spikes. The systemd docs suggest AccuracySec=1us with a large RandomizedDelaySec to spread timers.",
-    "The delay can be fixed per host. FixedRandomDelay=true (since systemd 247) derives the delay from the machine ID, the user and the unit name, so it stays the same on every run. The systemd docs describe RandomizedDelaySec= as preventing resource congestion on the local system, and say RandomizedOffsetSec= (systemd 258) is most useful to prevent resource congestion on a remote service from a fleet of similarly configured clients. RandomizedOffsetSec= applies only to OnCalendar timers and adds its offset with no regard to manager startup time, so the calendar period holds across manager restarts. Google's cron hashes the job configuration to pick the run time.",
-    "Kernel and server settings reduce how many waiters wake. Since Linux 4.5, registering with EPOLLEXCLUSIVE means one or more of the epoll instances attached to the same target receive the event, rather than all of them. Since nginx 1.11.3, accept_mutex defaults to off, and the docs say it isn't needed on systems that support EPOLLEXCLUSIVE or when using reuseport.",
-    "The simulation is a simplified model. Each host sends one call, and the service handles capacity/s calls per second in arrival order. When the queue already holds queue limit calls, a new call is rejected at once, and rejected calls are not sent again."
-  ],
   "cases": [
     {
       "title": "Google distributed cron",

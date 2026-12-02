@@ -16,9 +16,6 @@ export const guide: PatternGuide = {
     "PostgreSQL SERIALIZABLE의 40001은 교착이 아닙니다. 직렬화 실패이고, SSI의 술어 잠금은 아무것도 막지 않아 교착을 만들지 않습니다. 둘 다 재시도해야 하지만 원인과 대책이 다릅니다. MySQL의 1213도 SQLSTATE는 40001이라, MySQL에서는 오류 번호로 구분합니다.",
     "DB가 모르는 잠금이 낀 순환은 1213으로 오지 않습니다. InnoDB는 innodb_table_locks = 1이고 autocommit = 0일 때만 LOCK TABLES의 표 잠금을 알고, 그 밖의 표 잠금이나 다른 스토리지 엔진의 잠금이 낀 교착은 감지하지 못합니다. 문서는 이때 innodb_lock_wait_timeout으로 풀라고 하므로, 오류는 1205 시간 초과로 나타납니다.",
   ],
-  tradeoffs: [
-    "교착 오류 뒤에는 트랜잭션 전체를 다시 실행합니다. InnoDB는 트랜잭션 전체를 이미 되돌렸습니다. 실행 결과 T2가 다시 읽은 계좌 2는 자기 UPDATE 전 값인 100이었습니다. PostgreSQL은 ROLLBACK 전까지 다음 문장을 25P02로 거부했고, COMMIT은 오류 없이 ROLLBACK으로 끝났습니다. 읽기와 판단까지 다시 해야 하므로 실패한 문장만 다시 보내면 안 됩니다.",
-  ],
   cases: [
     {
       title: "Shopify: 재고 예약의 잠금 순서 통일",

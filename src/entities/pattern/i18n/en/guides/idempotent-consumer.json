@@ -9,10 +9,6 @@
     "When the effect lives in another system, it can't share a transaction with the record. A call to an external API or an email can't be rolled back with a database commit. Pass a value derived from the message id to that API as its idempotency key instead.",
     "For processing that reads from Kafka and writes to Kafka, use Kafka transactions. Kafka can write the consumer's position in the same transaction as the output topics, and provides exactly-once processing with the transactional producer and read_committed consumers. Kafka Streams works this way."
   ],
-  "tradeoffs": [
-    "Use a message id the producer sets. NServiceBus says that with a custom message id, the sender must keep it the same when the message is sent multiple times. The id a queue system attaches is not guaranteed to match the NServiceBus message id. A value fixed once when the message is made, such as the outbox row id, works well.",
-    "Removing duplicates doesn't restore order. Kafka guarantees that a consumer reads a partition's events in the order they were written, and SQS standard queues may occasionally deliver messages out of order. When order matters, send one aggregate's messages with the same key, or update only on a newer version so a late, older event is ignored."
-  ],
   "cases": [
     {
       "title": "NServiceBus Outbox",

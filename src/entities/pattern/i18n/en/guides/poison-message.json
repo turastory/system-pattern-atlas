@@ -10,11 +10,6 @@
     "A message that succeeds after a few attempts is a transient failure. Set the attempt threshold high enough for transient failures to clear. Spring Kafka hands only exceptions unlikely to be resolved on a retried delivery, such as DeserializationException and MessageConversionException, to the recoverer on the first failure.",
     "A successful message that comes again is duplicate processing. A poison message is a failure that repeats. A successful processing that happens once more is covered in the duplicate-processing entry."
   ],
-  "tradeoffs": [
-    "Decide where attempts are counted. In SQS the broker counts with the redrive policy's maxReceiveCount, and in RabbitMQ quorum queues with delivery-limit (default 20 since 4.0; -1 disables it). A quorum queue dead-letters a message past the limit if a dead-letter exchange is configured and drops it otherwise. Since 4.3, with AMQP 0.9.1 only basic.reject and lost connections count, not a basic.nack requeue, so return messages with basic.reject when the limit should end the loop. Kafka only remembers a position per partition, so a consumer-side setting decides, such as Spring Kafka's FixedBackOff or Kafka Connect's errors.tolerance.",
-    "Take exceptions that no retry fixes out on the first failure. Spring Kafka doesn't retry deserialization and conversion exceptions by default. A deserialization failure happens before poll() returns, so Spring can't handle it. Wrapping the deserializer in ErrorHandlingDeserializer brings the failed record to the listener with the exception in a header, and the error handler can send it to the DLT.",
-    "One failure in a batch holds back the good records before it. Kafka Connect converts the whole batch from a poll before handing it to the connector. On Kafka Connect 4.1.1, when six records arrived in one batch, the failure of the third kept the first two from being written as well. AWS Lambda's BisectBatchOnFunctionError splits a failed batch in two and retries, isolating bad records."
-  ],
   "cases": [
     {
       "title": "Spring Kafka: a record that can't be deserialized",

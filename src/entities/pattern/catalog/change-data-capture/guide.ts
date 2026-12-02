@@ -12,10 +12,6 @@ export const guide: PatternGuide = {
     "쓴 직후 다른 시스템에서 바로 읽어야 합니다. 변경은 커밋 뒤 비동기로 전달됩니다. Shopify에서 MySQL에 넣은 행이 Kafka에 나타나기까지 p99 지연은 10초 미만이었습니다.",
     "DB의 로그 설정이나 권한을 바꿀 수 없습니다. Debezium MySQL 커넥터는 binlog_format=ROW, binlog_row_image=FULL과 클러스터에서 고유한 server-id가 필요합니다. PostgreSQL 커넥터는 wal_level=logical과 복제 슬롯이 필요하고, Amazon RDS에서는 파라미터 그룹을 바꾼 뒤 인스턴스를 재시작해야 할 수 있습니다.",
   ],
-  tradeoffs: [
-    "순서는 행 단위로만 지켜집니다. Debezium은 기본으로 기본 키를 메시지 키로 쓰고, Kafka는 같은 키의 이벤트를 같은 파티션에 넣어 쓴 순서대로 읽게 합니다. 테이블마다 토픽이 따로라서 다른 테이블의 변경 사이 순서는 컨슈머가 맞춰야 합니다. 예제의 복제본은 행마다 마지막으로 반영한 binlog 위치를 기억해 그보다 앞선 이벤트를 건너뜁니다. binlog 파일과 위치는 MySQL 서버마다 따로 매겨지므로, 장애 조치로 읽는 서버가 바뀌면 토폴로지 전체에서 고유한 GTID를 기준으로 삼아야 합니다.",
-    "스키마 변경은 DB마다 다르게 다룹니다. MySQL binlog에는 DDL도 남아서, 커넥터가 DDL을 파싱해 binlog 위치와 함께 스키마 이력 토픽(schema.history.internal.kafka.topic)에 기록하고, 재시작할 때 이를 다시 읽어 그 위치의 테이블 구조를 복원합니다. PostgreSQL 논리 디코딩은 DDL을 지원하지 않아 커넥터가 DDL 변경 이벤트를 보낼 수 없습니다.",
-  ],
   cases: [
     {
       title: "Shopify: 샤딩된 MySQL 모놀리스",

@@ -29,7 +29,7 @@ describe("buildPatternMarkdown", () => {
     expect(markdown).toContain("Source: https://atlas.example/patterns/circuit-breaker\n");
     expect(markdown).toContain("## When to use\n\n- 네트워크 너머 의존성을 부릅니다.");
     expect(markdown).toContain("## When not to use");
-    expect(markdown).toContain("## Trade-offs");
+    expect(markdown).not.toContain("## Trade-offs");
     expect(markdown).toContain("## In practice");
     expect(markdown).toContain("(https://shopify.engineering/circuit-breaker-misconfigured)");
     expect(markdown).toContain("## Alternatives");

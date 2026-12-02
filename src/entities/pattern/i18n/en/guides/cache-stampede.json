@@ -9,13 +9,6 @@
     "If retries add to the load, look at retry storm as well. Requests slowed by the miss come back after their timeout and add queries for the same key. Cap the retry ratio alongside the cache-side defense.",
     "If misses are spread over many rarely read keys, it's a hit-rate problem. One key seldom sees concurrent misses, so a lock or coalescing has no queries to remove. Look at cache size or key design."
   ],
-  "tradeoffs": [
-    "A lock cuts the queries to one and makes the rest wait. With nginx proxy_cache_lock on, only one request at a time goes to the upstream to populate a new cache element. In this page's verification, 20 concurrent requests to nginx 1.30.7 sent 1 request upstream with the lock on and 20 with it off. The request that went upstream got its MISS after 1.2 seconds; the 19 that waited got a HIT after about 1.5 seconds.",
-    "If the request holding the lock is slow or fails, the others are stuck too. Vattani et al. point out that locking needs an extra write and a TTL for the lock, and that if the request holding the lock fails, no item or only a stale item is served until the lock expires. When proxy_cache_lock_timeout (5 s by default) runs out, nginx passes the request to the upstream but doesn't cache the response. In this simulation, a 7-second recompute sends 399 waiting requests to the database themselves.",
-    "Serving stale removes the wait but returns an old value. The nginx pair proxy_cache_use_stale updating and proxy_cache_background_update, Varnish grace and the HTTP Cache-Control extension stale-while-revalidate work this way. In the verification, 20 concurrent requests after expiry all answered within 15 ms with STALE or UPDATING, and only 1 went upstream. A cold cache has nothing stale to serve, so pair it with a lock.",
-    "Probabilistic early recomputation refreshes before expiry without a lock. XFetch stores the last recomputation time Δ with the value and recomputes early when now - Δ × β × ln(rand()) ≥ expiry. The paper says the default β = 1 already prevents stampedes effectively, and in its experiment with a 10-second regeneration most stampedes had size 1 or 2. The value changes a little before expiry; in this simulation β = 1 issues 5 early queries and no request misses.",
-    "Coalescing inside a process still leaves one query per process. Go's singleflight keeps one execution in flight per key and gives duplicate callers the same result. With many servers, each server still sends one. Discord routed requests for the same channel to the same instance, and Facebook hands out leases from the memcached server, so only one client fills the key."
-  ],
   "cases": [
     {
       "title": "Facebook memcache leases, NSDI 2013",

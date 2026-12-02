@@ -12,20 +12,6 @@ export const guide: PatternGuide = {
     "다른 서비스가 같은 요청 안에서 변경을 봐야 할 때. 메시지는 커밋 뒤 비동기로 나가 릴레이 지연만큼 늦습니다.",
     "이벤트 소싱처럼 저장한 이벤트가 곧 상태의 원본일 때.",
   ],
-  tradeoffs: [
-    "주문 하나의 이벤트 순서가 중요할 때. `aggregateid`를 Kafka 메시지 키로 쓰면 한 주문의 이벤트가 한 파티션에서 순서대로 소비됩니다. 순서는 이 집합체(aggregate) 단위로만 지켜집니다.",
-    "릴레이를 여러 개 띄울 때. 릴레이들이 행을 나눠 가져가면 한 주문의 순서가 깨질 수 있습니다. 예제는 릴레이를 하나만 둡니다.",
-    "보낸 행을 그대로 둘 때. 테이블이 계속 커집니다. `sent_at`이 찬 행을 주기적으로 지웁니다.",
-    "아웃박스 행을 UPDATE하거나 DELETE할 때. Debezium Outbox Event Router는 INSERT만 온다고 가정합니다. DELETE는 걸러 내고, UPDATE는 `table.op.invalid.behavior`(기본 `warn`)에 따라 로그만 남기고 건너뛰며, `fatal`이면 커넥터를 멈춥니다. 그래서 `sent_at`을 갱신하지 않습니다.",
-    "테이블 열 이름을 정할 때. Outbox Event Router의 기본 열은 `id`, `aggregatetype`, `aggregateid`, `payload`입니다. `aggregatetype`이 토픽 `outbox.event.<aggregatetype>`을, `aggregateid`가 메시지 키를, `id`가 헤더 id를 정합니다.",
-    "테이블을 늘 비워 두고 싶을 때. 같은 트랜잭션에서 INSERT 직후 DELETE합니다. 릴레이는 로그의 INSERT를 읽고, Outbox Event Router는 DELETE를 버립니다.",
-    "PostgreSQL에서 테이블 없이 쓰고 싶을 때. `pg_logical_emit_message()`를 `transactional` true로 부르면 현재 트랜잭션에 포함돼 WAL에만 남습니다. Debezium PostgreSQL 커넥터가 pgoutput과 PostgreSQL 14 이상에서 message 이벤트로 읽지만, Outbox Event Router는 쓸 수 없습니다.",
-  ],
-  tradeoffGroups: [
-    { title: "모든 경우", size: 1 },
-    { title: "폴링 릴레이를 쓸 때", size: 2 },
-    { title: "CDC로 읽을 때", size: 4 },
-  ],
   cases: [
     {
       title: "Debezium 예제: 주문 서비스와 배송 서비스",

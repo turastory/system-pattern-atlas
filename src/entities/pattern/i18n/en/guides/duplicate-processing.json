@@ -10,10 +10,6 @@
     "A message that keeps failing and coming back is a poison message. This entry covers a successful processing that happens once more. A failing message that repeats is covered in the poison-message entry. If part of the effect went out before the failure, both problems occur together.",
     "Reading from and writing to Kafka topics is protected by transactions. Kafka can write the consumer's offset in the same transaction as the output topics, which gives exactly-once processing. The delivery-semantics entry covers this. It doesn't reach effects outside Kafka, such as a payment API or an email."
   ],
-  "tradeoffs": [
-    "A CommitFailedException means the batch will be processed again. The Kafka docs explain that a consumer exceeding the poll interval leaves the group, another consumer takes over its partitions, and its commit may fail with a CommitFailedException. Swallowing the exception lets the same batch repeat with no alert. Record the exception count and the rebalance count as metrics.",
-    "Fit the SQS visibility timeout to the processing time and extend it. The AWS docs say to set it to the maximum time processing takes and, for longer work, to extend it while processing with ChangeMessageVisibility. Extensions can't go past 12 hours from the first receive."
-  ],
   "cases": [
     {
       "title": "Segment: duplicates from client retries",

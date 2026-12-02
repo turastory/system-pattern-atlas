@@ -13,10 +13,6 @@ export const guide: PatternGuide = {
     "과부하로 난 실패에는 재시도가 부하를 더합니다. AWS Builders' Library는 과부하가 원인일 때 부하를 늘리는 재시도가 상황을 크게 악화시킨다고 말합니다. 여러 클라이언트가 함께 재시도하면 재시도 폭주가 되므로 재시도 예산으로 비율을 묶습니다.",
     "입력 오류나 권한 오류는 재시도하지 않습니다. 같은 요청에는 같은 답이 돌아옵니다. AWS SDK는 ValidationException, AccessDeniedException 같은 오류를 재시도 없이 바로 돌려줍니다.",
   ],
-  tradeoffs: [
-    "재시도는 호출 경로의 한 층에서만 합니다. 층마다 재시도하면 시도 수가 층마다 곱해집니다. AWS Builders' Library는 스택의 한 지점에서만 재시도하는 것을 모범 사례로 듭니다. Azure 아키텍처 센터는 아래 층은 빨리 실패해 이유를 알리고, 위 층이 자기 정책으로 처리하는 편이 나을 수 있다고 말합니다. RFC 9110도 자동 재시도가 실패한 요청을 다시 자동 재시도하지 말라고 합니다.",
-    "Resilience4j는 기본으로 모든 예외를 재시도합니다. retryExceptions를 비워 두면 4xx도 재시도합니다. 재시도할 예외를 retryExceptions에 적고, 재시도하지 않을 예외를 ignoreExceptions에 적습니다. 둘 다에 해당하면 ignoreExceptions가 이깁니다.",
-  ],
   cases: [
     {
       title: "AWS SDK: 오류 분류와 재시도 모드",

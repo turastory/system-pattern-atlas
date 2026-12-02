@@ -16,10 +16,6 @@ export const guide: PatternGuide = {
     "서버가 재시도 시각을 알려 주면 다시 흩지 않습니다. AWS SDK의 2026년 재시도 동작은 x-amz-retry-after 값을 쓸 때 지터를 붙이지 않고, 서버가 그 값에 지터를 넣는다고 봅니다. grpc-go도 grpc-retry-pushback-ms를 받으면 그 시간만큼 그대로 기다립니다.",
     "원인을 추적해야 하는 예약 작업에는 매번 새 난수를 뽑지 않습니다. AWS는 예약 작업의 지터를 호스트마다 같은 값이 나오는 방법으로 정합니다. 과부하나 경쟁 조건이 같은 패턴으로 다시 나야 사람이 원인을 찾기 쉽기 때문입니다.",
   ],
-  tradeoffs: [
-    "제품마다 지터의 폭이 다릅니다. AWS SDK와 Envoy는 0부터 계산한 간격 사이에서 고릅니다. gRPC는 재시도 간격에 0.8에서 1.2 사이 값을 곱하고, 연결 백오프에는 ±20%를 씁니다. Resilience4j randomizedWaitFactor는 기본 0.5로 ±50%입니다. Polly는 고정 간격과 선형 간격에 ±25%를 씁니다.",
-    "Resilience4j는 지터를 넣은 뒤에 상한을 적용합니다. 늘어난 간격의 (1 - randomizedWaitFactor)배가 exponentialMaxWaitDuration을 넘으면 모든 클라이언트가 정확히 상한만큼 기다립니다. resilience4j 2.4.0에 상한 300ms를 넣어 보니 세 번째 재시도의 75%가 300ms였고, 네 번째 재시도는 전부 300ms였습니다. 상한은 마지막 재시도 간격의 (1 + randomizedWaitFactor)배보다 크게 둡니다.",
-  ],
   cases: [
     {
       title: "AWS SDK: standard 모드의 full jitter",

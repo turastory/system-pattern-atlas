@@ -16,10 +16,6 @@ export const guide: PatternGuide = {
     "정렬 순서로 답할 수 없는 조건입니다. PostgreSQL B-tree는 <, <=, =, >=, >와 이를 조합한 BETWEEN, IN, 그리고 IS NULL과 앞이 고정된 LIKE 'foo%'에 쓰입니다. LIKE '%bar'는 쓰지 못합니다. PostgreSQL에서 배열 포함(@>)은 GIN, 2차원 기하 조회는 GiST를 쓰고, InnoDB의 공간 인덱스는 R-tree입니다.",
     "쓰기가 읽기보다 훨씬 많은 테이블에 인덱스를 늘립니다. 행을 넣을 때마다 모든 인덱스에 항목을 넣어야 합니다. 실행 결과 200,000행을 넣을 때 보조 인덱스 3개를 더하면 PostgreSQL WAL은 40.5MB에서 87.0MB로, InnoDB redo는 26.7MB에서 46.4MB로 늘었습니다. 이 한 번의 실행에서 걸린 시간도 PostgreSQL 165ms에서 644ms, InnoDB 342ms에서 2,251ms로 늘었지만, 시간은 실행마다 달라집니다.",
   ],
-  tradeoffs: [
-    "PostgreSQL은 HOT이 아닌 갱신마다 모든 인덱스에 새 항목을 넣습니다. 인덱스 컬럼 하나만 바꿔도 테이블의 모든 인덱스에 새 튜플이 생기고, 예외는 인덱스 컬럼을 바꾸지 않고 같은 페이지에 자리가 있는 HOT 갱신뿐입니다. B-tree는 이렇게 쌓인 버전을 bottom-up deletion으로 지워 페이지 분할을 미룹니다. InnoDB는 값이 바뀐 컬럼의 보조 인덱스만 고칩니다.",
-    "무작위 순서로 들어오는 키는 페이지를 덜 채웁니다. 가장 큰 키를 넣어 오른쪽 끝 잎이 나뉠 때 PostgreSQL은 fillfactor(기본 90)만큼 채우고, 그 밖의 분할은 양쪽 빈 공간이 비슷하도록 나눕니다. InnoDB 문서는 클러스터드 인덱스에 순차 삽입하면 페이지가 약 15/16, 무작위 삽입이면 1/2에서 15/16 차 있다고 설명합니다. 실행 결과 같은 bigint 키 200,000개를 무작위 순서로 넣자 PostgreSQL 잎은 547쪽(밀도 90%)에서 651쪽(75.67%)으로, InnoDB 기본 키 잎은 1,191쪽에서 1,692쪽으로 늘었습니다.",
-  ],
   cases: [
     {
       title: "Uber: PostgreSQL에서 MySQL로 (2016)",

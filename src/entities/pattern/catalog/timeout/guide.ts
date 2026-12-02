@@ -13,9 +13,6 @@ export const guide: PatternGuide = {
     "인터넷 너머 클라이언트에는 서버 쪽 백분위를 그대로 쓰지 않습니다. AWS Builders' Library는 네트워크 지연이 큰 클라이언트에는 하위 서비스 지연 백분위로 값을 고르는 방법이 맞지 않는다고 말합니다.",
     "여러 층을 거치는 호출에 층마다 고정 값만 두면 부족합니다. 위 층이 이미 포기한 요청을 아래 층이 계속 처리할 수 있습니다. 처음 요청의 남은 시간을 넘기는 데드라인 전파를 함께 씁니다.",
   ],
-  tradeoffs: [
-    "기본값은 제품마다 다르므로 명시합니다. Go의 http.DefaultClient와 http.Get은 전체 타임아웃이 없습니다. Envoy route timeout은 15초지만, Istio는 HTTP 요청 타임아웃을 기본으로 끕니다. Envoy connect_timeout 기본값은 5초, Go DefaultTransport의 연결 타임아웃은 30초, TLS 핸드셰이크 타임아웃은 10초입니다.",
-  ],
   cases: [
     {
       title: "Amazon: 지연 백분위로 정하는 타임아웃",

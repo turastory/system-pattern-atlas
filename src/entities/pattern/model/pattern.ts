@@ -71,13 +71,6 @@ export interface PatternGuide {
   readonly whenToUse: readonly string[];
   readonly whenNotToUse: readonly string[];
   readonly alternatives: readonly PatternAlternative[];
-  /** Trade-offs and common mistakes (the original's accessibility slot, D-005). */
-  readonly tradeoffs: readonly string[];
-  /**
-   * Optional headings over consecutive runs of `tradeoffs`, e.g. "CDC로 읽을 때" over the next
-   * four items. The sizes add up to the number of trade-offs.
-   */
-  readonly tradeoffGroups?: readonly { readonly title: string; readonly size: number }[];
   readonly cases: readonly PatternCase[];
 }
 
@@ -97,7 +90,7 @@ interface PatternEntry {
   readonly summary: string;
   readonly description: string;
   readonly tags: readonly string[];
-  /** Loads the detail-page guidance (when to use, alternatives, trade-offs, cases). */
+  /** Loads the detail-page guidance (when to use, alternatives, cases). */
   readonly loadGuide: GuideLoader;
   /** Loads the controllable simulation rendered on the detail page. */
   readonly loadPreview: PreviewLoader;

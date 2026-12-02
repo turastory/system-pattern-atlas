@@ -16,9 +16,6 @@ export const guide: PatternGuide = {
     "나중 쓰기가 이겨도 되는 값입니다. 마지막 접속 시각처럼 새 값이 옛 값을 덮는 것이 의도인 경우입니다.",
     "읽지 않고 SQL 한 문장으로 고칩니다. UPDATE ... SET value = value + 1은 애플리케이션 계산이 없어 이 순서가 생기지 않습니다. PostgreSQL REPEATABLE READ 이상에서는 이 문장도 40001로 실패할 수 있습니다.",
   ],
-  tradeoffs: [
-    "InnoDB SERIALIZABLE은 둘 다 먼저 읽으면 교착 상태로 막습니다. autocommit이 꺼져 있으면 일반 SELECT가 SELECT ... FOR SHARE로 바뀌기 때문입니다. 실행 결과 MySQL 8.4에서 두 트랜잭션이 일반 SELECT로 공유 잠금을 잡았고, T1의 UPDATE가 T2를 기다리는 동안 T2의 UPDATE가 ERROR 1213 (40001) Deadlock found when trying to get lock으로 되돌려졌습니다. 이 실행에서는 앞에 일반 SELECT가 있었으므로 value = value + 1과 버전 비교도 같았고, SELECT ... FOR UPDATE로 읽은 실행은 T2가 기다린 뒤 2를 썼습니다. MySQL 문서도 두 사용자가 카운터를 FOR SHARE로 동시에 읽으면 교착 상태가 난다며 FOR UPDATE를 권합니다.",
-  ],
   cases: [
     {
       title: "Jepsen: MySQL 8.0.34의 REPEATABLE READ",

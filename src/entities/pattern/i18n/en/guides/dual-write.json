@@ -10,10 +10,6 @@
     "Both stores can join one transaction. Two tables in the same database commit together in one local transaction. When both stores support a distributed transaction such as XA, two-phase commit (two-phase-commit) can tie them together, but Kleppmann points out that many datastores don't support it.",
     "Only one store is written and the others read its log. When a separate process moves committed changes, as change data capture or an outbox relay does, there is no dual write. Changes arrive later, but committed changes stay in the log so none is skipped, and changes to one row arrive in commit order."
   ],
-  "tradeoffs": [
-    "A sink that reads the log keeps order with versions too. With key.ignore=false, Confluent's Elasticsearch sink connector uses the record key as the document ID and the Kafka offset as the external version, so a repeated or out-of-order write is rejected. Upserts (write.method=upsert) carry no version. The default of behavior.on.null.values is FAIL, which stops the task at the first delete tombstone, so set it to delete.",
-    "Listen to yourself narrows the writes to the broker. The service writes only to Kafka and consumes its own event to update its database. Confluent's course notes that a caller reading right after its reply may not see the update yet, and that a validation failing later can't reach a caller that has moved on."
-  ],
   "cases": [
     {
       "title": "Facebook memcache: leases and invalidation from the commit log",

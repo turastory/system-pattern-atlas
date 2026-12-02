@@ -14,10 +14,6 @@ export const guide: PatternGuide = {
     "사용자가 기다리는 요청에는 긴 백오프를 두지 않습니다. Azure 아키텍처 센터는 대화형 웹 앱은 짧은 간격으로 몇 번만 재시도하고 실패를 보여 주며, 배치 작업에는 지수로 늘어나는 간격과 더 많은 재시도가 맞을 수 있다고 말합니다.",
     "서버가 재시도 시점을 알려 주면 계산한 간격 대신 그 값을 씁니다. gRPC는 grpc-retry-pushback-ms를 받으면 그만큼 기다렸다가 재시도하고, 다음 재시도의 간격은 initialBackoff부터 다시 셉니다. HTTP에서는 Retry-After 헤더가 같은 일을 합니다.",
   ],
-  tradeoffs: [
-    "백오프만으로는 함께 실패한 클라이언트가 함께 돌아옵니다. 간격에 무작위 값을 섞는 방법은 제품마다 다릅니다. AWS SDK는 0부터 계산한 간격 사이의 값(full jitter)을, gRPC는 계산한 간격에 0.8에서 1.2 사이 값을 곱합니다. Envoy는 0부터 현재 간격 사이 값을 씁니다. 방법의 차이는 지터 항목에서 다룹니다.",
-    "공식과 기본값은 제품마다 다릅니다. gRPC retryPolicy는 initialBackoff, maxBackoff, backoffMultiplier를 모두 적어야 하고 기본값이 없습니다. Resilience4j는 waitDuration에서 시작해 exponentialBackoffMultiplier(비우면 1.5)를 곱합니다. Envoy retry_back_off는 base_interval 기본 25ms, max_interval 기본 base_interval의 10배입니다. AWS SDK는 상한이 20초입니다.",
-  ],
   cases: [
     {
       title: "TCP 재전송 타이머 (RFC 6298)",

@@ -11,9 +11,6 @@
     "You query only once. A PostgreSQL READ COMMITTED SELECT sees only data committed before the query began, and InnoDB READ COMMITTED takes a fresh snapshot for each read. The set doesn't change within one statement.",
     "Seeing the latest rows is the point. Polling a queue or a progress view should show new rows."
   ],
-  "tradeoffs": [
-    "In InnoDB REPEATABLE READ only plain SELECTs read the snapshot. Plain SELECTs in a transaction share the snapshot established by the first read. Locking reads, UPDATE and DELETE work on the latest committed rows. In the recorded run a FOR UPDATE after a plain SELECT returned 1, 2 and 4, and the plain SELECT after it returned 1 and 2 again."
-  ],
   "cases": [
     {
       "title": "MySQL docs: consistent reads and DML (docs example)",

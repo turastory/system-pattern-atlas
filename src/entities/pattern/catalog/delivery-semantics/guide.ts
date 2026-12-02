@@ -14,10 +14,6 @@ export const guide: PatternGuide = {
     "read_committed가 아닌 컨슈머에게는 중단된 트랜잭션도 보입니다. isolation.level의 기본값은 read_uncommitted이고, 이때 poll()은 중단된 트랜잭션의 메시지까지 돌려줍니다. 출력 토픽을 읽는 모든 컨슈머가 설정을 바꿔야 합니다.",
     "멱등 프로듀서는 한 세션 안의 재시도만 거릅니다. KafkaProducer 문서는 멱등성이 한 세션 안에서 보낸 메시지에만 보장된다고 합니다. 애플리케이션이 재시작 뒤 같은 내용을 다시 보내면 전송 계층에는 다른 메시지로 보입니다. Saltzer와 동료들은 이런 중복은 애플리케이션만 알아볼 수 있다고 지적합니다.",
   ],
-  tradeoffs: [
-    "최소 한 번 전달에 멱등 처리를 더하는 것이 기본 조합입니다. Kafka는 따로 설정하지 않으면 최소 한 번을 보장하고, SQS 표준 큐 문서는 같은 메시지를 다시 받아도 되게 애플리케이션을 멱등하게 만들라고 합니다. 종단 간 원칙 논문은 애플리케이션이 어차피 중복을 걸러야 하면 그 장치가 네트워크의 중복도 함께 거른다고 봅니다. 처리 기록 테이블은 멱등 컨슈머(idempotent-consumer) 항목에 있습니다.",
-    "transactional.id는 인스턴스마다 다르고 재시작해도 같아야 합니다. initTransactions()는 같은 id를 쓰던 이전 인스턴스가 연 트랜잭션을 마무리합니다. 같은 id의 프로듀서가 둘이면 한쪽은 ProducerFencedException으로 더 쓰지 못합니다. 재시작마다 id가 바뀌면 이전 인스턴스가 연 트랜잭션은 transaction.timeout.ms가 지나야 코디네이터가 중단합니다.",
-  ],
   cases: [
     {
       title: "Kafka Streams: processing.guarantee=exactly_once_v2",

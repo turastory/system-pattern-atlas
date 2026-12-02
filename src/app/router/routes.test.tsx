@@ -20,7 +20,7 @@ function renderAt(path: string) {
 /** Opens a detail page and waits for its guidance sections, which load after the header. */
 async function renderDetailAt(path: string) {
   const router = renderAt(path);
-  await screen.findByRole("region", { name: "Trade-offs" });
+  await screen.findByRole("region", { name: "When to use" });
   return router;
 }
 
@@ -126,7 +126,6 @@ describe("pattern detail page", () => {
       "When not to use",
       "Alternatives",
       "Related",
-      "Trade-offs",
       "In practice",
       "Code",
     ];

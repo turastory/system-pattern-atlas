@@ -9,10 +9,6 @@
     "Some work must continue past the deadline. The SRE book says a catch-up operation that checkpoints its progress should check the deadline after writing a checkpoint, not right after the expensive step.",
     "Waiting is the point of the call. A watch method that follows changes to a resource is one. Dropbox Courier makes deadlines mandatory for every method but lets such methods disable them explicitly."
   ],
-  "tradeoffs": [
-    "Envoy doesn't know how long the service took. Envoy writes the expected time in x-envoy-expected-rq-timeout-ms, and the next Envoy uses it as the route timeout when respect_expected_rq_timeout is on. The service has to send its own time left with calls below it in x-envoy-upstream-rq-timeout-ms for the egress Envoy to use that as the route timeout.",
-    "Envoy strips the timeout headers unless the request is internal. Both x-envoy-expected-rq-timeout-ms and x-envoy-upstream-rq-timeout-ms are removed. Whether a request is internal depends on x-forwarded-for, use_remote_address and internal_address_config, and as of v1.33 no IP address is internal unless internal_address_config lists it. An Envoy with use_remote_address on treats a request that already carries x-forwarded-for as external. On a sidecar's ingress, leave use_remote_address off and put the address the caller's egress Envoy appended to x-forwarded-for in internal_address_config."
-  ],
   "cases": [
     {
       "title": "Google: deadline propagation through an RPC tree",

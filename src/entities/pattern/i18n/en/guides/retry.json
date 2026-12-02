@@ -9,10 +9,6 @@
     "For failures caused by overload, retries add load. The AWS Builders' Library says that when failures are caused by overload, retries that increase load can make matters significantly worse. Many clients retrying together become a retry storm, so cap the ratio with a retry budget.",
     "Don't retry validation or permission errors. The same request gets the same answer. The AWS SDKs return errors such as ValidationException and AccessDeniedException immediately, without retrying."
   ],
-  "tradeoffs": [
-    "Retry at only one layer of the call path. When every layer retries, attempts multiply layer by layer. The AWS Builders' Library calls retrying at a single point in the stack its best practice. The Azure Architecture Center says it might be better for the lower-level task to fail fast and report why, and let the higher-level task handle it with its own policy. RFC 9110 also says a client SHOULD NOT automatically retry a failed automatic retry.",
-    "Resilience4j retries every exception by default. With retryExceptions empty, it retries 4xx errors too. List the exceptions to retry in retryExceptions and those never to retry in ignoreExceptions. When an exception matches both, ignoreExceptions wins."
-  ],
   "cases": [
     {
       "title": "AWS SDKs: error classes and retry modes",

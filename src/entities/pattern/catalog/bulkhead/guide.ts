@@ -14,11 +14,6 @@ export const guide: PatternGuide = {
     "나눌 만한 의존성이 없을 만큼 단순합니다. Azure 문서는 더해지는 복잡도가 필요 없을 때도 맞지 않는다고 합니다.",
     "플랫폼이 이미 격리를 제공합니다. Azure 문서는 API Management 요청 제한, AKS 리소스 제한 같은 플랫폼 기능을 애플리케이션 코드로 다시 만들지 말라고 합니다.",
   ],
-  tradeoffs: [
-    "스레드 풀은 기다림을 버릴 수 있고 세마포어는 그렇지 않습니다. 스레드 풀 격벽은 호출을 별도 스레드에서 돌려, 호출하는 쪽이 느린 호출을 두고 떠날 수 있습니다. 세마포어는 호출하는 쪽 스레드에서 돌므로 의존성이 느려지면 그 스레드가 네트워크 타임아웃까지 묶입니다. 대신 스레드 풀은 큐잉, 스케줄링, 컨텍스트 전환 비용이 들고, Netflix는 p99에서 9ms를 쟀습니다. Resilience4j Spring의 스레드 풀 격벽은 CompletionStage(CompletableFuture 등)를 돌려주는 메서드에만 쓸 수 있고, 다른 메서드에는 IllegalStateException을 던집니다.",
-    "넘치는 호출은 기다리거나 바로 실패합니다. Resilience4j 세마포어 격벽은 maxWaitDuration(기본 0) 동안 기다린 뒤 BulkheadFullException으로 실패하고, 기다리는 동안 호출하는 쪽 스레드가 막힙니다. 스레드 풀 격벽은 ThreadPoolExecutor 규칙대로 코어 스레드, 큐(queueCapacity 기본 100), 최대 스레드 순으로 받고 그다음은 거절합니다. 이 시뮬레이션에서 공용 풀에 maxWaitDuration 500ms를 주면 pricing 호출이 inventory 호출 뒤에서 기다립니다.",
-    "Envoy의 circuit_breakers 한도는 커넥션 풀 형태의 격벽입니다. Envoy 문서는 이를 circuit breaking이라 부릅니다. upstream 클러스터마다 max_connections, max_pending_requests, max_requests(기본 각 1024)와 max_retries(기본 3)를 둡니다. 대기 요청이나 동시 요청 한도를 넘친 요청은 503과 x-envoy-overloaded 헤더를 받고, upstream_rq_pending_overflow 카운터가 오릅니다. 한도는 워커 스레드가 함께 쓰고, 클러스터와 우선순위마다 따로 셉니다.",
-  ],
   cases: [
     {
       title: "Netflix Hystrix: 의존성마다 스레드 풀",

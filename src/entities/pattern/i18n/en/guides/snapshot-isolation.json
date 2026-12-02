@@ -10,9 +10,6 @@
     "You expect a write conflict check from InnoDB REPEATABLE READ. InnoDB's UPDATE and locking reads act on the latest committed rows and never reject a concurrent update as a write conflict. Lock first with SELECT ... FOR UPDATE in code that reads and then writes.",
     "A read-only result must agree with other transactions' decisions. Under snapshot isolation even a read-only transaction can see a state that matches no serial order. In PostgreSQL, read with SERIALIZABLE READ ONLY DEFERRABLE."
   ],
-  "tradeoffs": [
-    "A snapshot that stays open holds on to row versions that should be removed. In PostgreSQL an open transaction keeps VACUUM from removing dead tuples that only it may see, so tables can bloat. End such sessions with idle_in_transaction_session_timeout and, from PostgreSQL 17, transaction_timeout. Long-running write transactions are more likely to meet a row another transaction changed in the meantime, so they are rolled back more often."
-  ],
   "cases": [
     {
       "title": "Oracle Database: snapshot isolation named SERIALIZABLE",

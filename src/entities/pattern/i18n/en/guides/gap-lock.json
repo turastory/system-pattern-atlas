@@ -11,10 +11,6 @@
     "A search for one row through a unique index locks no gap. Per the docs it takes only the record lock. In the recorded run, locking id = 2 took a single X,REC_NOT_GAP lock, and inserts of rooms 15 and 25 did not wait. The gap is locked when the row doesn't exist or the search uses only some columns of a multi-column unique index.",
     "Plain SELECTs take no locks below SERIALIZABLE. At READ COMMITTED and REPEATABLE READ a SELECT is a consistent read and sets no locks. Gap locks come from FOR UPDATE, FOR SHARE, UPDATE, DELETE and the checks an INSERT makes. SERIALIZABLE turns plain SELECTs into FOR SHARE when autocommit is off."
   ],
-  "tradeoffs": [
-    "Inserts of different values into the same gap don't wait for each other. An INSERT takes an insert intention lock before inserting, and these don't conflict when the positions differ. In the recorded run, inserts of rooms 22 and 27 did not wait for each other. What blocked an insert intention lock in the runs was another transaction's gap lock (X,GAP) or next-key lock (X).",
-    "Check what is locked with data_locks. In the recorded runs LOCK_MODE X locked a record and the gap before it (next-key), X,GAP the gap only and X,REC_NOT_GAP the record only, and INSERT_INTENTION marked the insert intention lock an INSERT takes. A request that waits has LOCK_STATUS WAITING. LOCK_DATA supremum pseudo-record is the gap after the last value. With innodb_status_output_locks on, SHOW ENGINE INNODB STATUS lists the locks too."
-  ],
   "cases": [
     {
       "title": "KINTO Technologies: deadlocks in a payment duplicate check",

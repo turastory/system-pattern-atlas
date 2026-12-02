@@ -10,10 +10,6 @@
     "The rule fits a single-row constraint. The database enforces UNIQUE and CHECK constraints at every isolation level.",
     "The transaction only reads. Seeing values that don't fit together is read skew; it becomes write skew when that decision leads to a write."
   ],
-  "tradeoffs": [
-    "If the rule fits a constraint, a constraint is the most reliable fix. PostgreSQL rejects overlapping bookings with an EXCLUDE USING GIST constraint (adding the room equality needs the btree_gist extension). If the rows behind the decision exist and are few, FOR UPDATE is simple and rarely retries. If the rule spans tables or concerns rows that don't exist yet, PostgreSQL SERIALIZABLE with retries leaves the fewest gaps. Pre-creating rows to lock (say, one per room and time slot) also works, but mixes a concurrency mechanism into the data model.",
-    "PostgreSQL SERIALIZABLE doesn't protect reads from replicas. Its protection does not yet extend to hot standby or logical replicas. If you read from a replica and write to the primary, use Repeatable Read and explicit locking on the primary."
-  ],
   "cases": [
     {
       "title": "Jepsen: a SERIALIZABLE bug in PostgreSQL 12.3",

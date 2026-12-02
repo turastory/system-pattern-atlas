@@ -9,10 +9,6 @@
     "Another system must read a write right after it. Changes arrive asynchronously after the commit. At Shopify, the p99 latency from a MySQL insert to the record being available in Kafka was under 10 seconds.",
     "The database's log settings or grants can't be changed. The Debezium MySQL connector needs binlog_format=ROW, binlog_row_image=FULL and a server-id unique in the cluster. The PostgreSQL connector needs wal_level=logical and a replication slot, and on Amazon RDS the instance may have to be restarted after the parameter group change."
   ],
-  "tradeoffs": [
-    "Order holds only per row. Debezium uses the primary key as the message key by default, and Kafka writes events with the same key to the same partition and serves them in the order written. Each table has its own topic, so order across tables is left to the consumer. The example replica remembers the last binlog position applied for each row and skips anything older. Binlog file names and positions belong to one MySQL server, so after a failover to another server, use GTIDs, which are unique across the replication topology.",
-    "Schema changes work differently per database. The MySQL binlog also holds DDL: the connector parses it and records it with its binlog position in the schema history topic (schema.history.internal.kafka.topic), and on restart reads it back to rebuild the table structure at that position. PostgreSQL logical decoding doesn't support DDL, so the connector can't report DDL change events."
-  ],
   "cases": [
     {
       "title": "Shopify: a sharded MySQL monolith",

@@ -16,9 +16,6 @@ export const guide: PatternGuide = {
     "새 값을 SQL 한 문장으로 쓸 수 있습니다. UPDATE accounts SET balance = balance - 30 WHERE id = 1 AND balance >= 30처럼 조건까지 문장에 넣으면 따로 읽지 않아도 됩니다. 바뀐 행 수로 성공을 판단합니다.",
     "판단의 근거가 될 행이 아직 없습니다. 겹치는 예약이 없을 때만 넣는 경우입니다. PostgreSQL의 FOR UPDATE는 조회가 돌려준 행만 잠그므로 잠글 대상이 없습니다. UNIQUE나 EXCLUDE 제약, 또는 SERIALIZABLE을 씁니다.",
   ],
-  tradeoffs: [
-    "잠금은 커밋까지 유지되므로 트랜잭션을 짧게 둡니다. 잠근 채 외부 API를 부르면 그 응답 시간만큼 다른 요청이 기다립니다. 여러 행을 잠글 때는 모든 코드가 같은 순서(예: id 순)로 잠가 교착 상태를 피합니다. PostgreSQL REPEATABLE READ에서는 기다린 끝에 40001 could not serialize access due to concurrent update가 나므로(실행 결과), FOR UPDATE로 기다리는 흐름은 READ COMMITTED에서 돌리거나 재시도를 둡니다.",
-  ],
   cases: [
     {
       title: "Solid Queue: FOR UPDATE SKIP LOCKED로 일감 가져오기",

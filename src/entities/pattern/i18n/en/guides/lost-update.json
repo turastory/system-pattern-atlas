@@ -11,9 +11,6 @@
     "The later write is meant to win. A last-seen timestamp is overwritten on purpose.",
     "A single SQL statement changes the value without a read. UPDATE ... SET value = value + 1 has no application-side computation, so the read-modify-write never happens. At PostgreSQL REPEATABLE READ and above this statement can still fail with 40001."
   ],
-  "tradeoffs": [
-    "InnoDB SERIALIZABLE stops it through a deadlock when both read first. With autocommit disabled, plain SELECTs become SELECT ... FOR SHARE. In the recorded MySQL 8.4 run both transactions took shared locks with their plain SELECT, and while T1's UPDATE waited for T2, T2's UPDATE was rolled back with ERROR 1213 (40001) Deadlock found when trying to get lock. Because that plain SELECT came first, value = value + 1 and the version check ended the same way in these runs, while the run that read with SELECT ... FOR UPDATE made T2 wait and then write 2. The MySQL manual also warns that two users reading a counter with FOR SHARE at the same time end in deadlock, and recommends FOR UPDATE."
-  ],
   "cases": [
     {
       "title": "Jepsen: REPEATABLE READ in MySQL 8.0.34",

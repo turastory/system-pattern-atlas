@@ -9,9 +9,6 @@
     "For messages a broker delivers again, use an idempotent consumer. The broker resends them, not a client, so nobody is there to attach a key. The consumer records message ids and skips the ones it has seen.",
     "A key can't protect a retry that comes after the retention period. Once the key is deleted, the same key runs as a new request. Stripe says to retry with the same key only within 24 hours, and if the outcome is still unknown after that, to reconcile it by retrieving the object and using webhook events."
   ],
-  "tradeoffs": [
-    "Record the key and the business change in one transaction. The AWS Builders' Library says recording the token and the mutations must be all or nothing. When a change can't join the transaction, such as a call to another API, Brandur Leach's implementation stores a recovery point (recovery_point) on the key row so a retry continues from there. Letting another request take over the key of a server that died holding its lock is safe only with that kind of resumption."
-  ],
   "cases": [
     {
       "title": "Stripe API: stored responses in v1, re-execution in v2",

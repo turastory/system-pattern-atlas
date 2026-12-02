@@ -9,9 +9,6 @@
     "Don't apply server-side percentiles as is to clients across the internet. The AWS Builders' Library says choosing the value from downstream latency percentiles doesn't work for clients with substantial network latency.",
     "Fixed values at each layer aren't enough when a call passes through several layers. A lower layer can keep working on a request an upper layer already gave up on. Pair timeouts with deadline propagation, which passes the remaining time of the original request down."
   ],
-  "tradeoffs": [
-    "Defaults differ by product, so set them explicitly. Go's http.DefaultClient and http.Get have no overall timeout. Envoy's route timeout is 15 s, but Istio disables the HTTP request timeout by default. Envoy's connect_timeout defaults to 5 s; Go's DefaultTransport uses a 30 s dial timeout and a 10 s TLS handshake timeout."
-  ],
   "cases": [
     {
       "title": "Amazon: timeouts from latency percentiles",

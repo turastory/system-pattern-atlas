@@ -11,9 +11,6 @@
     "A 40001 from PostgreSQL SERIALIZABLE is not a deadlock. It is a serialization failure, and SSI's predicate locks block nothing, so they can't cause a deadlock. Both need a retry, but the cause and the fix differ. MySQL's 1213 also has SQLSTATE 40001, so on MySQL tell them apart by the error number.",
     "A cycle through a lock the database doesn't know about never comes back as 1213. InnoDB knows about LOCK TABLES table locks only when innodb_table_locks = 1 and autocommit = 0; otherwise it can't detect a deadlock that involves such a table lock or a lock set by another storage engine. The docs say to resolve these with innodb_lock_wait_timeout, so the error is a 1205 timeout."
   ],
-  "tradeoffs": [
-    "After a deadlock error, run the whole transaction again. InnoDB has already rolled back the entire transaction. In the recorded run, T2 read account 2 back as 100, its value before T2's own UPDATE. PostgreSQL rejected the next statement with 25P02 until ROLLBACK, and COMMIT ended as ROLLBACK without an error. The reads and decisions have to run again too, so resending only the failed statement is wrong."
-  ],
   "cases": [
     {
       "title": "Shopify: one lock order for inventory reservations",

@@ -10,10 +10,6 @@
     "The question is consistency across replicas or stores. An isolation level is a promise between transactions in one database. Even PostgreSQL SERIALIZABLE doesn't protect reads on a hot standby. Replication lag and real-time order belong to consistency models such as linearizability.",
     "The rule fits a UNIQUE or CHECK constraint. PostgreSQL checks uniqueness against the commit status of other rows, not the transaction's snapshot, and waits for a transaction that inserted the same key and hasn't ended yet. A CHECK constraint looks only at the row being written. So both hold at every isolation level."
   ],
-  "tradeoffs": [
-    "In InnoDB, a plain SELECT and a write look at different data. At REPEATABLE READ a plain SELECT reads the snapshot established by the first read, but UPDATE, DELETE and locking reads act on the latest committed rows. In the recorded run, after another transaction inserted a row and committed, a plain SELECT still returned 2 rows while SELECT ... FOR SHARE in the same transaction returned 3. On the same history PostgreSQL REPEATABLE READ's FOR SHARE returned 2.",
-    "Set the level on the transactions that need it rather than changing the default. MySQL's SET TRANSACTION without GLOBAL or SESSION applies only to the next transaction. PostgreSQL can't change the level after the first query, so start with BEGIN ISOLATION LEVEL. Lowering the InnoDB default to READ COMMITTED stops locking reads and writes from locking gaps and releases locks on rows that don't match the WHERE clause, so there are fewer deadlocks, but phantoms can appear and only row-based binary logging is supported."
-  ],
   "cases": [
     {
       "title": "Hermitage: isolation level tests per database (2014)",

@@ -15,10 +15,6 @@ export const guide: PatternGuide = {
     "조건을 행 하나의 제약으로 쓸 수 있습니다. UNIQUE나 CHECK 제약은 격리 수준과 관계없이 DB가 지킵니다.",
     "읽기만 하는 트랜잭션입니다. 맞지 않는 값을 보는 것은 읽기 스큐이고, 그 판단으로 쓸 때 쓰기 스큐가 됩니다.",
   ],
-  tradeoffs: [
-    "제약으로 쓸 수 있으면 제약이 가장 확실합니다. PostgreSQL은 겹치는 예약을 EXCLUDE USING GIST 제약으로 막습니다(같은 방 조건까지 쓰려면 btree_gist 확장 필요). 근거 행이 있고 적으면 FOR UPDATE가 단순하고 재시도가 적습니다. 여러 테이블에 걸치거나 아직 없는 행이 대상이면 PostgreSQL SERIALIZABLE과 재시도가 가장 덜 빠뜨립니다. 잠글 행을 미리 만드는 방법(예: 방과 시간대마다 행 하나)도 있지만, 데이터 모델에 동시성 장치가 섞입니다.",
-    "PostgreSQL SERIALIZABLE은 복제본 읽기를 보호하지 않습니다. hot standby와 논리 복제본에는 아직 이 보호가 미치지 않습니다. 복제본에서 읽고 주 서버에 쓴다면, 주 서버에서 REPEATABLE READ와 명시적 잠금을 씁니다.",
-  ],
   cases: [
     {
       title: "Jepsen: PostgreSQL 12.3의 SERIALIZABLE 버그",

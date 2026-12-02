@@ -9,10 +9,6 @@
     "The fallback path can't be exercised day to day. The Amazon Builders' Library says fallback logic is hard to test and that it's easy to build fallback strategies that rarely trigger in production. Amazon says it almost never uses fallback and spends engineering effort on making the primary code more reliable instead.",
     "The fallback puts more load on another system. Amazon.com web servers queried the supply chain database directly when their cache failed. When the caches all failed around the same time, every web server hit the database and locked it up. A partial website outage became a full-site outage, and fulfillment centers worldwide that used the same database ground to a halt."
   ],
-  "tradeoffs": [
-    "What to turn off is decided with the business. AWS Well-Architected calls the split between critical and non-critical functionality a joint business and technical decision. It recommends mapping each technical component to its business function and ranking it as critical or non-critical. Meta keeps core product functionality intact and runs A/B tests on the non-core features to weigh resource savings against user impact before picking what to degrade.",
-    "A degraded mode works only if it runs often. The Google SRE book says the code path you never use is the code path that often doesn't work. It suggests regularly running a small subset of servers near overload, alerting when too many servers enter degraded mode, and checking that a server leaves it without human intervention. Amazon says that when fallback is essential, it exercises it as often as possible in production."
-  ],
   "cases": [
     {
       "title": "Meta Defcon: feature knobs and four levels",

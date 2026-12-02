@@ -45,7 +45,7 @@ function Inline({ text }: { readonly text: string }) {
 
 /**
  * A bullet list of guidance: the lead in note form (its closing dot dropped) in bold, the
- * detail as a sentence under it. When to use, when not to use and trade-offs all use it.
+ * detail as a sentence under it. When to use and when not to use use it.
  */
 export function GuidanceList({ items }: { readonly items: readonly string[] }) {
   return (
@@ -66,30 +66,6 @@ export function GuidanceList({ items }: { readonly items: readonly string[] }) {
         );
       })}
     </ul>
-  );
-}
-
-/** Trade-offs as guidance bullets, under headings when the guide groups them. */
-export function TradeoffList({
-  items,
-  groups,
-}: {
-  readonly items: readonly string[];
-  readonly groups?: readonly { readonly title: string; readonly size: number }[];
-}) {
-  if (!groups) return <GuidanceList items={items} />;
-  const starts = groups.map((_, index) =>
-    groups.slice(0, index).reduce((sum, group) => sum + group.size, 0),
-  );
-  return (
-    <div className="space-y-8">
-      {groups.map((group, index) => (
-        <div key={group.title}>
-          <h3 className="mb-3 text-caption font-semibold text-graphite">{group.title}</h3>
-          <GuidanceList items={items.slice(starts[index], (starts[index] ?? 0) + group.size)} />
-        </div>
-      ))}
-    </div>
   );
 }
 

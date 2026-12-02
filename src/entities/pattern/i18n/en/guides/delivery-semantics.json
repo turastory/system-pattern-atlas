@@ -10,10 +10,6 @@
     "A consumer that isn't read_committed also sees aborted transactions. The default isolation.level is read_uncommitted, where poll() returns messages from aborted transactions too. Every consumer of the output topic has to change the setting.",
     "The idempotent producer only filters retries within one session. The KafkaProducer docs say idempotence is guaranteed only for messages sent within a single session. When an application sends the same content again after a restart, the transport sees a different message. Saltzer and his coauthors point out that only the application can recognize such duplicates."
   ],
-  "tradeoffs": [
-    "At-least-once delivery plus idempotent handling is the default pairing. Kafka guarantees at-least-once unless configured otherwise, and the SQS docs for standard queues tell you to make applications idempotent because the same message can come again. The end-to-end arguments paper reasons that if the application has to suppress duplicates anyway, that mechanism also suppresses the network's. The processed-messages table is in the idempotent-consumer entry.",
-    "A transactional.id differs per instance and stays the same across restarts. Calling initTransactions() completes transactions started by previous instances with the same id. When two producers share an id, one fails with ProducerFencedException. If the id changes on every restart, a transaction the previous instance left open is aborted by the coordinator only after transaction.timeout.ms."
-  ],
   "cases": [
     {
       "title": "Kafka Streams: processing.guarantee=exactly_once_v2",

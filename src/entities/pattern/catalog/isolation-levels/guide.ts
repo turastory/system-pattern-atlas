@@ -15,10 +15,6 @@ export const guide: PatternGuide = {
     "복제본이나 여러 저장소에 걸친 일관성입니다. 격리 수준은 한 DB 안 트랜잭션끼리의 약속입니다. PostgreSQL SERIALIZABLE도 hot standby의 읽기는 보호하지 않습니다. 복제 지연과 실시간 순서는 선형화 가능성 같은 일관성 모델의 문제입니다.",
     "조건을 UNIQUE나 CHECK 제약으로 쓸 수 있습니다. PostgreSQL의 UNIQUE 검사는 트랜잭션의 스냅샷이 아니라 다른 행의 커밋 상태를 보고, 아직 커밋되지 않은 같은 키가 있으면 그 트랜잭션이 끝날 때까지 기다립니다. CHECK는 쓰는 행 하나만 검사합니다. 그래서 두 제약은 격리 수준과 관계없이 지켜집니다.",
   ],
-  tradeoffs: [
-    "InnoDB에서 일반 SELECT와 쓰기는 다른 데이터를 봅니다. REPEATABLE READ의 일반 SELECT는 첫 읽기 때 만든 스냅샷을 읽지만, UPDATE, DELETE, 잠금 읽기는 최신 커밋 행에 작동합니다. 실행 결과 다른 트랜잭션이 행을 넣고 커밋한 뒤 일반 SELECT는 여전히 2행을, 같은 트랜잭션의 SELECT ... FOR SHARE는 3행을 돌려줬습니다. 같은 이력에서 PostgreSQL REPEATABLE READ의 FOR SHARE는 2행을 돌려줬습니다.",
-    "기본값을 바꾸기보다 필요한 트랜잭션에만 수준을 지정합니다. MySQL의 SET TRANSACTION은 GLOBAL이나 SESSION 없이 쓰면 다음 트랜잭션 하나에만 적용됩니다. PostgreSQL은 첫 쿼리를 실행한 뒤에는 수준을 바꿀 수 없으므로 BEGIN ISOLATION LEVEL로 시작합니다. InnoDB 기본값을 READ COMMITTED로 내리면 잠금 읽기와 쓰기가 갭을 잠그지 않고 WHERE에 맞지 않는 행의 잠금을 바로 풀어 교착 상태가 줄지만, 팬텀이 생길 수 있고 바이너리 로그는 행 기반만 지원됩니다.",
-  ],
   cases: [
     {
       title: "Hermitage: 데이터베이스별 격리 수준 테스트 (2014)",

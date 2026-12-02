@@ -10,10 +10,6 @@
     "Don't spread a retry time the server has set. The AWS SDKs' 2026 retry behavior applies no jitter to an x-amz-retry-after value, because the service is expected to jitter it. grpc-go also waits exactly the grpc-retry-pushback-ms it receives.",
     "Don't draw a new random value each run for scheduled work you need to troubleshoot. AWS picks jitter for scheduled work with a consistent method that gives the same number on the same host. An overload or race condition then happens in the same pattern, which makes the root cause easier for people to find."
   ],
-  "tradeoffs": [
-    "Products spread the wait by different amounts. The AWS SDKs and Envoy pick between zero and the computed interval. gRPC multiplies the retry backoff by a value between 0.8 and 1.2 and uses ±20% for connection backoff. Resilience4j's randomizedWaitFactor defaults to 0.5, that is ±50%. Polly uses ±25% for constant and linear delays.",
-    "Resilience4j applies the cap after the jitter. Once the grown wait times (1 - randomizedWaitFactor) passes exponentialMaxWaitDuration, every client waits exactly the cap. With a 300 ms cap in resilience4j 2.4.0, 75% of third retries waited exactly 300 ms and every fourth retry did. Set the cap above the last retry's wait times (1 + randomizedWaitFactor)."
-  ],
   "cases": [
     {
       "title": "AWS SDKs: full jitter in standard mode",

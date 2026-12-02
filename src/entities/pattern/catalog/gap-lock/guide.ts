@@ -16,10 +16,6 @@ export const guide: PatternGuide = {
     "고유 인덱스로 한 행을 찾으면 갭을 잠그지 않습니다. 문서상 레코드 잠금만 겁니다. 실행 결과 id = 2 잠금은 X,REC_NOT_GAP 하나였고 room 15와 25 INSERT가 기다리지 않았습니다. 찾는 행이 없거나 다중 열 고유 인덱스의 일부 열로 찾으면 갭을 잠급니다.",
     "일반 SELECT는 SERIALIZABLE이 아니면 잠그지 않습니다. READ COMMITTED와 REPEATABLE READ의 SELECT는 일관 읽기(consistent read)라 잠금을 걸지 않습니다. 갭 잠금은 FOR UPDATE, FOR SHARE, UPDATE, DELETE, INSERT 검사에서 생깁니다. SERIALIZABLE은 autocommit이 꺼져 있으면 일반 SELECT를 FOR SHARE로 바꿉니다.",
   ],
-  tradeoffs: [
-    "다른 값을 넣는 INSERT끼리는 같은 갭이어도 기다리지 않습니다. INSERT는 넣기 전에 삽입 의도 잠금을 거는데, 이 잠금끼리는 위치가 다르면 충돌하지 않습니다. 실행 결과 room 22와 27 INSERT가 서로 기다리지 않았습니다. 삽입 의도 잠금을 막은 것은 다른 트랜잭션의 갭 잠금(X,GAP)과 next-key 잠금(X)이었습니다.",
-    "잠긴 범위는 data_locks로 확인합니다. 실행 결과 LOCK_MODE X는 next-key, X,GAP은 갭만, X,REC_NOT_GAP은 레코드만 잠갔고, INSERT_INTENTION은 INSERT가 거는 삽입 의도 잠금이었습니다. 기다리는 쪽은 LOCK_STATUS가 WAITING입니다. LOCK_DATA의 supremum pseudo-record는 마지막 값 뒤 갭입니다. innodb_status_output_locks를 켜면 SHOW ENGINE INNODB STATUS에도 잠금이 나옵니다.",
-  ],
   cases: [
     {
       title: "KINTO Technologies: 결제 중복 확인의 교착 상태",

@@ -11,11 +11,6 @@
     "Don't use it as is for screens that must show what the user just wrote. If the read right after the write acknowledgement goes to a replica that has not received the write yet, the user does not see their own write. In this simulation, writing and reading at ONE, the writer reads v0 from r3 100 ms after its acknowledgement. Raising the write to QUORUM while reading at ONE gives the same result.",
     "If every read must see the last completed write, you need linearizability. Herlihy and Wing (1990) define it as each operation appearing to take effect instantaneously at some point between its invocation and its response. Jepsen stresses the real-time constraint: if operation A completes before B begins, B must take effect after A; under a network partition, some or all nodes cannot make progress. A linearizable store is also eventually consistent, but not the other way round."
   ],
-  "tradeoffs": [
-    "Concurrent writes lose one side silently by timestamp. Cassandra resolves conflicts with last write wins on write timestamps; without USING TIMESTAMP the coordinator uses its current time in microseconds. S3 also lets the request with the latest timestamp win when two PUTs to one key are concurrent, and does not support object locking. Use a CRDT when values must merge, or a conditional write when order matters.",
-    "Session guarantees only fix what one client sees. Vogels lists read-your-writes, session and monotonic read consistency as variations of eventual consistency. Jepsen notes that read your writes is sticky available: it holds only so long as clients never change which server they talk to. Cosmos DB's session level enforces it with a session token, and a client without a token reads as under eventual consistency.",
-    "The Cassandra Java driver's default consistency level is LOCAL_ONE. In the 4.19 driver's reference.conf, basic.request.consistency defaults to LOCAL_ONE. A misspelled key falls back to that default without an error, as research/verify/eventual-consistency shows. LOCAL_QUORUM only guarantees the latest write within the local datacenter."
-  ],
   "cases": [
     {
       "title": "Amazon DynamoDB: ConsistentRead",

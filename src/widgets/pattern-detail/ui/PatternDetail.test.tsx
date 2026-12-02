@@ -33,7 +33,7 @@ describe("PatternDetail", () => {
 
     expect(await screen.findByRole("alert")).toHaveTextContent("설명을 불러오지 못했어요");
     await userEvent.click(screen.getByRole("button", { name: "다시 시도" }));
-    expect(await screen.findByRole("region", { name: "Trade-offs" })).toBeInTheDocument();
+    expect(await screen.findByRole("region", { name: "When to use" })).toBeInTheDocument();
     expect(screen.queryByRole("alert")).toBeNull();
     expect(loadGuide).toHaveBeenCalledTimes(2);
   });

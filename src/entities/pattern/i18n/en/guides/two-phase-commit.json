@@ -10,9 +10,6 @@
     "Avoid it where locks must not outlast a coordinator failure. Gray and Lamport explain that if the coordinator fails after every participant has sent Prepared, the participants have no way of knowing whether it committed or aborted. The PostgreSQL docs warn that a prepared transaction keeps holding its locks, and that leaving it prepared for long interferes with VACUUM and in extreme cases can shut the database down to prevent transaction ID wraparound. In this simulation, when the coordinator is down for 3000 ms, both participants stay prepared, holding their locks, for 3800 ms and a write to the same row waits 3200 ms.",
     "Don't leave it enabled without a transaction manager. The PostgreSQL docs say that without an external transaction manager tracking prepared transactions and closing them out promptly, max_prepared_transactions is best left at zero. That prevents prepared transactions from being created by accident and then forgotten."
   ],
-  "tradeoffs": [
-    "There must be a way to find and finish in-doubt transactions. PostgreSQL lists prepared transactions in pg_prepared_xacts, and COMMIT PREPARED and ROLLBACK PREPARED can be issued from any session. In MySQL, XA RECOVER lists XA transactions in the PREPARED state, and in 8.4 xa_detach_on_prepare is on by default, so another connection can commit or roll them back. The Citus blog warns that if the coordinator fails permanently, worker transactions may never be resolved."
-  ],
   "cases": [
     {
       "title": "Google Spanner: writes across splits",

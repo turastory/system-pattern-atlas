@@ -10,9 +10,6 @@
     "Avoid it when more than one step can neither be undone nor finished by retrying. The Azure docs describe the pivot as the point of no return, and the steps after it must reach the final state by retrying. Everything before the pivot must be compensatable, so only the pivot can be such a step. If both shipping and a final external payment capture are irreversible, one of them has to become retriable.",
     "High-risk updates may call for a distributed transaction. The Azure docs suggest choosing by business risk, for example sagas for low-risk updates and distributed transactions for high-risk ones. Every participant must support XA or PREPARE TRANSACTION, and locks stay held while the coordinator is down."
   ],
-  "tradeoffs": [
-    "Choreography spreads the flow across services. Each service publishes domain events and the next service picks them up, so no coordinator is needed. The Azure docs say the workflow gets confusing as steps are added, there's a risk of cyclic dependency between participants, and integration testing is hard. In orchestration, an orchestrator stores the state, sends commands and runs the compensations, but it becomes a point of failure. Workflow engines such as AWS Step Functions, Temporal and Camunda play the orchestrator. Camunda, on reaching a compensation throw event, invokes the compensation handlers for all completed activities. In this simulation orchestration waits for a reply at every step, so the same failure ends twice as late as with choreography."
-  ],
   "cases": [
     {
       "title": "AWS Step Functions sample: a travel booking saga",

@@ -9,10 +9,6 @@
     "Don't put long backoff on requests a user is waiting for. The Azure Architecture Center says an interactive web app should fail after a few retries with short delays and show a message, while a batch application may suit more retries with exponentially increasing delays.",
     "When the server says when to retry, use that instead of the computed wait. A gRPC client retries after exactly the delay in grpc-retry-pushback-ms, and the wait for the following retry starts again from initialBackoff. In HTTP, the Retry-After header does the same job."
   ],
-  "tradeoffs": [
-    "Backoff alone brings clients that failed together back together. How randomness is added differs by product. The AWS SDKs pick a value between 0 and the computed wait (full jitter); gRPC multiplies the computed wait by a value between 0.8 and 1.2. Envoy picks a value between 0 and the current interval. The jitter entry covers the differences.",
-    "Formulas and defaults differ by product. The gRPC retryPolicy requires initialBackoff, maxBackoff and backoffMultiplier and has no defaults. Resilience4j starts from waitDuration and multiplies by exponentialBackoffMultiplier (1.5 when unset). Envoy's retry_back_off defaults to a 25 ms base_interval and a max_interval of 10 times base_interval. The AWS SDKs cap the wait at 20 s."
-  ],
   "cases": [
     {
       "title": "TCP retransmission timer (RFC 6298)",

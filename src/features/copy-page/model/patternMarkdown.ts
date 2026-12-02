@@ -77,7 +77,6 @@ export function buildPatternMarkdown(
     ),
   );
 
-  parts.push("## Trade-offs", bulletList(guide.tradeoffs));
   parts.push(
     "## In practice",
     bulletList(

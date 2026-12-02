@@ -14,14 +14,6 @@ export const guide: PatternGuide = {
     "커넥션을 기다리는 스레드 자체는 정상입니다. HikariCP 위키는 작은 풀에 커넥션을 기다리는 스레드가 늘 있는 상태를 권합니다. 대기가 connectionTimeout이나 호출하는 쪽의 타임아웃을 넘을 때가 고갈입니다.",
     "새 연결을 맺지 못해도 같은 타임아웃이 납니다. 네트워크, 인증, 서버 장애로 연결이 안 되면 풀이 비어 있어도 getConnection()이 connectionTimeout 뒤 실패합니다. HikariCP는 이때 마지막 연결 실패를 타임아웃 예외의 원인으로 붙이므로, 원인 예외부터 확인합니다.",
   ],
-  tradeoffs: [
-    "커넥션을 쥐는 시간에 상한을 둡니다. PostgreSQL statement_timeout(기본 0, 꺼짐)은 그보다 오래 걸리는 문장을 취소하고, 취소된 커넥션은 풀로 돌아갑니다. 실측에서 statement_timeout=1000이면 3초짜리 쿼리가 1000ms에 SQLSTATE 57014로 취소됐고, 기다리던 요청은 800ms 뒤 커넥션을 받았습니다. 이 시뮬레이션에서 statement_timeout을 2000으로 두면 /reports만 실패하고 /orders는 20ms를 유지합니다.",
-    "connectionTimeout 기본값은 30초입니다. 기본값이면 요청이 커넥션을 최대 30초 기다리고, 0으로 두면 사실상 무한히 기다립니다. HikariCP는 250ms보다 작은 값을 거부합니다. 이 시뮬레이션에서 1000으로 두면 /orders는 1초 만에 HikariCP와 같은 메시지로 실패합니다.",
-    "오래 걸리는 작업은 풀을 나눕니다. HikariCP 위키는 긴 트랜잭션과 짧은 트랜잭션이 섞인 시스템에서 풀을 두 개(긴 작업용, 실시간 쿼리용) 두는 방법을 권합니다. 이 시뮬레이션에서 /reports에 커넥션 3개짜리 풀을 따로 주면 /orders는 20ms를 유지하고 /reports만 줄을 섭니다.",
-    "누수 감지는 경고만 남깁니다. leakDetectionThreshold(기본 0, 꺼짐)는 커넥션이 그 시간보다 오래 나가 있으면 빌려 간 코드의 스택 트레이스를 WARN으로 남깁니다. 2000ms보다 작게 주면 경고와 함께 꺼집니다. 커넥션은 돌려받지 않으므로, 빌린 쪽이 finally나 try-with-resources로 반드시 닫아야 합니다. 실측에서 경고는 빌린 지 약 2000ms 뒤에 찍혔고, 풀은 그 뒤에도 비어 있었습니다.",
-    "풀을 키우기 전에 DB 한도를 계산합니다. 모든 인스턴스의 maximumPoolSize 합이 max_connections에서 예약분을 뺀 값보다 작아야 합니다. 인스턴스가 많으면 PgBouncer 같은 풀러를 앞에 둡니다. PgBouncer pool_mode=transaction은 트랜잭션이 끝나면 서버 커넥션을 다른 클라이언트에 넘기고, default_pool_size(기본 20)는 사용자와 DB 쌍마다 여는 서버 커넥션의 최대 수입니다.",
-    "시뮬레이션은 단순화한 모델입니다. 앱 인스턴스 하나가 HikariCP 풀 하나로 /orders(초당 100건, 20ms)와 /reports(초당 2건, 200ms)를 처리합니다. 돌려받은 커넥션은 가장 오래 기다린 요청에 넘깁니다. HikariCP도 기다리는 스레드에는 공정(FIFO) 큐로 넘기지만, 막 빌리러 온 스레드가 유휴 커넥션을 먼저 가져갈 수 있습니다. DB는 동시에 몇 개를 실행해도 쿼리 시간이 같다고 둡니다.",
-  ],
   cases: [
     {
       title: "GitHub, 2023년 5월 4일",

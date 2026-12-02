@@ -10,10 +10,6 @@
     "Overload continues after the trigger is removed. The problem is then a self-sustaining state rather than the spread, which is closer to a metastable failure. Huang et al. (OSDI 2022) explain that some failures practitioners have called cascading failures or retry storms are metastable failures.",
     "The core issue is retries multiplying the load. The retry storm entry covers that in more detail. Retries are one of several paths by which a cascade grows."
   ],
-  "tradeoffs": [
-    "Be clear about what a health check checks. The Google SRE book recommends separating process health checks (is this binary responding at all?) from service health checks (can it serve this class of requests right now?). Envoy ignores health status and balances across all hosts when the share of healthy hosts falls below healthy_panic_threshold (50% by default). In this simulation, panic mode alone stops the crashes, but retries and timed-out requests fill the queues and over 40% of /search requests keep failing.",
-    "The simulation is a simplified model. Four servers each serve 40 requests per second in arrival order; a server whose queue passes 120 runs out of memory, dies and comes back empty 8 s later. Both endpoints share 130 frontend threads, and a health check fails when the queue wait passes 0.5 s."
-  ],
   "cases": [
     {
       "title": "Amazon EBS, April 2011, us-east-1",

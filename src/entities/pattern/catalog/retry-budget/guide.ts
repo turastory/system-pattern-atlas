@@ -14,9 +14,6 @@ export const guide: PatternGuide = {
     "클라이언트마다 요청이 적으면 예산이 늦게 반응합니다. 예산은 클라이언트 안에서 따로 셉니다. gRPC는 채널의 서버 이름별로, AWS SDK는 보통 SDK 클라이언트 인스턴스별로 세고 프로세스나 호스트끼리 나누지 않습니다. Marc Brooker의 시뮬레이션에서 같은 요청을 클라이언트 1,000개로 나누자 토큰 버킷이 충분히 줄지 않아 N번 재시도와 비슷해졌습니다.",
     "재시도하지 않을 층에는 예산 대신 재시도를 끕니다. 층마다 예산을 둬도 허용한 몫이 층마다 곱해집니다. Google SRE 책은 거절한 층의 바로 위 층만 재시도하고, 그 층이 포기하면 'overloaded; don't retry' 오류를 위로 돌려주라고 권합니다.",
   ],
-  tradeoffs: [
-    "예산이 막은 재시도를 지표로 봅니다. 막힌 재시도가 늘면 의존성이 예산을 넘게 실패하고 있다는 뜻입니다. Envoy는 upstream_rq_retry_overflow, Finagle은 retries/budget_exhausted 카운터를 올립니다.",
-  ],
   cases: [
     {
       title: "Google: 요청당 3번, 클라이언트별 재시도 비율 10%",

@@ -13,10 +13,6 @@ export const guide: PatternGuide = {
     "데드라인이 지나도 이어 가야 하는 작업이 있습니다. SRE 책은 진행 상황을 체크포인트로 남기는 따라잡기 작업이라면 비싼 작업 직후가 아니라 체크포인트를 쓴 뒤에 데드라인을 확인하라고 합니다.",
     "기다리는 것 자체가 목적인 호출입니다. 리소스 변경을 지켜보는 watch 메서드가 그렇습니다. Dropbox Courier는 모든 메서드에 데드라인을 강제하되 이런 메서드만 명시적으로 끄게 합니다.",
   ],
-  tradeoffs: [
-    "Envoy는 서비스 안에서 쓴 시간을 모릅니다. Envoy는 x-envoy-expected-rq-timeout-ms에 기대 시간을 적어 보내고, respect_expected_rq_timeout을 켠 다음 Envoy는 이 값을 route timeout으로 씁니다. 서비스가 하위 호출에 남은 시간을 x-envoy-upstream-rq-timeout-ms로 실어 보내야 egress Envoy가 그 값으로 route timeout을 바꿉니다.",
-    "Envoy는 내부 요청이 아니면 타임아웃 헤더를 지웁니다. x-envoy-expected-rq-timeout-ms와 x-envoy-upstream-rq-timeout-ms가 모두 대상입니다. 내부 여부는 x-forwarded-for, use_remote_address, internal_address_config로 정하고, v1.33부터는 internal_address_config에 없는 IP 주소를 내부로 보지 않습니다. use_remote_address를 켠 Envoy는 x-forwarded-for가 이미 있는 요청을 외부로 봅니다. 사이드카 ingress는 use_remote_address를 끄고, 호출하는 쪽 egress Envoy가 x-forwarded-for에 붙인 주소를 internal_address_config 범위에 넣습니다.",
-  ],
   cases: [
     {
       title: "Google: RPC 트리의 데드라인 전파",

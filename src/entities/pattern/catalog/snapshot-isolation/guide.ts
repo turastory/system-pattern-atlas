@@ -15,9 +15,6 @@ export const guide: PatternGuide = {
     "InnoDB REPEATABLE READ에 쓰기 충돌 검사를 기대합니다. InnoDB의 UPDATE와 잠금 읽기는 최신 커밋 행에 작동하고, 동시 갱신을 쓰기 충돌 오류로 거부하지 않습니다. 읽고 고치는 코드는 SELECT ... FOR UPDATE로 먼저 잠급니다.",
     "읽기 전용 결과가 다른 트랜잭션의 판단과 맞아야 합니다. 스냅샷 격리에서는 읽기만 하는 트랜잭션도 어떤 직렬 순서와도 맞지 않는 상태를 볼 수 있습니다. PostgreSQL에서는 SERIALIZABLE READ ONLY DEFERRABLE로 읽습니다.",
   ],
-  tradeoffs: [
-    "오래 열린 스냅샷은 지워야 할 행 버전을 붙잡습니다. PostgreSQL에서 열린 트랜잭션은 그 트랜잭션만 볼 수 있는 dead tuple을 VACUUM이 지우지 못하게 해 테이블이 커질 수 있습니다. idle_in_transaction_session_timeout과 PostgreSQL 17의 transaction_timeout으로 끝냅니다. 오래 도는 쓰기 트랜잭션은 그사이 다른 트랜잭션이 고친 행을 만날 가능성이 커 되돌려지기 쉽습니다.",
-  ],
   cases: [
     {
       title: "Oracle Database: SERIALIZABLE이라는 이름의 스냅샷 격리",

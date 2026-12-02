@@ -10,11 +10,6 @@
     "The request count stays the same; clients just arrive at once. They come together after the same event (a cache expiry, a restart, a batch on the hour), which is closer to a thundering herd.",
     "Everyday retries hide a few transient failures. Slack wrote that for transient failures, prompt retrying is the best way to avoid user impact."
   ],
-  "tradeoffs": [
-    "Abandoned work is still load. If the server keeps processing requests whose clients already timed out, goodput drops toward zero. Bronson et al. suggest lower priority for retried requests or switching to LIFO during overload.",
-    "gRPC caps attempts at 5 and puts one deadline on all attempts. Any maxAttempts above 5 is treated as 5, one call deadline covers all attempts, and retryPolicy has no per-attempt timeout. gRFC A6 and grpc-go jitter by multiplying the computed backoff by a random value between 0.8 and 1.2. The TypeScript and Go examples on this page use the full jitter the AWS article describes (a random value between zero and the cap).",
-    "The simulation is a simplified model. Only the layer above the backend gives each attempt a 1 s timeout; the layers above it wait for the result from below. The backend serves 100 attempts per second in arrival order and rejects new ones at once when 200 are queued."
-  ],
   "cases": [
     {
       "title": "Amazon DynamoDB, September 2015, us-east-1",

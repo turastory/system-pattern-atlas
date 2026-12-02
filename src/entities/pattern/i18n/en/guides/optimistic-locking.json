@@ -10,9 +10,6 @@
     "Something irreversible happens between the read and the write. If a payment or an email goes out and the version check then fails, the retry does it again. Order such work with pessimistic locking, or make the external call after the write has won.",
     "The new value fits in one SQL statement. UPDATE products SET stock = stock - 1 WHERE id = 1 AND stock >= 1 reads nothing, so no version is needed. The affected row count tells whether it worked."
   ],
-  "tradeoffs": [
-    "On a conflict, read again and recompute. Writing the first computed value against the new version would overwrite the other change. JPA compares the @Version field automatically and, on a conflict, throws OptimisticLockException and marks the transaction for rollback. The specification names reloading in a new transaction and retrying as a response. The check may be deferred until flush or commit, so call flush to get the exception early when you handle it yourself."
-  ],
   "cases": [
     {
       "title": "Kubernetes: resourceVersion and 409 Conflict",

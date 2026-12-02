@@ -14,11 +14,6 @@ export const guide: PatternGuide = {
     "몇 번 만에 성공하는 메시지는 일시적 실패입니다. 시도 횟수 기준은 일시적 실패가 풀릴 만큼 넉넉하게 둡니다. Spring Kafka는 DeserializationException, MessageConversionException처럼 다시 받아도 풀리지 않을 예외만 첫 실패에 바로 복구기로 넘깁니다.",
     "성공한 메시지가 다시 오는 것은 중복 처리입니다. 독 메시지는 처리가 실패하며 반복되는 경우입니다. 성공한 처리가 한 번 더 일어나는 문제는 중복 처리(duplicate-processing) 항목에서 다룹니다.",
   ],
-  tradeoffs: [
-    "시도 횟수를 어디서 셀지 정합니다. SQS는 redrive policy의 maxReceiveCount, RabbitMQ 쿼럼 큐는 delivery-limit(4.0부터 기본 20, -1이면 해제)으로 브로커가 셉니다. 쿼럼 큐는 한도를 넘긴 메시지를 dead-letter exchange가 있으면 옮기고 없으면 버립니다. 4.3부터는 AMQP 0.9.1의 basic.reject와 연결 끊김만 세고 basic.nack의 requeue는 세지 않으므로, 한도로 끊으려면 basic.reject로 돌려보냅니다. Kafka는 파티션마다 위치만 기억하므로 Spring Kafka의 FixedBackOff나 Kafka Connect의 errors.tolerance처럼 컨슈머 쪽 설정이 정합니다.",
-    "재시도로 풀리지 않는 예외는 첫 실패에 뺍니다. Spring Kafka는 역직렬화와 변환 예외를 기본으로 재시도하지 않습니다. 역직렬화 실패는 poll()이 돌아오기 전에 나서 Spring이 다룰 수 없습니다. ErrorHandlingDeserializer로 감싸면 실패한 레코드가 예외 헤더와 함께 리스너까지 오고, 오류 핸들러가 그 레코드를 DLT로 보낼 수 있습니다.",
-    "배치 하나가 실패하면 앞의 정상 레코드도 묶입니다. Kafka Connect는 poll로 받은 배치를 모두 변환한 뒤 커넥터에 넘깁니다. Kafka Connect 4.1.1에서 여섯 레코드가 한 배치로 왔을 때 세 번째 레코드의 실패로 앞의 두 레코드도 쓰이지 않았습니다. AWS Lambda의 BisectBatchOnFunctionError는 실패한 배치를 둘로 나눠 다시 시도해 나쁜 레코드를 가려냅니다.",
-  ],
   cases: [
     {
       title: "Spring Kafka: 역직렬화할 수 없는 레코드",

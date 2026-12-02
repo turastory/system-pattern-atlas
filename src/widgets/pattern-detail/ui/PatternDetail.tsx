@@ -28,7 +28,6 @@ import {
   CaseList,
   GuidanceList,
   LeadText,
-  TradeoffList,
 } from "@/widgets/pattern-detail/ui/GuideItems";
 import { SourceViewer } from "@/widgets/pattern-detail/ui/SourceViewer";
 import { TitleStrip } from "@/widgets/pattern-detail/ui/TitleStrip";
@@ -45,7 +44,6 @@ const GUIDE_SECTIONS = [
   { id: "when-not-to-use", label: "When not to use" },
   { id: "alternatives", label: "Alternatives" },
   { id: "related", label: "Related" },
-  { id: "tradeoffs", label: "Trade-offs" },
   { id: "in-practice", label: "In practice" },
   { id: "code", label: "Code" },
 ] as const;
@@ -488,10 +486,6 @@ export function PatternDetail({
 
               <Section id="related">
                 <RelatedList slug={pattern.slug} />
-              </Section>
-
-              <Section id="tradeoffs">
-                <TradeoffList items={guide.tradeoffs} groups={guide.tradeoffGroups} />
               </Section>
 
               <Section id="in-practice">

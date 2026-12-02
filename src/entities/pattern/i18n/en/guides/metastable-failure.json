@@ -11,11 +11,6 @@
     "The problem is the path a failure spreads along. The cascading failure entry covers how one server's failure travels through shared resources and callers. If overload remains after the spread with no trigger left, it is also a metastable failure.",
     "Retries are the only feedback loop. The retry storm entry covers retry amplification and its fixes in more detail. In Huang et al.'s study, retries were the sustaining effect in more than half of the incidents."
   ],
-  "tradeoffs": [
-    "Fixing only the trigger can enlarge the next outage. Huang et al. analyze how, after the 2014 SimpleDB outage, the decision that servers must keep retrying the lock service instead of giving up could make the amplification worse. About a year later, DynamoDB storage nodes that did not back off from retrying membership requests caused a failure of the same kind.",
-    "A sustaining effect raises load or lowers capacity. Huang et al. split the feedback loops into workload amplification (retries, a higher cost per request) and capacity degradation amplification (garbage collection, a cache that stays empty). Bronson et al. give retries, look-aside caches, slow error handling and link imbalance as examples.",
-    "The simulation is a simplified model. The database serves 300 queries per second in arrival order and refuses new ones at once while 600 are queued. It still serves queries whose clients have given up. To fit its 100 ms tick, the simulation's Codel uses a target of 100 ms and an interval of 500 ms, not folly's defaults of 5 ms and 100 ms."
-  ],
   "cases": [
     {
       "title": "Facebook TAO and MySQL, published 2014",

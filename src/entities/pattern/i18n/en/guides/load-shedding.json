@@ -9,9 +9,6 @@
     "When requests must not be lost and can be handled later, queue them. Work that can be accepted asynchronously goes through queue-based load leveling and is processed at the consumers' pace instead of being rejected.",
     "When rejecting costs nearly as much as serving, dropping inside the server helps little. The Google SRE book says rejected requests still consume resources, and a backend can become overloaded while spending most of its CPU just rejecting requests. Move the rejection to a proxy or to the client. Google uses adaptive throttling, where a client compares its recent requests with accepts and drops requests before sending them."
   ],
-  "tradeoffs": [
-    "Load shedding hides signals from metrics and autoscaling. AWS warns that a service shedding 60 percent of its traffic might have a median latency that looks pretty amazing, so keep failed requests out of latency metrics. If you shed load at the same CPU target that CPU-based autoscaling uses, shedding holds CPU down and new instances launch late or never."
-  ],
   "cases": [
     {
       "title": "Amazon: a cap on queue time, health checks first",

@@ -15,9 +15,6 @@ export const guide: PatternGuide = {
     "코디네이터 장애 동안 잠금이 남으면 안 됩니다. Gray와 Lamport는 모든 참여자가 준비됐다고 답한 뒤 코디네이터가 죽으면, 참여자들이 커밋인지 중단인지 알 방법이 없다고 설명합니다. PostgreSQL 문서는 준비된 트랜잭션이 쥔 잠금을 계속 유지하고, 오래 두면 VACUUM을 방해하며 극단적으로는 트랜잭션 ID wraparound를 막으려 DB가 멈출 수 있다고 경고합니다. 이 시뮬레이션에서 코디네이터가 3000ms 멈추면 두 참여자는 3800ms 동안 준비 상태로 잠금을 쥐고, 같은 행을 바꾸려는 쓰기는 3200ms를 기다립니다.",
     "트랜잭션 관리자 없이 켜 두지 않습니다. PostgreSQL 문서는 준비된 트랜잭션을 추적해 바로 끝내 줄 외부 관리자가 없다면 max_prepared_transactions를 0으로 두라고 합니다. 실수로 만들어진 뒤 잊힌 준비된 트랜잭션이 문제를 일으키는 것을 막기 위해서입니다.",
   ],
-  tradeoffs: [
-    "in-doubt 트랜잭션을 찾아 끝내는 경로가 있어야 합니다. PostgreSQL은 pg_prepared_xacts에 준비된 트랜잭션을 보여 주고, COMMIT PREPARED와 ROLLBACK PREPARED는 어느 세션에서나 실행할 수 있습니다. MySQL은 XA RECOVER가 PREPARED 상태의 XA 트랜잭션을 보여 주고, 8.4에서는 xa_detach_on_prepare가 기본으로 켜져 다른 연결이 커밋하거나 롤백할 수 있습니다. Citus 블로그는 코디네이터가 영구히 사라지면 워커의 트랜잭션이 끝내 해결되지 않을 수 있다고 경고합니다.",
-  ],
   cases: [
     {
       title: "Google Spanner: split에 걸친 쓰기",

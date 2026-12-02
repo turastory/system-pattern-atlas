@@ -9,29 +9,6 @@
     "When other services must see the change within the same request. Messages leave asynchronously after the commit, late by the relay's delay.",
     "When stored events are already the source of truth, as in event sourcing."
   ],
-  "tradeoffs": [
-    "When the order of one order's events matters. With `aggregateid` as the Kafka message key, one order's events are consumed in order from one partition. Order holds only per aggregate.",
-    "When you run several relays. Relays that split the rows between them can break one order's sequence. The example runs a single relay.",
-    "When sent rows stay in the table. The table keeps growing. Delete rows whose `sent_at` is set, periodically.",
-    "When you UPDATE or DELETE outbox rows. Debezium's Outbox Event Router expects only INSERTs. It drops DELETEs, and for an UPDATE it logs and skips it or, with `fatal`, stops the connector, as `table.op.invalid.behavior` says (default `warn`). So don't update `sent_at`.",
-    "When you name the table's columns. The Outbox Event Router's default columns are `id`, `aggregatetype`, `aggregateid` and `payload`. The `aggregatetype` sets the topic `outbox.event.<aggregatetype>`, the `aggregateid` the message key, and the `id` the id header.",
-    "When you want the table to stay empty. DELETE the row right after the INSERT, in the same transaction. The relay reads the INSERT from the log and the Outbox Event Router drops the DELETE.",
-    "When you want no table at all on PostgreSQL. Calling `pg_logical_emit_message()` with `transactional` true puts the message in the current transaction, in the WAL only. Debezium's PostgreSQL connector reads it as a message event with pgoutput on PostgreSQL 14 or later, but the Outbox Event Router can't be used."
-  ],
-  "tradeoffGroups": [
-    {
-      "title": "In every case",
-      "size": 1
-    },
-    {
-      "title": "With a polling relay",
-      "size": 2
-    },
-    {
-      "title": "With CDC",
-      "size": 4
-    }
-  ],
   "cases": [
     {
       "title": "Debezium example: order and shipment services",
