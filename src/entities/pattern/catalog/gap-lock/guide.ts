@@ -6,15 +6,15 @@ export const guide: PatternGuide = {
   origin:
     "MySQL InnoDB 문서의 용어입니다. 갭은 인덱스 레코드 사이의 빈 구간이고, 갭 잠금은 그 구간에 다른 트랜잭션이 행을 넣지 못하게 합니다. next-key 잠금은 인덱스 레코드 잠금과 그 앞 갭 잠금을 합친 것입니다. 마지막 구간은 실제 값보다 큰 supremum 가상 레코드에 걸립니다. InnoDB는 REPEATABLE READ에서 검색과 인덱스 스캔에 next-key 잠금을 써서 팬텀 행을 막습니다. PostgreSQL에는 이런 잠금이 없습니다.",
   whenToUse: [
-    "없는 행을 잠금 읽기로 확인하고 넣습니다. 중복 요청 확인이나 빈 예약 확인이 해당합니다. SELECT ... FOR UPDATE가 0행을 돌려줘도 InnoDB REPEATABLE READ는 그 키가 들어갈 갭을 잠급니다. 실행 결과 room = 25 잠금은 X,GAP 잠금을 (20, 30) 갭에 걸었고, room 25 INSERT는 T1의 커밋까지 기다렸습니다. 다른 갭인 room 15와 35는 기다리지 않았습니다.",
-    "InnoDB에서 INSERT가 기다리거나 1213으로 실패합니다. 원인이 다른 트랜잭션의 갭 잠금인지는 performance_schema.data_locks에서 보입니다. 실행 결과 기다리는 INSERT는 LOCK_MODE X,GAP,INSERT_INTENTION, LOCK_STATUS WAITING으로 나왔습니다.",
-    "고유하지 않은 인덱스나 범위 조건으로 잠급니다. InnoDB는 훑은 인덱스 범위를 next-key 잠금과 갭 잠금으로 잠급니다. 실행 결과 room = 20 잠금은 레코드 20과 앞 갭에 X, 뒤 갭에 X,GAP을 걸었고, room 15와 25 INSERT가 모두 기다렸습니다.",
-    "InnoDB 격리 수준을 고릅니다. 기본값 REPEATABLE READ와 달리 READ COMMITTED는 검색과 인덱스 스캔에 갭 잠금을 쓰지 않습니다. 외래 키 검사와 중복 키 검사에만 남습니다.",
+    "없는 행을 잠금 읽기로 확인하고 넣을 때. 중복 요청 확인이나 빈 예약 확인이 해당합니다. SELECT ... FOR UPDATE가 0행을 돌려줘도 InnoDB REPEATABLE READ는 그 키가 들어갈 갭을 잠급니다. 실행 결과 room = 25 잠금은 X,GAP 잠금을 (20, 30) 갭에 걸었고, room 25 INSERT는 T1의 커밋까지 기다렸습니다. 다른 갭인 room 15와 35는 기다리지 않았습니다.",
+    "InnoDB에서 INSERT가 기다리거나 1213으로 실패할 때. 원인이 다른 트랜잭션의 갭 잠금인지는 performance_schema.data_locks에서 보입니다. 실행 결과 기다리는 INSERT는 LOCK_MODE X,GAP,INSERT_INTENTION, LOCK_STATUS WAITING으로 나왔습니다.",
+    "고유하지 않은 인덱스나 범위 조건으로 잠글 때. InnoDB는 훑은 인덱스 범위를 next-key 잠금과 갭 잠금으로 잠급니다. 실행 결과 room = 20 잠금은 레코드 20과 앞 갭에 X, 뒤 갭에 X,GAP을 걸었고, room 15와 25 INSERT가 모두 기다렸습니다.",
+    "InnoDB 격리 수준을 고를 때. 기본값 REPEATABLE READ와 달리 READ COMMITTED는 검색과 인덱스 스캔에 갭 잠금을 쓰지 않습니다. 외래 키 검사와 중복 키 검사에만 남습니다.",
   ],
   whenNotToUse: [
-    "PostgreSQL에는 갭 잠금이 없습니다. FOR UPDATE는 돌려준 행만 잠급니다. 실행 결과 READ COMMITTED와 REPEATABLE READ 모두 room = 25 FOR UPDATE 뒤의 room 25 INSERT가 기다리지 않았습니다. SERIALIZABLE의 술어 잠금(SIReadLock)은 아무것도 막지 않습니다.",
-    "고유 인덱스로 한 행을 찾으면 갭을 잠그지 않습니다. 문서상 레코드 잠금만 겁니다. 실행 결과 id = 2 잠금은 X,REC_NOT_GAP 하나였고 room 15와 25 INSERT가 기다리지 않았습니다. 찾는 행이 없거나 다중 열 고유 인덱스의 일부 열로 찾으면 갭을 잠급니다.",
-    "일반 SELECT는 SERIALIZABLE이 아니면 잠그지 않습니다. READ COMMITTED와 REPEATABLE READ의 SELECT는 일관 읽기(consistent read)라 잠금을 걸지 않습니다. 갭 잠금은 FOR UPDATE, FOR SHARE, UPDATE, DELETE, INSERT 검사에서 생깁니다. SERIALIZABLE은 autocommit이 꺼져 있으면 일반 SELECT를 FOR SHARE로 바꿉니다.",
+    "PostgreSQL을 쓸 때. PostgreSQL에는 갭 잠금이 없습니다. FOR UPDATE는 돌려준 행만 잠급니다. 실행 결과 READ COMMITTED와 REPEATABLE READ 모두 room = 25 FOR UPDATE 뒤의 room 25 INSERT가 기다리지 않았습니다. SERIALIZABLE의 술어 잠금(SIReadLock)은 아무것도 막지 않습니다.",
+    "고유 인덱스로 한 행을 찾을 때. 갭을 잠그지 않고, 문서상 레코드 잠금만 겁니다. 실행 결과 id = 2 잠금은 X,REC_NOT_GAP 하나였고 room 15와 25 INSERT가 기다리지 않았습니다. 찾는 행이 없거나 다중 열 고유 인덱스의 일부 열로 찾으면 갭을 잠급니다.",
+    "SERIALIZABLE이 아닌 수준에서 일반 SELECT로 읽을 때. 일반 SELECT는 잠그지 않습니다. READ COMMITTED와 REPEATABLE READ의 SELECT는 일관 읽기(consistent read)라 잠금을 걸지 않습니다. 갭 잠금은 FOR UPDATE, FOR SHARE, UPDATE, DELETE, INSERT 검사에서 생깁니다. SERIALIZABLE은 autocommit이 꺼져 있으면 일반 SELECT를 FOR SHARE로 바꿉니다.",
   ],
   cases: [
     {
