@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
 
 import { goodputBetween, replayScene, STORY } from "@/entities/pattern/catalog/load-shedding/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const chapter = (index: number) => {
-  const found = STORY.ko[index];
+  const found = STORY.ko.chapters[index];
   if (!found) throw new Error(`no chapter ${index}`);
   return found.scene;
 };
@@ -47,7 +48,15 @@ describe("load shedding story", () => {
     expect(sim.controller?.concurrencyLimit).toBe(1000);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((entry) => entry.scene)).toEqual(STORY.ko.map((entry) => entry.scene));
+    expect(STORY.en.chapters.map((entry) => entry.scene)).toEqual(
+      STORY.ko.chapters.map((entry) => entry.scene),
+    );
   });
 });
