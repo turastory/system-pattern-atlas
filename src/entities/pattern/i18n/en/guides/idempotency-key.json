@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "Use it when a non-idempotent request must be retried. When the response to a POST that creates a payment or an order is lost, the client can't tell what happened. Stripe separates a connection that fails before reaching the server, a call that fails midway on the server, and a call that succeeds but whose response is lost; to the client all three look the same. Sending again with the same key applies the request once in every case. In this simulation, retrying a payment whose response was lost without a key charges it twice.",
-    "Use it in public APIs where the client decides when to retry. Stripe and Adyen take an Idempotency-Key header, and Amazon EC2 takes a ClientToken parameter. The AWS SDK and CLI generate a token when the caller omits one and reuse it on retries.",
-    "Use it when a retry must get the same answer as the first request. The AWS Builders' Library recommends a semantically equivalent response for the same request identifier. A ResourceAlreadyExists error would leave the caller unsure whether its own request created the resource."
+    "When a non-idempotent request must be retried. When the response to a POST that creates a payment or an order is lost, the client can't tell what happened. Stripe separates a connection that fails before reaching the server, a call that fails midway on the server, and a call that succeeds but whose response is lost; to the client all three look the same. Sending again with the same key applies the request once in every case. In this simulation, retrying a payment whose response was lost without a key charges it twice.",
+    "In public APIs where the client decides when to retry. Stripe and Adyen take an Idempotency-Key header, and Amazon EC2 takes a ClientToken parameter. The AWS SDK and CLI generate a token when the caller omits one and reuse it on retries.",
+    "When a retry must get the same answer as the first request. The AWS Builders' Library recommends a semantically equivalent response for the same request identifier. A ResourceAlreadyExists error would leave the caller unsure whether its own request created the resource."
   ],
   "whenNotToUse": [
-    "Requests that are already idempotent don't need it. RFC 9110 defines PUT, DELETE and safe methods such as GET as idempotent. Stripe API v1 also says not to send keys with GET and DELETE because they have no effect.",
-    "For messages a broker delivers again, use an idempotent consumer. The broker resends them, not a client, so nobody is there to attach a key. The consumer records message ids and skips the ones it has seen.",
-    "A key can't protect a retry that comes after the retention period. Once the key is deleted, the same key runs as a new request. Stripe says to retry with the same key only within 24 hours, and if the outcome is still unknown after that, to reconcile it by retrieving the object and using webhook events."
+    "Requests that are already idempotent. They don't need a key. RFC 9110 defines PUT, DELETE and safe methods such as GET as idempotent. Stripe API v1 also says not to send keys with GET and DELETE because they have no effect.",
+    "Messages a broker delivers again. Use an idempotent consumer for them. The broker resends them, not a client, so nobody is there to attach a key. The consumer records message ids and skips the ones it has seen.",
+    "A retry that comes after the retention period. A key can't protect it. Once the key is deleted, the same key runs as a new request. Stripe says to retry with the same key only within 24 hours, and if the outcome is still unknown after that, to reconcile it by retrieving the object and using webhook events."
   ],
   "cases": [
     {
