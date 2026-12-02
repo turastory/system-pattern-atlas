@@ -16,10 +16,7 @@ export const guide: PatternGuide = {
     "조건을 UNIQUE나 CHECK 제약으로 쓸 수 있습니다. PostgreSQL의 UNIQUE 검사는 트랜잭션의 스냅샷이 아니라 다른 행의 커밋 상태를 보고, 아직 커밋되지 않은 같은 키가 있으면 그 트랜잭션이 끝날 때까지 기다립니다. CHECK는 쓰는 행 하나만 검사합니다. 그래서 두 제약은 격리 수준과 관계없이 지켜집니다.",
   ],
   tradeoffs: [
-    "같은 이름이 제품마다 다른 보장입니다. 실행 결과 REPEATABLE READ에서 같은 행을 읽고 고치면 PostgreSQL 17은 두 번째 쓰기를 40001 could not serialize access due to concurrent update로 되돌렸고, MySQL 8.4 InnoDB는 둘 다 커밋해 한 번의 증가가 사라졌습니다. SERIALIZABLE은 두 DB 모두 갱신 손실과 쓰기 스큐를 막았지만 방식이 다릅니다. PostgreSQL은 40001로 한쪽을 되돌렸고(쓰기 스큐는 SSI가 COMMIT에서 거부), InnoDB는 공유 잠금으로 기다리게 하거나 교착 상태로 되돌렸습니다.",
-    "표준은 일어나면 안 되는 현상만 정합니다. 더 강한 보장은 표준 위반이 아닙니다. PostgreSQL은 READ UNCOMMITTED를 READ COMMITTED로 처리하고, REPEATABLE READ에서 팬텀도 막습니다. 표준 표에 없는 더티 쓰기는 실행 결과 두 DB의 네 수준 모두에서 두 번째 쓰기가 첫 트랜잭션의 커밋을 기다렸습니다. 반대로 갱신 손실과 쓰기 스큐는 표에 없어 REPEATABLE READ라는 이름만으로는 막힌다고 볼 수 없습니다.",
     "InnoDB에서 일반 SELECT와 쓰기는 다른 데이터를 봅니다. REPEATABLE READ의 일반 SELECT는 첫 읽기 때 만든 스냅샷을 읽지만, UPDATE, DELETE, 잠금 읽기는 최신 커밋 행에 작동합니다. 실행 결과 다른 트랜잭션이 행을 넣고 커밋한 뒤 일반 SELECT는 여전히 2행을, 같은 트랜잭션의 SELECT ... FOR SHARE는 3행을 돌려줬습니다. 같은 이력에서 PostgreSQL REPEATABLE READ의 FOR SHARE는 2행을 돌려줬습니다.",
-    "수준을 올리면 오류나 잠금 대기가 늘어 재시도 코드가 필요합니다. PostgreSQL REPEATABLE READ와 SERIALIZABLE은 SQLSTATE 40001로 트랜잭션을 되돌리므로 처음부터 다시 실행해야 합니다. InnoDB SERIALIZABLE은 트랜잭션 안의 일반 SELECT도 공유 잠금으로 읽어, 실행 결과 다른 트랜잭션의 쓰기가 그 커밋까지 기다렸고 읽은 뒤 쓰는 두 트랜잭션은 ERROR 1213 (40001) 교착 상태로 한쪽이 되돌려졌습니다.",
     "기본값을 바꾸기보다 필요한 트랜잭션에만 수준을 지정합니다. MySQL의 SET TRANSACTION은 GLOBAL이나 SESSION 없이 쓰면 다음 트랜잭션 하나에만 적용됩니다. PostgreSQL은 첫 쿼리를 실행한 뒤에는 수준을 바꿀 수 없으므로 BEGIN ISOLATION LEVEL로 시작합니다. InnoDB 기본값을 READ COMMITTED로 내리면 잠금 읽기와 쓰기가 갭을 잠그지 않고 WHERE에 맞지 않는 행의 잠금을 바로 풀어 교착 상태가 줄지만, 팬텀이 생길 수 있고 바이너리 로그는 행 기반만 지원됩니다.",
   ],
   cases: [

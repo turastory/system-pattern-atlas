@@ -29,6 +29,10 @@ export const isolationLevelsPattern: Pattern = {
     import("@/entities/pattern/catalog/isolation-levels/IsolationLevelsDemo").then(
       (m) => m.IsolationLevelsDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/isolation-levels/IsolationLevelsStory").then(
+      (m) => m.IsolationLevelsStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/isolation-levels/IsolationLevelsThumbnail").then(
       (m) => m.IsolationLevelsThumbnail,
