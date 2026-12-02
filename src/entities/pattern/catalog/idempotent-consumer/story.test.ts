@@ -5,9 +5,10 @@ import {
   runScenario,
 } from "@/entities/pattern/catalog/idempotent-consumer/simulation";
 import { STORY } from "@/entities/pattern/catalog/idempotent-consumer/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 describe("idempotent consumer story", () => {
-  const traces = STORY.ko.map((chapter) => runScenario(chapter.scene));
+  const traces = STORY.ko.chapters.map((chapter) => runScenario(chapter.scene));
 
   it("shows the outcome each chapter's text describes", () => {
     expect(traces.map((trace) => trace.outcome)).toEqual([
@@ -37,9 +38,15 @@ describe("idempotent consumer story", () => {
     for (const trace of traces) expect(trace.endsAt).toBeLessThanOrEqual(7_000);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
