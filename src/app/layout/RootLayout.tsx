@@ -14,6 +14,8 @@ import { textLinkClassName } from "@/shared/ui/primitives/textLink";
 import { MobileNavigation } from "@/app/layout/MobileNavigation";
 
 const REPOSITORY_URL = "https://github.com/turastory/system-pattern-atlas";
+/** The project this site is forked from (MIT), credited in the footer. */
+const UPSTREAM_URL = "https://github.com/ydj515/ui-pattern-atlas";
 const ISSUES_URL = `${REPOSITORY_URL}/issues`;
 
 /** Where the small-screen back button on a detail page goes: the results it came from, or its topic. */
@@ -181,6 +183,12 @@ export function RootLayout() {
             GitHub
           </a>
           {messages.site.footer.after}
+          <br />
+          {messages.site.footer.creditBefore}
+          <a href={UPSTREAM_URL} className={textLinkClassName}>
+            UI Pattern Atlas
+          </a>
+          {messages.site.footer.creditAfter}
         </p>
       </footer>
       {/* Fresh deep links share the router key "default". Keep their saved positions distinct. */}

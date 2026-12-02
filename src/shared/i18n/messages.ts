@@ -16,6 +16,8 @@ const ko = {
     footer: {
       before: "System Pattern Atlas는 오픈소스입니다. 틀린 내용이나 빠진 패턴은 ",
       after: "에 남겨 주세요.",
+      creditBefore: "사이트 구조와 디자인은 ydj515님의 ",
+      creditAfter: "를 바탕으로 만들었습니다.",
     },
     language: "언어",
   },
@@ -162,6 +164,8 @@ const en: Messages = {
     footer: {
       before: "System Pattern Atlas is open source. Report a mistake or a missing pattern on ",
       after: ".",
+      creditBefore: "The site's structure and design are built on ",
+      creditAfter: " by ydj515.",
     },
     language: "Language",
   },
