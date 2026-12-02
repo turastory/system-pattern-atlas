@@ -4,9 +4,10 @@ import { COPY } from "@/entities/pattern/catalog/cascading-failure/copy";
 import { statusAt } from "@/entities/pattern/catalog/cascading-failure/CascadeScene";
 import { stagePhase } from "@/entities/pattern/catalog/cascading-failure/stage";
 import { replayScene, STORY } from "@/entities/pattern/catalog/cascading-failure/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const sceneOf = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return chapter.scene;
 };
@@ -15,7 +16,7 @@ const endOf = (index: number) => replayScene(sceneOf(index), sceneOf(index).runM
 
 describe("cascading failure story", () => {
   it("ends each run in the phase its chapter describes", () => {
-    expect(STORY.ko.map((_, index) => stagePhase(endOf(index)).kind)).toEqual([
+    expect(STORY.ko.chapters.map((_, index) => stagePhase(endOf(index)).kind)).toEqual([
       "spreading",
       "stuck",
       "recovered",
@@ -67,9 +68,15 @@ describe("cascading failure story", () => {
     expect(succeeds(19_000)).toBe(true);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });

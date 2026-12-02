@@ -1,14 +1,14 @@
 {
   "whenToUse": [
-    "One server drops out and its neighbors fall one after another. The load of the lost server moves to the rest, and they overload too. The Google SRE book defines a cascading failure as one that grows over time as a result of positive feedback, and names overload as its most common cause.",
-    "A slow dependency holds the caller's threads. Requests waiting for it occupy threads and connections, so requests that never touch that dependency fail as well. In the Google SRE book's example, if 5% of requests never complete and the deadline is 100 seconds, the frontend runs out of threads and 80.4% of requests fail.",
-    "Health checks remove servers that could still work. An overloaded, slow server fails its health checks and is taken out, which raises the load on the rest. The Google SRE book explains that failing health checks has an effect very similar to crashing, and that a scheduler restarting unhealthy tasks can make the service itself unhealthy.",
-    "A server that comes back falls over as soon as it takes traffic. While the others are still down, the few servers that are up take the whole load. The Google SRE book notes that servers coming back online are bombarded with an extremely high rate of requests and fail almost immediately, which makes this state hard to escape."
+    "When one server drops out and its neighbors fall one after another. The load of the lost server moves to the rest, and they overload too. The Google SRE book defines a cascading failure as one that grows over time as a result of positive feedback, and names overload as its most common cause.",
+    "When a slow dependency holds the caller's threads. Requests waiting for it occupy threads and connections, so requests that never touch that dependency fail as well. In the Google SRE book's example, if 5% of requests never complete and the deadline is 100 seconds, the frontend runs out of threads and 80.4% of requests fail.",
+    "When health checks remove servers that could still work. An overloaded, slow server fails its health checks and is taken out, which raises the load on the rest. The Google SRE book explains that failing health checks has an effect very similar to crashing, and that a scheduler restarting unhealthy tasks can make the service itself unhealthy.",
+    "When a server that comes back falls over as soon as it takes traffic. While the others are still down, the few servers that are up take the whole load. The Google SRE book notes that servers coming back online are bombarded with an extremely high rate of requests and fail almost immediately, which makes this state hard to escape."
   ],
   "whenNotToUse": [
-    "The failure stays inside one component. If neighbors and callers are unaffected, isolation worked. Fix that component's cause.",
-    "Overload continues after the trigger is removed. The problem is then a self-sustaining state rather than the spread, which is closer to a metastable failure. Huang et al. (OSDI 2022) explain that some failures practitioners have called cascading failures or retry storms are metastable failures.",
-    "The core issue is retries multiplying the load. The retry storm entry covers that in more detail. Retries are one of several paths by which a cascade grows."
+    "When the failure stays inside one component. If neighbors and callers are unaffected, isolation worked. Fix that component's cause.",
+    "When overload continues after the trigger is removed. The problem is then a self-sustaining state rather than the spread, which is closer to a metastable failure. Huang et al. (OSDI 2022) explain that some failures practitioners have called cascading failures or retry storms are metastable failures.",
+    "When the core issue is retries multiplying the load. The retry storm entry covers that in more detail. Retries are one of several paths by which a cascade grows."
   ],
   "cases": [
     {
