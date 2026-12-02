@@ -5,30 +5,13 @@ import {
   THUMBNAIL_SCENARIO,
 } from "@/entities/pattern/catalog/change-data-capture/simulation";
 import {
-  allParams,
   binlogMarkers,
   outcomeOf,
   timelineOf,
-  TOPIC_SLOTS,
 } from "@/entities/pattern/catalog/change-data-capture/stage";
 import { frameAt } from "@/entities/pattern/catalog/change-data-capture/simulation";
 
 describe("change data capture stage helpers", () => {
-  it("fits every control combination in the topic strip", () => {
-    const longest = Math.max(
-      ...allParams().map((params) => runScenario(params).final.topic.length),
-    );
-    expect(longest).toBeLessThanOrEqual(TOPIC_SLOTS);
-  });
-
-  it("lets the consumer read the whole topic before the run ends, whatever the controls", () => {
-    const lagging = allParams().filter((params) => {
-      const { final } = runScenario(params);
-      return final.consumer.offset < final.topic.length;
-    });
-    expect(lagging).toEqual([]);
-  });
-
   it("reads the crash, the flushes and the skipped replay off the thumbnail trace", () => {
     const trace = runScenario(THUMBNAIL_SCENARIO.params);
     const timeline = timelineOf(trace);

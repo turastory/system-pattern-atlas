@@ -5,10 +5,8 @@ import {
   PRODUCER_RECORDS,
   REQUEST_TIMEOUT_MS,
   STEP_MS,
-  type CommitMode,
   type ConsumerState,
   type ConsumerTrace,
-  type CrashPoint,
   type Outcome,
   type ProducerState,
   type ProducerTrace,
@@ -27,21 +25,6 @@ export const PARTITION_SLOTS = 3;
 export const CRASH_ORDER = ORDERS[CRASH_OFFSET] ?? "o-2";
 /** The record whose ack the producer loses. */
 export const RESENT_RECORD = PRODUCER_RECORDS[0] ?? "p-1";
-
-export type ConsumerStep = "poll" | "commit" | "process";
-
-/** The consumer's steps per record in the mode's order; position plus one is the badge number. */
-export function stepsFor(mode: CommitMode): readonly ConsumerStep[] {
-  return mode === "commit-before-process"
-    ? ["poll", "commit", "process"]
-    : ["poll", "process", "commit"];
-}
-
-/** The badge number of the step a crash point follows. */
-export function crashStepNumber(mode: CommitMode, crashAt: CrashPoint): number | null {
-  if (crashAt === "none") return null;
-  return stepsFor(mode).indexOf(crashAt === "after-commit" ? "commit" : "process") + 1;
-}
 
 /** The wires: poll and commit between the topic and the consumer; process to receipts and mail. */
 export type ConsumerHop = "poll" | "commit" | "receipt" | "email";

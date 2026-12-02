@@ -8,7 +8,6 @@ import {
   type Params,
 } from "@/entities/pattern/catalog/gap-lock/simulation";
 import {
-  endKind,
   indexRowsAt,
   liveOutcome,
   stepArgument,
@@ -33,7 +32,6 @@ describe("gap lock stage", () => {
       const end = liveOutcome(run, run.steps.length);
       const dups = duplicateRooms(run);
       expect(end.kind, label).toBe(dups.length > 0 ? "duplicate" : outcomeOf(run));
-      expect(endKind(run), label).toBe(end.kind);
       if (end.kind === "duplicate") expect([end.room], label).toEqual(dups);
       const idx = indexRowsAt(run, run.steps.length)[0];
       expect(

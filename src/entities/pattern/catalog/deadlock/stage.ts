@@ -5,12 +5,7 @@ import {
   type RecordedStep,
   type StepView,
 } from "@/entities/pattern/catalog/gap-lock/replay";
-import {
-  outcomeOf,
-  total,
-  victimOf,
-  type Outcome,
-} from "@/entities/pattern/catalog/deadlock/simulation";
+import { total, victimOf } from "@/entities/pattern/catalog/deadlock/simulation";
 import type { Tone } from "@/shared/sim/palette";
 
 /** Helpers shared by the detail simulation and the card thumbnail. */
@@ -53,17 +48,6 @@ export function stepArgument(step: RecordedStep): string | null {
   const last = ids.at(-1);
   if (first === undefined || last === undefined) return null;
   return ids.length === 1 ? `id=${first}` : `id=${first}..${last}`;
-}
-
-/**
- * The client's error line, cut at the first sentence or DETAIL:
- * `ERROR 1213 (40001): Deadlock found when trying to get lock`, `ERROR 40P01: deadlock detected`.
- */
-export function errorLine(step: RecordedStep): string {
-  const text = (step.message.split(";")[0] ?? step.message).split(" DETAIL:")[0] ?? "";
-  return step.errorCode
-    ? `ERROR ${step.errorCode} (${step.sqlstate}): ${text}`
-    : `ERROR ${step.sqlstate}: ${text}`;
 }
 
 /** The code under a failed badge: the MySQL error number, or the PostgreSQL SQLSTATE. */
@@ -123,33 +107,6 @@ export function viewsAt(run: RecordedRun, moment: Moment): StepView[] {
     if (index + 1 === moment.cursor) return { kind: "waiting" };
     return stepView(step, index, moment.cursor - 1);
   });
-}
-
-/** A lock wait on a lane, in step positions; `to` is fractional while it is still waiting. */
-export interface WaitSpan {
-  readonly session: string;
-  readonly from: number;
-  readonly to: number;
-  readonly open: boolean;
-}
-
-export function waitSpans(run: RecordedRun, moment: Moment, progress = 0): WaitSpan[] {
-  const views = viewsAt(run, moment);
-  const spans: WaitSpan[] = [];
-  run.steps.forEach((step, index) => {
-    const issued = index + 1;
-    const view = views[index];
-    if (!view || view.kind === "pending") return;
-    if (view.kind === "waiting") {
-      // While the cycle stands both waits run on; otherwise a wait ends where it was recorded to.
-      const now = moment.cursor + progress;
-      const to = moment.cycle ? now : Math.min(step.finishedAtStep ?? issued, now);
-      spans.push({ session: step.session, from: issued, to, open: true });
-    } else if (view.waited) {
-      spans.push({ session: step.session, from: issued, to: view.finishedAtStep, open: false });
-    }
-  });
-  return spans;
 }
 
 /* ---------- Locks ---------- */
@@ -328,12 +285,6 @@ export function liveOutcome(run: RecordedRun, moment: Moment): LiveOutcome {
   return { kind: "running" };
 }
 
-/** The outcome kind a finished run ends with, from simulation.ts's reading of the run. */
-export function endKind(run: RecordedRun): LiveOutcome["kind"] {
-  const outcome: Outcome = outcomeOf(run);
-  return outcome === "retried" ? "deadlock" : outcome;
-}
-
 /** Red once the server broke the cycle or a statement timed out, amber while anyone waits. */
 export function outcomeTone(kind: LiveOutcome["kind"]): Tone {
   switch (kind) {
@@ -357,20 +308,6 @@ export function balancesAt(run: RecordedRun, cursor: number) {
   const balance = (id: number) => state.find((row) => row.id === id)?.value ?? 0;
   return { 1: balance(1), 2: balance(2), total: total(state) };
 }
-
-/* ---------- Lock order, many transfers ---------- */
-
-/**
- * The snippet check on MySQL 8.4.13 (research/verify/deadlock/verify-snippets.log and
- * research/claims/deadlock.tsv c27): 200 concurrent transfers between two accounts, retried on
- * 1213. Locking in call order needed 184 retries; locking by id needed none (the review run's
- * INNODB_METRICS lock_deadlocks delta was 0).
- */
-export const ORDER_CHECK = {
-  engine: "mysql",
-  transfers: 200,
-  retries: { "call-order": 184, "id-order": 0 },
-} as const;
 
 /**
  * The code that ended `session`'s request for `row` (1213, 40P01 or 1205), while that attempt is

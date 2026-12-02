@@ -15,12 +15,9 @@ import {
   issueClock,
   liveOutcome,
   playback,
-  runTone,
   stepNote,
-  stepsSent,
   storeAt,
   viewAt,
-  waitLimit,
   waitSpans,
 } from "@/entities/pattern/catalog/pessimistic-locking/stage";
 import { VERIFIED } from "@/entities/pattern/catalog/pessimistic-locking/verifiedRuns";
@@ -44,9 +41,6 @@ describe("pessimistic locking stage matches every recorded run", () => {
         label(recorded),
       ).toEqual([]);
       expect(end.offRow, label(recorded)).toEqual([]);
-      expect(stepsSent(recorded, durationMs(recorded)), label(recorded)).toBe(
-        recorded.steps.length,
-      );
     }
   });
 
@@ -107,7 +101,6 @@ describe("pessimistic locking stage, per scenario", () => {
 
   it("lock_timeout cuts the wait at 1 s; PostgreSQL then refuses the next SELECT with 25P02", () => {
     const pg = run("postgresql", "lock-timeout");
-    expect(waitLimit(pg, 1000)).toEqual({ session: "T2", at: 1210 });
     expect(waitSpans(pg, 5000)).toMatchObject([{ waitedMs: 1000 }]);
     expect(liveOutcome(pg, 1300)).toMatchObject({ kind: "timeout", code: "55P03" });
     const read = pg.steps[5];
@@ -126,7 +119,6 @@ describe("pessimistic locking stage, per scenario", () => {
       ["T2"],
       [],
     ]);
-    expect(runTone(pg)).toBe("on");
     const innodb = run("mysql", "skip-locked", "REPEATABLE READ");
     expect(storeAt(innodb, 1900).offRow).toEqual(["T2"]);
     expect(liveOutcome(innodb, 1900)).toMatchObject({ kind: "waiting", verb: "UPDATE" });
@@ -135,8 +127,6 @@ describe("pessimistic locking stage, per scenario", () => {
       rows: "id=2",
       laterWaitMs: 360,
     });
-    expect(runTone(innodb)).toBe("block");
-    expect(runTone(run("mysql", "skip-locked", "READ COMMITTED"))).toBe("on");
   });
 
   it("plain FOR UPDATE on the queue: InnoDB REPEATABLE READ deadlocks (1213), READ COMMITTED takes job 2", () => {

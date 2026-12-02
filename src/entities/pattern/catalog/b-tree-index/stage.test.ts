@@ -1,16 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { simulateInserts, THUMBNAIL } from "@/entities/pattern/catalog/b-tree-index/simulation";
+import { THUMBNAIL } from "@/entities/pattern/catalog/b-tree-index/simulation";
 import {
   DATABASES,
   DEFAULT_STAGE,
-  insertRun,
-  observedLeaves,
-  observedReads,
   selectRun,
   selectState,
   simParams,
-  splitsUpTo,
   STAGE_QUERIES,
   THUMB,
   THUMB_PERIOD_MS,
@@ -55,48 +51,6 @@ describe("SELECT view", () => {
     const states = Object.values(end.cells);
     expect(states.filter((state) => state === "filtered")).toHaveLength(20);
     expect(states.filter((state) => state === "match")).toHaveLength(4);
-  });
-});
-
-describe("INSERT view", () => {
-  it("replays simulateInserts one key at a time", () => {
-    for (const order of ["sequential", "random"] as const) {
-      const params = simParams({ ...DEFAULT_STAGE, operation: "insert", order });
-      const run = insertRun(params);
-      const frames = simulateInserts(params).frames;
-      expect(run.steps.map((step) => step.frame)).toEqual(frames);
-      expect(run.steps.map((step) => step.levels.at(-1)?.length)).toEqual(
-        frames.map((frame) => frame.leaves),
-      );
-    }
-  });
-
-  it("ends with more leaves in random order than in key order", () => {
-    const end = (order: "sequential" | "random") => {
-      const run = insertRun(simParams({ ...DEFAULT_STAGE, operation: "insert", order }));
-      return { leaves: run.steps.at(-1)?.frame.leaves, splits: splitsUpTo(run, run.steps.length) };
-    };
-    expect(end("sequential")).toEqual({ leaves: 10, splits: 11 });
-    expect(end("random").leaves).toBe(12);
-  });
-});
-
-describe("recorded runs", () => {
-  it("reads the recorded page and row counts", () => {
-    expect(observedReads("postgresql").map((bar) => bar.value)).toEqual([
-      104, 60, 13, 5, 13_334, 13_334,
-    ]);
-    expect(observedReads("mysql").map((bar) => bar.value)).toEqual([
-      100, 57, 9, 100, 1_000_001, 1_000_001,
-    ]);
-  });
-
-  it("reads the recorded leaf counts for both insert orders", () => {
-    expect(observedLeaves("postgresql")).toEqual([
-      { key: "sequential", leaves: 547, density: 90 },
-      { key: "random", leaves: 651, density: 75.67 },
-    ]);
-    expect(observedLeaves("mysql").map((bar) => bar.leaves)).toEqual([1191, 1692]);
   });
 });
 

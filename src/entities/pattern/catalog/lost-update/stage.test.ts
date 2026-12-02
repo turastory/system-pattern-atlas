@@ -8,7 +8,6 @@ import {
   type Isolation,
 } from "@/entities/pattern/catalog/lost-update/simulation";
 import {
-  activeHops,
   counterAt,
   liveOutcome,
   shownView,
@@ -57,7 +56,6 @@ describe("lost update stage", () => {
     expect(shownView(pg, 5, 6)).toEqual({ kind: "pending" });
     expect(shownView(pg, 5, 7)).toEqual({ kind: "skipped" });
     expect(waitSpans(pg, 6, 0.5)).toEqual([{ session: "T2", from: 4, to: 6.5, open: true }]);
-    expect(activeHops(pg, 6).map((hop) => [hop.index, hop.waiting])).toEqual([[3, true]]);
   });
 
   it("marks the version check's 0 rows as a conflict, and an InnoDB SERIALIZABLE deadlock as 1213", () => {

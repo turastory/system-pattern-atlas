@@ -55,15 +55,6 @@ export function curve(from: Point, c1: Point, c2: Point, to: Point, steps = 16):
   });
 }
 
-/** A quadratic Bézier (one control point) as the cubic `curve` takes. */
-export function quad(from: Point, control: Point, to: Point): [Point, Point, Point, Point] {
-  const lerp = (a: Point, b: Point): Point => [
-    a[0] + ((b[0] - a[0]) * 2) / 3,
-    a[1] + ((b[1] - a[1]) * 2) / 3,
-  ];
-  return [from, lerp(from, control), lerp(to, control), to];
-}
-
 function round(value: number): number {
   return Math.round(value * 10) / 10;
 }

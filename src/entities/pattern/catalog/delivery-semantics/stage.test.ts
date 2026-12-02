@@ -14,7 +14,6 @@ import {
   activeConsumerHops,
   activeProducerHops,
   crashOf,
-  crashStepNumber,
   orderCells,
   OUTPUT_SLOTS,
   PARTITION_SLOTS,
@@ -40,13 +39,6 @@ describe("delivery semantics stage helpers", () => {
         expect(final.log.length).toBeLessThanOrEqual(PARTITION_SLOTS);
       }
     }
-  });
-
-  it("numbers the crash point after the step it follows", () => {
-    expect(crashStepNumber("commit-before-process", "after-commit")).toBe(2);
-    expect(crashStepNumber("commit-after-process", "after-commit")).toBe(3);
-    expect(crashStepNumber("transactional", "after-process")).toBe(2);
-    expect(crashStepNumber("transactional", "none")).toBeNull();
   });
 
   it("marks the aborted receipt and holds read_committed before an open one", () => {

@@ -1,12 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { findRun, STEP_COUNT, type RunKey } from "@/entities/pattern/catalog/write-skew/simulation";
-import {
-  activeHops,
-  liveOutcome,
-  storeAt,
-  waitSpans,
-} from "@/entities/pattern/catalog/write-skew/stage";
+import { liveOutcome, storeAt, waitSpans } from "@/entities/pattern/catalog/write-skew/stage";
 import { VERIFIED } from "@/entities/pattern/catalog/write-skew/verifiedRuns";
 
 const run = (key: Partial<RunKey>) =>
@@ -65,10 +60,6 @@ describe("write skew stage", () => {
     expect(waiting.rows.find((row) => row.gap)?.tone).toBe("block");
     expect(liveOutcome(gap, 5)).toEqual({ kind: "blocked", session: "T2", done: false });
     expect(waitSpans(gap, 5, 0.5)).toEqual([{ session: "T2", from: 4, to: 5.5, open: true }]);
-    expect(activeHops(gap, 5).map((hop) => [hop.index, hop.waiting])).toEqual([
-      [3, true],
-      [4, false],
-    ]);
     expect(waitSpans(gap, 8)).toEqual([{ session: "T2", from: 4, to: 7, open: false }]);
     expect(liveOutcome(gap, 8)).toEqual({ kind: "blocked", session: "T2", done: true });
     expect(storeAt(gap, 8).rows.some((row) => row.gap)).toBe(false);

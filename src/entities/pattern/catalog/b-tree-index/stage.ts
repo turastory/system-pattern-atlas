@@ -1,13 +1,10 @@
 import {
   buildModel,
   DEFAULT_PARAMS,
-  insertIds,
   runQuery,
-  simulateInserts,
   THUMBNAIL,
   treeLevels,
   type Database,
-  type InsertFrame,
   type InsertOrder,
   type PageView,
   type Query,
@@ -15,8 +12,6 @@ import {
   type SimulationParams,
   type Structure,
 } from "@/entities/pattern/catalog/b-tree-index/simulation";
-import { measured } from "@/entities/pattern/catalog/b-tree-index/verifiedRuns";
-import { BPlusTree } from "@/snippets/b-tree-index/bTree";
 
 /** Helpers shared by the detail simulation and the card thumbnail. */
 
@@ -33,7 +28,6 @@ export const STAGE_QUERIES: readonly Query[] = [
   "created-only",
   "no-index",
 ];
-export const INSERT_ORDERS: readonly InsertOrder[] = ["sequential", "random"];
 
 export interface StageParams {
   readonly db: Database;
@@ -240,51 +234,6 @@ export function selectState(sel: SelectRun, cursor: number): SelectState {
   };
 }
 
-/* ---------- INSERT: the primary key as it grows ---------- */
-
-export interface InsertStep {
-  /** Insert number, from 1. */
-  readonly n: number;
-  readonly id: number;
-  /** Pages this insert wrote: the leaf, and every page a split created or changed. */
-  readonly written: readonly number[];
-  readonly splits: number;
-  readonly levels: readonly PageView[][];
-  readonly frame: InsertFrame;
-}
-
-export interface InsertRun {
-  readonly params: SimulationParams;
-  readonly ids: readonly number[];
-  readonly steps: readonly InsertStep[];
-}
-
-/** Replays `simulateInserts` one key at a time, keeping the tree's shape after each. */
-export function insertRun(params: SimulationParams): InsertRun {
-  const { frames } = simulateInserts(params);
-  const tree = new BPlusTree<number>({
-    maxKeys: params.maxKeysPerPage,
-    fillfactor: params.fillfactor,
-  });
-  const ids = insertIds(params);
-  const steps = ids.map((id, at): InsertStep => {
-    const result = tree.insert([id], id);
-    return {
-      n: at + 1,
-      id,
-      written: result.pagesWritten,
-      splits: result.splits,
-      levels: treeLevels(tree),
-      frame: frames[at] as InsertFrame,
-    };
-  });
-  return { params, ids, steps };
-}
-
-/** Splits up to and including insert `cursor`. */
-export const splitsUpTo = (run: InsertRun, cursor: number) =>
-  run.steps.slice(0, cursor).reduce((sum, step) => sum + step.splits, 0);
-
 /* ---------- Thumbnail ---------- */
 
 /**
@@ -309,69 +258,4 @@ export function thumbAt(timeMs: number): { readonly sel: SelectRun; readonly cur
   const sel = time < first ? THUMB.indexed : THUMB.scan;
   const local = time < first ? time : time - first;
   return { sel, cursor: Math.min(sel.steps.length, Math.floor(local / THUMB.readMs) + 1) };
-}
-
-const num = (text: string, pattern: RegExp) => Number(pattern.exec(text)?.[1] ?? Number.NaN);
-
-/** The recorded step for each stage query (the recorded table has 100 orders per customer). */
-const READ_KEYS: Record<Query, string> = {
-  customer: "leftmost-eq",
-  "customer-range": "leftmost-range",
-  "customer-latest": "order-limit",
-  "customer-covering": "covering",
-  "created-only": "second-column",
-  "no-index": "no-index",
-};
-
-export interface ObservedBar {
-  readonly key: string;
-  readonly value: number;
-  readonly fullScan: boolean;
-}
-
-/**
- * Recorded reads per stage query: PostgreSQL's top-node Buffers (shared hit + read, in pages),
- * InnoDB's rows read through the handler (Handler_read_next + _prev + _rnd_next).
- */
-export function observedReads(db: Database): ObservedBar[] {
-  return STAGE_QUERIES.map((query) => {
-    const plan = measured(db, "reads", READ_KEYS[query]);
-    const buffers = /Buffers: shared hit=(\d+)(?: read=(\d+))?/.exec(plan);
-    const value =
-      db === "postgresql"
-        ? Number(buffers?.[1] ?? Number.NaN) + Number(buffers?.[2] ?? 0)
-        : ["next", "prev", "rnd_next"].reduce(
-            (sum, name) => sum + (num(plan, new RegExp(`Handler_read_${name}=(\\d+)`)) || 0),
-            0,
-          );
-    return { key: query, value, fullScan: isFullScan(query) };
-  });
-}
-
-export interface ObservedLeaves {
-  readonly key: InsertOrder;
-  readonly leaves: number;
-  /** avg_leaf_density in percent (PostgreSQL only). */
-  readonly density: number | null;
-}
-
-/** Recorded primary key leaves after 200,000 inserts in key order and in random order. */
-export function observedLeaves(db: Database): ObservedLeaves[] {
-  const table = { sequential: "k_seq", random: "k_rand" } as const;
-  return INSERT_ORDERS.map((order) => {
-    const rows = JSON.parse(measured(db, "writes", `key-order-${table[order]}`)) as Record<
-      string,
-      unknown
-    >[];
-    if (db === "postgresql") {
-      const shape = rows[0] ?? {};
-      return {
-        key: order,
-        leaves: Number(shape.leaf_pages),
-        density: Number(shape.avg_leaf_density),
-      };
-    }
-    const leaves = rows.find((row) => row.stat_name === "n_leaf_pages")?.stat_value;
-    return { key: order, leaves: Number(leaves), density: null };
-  });
 }

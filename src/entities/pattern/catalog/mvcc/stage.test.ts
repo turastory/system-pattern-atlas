@@ -4,16 +4,13 @@ import { DEFAULT_PARAMS, simulate, THUMBNAIL } from "@/entities/pattern/catalog/
 import {
   DATABASES,
   DEFAULT_STAGE,
-  innodbTableBytes,
   LONG_CHOICES,
   NAPTIMES,
-  observedBars,
   simParams,
   snapshotSpan,
   stageRun,
   stateAt,
   THUMB,
-  updateTransactions,
   type StageParams,
 } from "@/entities/pattern/catalog/mvcc/stage";
 import { measured } from "@/entities/pattern/catalog/mvcc/verifiedRuns";
@@ -155,30 +152,8 @@ describe("mvcc stage, default setting", () => {
 
 describe("observed strip matches the recorded runs", () => {
   it("PostgreSQL: pages and VACUUM VERBOSE counts from the bloat run", () => {
-    expect(observedBars("postgresql")).toEqual([
-      { key: "start", value: 173 },
-      { key: "held", value: 863, vacuum: { removed: 0, held: 40000 } },
-      { key: "after", value: 863, vacuum: { removed: 40000, held: 0 } },
-      { key: "reused", value: 863 },
-      { key: "full", value: 173 },
-      { key: "control", value: 345 },
-    ]);
     expect(measured("postgresql", "bloat", "vacuum-held")).toContain(
       "0 removed, 50000 remain, 40000 are dead but not yet removable",
     );
-  });
-
-  it("InnoDB: history list length from both runs, table file unchanged", () => {
-    expect(observedBars("mysql").map((bar) => [bar.key, bar.value])).toEqual([
-      ["start", 24],
-      ["held", 10003],
-      ["after1", 1604],
-      ["after10", 1605],
-      ["otherHeld", 22],
-      ["otherAfter10", 23],
-    ]);
-    expect(updateTransactions("hot-row")).toBe(10000);
-    expect(updateTransactions("history")).toBe(4);
-    expect(innodbTableBytes()).toEqual({ start: 9437184, held: 9437184 });
   });
 });

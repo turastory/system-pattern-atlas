@@ -10,7 +10,6 @@ import {
   type ReadResult,
   type SimulationParams,
 } from "@/entities/pattern/catalog/mvcc/simulation";
-import { measured, VERIFIED } from "@/entities/pattern/catalog/mvcc/verifiedRuns";
 import {
   innodbConsistentRead,
   innodbPurgeable,
@@ -331,79 +330,4 @@ export const THUMB_PERIOD_MS = THUMB.run.events.length * THUMB.eventMs + THUMB.h
 export function thumbCursor(timeMs: number): number {
   const time = ((timeMs % THUMB_PERIOD_MS) + THUMB_PERIOD_MS) % THUMB_PERIOD_MS;
   return Math.min(THUMB.run.events.length, Math.floor(time / THUMB.eventMs));
-}
-
-/* ---------- Recorded runs ---------- */
-
-/** One recorded measurement on the observed strip, in the order the run took them. */
-export interface ObservedBar {
-  readonly key: string;
-  readonly value: number;
-  /** A VACUUM VERBOSE count recorded at this point. */
-  readonly vacuum?: { readonly removed: number; readonly held: number };
-}
-
-const num = (text: string, pattern: RegExp) => Number(pattern.exec(text)?.[1] ?? Number.NaN);
-
-function vacuumCounts(report: string) {
-  return {
-    removed: num(report, /tuples: (\d+) removed/),
-    held: num(report, /(\d+) are dead but not yet removable/),
-  };
-}
-
-/**
- * The recorded bars for a database:
- * - PostgreSQL (bloat): table pages at the start, after four full updates with a snapshot open,
- *   after COMMIT and VACUUM, after four more updates, after VACUUM FULL, and the control run.
- * - InnoDB (hot-row, then history): History list length before, while the snapshot was open,
- *   1 s and 10 s after COMMIT; the second run's values while open and 10 s after COMMIT.
- */
-export function observedBars(db: Database): ObservedBar[] {
-  if (db === "postgresql") {
-    const pages = (key: string) => Number(measured("postgresql", "bloat", key));
-    return [
-      { key: "start", value: pages("pages-start") },
-      {
-        key: "held",
-        value: pages("pages-updated"),
-        vacuum: vacuumCounts(measured("postgresql", "bloat", "vacuum-held")),
-      },
-      {
-        key: "after",
-        value: pages("pages-after-vacuum"),
-        vacuum: vacuumCounts(measured("postgresql", "bloat", "vacuum-after")),
-      },
-      { key: "reused", value: pages("pages-reused") },
-      { key: "full", value: pages("pages-vacuum-full") },
-      { key: "control", value: pages("control-pages") },
-    ];
-  }
-  const samples = (scenario: string) =>
-    measured("mysql", scenario, "hll-after").split(",").map(Number);
-  const hot = samples("hot-row");
-  const history = samples("history");
-  return [
-    { key: "start", value: Number(measured("mysql", "hot-row", "hll-start")) },
-    { key: "held", value: Number(measured("mysql", "hot-row", "hll-held")) },
-    { key: "after1", value: hot[1] ?? Number.NaN },
-    { key: "after10", value: hot.at(-1) ?? Number.NaN },
-    { key: "otherHeld", value: Number(measured("mysql", "history", "hll-held")) },
-    { key: "otherAfter10", value: history.at(-1) ?? Number.NaN },
-  ];
-}
-
-/** How many update transactions a recorded run made, from its statement. */
-export function updateTransactions(scenario: "hot-row" | "history"): number {
-  const key = scenario === "hot-row" ? "updates" : "update-all-x4";
-  const step = VERIFIED.runs
-    .find((run) => run.db === "mysql" && run.scenario === scenario)
-    ?.steps.find((item) => item.key === key);
-  return num(step?.statement ?? "", /\((\d+) transactions\)/);
-}
-
-/** The InnoDB table file size (bytes) at the start and while the snapshot was open. */
-export function innodbTableBytes(): { readonly start: number; readonly held: number } {
-  const size = (key: string) => num(measured("mysql", "history", key), /atlas\/t=(\d+)/);
-  return { start: size("sizes-start"), held: size("sizes-held") };
 }

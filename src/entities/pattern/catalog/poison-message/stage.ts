@@ -97,15 +97,6 @@ export function partitionCells(state: StageState, text?: (offset: number) => str
 }
 export const orderKey = (offset: number) => `o-${offset + 1}`;
 
-/** The newest `max` lines of the Connect log, a task failure split after its position. */
-export function logRows(state: StageState, max: number): string[] {
-  const rows = state.errorLog.flatMap((line) => {
-    const at = line.indexOf(": ");
-    return at < 0 ? [line] : [line.slice(0, at + 1), `  ${line.slice(at + 2)}`];
-  });
-  return rows.slice(-max);
-}
-
 /** The record the producer appends during the step running at `now`, as an unread cell. */
 export function arrivingCell(
   trace: Trace,

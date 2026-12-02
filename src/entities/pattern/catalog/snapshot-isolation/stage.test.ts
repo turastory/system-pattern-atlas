@@ -12,13 +12,10 @@ import {
   type Scenario,
 } from "@/entities/pattern/catalog/snapshot-isolation/simulation";
 import {
-  activeHops,
   endOf,
   liveOutcome,
   outcomeTone,
-  rowsTouched,
   storeAt,
-  visibleValue,
   waitSpans,
   type StoreView,
 } from "@/entities/pattern/catalog/snapshot-isolation/stage";
@@ -63,21 +60,6 @@ describe("snapshot isolation stage matches every recorded run", () => {
     }
   });
 
-  it("puts every reader on the version its recorded SELECT returned", () => {
-    let reads = 0;
-    for (const recorded of VERIFIED.runs)
-      recorded.steps.forEach((step, index) => {
-        if (step.action !== "read" || step.result !== "ok") return;
-        reads += 1;
-        const at = step.finishedAtStep ?? index + 1;
-        expect(
-          visibleValue(recorded, step.session, at, rowsTouched(recorded, step)),
-          `${label(recorded)} step ${index + 1}`,
-        ).toBe(step.value);
-      });
-    expect(reads).toBe(80);
-  });
-
   it("ends red exactly when the recorded run shows the anomaly, amber when it was rejected", () => {
     for (const recorded of VERIFIED.runs) {
       const tone = outcomeTone(endOf(recorded));
@@ -95,7 +77,6 @@ describe("snapshot isolation stage states", () => {
     expect(liveOutcome(pg, 6)).toEqual({ kind: "waiting", session: "T2" });
     expect(storeAt(pg, 6).rows[0]?.versions[1]).toMatchObject({ value: 11, mark: "locked" });
     expect(waitSpans(pg, 6, 0.5)).toEqual([{ session: "T2", from: 6, to: 6.5, open: true }]);
-    expect(activeHops(pg, 6).map((hop) => [hop.index, hop.waiting])).toEqual([[5, true]]);
     expect(liveOutcome(pg, 7)).toEqual({
       kind: "first-updater",
       session: "T2",

@@ -1,40 +1,14 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  CONSISTENCY_LEVELS,
-  READ_REPAIRS,
-  REPLICATION_DELAYS_MS,
-  run,
-  type Params,
-} from "@/entities/pattern/catalog/eventual-consistency/simulation";
+import { run } from "@/entities/pattern/catalog/eventual-consistency/simulation";
 import {
   anomaliesUntil,
   laneTones,
-  PLOT_MS,
   readKind,
   writerView,
 } from "@/entities/pattern/catalog/eventual-consistency/stage";
 
-const allParams = (): Params[] =>
-  CONSISTENCY_LEVELS.flatMap((writeConsistency) =>
-    CONSISTENCY_LEVELS.flatMap((readConsistency) =>
-      REPLICATION_DELAYS_MS.flatMap((replicationDelayMs) =>
-        READ_REPAIRS.map((readRepair) => ({
-          writeConsistency,
-          readConsistency,
-          replicationDelayMs,
-          readRepair,
-        })),
-      ),
-    ),
-  );
-
 describe("eventual consistency stage helpers", () => {
-  it("fits every control combination on the plot's time axis", () => {
-    const longest = Math.max(...allParams().map((params) => run(params).endsAt));
-    expect(longest).toBe(PLOT_MS);
-  });
-
   it("counts the default run's stale reads and the reads that went back", () => {
     const trace = run({
       writeConsistency: "ONE",

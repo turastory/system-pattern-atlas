@@ -108,11 +108,6 @@ export function playback(run: RecordedRun, gapMs = GAP_MS, leadMs = LEAD_MS): Pl
   };
 }
 
-/** Steps sent by `clock`, for the status chip. */
-export function stepsSent(run: RecordedRun, clock: number): number {
-  return run.steps.filter((_, index) => clock >= issueClock(run, index)).length;
-}
-
 /* ---------- Steps ---------- */
 
 /** The verb over or under a badge; a locking read shows its locking clause. */
@@ -231,16 +226,6 @@ export function waitSpans(run: RecordedRun, clock: number): WaitSpan[] {
     });
   });
   return spans;
-}
-
-/** The lock wait limit line in the lock-timeout scenario: who it bounds, and where it fires. */
-export function waitLimit(
-  run: RecordedRun,
-  limitMs: number,
-): { session: Session; at: number } | null {
-  if (run.scenario !== "lock-timeout") return null;
-  const step = contendedStep(run);
-  return { session: step.session as Session, at: step.issuedMs + limitMs };
 }
 
 /** Whether a session waits for a lock or ended with an error at `clock` (its chip turns amber). */
@@ -516,9 +501,4 @@ export function outcomeTone(outcome: LiveOutcome): Tone {
     default:
       return "block";
   }
-}
-
-/** Tone of a whole run, for the dots on the option buttons. */
-export function runTone(run: RecordedRun): Tone {
-  return outcomeTone(liveOutcome(run, durationMs(run)));
 }

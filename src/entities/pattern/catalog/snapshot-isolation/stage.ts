@@ -126,41 +126,6 @@ export function waitSpans(run: RecordedRun, cursor: number, progress = 0): WaitS
   return spans;
 }
 
-/** Steps that reach the table at `cursor`: the one just issued, a wait that just ended, every open wait. */
-export interface Hop {
-  readonly index: number;
-  readonly session: string;
-  /** Reads come back from the table; writes and commits go to it. */
-  readonly direction: "from-store" | "to-store";
-  readonly rows: readonly string[];
-  readonly waiting: boolean;
-  readonly failed: boolean;
-}
-
-export function activeHops(run: RecordedRun, cursor: number): Hop[] {
-  const hops: Hop[] = [];
-  run.steps.forEach((step, index) => {
-    if (step.action === "begin") return;
-    const view = shownView(run, index, cursor);
-    const issuedNow = index + 1 === cursor;
-    const releasedNow =
-      (view.kind === "done" || view.kind === "failed") &&
-      view.waited &&
-      view.finishedAtStep === cursor;
-    if (view.kind === "skipped" || view.kind === "pending") return;
-    if (!issuedNow && !releasedNow && view.kind !== "waiting") return;
-    hops.push({
-      index,
-      session: step.session,
-      direction: step.action === "read" ? "from-store" : "to-store",
-      rows: rowsTouched(run, step),
-      waiting: view.kind === "waiting",
-      failed: view.kind === "failed",
-    });
-  });
-  return hops;
-}
-
 /** Whether a session waits for a lock or was rolled back by the database at `cursor`. */
 export function sessionBlocked(run: RecordedRun, session: string, cursor: number): boolean {
   const state = sessionState(run, session, cursor);
@@ -377,25 +342,6 @@ export function storeAt(run: RecordedRun, cursor: number): StoreView {
     }
   }
   return { rows, readers, readView: view };
-}
-
-/** What `session`'s plain SELECT would return now, in the recorded value format. */
-export function visibleValue(
-  run: RecordedRun,
-  session: string,
-  cursor: number,
-  rows: readonly string[],
-): string {
-  const view = readViewOf(run.db as Database, run.isolation as Level);
-  const snapshot = view === "transaction" ? snapshotStep(run, session, cursor) : null;
-  const versions = chains(run, cursor);
-  const values = rows.map((row) => {
-    const chain = versions.get(row) ?? [];
-    return { row, value: chain[visibleIndex(chain, session, snapshot, cursor)]?.value };
-  });
-  return values.length === 1
-    ? String(values[0]?.value)
-    : values.map(({ row, value }) => `${row}=${value}`).join(",");
 }
 
 function lostUpdate(run: RecordedRun): boolean {

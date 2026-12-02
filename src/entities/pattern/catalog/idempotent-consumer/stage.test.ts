@@ -12,7 +12,6 @@ import {
   deliveriesOf,
   DELIVERY_SLOTS,
   restartLeft,
-  stepsFor,
 } from "@/entities/pattern/catalog/idempotent-consumer/stage";
 
 const allParams = () =>
@@ -36,11 +35,6 @@ describe("idempotent consumer stage helpers", () => {
       ...allParams().map((params) => deliveriesOf(runScenario(params)).length),
     );
     expect(longest).toBeLessThanOrEqual(DELIVERY_SLOTS);
-  });
-
-  it("numbers the steps of each mode", () => {
-    expect(stepsFor("dedup-table")).toEqual(["receive", "apply", "ack"]);
-    expect(stepsFor("dedup-after-commit")).toEqual(["receive", "apply", "record", "ack"]);
   });
 
   it("reads the thumbnail runs: m-2 applied again without a record, skipped with one", () => {

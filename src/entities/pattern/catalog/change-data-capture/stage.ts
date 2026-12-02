@@ -4,7 +4,6 @@ import {
   POSITION_STEP,
   RESTART_MS,
   type Frame,
-  type SimulationParams,
   type TopicRecord,
   type Trace,
 } from "@/entities/pattern/catalog/change-data-capture/simulation";
@@ -26,12 +25,6 @@ const CONSUME_TRAVEL_MS = 100;
 export const BINLOG_SLOTS = COMMITS.length;
 /** Topic cells: enough for every control combination (pinned in stage.test.ts). */
 export const TOPIC_SLOTS = 14;
-
-/**
- * Crash times the stage offers, null for none. Each leaves the consumer time to read the whole
- * topic before the run ends, so the outcome is never just lag (pinned in stage.test.ts).
- */
-export const CRASH_OPTIONS: readonly (number | null)[] = [null, 500, 2_500, 3_500, 4_000];
 
 export type Outcome = "consistent" | "replayed" | "mismatch";
 
@@ -203,25 +196,3 @@ export function topicCells(frame: Frame, timeline: Timeline): LogCell[] {
 
 /** Product ids shown as table rows, so the table and the replica line up row by row. */
 export const ROW_IDS: readonly number[] = [1, 2, 3, 4];
-
-/** The offset.flush.interval.ms slider (model values; Kafka Connect's default is 60000). */
-export const FLUSH_RANGE = { min: 500, max: 3_000, step: 500 } as const;
-
-/** Every control combination the stage offers, for the topic-size check. */
-export function allParams(): SimulationParams[] {
-  const flushIntervals: number[] = [];
-  for (let ms = FLUSH_RANGE.min; ms <= FLUSH_RANGE.max; ms += FLUSH_RANGE.step)
-    flushIntervals.push(ms);
-  return (["initial", "no_data"] as const).flatMap((snapshotMode) =>
-    flushIntervals.flatMap((offsetFlushIntervalMs) =>
-      [true, false].flatMap((tombstonesOnDelete) =>
-        CRASH_OPTIONS.map((crashAtMs) => ({
-          snapshotMode,
-          offsetFlushIntervalMs,
-          tombstonesOnDelete,
-          crashAtMs,
-        })),
-      ),
-    ),
-  );
-}

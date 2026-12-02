@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { curve, pathD, pointAt, quad } from "@/shared/sim/geometry";
+import { curve, pathD, pointAt } from "@/shared/sim/geometry";
 
 describe("stage geometry", () => {
   it("finds points along a polyline by length", () => {
@@ -23,13 +23,7 @@ describe("stage geometry", () => {
     expect(points[2]).toEqual([50, 37.5]);
   });
 
-  it("turns a quadratic control point into the cubic one curve takes", () => {
-    expect(quad([0, 0], [30, 30], [60, 0])).toEqual([
-      [0, 0],
-      [20, 20],
-      [40, 20],
-      [60, 0],
-    ]);
+  it("writes path data with one decimal", () => {
     expect(
       pathD([
         [0, 0],

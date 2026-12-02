@@ -9,7 +9,6 @@ import {
   type SimulationParams,
 } from "@/entities/pattern/catalog/poison-message/simulation";
 import {
-  logRows,
   motionAt,
   orderKey,
   partitionCells,
@@ -46,13 +45,5 @@ describe("poison message stage helpers", () => {
     expect(during(3, 0.7).taskState).toBe("RUNNING");
     expect(during(RESTART_AT_STEP, 0.2).restarting).toBe(true);
     expect(during(5, 0.5).flights).toEqual([]);
-  });
-
-  it("splits a task failure into two log rows", () => {
-    const { state } = stateAt(run({}), 4 * STEP_MS);
-    expect(logRows(state, 3)).toEqual([
-      "task 0 FAILED at orders-0@2:",
-      "  Tolerance exceeded in error handler",
-    ]);
   });
 });

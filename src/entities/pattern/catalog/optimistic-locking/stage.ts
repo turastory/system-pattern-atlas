@@ -1,18 +1,14 @@
 import {
   committedVersion,
   conflictOf,
-  DEFAULT_ISOLATION,
-  findRun,
   losingWrite,
   simulate,
   stepView,
   THUMBNAIL_PARAMS,
-  type Database,
   type RecordedRun,
   type RecordedStep,
   type StepView,
   type StrategyRun,
-  type VerifiedData,
 } from "@/entities/pattern/catalog/optimistic-locking/simulation";
 import type { Tone } from "@/shared/sim/palette";
 import type { TimeMark, TimeSpan } from "@/shared/sim/timeline";
@@ -109,125 +105,6 @@ export function rowAt(run: StrategyRun, writer: number, now: number): RowView {
     end: commit ? { kind: "commit", version: commit.version } : gaveUp ? { kind: "gave-up" } : null,
     tone: gaveUp ? "fail" : backingOff ? "block" : undefined,
   };
-}
-
-/* ---------- The retry loop: read, version-checked write, backoff ---------- */
-
-export type LoopStep = 1 | 2 | 3;
-
-export interface LoopView {
-  /** The newest read: who read which version. */
-  readonly read: { readonly writer: number; readonly version: number } | null;
-  /**
-   * The newest version-checked write: the version it expected (the one it read) and whether it
-   * changed the row. `gaveUp` when it was the writer's last allowed attempt.
-   */
-  readonly write: {
-    readonly writer: number;
-    readonly expected: number;
-    readonly ok: boolean;
-    readonly version: number;
-    readonly gaveUp: boolean;
-  } | null;
-  /** The newest backoff: after which failure, and how long (`retryDelayMs`). */
-  readonly backoff: {
-    readonly writer: number;
-    readonly failures: number;
-    readonly delayMs: number;
-  } | null;
-  /** The step of the newest of the three, for the ring. */
-  readonly current: LoopStep | null;
-}
-
-/**
- * The three steps of `updateDocument` as the newest event of each kind left them at `now`.
- * Events at one instant run as the model orders them: write, then backoff, then read.
- */
-export function loopAt(run: StrategyRun, now: number): LoopView {
-  const past = run.events.filter((event) => event.t <= now);
-  const reads = past.filter((event) => event.kind === "read");
-  const writes = past.filter((event) => event.kind === "commit" || event.kind === "conflict");
-  const backoffs = run.segments.filter(
-    (segment) => segment.phase === "backoff" && segment.start <= now,
-  );
-  const read = reads.at(-1);
-  const write = writes.at(-1);
-  const backoff = backoffs.at(-1);
-  const latest = [
-    write ? { t: write.t, order: 0, step: 2 as const } : null,
-    backoff ? { t: backoff.start, order: 1, step: 3 as const } : null,
-    read ? { t: read.t, order: 2, step: 1 as const } : null,
-  ]
-    .filter((item) => item !== null)
-    .toSorted((a, b) => a.t - b.t || a.order - b.order)
-    .at(-1);
-  const expected = write
-    ? (past.find(
-        (event) =>
-          event.kind === "read" && event.writer === write.writer && event.attempt === write.attempt,
-      )?.version ?? 0)
-    : 0;
-  return {
-    read: read ? { writer: read.writer, version: read.version } : null,
-    write: write
-      ? {
-          writer: write.writer,
-          expected,
-          ok: write.kind === "commit",
-          version: write.version,
-          gaveUp: past.some(
-            (event) =>
-              event.kind === "give-up" &&
-              event.writer === write.writer &&
-              event.attempt === write.attempt,
-          ),
-        }
-      : null,
-    backoff: backoff
-      ? {
-          writer: backoff.writer,
-          failures: backoff.attempt,
-          delayMs: backoff.end - backoff.start,
-        }
-      : null,
-    current: latest?.step ?? null,
-  };
-}
-
-/* ---------- Statements, as the TypeScript example and the recorded runs send them ---------- */
-
-/** The read of `updateDocument`, with the id the recorded runs use. */
-export const READ_SQL = "SELECT body, version FROM documents WHERE id = 1";
-
-/** The version-checked write of `updateDocument`, for a writer that read `version`. */
-export function writeSql(version: number): string {
-  return `UPDATE documents SET body = $2, version = version + 1 WHERE id = 1 AND version = ${version}`;
-}
-
-/** The strong ETag `etag.go` gives a version, e.g. "v3" with its quotes. */
-export function etag(version: number): string {
-  return `"v${version}"`;
-}
-
-/* ---------- Recorded runs ---------- */
-
-/**
- * The engines on which the losing version-checked write changed 0 rows without an error, at
- * each database's default isolation level, as "PostgreSQL 17.12".
- */
-export function zeroRowEngines(data: VerifiedData): string[] {
-  return (["postgresql", "mysql"] as const satisfies readonly Database[])
-    .filter((db) =>
-      (["committed-first", "in-flight"] as const).every(
-        (scenario) =>
-          conflictOf(findRun(data, { db, scenario, isolation: DEFAULT_ISOLATION[db] })).kind ===
-          "zero-rows",
-      ),
-    )
-    .map((db) => {
-      const version = data.versions[db]?.image.split(":")[1] ?? "";
-      return `${db === "postgresql" ? "PostgreSQL" : "MySQL"} ${version}`;
-    });
 }
 
 /* ---------- Stage status ---------- */

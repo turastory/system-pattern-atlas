@@ -5,11 +5,9 @@ import {
   type StepView,
 } from "@/entities/pattern/catalog/gap-lock/replay";
 import {
-  duplicateRooms,
   gapTickAt,
   indexLock,
   INITIAL_ROWS,
-  outcomeOf,
   type IndexLock,
 } from "@/entities/pattern/catalog/gap-lock/simulation";
 import type { Tone } from "@/shared/sim/palette";
@@ -285,12 +283,6 @@ export function liveOutcome(run: RecordedRun, cursor: number): LiveOutcome {
   }
   if (tick.cursor < run.steps.length) return { kind: "running" };
   return { kind: "free", inserts: run.steps.filter((step) => step.action === "insert").length };
-}
-
-/** The outcome kind the finished run ends with, from simulation.ts's reading of the run. */
-export function endKind(run: RecordedRun): LiveOutcome["kind"] {
-  if (duplicateRooms(run).length > 0) return "duplicate";
-  return outcomeOf(run);
 }
 
 /** Red for the deadlock and the duplicate, amber for a lock wait. */

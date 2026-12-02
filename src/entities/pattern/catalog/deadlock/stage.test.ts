@@ -1,6 +1,3 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
-
 import { describe, expect, it } from "vitest";
 
 import {
@@ -12,17 +9,13 @@ import {
 import {
   balancesAt,
   closingStep,
-  endKind,
-  errorLine,
   graphAt,
   liveOutcome,
   lockGraph,
   momentAt,
-  ORDER_CHECK,
   rowsChanged,
   stepArgument,
   viewsAt,
-  waitSpans,
 } from "@/entities/pattern/catalog/deadlock/stage";
 import { VERIFIED } from "@/entities/pattern/catalog/deadlock/verifiedRuns";
 
@@ -62,7 +55,6 @@ describe("deadlock stage", () => {
         outcomeOf(recorded)
       ];
       expect(outcome.kind, label).toBe(expected);
-      expect(endKind(recorded), label).toBe(expected);
       const final = recorded.final?.state ?? [];
       const balances = balancesAt(recorded, recorded.steps.length);
       expect([balances[1], balances[2]], label).toEqual([final[0]?.value, final[1]?.value]);
@@ -94,10 +86,6 @@ describe("deadlock stage", () => {
     expect(momentAt(innodb, 5, 0.2)).toEqual({ cursor: 5, cycle: false });
     const standing = viewsAt(innodb, { cursor: 6, cycle: true });
     expect(standing.slice(4, 6).map((view) => view.kind)).toEqual(["waiting", "waiting"]);
-    expect(waitSpans(innodb, { cursor: 6, cycle: true }, 0.3)).toEqual([
-      { session: "T1", from: 5, to: 6.3, open: true },
-      { session: "T2", from: 6, to: 6.3, open: true },
-    ]);
     expect(liveOutcome(innodb, { cursor: 6, cycle: true })).toEqual({ kind: "cycle" });
   });
 
@@ -134,17 +122,7 @@ describe("deadlock stage", () => {
     expect(balancesAt(off, off.steps.length).total).toBe(480);
   });
 
-  it("shows PostgreSQL's 25P02 refusal and the client lines", () => {
-    const pg = run({ db: "postgresql", scenario: "opposite-order" });
-    expect(
-      pg.steps.map((step) => errorLine(step)).filter((_, index) => [5, 7].includes(index)),
-    ).toEqual([
-      "ERROR 40P01: deadlock detected",
-      "ERROR 25P02: current transaction is aborted, commands ignored until end of transaction block",
-    ]);
-    expect(errorLine(run({ db: "mysql", scenario: "opposite-order" }).steps[5]!)).toBe(
-      "ERROR 1213 (40001): Deadlock found when trying to get lock",
-    );
+  it("names the rows each statement touches", () => {
     expect(run({ db: "mysql", scenario: "heavy-closer" }).steps.map(stepArgument)).toEqual([
       null,
       null,
@@ -158,19 +136,5 @@ describe("deadlock stage", () => {
       null,
       null,
     ]);
-  });
-
-  it("quotes the lock-order check from the snippet log", () => {
-    const log = readFileSync(
-      resolve(process.cwd(), "../research/verify/deadlock/verify-snippets.log"),
-      "utf8",
-    );
-    expect(log).toContain(
-      `check=typescript-retry-unordered transfers=${ORDER_CHECK.transfers} deadlock_retries=${ORDER_CHECK.retries["call-order"]} `,
-    );
-    expect(log).toContain(`check=typescript-transfer-ordered transfers=${ORDER_CHECK.transfers} `);
-    const claims = readFileSync(resolve(process.cwd(), "../research/claims/deadlock.tsv"), "utf8");
-    expect(claims).toContain("lock_deadlocks delta 0");
-    expect(VERIFIED.versions[ORDER_CHECK.engine]?.version).toBe("8.4.13");
   });
 });

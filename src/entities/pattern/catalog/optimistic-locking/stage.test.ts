@@ -12,16 +12,11 @@ import {
 import {
   axisEndMs,
   countsAt,
-  etag,
-  loopAt,
   progressAt,
-  READ_SQL,
   rowAt,
   runEndMs,
   THUMBNAIL_SCENARIO,
   thumbnailNow,
-  writeSql,
-  zeroRowEngines,
 } from "@/entities/pattern/catalog/optimistic-locking/stage";
 import { VERIFIED } from "@/entities/pattern/catalog/optimistic-locking/verifiedRuns";
 
@@ -59,13 +54,6 @@ describe("optimistic locking stage matches the model", () => {
 
   it("shows W2's lost check at 206 ms, its 7 ms backoff, then its read of version 2", () => {
     const run = simulate(DEFAULT_PARAMS).optimistic;
-    expect(loopAt(run, 206)).toMatchObject({
-      write: { writer: 1, expected: 1, ok: false, version: 2, gaveUp: false },
-      backoff: { writer: 1, failures: 1, delayMs: 7 },
-      current: 3,
-    });
-    expect(loopAt(run, 213)).toMatchObject({ read: { writer: 1, version: 2 }, current: 1 });
-    expect(loopAt(run, 413).write).toMatchObject({ writer: 1, expected: 2, ok: true, version: 3 });
     const w2 = rowAt(run, 1, 250);
     expect(w2.spans).toEqual([
       { from: 6, to: 206, tone: "block" },
@@ -92,17 +80,12 @@ describe("optimistic locking stage matches the model", () => {
 });
 
 describe("optimistic locking stage matches the recorded runs and the examples", () => {
-  it("sends the statements the recorded runs sent, with the example's placeholder for the body", () => {
-    for (const run of VERIFIED.runs) {
-      expect(run.steps.find((step) => step.action === "read")?.statement).toBe(READ_SQL);
-      expect(losingWrite(run).statement.replace("body = 'B'", "body = $2")).toBe(writeSql(1));
-    }
+  it("checks the version in the example's UPDATE", () => {
     const ts = readFileSync(resolve(SNIPPETS, "optimisticLocking.ts"), "utf8");
     expect(ts).toContain("version = version + 1 WHERE id = $1 AND version = $3");
   });
 
   it("names the engines where the losing write changed 0 rows without an error", () => {
-    expect(zeroRowEngines(VERIFIED)).toEqual(["PostgreSQL 17.12", "MySQL 8.4.13"]);
     expect(
       losingWrite(
         findRun(VERIFIED, { db: "postgresql", scenario: "in-flight", isolation: "READ COMMITTED" }),
@@ -115,7 +98,6 @@ describe("optimistic locking stage matches the recorded runs and the examples", 
     expect(go).toContain('fmt.Sprintf(`"v%d"`, version)');
     expect(go).toContain("http.StatusPreconditionFailed");
     expect(go).toContain("http.StatusPreconditionRequired");
-    expect(etag(3)).toBe('"v3"');
   });
 });
 

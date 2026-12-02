@@ -1,5 +1,4 @@
 import {
-  HORIZON_MS,
   STEP_MS,
   type Outcome,
   type StageState,
@@ -21,9 +20,6 @@ export const OUTCOME_TONE: Record<Outcome, Tone> = {
   reordered: "block",
   parked: "block",
 };
-
-/** Number of ReceiveMessage calls the run can make: one per step up to the horizon. */
-export const RECEIVE_SLOTS = HORIZON_MS / STEP_MS;
 
 /** Something moving on a wire: a step runs during the STEP_MS before its event. */
 export interface Flight {
@@ -82,35 +78,6 @@ export function queueCells(state: StageState): LogCell[] {
 
 /** Whether the head of the message group is a message that has failed. */
 export const groupBlocked = (state: StageState) => (state.source[0]?.receiveCount ?? 0) > 0;
-
-/**
- * One ReceiveMessage call: what it returned and whether it also moved a message to the DLQ. An
- * empty receive is `blocked` when the queue still holds messages (the group waits behind one in
- * flight) and `empty` when the queue has none.
- */
-export interface ReceiveResult {
-  readonly at: number;
-  readonly kind: "processed" | "failed" | "blocked" | "empty";
-  readonly body?: string;
-  readonly moved: boolean;
-}
-
-export function receivesOf(trace: Trace): ReceiveResult[] {
-  const results: ReceiveResult[] = [];
-  let movedAt = -1;
-  for (const event of trace.events) {
-    if (event.kind === "moved") movedAt = event.at;
-    if (event.kind === "processed" || event.kind === "failed" || event.kind === "empty") {
-      results.push({
-        at: event.at,
-        kind: event.kind === "empty" && event.state.source.length > 0 ? "blocked" : event.kind,
-        ...(event.body === undefined ? {} : { body: event.body }),
-        moved: movedAt === event.at,
-      });
-    }
-  }
-  return results;
-}
 
 /** Processed messages as cells; a redriven message that came back last is amber. */
 export function processedCells(state: StageState, redriven: ReadonlySet<string>): LogCell[] {

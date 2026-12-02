@@ -18,8 +18,6 @@ import type { Tone } from "@/shared/sim/palette";
 
 /** How long a read, an acknowledgement or a read repair stays lit. */
 export const READ_FLASH_MS = 260;
-/** The plot's time axis: long enough for every control combination (pinned in stage.test.ts). */
-export const PLOT_MS = 5_000;
 /** v0, v1, v2. */
 export const VERSIONS = 3;
 

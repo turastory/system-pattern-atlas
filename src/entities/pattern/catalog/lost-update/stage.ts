@@ -121,42 +121,6 @@ export function waitSpans(run: RecordedRun, cursor: number, progress = 0): WaitS
   return spans;
 }
 
-/**
- * Steps that touch the table at `cursor`: the one just issued, a wait that just ended, and
- * every wait still open. `begin` touches nothing.
- */
-export interface Hop {
-  readonly index: number;
-  readonly session: Session;
-  /** Reads come back from the table; writes and commits go to it. */
-  readonly direction: "from-store" | "to-store";
-  readonly waiting: boolean;
-  readonly failed: boolean;
-}
-
-export function activeHops(run: RecordedRun, cursor: number): Hop[] {
-  const hops: Hop[] = [];
-  run.steps.forEach((step, index) => {
-    if (step.action === "begin") return;
-    const view = shownView(run, index, cursor);
-    const issuedNow = index + 1 === cursor;
-    const releasedNow =
-      (view.kind === "done" || view.kind === "failed") &&
-      view.waited &&
-      view.finishedAtStep === cursor;
-    if (view.kind === "skipped" || view.kind === "pending") return;
-    if (!issuedNow && !releasedNow && view.kind !== "waiting") return;
-    hops.push({
-      index,
-      session: step.session as Session,
-      direction: step.action === "read" ? "from-store" : "to-store",
-      waiting: view.kind === "waiting",
-      failed: view.kind === "failed",
-    });
-  });
-  return hops;
-}
-
 /** Whether a session waits for a lock or was rolled back at `cursor` (its lane chip turns amber). */
 export function sessionBlocked(run: RecordedRun, session: Session, cursor: number): boolean {
   const state = tickAt(run, cursor).sessions[session].state;

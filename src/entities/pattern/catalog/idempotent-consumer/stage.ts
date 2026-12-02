@@ -1,5 +1,4 @@
 import {
-  crashPointsFor,
   MESSAGES,
   STEP_MS,
   type Mode,
@@ -22,11 +21,6 @@ export const DELIVERY_SLOTS = 4;
 
 /** The wires: broker to consumer, consumer to DB (two transactions), and the ack back. */
 export type Hop = "receive" | "apply" | "record" | "ack";
-
-/** The steps of a mode in order; their position plus one is the number on the stage. */
-export function stepsFor(mode: Mode): readonly StepId[] {
-  return ["receive", ...crashPointsFor(mode).filter((point) => point !== "none")] as StepId[];
-}
 
 export const usesRecord = (mode: Mode) => mode === "dedup-table" || mode === "dedup-after-commit";
 

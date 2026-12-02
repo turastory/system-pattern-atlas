@@ -12,23 +12,12 @@ import {
   groupBlocked,
   nextWait,
   queueCells,
-  RECEIVE_SLOTS,
-  receivesOf,
   redrivenBodies,
 } from "@/entities/pattern/catalog/dead-letter-queue/stage";
 
 const run = (change: Partial<SimulationParams>) => runScenario({ ...DEFAULT_PARAMS, ...change });
 
 describe("dead-letter queue stage helpers", () => {
-  it("labels each receive, telling a blocked group from an empty queue", () => {
-    const receives = receivesOf(run({}));
-    expect(receives.length).toBeLessThanOrEqual(RECEIVE_SLOTS);
-    expect(receives.map((result) => result.kind[0]).join("")).toBe("ppfbbfbbfbbppp" + "eee" + "p");
-    expect(receives.filter((result) => result.moved).map((result) => result.at)).toEqual([
-      12 * STEP_MS,
-    ]);
-  });
-
   it("colours the failed head red and the messages behind it amber", () => {
     const { state } = stateAt(run({ redrivePolicy: false }), 4 * STEP_MS);
     expect(groupBlocked(state)).toBe(true);

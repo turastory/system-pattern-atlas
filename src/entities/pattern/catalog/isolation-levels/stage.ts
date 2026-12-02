@@ -7,10 +7,7 @@ import {
   type RecordedStep,
   type StepView,
 } from "@/entities/pattern/catalog/isolation-levels/replay";
-import type {
-  Anomaly,
-  IsolationLevel,
-} from "@/entities/pattern/catalog/isolation-levels/simulation";
+import type { Anomaly } from "@/entities/pattern/catalog/isolation-levels/simulation";
 import type { Tone } from "@/shared/sim/palette";
 
 /** Helpers shared by the detail simulation and the card thumbnail. */
@@ -65,15 +62,6 @@ export function stepVerb(step: RecordedStep): string {
     default:
       return "COMMIT";
   }
-}
-
-/** The recorded SQL as sent; MySQL's two-statement begin shows its isolation part only. */
-export function shortStatement(step: RecordedStep): string {
-  if (step.action !== "begin") return step.statement;
-  const level = /ISOLATION LEVEL ([A-Z ]+?)(;|$)/.exec(step.statement)?.[1] ?? "";
-  return step.statement.startsWith("BEGIN")
-    ? `BEGIN ISOLATION LEVEL ${level}`
-    : `SET TRANSACTION ISOLATION LEVEL ${level}`;
 }
 
 /**
@@ -249,79 +237,4 @@ export interface Cell {
 export function cellOf(run: RecordedRun): Cell {
   const error = firstError(run);
   return { outcome: outcomeOf(run), code: error ? error.errorCode || error.sqlstate : null };
-}
-
-/**
- * The read history or end state that shows whether the anomaly happened:
- * - reads: what the reading transaction got, in order (dirty read, non-repeatable read,
- *   phantoms, read skew)
- * - state: the row after both transactions ended and how many committed (the write anomalies)
- */
-export type Evidence =
-  | {
-      readonly kind: "reads";
-      readonly session: Session;
-      readonly rows: boolean;
-      readonly reads: readonly { readonly key: string | null; readonly value: string }[];
-    }
-  | { readonly kind: "state"; readonly state: string; readonly commits: number };
-
-const READ_EVIDENCE: ReadonlySet<Anomaly> = new Set<Anomaly>([
-  "dirty-read",
-  "non-repeatable-read",
-  "phantom",
-  "phantom-locking-read",
-  "read-skew",
-]);
-
-export function evidenceOf(run: RecordedRun): Evidence {
-  if (READ_EVIDENCE.has(run.scenario as Anomaly)) {
-    const reads = run.steps.filter((step) => step.action === "read" && step.result !== "skipped");
-    const session = (reads[0]?.session ?? "T1") as Session;
-    return {
-      kind: "reads",
-      session,
-      rows: ROW_READS.has(run.scenario as Anomaly),
-      reads: reads.map((step) => ({
-        key: /WHERE id = '(\w+)'/.exec(step.statement)?.[1] ?? null,
-        value: step.value,
-      })),
-    };
-  }
-  const commits = run.steps.filter(
-    (step) => step.action === "commit" && step.result.startsWith("ok"),
-  ).length;
-  return {
-    kind: "state",
-    state: run.final.state.replaceAll("=", " = ").replaceAll(",", ", "),
-    commits,
-  };
-}
-
-/* ---------- The ANSI table ---------- */
-
-/**
- * Where ANSI SQL-92 lets a phenomenon happen (P1 to P3, broad reading). The standard sets these
- * as minimums: an engine may prevent more. P0, A5A, P4 and A5B are not in its table.
- */
-const ANSI_P: Partial<Record<Anomaly, number>> = {
-  "dirty-read": 1,
-  "non-repeatable-read": 2,
-  phantom: 3,
-  "phantom-locking-read": 3,
-};
-
-const LEVEL_RANK: Record<IsolationLevel, number> = {
-  "READ UNCOMMITTED": 1,
-  "READ COMMITTED": 2,
-  "REPEATABLE READ": 3,
-  SERIALIZABLE: 4,
-};
-
-/** Whether the ANSI table allows `anomaly` at `level`; null when the table doesn't list it. */
-export function ansiAllows(anomaly: Anomaly, level: IsolationLevel): boolean | null {
-  const p = ANSI_P[anomaly];
-  if (p === undefined) return null;
-  // P1 is allowed only at READ UNCOMMITTED, P2 up to READ COMMITTED, P3 up to REPEATABLE READ.
-  return LEVEL_RANK[level] <= p;
 }
