@@ -25,6 +25,10 @@ export const changeDataCapturePattern: Pattern = {
     import("@/entities/pattern/catalog/change-data-capture/ChangeDataCaptureDemo").then(
       (m) => m.ChangeDataCaptureDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/change-data-capture/ChangeDataCaptureStory").then(
+      (m) => m.ChangeDataCaptureStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/change-data-capture/ChangeDataCaptureThumbnail").then(
       (m) => m.ChangeDataCaptureThumbnail,

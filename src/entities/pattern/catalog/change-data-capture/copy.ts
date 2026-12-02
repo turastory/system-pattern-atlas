@@ -66,6 +66,8 @@ export const COPY = {
     crashNone: "없음",
     crashDetail: (seconds: string) => `${seconds}s 중단, 0.8s 뒤 재시작`,
     noCrash: "중단 없음",
+    /** Short names for the story scenes. */
+    scene: { connector: "커넥터", table: "테이블", recorded: "기록" },
   },
   en: {
     title: "Change data capture simulation",
@@ -127,6 +129,7 @@ export const COPY = {
     crashNone: "None",
     crashDetail: (seconds: string) => `Down at ${seconds}s, restarts 0.8s later`,
     noCrash: "No crash",
+    scene: { connector: "Debezium", table: "Table", recorded: "Recorded" },
   },
 } as const satisfies Record<Locale, unknown>;
 

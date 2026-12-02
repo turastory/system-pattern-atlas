@@ -13,10 +13,7 @@ export const guide: PatternGuide = {
     "DB의 로그 설정이나 권한을 바꿀 수 없습니다. Debezium MySQL 커넥터는 binlog_format=ROW, binlog_row_image=FULL과 클러스터에서 고유한 server-id가 필요합니다. PostgreSQL 커넥터는 wal_level=logical과 복제 슬롯이 필요하고, Amazon RDS에서는 파라미터 그룹을 바꾼 뒤 인스턴스를 재시작해야 할 수 있습니다.",
   ],
   tradeoffs: [
-    "전달은 최소 한 번입니다. Debezium은 정상 운영에서는 변경을 정확히 한 번 전달하지만, 장애에서 복구하는 동안 일부를 반복합니다. Kafka Connect 프로세스가 죽으면 커넥터는 마지막으로 기록된 오프셋부터 다시 읽습니다. 오프셋은 Kafka Connect 워커 설정 offset.flush.interval.ms(기본 60000ms)마다 기록됩니다. 이벤트의 binlog 파일, 위치, GTID로 중복을 가립니다. 이 시뮬레이션에서 3초에 위치 1100을 기록하고 3.5초에 죽으면, 재시작 뒤 위치 1200의 삭제와 tombstone이 한 번 더 나갑니다.",
     "순서는 행 단위로만 지켜집니다. Debezium은 기본으로 기본 키를 메시지 키로 쓰고, Kafka는 같은 키의 이벤트를 같은 파티션에 넣어 쓴 순서대로 읽게 합니다. 테이블마다 토픽이 따로라서 다른 테이블의 변경 사이 순서는 컨슈머가 맞춰야 합니다. 예제의 복제본은 행마다 마지막으로 반영한 binlog 위치를 기억해 그보다 앞선 이벤트를 건너뜁니다. binlog 파일과 위치는 MySQL 서버마다 따로 매겨지므로, 장애 조치로 읽는 서버가 바뀌면 토폴로지 전체에서 고유한 GTID를 기준으로 삼아야 합니다.",
-    "기존 행은 스냅샷으로 먼저 읽습니다. binlog에는 전체 이력이 없기 때문입니다. snapshot.mode=initial이면 Debezium MySQL 커넥터는 전역 읽기 잠금 아래 현재 binlog 위치를 읽고, REPEATABLE READ 트랜잭션으로 행을 읽어 op가 r인 이벤트로 보낸 뒤, 그 위치부터 스트리밍합니다. 오래 멈춘 사이 binlog가 지워지면 저장된 위치에서 이어 읽을 수 없고, snapshot.mode=when_needed면 새 스냅샷을 찍습니다. 이 시뮬레이션에서 no_data로 시작하면 한 번도 바뀌지 않은 행 2가 복제본에 없습니다.",
-    "삭제는 delete 이벤트와 tombstone 두 레코드로 옵니다. delete 이벤트의 before에는 지운 행이 담기고, 이어지는 tombstone은 같은 키에 값이 null입니다(tombstones.on.delete, 기본 true). Kafka 로그 컴팩션은 tombstone을 보고 그 키의 이전 메시지를 지우고, 일정 시간 뒤 tombstone도 지웁니다. PostgreSQL은 테이블의 REPLICA IDENTITY가 DEFAULT면 before에 기본 키 컬럼만 담기므로, 지운 행 전체가 필요하면 FULL로 바꿉니다.",
     "스키마 변경은 DB마다 다르게 다룹니다. MySQL binlog에는 DDL도 남아서, 커넥터가 DDL을 파싱해 binlog 위치와 함께 스키마 이력 토픽(schema.history.internal.kafka.topic)에 기록하고, 재시작할 때 이를 다시 읽어 그 위치의 테이블 구조를 복원합니다. PostgreSQL 논리 디코딩은 DDL을 지원하지 않아 커넥터가 DDL 변경 이벤트를 보낼 수 없습니다.",
   ],
   cases: [
