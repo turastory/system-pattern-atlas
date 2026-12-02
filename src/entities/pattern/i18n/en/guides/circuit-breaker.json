@@ -1,14 +1,14 @@
 {
   "origin": "Named after the electrical circuit breaker: it cuts off calls that keep failing to protect the caller. Michael Nygard popularized it in Release It! to prevent cascading failures, and Martin Fowler's 2014 article spread it further.",
   "whenToUse": [
-    "You call a dependency across the network. When a remote service, database or third-party API fails, calls turn into slow responses or waits until a timeout.",
-    "The caller has limited resources. When slow failures pile up in its threads and connection pools, the caller stalls too.",
-    "You can answer with a fallback. A cached value, a default or a reduced feature stands in for the real response."
+    "When you call a dependency across the network. When a remote service, database or third-party API fails, calls turn into slow responses or waits until a timeout.",
+    "When the caller has limited resources. When slow failures pile up in its threads and connection pools, the caller stalls too.",
+    "When you can answer with a fallback. A cached value, a default or a reduced feature stands in for the real response."
   ],
   "whenNotToUse": [
-    "The resource is local. For resources private to the application, such as an in-memory data structure, the breaker only adds overhead.",
-    "You want to handle business exceptions. A breaker is no substitute for exception handling in business logic. Invalid input or a missing permission isn't a failure; don't count it.",
-    "Calls are rare. The minimum number of calls is hardly ever reached, so the breaker can't decide. Timeouts and retry limits do the work instead."
+    "When the resource is local. For resources private to the application, such as an in-memory data structure, the breaker only adds overhead.",
+    "When you want to handle business exceptions. A breaker is no substitute for exception handling in business logic. Invalid input or a missing permission isn't a failure; don't count it.",
+    "When calls are rare. The minimum number of calls is hardly ever reached, so the breaker can't decide. Timeouts and retry limits do the work instead."
   ],
   "cases": [
     {
