@@ -57,6 +57,14 @@ export const COPY = {
       "delivery-semantics": "전달 보장 수준",
       "duplicate-processing": "중복 처리",
     },
+    story: {
+      failed: "o-3 변환 실패, 태스크 FAILED",
+      restart: "운영자가 태스크 재시작",
+      wrote: (count: number) => `싱크에 ${count}건 씀`,
+      waiting: "FAILED, 뒤 레코드 대기",
+      stuck: (lag: number) => `태스크 FAILED, 지연 ${lag}`,
+      dlq: (count: number) => `orders-dlq ${count}건`,
+    },
   },
   en: {
     title: "Poison message simulation",
@@ -107,6 +115,14 @@ export const COPY = {
       "dead-letter-queue": "Dead letter queue",
       "delivery-semantics": "Delivery semantics",
       "duplicate-processing": "Duplicate processing",
+    },
+    story: {
+      failed: "o-3 fails conversion, task FAILED",
+      restart: "operator restarts the task",
+      wrote: (count: number) => `${count} written to the sink`,
+      waiting: "FAILED, records behind wait",
+      stuck: (lag: number) => `Task FAILED, lag ${lag}`,
+      dlq: (count: number) => `orders-dlq ${count}`,
     },
   },
 } as const satisfies Record<Locale, unknown>;

@@ -16,9 +16,7 @@ export const guide: PatternGuide = {
   ],
   tradeoffs: [
     "시도 횟수를 어디서 셀지 정합니다. SQS는 redrive policy의 maxReceiveCount, RabbitMQ 쿼럼 큐는 delivery-limit(4.0부터 기본 20, -1이면 해제)으로 브로커가 셉니다. 쿼럼 큐는 한도를 넘긴 메시지를 dead-letter exchange가 있으면 옮기고 없으면 버립니다. 4.3부터는 AMQP 0.9.1의 basic.reject와 연결 끊김만 세고 basic.nack의 requeue는 세지 않으므로, 한도로 끊으려면 basic.reject로 돌려보냅니다. Kafka는 파티션마다 위치만 기억하므로 Spring Kafka의 FixedBackOff나 Kafka Connect의 errors.tolerance처럼 컨슈머 쪽 설정이 정합니다.",
-    "건너뛸 때는 흔적을 남깁니다. Kafka Connect에서는 errors.log.enable과 errors.deadletterqueue.topic.name을 함께 켭니다. Kafka Connect 4.1.1에서 errors.deadletterqueue.context.headers.enable=true로 두자 DLQ 레코드에 원래 토픽, 파티션, 오프셋, 실패 단계(VALUE_CONVERTER), 예외 클래스가 __connect.errors.* 헤더로 붙었습니다. 싱크 커넥터의 오류 로그에는 errors.log.include.messages=true여도 레코드의 토픽, 파티션, 오프셋, 타임스탬프만 들어가고 키와 값은 들어가지 않습니다. 옮긴 메시지를 다루는 방법은 데드 레터 큐 항목에 있습니다.",
     "재시도로 풀리지 않는 예외는 첫 실패에 뺍니다. Spring Kafka는 역직렬화와 변환 예외를 기본으로 재시도하지 않습니다. 역직렬화 실패는 poll()이 돌아오기 전에 나서 Spring이 다룰 수 없습니다. ErrorHandlingDeserializer로 감싸면 실패한 레코드가 예외 헤더와 함께 리스너까지 오고, 오류 핸들러가 그 레코드를 DLT로 보낼 수 있습니다.",
-    "errors.tolerance=none이어도 DLQ에는 사본을 씁니다. Kafka Connect 4.1.1에서 DLQ 토픽을 지정한 채 errors.tolerance=none으로 두자, 깨진 레코드를 DLQ에 쓴 다음 태스크가 FAILED가 됐습니다. 태스크를 재시작하자 같은 레코드의 사본이 하나 더 쌓였습니다. 4.1.1 소스의 RetryWithToleranceOperator는 실패한 레코드를 로그와 DLQ 리포터에 보낸 뒤 errors.tolerance를 판정합니다. DLQ 건수만 보고 독 메시지 수를 세면 재시작 횟수만큼 부풀려집니다.",
     "배치 하나가 실패하면 앞의 정상 레코드도 묶입니다. Kafka Connect는 poll로 받은 배치를 모두 변환한 뒤 커넥터에 넘깁니다. Kafka Connect 4.1.1에서 여섯 레코드가 한 배치로 왔을 때 세 번째 레코드의 실패로 앞의 두 레코드도 쓰이지 않았습니다. AWS Lambda의 BisectBatchOnFunctionError는 실패한 배치를 둘로 나눠 다시 시도해 나쁜 레코드를 가려냅니다.",
   ],
   cases: [

@@ -24,6 +24,10 @@ export const poisonMessagePattern: Pattern = {
     import("@/entities/pattern/catalog/poison-message/PoisonMessageDemo").then(
       (m) => m.PoisonMessageDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/poison-message/PoisonMessageStory").then(
+      (m) => m.PoisonMessageStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/poison-message/PoisonMessageThumbnail").then(
       (m) => m.PoisonMessageThumbnail,
