@@ -1,15 +1,15 @@
 {
   "origin": "It is one of the three phenomena the ANSI SQL standard uses to define isolation levels. Berenson et al. formalized it as P3 Phantom in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 reads a set of data items satisfying a search condition, T2 creates data items that satisfy it and commits, and T1 repeats its read and gets a different set. The standard allows it up to REPEATABLE READ and forbids it only at SERIALIZABLE. The same paper showed that Snapshot Isolation has no such phantoms (A3), because a reread still sees the old set, but that it does not preclude the broad phantom P3, where transactions read by a condition and each insert a new row.",
   "whenToUse": [
-    "One transaction runs the same search condition more than once. A report that queries a total and a list separately, or a batch that reads a range in pages, fits. A row committed between the queries can make the total and the list disagree.",
-    "You read a range and then update by the same condition. A batch that sums a day's orders and marks them settled with the same WHERE is typical. In MySQL InnoDB REPEATABLE READ the UPDATE also catches orders the first SELECT never saw.",
-    "You check that no row matches and then insert one. Overlapping booking checks and duplicate sign-up checks fit. There is no row to lock, which leads to write skew.",
-    "You're about to switch InnoDB to READ COMMITTED. That level mostly disables gap locking, so inserts that FOR UPDATE kept out of the range at REPEATABLE READ get in."
+    "When one transaction runs the same search condition more than once. A report that queries a total and a list separately, or a batch that reads a range in pages, fits. A row committed between the queries can make the total and the list disagree.",
+    "When you read a range and then update by the same condition. A batch that sums a day's orders and marks them settled with the same WHERE is typical. In MySQL InnoDB REPEATABLE READ the UPDATE also catches orders the first SELECT never saw.",
+    "When you check that no row matches and then insert one. Overlapping booking checks and duplicate sign-up checks fit. There is no row to lock, which leads to write skew.",
+    "When you're about to switch InnoDB to READ COMMITTED. That level mostly disables gap locking, so inserts that FOR UPDATE kept out of the range at REPEATABLE READ get in."
   ],
   "whenNotToUse": [
-    "A changed value in the same row is a non-repeatable read. A phantom is a change in the set of rows satisfying the condition; a non-repeatable read is a row already read that was modified or deleted.",
-    "You query only once. A PostgreSQL READ COMMITTED SELECT sees only data committed before the query began, and InnoDB READ COMMITTED takes a fresh snapshot for each read. The set doesn't change within one statement.",
-    "Seeing the latest rows is the point. Polling a queue or a progress view should show new rows."
+    "When a value changes in the same row. That is a non-repeatable read. A phantom is a change in the set of rows satisfying the condition; a non-repeatable read is a row already read that was modified or deleted.",
+    "When you query only once. A PostgreSQL READ COMMITTED SELECT sees only data committed before the query began, and InnoDB READ COMMITTED takes a fresh snapshot for each read. The set doesn't change within one statement.",
+    "When seeing the latest rows is the point. Polling a queue or a progress view should show new rows."
   ],
   "cases": [
     {
