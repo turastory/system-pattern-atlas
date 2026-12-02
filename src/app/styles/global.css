@@ -26,6 +26,9 @@
   --color-marker-ink: #1d1f23;
   /* Highlighter stroke under key terms in running text: the marker, toned down. */
   --color-highlight: rgb(255 228 92 / 0.42);
+  /* The same stroke on a chapter's closing label: red for a limit, blue for a cost. */
+  --color-highlight-limit: rgb(239 68 68 / 0.24);
+  --color-highlight-cost: rgb(59 130 246 / 0.22);
   --color-positive: #047857;
   --color-negative: #be123c;
   --color-scrim: rgb(0 0 0 / 0.45);
@@ -137,6 +140,8 @@
     --color-canvas-raised: #f5f6f7;
     --color-stage: #ecedea;
     --color-highlight: rgb(255 228 92 / 0.22);
+    --color-highlight-limit: rgb(248 113 113 / 0.26);
+    --color-highlight-cost: rgb(96 165 250 / 0.26);
     --shadow-overlay: 0 8px 24px -8px rgb(0 0 0 / 0.6);
   }
   html {
@@ -174,6 +179,12 @@
     padding: 0 0.1em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
+  }
+  .highlight-limit {
+    --color-highlight: var(--color-highlight-limit);
+  }
+  .highlight-cost {
+    --color-highlight: var(--color-highlight-cost);
   }
 }
 

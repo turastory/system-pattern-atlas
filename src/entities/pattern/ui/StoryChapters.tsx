@@ -240,7 +240,9 @@ export function StoryChapters({
               ))}
               {chapter.note ? (
                 <p>
-                  <span className="mr-2 font-bold">{text.note[chapter.note.kind]}</span>
+                  <span className={`highlight highlight-${chapter.note.kind} mr-2 font-bold`}>
+                    {text.note[chapter.note.kind]}
+                  </span>
                   <Marked text={chapter.note.text} keywords={keywords ?? []} />
                 </p>
               ) : null}
