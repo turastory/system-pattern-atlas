@@ -156,8 +156,7 @@ export const STORY: Record<
       },
       {
         term: "Connection pool exhaustion",
-        gloss:
-          "Calls hold every place in the pool and don't let go, so new calls can't get one.",
+        gloss: "Calls hold every place in the pool and don't let go, so new calls can't get one.",
         slug: "connection-pool-exhaustion",
       },
       {
@@ -172,7 +171,8 @@ export const STORY: Record<
       },
       {
         term: "Timeout",
-        gloss: "An upper limit on how long to wait for an answer. Once it passes, the call gives its permit back.",
+        gloss:
+          "An upper limit on how long to wait for an answer. Once it passes, the call gives its permit back.",
         slug: "timeout",
       },
     ],
