@@ -23,6 +23,8 @@ export const gapLockPattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/gap-lock/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/gap-lock/GapLockDemo").then((m) => m.GapLockDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/gap-lock/GapLockStory").then((m) => m.GapLockStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/gap-lock/GapLockThumbnail").then((m) => m.GapLockThumbnail),
   sources: [

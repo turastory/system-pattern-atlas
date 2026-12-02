@@ -17,10 +17,7 @@ export const guide: PatternGuide = {
     "일반 SELECT는 SERIALIZABLE이 아니면 잠그지 않습니다. READ COMMITTED와 REPEATABLE READ의 SELECT는 일관 읽기(consistent read)라 잠금을 걸지 않습니다. 갭 잠금은 FOR UPDATE, FOR SHARE, UPDATE, DELETE, INSERT 검사에서 생깁니다. SERIALIZABLE은 autocommit이 꺼져 있으면 일반 SELECT를 FOR SHARE로 바꿉니다.",
   ],
   tradeoffs: [
-    "갭 잠금끼리는 충돌하지 않아 교착이 생깁니다. 문서상 공유와 배타 갭 잠금은 차이가 없고 서로 막지 않습니다. 실행 결과 두 트랜잭션의 room = 25 FOR UPDATE가 같은 갭에 X,GAP을 함께 잡았습니다. 이어서 T1의 INSERT가 T2의 갭을 기다리는 동안 T2가 INSERT하자 T2가 ERROR 1213 (40001)로 되돌려졌습니다.",
     "다른 값을 넣는 INSERT끼리는 같은 갭이어도 기다리지 않습니다. INSERT는 넣기 전에 삽입 의도 잠금을 거는데, 이 잠금끼리는 위치가 다르면 충돌하지 않습니다. 실행 결과 room 22와 27 INSERT가 서로 기다리지 않았습니다. 삽입 의도 잠금을 막은 것은 다른 트랜잭션의 갭 잠금(X,GAP)과 next-key 잠금(X)이었습니다.",
-    "맞는 인덱스가 없으면 표 전체를 잠급니다. 문서상 표 전체를 훑으면 모든 행이 잠겨 다른 사용자의 INSERT가 모두 막힙니다. 실행 결과 인덱스 없는 guest = 'b' 잠금은 PRIMARY의 모든 레코드와 supremum에 X를 걸었고 모든 INSERT가 기다렸습니다. READ COMMITTED에서는 WHERE 평가 뒤 맞지 않는 행의 잠금이 풀려 id 2의 X,REC_NOT_GAP만 남았습니다.",
-    "READ COMMITTED는 갭 잠금을 끄는 대신 팬텀과 중복을 허용합니다. 실행 결과 InnoDB READ COMMITTED에서 확인 후 INSERT는 room 25를 두 번 넣었고, PostgreSQL도 같았습니다. 중복을 막아야 하면 고유 키에 맡깁니다. 고유 키로 넣으면 실행 결과 두 번째 INSERT가 S,REC_NOT_GAP 잠금으로 기다린 뒤 1062로 실패했고 교착은 없었습니다.",
     "잠긴 범위는 data_locks로 확인합니다. 실행 결과 LOCK_MODE X는 next-key, X,GAP은 갭만, X,REC_NOT_GAP은 레코드만 잠갔고, INSERT_INTENTION은 INSERT가 거는 삽입 의도 잠금이었습니다. 기다리는 쪽은 LOCK_STATUS가 WAITING입니다. LOCK_DATA의 supremum pseudo-record는 마지막 값 뒤 갭입니다. innodb_status_output_locks를 켜면 SHOW ENGINE INNODB STATUS에도 잠금이 나옵니다.",
   ],
   cases: [
