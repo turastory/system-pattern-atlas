@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "Keep one client from using up shared capacity. Each client gets a cap on requests per period, and requests over it are rejected with 429. Stripe limits each user to N requests per second and says this limiter rejected millions of requests in a month. Most were test mode requests from a script that had gotten out of hand.",
-    "Use it to state the usage a public API promises. Returning the limit and what's left in response headers lets clients pace themselves. The GitHub REST API gives an authenticated user 5,000 requests per hour and reports usage in the x-ratelimit-limit, x-ratelimit-remaining and x-ratelimit-reset headers.",
-    "Pace your own calls to a service that has a limit. Resending requests that were rejected for going over the other side's limit only adds traffic. In the Azure docs example, an application sends 10,000 records at once to a Cosmos DB instance with 20,000 RUs and resends the rejected ones, sending 30,000 records before the job completes."
+    "When one client must not use up shared capacity. Each client gets a cap on requests per period, and requests over it are rejected with 429. Stripe limits each user to N requests per second and says this limiter rejected millions of requests in a month. Most were test mode requests from a script that had gotten out of hand.",
+    "When a public API must state the usage it promises. Returning the limit and what's left in response headers lets clients pace themselves. The GitHub REST API gives an authenticated user 5,000 requests per hour and reports usage in the x-ratelimit-limit, x-ratelimit-remaining and x-ratelimit-reset headers.",
+    "When you call a service that has a limit and must pace your own calls. Resending requests that were rejected for going over the other side's limit only adds traffic. In the Azure docs example, an application sends 10,000 records at once to a Cosmos DB instance with 20,000 RUs and resends the rejected ones, sending 30,000 records before the job completes."
   ],
   "whenNotToUse": [
-    "Don't rely on it alone to protect a server from overload. Rate limiting cuts at a set limit and doesn't look at how much the server can take right now. Stripe leaves dropping low-priority requests during incidents to load shedders, which decide from the state of the whole system.",
-    "It doesn't fit real-time traffic whose pace can't change. Stripe says a rate limiter is appropriate when users can change their pace without affecting the outcome of their requests; otherwise, most of the time you need more infrastructure capacity.",
-    "When requests differ widely in cost, counting requests isn't enough. A light request and a heavy one each count as one. Stripe adds a separate limiter that allows 20 requests in progress at the same time for its resource-intensive endpoints. GitHub puts a secondary, points-based limit of 900 points per minute on REST endpoints."
+    "As the only protection against server overload. Rate limiting cuts at a set limit and doesn't look at how much the server can take right now. Stripe leaves dropping low-priority requests during incidents to load shedders, which decide from the state of the whole system.",
+    "Real-time traffic whose pace can't change. Stripe says a rate limiter is appropriate when users can change their pace without affecting the outcome of their requests; otherwise, most of the time you need more infrastructure capacity.",
+    "When requests differ widely in cost. Counting requests isn't enough. A light request and a heavy one each count as one. Stripe adds a separate limiter that allows 20 requests in progress at the same time for its resource-intensive endpoints. GitHub puts a secondary, points-based limit of 900 points per minute on REST endpoints."
   ],
   "cases": [
     {

@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 
 import { recentCounts } from "@/entities/pattern/catalog/rate-limiting/stage";
 import { SceneReplay, STORY } from "@/entities/pattern/catalog/rate-limiting/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const ending = (index: number) => {
-  const chapter = STORY.ko[index];
+  const chapter = STORY.ko.chapters[index];
   if (!chapter) throw new Error(`no chapter ${index}`);
   return new SceneReplay(chapter.scene).at(Infinity);
 };
@@ -22,7 +23,7 @@ describe("rate limiting story", () => {
   });
 
   it("lets 14 through the token bucket, then spaces 20/s out to 1 per 100 ms", () => {
-    const replay = new SceneReplay(STORY.ko[2]!.scene);
+    const replay = new SceneReplay(STORY.ko.chapters[2]!.scene);
     expect(replay.at(Infinity).burst[0]).toEqual({ sent: 20, allowed: 14 });
     const sim = replay.sims[0]!;
     // Once its saved tokens are gone, the bucket passes one in every two requests, 100 ms apart.
@@ -45,9 +46,15 @@ describe("rate limiting story", () => {
     expect(recentCounts(replay.sims[0]!, "token-bucket").allowed).toBe(10);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
