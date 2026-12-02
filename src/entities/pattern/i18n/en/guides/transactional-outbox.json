@@ -10,11 +10,27 @@
     "When stored events are already the source of truth, as in event sourcing."
   ],
   "tradeoffs": [
-    "Debezium's Outbox Event Router reads a fixed set of columns. This SMT uses the id, aggregatetype, aggregateid and payload columns by default. aggregatetype picks the topic outbox.event.<aggregatetype>, aggregateid becomes the message key, and id goes into the id header. The type column goes into a header or the envelope through table.fields.additional.placement.",
-    "Don't update sent_at on a table a CDC relay reads. The Outbox Event Router expects only INSERTs: it filters out DELETEs, and for an UPDATE follows table.op.invalid.behavior (warn, error or fatal, default warn), logging and skipping, or stopping the connector with fatal.",
-    "Order holds only per aggregate. With aggregateid as the Kafka message key, one order's events land in one partition and are consumed in order. Several polling relays splitting the rows can break that, so the example runs one relay.",
-    "Delete sent rows so the table doesn't grow. A polling relay deletes rows with sent_at set on a schedule. With CDC, delete the row right after the INSERT in the same transaction to keep the table empty; the relay reads the INSERT from the log and the SMT drops the DELETE.",
-    "On PostgreSQL you can skip the table and write only to the WAL. This variant uses pg_logical_emit_message(). With transactional set to true it joins the current transaction, and Debezium's PostgreSQL connector reads it as a message event with pgoutput on PostgreSQL 14 or later. No table to clean up, but no Outbox Event Router either."
+    "When the order of one order's events matters. With `aggregateid` as the Kafka message key, one order's events are consumed in order from one partition. Order holds only per aggregate.",
+    "When you run several relays. Relays that split the rows between them can break one order's sequence. The example runs a single relay.",
+    "When sent rows stay in the table. The table keeps growing. Delete rows whose `sent_at` is set, periodically.",
+    "When you UPDATE or DELETE outbox rows. Debezium's Outbox Event Router expects only INSERTs. It drops DELETEs, and for an UPDATE it logs and skips it or, with `fatal`, stops the connector, as `table.op.invalid.behavior` says (default `warn`). So don't update `sent_at`.",
+    "When you name the table's columns. The Outbox Event Router's default columns are `id`, `aggregatetype`, `aggregateid` and `payload`. The `aggregatetype` sets the topic `outbox.event.<aggregatetype>`, the `aggregateid` the message key, and the `id` the id header.",
+    "When you want the table to stay empty. DELETE the row right after the INSERT, in the same transaction. The relay reads the INSERT from the log and the Outbox Event Router drops the DELETE.",
+    "When you want no table at all on PostgreSQL. Calling `pg_logical_emit_message()` with `transactional` true puts the message in the current transaction, in the WAL only. Debezium's PostgreSQL connector reads it as a message event with pgoutput on PostgreSQL 14 or later, but the Outbox Event Router can't be used."
+  ],
+  "tradeoffGroups": [
+    {
+      "title": "In every case",
+      "size": 1
+    },
+    {
+      "title": "With a polling relay",
+      "size": 2
+    },
+    {
+      "title": "With CDC",
+      "size": 4
+    }
   ],
   "cases": [
     {

@@ -491,7 +491,7 @@ export function PatternDetail({
               </Section>
 
               <Section id="tradeoffs">
-                <TradeoffList items={guide.tradeoffs} />
+                <TradeoffList items={guide.tradeoffs} groups={guide.tradeoffGroups} />
               </Section>
 
               <Section id="in-practice">

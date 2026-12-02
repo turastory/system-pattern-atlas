@@ -13,11 +13,18 @@ export const guide: PatternGuide = {
     "이벤트 소싱처럼 저장한 이벤트가 곧 상태의 원본일 때.",
   ],
   tradeoffs: [
-    "Debezium Outbox Event Router는 정해진 열을 읽습니다. 이 SMT의 기본 열은 id, aggregatetype, aggregateid, payload입니다. aggregatetype이 토픽 outbox.event.<aggregatetype>을 정하고, aggregateid는 메시지 키, id는 헤더 id가 됩니다. type 열은 table.fields.additional.placement로 헤더나 봉투에 넣습니다.",
-    "CDC로 읽는 테이블에서는 sent_at을 갱신하지 않습니다. Outbox Event Router는 INSERT만 온다고 가정해 DELETE는 걸러 내고, UPDATE는 table.op.invalid.behavior(warn, error, fatal, 기본 warn)에 따라 로그를 남기고 건너뛰거나 fatal이면 커넥터를 멈춥니다.",
-    "순서는 집합체(aggregate) 단위로만 지켜집니다. aggregateid를 Kafka 메시지 키로 쓰면 한 주문의 이벤트가 한 파티션에서 순서대로 소비됩니다. 폴링 릴레이 여럿이 행을 나눠 가져가면 이 순서가 깨질 수 있어 예제는 릴레이를 하나만 둡니다.",
-    "보낸 행은 지워야 테이블이 커지지 않습니다. 폴링 릴레이는 sent_at이 찬 행을 주기적으로 지웁니다. CDC는 같은 트랜잭션에서 INSERT 직후 DELETE해 테이블을 비워 둘 수 있습니다. 릴레이는 로그의 INSERT를 읽고 SMT는 DELETE를 버립니다.",
-    "PostgreSQL에서는 테이블 없이 WAL에만 쓸 수도 있습니다. pg_logical_emit_message()를 쓰는 변형입니다. transactional을 true로 주면 현재 트랜잭션에 포함되고, Debezium PostgreSQL 커넥터가 pgoutput과 PostgreSQL 14 이상에서 message 이벤트로 읽습니다. 지울 테이블이 없지만 Outbox Event Router는 쓸 수 없습니다.",
+    "주문 하나의 이벤트 순서가 중요할 때. `aggregateid`를 Kafka 메시지 키로 쓰면 한 주문의 이벤트가 한 파티션에서 순서대로 소비됩니다. 순서는 이 집합체(aggregate) 단위로만 지켜집니다.",
+    "릴레이를 여러 개 띄울 때. 릴레이들이 행을 나눠 가져가면 한 주문의 순서가 깨질 수 있습니다. 예제는 릴레이를 하나만 둡니다.",
+    "보낸 행을 그대로 둘 때. 테이블이 계속 커집니다. `sent_at`이 찬 행을 주기적으로 지웁니다.",
+    "아웃박스 행을 UPDATE하거나 DELETE할 때. Debezium Outbox Event Router는 INSERT만 온다고 가정합니다. DELETE는 걸러 내고, UPDATE는 `table.op.invalid.behavior`(기본 `warn`)에 따라 로그만 남기고 건너뛰며, `fatal`이면 커넥터를 멈춥니다. 그래서 `sent_at`을 갱신하지 않습니다.",
+    "테이블 열 이름을 정할 때. Outbox Event Router의 기본 열은 `id`, `aggregatetype`, `aggregateid`, `payload`입니다. `aggregatetype`이 토픽 `outbox.event.<aggregatetype>`을, `aggregateid`가 메시지 키를, `id`가 헤더 id를 정합니다.",
+    "테이블을 늘 비워 두고 싶을 때. 같은 트랜잭션에서 INSERT 직후 DELETE합니다. 릴레이는 로그의 INSERT를 읽고, Outbox Event Router는 DELETE를 버립니다.",
+    "PostgreSQL에서 테이블 없이 쓰고 싶을 때. `pg_logical_emit_message()`를 `transactional` true로 부르면 현재 트랜잭션에 포함돼 WAL에만 남습니다. Debezium PostgreSQL 커넥터가 pgoutput과 PostgreSQL 14 이상에서 message 이벤트로 읽지만, Outbox Event Router는 쓸 수 없습니다.",
+  ],
+  tradeoffGroups: [
+    { title: "모든 경우", size: 1 },
+    { title: "폴링 릴레이를 쓸 때", size: 2 },
+    { title: "CDC로 읽을 때", size: 4 },
   ],
   cases: [
     {

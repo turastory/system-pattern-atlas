@@ -73,6 +73,11 @@ export interface PatternGuide {
   readonly alternatives: readonly PatternAlternative[];
   /** Trade-offs and common mistakes (the original's accessibility slot, D-005). */
   readonly tradeoffs: readonly string[];
+  /**
+   * Optional headings over consecutive runs of `tradeoffs`, e.g. "CDC로 읽을 때" over the next
+   * four items. The sizes add up to the number of trade-offs.
+   */
+  readonly tradeoffGroups?: readonly { readonly title: string; readonly size: number }[];
   readonly cases: readonly PatternCase[];
 }
 

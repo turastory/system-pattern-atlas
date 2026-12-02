@@ -40,6 +40,10 @@ describe("pattern catalog", () => {
       expect(guide.whenNotToUse.length).toBeGreaterThan(0);
       expect(guide.alternatives.length).toBeGreaterThan(0);
       expect(guide.tradeoffs.length).toBeGreaterThan(0);
+      if (guide.tradeoffGroups)
+        expect(guide.tradeoffGroups.reduce((sum, group) => sum + group.size, 0)).toBe(
+          guide.tradeoffs.length,
+        );
       expect(guide.cases.length).toBeGreaterThan(0);
       for (const item of guide.cases) expect(item.sourceUrl).toMatch(/^https:\/\//);
       // D-004: TypeScript, Go and a config file, in that order.

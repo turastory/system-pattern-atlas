@@ -30,9 +30,22 @@ export function LeadText({
   );
 }
 
+/** Text with `identifier` spans in code type. */
+function Inline({ text }: { readonly text: string }) {
+  return text.split(/`([^`]+)`/).map((part, index) =>
+    index % 2 === 1 ? (
+      <code key={index} className="rounded-tag bg-field px-1 font-mono text-body-sm">
+        {part}
+      </code>
+    ) : (
+      part
+    ),
+  );
+}
+
 /**
- * When to use / when not to use as a bullet list: the lead in note form (its closing dot
- * dropped), the detail as a sentence under it.
+ * A bullet list of guidance: the lead in note form (its closing dot dropped) in bold, the
+ * detail as a sentence under it. When to use, when not to use and trade-offs all use it.
  */
 export function GuidanceList({ items }: { readonly items: readonly string[] }) {
   return (
@@ -41,8 +54,14 @@ export function GuidanceList({ items }: { readonly items: readonly string[] }) {
         const { lead, rest } = splitLead(item);
         return (
           <li key={item}>
-            <p className="font-semibold">{lead.replace(/\.$/, "")}</p>
-            {rest ? <p className="mt-0.5">{rest}</p> : null}
+            <p className="font-semibold">
+              <Inline text={lead.replace(/\.$/, "")} />
+            </p>
+            {rest ? (
+              <p className="mt-0.5">
+                <Inline text={rest} />
+              </p>
+            ) : null}
           </li>
         );
       })}
@@ -50,25 +69,27 @@ export function GuidanceList({ items }: { readonly items: readonly string[] }) {
   );
 }
 
-/** Trade-offs as a numbered list: the lead sentence in bold, the detail under it, all open. */
-export function TradeoffList({ items }: { readonly items: readonly string[] }) {
+/** Trade-offs as guidance bullets, under headings when the guide groups them. */
+export function TradeoffList({
+  items,
+  groups,
+}: {
+  readonly items: readonly string[];
+  readonly groups?: readonly { readonly title: string; readonly size: number }[];
+}) {
+  if (!groups) return <GuidanceList items={items} />;
+  const starts = groups.map((_, index) =>
+    groups.slice(0, index).reduce((sum, group) => sum + group.size, 0),
+  );
   return (
-    <ol className="space-y-6">
-      {items.map((item, index) => {
-        const { lead, rest } = splitLead(item);
-        return (
-          <li key={item} className="grid grid-cols-[1.75rem_minmax(0,1fr)] text-body">
-            <span aria-hidden="true" className="font-serif font-semibold text-subtle tabular-nums">
-              {index + 1}
-            </span>
-            <div>
-              <p className="font-semibold text-ink">{lead}</p>
-              {rest ? <p className="mt-1 text-ink">{rest}</p> : null}
-            </div>
-          </li>
-        );
-      })}
-    </ol>
+    <div className="space-y-8">
+      {groups.map((group, index) => (
+        <div key={group.title}>
+          <h3 className="mb-3 text-caption font-semibold text-graphite">{group.title}</h3>
+          <GuidanceList items={items.slice(starts[index], (starts[index] ?? 0) + group.size)} />
+        </div>
+      ))}
+    </div>
   );
 }
 
