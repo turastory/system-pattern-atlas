@@ -85,6 +85,14 @@ describe("optimistic locking stage matches the recorded runs and the examples", 
     expect(ts).toContain("version = version + 1 WHERE id = $1 AND version = $3");
   });
 
+  it("records the statements and engine versions the story and guide quote", () => {
+    for (const run of VERIFIED.runs) {
+      expect(losingWrite(run).statement, run.db).toContain("WHERE id = 1 AND version = 1");
+    }
+    expect(VERIFIED.versions.postgresql?.image).toBe("postgres:17.12");
+    expect(VERIFIED.versions.mysql?.image).toBe("mysql:8.4.13");
+  });
+
   it("names the engines where the losing write changed 0 rows without an error", () => {
     expect(
       losingWrite(

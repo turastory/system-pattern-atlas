@@ -122,6 +122,17 @@ describe("deadlock stage", () => {
     expect(balancesAt(off, off.steps.length).total).toBe(480);
   });
 
+  it("records the error messages the guide quotes", () => {
+    const pg = run({ db: "postgresql", scenario: "opposite-order" }).steps;
+    expect(pg[5]).toMatchObject({ sqlstate: "40P01" });
+    expect(pg[5]?.message).toMatch(/^deadlock detected/);
+    const mysql = run({ db: "mysql", scenario: "opposite-order" }).steps[5];
+    expect(mysql).toMatchObject({ errorCode: "1213", sqlstate: "40001" });
+    expect(mysql?.message).toMatch(
+      /^Deadlock found when trying to get lock; try restarting transaction/,
+    );
+  });
+
   it("names the rows each statement touches", () => {
     expect(run({ db: "mysql", scenario: "heavy-closer" }).steps.map(stepArgument)).toEqual([
       null,

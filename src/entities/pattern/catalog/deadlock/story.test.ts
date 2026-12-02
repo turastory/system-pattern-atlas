@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+
 import { describe, expect, it } from "vitest";
 
 import { COPY } from "@/entities/pattern/catalog/deadlock/copy";
@@ -7,6 +10,9 @@ import { balancesAt, closingStep } from "@/entities/pattern/catalog/deadlock/sta
 import { STORY } from "@/entities/pattern/catalog/deadlock/story";
 import { VERIFIED } from "@/entities/pattern/catalog/deadlock/verifiedRuns";
 import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
+
+/** The MySQL lock-order check from verify-snippets.log that the last chapter quotes. */
+const ORDER_CHECK = { transfers: 200, retries: { "call-order": 184, "id-order": 0 } } as const;
 
 const runOf = (index: number) => {
   const chapter = STORY.ko.chapters[index];
@@ -50,6 +56,27 @@ describe("deadlock story", () => {
     expect(captionAt(runOf(4), { cursor: 4, cycle: false }, COPY.en)).toBe("T2 UPDATE id=1 wait");
     expect(endText(runOf(3), COPY.en)).toBe("1205 on both statements, total 480");
     expect(endText(runOf(1), COPY.ko)).toBe("교착 오류 뒤 재시도: T1 ERROR 1213");
+  });
+
+  it("quotes the lock-order check from the snippet log", () => {
+    const log = readFileSync(
+      resolve(process.cwd(), "../research/verify/deadlock/verify-snippets.log"),
+      "utf8",
+    );
+    expect(log).toContain(
+      `check=typescript-retry-unordered transfers=${ORDER_CHECK.transfers} deadlock_retries=${ORDER_CHECK.retries["call-order"]} `,
+    );
+    expect(log).toContain(`check=typescript-transfer-ordered transfers=${ORDER_CHECK.transfers} `);
+    const claims = readFileSync(resolve(process.cwd(), "../research/claims/deadlock.tsv"), "utf8");
+    expect(claims).toContain("lock_deadlocks delta 0");
+    expect(VERIFIED.versions.mysql?.version).toBe("8.4.13");
+    const last = (story: typeof STORY.ko) => story.chapters.at(-1)?.body.join(" ") ?? "";
+    expect(last(STORY.ko)).toContain(`이체 ${ORDER_CHECK.transfers}건은 재시도 없이`);
+    expect(last(STORY.ko)).toContain(`재시도가 ${ORDER_CHECK.retries["call-order"]}번`);
+    expect(last(STORY.en)).toContain(
+      `${ORDER_CHECK.transfers} transfers locking by id finished without a retry`,
+    );
+    expect(last(STORY.en)).toContain(`needed ${ORDER_CHECK.retries["call-order"]} retries`);
   });
 
   it("introduces every key term in a chapter", () => {

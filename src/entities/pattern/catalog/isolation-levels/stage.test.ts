@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { firstError, outcomeOf } from "@/entities/pattern/catalog/isolation-levels/replay";
 import {
+  ANOMALIES,
+  ISOLATION_LEVELS,
   runFor,
   type Anomaly,
   type Database,
@@ -17,7 +19,43 @@ import { VERIFIED } from "@/entities/pattern/catalog/isolation-levels/verifiedRu
 const run = (db: Database, transactionIsolation: IsolationLevel, anomaly: Anomaly) =>
   runFor({ db, transactionIsolation, anomaly });
 
+/** ANSI SQL-92: P1 is allowed only at READ UNCOMMITTED, P2 up to READ COMMITTED, P3 up to REPEATABLE READ. */
+const ANSI_P: Partial<Record<Anomaly, number>> = {
+  "dirty-read": 1,
+  "non-repeatable-read": 2,
+  phantom: 3,
+  "phantom-locking-read": 3,
+};
+const LEVEL_RANK: Record<IsolationLevel, number> = {
+  "READ UNCOMMITTED": 1,
+  "READ COMMITTED": 2,
+  "REPEATABLE READ": 3,
+  SERIALIZABLE: 4,
+};
+const ansiAllows = (anomaly: Anomaly, level: IsolationLevel) => {
+  const p = ANSI_P[anomaly];
+  return p === undefined ? null : LEVEL_RANK[level] <= p;
+};
+
 describe("isolation levels stage", () => {
+  it("never shows an anomaly the ANSI table forbids, and shows engines preventing more", () => {
+    const exceeds: string[] = [];
+    for (const db of ["postgresql", "mysql"] as const) {
+      for (const level of ISOLATION_LEVELS) {
+        for (const { id } of ANOMALIES) {
+          const allowed = ansiAllows(id, level);
+          const outcome = outcomeOf(run(db, level, id));
+          if (allowed === false) expect(outcome, `${db} ${level} ${id}`).not.toBe("anomaly");
+          if (allowed === true && outcome !== "anomaly") exceeds.push(`${db} ${level} ${id}`);
+        }
+      }
+    }
+    expect(exceeds).toContain("postgresql READ UNCOMMITTED dirty-read");
+    expect(exceeds).toContain("postgresql REPEATABLE READ phantom");
+    expect(exceeds).toContain("mysql REPEATABLE READ phantom");
+    expect(exceeds).not.toContain("mysql REPEATABLE READ phantom-locking-read");
+  });
+
   it("ends every recorded run with its recorded outcome and error code", () => {
     for (const recorded of VERIFIED.runs) {
       const label = `${recorded.db} ${recorded.isolation} ${recorded.scenario}`;

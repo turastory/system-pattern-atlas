@@ -132,6 +132,36 @@ describe("model against the measurements", () => {
     expect(my("covering")).toContain("Covering index lookup");
   });
 
+  it("records the page reads the story and guide quote", () => {
+    const pg = (key: string) => measured("postgresql", "reads", key);
+    const buffers = (key: string) => num(pg(key), /Buffers: shared hit=(\d+)/);
+    // customer_id = 4242 with no index: 13,334 pages read, 999,900 rows discarded.
+    expect(Number(pg("table-pages"))).toBe(13_334);
+    expect(buffers("no-index")).toBe(13_334);
+    // A parallel scan reports rows removed per loop.
+    const scan = pg("no-index");
+    expect(num(scan, /Rows Removed by Filter: (\d+)/) * num(scan, /Seq Scan[^|]*loops=(\d+)/)).toBe(
+      999_900,
+    );
+    // created_at range alone: a sequential scan over the same 13,334 pages.
+    expect(pg("second-column")).toContain("Seq Scan");
+    expect(buffers("second-column")).toBe(13_334);
+    // With the index: 4 index pages and 100 heap pages.
+    expect(
+      num(pg("leftmost-eq"), /Bitmap Index Scan[^|]*\|[^|]*\| Buffers: shared read=(\d+)/),
+    ).toBe(4);
+    expect(num(pg("leftmost-eq"), /Heap Blocks: exact=(\d+)/)).toBe(100);
+    // customer_id = 4242 AND created_at >= ...: 3 index pages, 57 rows.
+    expect(
+      num(pg("leftmost-range"), /Bitmap Index Scan[^|]*\|[^|]*\| Buffers: shared hit=(\d+)/),
+    ).toBe(3);
+    expect(num(pg("leftmost-range"), /actual rows=(\d+)/)).toBe(57);
+    // Latest 10 orders: 13 pages backwards. Covering read: 5 pages, no heap fetch.
+    expect(buffers("order-limit")).toBe(13);
+    expect(buffers("covering")).toBe(5);
+    expect(num(measured("mysql", "reads", "leftmost-eq"), /Handler_read_next=(\d+)/)).toBe(100);
+  });
+
   it("packs sequential inserts to fillfactor and leaves gaps on random ones", () => {
     // The model counts page capacity in keys, not bytes. 407 is fitted backwards from the
     // measurement: at fillfactor 90 a leaf keeps 366 keys, about 1,000,000 / 2,733.
