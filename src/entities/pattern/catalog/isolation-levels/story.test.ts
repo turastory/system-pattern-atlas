@@ -6,6 +6,7 @@ import {
   type SimulationParams,
 } from "@/entities/pattern/catalog/isolation-levels/simulation";
 import { STORY } from "@/entities/pattern/catalog/isolation-levels/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const reads = (params: SimulationParams, session: string) =>
   runFor(params)
@@ -14,7 +15,7 @@ const reads = (params: SimulationParams, session: string) =>
 
 describe("isolation levels story", () => {
   it("shows the outcome each chapter's text describes", () => {
-    expect(STORY.ko.map((chapter) => outcomeOf(runFor(chapter.scene)))).toEqual([
+    expect(STORY.ko.chapters.map((chapter) => outcomeOf(runFor(chapter.scene)))).toEqual([
       "anomaly",
       "anomaly",
       "hidden",
@@ -24,7 +25,7 @@ describe("isolation levels story", () => {
   });
 
   it("reads the values the text names", () => {
-    const [dirty, reread, snapshot] = STORY.ko.map((chapter) => chapter.scene);
+    const [dirty, reread, snapshot] = STORY.ko.chapters.map((chapter) => chapter.scene);
     if (!dirty || !reread || !snapshot) throw new Error("missing chapters");
     expect(reads(dirty, "T2")).toEqual(["11"]);
     expect(reads({ ...dirty, db: "postgresql" }, "T2")).toEqual(["10"]);
@@ -34,16 +35,22 @@ describe("isolation levels story", () => {
   });
 
   it("rejects T2's COMMIT under PostgreSQL SERIALIZABLE and keeps one doctor on call", () => {
-    const chapter = STORY.ko.at(-1);
+    const chapter = STORY.ko.chapters.at(-1);
     if (!chapter) throw new Error("no chapter");
     const run = runFor(chapter.scene);
     expect(run.steps.at(-1)).toMatchObject({ action: "commit", sqlstate: "40001" });
     expect(run.final.state).toBe("on_call=1");
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
