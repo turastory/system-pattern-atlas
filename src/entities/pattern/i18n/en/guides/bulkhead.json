@@ -1,14 +1,14 @@
 {
   "origin": "Named after the sectioned partitions (bulkheads) of a ship's hull. If the hull is breached, only the damaged section fills with water and the ship doesn't sink. Netflix Hystrix employs it by giving each dependency its own thread pool, and Shopify's Semian says it took inspiration from Hystrix and the book Release It!.",
   "whenToUse": [
-    "One service calls several dependencies. When one slow dependency holds every shared thread or connection, calls to the other dependencies stall too. The Azure docs describe an unresponsive service exhausting the client's connection pool until it can't send requests to any other service. In this simulation, with a shared pool, pricing calls are rejected once inventory slows down.",
-    "Critical consumers must be kept apart from standard ones. A surge from one client leaves the others their share. The Google SRE book suggests letting any one client occupy at most 25% of threads when clients have wildly different request characteristics.",
-    "Timeouts alone don't protect resources early in an outage. Shopify's Semian docs take the example of a data store where 10-second queries are legitimate. Every worker sits waiting on timeouts before the circuit breaker opens. Limiting how many workers may talk to one data store at once makes the rest fail instantly, and capacity is degraded only a little."
+    "When one service calls several dependencies. When one slow dependency holds every shared thread or connection, calls to the other dependencies stall too. The Azure docs describe an unresponsive service exhausting the client's connection pool until it can't send requests to any other service. In this simulation, with a shared pool, pricing calls are rejected once inventory slows down.",
+    "When critical consumers must be kept apart from standard ones. A surge from one client leaves the others their share. The Google SRE book suggests letting any one client occupy at most 25% of threads when clients have wildly different request characteristics.",
+    "When timeouts alone don't protect resources early in an outage. Shopify's Semian docs take the example of a data store where 10-second queries are legitimate. Every worker sits waiting on timeouts before the circuit breaker opens. Limiting how many workers may talk to one data store at once makes the rest fail instantly, and capacity is degraded only a little."
   ],
   "whenNotToUse": [
-    "Resource efficiency matters more. Idle room in one compartment can't be used by another. The Azure docs say the pattern may not suit a project that can't accept less efficient use of resources.",
-    "The system is too simple to have anything to split. The Azure docs say it may not suit a project that doesn't need the added complexity.",
-    "The platform already isolates. The Azure docs say to use built-in controls such as API Management rate limits and resource limits in AKS rather than re-create them in application code."
+    "When resource efficiency matters more. Idle room in one compartment can't be used by another. The Azure docs say the pattern may not suit a project that can't accept less efficient use of resources.",
+    "When the system is too simple to have anything to split. The Azure docs say it may not suit a project that doesn't need the added complexity.",
+    "When the platform already isolates. The Azure docs say to use built-in controls such as API Management rate limits and resource limits in AKS rather than re-create them in application code."
   ],
   "cases": [
     {
