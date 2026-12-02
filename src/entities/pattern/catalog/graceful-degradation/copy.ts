@@ -48,6 +48,17 @@ export const COPY = {
     staticFallbackTip: "실패하면 고정 목록 bestsellers를 내줍니다. 끄면 추천을 뺍니다.",
     killSwitch: "킬 스위치",
     killSwitchTip: "켜면 recommendations를 부르지 않고 바로 대체 응답을 씁니다.",
+    story: {
+      page: "페이지",
+      spec: (essential: boolean, timeoutMs: number) =>
+        `${essential ? "필수" : "부가"}, ${timeoutMs}ms`,
+      allHealthy: "모두 정상",
+      fault: (part: string, kind: "slow" | "error") =>
+        `${part} ${kind === "slow" ? "느림" : "오류"}`,
+      killOn: "킬 스위치 켬",
+      outcome: (full: number, degraded: number, failed: number) =>
+        `전체 ${full}, 축소 ${degraded}, 실패 ${failed}`,
+    },
   },
   en: {
     title: "Graceful degradation simulation",
@@ -95,5 +106,15 @@ export const COPY = {
       "On failure the fixed list bestsellers is served. Off leaves recommendations out.",
     killSwitch: "Kill switch",
     killSwitchTip: "On: recommendations is not called and the fallback is used at once.",
+    story: {
+      page: "Page",
+      spec: (essential: boolean, timeoutMs: number) =>
+        `${essential ? "essential" : "optional"}, ${timeoutMs}ms`,
+      allHealthy: "all healthy",
+      fault: (part: string, kind: "slow" | "error") => `${part} ${kind}`,
+      killOn: "kill switch on",
+      outcome: (full: number, degraded: number, failed: number) =>
+        `full ${full}, degraded ${degraded}, failed ${failed}`,
+    },
   },
 } as const satisfies Record<Locale, unknown>;

@@ -28,6 +28,10 @@ export const gracefulDegradationPattern: Pattern = {
     import("@/entities/pattern/catalog/graceful-degradation/GracefulDegradationDemo").then(
       (m) => m.GracefulDegradationDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/graceful-degradation/GracefulDegradationStory").then(
+      (m) => m.GracefulDegradationStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/graceful-degradation/GracefulDegradationThumbnail").then(
       (m) => m.GracefulDegradationThumbnail,
