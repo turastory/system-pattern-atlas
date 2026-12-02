@@ -30,6 +30,10 @@ export const bTreeIndexPattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/b-tree-index/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/b-tree-index/BTreeIndexDemo").then((m) => m.BTreeIndexDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/b-tree-index/BTreeIndexStory").then(
+      (m) => m.BTreeIndexStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/b-tree-index/BTreeIndexThumbnail").then(
       (m) => m.BTreeIndexThumbnail,
