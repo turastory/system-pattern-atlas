@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 import { findPatternBySlug } from "@/entities/pattern/catalog";
 import { patternPath } from "@/entities/pattern/model/pattern";
@@ -101,6 +101,24 @@ function Marked({
 
 const chapterId = (index: number) => `chapter-${index + 1}`;
 
+/** Link to a chapter on this page, through the router so the hash lands in history. */
+function ChapterLink({
+  index,
+  className,
+  children,
+}: {
+  readonly index: number;
+  readonly className?: string;
+  readonly children: ReactNode;
+}) {
+  const { pathname, search } = useLocation();
+  return (
+    <Link to={{ pathname, search, hash: `#${chapterId(index)}` }} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 /** Index of the chapter that introduces `term`: by its keyword, else by a marked term in its text. */
 export function chapterOfKeyword(
   chapters: readonly Pick<StoryChapterView, "keyword" | "body" | "note">[],
@@ -135,10 +153,14 @@ function KeywordList({
             >
               <dt className="font-semibold text-ink">
                 {index >= 0 ? (
-                  <a href={`#${chapterId(index)}`} className={textLinkClassName}>
-                    <span className="mr-2 font-mono text-body-sm text-subtle">{index + 1}</span>
-                    {keyword.term}
-                  </a>
+                  <>
+                    <span className="mr-2 font-mono text-body-sm font-normal text-subtle">
+                      {index + 1}
+                    </span>
+                    <ChapterLink index={index} className={textLinkClassName}>
+                      {keyword.term}
+                    </ChapterLink>
+                  </>
                 ) : (
                   keyword.term
                 )}
@@ -185,12 +207,21 @@ export function StoryChapters({
       ) : null}
       <ol className="space-y-14">
         {chapters.map((chapter, index) => (
-          <li key={chapter.title} id={chapterId(index)} className="scroll-mt-8">
+          <li
+            key={chapter.title}
+            id={chapterId(index)}
+            data-chapter={chapter.title}
+            className="scroll-mt-8"
+          >
             <h3 className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-headword font-bold text-ink">
               <span className="font-mono text-body-sm font-medium text-subtle">{index + 1}</span>
               {chapter.keyword ? (
                 <span>
-                  <mark className="highlight">{chapter.keyword}</mark>
+                  <mark className="highlight">
+                    <ChapterLink index={index} className={textLinkClassName}>
+                      {chapter.keyword}
+                    </ChapterLink>
+                  </mark>
                   <span aria-hidden="true" className="ml-3 font-normal text-subtle">
                     -
                   </span>

@@ -45,4 +45,16 @@ describe("StoryChapters marked text", () => {
     expect(link).toHaveAttribute("href", "/patterns/idempotent-consumer");
     expect(link.closest("mark")).toBeNull();
   });
+
+  it("links a chapter's keyword to the chapter", () => {
+    render(
+      <MemoryRouter initialEntries={["/patterns/x"]}>
+        <StoryChapters chapters={[{ keyword: "CDC", title: "장", scene: null, body: [] }]} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "CDC" })).toHaveAttribute(
+      "href",
+      "/patterns/x#chapter-1",
+    );
+  });
 });

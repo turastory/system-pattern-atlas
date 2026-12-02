@@ -129,6 +129,50 @@ function getCurrentSection(hash: string) {
   return current;
 }
 
+/** The story's chapters (marked `data-chapter` by StoryChapters) and the one being read. */
+interface ChapterOutline {
+  readonly chapters: readonly { readonly id: string; readonly label: string }[];
+  readonly current: string | null;
+}
+
+function getChapterOutline(): string {
+  const elements = [...document.querySelectorAll<HTMLElement>("#how-it-works [data-chapter]")];
+  const anchorTop =
+    (elements[0] ? parseFloat(getComputedStyle(elements[0]).scrollMarginTop) : 0) + 1;
+  let current: string | null = null;
+  for (const element of elements) {
+    if (element.getBoundingClientRect().top > anchorTop) break;
+    current = element.id;
+  }
+  const outline: ChapterOutline = {
+    chapters: elements.map((element) => ({ id: element.id, label: element.dataset.chapter ?? "" })),
+    current,
+  };
+  // A string snapshot, so the store sees no change while nothing changed.
+  return JSON.stringify(outline);
+}
+
+/** Chapters under "How it works" in the rail, open while that section is being read. */
+function ChapterRail({ outline }: { readonly outline: ChapterOutline }) {
+  const { pathname, search } = useLocation();
+  return (
+    <ol className="mt-2 mb-1 space-y-1.5">
+      {outline.chapters.map((chapter, index) => (
+        <li key={chapter.id}>
+          <Link
+            to={{ pathname, search, hash: `#${chapter.id}` }}
+            aria-current={outline.current === chapter.id ? "location" : undefined}
+            className={`-ml-px flex gap-2 border-l border-transparent py-0.5 pl-7 text-meta leading-snug hover:border-ink aria-[current=location]:border-ink aria-[current=location]:font-semibold aria-[current=location]:text-ink ${navLinkClassName}`}
+          >
+            <span className="font-mono text-subtle">{index + 1}</span>
+            <span>{chapter.label}</span>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /**
  * Up to three written entries close to this one: alternatives and look-alikes from the mapping
  * first, then other entries from the same topic in catalog order.
@@ -214,6 +258,8 @@ function SectionNavigation({
   const messages = useMessages();
   const { hash } = useLocation();
   const current = useSyncExternalStore(observeSectionPosition, () => getCurrentSection(hash));
+  const outlineSnapshot = useSyncExternalStore(observeSectionPosition, getChapterOutline);
+  const outline = JSON.parse(outlineSnapshot) as ChapterOutline;
   const guideSections = GUIDE_SECTIONS.filter(
     ({ id }) => (id !== "code" || hasCode) && (id !== "how-it-works" || hasStory),
   );
@@ -234,6 +280,11 @@ function SectionNavigation({
                 >
                   {section.label}
                 </SectionLink>
+                {section.id === "how-it-works" &&
+                current === "how-it-works" &&
+                outline.chapters.length > 0 ? (
+                  <ChapterRail outline={outline} />
+                ) : null}
               </li>
             ))}
           </ul>

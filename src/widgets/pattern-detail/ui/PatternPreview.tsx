@@ -8,6 +8,12 @@ export type PatternPreviewProps =
   | { readonly Preview: ComponentType; readonly loadPreview?: never }
   | { readonly loadPreview: PreviewLoader; readonly Preview?: never };
 
+/**
+ * Components already loaded on this visit. Coming back to a page renders them on the first pass,
+ * so the page has its full height when the router restores the scroll position.
+ */
+const loadedComponents = new Map<PreviewLoader, ComponentType>();
+
 export function usePreviewComponent(
   Preview: ComponentType | undefined,
   loadPreview: PreviewLoader | undefined,
@@ -15,12 +21,16 @@ export function usePreviewComponent(
   const [loaded, setLoaded] = useState<{
     loadPreview: PreviewLoader;
     Component: ComponentType;
-  } | null>(null);
+  } | null>(() => {
+    const Component = loadPreview ? loadedComponents.get(loadPreview) : undefined;
+    return loadPreview && Component ? { loadPreview, Component } : null;
+  });
 
   useEffect(() => {
-    if (!loadPreview) return;
+    if (!loadPreview || loadedComponents.has(loadPreview)) return;
     let cancelled = false;
     loadPreview().then((Component) => {
+      loadedComponents.set(loadPreview, Component);
       if (!cancelled) setLoaded({ loadPreview, Component });
     });
     return () => {
@@ -29,7 +39,8 @@ export function usePreviewComponent(
   }, [loadPreview]);
 
   if (Preview) return Preview;
-  return loaded && loaded.loadPreview === loadPreview ? loaded.Component : null;
+  if (loaded && loaded.loadPreview === loadPreview) return loaded.Component;
+  return (loadPreview && loadedComponents.get(loadPreview)) ?? null;
 }
 
 /**
