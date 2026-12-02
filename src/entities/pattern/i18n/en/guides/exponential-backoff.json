@@ -1,13 +1,13 @@
 {
   "whenToUse": [
-    "Use it when you don't know how long a failure will last. The first wait is short, so a brief failure gets a quick retry; the wait grows by a multiplier, so a long outage gets fewer attempts. This page's config (maxAttempts 5) spreads its 4 retries over about 1.2 s (100+200+400+500 ms). The same 4 retries at a fixed 100 ms wait are used up in about 0.4 s, so calls fail in any longer outage.",
-    "It works well for clients that wait for one request before sending the next. Marc Brooker explains that backing off helps a lot with a bounded number of serial clients and with short spikes of overload. As the clients back off, less work reaches the server.",
-    "Use it to back off by different amounts for different failures. The AWS SDKs' 2026 retry behavior starts from a 50 ms base delay for transient errors and 1,000 ms for throttling errors, doubling each time. When the server says to slow down, the client waits longer."
+    "When you don't know how long a failure will last. The first wait is short, so a brief failure gets a quick retry; the wait grows by a multiplier, so a long outage gets fewer attempts. This page's config (maxAttempts 5) spreads its 4 retries over about 1.2 s (100+200+400+500 ms). The same 4 retries at a fixed 100 ms wait are used up in about 0.4 s, so calls fail in any longer outage.",
+    "Clients that wait for one request before sending the next. Backoff works well for them. Marc Brooker explains that backing off helps a lot with a bounded number of serial clients and with short spikes of overload. As the clients back off, less work reaches the server.",
+    "When different failures call for backing off by different amounts. The AWS SDKs' 2026 retry behavior starts from a 50 ms base delay for transient errors and 1,000 ms for throttling errors, doubling each time. When the server says to slow down, the client waits longer."
   ],
   "whenNotToUse": [
-    "Backoff doesn't reduce long-term overload. When many independent clients keep sending new requests, backing off in each one does not reduce the work sent to the server. Brooker says backoff is not a substitute for a good retry policy. Cap the retry ratio with a retry budget.",
-    "Don't put long backoff on requests a user is waiting for. The Azure Architecture Center says an interactive web app should fail after a few retries with short delays and show a message, while a batch application may suit more retries with exponentially increasing delays.",
-    "When the server says when to retry, use that instead of the computed wait. A gRPC client retries after exactly the delay in grpc-retry-pushback-ms, and the wait for the following retry starts again from initialBackoff. In HTTP, the Retry-After header does the same job."
+    "Long-term overload. Backoff doesn't reduce it. When many independent clients keep sending new requests, backing off in each one does not reduce the work sent to the server. Brooker says backoff is not a substitute for a good retry policy. Cap the retry ratio with a retry budget.",
+    "Requests a user is waiting for. Don't put long backoff on them. The Azure Architecture Center says an interactive web app should fail after a few retries with short delays and show a message, while a batch application may suit more retries with exponentially increasing delays.",
+    "When the server says when to retry. Use that instead of the computed wait. A gRPC client retries after exactly the delay in grpc-retry-pushback-ms, and the wait for the following retry starts again from initialBackoff. In HTTP, the Retry-After header does the same job."
   ],
   "cases": [
     {

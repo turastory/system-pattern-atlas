@@ -1,12 +1,13 @@
 import { describe, expect, it } from "vitest";
 
 import { replayScene, SCENES, STORY } from "@/entities/pattern/catalog/exponential-backoff/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const ending = (scene: (typeof SCENES)[keyof typeof SCENES]) => replayScene(scene, Infinity);
 
 describe("exponential backoff story", () => {
   it("plays the chapters in the order the text tells them", () => {
-    expect(STORY.ko.map((chapter) => chapter.scene)).toEqual([
+    expect(STORY.ko.chapters.map((chapter) => chapter.scene)).toEqual([
       SCENES.fixed,
       SCENES.exponential,
       SCENES.uncapped,
@@ -39,9 +40,15 @@ describe("exponential backoff story", () => {
     expect(sim.recentAttempts[0]?.at).toBeLessThan(500);
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
