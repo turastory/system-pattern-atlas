@@ -50,9 +50,6 @@ const GUIDE_SECTIONS = [
   { id: "code", label: "Code" },
 ] as const;
 
-/** Jump links in the title strip: the start of the guidance, the cases and the code. */
-const STRIP_LINKS = ["when-to-use", "in-practice", "code"] as const;
-
 /** The simulation stage heads the section list. */
 const PREVIEW_ID = "preview";
 const SECTION_IDS = [PREVIEW_ID, ...GUIDE_SECTIONS.map(({ id }) => id)] as const;
@@ -395,10 +392,6 @@ export function PatternDetail({
   const headingRef = useRef<HTMLHeadingElement>(null);
   const similar = similarPatterns(pattern, locale);
   const sources = pattern.kind === "concept" ? undefined : pattern.sources;
-  const stripLinks = STRIP_LINKS.filter((id) => id !== "code" || sources).map((id) => ({
-    id,
-    label: GUIDE_SECTIONS.find((section) => section.id === id)?.label ?? id,
-  }));
   // The sections arrive after the first render on a fresh visit, so a link to one of them
   // (e.g. #accessibility) lands only once they exist.
   const arrivedLate = useRef(status !== "ready");
@@ -410,12 +403,7 @@ export function PatternDetail({
   return (
     <>
       <header>
-        <TitleStrip
-          pattern={pattern}
-          breadcrumb={breadcrumb}
-          links={stripLinks}
-          headingRef={headingRef}
-        />
+        <TitleStrip pattern={pattern} breadcrumb={breadcrumb} headingRef={headingRef} />
       </header>
       {/* The stage takes the full width directly under the title strip. An entry told as a
           story shows that in the article instead. */}

@@ -1,5 +1,4 @@
 import type { ReactNode, Ref } from "react";
-import { Link, useLocation } from "react-router";
 
 import {
   patternHeadword,
@@ -8,32 +7,21 @@ import {
 } from "@/entities/pattern/model/pattern";
 import { CopyPageButton } from "@/features/copy-page/ui/CopyPageButton";
 import { useLocale } from "@/shared/i18n/locale";
-import { useMessages } from "@/shared/i18n/messages";
-import { navLinkClassName } from "@/shared/ui/primitives/textLink";
-
-export interface TitleStripLink {
-  readonly id: string;
-  readonly label: string;
-}
 
 /**
  * One slim band above the stage: breadcrumb, headword with its English term, the one-line
- * summary, and on wide screens jump links and copy page at the right.
+ * summary, and copy page at the right.
  */
 export function TitleStrip({
   pattern,
   breadcrumb,
-  links,
   headingRef,
 }: {
   readonly pattern: Pattern;
   readonly breadcrumb?: ReactNode;
-  readonly links: readonly TitleStripLink[];
   readonly headingRef: Ref<HTMLHeadingElement>;
 }) {
   const locale = useLocale();
-  const messages = useMessages();
-  const { pathname, search } = useLocation();
   const secondaryName = patternSecondaryName(pattern, locale);
   return (
     <div className="mx-auto max-w-wide px-4 pt-5 pb-4 sm:px-6">
@@ -59,20 +47,7 @@ export function TitleStrip({
             {pattern.summary}
           </p>
         </div>
-        <div className="flex items-center gap-1">
-          <nav aria-label={messages.detail.jump} className="mr-2 hidden items-center gap-1 lg:flex">
-            {links.map(({ id, label }) => (
-              <Link
-                key={id}
-                to={{ pathname, search, hash: `#${id}` }}
-                className={`inline-flex min-h-9 items-center rounded-control px-2 text-caption hover:bg-field ${navLinkClassName}`}
-              >
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <CopyPageButton pattern={pattern} />
-        </div>
+        <CopyPageButton pattern={pattern} />
       </div>
     </div>
   );
