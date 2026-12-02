@@ -64,22 +64,22 @@ the research tables into `src/entities/pattern/catalog/generated/` (`taxonomy.ts
 - `guide.ts`: origin, when to use, when not to use, trade-offs, cases (each with a source URL)
   and alternatives (named with the target keyword's Korean name).
 - `simulation.ts` with `simulation.test.ts`: the pure, deterministic model, pinned by golden tests.
-- `<Name>Demo.tsx`: the controllable simulation. `<Name>Thumbnail.tsx`: the card loop on the
-  176x112 `ThumbStage`, driven by `useLoopTime`, replaying the same scenario through the same
-  model. Share drawing helpers through a small `stage.ts`; never import the Demo into the
-  Thumbnail.
-- `copy.ts`: stage words in Korean and English.
+- `story.ts`, `<Name>Story.tsx` and `<Name>Scene.tsx`: the detail page's story chapters
+  (`loadStory`). `<Name>Thumbnail.tsx`: the card loop on the 176x112 `ThumbStage`, driven by
+  `useLoopTime`, replaying a scenario through the same model. Share drawing helpers through a
+  small `stage.ts`.
+- `copy.ts`: scene and thumbnail words in Korean and English.
 - Examples live in `src/snippets/<slug>/`: TypeScript with a Vitest test, Go with `go test`
   (module root `src/snippets/go.mod`), and one config file with a validation test, in that
   order in `sources`. Where possible the TypeScript example is the logic the simulation runs.
 - Shared simulation pieces are in `src/shared/sim/` (ticker, loop time, reduced motion, seeded
-  RNG, controls, and visual primitives: flow, state machine, chart, outcome strip, lanes). They
-  use the default Tailwind palette and stay light, like the demo stage.
+  RNG, and visual primitives: diagram, chart strips, timelines, lanes). They use the default
+  Tailwind palette and stay light.
 - Catalog lists render thumbnails through `ThumbnailFrame` (`src/entities/pattern/ui/`), which
   mounts a thumbnail only while its card is near the viewport. With reduced motion, a thumbnail
   shows its most representative moment.
 - Pattern metadata loads its assets lazily via dynamic `import()`. Never statically import a
-  guide, demo, thumbnail or `?raw` source into an entry file.
+  guide, story, thumbnail or `?raw` source into an entry file.
 
 ## Commit & Pull Request Guidelines
 
