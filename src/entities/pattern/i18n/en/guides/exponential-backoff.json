@@ -10,8 +10,6 @@
     "When the server says when to retry, use that instead of the computed wait. A gRPC client retries after exactly the delay in grpc-retry-pushback-ms, and the wait for the following retry starts again from initialBackoff. In HTTP, the Retry-After header does the same job."
   ],
   "tradeoffs": [
-    "Always set a cap. Exponential functions grow quickly: 100 ms doubled 10 times is over 100 s. Resilience4j with waitDuration and enableExponentialBackoff set and exponentialMaxWaitDuration unset grows without a cap. Without a cap, clients sit out the long waits they already chose even after the service is back.",
-    "Once the cap is reached, it is a fixed-interval retry. The AWS Builders' Library explains that a cap leaves every client retrying constantly at the capped rate, so it limits the number of retries and handles the failure earlier. Also check that the waits added up fit in the call's deadline.",
     "Backoff alone brings clients that failed together back together. How randomness is added differs by product. The AWS SDKs pick a value between 0 and the computed wait (full jitter); gRPC multiplies the computed wait by a value between 0.8 and 1.2. Envoy picks a value between 0 and the current interval. The jitter entry covers the differences.",
     "Formulas and defaults differ by product. The gRPC retryPolicy requires initialBackoff, maxBackoff and backoffMultiplier and has no defaults. Resilience4j starts from waitDuration and multiplies by exponentialBackoffMultiplier (1.5 when unset). Envoy's retry_back_off defaults to a 25 ms base_interval and a max_interval of 10 times base_interval. The AWS SDKs cap the wait at 20 s."
   ],

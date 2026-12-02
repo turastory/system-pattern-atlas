@@ -100,9 +100,11 @@ export class BackoffSimulation {
   private down = false;
   private readonly random: () => number;
 
+  /** `keepMs` is how long attempts stay in `recentAttempts`; a story scene keeps its whole run. */
   constructor(
     readonly params: SimulationParams,
     seed = 1,
+    private readonly keepMs = RECENT_MS,
   ) {
     this.random = createRng(seed);
     this.clients = Array.from({ length: params.clients }, (_, id) => ({
@@ -140,7 +142,7 @@ export class BackoffSimulation {
         if (client.phaseEndsAt <= this.now) this.stepClient(client);
       }
     }
-    while ((this.recentAttempts[0]?.at ?? Infinity) < this.now - RECENT_MS) {
+    while ((this.recentAttempts[0]?.at ?? Infinity) < this.now - this.keepMs) {
       this.recentAttempts.shift();
     }
   }

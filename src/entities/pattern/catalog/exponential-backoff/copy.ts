@@ -42,6 +42,14 @@ export const COPY = {
     jitterTip:
       "gRPC는 대기 기준값에 항상 0.8에서 1.2 사이 값을 곱하고, 끄는 설정이 없습니다. 끔은 곡선을 그대로 보려고 이 시뮬레이션에만 둔 보기입니다.",
     jitterOptions: { grpc: "gRPC ×0.8~1.2", none: "끔" },
+    story: {
+      rate: (count: number) => `시도 ${count}/s`,
+      stillWaiting: (count: number) => `복구됐지만 ${count}개가 아직 대기`,
+      outcome: (attempts: number, failed: number) =>
+        `장애 중 시도 ${attempts}, 실패한 호출 ${failed}`,
+      recoveryWait: (ms: string) => `복구 뒤 가장 긴 대기 ${ms}`,
+      noCap: "상한 없음",
+    },
   },
   en: {
     title: "Exponential backoff simulation",
@@ -83,5 +91,13 @@ export const COPY = {
     jitterTip:
       "gRPC always multiplies the base wait by a value between 0.8 and 1.2, and has no setting to turn it off. Off is a view of the bare curve that exists only in this simulation.",
     jitterOptions: { grpc: "gRPC ×0.8~1.2", none: "Off" },
+    story: {
+      rate: (count: number) => `${count} attempts/s`,
+      stillWaiting: (count: number) => `recovered, ${count} still waiting`,
+      outcome: (attempts: number, failed: number) =>
+        `attempts while down ${attempts}, calls failed ${failed}`,
+      recoveryWait: (ms: string) => `longest wait after recovery ${ms}`,
+      noCap: "no cap",
+    },
   },
 } as const satisfies Record<Locale, unknown>;

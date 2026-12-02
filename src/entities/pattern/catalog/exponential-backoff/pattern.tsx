@@ -27,6 +27,10 @@ export const exponentialBackoffPattern: Pattern = {
     import("@/entities/pattern/catalog/exponential-backoff/ExponentialBackoffDemo").then(
       (m) => m.ExponentialBackoffDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/exponential-backoff/ExponentialBackoffStory").then(
+      (m) => m.ExponentialBackoffStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/exponential-backoff/ExponentialBackoffThumbnail").then(
       (m) => m.ExponentialBackoffThumbnail,
