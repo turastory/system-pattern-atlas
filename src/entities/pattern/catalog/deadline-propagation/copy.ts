@@ -69,6 +69,18 @@ export const COPY = {
     timeoutTip: "클라이언트는 이 시간이 지나면 응답을 기다리지 않습니다.",
     thumbOff: "전파 없음",
     thumbOn: "전파",
+    story: {
+      sends: {
+        none: "데드라인 안 보냄",
+        absolute: "마감 시각을 보냄",
+        "grpc-timeout": "grpc-timeout(남은 시간)을 보냄",
+      },
+      clock: (ms: number) => `시계 ${ms > 0 ? "+" : ""}${ms}ms`,
+      workers: "워커",
+      wastedShort: "포기된 요청에 쓴 C 워커 시간",
+      seconds: (ms: number) => `${(ms / 1000).toFixed(1)}s`,
+      healthy: "정상",
+    },
   },
   en: {
     title: "Deadline propagation simulation",
@@ -136,5 +148,17 @@ export const COPY = {
     timeoutTip: "The client stops waiting for a reply after this long.",
     thumbOff: "no propagation",
     thumbOn: "propagation",
+    story: {
+      sends: {
+        none: "no deadline sent",
+        absolute: "sends the due time",
+        "grpc-timeout": "sends grpc-timeout (time left)",
+      },
+      clock: (ms: number) => `clock ${ms > 0 ? "+" : ""}${ms}ms`,
+      workers: "workers",
+      wastedShort: "C worker time on abandoned requests",
+      seconds: (ms: number) => `${(ms / 1000).toFixed(1)}s`,
+      healthy: "healthy",
+    },
   },
 } as const satisfies Record<Locale, unknown>;

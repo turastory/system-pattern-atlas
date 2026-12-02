@@ -27,6 +27,10 @@ export const deadlinePropagationPattern: Pattern = {
     import("@/entities/pattern/catalog/deadline-propagation/DeadlinePropagationDemo").then(
       (m) => m.DeadlinePropagationDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/deadline-propagation/DeadlinePropagationStory").then(
+      (m) => m.DeadlinePropagationStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/deadline-propagation/DeadlinePropagationThumbnail").then(
       (m) => m.DeadlinePropagationThumbnail,

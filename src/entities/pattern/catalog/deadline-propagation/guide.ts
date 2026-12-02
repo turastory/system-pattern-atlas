@@ -14,9 +14,6 @@ export const guide: PatternGuide = {
     "기다리는 것 자체가 목적인 호출입니다. 리소스 변경을 지켜보는 watch 메서드가 그렇습니다. Dropbox Courier는 모든 메서드에 데드라인을 강제하되 이런 메서드만 명시적으로 끄게 합니다.",
   ],
   tradeoffs: [
-    "절대 시각이 아니라 남은 시간을 보냅니다. gRPC는 데드라인을 이미 흐른 시간을 뺀 타임아웃으로 바꿔 보내 시계 차이(clock skew)를 피합니다. grpc-timeout 값은 8자리 이하 정수와 단위(H, M, S, m, u, n)입니다. 받는 쪽 시계가 보낸 쪽보다 앞서면 절대 시각 데드라인은 일찍 지나고, 뒤처지면 늦게까지 일합니다. 이 시뮬레이션에서는 clock skew 값을 바꿔 두 방식을 비교합니다.",
-    "남은 시간에서 조금 떼어 내고 보냅니다. 받는 쪽은 받은 순간부터 시간을 재므로 네트워크를 건너는 동안 흐른 시간이 빠지지 않습니다. SRE 책은 전송 시간과 응답 후처리를 위해 몇백 ms를 줄이라고 합니다. Envoy의 grpc_timeout_header_offset은 grpc-timeout에서 정한 값을 빼, 호출자가 취소하기 전에 Envoy가 먼저 타임아웃을 낼 가능성을 높입니다.",
-    "데드라인을 받아도 작업은 저절로 멈추지 않습니다. gRPC 서버는 데드라인이 지나면 호출을 취소하지만, 그 RPC를 위해 시작한 작업을 멈추는 것은 애플리케이션 몫입니다. 오래 걸리는 작업은 취소 여부를 주기적으로 확인하고, Go에서는 받은 context를 모든 하위 호출에 넘깁니다.",
     "Envoy는 서비스 안에서 쓴 시간을 모릅니다. Envoy는 x-envoy-expected-rq-timeout-ms에 기대 시간을 적어 보내고, respect_expected_rq_timeout을 켠 다음 Envoy는 이 값을 route timeout으로 씁니다. 서비스가 하위 호출에 남은 시간을 x-envoy-upstream-rq-timeout-ms로 실어 보내야 egress Envoy가 그 값으로 route timeout을 바꿉니다.",
     "Envoy는 내부 요청이 아니면 타임아웃 헤더를 지웁니다. x-envoy-expected-rq-timeout-ms와 x-envoy-upstream-rq-timeout-ms가 모두 대상입니다. 내부 여부는 x-forwarded-for, use_remote_address, internal_address_config로 정하고, v1.33부터는 internal_address_config에 없는 IP 주소를 내부로 보지 않습니다. use_remote_address를 켠 Envoy는 x-forwarded-for가 이미 있는 요청을 외부로 봅니다. 사이드카 ingress는 use_remote_address를 끄고, 호출하는 쪽 egress Envoy가 x-forwarded-for에 붙인 주소를 internal_address_config 범위에 넣습니다.",
   ],
