@@ -25,6 +25,10 @@ export const transactionalOutboxPattern: Pattern = {
     import("@/entities/pattern/catalog/transactional-outbox/TransactionalOutboxDemo").then(
       (m) => m.TransactionalOutboxDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/transactional-outbox/TransactionalOutboxStory").then(
+      (m) => m.TransactionalOutboxStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/transactional-outbox/TransactionalOutboxThumbnail").then(
       (m) => m.TransactionalOutboxThumbnail,

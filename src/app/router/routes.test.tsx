@@ -156,10 +156,14 @@ describe("pattern detail page", () => {
   });
 
   it.each(PATTERNS.map((pattern) => [pattern.slug, pattern] as const))(
-    "renders %s with its simulation",
+    "renders %s with its simulation or story",
     async (_slug, pattern) => {
       renderAt(patternPath(pattern));
-      const preview = screen.getByRole("region", { name: "시뮬레이션" });
+      const preview = pattern.loadStory
+        ? await screen.findByRole("region", { name: "How it works" })
+        : screen.getByRole("region", { name: "시뮬레이션" });
+      if (pattern.loadStory)
+        expect(screen.queryByRole("region", { name: "시뮬레이션" })).not.toBeInTheDocument();
       await waitFor(() =>
         expect(preview.querySelector('[aria-busy="false"]')).not.toBeEmptyDOMElement(),
       );

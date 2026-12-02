@@ -96,6 +96,11 @@ interface PatternEntry {
   readonly loadGuide: GuideLoader;
   /** Loads the controllable simulation rendered on the detail page. */
   readonly loadPreview: PreviewLoader;
+  /**
+   * Loads the entry told as a sequence of short animated chapters. When present, the detail
+   * page shows it at the head of the article instead of the full-width simulation stage.
+   */
+  readonly loadStory?: PreviewLoader;
   /** Loads the looping miniature rendered on catalog cards. It must be decorative. */
   readonly loadThumbnail: ThumbnailLoader;
 }

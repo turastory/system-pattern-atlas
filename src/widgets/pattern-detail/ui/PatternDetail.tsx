@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  createElement,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { Link, useLocation, type LinkProps } from "react-router";
 
 import { findPatternBySlug, PATTERNS } from "@/entities/pattern/catalog";
@@ -9,11 +16,13 @@ import {
   type Pattern,
   type PatternGuide,
   type PatternSource,
+  type PreviewLoader,
 } from "@/entities/pattern/model/pattern";
 
 import { localizePattern, relationReason } from "@/entities/pattern/i18n/catalogText";
 import { relatedKeywords, RELATION_ROLES } from "@/entities/pattern/model/relations";
 import { DemoPanel } from "@/widgets/pattern-detail/ui/DemoPanel";
+import { usePreviewComponent } from "@/widgets/pattern-detail/ui/PatternPreview";
 import {
   AlternativeList,
   CaseList,
@@ -31,6 +40,7 @@ import { Button } from "@/shared/ui/primitives/Button";
 import { navLinkClassName, textLinkClassName } from "@/shared/ui/primitives/textLink";
 
 const GUIDE_SECTIONS = [
+  { id: "how-it-works", label: "How it works" },
   { id: "when-to-use", label: "When to use" },
   { id: "when-not-to-use", label: "When not to use" },
   { id: "tradeoffs", label: "Trade-offs" },
@@ -197,18 +207,22 @@ const ICON_CHEVRON =
 function SectionNavigation({
   similar,
   hasCode,
+  hasStory,
 }: {
   readonly similar: readonly Pattern[];
   readonly hasCode: boolean;
+  readonly hasStory: boolean;
 }) {
   const locale = useLocale();
   const messages = useMessages();
   const { hash } = useLocation();
   const current = useSyncExternalStore(observeSectionPosition, () => getCurrentSection(hash));
-  const sections = [
-    { id: PREVIEW_ID, label: messages.detail.preview },
-    ...GUIDE_SECTIONS.filter(({ id }) => id !== "code" || hasCode),
-  ] as const;
+  const guideSections = GUIDE_SECTIONS.filter(
+    ({ id }) => (id !== "code" || hasCode) && (id !== "how-it-works" || hasStory),
+  );
+  const sections: readonly { readonly id: SectionId; readonly label: string }[] = hasStory
+    ? guideSections
+    : [{ id: PREVIEW_ID, label: messages.detail.preview }, ...guideSections];
   return (
     <aside className="hidden lg:block">
       <div className="sticky top-8">
@@ -305,6 +319,16 @@ function CodeSection({ sources }: { readonly sources: readonly PatternSource[] }
   );
 }
 
+/** The entry's story chapters, loaded with the page like the simulation stage. */
+function StoryView({ load }: { readonly load: PreviewLoader }) {
+  const component = usePreviewComponent(undefined, load);
+  return (
+    <div aria-busy={component === null} className="min-h-40">
+      {component ? createElement(component) : null}
+    </div>
+  );
+}
+
 const guides = new Map<GuideLoader, PatternGuide>();
 
 type GuideState =
@@ -393,18 +417,29 @@ export function PatternDetail({
           headingRef={headingRef}
         />
       </header>
-      {/* The stage takes the full width directly under the title strip. */}
-      <section
-        id={PREVIEW_ID}
-        aria-label={messages.detail.preview}
-        className="scroll-mt-0 border-y border-rule"
-      >
-        <DemoPanel pattern={pattern} />
-      </section>
+      {/* The stage takes the full width directly under the title strip. An entry told as a
+          story shows that in the article instead. */}
+      {pattern.loadStory ? null : (
+        <section
+          id={PREVIEW_ID}
+          aria-label={messages.detail.preview}
+          className="scroll-mt-0 border-y border-rule"
+        >
+          <DemoPanel pattern={pattern} />
+        </section>
+      )}
 
       <div className="mx-auto grid max-w-page grid-cols-1 gap-x-16 px-4 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_11rem]">
         <article className="min-w-0 max-w-article">
           <LeadText text={pattern.description} className="text-lead sm:text-intro" />
+
+          {pattern.loadStory ? (
+            <div className="mt-14 sm:mt-16">
+              <Section id="how-it-works">
+                <StoryView load={pattern.loadStory} />
+              </Section>
+            </div>
+          ) : null}
 
           {guide ? (
             <div className="mt-14 space-y-14 sm:mt-16 sm:space-y-16">
@@ -466,7 +501,11 @@ export function PatternDetail({
           <SimilarLine similar={similar} />
         </article>
 
-        <SectionNavigation similar={similar} hasCode={sources !== undefined} />
+        <SectionNavigation
+          similar={similar}
+          hasCode={sources !== undefined}
+          hasStory={pattern.loadStory !== undefined}
+        />
       </div>
       <BackToTopButton headingRef={headingRef} />
     </>

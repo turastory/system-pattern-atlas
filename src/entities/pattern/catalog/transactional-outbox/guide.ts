@@ -13,15 +13,10 @@ export const guide: PatternGuide = {
     "이벤트 소싱처럼 저장한 이벤트가 곧 상태의 원본입니다.",
   ],
   tradeoffs: [
-    "전달은 최소 한 번(at-least-once)입니다. 릴레이는 브로커 ack를 받은 뒤 발행을 기록하고(폴링은 sent_at, CDC는 읽은 로그 위치), 그 사이에 죽으면 재시작 후 같은 메시지를 다시 보냅니다. 기록을 먼저 하면 메시지를 잃으므로 순서를 바꾸지 않습니다.",
-    "컨슈머가 중복을 거릅니다. 메시지 id를 업무 변경과 같은 트랜잭션으로 처리 기록 테이블에 넣고, 이미 있는 id면 건너뜁니다. 오프셋 커밋 전에 죽어도 메시지가 다시 오므로 아웃박스가 아니어도 필요합니다.",
-    "이중 쓰기는 두 방향으로 어긋납니다. 아웃박스 없이 DB와 브로커에 따로 쓰는 방식입니다. 커밋 후 발행하면 그 사이에 죽을 때 메시지가 사라지고 다시 보낼 기록도 없습니다. 트랜잭션 안에서 먼저 발행하면 롤백 때 없는 주문의 메시지가 이미 나가 있습니다.",
-    "폴링과 로그 테일링은 지연, 순서, DB 의존이 다릅니다. 폴링 릴레이(polling publisher)는 어느 SQL DB에서나 동작하지만 폴링 간격만큼 늦고, 동시 트랜잭션이 행 순서와 다르게 커밋될 수 있어 순서를 지키기 어렵습니다. 로그 테일링(transaction log tailing, CDC)은 커밋 순서대로 읽지만 MySQL binlog, PostgreSQL WAL, DynamoDB Streams처럼 DB마다 방법이 다릅니다.",
     "Debezium Outbox Event Router는 정해진 열을 읽습니다. 이 SMT의 기본 열은 id, aggregatetype, aggregateid, payload입니다. aggregatetype이 토픽 outbox.event.<aggregatetype>을 정하고, aggregateid는 메시지 키, id는 헤더 id가 됩니다. type 열은 table.fields.additional.placement로 헤더나 봉투에 넣습니다.",
     "CDC로 읽는 테이블에서는 sent_at을 갱신하지 않습니다. Outbox Event Router는 INSERT만 온다고 가정해 DELETE는 걸러 내고, UPDATE는 table.op.invalid.behavior(warn, error, fatal, 기본 warn)에 따라 로그를 남기고 건너뛰거나 fatal이면 커넥터를 멈춥니다.",
     "순서는 집합체(aggregate) 단위로만 지켜집니다. aggregateid를 Kafka 메시지 키로 쓰면 한 주문의 이벤트가 한 파티션에서 순서대로 소비됩니다. 폴링 릴레이 여럿이 행을 나눠 가져가면 이 순서가 깨질 수 있어 예제는 릴레이를 하나만 둡니다.",
     "보낸 행은 지워야 테이블이 커지지 않습니다. 폴링 릴레이는 sent_at이 찬 행을 주기적으로 지웁니다. CDC는 같은 트랜잭션에서 INSERT 직후 DELETE해 테이블을 비워 둘 수 있습니다. 릴레이는 로그의 INSERT를 읽고 SMT는 DELETE를 버립니다.",
-    "PostgreSQL 복제 슬롯이 디스크를 채울 수 있습니다. CDC의 복제 슬롯은 커넥터가 읽지 않은 WAL을 남겨 둬서, 커넥터가 오래 멈추면 디스크가 찹니다. 쓰지 않는 슬롯은 지웁니다.",
     "PostgreSQL에서는 테이블 없이 WAL에만 쓸 수도 있습니다. pg_logical_emit_message()를 쓰는 변형입니다. transactional을 true로 주면 현재 트랜잭션에 포함되고, Debezium PostgreSQL 커넥터가 pgoutput과 PostgreSQL 14 이상에서 message 이벤트로 읽습니다. 지울 테이블이 없지만 Outbox Event Router는 쓸 수 없습니다.",
   ],
   cases: [

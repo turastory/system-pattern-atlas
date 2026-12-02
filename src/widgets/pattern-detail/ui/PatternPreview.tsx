@@ -8,7 +8,7 @@ export type PatternPreviewProps =
   | { readonly Preview: ComponentType; readonly loadPreview?: never }
   | { readonly loadPreview: PreviewLoader; readonly Preview?: never };
 
-function usePreviewComponent(
+export function usePreviewComponent(
   Preview: ComponentType | undefined,
   loadPreview: PreviewLoader | undefined,
 ): ComponentType | null {
