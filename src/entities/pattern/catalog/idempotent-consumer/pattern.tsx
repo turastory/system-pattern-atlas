@@ -26,6 +26,10 @@ export const idempotentConsumerPattern: Pattern = {
     import("@/entities/pattern/catalog/idempotent-consumer/IdempotentConsumerDemo").then(
       (m) => m.IdempotentConsumerDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/idempotent-consumer/IdempotentConsumerStory").then(
+      (m) => m.IdempotentConsumerStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/idempotent-consumer/IdempotentConsumerThumbnail").then(
       (m) => m.IdempotentConsumerThumbnail,
