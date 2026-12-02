@@ -60,6 +60,10 @@ export const COPY = {
     codel: "Codel, 시뮬레이션 값",
     codelTip:
       "folly Codel 방식입니다. 최소 대기 시간이 target을 넘는 구간이 이어지면 target의 2배보다 오래 기다린 쿼리를 버립니다. folly 기본값은 5ms, 100ms이고, 이 시뮬레이션은 100ms 틱에 맞춰 100ms, 500ms를 씁니다.",
+    story: {
+      healthy: "정상",
+      cache: (percent: number) => `캐시 ${percent}%`,
+    },
     related: "관련 항목",
     links: {
       "retry-storm": "재시도 폭주",
@@ -125,6 +129,10 @@ export const COPY = {
     codel: "Codel, simulation values",
     codelTip:
       "As in folly's Codel: while the minimum queueing delay stays above the target, queries that waited more than twice the target are dropped. folly's defaults are 5 ms and 100 ms; this simulation uses 100 ms and 500 ms to fit its 100 ms tick.",
+    story: {
+      healthy: "healthy",
+      cache: (percent: number) => `cache ${percent}%`,
+    },
     related: "Related",
     links: {
       "retry-storm": "Retry storm",

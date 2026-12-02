@@ -26,6 +26,10 @@ export const metastableFailurePattern: Pattern = {
     import("@/entities/pattern/catalog/metastable-failure/MetastableFailureDemo").then(
       (m) => m.MetastableFailureDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/metastable-failure/MetastableFailureStory").then(
+      (m) => m.MetastableFailureStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/metastable-failure/MetastableFailureThumbnail").then(
       (m) => m.MetastableFailureThumbnail,
