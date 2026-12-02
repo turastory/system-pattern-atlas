@@ -42,6 +42,17 @@ export const COPY = {
       "느려진 동안 inventory의 응답 시간입니다. 읽기 타임아웃보다 길면 호출은 타임아웃까지 허가를 쥡니다.",
     slowDown: (seconds: number) => `${seconds}초 느리게`,
     instant: "0 즉시 거절",
+    story: {
+      pool: (name: string, size: number) => `${name} ${size}`,
+      sharedPool: "공용 풀",
+      healthy: "정상",
+      sharedRejecting: "풀이 가득 차 pricing도 거절",
+      waitingBehind: "pricing이 허가를 기다림",
+      ownRejecting: "inventory만 거절",
+      stillFull: "inventory 빨라짐, 풀은 아직 가득",
+      outcome: (pricing: number, inventory: number) =>
+        `pricing 거절 ${pricing}, inventory 거절 ${inventory}`,
+    },
   },
   en: {
     title: "Bulkhead simulation",
@@ -83,5 +94,16 @@ export const COPY = {
       "inventory's answer time while it is slow. Longer than the read timeout, a call holds its permit until it times out.",
     slowDown: (seconds: number) => `Slow for ${seconds} s`,
     instant: "0 no wait",
+    story: {
+      pool: (name: string, size: number) => `${name} ${size}`,
+      sharedPool: "shared pool",
+      healthy: "healthy",
+      sharedRejecting: "pool full, pricing rejected too",
+      waitingBehind: "pricing waits for a permit",
+      ownRejecting: "only inventory rejected",
+      stillFull: "inventory fast again, pool still full",
+      outcome: (pricing: number, inventory: number) =>
+        `pricing rejected ${pricing}, inventory rejected ${inventory}`,
+    },
   },
 } as const satisfies Record<Locale, unknown>;

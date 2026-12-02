@@ -24,6 +24,8 @@ export const bulkheadPattern: Pattern = {
   loadGuide: () => import("@/entities/pattern/catalog/bulkhead/guide").then((m) => m.guide),
   loadPreview: () =>
     import("@/entities/pattern/catalog/bulkhead/BulkheadDemo").then((m) => m.BulkheadDemo),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/bulkhead/BulkheadStory").then((m) => m.BulkheadStory),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/bulkhead/BulkheadThumbnail").then(
       (m) => m.BulkheadThumbnail,
