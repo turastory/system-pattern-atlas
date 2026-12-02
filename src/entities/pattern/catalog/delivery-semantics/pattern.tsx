@@ -30,6 +30,10 @@ export const deliverySemanticsPattern: Pattern = {
     import("@/entities/pattern/catalog/delivery-semantics/DeliverySemanticsDemo").then(
       (m) => m.DeliverySemanticsDemo,
     ),
+  loadStory: () =>
+    import("@/entities/pattern/catalog/delivery-semantics/DeliverySemanticsStory").then(
+      (m) => m.DeliverySemanticsStory,
+    ),
   loadThumbnail: () =>
     import("@/entities/pattern/catalog/delivery-semantics/DeliverySemanticsThumbnail").then(
       (m) => m.DeliverySemanticsThumbnail,

@@ -12,9 +12,7 @@
   ],
   "tradeoffs": [
     "At-least-once delivery plus idempotent handling is the default pairing. Kafka guarantees at-least-once unless configured otherwise, and the SQS docs for standard queues tell you to make applications idempotent because the same message can come again. The end-to-end arguments paper reasons that if the application has to suppress duplicates anyway, that mechanism also suppresses the network's. The processed-messages table is in the idempotent-consumer entry.",
-    "Transactions add latency on the reading side. A read_committed consumer reads only up to the first offset of an open transaction, and messages after it are withheld until the transaction completes. Kafka Streams lowers the commit.interval.ms default from 30000 ms to 100 ms under exactly_once_v2. The coordinator aborts a transaction that stays open longer than transaction.timeout.ms (default 60000 ms).",
-    "A transactional.id differs per instance and stays the same across restarts. Calling initTransactions() completes transactions started by previous instances with the same id. When two producers share an id, one fails with ProducerFencedException. If the id changes on every restart, a transaction the previous instance left open is aborted by the coordinator only after transaction.timeout.ms.",
-    "The idempotent producer needs matching settings. It requires acks=all, retries above 0 and max.in.flight.requests.per.connection of 5 or less. With enable.idempotence=true set explicitly, a conflicting value fails at startup with a ConfigException. Without the explicit setting, a conflicting value starts the producer with idempotence off."
+    "A transactional.id differs per instance and stays the same across restarts. Calling initTransactions() completes transactions started by previous instances with the same id. When two producers share an id, one fails with ProducerFencedException. If the id changes on every restart, a transaction the previous instance left open is aborted by the coordinator only after transaction.timeout.ms."
   ],
   "cases": [
     {

@@ -61,6 +61,7 @@ export const COPY = {
     producerTip:
       "멱등 프로듀서는 재전송에 같은 producer id와 시퀀스 번호를 붙이고, 브로커는 이미 쓴 번호를 다시 쓰지 않습니다.",
     idempotence: "멱등 프로듀서",
+    loggedOutcomes: { once: "p-1 한 번 기록", twice: "p-1 두 번 기록" },
   },
   en: {
     title: "Delivery semantics simulation",
@@ -120,6 +121,7 @@ export const COPY = {
     producerTip:
       "An idempotent producer sends a resend with the same producer id and sequence number, and the broker does not write a number it already has.",
     idempotence: "Idempotent producer",
+    loggedOutcomes: { once: "p-1 in the log once", twice: "p-1 in the log twice" },
   },
 } as const satisfies Record<Locale, unknown>;
 
