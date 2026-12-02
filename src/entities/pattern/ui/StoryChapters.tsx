@@ -42,12 +42,13 @@ export interface StoryKeyword {
 
 /**
  * The keyword a `**term**` span names, ignoring case: the longest keyword the span starts with
- * as a whole word ("retry" doesn't name "retryThrottling"), or one that starts with the span's
- * words before a parenthesis ("최소 한 번(at-least-once)" names "최소 한 번 전달").
+ * as a whole word ("retry" doesn't name "retryThrottling"), or, when the span has a parenthesis,
+ * one that starts with the span's words before it ("최소 한 번(at-least-once)" names "최소 한 번
+ * 전달", while a bare "deadlock" names "Deadlock" rather than "Deadlock detection").
  */
 function keywordOf(span: string, keywords: readonly StoryKeyword[]): StoryKeyword | undefined {
   const text = span.toLowerCase();
-  const head = text.split("(")[0]?.trim() ?? text;
+  const head = text.includes("(") ? (text.split("(")[0]?.trim() ?? "") : "";
   const matches = keywords.filter((keyword) => {
     const term = keyword.term.toLowerCase();
     const next = text.charAt(term.length);

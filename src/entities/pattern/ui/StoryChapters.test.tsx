@@ -72,4 +72,19 @@ describe("StoryChapters marked text", () => {
     );
     expect(screen.getByText("retryThrottling", { selector: "mark" }).querySelector("a")).toBeNull();
   });
+
+  it("doesn't stretch a term without a parenthesis to a longer keyword", () => {
+    render(
+      <MemoryRouter>
+        <StoryChapters
+          keywords={[
+            { term: "Deadlock", gloss: "" },
+            { term: "Deadlock detection", gloss: "", slug: "deadlock" },
+          ]}
+          chapters={[{ title: "장", scene: null, body: ["A **deadlock** stops both."] }]}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getByText("deadlock", { selector: "mark" }).querySelector("a")).toBeNull();
+  });
 });
