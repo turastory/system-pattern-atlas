@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { runState } from "@/entities/pattern/catalog/jitter/stage";
 import { SCENES, STORY, storyRuns } from "@/entities/pattern/catalog/jitter/story";
+import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
 const result = (scene: (typeof SCENES)[keyof typeof SCENES]) => {
   const trace = storyRuns().traces.get(scene);
@@ -11,7 +12,7 @@ const result = (scene: (typeof SCENES)[keyof typeof SCENES]) => {
 
 describe("jitter story", () => {
   it("plays the chapters in the order the text tells them", () => {
-    expect(STORY.ko.map((chapter) => chapter.scene.kind)).toEqual([
+    expect(STORY.ko.chapters.map((chapter) => chapter.scene.kind)).toEqual([
       "none",
       "full",
       "equal",
@@ -54,9 +55,15 @@ describe("jitter story", () => {
     }
   });
 
+  it("introduces every key term in a chapter", () => {
+    for (const story of [STORY.ko, STORY.en])
+      for (const keyword of story.keywords)
+        expect(chapterOfKeyword(story.chapters, keyword.term)).toBeGreaterThanOrEqual(0);
+  });
+
   it("runs the same scenes in both languages", () => {
-    expect(STORY.en.map((chapter) => chapter.scene)).toEqual(
-      STORY.ko.map((chapter) => chapter.scene),
+    expect(STORY.en.chapters.map((chapter) => chapter.scene)).toEqual(
+      STORY.ko.chapters.map((chapter) => chapter.scene),
     );
   });
 });
