@@ -24,10 +24,6 @@ export const snapshotIsolationPattern: Pattern = {
   tags: ["PostgreSQL", "MySQL", "InnoDB", "Oracle", "SQL Server", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/snapshot-isolation/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/snapshot-isolation/SnapshotIsolationDemo").then(
-      (m) => m.SnapshotIsolationDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/snapshot-isolation/SnapshotIsolationStory").then(
       (m) => m.SnapshotIsolationStory,

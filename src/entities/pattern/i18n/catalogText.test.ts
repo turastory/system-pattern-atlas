@@ -115,7 +115,7 @@ describe("localized catalog", () => {
     expect(english.summary).toBe(CATALOG_TEXT_EN.patterns[first.slug]?.summary);
     expect(english.loadThumbnail).toBe(first.loadThumbnail);
     expect(english.loadGuide).toBe(englishGuideLoader(first.slug));
-    expect(english.loadPreview).toBe(first.loadPreview);
+    expect(english.loadStory).toBe(first.loadStory);
     expect(localizePattern(first, "en")).toBe(english);
     expect(localizedPatterns("en")).toHaveLength(PATTERNS.length);
   });

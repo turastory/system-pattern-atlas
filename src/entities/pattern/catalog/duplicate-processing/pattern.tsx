@@ -22,10 +22,6 @@ export const duplicateProcessingPattern: Pattern = {
   tags: ["Kafka", "Amazon SQS", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/duplicate-processing/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/duplicate-processing/DuplicateProcessingDemo").then(
-      (m) => m.DuplicateProcessingDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/duplicate-processing/DuplicateProcessingStory").then(
       (m) => m.DuplicateProcessingStory,

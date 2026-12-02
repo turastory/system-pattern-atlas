@@ -22,10 +22,6 @@ export const cacheStampedePattern: Pattern = {
     "캐시는 인기 키를 만료되거나 비워질 때까지 대신 답합니다. 첫 요청이 새 값을 다시 넣기 전까지는 모든 요청이 미스를 보고 같은 비싼 쿼리를 실행합니다. 그 구간에 들어오는 요청 수는 요청률과 재계산 시간의 곱이고, 동시 재계산이 서로를 느리게 해 구간이 더 길어집니다. 잠금, 만료 값 응답, 조기 재계산으로 이 요청들이 DB까지 가지 않게 막습니다.",
   tags: ["nginx", "Varnish", "memcached", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/cache-stampede/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/cache-stampede/CacheStampedeDemo").then(
-      (m) => m.CacheStampedeDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/cache-stampede/CacheStampedeStory").then(
       (m) => m.CacheStampedeStory,

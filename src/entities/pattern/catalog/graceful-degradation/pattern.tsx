@@ -24,10 +24,6 @@ export const gracefulDegradationPattern: Pattern = {
   tags: ["nginx", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/graceful-degradation/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/graceful-degradation/GracefulDegradationDemo").then(
-      (m) => m.GracefulDegradationDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/graceful-degradation/GracefulDegradationStory").then(
       (m) => m.GracefulDegradationStory,

@@ -22,10 +22,6 @@ export const metastableFailurePattern: Pattern = {
   tags: ["Envoy", "folly", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/metastable-failure/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/metastable-failure/MetastableFailureDemo").then(
-      (m) => m.MetastableFailureDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/metastable-failure/MetastableFailureStory").then(
       (m) => m.MetastableFailureStory,

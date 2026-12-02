@@ -23,10 +23,6 @@ export const deadlinePropagationPattern: Pattern = {
   tags: ["gRPC", "Envoy", "TypeScript", "Go", "context"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/deadline-propagation/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/deadline-propagation/DeadlinePropagationDemo").then(
-      (m) => m.DeadlinePropagationDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/deadline-propagation/DeadlinePropagationStory").then(
       (m) => m.DeadlinePropagationStory,

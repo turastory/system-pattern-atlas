@@ -3,7 +3,7 @@ import type { Pattern } from "@/entities/pattern/model/pattern";
 
 /**
  * Entries with written content, one `catalog/<slug>/pattern.tsx` each. The entry files hold
- * only card and search data plus loaders, so collecting them eagerly keeps demos, guides and
+ * only card and search data plus loaders, so collecting them eagerly keeps stories, guides and
  * thumbnails out of the initial bundle. Every other keyword shows on the roadmap.
  */
 const entryModules = import.meta.glob<Record<string, Pattern>>("./*/pattern.tsx", { eager: true });

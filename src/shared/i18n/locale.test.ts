@@ -50,11 +50,8 @@ describe("site messages", () => {
   });
 
   it("needs no language note: simulations and thumbnails are written in both languages", () => {
-    const notes = (messages: Messages) => [
-      messages.catalog.demoLanguageNote,
-      messages.detail.demoLanguageNote,
-    ];
-    expect(notes(MESSAGES.ko)).toEqual([null, null]);
-    expect(notes(MESSAGES.en)).toEqual([null, null]);
+    const notes = (messages: Messages) => [messages.catalog.demoLanguageNote];
+    expect(notes(MESSAGES.ko)).toEqual([null]);
+    expect(notes(MESSAGES.en)).toEqual([null]);
   });
 });

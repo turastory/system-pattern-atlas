@@ -100,10 +100,6 @@
   --text-code: 0.8125rem;
   --text-code--line-height: 1.85;
 
-  /* Fixed live demo stage: demo state changes never move the page. Fits the tallest demo
-     (empty state, 256px of content) with 48px padding top and bottom. */
-  --spacing-preview: 44rem;
-
   /* Content widths. */
   --container-page: 72rem;
   --container-wide: 90rem;

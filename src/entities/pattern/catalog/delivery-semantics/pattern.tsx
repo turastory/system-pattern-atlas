@@ -26,10 +26,6 @@ export const deliverySemanticsPattern: Pattern = {
   tags: ["Kafka", "Amazon SQS", "Google Pub/Sub", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/delivery-semantics/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/delivery-semantics/DeliverySemanticsDemo").then(
-      (m) => m.DeliverySemanticsDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/delivery-semantics/DeliverySemanticsStory").then(
       (m) => m.DeliverySemanticsStory,

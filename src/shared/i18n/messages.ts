@@ -92,7 +92,6 @@ const ko = {
   },
   detail: {
     sections: "이 페이지의 섹션",
-    preview: "시뮬레이션",
     code: "코드",
     similar: "비슷한 패턴",
     aliases: "다른 이름",
@@ -106,8 +105,6 @@ const ko = {
     otherPatterns: "다른 패턴",
     previous: (name: string) => `이전 패턴: ${name}`,
     next: (name: string) => `다음 패턴: ${name}`,
-    resetDemo: "처음부터",
-    demoLanguageNote: null as string | null,
   },
   source: {
     lines: (value: number) => `${value}줄`,
@@ -239,7 +236,6 @@ const en: Messages = {
   },
   detail: {
     sections: "On this page",
-    preview: "Simulation",
     code: "Code",
     similar: "Similar patterns",
     aliases: "Also called",
@@ -253,8 +249,6 @@ const en: Messages = {
     otherPatterns: "Other patterns",
     previous: (name: string) => `Previous pattern: ${name}`,
     next: (name: string) => `Next pattern: ${name}`,
-    resetDemo: "Reset demo",
-    demoLanguageNote: null,
   },
   source: {
     lines: (value: number) => count(value, "line", "lines"),

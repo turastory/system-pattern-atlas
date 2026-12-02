@@ -26,10 +26,6 @@ export const eventualConsistencyPattern: Pattern = {
   tags: ["Apache Cassandra", "Amazon DynamoDB", "Amazon S3", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/eventual-consistency/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/eventual-consistency/EventualConsistencyDemo").then(
-      (m) => m.EventualConsistencyDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/eventual-consistency/EventualConsistencyStory").then(
       (m) => m.EventualConsistencyStory,

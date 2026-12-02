@@ -22,10 +22,6 @@ export const cascadingFailurePattern: Pattern = {
   tags: ["Envoy", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/cascading-failure/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/cascading-failure/CascadingFailureDemo").then(
-      (m) => m.CascadingFailureDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/cascading-failure/CascadingFailureStory").then(
       (m) => m.CascadingFailureStory,

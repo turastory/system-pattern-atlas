@@ -22,10 +22,6 @@ export const idempotentConsumerPattern: Pattern = {
   tags: ["PostgreSQL", "Kafka", "Amazon SQS", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/idempotent-consumer/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/idempotent-consumer/IdempotentConsumerDemo").then(
-      (m) => m.IdempotentConsumerDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/idempotent-consumer/IdempotentConsumerStory").then(
       (m) => m.IdempotentConsumerStory,

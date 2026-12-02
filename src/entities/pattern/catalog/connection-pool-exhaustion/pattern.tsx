@@ -26,10 +26,6 @@ export const connectionPoolExhaustionPattern: Pattern = {
   tags: ["HikariCP", "PostgreSQL", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/connection-pool-exhaustion/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/connection-pool-exhaustion/ConnectionPoolExhaustionDemo").then(
-      (m) => m.ConnectionPoolExhaustionDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/connection-pool-exhaustion/ConnectionPoolExhaustionStory").then(
       (m) => m.ConnectionPoolExhaustionStory,

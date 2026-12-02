@@ -21,10 +21,6 @@ export const idempotencyKeyPattern: Pattern = {
     "클라이언트가 작업마다 고유한 키를 만들어 요청과 모든 재시도에 붙입니다. 서버는 처음 본 키의 요청만 실행해 응답을 키와 함께 저장하고, 같은 키의 재요청에는 저장한 응답을 돌려줍니다. 실행 중인 키에 온 요청과 같은 키로 내용이 다른 요청은 거절하고, 키는 정한 보관 기간이 지나면 지웁니다.",
   tags: ["Stripe", "PostgreSQL", "IETF draft", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/idempotency-key/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/idempotency-key/IdempotencyKeyDemo").then(
-      (m) => m.IdempotencyKeyDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/idempotency-key/IdempotencyKeyStory").then(
       (m) => m.IdempotencyKeyStory,

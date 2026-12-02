@@ -22,8 +22,6 @@ export const bulkheadPattern: Pattern = {
     "스레드, 커넥션, 동시 호출 수 같은 자원을 의존성이나 소비자마다 따로 나눠 줍니다. 한 의존성이 느려지면 자기 몫의 자원만 다 쓰고, 넘치는 호출은 잠시 기다리거나 바로 실패합니다. 다른 의존성을 부르는 호출은 자기 몫으로 계속 돌아갑니다.",
   tags: ["Resilience4j", "Spring Boot", "Envoy", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/bulkhead/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/bulkhead/BulkheadDemo").then((m) => m.BulkheadDemo),
   loadStory: () =>
     import("@/entities/pattern/catalog/bulkhead/BulkheadStory").then((m) => m.BulkheadStory),
   loadThumbnail: () =>

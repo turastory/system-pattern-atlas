@@ -23,10 +23,6 @@ export const deadLetterQueuePattern: Pattern = {
   tags: ["Amazon SQS", "Kafka", "RabbitMQ", "CloudFormation", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/dead-letter-queue/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/dead-letter-queue/DeadLetterQueueDemo").then(
-      (m) => m.DeadLetterQueueDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/dead-letter-queue/DeadLetterQueueStory").then(
       (m) => m.DeadLetterQueueStory,

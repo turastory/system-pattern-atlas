@@ -23,10 +23,6 @@ export const exponentialBackoffPattern: Pattern = {
   tags: ["gRPC", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/exponential-backoff/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/exponential-backoff/ExponentialBackoffDemo").then(
-      (m) => m.ExponentialBackoffDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/exponential-backoff/ExponentialBackoffStory").then(
       (m) => m.ExponentialBackoffStory,

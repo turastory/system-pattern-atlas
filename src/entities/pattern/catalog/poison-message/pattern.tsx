@@ -20,10 +20,6 @@ export const poisonMessagePattern: Pattern = {
     "몇 번을 받아도 처리에 실패하는 메시지 하나가 컨슈머를 멈추거나 같은 실패를 되풀이하게 합니다. 순서를 지키는 파티션이나 메시지 그룹에서는 그 뒤 메시지가 모두 기다립니다. 깨진 본문, 바뀐 직렬화 형식, 코드가 모르는 값이 흔한 원인이며, 브로커나 컨슈머가 시도 횟수를 세어 메시지를 옮기거나 건너뛰기 전까지 이어집니다.",
   tags: ["Kafka Connect", "Kafka", "Amazon SQS", "RabbitMQ", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/poison-message/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/poison-message/PoisonMessageDemo").then(
-      (m) => m.PoisonMessageDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/poison-message/PoisonMessageStory").then(
       (m) => m.PoisonMessageStory,

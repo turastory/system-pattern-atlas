@@ -17,10 +17,8 @@ export interface PatternAlternative {
  */
 export type SourceLoader = () => Promise<{ readonly default: string }>;
 
-/**
- * Loads an interactive demo component on demand so the catalog page does not download every demo.
- */
-export type PreviewLoader = () => Promise<ComponentType>;
+/** Loads an entry's story chapters on demand so the catalog page does not download every story. */
+export type StoryLoader = () => Promise<ComponentType>;
 
 /**
  * Loads a catalog thumbnail when its card nears the viewport, so the initial catalog bundle
@@ -92,13 +90,8 @@ interface PatternEntry {
   readonly tags: readonly string[];
   /** Loads the detail-page guidance (when to use, alternatives, cases). */
   readonly loadGuide: GuideLoader;
-  /** Loads the controllable simulation rendered on the detail page. */
-  readonly loadPreview: PreviewLoader;
-  /**
-   * Loads the entry told as a sequence of short animated chapters. When present, the detail
-   * page shows it at the head of the article instead of the full-width simulation stage.
-   */
-  readonly loadStory?: PreviewLoader;
+  /** Loads the entry told as a sequence of short animated chapters, shown on the detail page. */
+  readonly loadStory: StoryLoader;
   /** Loads the looping miniature rendered on catalog cards. It must be decorative. */
   readonly loadThumbnail: ThumbnailLoader;
 }

@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type ComponentType,
   type ReactNode,
 } from "react";
 import { Link, useLocation, type LinkProps } from "react-router";
@@ -16,13 +17,11 @@ import {
   type Pattern,
   type PatternGuide,
   type PatternSource,
-  type PreviewLoader,
+  type StoryLoader,
 } from "@/entities/pattern/model/pattern";
 
 import { localizePattern, relationReason } from "@/entities/pattern/i18n/catalogText";
 import { relatedKeywords, RELATION_ROLES } from "@/entities/pattern/model/relations";
-import { DemoPanel } from "@/widgets/pattern-detail/ui/DemoPanel";
-import { usePreviewComponent } from "@/widgets/pattern-detail/ui/PatternPreview";
 import {
   AlternativeList,
   CaseList,
@@ -48,11 +47,9 @@ const GUIDE_SECTIONS = [
   { id: "code", label: "Code" },
 ] as const;
 
-/** The simulation stage heads the section list. */
-const PREVIEW_ID = "preview";
-const SECTION_IDS = [PREVIEW_ID, ...GUIDE_SECTIONS.map(({ id }) => id)] as const;
+const SECTION_IDS = GUIDE_SECTIONS.map(({ id }) => id);
 
-type SectionId = (typeof SECTION_IDS)[number];
+type SectionId = (typeof GUIDE_SECTIONS)[number]["id"];
 
 function SectionLink({ id, ...props }: Omit<LinkProps, "to" | "id"> & { readonly id: SectionId }) {
   const { pathname, search } = useLocation();
@@ -238,11 +235,9 @@ const ICON_CHEVRON =
 function SectionNavigation({
   similar,
   hasCode,
-  hasStory,
 }: {
   readonly similar: readonly Pattern[];
   readonly hasCode: boolean;
-  readonly hasStory: boolean;
 }) {
   const locale = useLocale();
   const messages = useMessages();
@@ -250,12 +245,7 @@ function SectionNavigation({
   const current = useSyncExternalStore(observeSectionPosition, () => getCurrentSection(hash));
   const outlineSnapshot = useSyncExternalStore(observeSectionPosition, getChapterOutline);
   const outline = JSON.parse(outlineSnapshot) as ChapterOutline;
-  const guideSections = GUIDE_SECTIONS.filter(
-    ({ id }) => (id !== "code" || hasCode) && (id !== "how-it-works" || hasStory),
-  );
-  const sections: readonly { readonly id: SectionId; readonly label: string }[] = hasStory
-    ? guideSections
-    : [{ id: PREVIEW_ID, label: messages.detail.preview }, ...guideSections];
+  const sections = GUIDE_SECTIONS.filter(({ id }) => id !== "code" || hasCode);
   return (
     <aside className="hidden lg:block">
       <div className="sticky top-8">
@@ -357,9 +347,40 @@ function CodeSection({ sources }: { readonly sources: readonly PatternSource[] }
   );
 }
 
-/** The entry's story chapters, loaded with the page like the simulation stage. */
-function StoryView({ load }: { readonly load: PreviewLoader }) {
-  const component = usePreviewComponent(undefined, load);
+/**
+ * Story components already loaded on this visit. Coming back to a page renders the story on the
+ * first pass, so the page has its full height when the router restores the scroll position.
+ */
+const loadedStories = new Map<StoryLoader, ComponentType>();
+
+function useStoryComponent(load: StoryLoader): ComponentType | null {
+  const [loaded, setLoaded] = useState<{
+    readonly load: StoryLoader;
+    readonly Component: ComponentType;
+  } | null>(() => {
+    const Component = loadedStories.get(load);
+    return Component ? { load, Component } : null;
+  });
+
+  useEffect(() => {
+    if (loadedStories.has(load)) return;
+    let cancelled = false;
+    void load().then((Component) => {
+      loadedStories.set(load, Component);
+      if (!cancelled) setLoaded({ load, Component });
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [load]);
+
+  if (loaded && loaded.load === load) return loaded.Component;
+  return loadedStories.get(load) ?? null;
+}
+
+/** The entry's story chapters, loaded with the page. */
+function StoryView({ load }: { readonly load: StoryLoader }) {
+  const component = useStoryComponent(load);
   return (
     <div aria-busy={component === null} className="min-h-40">
       {component ? createElement(component) : null}
@@ -415,8 +436,8 @@ function usePatternGuide(load: GuideLoader): GuideState & { readonly retry: () =
 }
 
 /**
- * Full page for a single pattern: a slim title strip, the simulation stage across the full
- * width, then the guidance as an article with the section rail beside it.
+ * Full page for a single pattern: a slim title strip, then the story chapters and the guidance
+ * as an article with the section rail beside it.
  */
 export function PatternDetail({
   pattern,
@@ -446,29 +467,16 @@ export function PatternDetail({
       <header>
         <TitleStrip pattern={pattern} breadcrumb={breadcrumb} headingRef={headingRef} />
       </header>
-      {/* The stage takes the full width directly under the title strip. An entry told as a
-          story shows that in the article instead. */}
-      {pattern.loadStory ? null : (
-        <section
-          id={PREVIEW_ID}
-          aria-label={messages.detail.preview}
-          className="scroll-mt-0 border-y border-rule"
-        >
-          <DemoPanel pattern={pattern} />
-        </section>
-      )}
 
       <div className="mx-auto grid max-w-page grid-cols-1 gap-x-16 px-4 pt-12 sm:px-6 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_11rem]">
         <article className="min-w-0 max-w-article">
           <LeadText text={pattern.description} className="text-lead sm:text-intro" />
 
-          {pattern.loadStory ? (
-            <div className="mt-14 sm:mt-16">
-              <Section id="how-it-works">
-                <StoryView load={pattern.loadStory} />
-              </Section>
-            </div>
-          ) : null}
+          <div className="mt-14 sm:mt-16">
+            <Section id="how-it-works">
+              <StoryView load={pattern.loadStory} />
+            </Section>
+          </div>
 
           {guide ? (
             <div className="mt-14 space-y-14 sm:mt-16 sm:space-y-16">
@@ -525,11 +533,7 @@ export function PatternDetail({
           <SimilarLine similar={similar} />
         </article>
 
-        <SectionNavigation
-          similar={similar}
-          hasCode={sources !== undefined}
-          hasStory={pattern.loadStory !== undefined}
-        />
+        <SectionNavigation similar={similar} hasCode={sources !== undefined} />
       </div>
       <BackToTopButton headingRef={headingRef} />
     </>

@@ -21,10 +21,6 @@ export const changeDataCapturePattern: Pattern = {
   tags: ["Debezium", "MySQL", "PostgreSQL", "Kafka Connect", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/change-data-capture/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/change-data-capture/ChangeDataCaptureDemo").then(
-      (m) => m.ChangeDataCaptureDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/change-data-capture/ChangeDataCaptureStory").then(
       (m) => m.ChangeDataCaptureStory,

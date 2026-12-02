@@ -19,8 +19,6 @@ export const retryStormPattern: Pattern = {
     "서버가 느려지거나 실패하면 클라이언트는 재시도합니다. 클라이언트가 많거나 여러 층이 저마다 재시도하면, 장애로 처리량이 줄어든 바로 그때 서버에 오는 요청이 몇 배로 늘어납니다. 층마다 3번 시도하는 3층 구조에서는 사용자 요청 하나가 맨 아래에서 최대 27번 시도가 됩니다. 늘어난 부하는 원인이 사라진 뒤에도 서버를 과부하에 묶어 둘 수 있습니다.",
   tags: ["gRPC", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/retry-storm/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/retry-storm/RetryStormDemo").then((m) => m.RetryStormDemo),
   loadStory: () =>
     import("@/entities/pattern/catalog/retry-storm/RetryStormStory").then((m) => m.RetryStormStory),
   loadThumbnail: () =>

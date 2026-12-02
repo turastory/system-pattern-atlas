@@ -21,10 +21,6 @@ export const transactionalOutboxPattern: Pattern = {
   tags: ["Debezium", "PostgreSQL", "Kafka", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/transactional-outbox/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/transactional-outbox/TransactionalOutboxDemo").then(
-      (m) => m.TransactionalOutboxDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/transactional-outbox/TransactionalOutboxStory").then(
       (m) => m.TransactionalOutboxStory,

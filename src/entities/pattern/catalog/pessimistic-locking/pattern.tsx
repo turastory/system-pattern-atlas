@@ -24,10 +24,6 @@ export const pessimisticLockingPattern: Pattern = {
   tags: ["PostgreSQL", "MySQL", "InnoDB", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/pessimistic-locking/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/pessimistic-locking/PessimisticLockingDemo").then(
-      (m) => m.PessimisticLockingDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/pessimistic-locking/PessimisticLockingStory").then(
       (m) => m.PessimisticLockingStory,

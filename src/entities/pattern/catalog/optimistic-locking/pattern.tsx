@@ -26,10 +26,6 @@ export const optimisticLockingPattern: Pattern = {
   tags: ["PostgreSQL", "MySQL", "JPA", "HTTP", "DynamoDB", "TypeScript", "Go"],
   loadGuide: () =>
     import("@/entities/pattern/catalog/optimistic-locking/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/optimistic-locking/OptimisticLockingDemo").then(
-      (m) => m.OptimisticLockingDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/optimistic-locking/OptimisticLockingStory").then(
       (m) => m.OptimisticLockingStory,

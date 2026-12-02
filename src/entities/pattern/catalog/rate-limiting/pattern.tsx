@@ -26,10 +26,6 @@ export const rateLimitingPattern: Pattern = {
     "클라이언트마다 일정 시간에 보낼 수 있는 요청 수를 정하고, 넘는 요청은 429 Too Many Requests로 거절하거나 늦춥니다. 세는 방법으로 토큰 버킷, 리키 버킷, 고정 윈도, 슬라이딩 윈도가 있고, 몰림을 얼마나 허용하는지가 서로 다릅니다. 한도는 프로세스 안에서 셀 수도 있고, 여러 인스턴스가 공유하는 저장소에서 셀 수도 있습니다.",
   tags: ["Envoy", "Nginx", "TypeScript", "Go"],
   loadGuide: () => import("@/entities/pattern/catalog/rate-limiting/guide").then((m) => m.guide),
-  loadPreview: () =>
-    import("@/entities/pattern/catalog/rate-limiting/RateLimitingDemo").then(
-      (m) => m.RateLimitingDemo,
-    ),
   loadStory: () =>
     import("@/entities/pattern/catalog/rate-limiting/RateLimitingStory").then(
       (m) => m.RateLimitingStory,
