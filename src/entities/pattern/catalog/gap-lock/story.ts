@@ -140,7 +140,7 @@ export const STORY: Record<
         scene: SCENES.postgres,
         body: [
           "PostgreSQL의 FOR UPDATE는 돌려준 행만 잠급니다. 이 장면은 1장과 같은 순서를 PostgreSQL 17.12 READ COMMITTED에서 기록한 실행입니다. room = 25 FOR UPDATE 뒤의 room 25 INSERT가 기다리지 않았고, REPEATABLE READ에서도 같았습니다.",
-          "SERIALIZABLE의 **술어 잠금**(SIReadLock)은 아무것도 막지 않습니다.",
+          "SERIALIZABLE의 **술어 잠금**(SIReadLock)은 아무것도 막지 않습니다. 동시에 실행된 트랜잭션들이 무엇을 읽었는지 기록해 두었다가, 그 조합이 직렬 실행 순서와 맞지 않을 때 한 트랜잭션을 serialization failure로 실패시킵니다. 기다리게 하는 대신 실패시키므로 교착에 관여하지 않고, 애플리케이션은 실패한 트랜잭션을 다시 시도해야 합니다.",
         ],
       },
     ],
@@ -250,7 +250,7 @@ export const STORY: Record<
         scene: SCENES.postgres,
         body: [
           "In PostgreSQL, FOR UPDATE locks only the rows it returned. This scene records the order of chapter 1 on PostgreSQL 17.12 at READ COMMITTED. The INSERT of room 25 after room = 25 FOR UPDATE did not wait, and the same held at REPEATABLE READ.",
-          "SERIALIZABLE's **predicate lock** (SIReadLock) blocks nothing.",
+          "SERIALIZABLE's **predicate lock** (SIReadLock) blocks nothing. PostgreSQL records what concurrent transactions read, and when the combination can't match any serial order, it fails one transaction with a serialization failure. Because it fails a transaction instead of making it wait, it plays no part in deadlocks, and the application has to retry the failed transaction.",
         ],
       },
     ],
