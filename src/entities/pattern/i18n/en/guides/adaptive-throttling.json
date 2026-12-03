@@ -1,0 +1,61 @@
+{
+  "origin": "Introduced in chapter 21 of the Google SRE book, \"Handling Overload\" (2016), as Google's way of implementing client-side throttling.",
+  "whenToUse": [
+    "When rejecting costs the backend about as much as processing. The Google SRE book says rejecting a request that needs a simple RAM lookup is almost as expensive as running it. The backend can then become overloaded even though most of its CPU goes to rejecting. A request the client drops never reaches the network.",
+    "When many clients must each send less with no coordination. Each client decides from its own requests and accepts, with no extra dependency or latency. The SRE book says request rates stay stable even in large overloads, and with K = 2 the backend ends up rejecting one request for each request it processes.",
+    "When one place sees every call. Envoy's admission_control filter applies the same formula in a sidecar, and go-zero and Kratos implement it as an RPC breaker. Every call gets it without changing application code."
+  ],
+  "whenNotToUse": [
+    "When a client sends requests only very sporadically. Each client's view of the backend's state shrinks drastically. The SRE book says ways to increase this visibility tend to be expensive.",
+    "When failures are not caused by overload. Bad requests or auth errors do not go away when less is sent. By default, Envoy admission_control counts HTTP responses below 500 and gRPC codes such as InvalidArgument and NotFound as successes, keeping them out of the rejection probability.",
+    "When calls to the backend must stop completely for a while. Adaptive throttling drops with a probability, so some requests keep reaching the backend. Envoy admission_control caps the rejection probability with max_rejection_probability, 80% by default. To stop them all, use a circuit breaker."
+  ],
+  "cases": [
+    {
+      "title": "Google: client-side adaptive throttling",
+      "scenario": "Clients cut what they send themselves, to save the backend the cost of rejecting requests from customers out of quota. Each client task counts requests and accepts over the last two minutes, and K is usually 2. Separate statistics are kept per request criticality. Retries are capped separately, at three attempts per request and by a per-client retry budget.",
+      "sourceLabel": "Google SRE Book: Handling Overload",
+      "sourceUrl": "https://sre.google/sre-book/handling-overload/"
+    },
+    {
+      "title": "Envoy admission_control: the same formula on success rate",
+      "scenario": "An HTTP filter rejects requests with a probability from the success rate in a sliding window. The docs say it is based on client-side throttling from the Google SRE handbook. The probability is ((n_total - n_success / sr_threshold) / (n_total + 1))^(1 / aggression), with sampling_window 30 s, sr_threshold 95% and max_rejection_probability 80% by default. Success rates are computed per worker thread. Unlike the book, requests the filter rejects are not counted in n_total.",
+      "sourceLabel": "Envoy Docs (v1.36.4): Admission Control",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/configuration/http/http_filters/admission_control_filter"
+    },
+    {
+      "title": "go-zero: googleBreaker",
+      "scenario": "The circuit breaker of a Go microservice framework uses the formula. It counts a 10 s window in 40 buckets of 250 ms with K = 1.5. When the latest buckets keep failing, it lowers K down to 1.1. With 5 requests or fewer it drops nothing, and once 1 s has passed since the last pass it forces one request through.",
+      "sourceLabel": "GitHub: zeromicro/go-zero core/breaker/googlebreaker.go",
+      "sourceUrl": "https://github.com/zeromicro/go-zero/blob/e0c16059d9cd330957b6bb2ea00744f05a9747f1/core/breaker/googlebreaker.go"
+    },
+    {
+      "title": "Kratos: the SRE breaker",
+      "scenario": "The aegis library of the Go framework Kratos implements the formula as a circuit breaker. K is 1 / success, and success defaults to 0.6 in the code. It counts a 3 s window in 10 buckets and drops nothing under 100 requests.",
+      "sourceLabel": "GitHub: go-kratos/aegis circuitbreaker/sre/sre.go",
+      "sourceUrl": "https://github.com/go-kratos/aegis/blob/99110a3f05f44234f21d65f79be71d1e2706937d/circuitbreaker/sre/sre.go"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "When a failing target must be cut off completely for a while. Once the failure rate passes a threshold, every call fails at once, and trial calls bring it back after a wait."
+    },
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "When only retries, not new requests, should be cut. It caps the share of retries among all requests. The two are often used together."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When rejecting is much cheaper than processing. The server rejects excess requests early from its own state."
+    },
+    {
+      "name": "Adaptive Concurrency Limit",
+      "slug": "adaptive-concurrency-limit",
+      "reason": "When what is sent should follow latency rather than the rejection rate. The limit on requests in flight is corrected from changes in latency."
+    }
+  ]
+}

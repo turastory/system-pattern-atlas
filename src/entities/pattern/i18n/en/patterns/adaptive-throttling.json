@@ -1,0 +1,12 @@
+{
+  "summary": "The client drops requests itself before sending them, from its recent share of rejections.",
+  "description": "Each client counts, over the last two minutes, the requests it attempted (requests) and the requests the backend accepted (accepts). Once requests exceed K times accepts, a new request is rejected before it reaches the network with probability max(0, (requests - K x accepts) / (requests + 1)). Rejecting costs the backend resources too, so the client sends less of what would be rejected. The Google SRE book introduced it, and Envoy's admission_control filter and the breakers in go-zero and Kratos use the same formula.",
+  "aliases": [
+    "adaptive throttling",
+    "client-side throttling",
+    "requests accepts",
+    "admission_control",
+    "googleBreaker",
+    "SRE breaker"
+  ]
+}

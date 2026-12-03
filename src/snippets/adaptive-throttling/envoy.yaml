@@ -1,0 +1,67 @@
+# Envoy v1.36: an egress sidecar that throttles a client's calls to its backend with the
+# admission_control filter, the Google SRE book's client-side throttling. The filter rejects a
+# request locally (503) with probability
+#   max(0, (rq_count - rq_success_count / sr_threshold) / (rq_count + 1)) ^ (1 / aggression)
+# so sr_threshold 50% is the book's K = 2 in the formula (successes / 0.5 = 2 x accepts). Unlike
+# the book, requests the filter rejects are not counted in rq_count.
+# Checked with `envoy --mode validate` (research/verify/adaptive-throttling/run.sh).
+static_resources:
+  listeners:
+    - name: egress_backend
+      address:
+        socket_address: { address: 127.0.0.1, port_value: 9001 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: egress_backend
+                route_config:
+                  virtual_hosts:
+                    - name: backend
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route: { cluster: backend, timeout: 1s }
+                http_filters:
+                  - name: envoy.filters.http.admission_control
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.admission_control.v3.AdmissionControl
+                      # The book counts the last two minutes (default 30s).
+                      sampling_window: 120s
+                      # K = 1 / sr_threshold: 50% is K = 2 (default 95%).
+                      sr_threshold:
+                        default_value: { value: 50.0 }
+                        runtime_key: admission_control.sr_threshold
+                      # 1.0 keeps the book's linear formula (default 1.0).
+                      aggression:
+                        default_value: 1.0
+                        runtime_key: admission_control.aggression
+                      # Never throttle below 1 request/s on average over the window (default 0).
+                      rps_threshold:
+                        default_value: 1
+                        runtime_key: admission_control.rps_threshold
+                      # The book has no cap; Envoy's default is 80%.
+                      max_rejection_probability:
+                        default_value: { value: 95.0 }
+                        runtime_key: admission_control.max_rejection_probability
+                      success_criteria:
+                        # The backend's overload answers (5xx) are failures; 4xx count as
+                        # successes because sending less would not change them.
+                        http_criteria:
+                          http_success_status:
+                            - { start: 100, end: 500 }
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: backend
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: backend
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: backend.internal, port_value: 8080 }
