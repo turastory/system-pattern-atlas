@@ -29,11 +29,11 @@ const PLANNED = ROADMAP_TOPICS.flatMap((topic) =>
 ).findLast(({ entry }) => entry.priority !== "완료");
 
 describe("catalog page", () => {
-  it("counts every collected keyword once and the written entries as simulations", () => {
+  it("counts every collected keyword once and the written entries as published", () => {
     renderAt("/");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("시스템 패턴 사전");
     expect(screen.getByRole("status")).toHaveTextContent(
-      `${KEYWORDS.length}개 항목, 시뮬레이션 ${PATTERNS.length}개`,
+      `${KEYWORDS.length}개 항목, 공개 ${PATTERNS.length}개`,
     );
     const itemLinks = screen
       .getAllByRole("link")

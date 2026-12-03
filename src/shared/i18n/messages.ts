@@ -69,7 +69,7 @@ const ko = {
       "중복 결제",
       "데드락",
     ] as readonly string[],
-    status: (total: number, demos: number) => `${total}개 항목, 시뮬레이션 ${demos}개`,
+    status: (total: number, demos: number) => `${total}개 항목, 공개 ${demos}개`,
     emptyCategory: "이 카테고리에는 아직 패턴이 없어요",
     tryOtherWords: "다른 이름이나 증상으로 찾아보세요.",
     showAll: "전체 패턴 보기",
@@ -82,12 +82,12 @@ const ko = {
     searchResults: "검색 결과",
     patternDemos: "패턴",
     references: "준비 중인 항목",
-    demo: "시뮬레이션",
+    demo: "애니메이션",
     /** Shown only where the demos are in another language than the page. */
     demoLanguageNote: null as string | null,
   },
   entryStatus: {
-    demo: "시뮬레이션 있음",
+    demo: "공개",
     planned: "준비 중",
   },
   detail: {
@@ -215,7 +215,7 @@ const en: Messages = {
       "deadlock",
     ],
     status: (total: number, demos: number) =>
-      `${count(total, "item", "items")}, ${count(demos, "simulation", "simulations")}`,
+      `${count(total, "item", "items")}, ${demos} published`,
     emptyCategory: "No patterns in this category yet",
     tryOtherWords: "Try another name or describe the symptom.",
     showAll: "Show all patterns",
@@ -227,11 +227,11 @@ const en: Messages = {
     searchResults: "Search results",
     patternDemos: "Patterns",
     references: "Planned entries",
-    demo: "Simulation",
+    demo: "Animated",
     demoLanguageNote: null,
   },
   entryStatus: {
-    demo: "Simulation available",
+    demo: "Published",
     planned: "Planned",
   },
   detail: {
