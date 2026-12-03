@@ -1,0 +1,14 @@
+{
+  "summary": "Refills tokens at a fixed rate and spends one per request, allowing bursts up to the bucket size.",
+  "description": "The bucket holds a set number of tokens and starts full. Tokens come back at a set number per second, and each request takes one. With no token left, a request is rejected or made to wait for the next token. The refill rate sets the average rate and the bucket size sets how much can come at once. AWS API Gateway, Envoy local_ratelimit, golang.org/x/time/rate and Linux tc's TBF work this way.",
+  "aliases": [
+    "token bucket algorithm",
+    "burst",
+    "burstLimit",
+    "rateLimit",
+    "x/time/rate",
+    "TBF",
+    "max_tokens",
+    "tokens_per_fill"
+  ]
+}

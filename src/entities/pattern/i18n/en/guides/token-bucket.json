@@ -1,0 +1,66 @@
+{
+  "whenToUse": [
+    "When the average rate must hold but short bursts should still get in. The refill rate sets the average and the bucket size sets how much is taken at once. AWS API Gateway takes the two as rateLimit and burstLimit, and golang.org/x/time/rate as r and b.",
+    "When requests over the limit are rejected at once and told when to come back. The time until one token is back can be computed and used as the Retry-After value. API Gateway and Envoy local_ratelimit answer 429 when no token is left.",
+    "When the sender slows itself down to the other side's limit. Instead of rejecting, the request waits for the next token. In golang.org/x/time/rate, Wait blocks until a token can be obtained, and returns an error at once if the expected wait exceeds the context's deadline."
+  ],
+  "whenNotToUse": [
+    "When output must be evenly spaced, with no bursts. A token bucket lets an idle client send a full bucket at once. Even with a queue in front, as in Linux tc's TBF, up to the bucket size goes out at once unless a peakrate is also set. Queuing requests and sending them only at a steady rate fits better.",
+    "When several instances must hold one limit together. A bucket per process multiplies the limit by the number of instances. Envoy local_ratelimit buckets are per Envoy process by default. Stripe keeps its buckets in Redis and shares them.",
+    "When the contract forbids going over the limit even once. Over a span T, up to the bucket size plus rate x T gets through. AWS treats API Gateway throttles as targets applied on a best-effort basis and says other factors can cause limits to be overrun."
+  ],
+  "cases": [
+    {
+      "title": "AWS API Gateway: token buckets per account, stage and usage plan",
+      "scenario": "API requests are limited by token buckets at several levels. A token counts for a request; the throttling rate is the tokens added per second and the burst is the bucket's capacity. The order is per-client or per-method limits in a usage plan, per-method limits on a stage, the account limit, then AWS Regional throttling. The account default is 10,000 requests per second with a bucket capacity of 5,000 per Region, and 2,500 and 1,250 in some Regions.",
+      "sourceLabel": "AWS Docs: Throttle requests to your REST APIs",
+      "sourceUrl": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+    },
+    {
+      "title": "Stripe: buckets in Redis",
+      "scenario": "Per-user request limits are counted in a central bucket. Each request takes a token from a centralized bucket host, and a request is rejected when the bucket is empty. It is implemented on Redis, and was changed to let users briefly burst above the cap for real-time events such as a flash sale.",
+      "sourceLabel": "Stripe Blog: Scaling your API with rate limiters",
+      "sourceUrl": "https://stripe.com/blog/rate-limiters"
+    },
+    {
+      "title": "Envoy local_ratelimit: from timer refill to refill on access",
+      "scenario": "The same settings got a different way of adding tokens. The token_bucket setting is defined as adding tokens_per_fill during each fill_interval, never above max_tokens. v1.31.0 replaced the timer-based bucket with one that refills tokens when the bucket is accessed. A runtime guard can temporarily bring back the old behavior.",
+      "sourceLabel": "Envoy 1.31.0 release notes",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.31.0/version_history/v1.31/v1.31.0"
+    },
+    {
+      "title": "Linux tc TBF: pacing packets with a token bucket",
+      "scenario": "A network interface's send rate is shaped with a token bucket. On creation TBF is stocked with tokens for the traffic that can be burst in one go, and tokens then arrive at a steady rate. With no tokens, packets wait in a queue until they can be sent. burst is the bucket size, and limit or latency sets how much can queue.",
+      "sourceLabel": "Linux man page: tc-tbf(8)",
+      "sourceUrl": "https://man7.org/linux/man-pages/man8/tc-tbf.8.html"
+    },
+    {
+      "title": "Amazon EBS gp2: I/O credits",
+      "scenario": "Disk IOPS bursts are allowed from a credit balance. gp2 volumes smaller than 1 TiB spend credits to burst to 3,000 IOPS. At or below baseline they earn 3 credits per GiB per second, up to an accrual limit of 5.4 million credits. The balance shows in the CloudWatch BurstBalance metric.",
+      "sourceLabel": "AWS Docs: Amazon EBS General Purpose SSD volumes",
+      "sourceUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Leaky Bucket",
+      "slug": "leaky-bucket",
+      "reason": "When output must be evenly spaced, with no bursts. The leaky bucket as a queue holds requests and lets them out one at a time at a steady rate. The leaky bucket as a meter takes the same requests as a token bucket."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "When where and how to apply the limit matters more than how to count. It compares fixed windows, sliding windows and token buckets, and covers local and global limits."
+    },
+    {
+      "name": "Sliding Window Rate Limit",
+      "slug": "sliding-window",
+      "reason": "When the limit must be stated as requests per window. It counts requests in a time window, such as N per minute, with no separate burst allowance."
+    },
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "When only retries, not all requests, should be limited. In gRPC, retryThrottling takes one token per failed call and adds tokenRatio per success, and stops retrying while tokens are at or below half of maxTokens."
+    }
+  ]
+}

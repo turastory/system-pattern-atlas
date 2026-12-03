@@ -1,0 +1,67 @@
+# AWS API Gateway (REST) throttles with token buckets: rateLimit is the rate, in requests per
+# second, that tokens are added, and burstLimit is the capacity of the bucket. Over the limit a
+# client may get 429 Too Many Requests. Limits are targets applied on a best-effort basis.
+# Checked with cfn-lint (research/verify/token-bucket/run.sh).
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  Api:
+    Type: AWS::ApiGateway::RestApi
+    Properties:
+      Name: orders-api
+  OrdersResource:
+    Type: AWS::ApiGateway::Resource
+    Properties:
+      RestApiId: { Ref: Api }
+      ParentId: { "Fn::GetAtt": [Api, RootResourceId] }
+      PathPart: orders
+  GetOrders:
+    Type: AWS::ApiGateway::Method
+    Properties:
+      RestApiId: { Ref: Api }
+      ResourceId: { Ref: OrdersResource }
+      HttpMethod: GET
+      AuthorizationType: NONE
+      ApiKeyRequired: true
+      Integration:
+        Type: MOCK
+        RequestTemplates: { application/json: '{"statusCode": 200}' }
+        IntegrationResponses: [{ StatusCode: "200" }]
+      MethodResponses: [{ StatusCode: "200" }]
+  Deployment:
+    Type: AWS::ApiGateway::Deployment
+    DependsOn: GetOrders
+    Properties:
+      RestApiId: { Ref: Api }
+  Prod:
+    Type: AWS::ApiGateway::Stage
+    Properties:
+      RestApiId: { Ref: Api }
+      DeploymentId: { Ref: Deployment }
+      StageName: prod
+      # One bucket per method for all clients together: 100 tokens/s, room for 200 at once.
+      MethodSettings:
+        - ResourcePath: "/*"
+          HttpMethod: "*"
+          ThrottlingRateLimit: 100
+          ThrottlingBurstLimit: 200
+  # One bucket per API key: an idle client may send 10 at once, then 5 per second.
+  BasicPlan:
+    Type: AWS::ApiGateway::UsagePlan
+    Properties:
+      UsagePlanName: basic
+      ApiStages:
+        - ApiId: { Ref: Api }
+          Stage: { Ref: Prod }
+      Throttle:
+        RateLimit: 5
+        BurstLimit: 10
+  PartnerKey:
+    Type: AWS::ApiGateway::ApiKey
+    Properties:
+      Enabled: true
+  PartnerKeyOnBasic:
+    Type: AWS::ApiGateway::UsagePlanKey
+    Properties:
+      KeyId: { Ref: PartnerKey }
+      KeyType: API_KEY
+      UsagePlanId: { Ref: BasicPlan }

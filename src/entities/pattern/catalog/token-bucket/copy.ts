@@ -1,0 +1,76 @@
+import type { RowLabel } from "@/entities/pattern/catalog/token-bucket/story";
+import type { Locale } from "@/shared/i18n/locale";
+
+const seconds = (ms: number) => `${(ms / 1000).toFixed(2)}s`;
+
+/** Words on the token bucket scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "토큰 버킷 시뮬레이션",
+    client: "클라이언트",
+    tokens: (value: number) => `토큰 ${value.toFixed(1)}`,
+    rows: {
+      plan: "rateLimit 5, burstLimit 10",
+      small: "burstLimit 1",
+      large: "burstLimit 10",
+      timer: "fill_interval 1s",
+      continuous: "연속 충전",
+      reject: "토큰이 없으면 거절",
+      wait: "토큰이 없으면 대기, 최대 1s",
+    } satisfies Record<RowLabel, string>,
+    short: {
+      plan: "몰림",
+      small: "burstLimit 1",
+      large: "burstLimit 10",
+      timer: "타이머",
+      continuous: "연속",
+      reject: "거절",
+      wait: "대기",
+    } satisfies Record<RowLabel, string>,
+    passedLastSecond: (n: number) => `1초 통과 ${n}`,
+    waiting: (n: number) => `대기 ${n}`,
+    now: "지금",
+    ago: "3초 전",
+    sending: (rps: number) => `초당 ${rps}건 보냄`,
+    burst: (count: number) => `한꺼번에 ${count}건`,
+    idle: "쉬는 중",
+    tally: (name: string, allowed: number, sent: number) => `${name} ${allowed}/${sent}`,
+    spread: (name: string, count: number, spanMs: number) => `${name} ${count}건이 ${spanMs}ms에`,
+    maxWait: (ms: number) => `최대 대기 ${seconds(ms)}`,
+    passed: (parts: string) => `통과: ${parts}`,
+  },
+  en: {
+    title: "Token bucket simulation",
+    client: "Client",
+    tokens: (value: number) => `tokens ${value.toFixed(1)}`,
+    rows: {
+      plan: "rateLimit 5, burstLimit 10",
+      small: "burstLimit 1",
+      large: "burstLimit 10",
+      timer: "fill_interval 1s",
+      continuous: "continuous refill",
+      reject: "no token: reject",
+      wait: "no token: wait, up to 1 s",
+    } satisfies Record<RowLabel, string>,
+    short: {
+      plan: "burst",
+      small: "burstLimit 1",
+      large: "burstLimit 10",
+      timer: "timer",
+      continuous: "continuous",
+      reject: "reject",
+      wait: "wait",
+    } satisfies Record<RowLabel, string>,
+    passedLastSecond: (n: number) => `1 s: ${n} passed`,
+    waiting: (n: number) => `waiting: ${n}`,
+    now: "now",
+    ago: "3 s ago",
+    sending: (rps: number) => `sending ${rps}/s`,
+    burst: (count: number) => `${count} at once`,
+    idle: "idle",
+    tally: (name: string, allowed: number, sent: number) => `${name} ${allowed}/${sent}`,
+    spread: (name: string, count: number, spanMs: number) => `${name} ${count} over ${spanMs} ms`,
+    maxWait: (ms: number) => `longest wait ${seconds(ms)}`,
+    passed: (parts: string) => `passed: ${parts}`,
+  },
+} as const satisfies Record<Locale, unknown>;
