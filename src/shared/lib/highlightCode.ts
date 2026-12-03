@@ -17,6 +17,7 @@ const GRAMMARS = {
   properties: () => import("@shikijs/langs/properties"),
   sql: () => import("@shikijs/langs/sql"),
   hcl: () => import("@shikijs/langs/hcl"),
+  lua: () => import("@shikijs/langs/lua"),
 } as const;
 
 type Extension = keyof typeof GRAMMARS;
@@ -33,6 +34,7 @@ const LANGUAGE_IDS: Record<Extension, string> = {
   properties: "properties",
   sql: "sql",
   hcl: "hcl",
+  lua: "lua",
 };
 
 let highlighterPromise: Promise<HighlighterCore> | undefined;

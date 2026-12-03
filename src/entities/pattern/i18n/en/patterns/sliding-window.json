@@ -1,0 +1,12 @@
+{
+  "summary": "Estimates the rate over a moving window by weighting the previous fixed window's count, avoiding double bursts at window boundaries.",
+  "description": "Instead of fixed windows aligned to the clock, it counts the requests within one window back from now. A sliding window log keeps every request's timestamp, which is exact but takes memory in proportion to the limit. A sliding window counter approximates it by adding the previous window's count, weighted by how much of it still overlaps, to the current window's count, and keeps just two numbers per key.",
+  "aliases": [
+    "sliding window log",
+    "sliding window counter",
+    "fixed window",
+    "rolling window",
+    "sorted set",
+    "ZREMRANGEBYSCORE"
+  ]
+}

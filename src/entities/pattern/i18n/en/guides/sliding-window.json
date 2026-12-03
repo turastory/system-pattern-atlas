@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "When bursts at a window boundary must stay within the limit too. A fixed window lets a client spend the limit just before and just after a boundary, getting up to twice the limit through in a short time. Figma's example is a limit of 5 per minute with 5 requests at 11:00:59 and 5 at 11:01:00, so 10 get through within a minute.",
+    "When there are many keys and each can hold only a little state. A sliding window counter keeps just two numbers per counter. Cloudflare checked the approximation against 400 million requests from 270,000 sources, and 0.003% of requests were wrongly allowed or limited.",
+    "When the limit is small and must hold over any span. A sliding window log keeps every request's timestamp and counts only those in the last window. Each key stores up to the limit in timestamps."
+  ],
+  "whenNotToUse": [
+    "When you want to accept bursts from a client that was idle. A sliding window applies the same limit to every window. A token bucket takes up to its size at once. Upstash Ratelimit notes that setting maxTokens higher than refillRate allows a higher initial burst.",
+    "When the limit is large, keys are many, and you reach for the exact log. Memory grows with the number of requests. By Figma's calculation, a limit of 500 requests per day with 10,000 daily users means 5,000,000 values, about 20 MB. Figma's counters 1/60th the window bring it to about 2.4 MB.",
+    "When several servers read a shared counter and then write it separately. If another server gets in between the read and the write, more than the limit gets through. Figma describes the read-and-then-write behavior of a Redis token bucket as this race condition. Redis runs a Lua script atomically, so put the check and the write in one script."
+  ],
+  "cases": [
+    {
+      "title": "Cloudflare: a sliding window counter of two numbers",
+      "scenario": "It adds the previous window's count, weighted by how much of it still overlaps, to the current window's count. A fixed window counter is reset at regular intervals, which lets traffic spikes through. Storing every request's timestamp is more accurate, the post says, but has huge processing and memory requirements. In an analysis of 400 million requests, 0.003% were misjudged, and the approximate rate differed from the real one by 6% on average.",
+      "sourceLabel": "Cloudflare Blog: How we built rate limiting capable of scaling to millions of domains",
+      "sourceUrl": "https://blog.cloudflare.com/counting-things-a-lot-of-different-things/"
+    },
+    {
+      "title": "Figma: counters 1/60th the window instead of a log",
+      "scenario": "To stop spam invitations, Figma compared three ways to limit each user. A Redis sorted set log took too much memory, so it chose fixed window counters 1/60th the size of the limit's window, kept in a Redis hash and summed over the last window. Attackers over the limit got a 200 instead of a 429, and their invitations were silently not sent.",
+      "sourceLabel": "Figma Blog: An alternative approach to rate limiting",
+      "sourceUrl": "https://www.figma.com/blog/an-alternative-approach-to-rate-limiting/"
+    },
+    {
+      "title": "Upstash Ratelimit: the slidingWindow algorithm",
+      "scenario": "A TypeScript library on Redis offers fixed window, sliding window and token bucket. slidingWindow(10, \"10 s\") weights the previous window's requests and adds the current window's requests. The docs say it solves the boundary issue but is only an approximation, because it assumes a uniform request flow in the previous window.",
+      "sourceLabel": "Upstash Docs: Ratelimit algorithms",
+      "sourceUrl": "https://upstash.com/docs/redis/sdks/ratelimit-ts/algorithms"
+    },
+    {
+      "title": "Redis docs: a fixed window with INCR",
+      "scenario": "It runs INCR on a key made of the IP and the current second, sets EXPIRE, and rejects an IP over 10 requests per second. A variant with a single counter has a race where INCR runs but EXPIRE doesn't, and the docs suggest wrapping the two in a Lua script.",
+      "sourceLabel": "Redis Docs: INCR, Pattern: rate limiter",
+      "sourceUrl": "https://redis.io/docs/latest/commands/incr/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Token Bucket",
+      "slug": "token-bucket",
+      "reason": "When bursts up to the bucket size are fine. Each request takes one token from a bucket that refills at a steady rate. The Redis implementation Figma considered keeps two values per user, the last request's timestamp and the tokens left."
+    },
+    {
+      "name": "Leaky Bucket",
+      "slug": "leaky-bucket",
+      "reason": "When requests over the limit should be delayed rather than rejected at once. Nginx limit_req uses the leaky bucket method: excess requests are delayed until their number exceeds the burst size, and then end with an error."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "When the question is where and per whom to apply the limit, more than which algorithm. It covers key design, local and global limits, and the 429 response."
+    }
+  ]
+}
