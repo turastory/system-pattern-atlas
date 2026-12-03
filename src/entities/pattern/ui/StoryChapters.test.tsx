@@ -73,6 +73,23 @@ describe("StoryChapters marked text", () => {
     expect(screen.getByText("retryThrottling", { selector: "mark" }).querySelector("a")).toBeNull();
   });
 
+  it("matches an English plural of a keyword", () => {
+    render(
+      <MemoryRouter>
+        <StoryChapters
+          keywords={[{ term: "Idempotency key", gloss: "", slug: "idempotency-key" }]}
+          chapters={[
+            { title: "장", scene: null, body: ["**Idempotency keys** let you retry POSTs."] },
+          ]}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "Idempotency keys" })).toHaveAttribute(
+      "href",
+      "/patterns/idempotency-key",
+    );
+  });
+
   it("doesn't stretch a term without a parenthesis to a longer keyword", () => {
     render(
       <MemoryRouter>

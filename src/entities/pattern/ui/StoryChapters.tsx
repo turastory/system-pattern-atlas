@@ -42,7 +42,8 @@ export interface StoryKeyword {
 
 /**
  * The keyword a `**term**` span names, ignoring case: the longest keyword the span starts with
- * as a whole word ("retry" doesn't name "retryThrottling"), or, when the span has a parenthesis,
+ * as a whole word, plural included ("Idempotency keys" names "Idempotency key", while "retry"
+ * doesn't name "retryThrottling"), or, when the span has a parenthesis,
  * one that starts with the span's words before it ("최소 한 번(at-least-once)" names "최소 한 번
  * 전달", while a bare "deadlock" names "Deadlock" rather than "Deadlock detection").
  */
@@ -51,8 +52,8 @@ function keywordOf(span: string, keywords: readonly StoryKeyword[]): StoryKeywor
   const head = text.includes("(") ? (text.split("(")[0]?.trim() ?? "") : "";
   const matches = keywords.filter((keyword) => {
     const term = keyword.term.toLowerCase();
-    const next = text.charAt(term.length);
-    const wholeWord = text.startsWith(term) && !/[\p{L}\p{N}]/u.test(next);
+    const rest = text.slice(term.length);
+    const wholeWord = text.startsWith(term) && /^(?:e?s)?(?![\p{L}\p{N}])/u.test(rest);
     return wholeWord || (head.length > 1 && term.startsWith(head));
   });
   return matches.sort((a, b) => b.term.length - a.term.length)[0];
