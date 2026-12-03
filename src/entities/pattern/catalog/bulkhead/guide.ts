@@ -51,6 +51,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "셔플 샤딩",
+      slug: "shuffle-sharding",
       reason:
         "한 칸 안의 고객이 함께 영향받는 범위까지 줄이고 싶을 때. 고객마다 겹치는 조합이 적은 자원 묶음을 줍니다.",
     },

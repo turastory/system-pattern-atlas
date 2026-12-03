@@ -52,6 +52,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "셔플 샤딩",
+      slug: "shuffle-sharding",
       reason:
         "테넌트마다 작업자 조합을 다르게 배정합니다. 한 테넌트가 망가뜨린 작업자를 모두 함께 쓰는 다른 테넌트가 드뭅니다.",
     },

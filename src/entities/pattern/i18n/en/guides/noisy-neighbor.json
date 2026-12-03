@@ -43,6 +43,7 @@
     },
     {
       "name": "Shuffle Sharding",
+      "slug": "shuffle-sharding",
       "reason": "Assigns each tenant a different combination of workers. Few other tenants share every worker that one tenant breaks."
     },
     {

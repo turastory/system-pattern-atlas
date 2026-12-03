@@ -42,6 +42,7 @@
     },
     {
       "name": "Shuffle Sharding",
+      "slug": "shuffle-sharding",
       "reason": "To shrink how many customers share a compartment's fate. Each customer gets a combination of resources that overlaps little with others'."
     }
   ]
