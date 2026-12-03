@@ -1,0 +1,57 @@
+# Envoy v1.36: buffer limits that make Envoy push back on a fast sender instead of buffering it.
+# When a buffer passes its limit, Envoy's high watermark callback fires and the sender is told to
+# stop: Envoy stops reading the socket, or stops sending HTTP/2 window updates. Once the buffer
+# drains below the low watermark, it resumes.
+# Checked with `envoy --mode validate` on v1.36.4 (research/verify/backpressure/run.sh).
+static_resources:
+  listeners:
+    - name: ingress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      # Downstream read and write buffers per connection (default 1MiB). Envoy's edge proxy best
+      # practices set 32 KiB.
+      per_connection_buffer_limit_bytes: 32768
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: ingress
+                codec_type: AUTO
+                # HTTP/2 flow control towards clients. The stream window is also a soft limit on
+                # what Envoy buffers per stream (defaults: 16MiB stream, 24MiB connection;
+                # 65535 is the HTTP/2 default and the smallest allowed). The edge proxy best
+                # practices set 64 KiB and 1 MiB.
+                http2_protocol_options:
+                  initial_stream_window_size: 65536
+                  initial_connection_window_size: 1048576
+                route_config:
+                  virtual_hosts:
+                    - name: api
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route: { cluster: api }
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: api
+      type: STRICT_DNS
+      # Buffers between Envoy and each upstream connection.
+      per_connection_buffer_limit_bytes: 32768
+      typed_extension_protocol_options:
+        envoy.extensions.upstreams.http.v3.HttpProtocolOptions:
+          "@type": type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions
+          explicit_http_config:
+            http2_protocol_options:
+              initial_stream_window_size: 65536
+              initial_connection_window_size: 1048576
+      load_assignment:
+        cluster_name: api
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: api, port_value: 8080 }

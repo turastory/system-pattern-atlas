@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When the producer can stay faster than the consumer for a long time. With only a buffer, everything left over piles up in it, and memory and wait time grow together. The Node.js docs say that writing on after write() returns false lets internal buffers grow unchecked, potentially consuming all available memory. In this simulation (100 items/s produced, 50/s consumed), a buffer without a limit holds 300 items after 6 s.",
+    "When the producer and consumer are joined in one stream pipeline. The stream library handles backpressure for you. Node.js pipe() pauses the readable side once the writable side's buffer reaches highWaterMark and resumes it after the 'drain' event. Reactive Streams implementations send no more than the subscriber asked for with request(n).",
+    "When the receiver must set the pace of a sender across a network. The receiver signals how much it can take. A TCP receiver advertises in every segment the range it is prepared to accept (the receive window), and gRPC relies on the transport's flow control to decide when to send. Envoy stops reading a socket or stops HTTP/2 window updates once a buffer passes its limit."
+  ],
+  "whenNotToUse": [
+    "When the producer can't be slowed down. With a source that can't wait, such as user requests, the limit ends up at the entrance. There, load shedding rejects early or rate limiting holds each caller to a limit. In this simulation, a buffer (highWaterMark 8) in front of a source that never pauses drops 292 items in 6 s.",
+    "When the producer must keep accepting work while the consumer is stopped. Backpressure carries the consumer's stop back to the producer. Queue-based load leveling lets tasks keep posting to a queue while the service is down, so the producer isn't slowed. The Azure Architecture Center notes that tasks aren't delayed if the service isn't available when they post messages.",
+    "When both sides could wait on each other under manual flow control. If both only write and neither reads, they deadlock. The gRPC docs warn of a potential deadlock if both client and server do synchronous reads or use manual flow control while writing heavily."
+  ],
+  "cases": [
+    {
+      "title": "Node.js: automatic backpressure in pipe()",
+      "scenario": "A pipeline reads a file, gzips it and writes it out, joined with pipe(). When gzip.write() returns false, the input stream pauses until gzip has drained its buffer and emits 'drain'. In the measurement in the Node.js docs, peak virtual memory was about 87.81 MB with backpressure and about 1.52 GB without it.",
+      "sourceLabel": "Node.js: Backpressuring in Streams",
+      "sourceUrl": "https://nodejs.org/en/learn/modules/backpressuring-in-streams"
+    },
+    {
+      "title": "Apache Kafka: consumer pause and resume",
+      "scenario": "A processor joining two topics pauses the partitions of the topic that is ahead with pause() so the lagging one can catch up. Paused partitions are not fetched in later poll() calls until resume() reopens them. While paused, the consumer must still call poll() within max.poll.interval.ms to stay in the group.",
+      "sourceLabel": "Apache Kafka KafkaConsumer Javadoc: Consumption Flow Control",
+      "sourceUrl": "https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html"
+    },
+    {
+      "title": "Envoy: buffer watermarks that stop the sender",
+      "scenario": "When a proxy buffer passes its configured limit, the high watermark callback fires and the data source is told to stop sending. The back-off is immediate (stop reading from a socket) or gradual (stop HTTP/2 window updates). Once the buffer drains below the low watermark, the sender may resume. The listener's per-connection buffer limit defaults to 1MiB.",
+      "sourceLabel": "Envoy source docs: Flow control",
+      "sourceUrl": "https://github.com/envoyproxy/envoy/blob/main/source/docs/flow_control.md"
+    },
+    {
+      "title": "TCP: receive window and zero-window probing",
+      "scenario": "A TCP receiver sends, in every segment, the range of sequence numbers it is currently prepared to accept. Even with a zero window, the sender regularly sends at least one octet of new data, or retransmits, to probe the window. RFC 9293 makes zero-window probing a MUST.",
+      "sourceLabel": "RFC 9293: Transmission Control Protocol, 3.8.6",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9293.html#section-3.8.6"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When the sender can't be slowed down. The receiver rejects requests past its capacity early, keeping latency for the ones it accepts."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "When each caller must keep to an agreed limit. Requests over the set rate are rejected whatever the receiver's current state."
+    },
+    {
+      "name": "Queue-Based Load Leveling",
+      "slug": "queue-based-load-leveling",
+      "reason": "When the excess can be handled later. A queue takes it and the consumer drains it at its own pace. The queue needs an upper limit that slows the producer once reached, or it grows without end."
+    },
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "When one slow consumer must not take all of a shared resource. Resources are split per dependency, and excess calls wait or fail within their own share."
+    }
+  ]
+}

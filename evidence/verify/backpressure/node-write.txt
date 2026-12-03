@@ -1,0 +1,11 @@
+node=v26.12.0
+default_high_water_mark_bytes=65536
+default_high_water_mark_objects=16
+write=1 returned=true writableLength=1
+write=2 returned=true writableLength=2
+write=3 returned=true writableLength=3
+write=4 returned=false writableLength=4
+write=5 returned=false writableLength=5
+write=6 returned=false writableLength=6
+drain after_ms=65 writableLength=0
+result=pass

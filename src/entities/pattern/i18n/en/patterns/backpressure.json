@@ -1,0 +1,13 @@
+{
+  "summary": "Slows the sender down so the receiver gets only as much as it can handle.",
+  "description": "Flow control that pushes a slow consumer's limit back to the producer. The producer stops when the buffer is full, or the receiver states up front how much it will take and the producer sends only that much. At an entrance where the producer can't be slowed, the excess must eventually be dropped or rejected.",
+  "aliases": [
+    "back pressure",
+    "flow control",
+    "request(n)",
+    "Reactive Streams",
+    "highWaterMark",
+    "receive window",
+    "pause/resume"
+  ]
+}
