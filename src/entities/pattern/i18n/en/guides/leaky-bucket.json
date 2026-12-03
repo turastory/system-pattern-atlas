@@ -1,0 +1,55 @@
+{
+  "origin": "One name covers two methods. The ATM Forum's Traffic Management Specification (TM 4.0, 1996) defines GCRA, which decides whether cells conform to a traffic contract, as a virtual scheduling algorithm or a continuous-state leaky bucket algorithm. That leaky bucket is a counter that drains at a steady rate, a meter. The specification adds that it can equivalently be viewed as the work load in a finite-capacity queue. The name is also used in the sense of a queue that actually holds requests and lets them out at a steady rate; uber-go/ratelimit is an example.",
+  "whenToUse": [
+    "When the system behind can only take evenly spaced requests. Used as a queue, it holds a burst and lets requests out one at a time at a fixed interval. uber-go/ratelimit's Take sleeps until the caller's turn, and nginx limit_req delays requests within the burst by default.",
+    "When bursts should be accepted without making requests wait. Used as a meter, it only decides which requests to take and sends them at once. In nginx that is nodelay. In this site's measurement, nginx 1.29.3 with rate=5r/s burst=5 nodelay answered 6 of 10 concurrent requests with 200 at once.",
+    "When each key should store as little as possible. GCRA keeps only the theoretical arrival time of the next request. The Redis module redis-cell offers GCRA as a single command."
+  ],
+  "whenNotToUse": [
+    "Interactive requests, where waiting shows up directly as latency. In the queue form an accepted request waits up to burst / rate. In this site's measurement on nginx 1.29.3 (rate=5r/s burst=5) the last 200 came about 1 s later.",
+    "When passing an idle client's burst straight on is fine. As a meter it takes the same requests as a token bucket. Where token bucket settings are used, as in AWS API Gateway or Envoy, those settings are enough. redis-cell also reports the limit as max_burst + 1.",
+    "When nginx's default rejection code is left in place. By default, limit_req answers rejected requests with 503. Set limit_req_status 429 so clients can tell they went over a limit."
+  ],
+  "cases": [
+    {
+      "title": "nginx limit_req: a meter plus a delay",
+      "scenario": "Request rates are limited per key, such as the client IP. The docs call it the leaky bucket method: requests past the burst are terminated with an error, and those within it are delayed so requests are processed at the defined rate. nodelay skips the delay, and delay=N (since 1.15.7) lets only the first N excess requests through at once. This site measured this page's config on nginx 1.29.3. With 10 concurrent requests the default sent six 200s about 0.2 s apart up to 1 s and four 429s at once.",
+      "sourceLabel": "nginx docs: ngx_http_limit_req_module",
+      "sourceUrl": "https://nginx.org/en/docs/http/ngx_http_limit_req_module.html"
+    },
+    {
+      "title": "Shopify REST Admin API: a leaking bucket",
+      "scenario": "Requests are counted in one bucket per app and store. The bucket size is 40 requests and it leaks 2 per second; Shopify Plus stores get 10 times both. When it is full the API answers 429 with a Retry-After header holding the seconds to wait, and the X-Shopify-Shop-Api-Call-Limit header (for example 32/40) reports the current count. The REST Admin API has been a legacy API since October 1, 2024.",
+      "sourceLabel": "Shopify Docs: REST Admin API rate limits",
+      "sourceUrl": "https://shopify.dev/docs/api/admin-rest/usage/rate-limits"
+    },
+    {
+      "title": "uber-go/ratelimit: pacing calls",
+      "scenario": "A Go program sends its own calls at a set rate. The package describes itself as an implementation of the leaky-bucket rate limit algorithm. Calling Take before each operation sleeps until the caller can continue. In the example a limiter of 100 per second lets calls through 10 ms apart. Slack, which lets unspent requests accumulate, defaults to 10, so after a pause a few calls go through without waiting. WithoutSlack keeps the interval every time.",
+      "sourceLabel": "GitHub: uber-go/ratelimit",
+      "sourceUrl": "https://github.com/uber-go/ratelimit"
+    },
+    {
+      "title": "ATM Forum TM 4.0: GCRA",
+      "scenario": "Cells on an ATM connection are checked against the traffic contract. GCRA(I, L) is defined by an increment I and a limit L, and its two forms, virtual scheduling and the continuous-state leaky bucket, accept the same cells for any sequence of arrivals. A conformance definition can use one GCRA for the peak cell rate (PCR) and one for the sustainable cell rate (SCR).",
+      "sourceLabel": "ATM Forum: Traffic Management Specification 4.0 (af-tm-0056.000)",
+      "sourceUrl": "https://www.broadband-forum.org/technical/download/af-tm-0056.000.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Token Bucket",
+      "slug": "token-bucket",
+      "reason": "When matching products that state limits as a bucket size and a refill rate. It takes the same requests as the leaky bucket as a meter. AWS API Gateway and Envoy use this name and these settings."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "When where and how to apply the limit matters more than how to count. It compares fixed windows, sliding windows and token buckets, and covers local and global limits."
+    },
+    {
+      "name": "Queue-Based Load Leveling",
+      "reason": "When a burst of work must pile up for longer than a few seconds. A message queue sits between requests and processing, and the processor takes work at its own pace."
+    }
+  ]
+}

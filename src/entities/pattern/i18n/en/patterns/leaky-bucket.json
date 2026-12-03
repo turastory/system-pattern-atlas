@@ -1,0 +1,13 @@
+{
+  "summary": "Lets requests out at a fixed rate, or decides which to take with a counter that drains at that rate.",
+  "description": "Leaky bucket names two methods. The leaky bucket as a queue holds requests and lets them out one at a time at a steady rate, dropping what overflows, so the output is evenly spaced. The leaky bucket as a meter uses a counter that drains at a steady rate to decide only whether a request is within the limit, and sends what it takes at once. The meter is the same as GCRA and accepts the same requests as a token bucket. nginx limit_req picks requests with a meter and delays those within the burst so they leave like a queue.",
+  "aliases": [
+    "leaky bucket algorithm",
+    "GCRA",
+    "generic cell rate algorithm",
+    "limit_req",
+    "burst",
+    "nodelay",
+    "traffic shaping"
+  ]
+}
