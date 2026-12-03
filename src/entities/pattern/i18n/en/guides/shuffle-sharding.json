@@ -1,0 +1,49 @@
+{
+  "origin": "Named after dealing hands from a shuffled deck of cards: each customer is dealt its own combination of workers. The Amazon Route 53 team invented it to protect its DNS service from DDoS attacks with a modest amount of resources. Colm MacCárthaigh introduced it in 2014 on the AWS Architecture Blog as a technique of the open-source Route 53 Infima library.",
+  "whenToUse": [
+    "When one customer's requests can stop the workers. A particular kind of request or a flood of requests (DDoS) brings down the worker that handles it. When every worker serves everyone, the problem cascades as the remaining workers take over, and the whole service goes down. In this simulation one poison request stops all eight workers.",
+    "When many customers share the same fleet. AWS says the pattern lets multi-tenant services give each customer a single-tenant experience. The Grafana Mimir docs say that with shuffle sharding off, one tenant that causes an out-of-memory error can affect all other tenants.",
+    "When fixed shards can't shrink the blast radius any further. With fixed sharding the blast radius shrinks only in proportion to the number of shards, so even 100 shards leave 1% of customers affected. With shuffle sharding the number of combinations grows fast as workers are added. Two out of eight workers give 28; four out of 2,048, as in Route 53, give about 730 billion."
+  ],
+  "whenNotToUse": [
+    "When clients can't retry on another worker of the hand. Hands share workers, so without a retry the requests of customers that share a broken worker fail too. In this simulation, which gives the 28 customers different hands, without retries the twelve customers that share one worker lose half of their requests.",
+    "When a shard is not small compared to the whole fleet. The Mimir docs explain that other tenants likely run on different instances only if each tenant's shard is relatively small compared to the total number of instances. When the shard size is at least the number of instances, Mimir disables shuffle sharding and uses them all.",
+    "When the failure to guard against hits every worker at once. Shuffle sharding isolates faults that start from a particular user's or customer's requests. Every hand is drawn from the same workers, so when they all stop for the same cause, no hand has a live worker left."
+  ],
+  "cases": [
+    {
+      "title": "Amazon Route 53: four virtual name servers per domain",
+      "scenario": "A domain under a DDoS attack doesn't affect other domains. Route 53 arranges its capacity into 2,048 virtual name servers and assigns each domain a shuffle shard of four. There are about 730 billion possible shuffle shards, and no two domains share more than two virtual name servers. A targeted domain is isolated to dedicated attack capacity.",
+      "sourceLabel": "AWS Builders' Library: Workload isolation using shuffle-sharding",
+      "sourceUrl": "https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding"
+    },
+    {
+      "title": "Grafana Mimir: a tenant shard per component",
+      "scenario": "Each tenant uses only some of the ingesters, queriers, store-gateways, rulers and compactors. Giving each tenant four of 50 partitions makes about 230,000 combinations; two tenants share none with a 71% chance and fully overlap with a 0.0004% chance. So that a query of death can't take down queriers one after another, the query-scheduler's experimental querier-forget-delay keeps a crashed querier in the shard for a while.",
+      "sourceLabel": "Grafana Mimir Docs: Configure Grafana Mimir shuffle sharding",
+      "sourceUrl": "https://grafana.com/docs/mimir/latest/configure/configure-shuffle-sharding/"
+    },
+    {
+      "title": "Kubernetes API Priority and Fairness: hands of queues",
+      "scenario": "Queues are shuffle sharded to insulate low-intensity flows from high-intensity flows. The flow identifier is hashed to deal a hand of handSize queues, and the request goes into one of the shortest queues in that hand. The defaults are queues 64 and handSize 8. With them, the docs' table gives about a 1 in 4.4 billion chance that one high-intensity flow covers every queue of a low-intensity flow, and about 36% for sixteen.",
+      "sourceLabel": "Kubernetes Docs: API Priority and Fairness",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/cluster-administration/flow-control/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "When resources are split into fixed compartments. Customers in one compartment are affected together. Shuffle sharding narrows that by picking a different compartment for each customer."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "When the problem is one busy customer taking the capacity. It caps each customer's requests. It doesn't stop a poison request, where one request stops a worker."
+    },
+    {
+      "name": "Cell-Based Architecture",
+      "reason": "When the unit of isolation grows from workers to a whole service stack. Customers are split into fixed cells, so a problem in one cell doesn't reach customers in another."
+    }
+  ]
+}

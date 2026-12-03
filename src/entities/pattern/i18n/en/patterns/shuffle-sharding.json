@@ -1,0 +1,14 @@
+{
+  "summary": "Assigns each customer a random combination of workers, so a problem caused by one customer affects few others.",
+  "description": "Instead of every worker or one fixed shard, each customer gets its own small combination of workers (a shuffle shard). When one customer's requests stop the workers in its combination, few other customers have that same combination. Customers that share only some of those workers get answers because their clients retry on the other workers in the hand.",
+  "aliases": [
+    "shuffle shard",
+    "virtual shard",
+    "Route 53 Infima",
+    "tenant shard size",
+    "ingestion_tenant_shard_size",
+    "max_queriers_per_tenant",
+    "handSize",
+    "blast radius"
+  ]
+}

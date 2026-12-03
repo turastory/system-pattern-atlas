@@ -1,0 +1,13 @@
+# grafana/mimir:3.2.7, 2026-12-03T07:57:40Z
+# GET /ready
+ready
+# GET /config (shuffle sharding values)
+    ingestion_tenant_shard_size: 4
+    max_queriers_per_tenant: 4
+    ruler_tenant_shard_size: 2
+    store_gateway_tenant_shard_size: 3
+    compactor_tenant_shard_size: 1
+    querier_forget_delay: 1m0s
+# the same file with ingestion_tenant_shard_size misspelled
+error loading config from /etc/mimir/mimir.yaml: error parsing config file: yaml: unmarshal errors:
+  line 12: field ingestion_tenant_shard_sise not found in type validation.plainLimits

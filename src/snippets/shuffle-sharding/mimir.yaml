@@ -1,0 +1,27 @@
+# Grafana Mimir (3.2): shuffle sharding for every tenant. Each tenant gets its own subset of
+# the instances of each component, so a tenant that breaks the instances it reaches leaves most
+# other tenants with instances it never touches. 0, the default, means every instance.
+# Reference: https://grafana.com/docs/mimir/latest/configure/configure-shuffle-sharding/
+# A tenant can get its own size in the runtime configuration file:
+#   overrides:
+#     big-tenant:
+#       ingestion_tenant_shard_size: 12
+limits:
+  # Ingesters that receive a tenant's series. Set it on distributors, ingesters, queriers and
+  # rulers. With 4 of 50 ingesters there are 230,300 possible shards.
+  ingestion_tenant_shard_size: 4
+  # Queriers that may run a tenant's queries, picked by the query-scheduler.
+  max_queriers_per_tenant: 4
+  # Store-gateways that load and query a tenant's blocks.
+  store_gateway_tenant_shard_size: 3
+  # Rulers that evaluate a tenant's rule groups.
+  ruler_tenant_shard_size: 2
+  # Compactors that may compact a tenant's blocks.
+  compactor_tenant_shard_size: 1
+
+query_scheduler:
+  # Experimental. A querier that crashed keeps its place in the tenant's shard for this long
+  # before another querier replaces it, so a tenant whose "query of death" crashes queriers
+  # does not reach a new one at once. The tenant runs on fewer queriers meanwhile. Mimir 3.0
+  # removed the query-frontend copy of this option, so only the query-scheduler has it.
+  querier_forget_delay: 1m
