@@ -1,0 +1,68 @@
+import type { RowLabel } from "@/entities/pattern/catalog/adaptive-concurrency-limit/story";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the adaptive concurrency limit scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "적응형 동시성 제한 시뮬레이션",
+    client: "클라이언트",
+    rows: {
+      fixed: "고정 한도 36",
+      aimd: "AIMDLimit, timeout 150ms",
+      gradient: "GradientLimit",
+      stale: "minRTT 그대로",
+      probe: "probeInterval 20",
+    } satisfies Record<RowLabel, string>,
+    short: {
+      fixed: "고정",
+      aimd: "AIMD",
+      gradient: "gradient",
+      stale: "그대로",
+      probe: "다시 재기",
+    } satisfies Record<RowLabel, string>,
+    limit: (n: number) => `한도 ${n}`,
+    limitChart: "한도",
+    latencyChart: "p90 지연",
+    waiting: (n: number) => `대기 ${n}`,
+    workers: (n: number) => `워커 ${n}`,
+    p90: (ms: number) => `p90 ${ms}ms`,
+    done: (rps: number) => `처리 ${rps}/s`,
+    rejected: (rps: number) => `거절 ${rps}/s`,
+    ms: (ms: number) => `${ms}ms`,
+    timeout: "timeout",
+    minRtt: (ms: number) => `minRTT ${Math.round(ms)}ms`,
+    serving: (workers: number, serviceMs: number) => `워커 ${workers}개, 요청당 ${serviceMs}ms`,
+    rowOutcome: (name: string, p90: number, done: number) => `${name} p90 ${p90}ms, ${done}/s`,
+  },
+  en: {
+    title: "Adaptive concurrency limit simulation",
+    client: "Client",
+    rows: {
+      fixed: "fixed limit 36",
+      aimd: "AIMDLimit, timeout 150 ms",
+      gradient: "GradientLimit",
+      stale: "minRTT kept",
+      probe: "probeInterval 20",
+    } satisfies Record<RowLabel, string>,
+    short: {
+      fixed: "fixed",
+      aimd: "AIMD",
+      gradient: "gradient",
+      stale: "kept",
+      probe: "re-measured",
+    } satisfies Record<RowLabel, string>,
+    limit: (n: number) => `limit ${n}`,
+    limitChart: "limit",
+    latencyChart: "p90 latency",
+    waiting: (n: number) => `waiting ${n}`,
+    workers: (n: number) => `${n} workers`,
+    p90: (ms: number) => `p90 ${ms} ms`,
+    done: (rps: number) => `done ${rps}/s`,
+    rejected: (rps: number) => `rejected ${rps}/s`,
+    ms: (ms: number) => `${ms} ms`,
+    timeout: "timeout",
+    minRtt: (ms: number) => `minRTT ${Math.round(ms)} ms`,
+    serving: (workers: number, serviceMs: number) => `${workers} workers, ${serviceMs} ms each`,
+    rowOutcome: (name: string, p90: number, done: number) => `${name} p90 ${p90} ms, ${done}/s`,
+  },
+} as const satisfies Record<Locale, unknown>;

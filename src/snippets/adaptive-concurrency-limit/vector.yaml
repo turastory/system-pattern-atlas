@@ -1,0 +1,30 @@
+# Vector 0.63: ship logs to an HTTP endpoint with Adaptive Request Concurrency (ARC).
+# The sink raises its limit on concurrent requests by 1 while round-trip times hold and
+# responses succeed, and multiplies it by decrease_ratio when latency rises or the endpoint
+# answers 429 or 503. Checked with `vector validate` (research/verify/adaptive-concurrency-limit/run.sh).
+sources:
+  app_logs:
+    type: file
+    include: ["/var/log/app/*.log"]
+
+sinks:
+  log_store:
+    type: http
+    inputs: ["app_logs"]
+    uri: "http://log-store.internal:8080/ingest"
+    encoding:
+      codec: json
+    request:
+      # "adaptive" is the default; a number here would fix the limit instead.
+      concurrency: adaptive
+      adaptive_concurrency:
+        # Start near the usual limit so a restart doesn't ramp up from 1 (default 1).
+        initial_concurrency: 20
+        # The limit never goes above this (default 200).
+        max_concurrency_limit: 200
+        # New limit = floor(limit * 0.9) when it comes down (default 0.9).
+        decrease_ratio: 0.9
+        # Weight of a new RTT in the moving average it is compared with (default 0.4).
+        ewma_alpha: 0.4
+        # RTT increases within 2.5 deviations of the average are ignored (default 2.5).
+        rtt_deviation_scale: 2.5

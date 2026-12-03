@@ -1,0 +1,14 @@
+{
+  "summary": "Raises and lowers the limit on requests in flight on its own, from changes in latency.",
+  "description": "Requests in flight are capped, and a request that finds the cap reached is rejected at once. The cap is not set by hand but corrected from the responses. Loss-based AIMD cuts the limit by a ratio when a request fails or times out; delay-based algorithms raise or lower it from the ratio of the latency with no queue (minRTT) to the latency now. Netflix concurrency-limits, Envoy adaptive_concurrency and Vector's Adaptive Request Concurrency work this way.",
+  "aliases": [
+    "concurrency limits",
+    "AIMD",
+    "Vegas",
+    "Gradient",
+    "Gradient2",
+    "concurrency-limits",
+    "adaptive request concurrency",
+    "ARC"
+  ]
+}

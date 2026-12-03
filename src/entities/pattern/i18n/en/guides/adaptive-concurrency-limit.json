@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When server capacity changes often and a fixed limit soon goes stale. Netflix says a concurrency limit measured by performance testing goes stale quickly as partial outages, auto-scaling or code pushes change latency. The concurrency-limits README says an RPS limit also goes out of date quickly in large distributed systems that auto-scale.",
+    "When excess requests must be rejected under overload to keep latency low. Netflix says adaptive server-side limits reject excess RPS and keep latency low while other mitigations such as auto-scaling kick in. concurrency-limits rejects with UNAVAILABLE in a gRPC server and with 429 in a servlet.",
+    "When the caller must match what it sends to what the other side can take. Vector adjusts the concurrent requests of its HTTP sinks from response latency and response codes. The concurrency-limits README says a client-side limiter in a batch application acts as backpressure, so it does not put unnecessary load on the services it calls."
+  ],
+  "whenNotToUse": [
+    "When each caller must be held to an agreed usage. Use rate limiting for that. An adaptive limit follows the server's latency and does not look at who sent the request. For a share per caller, split the limit as concurrency-limits does. Its README example guarantees live traffic 90% and batch traffic 10%.",
+    "When requests that skip the limiter use the same resources. A control loop that measures latency only works when it controls all of the concurrency. The Envoy docs say the adaptive_concurrency filter works as intended in the filter chain for a local cluster, and that every request to that cluster must pass through it.",
+    "When the latency baseline moves often and measuring it again is too costly. A delay-based limit takes the latency with no queue as its baseline. While Envoy measures it again, it pins the limit to min_concurrency, and the docs say 503s may rise noticeably in that window. Loss-based AIMD needs no baseline, but only cuts after timeouts."
+  ],
+  "cases": [
+    {
+      "title": "Netflix: a concurrency limit found from the latency gradient",
+      "scenario": "Fixed concurrency limits were replaced by limits each server finds on its own. Each server enforces its limit with no coordination and computes newLimit = currentLimit x gradient + queueSize from the ratio of the latency with no queue to the latency now. queueSize defaults to the square root of the limit. With client-side load balancing, a single retry is nearly 100% successful at reaching an instance with capacity, and servers shed traffic in sub-millisecond time. It was open-sourced as concurrency-limits, a Java library with servlet, executor and gRPC integrations.",
+      "sourceLabel": "Netflix Tech Blog: Performance Under Load",
+      "sourceUrl": "https://netflixtechblog.com/performance-under-load-3e6fa9a60581"
+    },
+    {
+      "title": "Netflix concurrency-limits: AIMD, Vegas, Gradient2",
+      "scenario": "The algorithm that finds the limit is picked from TCP congestion control. AIMDLimit multiplies the limit by backoffRatio (default 0.9) on a failure or a timeout. VegasLimit estimates the queue as L x (1 - minRTT / sampleRtt) and moves the limit by one. Gradient2Limit spots a queueing trend from the divergence between a long and a short exponential average. The README recommends delay-based Vegas on the server and loss-based AIMD on the client.",
+      "sourceLabel": "GitHub: Netflix/concurrency-limits",
+      "sourceUrl": "https://github.com/Netflix/concurrency-limits"
+    },
+    {
+      "title": "Envoy adaptive_concurrency: the gradient controller in a proxy",
+      "scenario": "A sidecar in front of the local service corrects the concurrency limit from latency. The gradient is (minRTT + B) / sampleRTT, and the new limit is gradient x the old limit + headroom. The headroom is not configurable and is pinned to the square root of the limit. minRTT is measured again periodically with the limit pinned to min_concurrency, and a jitter keeps hosts from measuring at the same time.",
+      "sourceLabel": "Envoy Docs (v1.36.4): Adaptive Concurrency",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/configuration/http/http_filters/adaptive_concurrency_filter"
+    },
+    {
+      "title": "Vector: Adaptive Request Concurrency instead of fixed rate limits",
+      "scenario": "A log pipeline corrects the number of concurrent HTTP requests it sends to services such as Elasticsearch and ClickHouse. It came to all HTTP-based sinks in 0.11. It was inspired by Netflix's work but is Vector's own AIMD implementation in Rust, not concurrency-limits. While response times hold and responses succeed, the limit grows linearly; when response times rise or 429 and 503 come back, it shrinks exponentially. Vector says it found a case where rate limits were limiting performance by over 80%.",
+      "sourceLabel": "Vector Blog: Adaptive request concurrency",
+      "sourceUrl": "https://vector.dev/blog/adaptive-request-concurrency/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When what to drop first matters more than how the limit is computed. It covers a cap on queue time, rejection by request criticality and how Envoy adaptive_concurrency measures minRTT."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "When each caller is cut at an agreed rate. Requests over a set number per second are rejected, whatever the server's state."
+    },
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "When each dependency gets a fixed number of concurrent calls so they can't block each other. The limit is not corrected from latency; it is split so one dependency can't take every resource."
+    },
+    {
+      "name": "Client-side Adaptive Throttling",
+      "slug": "adaptive-throttling",
+      "reason": "When what is sent is cut by the rejection rate rather than the requests in flight. The client compares its recent requests with those the backend accepted and drops new ones with a probability before sending."
+    }
+  ]
+}
