@@ -1,0 +1,54 @@
+step=validate image=envoyproxy/envoy:v1.36.4 config=/Users/nayoonho/workspaces/project/2026-11-30-infra-pattern-atlas/site/src/snippets/hedged-requests/envoy.yaml
+configuration '/etc/envoy/envoy.yaml' OK
+step=live replicas=catalog-a,catalog-b delay=0.5s per_try_timeout=0.3s
+mode=hedge-on request=1 answered_by=catalog-a seconds=0.508901 status=200
+mode=hedge-on request=2 answered_by=catalog-a seconds=0.519973 status=200
+mode=hedge-on request=3 answered_by=catalog-b seconds=0.503121 status=200
+mode=hedge-on request=4 answered_by=catalog-a seconds=0.508011 status=200
+mode=hedge-off request=1 answered_by=upstream request timeout seconds=0.625369 status=504
+mode=hedge-off request=2 answered_by=upstream request timeout seconds=0.622387 status=504
+mode=hedge-off request=3 answered_by=upstream request timeout seconds=0.614419 status=504
+mode=hedge-off request=4 answered_by=upstream request timeout seconds=0.619874 status=504
+step=replica-logs
+replica=catalog-a event=start t=1796281849.446
+replica=catalog-a event=done t=1796281849.948
+replica=catalog-a event=start t=1796281850.979
+replica=catalog-a event=done t=1796281851.481
+replica=catalog-a event=start t=1796281851.523
+replica=catalog-a event=done t=1796281852.039
+replica=catalog-a event=start t=1796281852.368
+replica=catalog-a event=start t=1796281852.590
+replica=catalog-a event=reset t=1796281852.869
+replica=catalog-a event=done t=1796281853.093
+replica=catalog-a event=start t=1796281854.687
+replica=catalog-a event=reset t=1796281855.188
+replica=catalog-a event=start t=1796281856.353
+replica=catalog-a event=reset t=1796281856.853
+replica=catalog-a event=start t=1796281856.994
+replica=catalog-a event=start t=1796281857.328
+replica=catalog-a event=reset t=1796281857.494
+replica=catalog-a event=reset t=1796281857.829
+replica=catalog-a event=start t=1796281857.984
+replica=catalog-a event=reset t=1796281858.486
+replica=catalog-b event=start t=1796281849.767
+replica=catalog-b event=reset t=1796281850.267
+replica=catalog-b event=start t=1796281851.287
+replica=catalog-b event=reset t=1796281851.787
+replica=catalog-b event=start t=1796281851.835
+replica=catalog-b event=start t=1796281852.059
+replica=catalog-b event=reset t=1796281852.336
+replica=catalog-b event=done t=1796281852.560
+replica=catalog-b event=start t=1796281852.895
+replica=catalog-b event=reset t=1796281853.396
+replica=catalog-b event=start t=1796281854.381
+replica=catalog-b event=reset t=1796281854.883
+replica=catalog-b event=start t=1796281856.032
+replica=catalog-b event=reset t=1796281856.534
+replica=catalog-b event=start t=1796281856.674
+replica=catalog-b event=reset t=1796281857.175
+replica=catalog-b event=start t=1796281857.638
+replica=catalog-b event=reset t=1796281858.139
+replica=catalog-b event=start t=1796281858.301
+replica=catalog-b event=reset t=1796281858.802
+summary hedge_on_200=4/4 hedge_on_max_seconds=0.519973 hedge_off_504=4/4
+result=pass

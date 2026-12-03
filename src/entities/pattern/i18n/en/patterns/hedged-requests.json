@@ -1,0 +1,16 @@
+{
+  "summary": "When a response is late, sends the same request to another replica and uses whichever answers first.",
+  "description": "Sends a request to one replica and, if no response arrives within a set delay, sends the same request to another replica. The first response wins and the rest are cancelled. It shortens the tail latency set by rare slow requests, at the cost of more requests at the backend and the chance that the same request runs twice.",
+  "aliases": [
+    "backup requests",
+    "request hedging",
+    "proactive retry",
+    "parallel requests",
+    "speculative retry",
+    "tied requests",
+    "hedgingPolicy",
+    "hedgingDelay",
+    "hedge_policy",
+    "maxExtraLoad"
+  ]
+}

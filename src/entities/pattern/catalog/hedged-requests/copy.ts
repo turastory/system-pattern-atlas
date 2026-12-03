@@ -1,0 +1,41 @@
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the hedged requests scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "헤지 요청 시뮬레이션",
+    client: "클라이언트",
+    replica: (id: string) => `복제본 ${id}`,
+    paused: "멈춤",
+    slow: "느림",
+    latency: "읽기별 지연",
+    delayLine: (ms: number) => `hedgingDelay ${ms}ms`,
+    noHedge: "헤지 없음",
+    allAtOnce: "모든 읽기를 두 곳에",
+    extra: (percent: number) => `추가 시도 ${percent}%`,
+    budget: (balance: string) => `예산 ${balance}`,
+    waiting: (id: string) => `${id}의 응답 기다리는 중`,
+    hedging: "늦은 읽기에 사본 전송",
+    refused: "예산 없음, 사본 보류",
+    normal: "모든 복제본 정상",
+    outcome: (maxMs: number, percent: number) => `최대 지연 ${maxMs}ms, 추가 시도 ${percent}%`,
+  },
+  en: {
+    title: "Hedged requests simulation",
+    client: "Client",
+    replica: (id: string) => `Replica ${id}`,
+    paused: "paused",
+    slow: "slow",
+    latency: "Latency per read",
+    delayLine: (ms: number) => `hedgingDelay ${ms}ms`,
+    noHedge: "no hedging",
+    allAtOnce: "every read to two replicas",
+    extra: (percent: number) => `extra ${percent}%`,
+    budget: (balance: string) => `budget ${balance}`,
+    waiting: (id: string) => `waiting on ${id}`,
+    hedging: "late reads get a copy",
+    refused: "budget empty, copy held",
+    normal: "all replicas healthy",
+    outcome: (maxMs: number, percent: number) => `slowest ${maxMs}ms, extra attempts ${percent}%`,
+  },
+} as const satisfies Record<Locale, unknown>;

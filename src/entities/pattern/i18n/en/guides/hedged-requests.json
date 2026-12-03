@@ -1,0 +1,66 @@
+{
+  "origin": "Jeffrey Dean and Luiz André Barroso named them in their 2013 CACM article The Tail at Scale. A client first sends one request to the replica believed to be the most appropriate, then hedges by sending a secondary request after a brief delay.",
+  "whenToUse": [
+    "When several replicas can answer the same read. The Tail at Scale says keeping several replicas is particularly effective when most requests operate on largely read-only, loosely consistent datasets. Its examples are a spelling-correction service whose model is updated once a day, and a distributed file system with several replicas of each chunk. Hedged requests use those replicas to cut the latency variability of a single request.",
+    "When the delay comes from interference on the server, not from the request. The same paper says hedging works because the source of latency is often not inherent in the particular request but due to other interference. In this simulation, when replica B pauses for 1 s the slowest read takes 980 ms; with a 200 ms hedgingDelay it drops to 370 ms for 11% extra attempts.",
+    "When one request must collect responses from many servers. Even if a single server takes one second for only 1 request in 100, 63% of requests that collect responses from 100 such servers take more than one second. Fan-out turns a rare delay into a common one."
+  ],
+  "whenNotToUse": [
+    "Writes that must not run more than once. A losing copy may already have run. gRPC says to enable hedging only for methods that are safe to execute multiple times, and Finagle disables backup requests for endpoints marked nonIdempotent.",
+    "Delays that hit every replica at once. Hedging barely shortens them. The Tail at Scale says the technique is effective only when the cause of variability does not tend to affect several request replicas at the same time. In this simulation, when every replica works 4 times slower, extra attempts reach 47% while mean latency only drops from 378 ms to 351 ms.",
+    "When your gRPC client does not implement hedging. The gRFC A6 proposal lists it as implemented in Java, .NET and Node, and in Go and C-Core except hedging. The grpc-go service config parser reads only retryPolicy, so a hedgingPolicy sends no hedges from a Go client."
+  ],
+  "cases": [
+    {
+      "title": "Google BigTable: a 10 ms hedge and tied requests",
+      "scenario": "Google cut the tail latency of BigTable reads with hedging. In a benchmark reading 1,000 keys spread over 100 servers, a hedge sent after 10 ms cut the 99.9th-percentile latency from 1,800 ms to 74 ms while sending just 2% more requests. Tied requests, queued on two servers so that the one that starts cancels the other, sent 1 ms apart cut the 99.9th-percentile read latency on a mostly idle cluster from 98 ms to 61 ms.",
+      "sourceLabel": "Dean, Barroso: The Tail at Scale (CACM, 2013)",
+      "sourceUrl": "https://www.barroso.org/publications/TheTailAtScale.pdf"
+    },
+    {
+      "title": "Apache Cassandra: speculative_retry",
+      "scenario": "A Cassandra coordinator sends a read only to as many replicas as the consistency level needs. The table option speculative_retry sets when it may also query other replicas because some are slow, and defaults to 99PERCENTILE. The docs warn that frequently reading from additional replicas can hurt cluster performance, and say to keep the default when in doubt.",
+      "sourceLabel": "Apache Cassandra 5.0 docs: Data definition, Speculative retry options",
+      "sourceUrl": "https://cassandra.apache.org/doc/5.0/cassandra/developing/cql/ddl.html"
+    },
+    {
+      "title": "Finagle: backup requests and maxExtraLoad",
+      "scenario": "Finagle clients send backup requests for requests that are safe to issue more than once. The wait is the 100 * (1 - maxExtraLoad)th percentile of recent latencies, so a maxExtraLoad of 0.01 means p99. A local retry budget built from maxExtraLoad keeps backups from flooding out when latency shifts suddenly.",
+      "sourceLabel": "Finagle User Guide: MethodBuilder, Idempotency",
+      "sourceUrl": "https://twitter.github.io/finagle/guide/MethodBuilder.html"
+    },
+    {
+      "title": "Envoy: hedge_on_per_try_timeout",
+      "scenario": "Envoy hedges only when a request's per-try timeout passes. It sends a retry without cancelling the timed-out request, keeps waiting for the late response, and returns the first response the retry policy calls good. With this page's config in front of two replicas that answer after 0.5 s, Envoy v1.36.4 returned 200 at about 0.5 s with hedging on; with it off both attempts were cut at 0.3 s and it returned 504 at about 0.6 s.",
+      "sourceLabel": "Envoy docs: HTTP routing, Request hedging",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/intro/arch_overview/http/http_routing#request-hedging"
+    },
+    {
+      "title": "gRPC: hedgingPolicy",
+      "scenario": "A hedgingPolicy in the gRPC service config sets hedging with maxAttempts, hedgingDelay and nonFatalStatusCodes. A non-fatal status sends the next copy at once; any other status cancels every outstanding RPC and returns the error. A maxAttempts above the client-side maximum of 5 is treated as 5. A method uses either a retryPolicy or a hedgingPolicy, not both.",
+      "sourceLabel": "gRFC A6: gRPC Retry Design",
+      "sourceUrl": "https://github.com/grpc/proposal/blob/master/A6-client-retries.md"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "When resending after a failure arrives is enough. It does not shorten latency but adds no load while things are healthy. gRFC A6 says hedging can be seen as retrying the original RPC before a failure is even received."
+    },
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "When cutting a slow response off is enough. No copy goes out, so the cut request ends in failure. Envoy also uses the per-try timeout as the moment it sends a hedge."
+    },
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "To cap the load that retries and hedges add together. Finagle checks a backup request against its own budget and the client's retry budget."
+    },
+    {
+      "name": "Tail Latency Amplification",
+      "reason": "The problem hedged requests prevent. When a request waits for responses from many servers, the slowest one sets the overall latency."
+    }
+  ]
+}

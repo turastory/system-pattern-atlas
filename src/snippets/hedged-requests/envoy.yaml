@@ -1,0 +1,60 @@
+# Envoy v1.36: hedge calls to the catalog service (safe to repeat: reads only).
+# Envoy hedges only on a per-try timeout: when an attempt has had no response for 0.3 s, a second
+# attempt goes to another host while the first keeps running, and the first good response wins.
+# Checked with `envoy --mode validate` and a live run against two replicas
+# (research/verify/hedged-requests/run.sh).
+static_resources:
+  listeners:
+    - name: egress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: egress
+                route_config:
+                  virtual_hosts:
+                    - name: catalog
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route:
+                            cluster: catalog
+                            # Whole request, the hedge included.
+                            timeout: 2s
+                            # Hedging needs a retry policy that retries some error and sets a
+                            # maximum number of retries.
+                            retry_policy:
+                              retry_on: 5xx
+                              num_retries: 1
+                              # Near the p95 latency, so about 1 call in 20 sends a hedge.
+                              per_try_timeout: 0.3s
+                              # Send the hedge to a host not tried yet.
+                              retry_host_predicate:
+                                - name: envoy.retry_host_predicates.previous_hosts
+                                  typed_config:
+                                    "@type": type.googleapis.com/envoy.extensions.retry.host.previous_hosts.v3.PreviousHostsPredicate
+                              host_selection_retry_max_attempts: 3
+                            # Keep the timed-out attempt running instead of cancelling it.
+                            hedge_policy:
+                              hedge_on_per_try_timeout: true
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: catalog
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: catalog
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: catalog-a, port_value: 8080 }
+              - endpoint:
+                  address:
+                    socket_address: { address: catalog-b, port_value: 8080 }
