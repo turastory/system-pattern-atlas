@@ -1,0 +1,14 @@
+{
+  "summary": "When a call fails, returns a predefined response such as a cached value or a default.",
+  "description": "When a remote call fails with an error, a timeout or an open circuit, returns a predefined value instead of passing the exception up. A fixed default, a stale cached value and an empty result are common. It decides what one failed call returns, which is different from graceful degradation, where the service decides which features to run without. A fallback path that calls another system can spread the outage to that system.",
+  "aliases": [
+    "fallback response",
+    "fallbackMethod",
+    "fail silent",
+    "stubbed data",
+    "Try.recover",
+    "withFallback",
+    "AddFallback",
+    "FallbackAction"
+  ]
+}

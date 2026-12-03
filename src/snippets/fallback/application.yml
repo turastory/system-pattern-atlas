@@ -1,0 +1,31 @@
+# Spring Boot + Resilience4j: the shipping estimate call behind a time limit and a circuit
+# breaker. The fallback itself is a method next to the call:
+#
+#   @CircuitBreaker(name = "shipping", fallbackMethod = "estimateFallback")
+#   @TimeLimiter(name = "shipping")
+#   CompletableFuture<Estimate> estimate(String orderId) { ... }
+#
+#   // Same parameters plus ONE exception; the closest exception type is chosen, and an
+#   // exception no fallback method takes (an invalid address) reaches the caller.
+#   CompletableFuture<Estimate> estimateFallback(String orderId, TimeoutException e) { ... }
+#   CompletableFuture<Estimate> estimateFallback(String orderId, CallNotPermittedException e) { ... }
+resilience4j:
+  timelimiter:
+    instances:
+      shipping:
+        # A call with no answer after 600 ms fails with TimeoutException.
+        timeoutDuration: 600ms
+        cancelRunningFuture: true
+  circuitbreaker:
+    instances:
+      shipping:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 4
+        minimumNumberOfCalls: 4
+        failureRateThreshold: 50
+        waitDurationInOpenState: 2s
+        permittedNumberOfCallsInHalfOpenState: 2
+        # Count only outages; bad input is not the dependency failing.
+        recordExceptions:
+          - java.util.concurrent.TimeoutException
+          - java.io.IOException

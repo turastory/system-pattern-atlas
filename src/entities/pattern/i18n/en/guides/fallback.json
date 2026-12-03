@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "When an approximate value serves users better than an error. Netflix uses, in order of their impact on users, stale data from a cache, writes queued to be applied later, default values, and an empty response (fail silent). The goal is a fallback as close as possible to what the real dependency would return.",
+    "When calls must answer without waiting while failures keep coming. Use it with a circuit breaker. Resilience4j runs the fallback whatever the circuit breaker's state, so calls an open circuit rejects get the fallback at once. In this simulation, with only a 600 ms timeout every call after the outage takes 600 ms, and once the circuit opens they answer at once.",
+    "When the caller can build the fallback value on the spot. A default in code, a local cache and an empty list are such values. Netflix requires fallbacks to run on the calling thread and make no network calls."
+  ],
+  "whenNotToUse": [
+    "When the fallback path calls another system. The outage spreads there. At Amazon.com, fallback logic that queried the supply chain database directly when a cache failed locked up the database once the caches failed together. In this simulation too, falling back to the database overloads it so that every query fails, including fulfillment queries that share it.",
+    "When the failure comes from bad input. A fallback hides the bug. Polly's fallback handles every exception except OperationCanceledException unless told otherwise. Resilience4j throws the original exception again when no fallback method takes its type, so give fallback methods only to exceptions that mean an outage.",
+    "When the fallback path cannot be exercised in normal operation. AWS says fallback logic is hard to test and it is easy to build fallbacks that rarely run in production. Amazon almost never uses fallback, and when it is essential, exercises it in production as often as possible."
+  ],
+  "cases": [
+    {
+      "title": "Netflix API: a fallback every failure passes through",
+      "scenario": "The Netflix API gives every DependencyCommand that wraps a dependency call a fallback. Whatever causes the failure, a network or thread timeout, a thread pool or semaphore rejection or a short-circuit, the response passes through the fallback. Fallbacks run on the calling thread and must not make network calls, and a semaphore keeps one that does from taking down the whole app.",
+      "sourceLabel": "Netflix Tech Blog: Fault Tolerance in a High Volume, Distributed System",
+      "sourceUrl": "https://netflixtechblog.com/fault-tolerance-in-a-high-volume-distributed-system-91ab4faae74a"
+    },
+    {
+      "title": "Amazon: failover and pushed data instead of fallback",
+      "scenario": "Amazon almost never uses fallback strategies. When a second path is needed, it runs it with the primary all the time and so turns it into failover. IAM role credentials for EC2 are pushed to every instance ahead of time and stay valid for many hours, so nothing has to be fetched, and fail, at request time.",
+      "sourceLabel": "Amazon Builders' Library: Avoiding fallback in distributed systems",
+      "sourceUrl": "https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems"
+    },
+    {
+      "title": "Resilience4j Spring Boot: fallbackMethod",
+      "scenario": "With fallbackMethod on an annotation such as @CircuitBreaker, every exception goes to the fallback method executor. A fallback method sits in the same class and has the same signature plus one exception parameter. With several, the one with the closest exception type is called.",
+      "sourceLabel": "Resilience4j docs: Getting Started with Spring Boot, Fallback methods",
+      "sourceUrl": "https://resilience4j.readme.io/docs/getting-started-3"
+    },
+    {
+      "title": "Spring Cloud Circuit Breaker: run and a fallback function",
+      "scenario": "The run method of a CircuitBreaker made by CircuitBreakerFactory takes the code to wrap (a Supplier) and a fallback (a Function). The fallback receives the Throwable that triggered it and returns a substitute value. Implementations include Resilience4J and Spring Retry.",
+      "sourceLabel": "Spring Cloud Commons docs: Spring Cloud Circuit Breaker",
+      "sourceUrl": "https://docs.spring.io/spring-cloud-commons/reference/spring-cloud-circuitbreaker.html"
+    },
+    {
+      "title": "Polly: the fallback strategy",
+      "scenario": "Polly treats fallback as a reactive strategy that provides a substitute when an execution fails. ShouldHandle picks the results and exceptions it handles, and FallbackAction computes the substitute. The docs list using retry to call a secondary endpoint as an anti-pattern and use fallback for that instead.",
+      "sourceLabel": "Polly docs: Fallback resilience strategy",
+      "sourceUrl": "https://www.pollydocs.org/strategies/fallback.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Graceful Degradation",
+      "slug": "graceful-degradation",
+      "reason": "When the service must decide which features to run without. A fallback works per call and decides what one failed call returns; graceful degradation is a state in which the service runs with some features reduced."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "When calls themselves must stop while failures keep coming. Together, calls an open circuit rejects get the fallback at once instead of waiting."
+    },
+    {
+      "name": "Fail Fast",
+      "reason": "When showing the error beats hiding it. The cause is found sooner, and the caller can choose to retry or handle it otherwise."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "When the failure is transient and resending succeeds. AWS names letting the caller handle the error by retrying as an option instead of a fallback path."
+    }
+  ]
+}
