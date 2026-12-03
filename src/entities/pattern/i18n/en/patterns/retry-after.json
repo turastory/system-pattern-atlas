@@ -1,0 +1,14 @@
+{
+  "summary": "An HTTP header in which the server tells the client how long to wait before making a follow-up request.",
+  "description": "When a server rejects a request with 429 or 503, it says how long to wait before the next one. The value is a whole number of seconds (delay-seconds) or an HTTP date. The client holds its retry for that long and falls back to exponential backoff when the header is missing or too long. Clients rejected together that get the same value come back together, so the server or the client has to spread the values.",
+  "aliases": [
+    "429",
+    "503",
+    "Retry-After header",
+    "Too Many Requests",
+    "Service Unavailable",
+    "delay-seconds",
+    "x-amz-retry-after",
+    "rate_limited_retry_back_off"
+  ]
+}

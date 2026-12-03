@@ -1,0 +1,59 @@
+# Envoy v1.36 as the client side: retries a 429 or 503 from the api service, waiting at least as
+# long as the response's Retry-After says instead of its own exponential back-off. Envoy picks a
+# random wait in [Retry-After, 1.5 x Retry-After) (v1.36.4 docs and JitteredLowerBoundBackOffStrategy
+# in its source), so clients told the same value spread out.
+# Checked with `envoy --mode validate` and against an upstream that answers 429 with
+# Retry-After (research/verify/retry-after/run.sh).
+static_resources:
+  listeners:
+    - name: egress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: egress
+                route_config:
+                  virtual_hosts:
+                    - name: api
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route:
+                            cluster: api
+                            # Spans every attempt and wait; must cover the longest wait below
+                            # (1.5 x 15s), or the route answers 504 before the retry.
+                            timeout: 30s
+                            retry_policy:
+                              retry_on: retriable-status-codes
+                              retriable_status_codes: [429, 503]
+                              num_retries: 3
+                              # Used when no reset header below parses.
+                              retry_back_off:
+                                base_interval: 0.25s
+                                max_interval: 2s
+                              rate_limited_retry_back_off:
+                                # Tried in order; the first one that parses sets the wait.
+                                reset_headers:
+                                  - name: retry-after
+                                    format: SECONDS
+                                # Default 300s. A longer value is discarded and the next header is
+                                # tried, then retry_back_off.
+                                max_interval: 15s
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: api
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: api
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address: { address: api, port_value: 8080 }

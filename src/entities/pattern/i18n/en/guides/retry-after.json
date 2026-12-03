@@ -1,0 +1,66 @@
+{
+  "whenToUse": [
+    "When you reject with 429 or 503 and know when you'll take requests again. A 429 response may include Retry-After (RFC 6585), and with a 503 it says how long the service is expected to be unavailable (RFC 9110). For secondary rate limits, the GitHub REST API tells clients not to retry until that many seconds have passed when retry-after is present.",
+    "When rejected clients that send again at once would slow recovery. Microsoft Graph says backing off by the Retry-After delay is the fastest way to recover, because it keeps logging resource usage while a client is throttled. GitHub warns that continuing to make requests while rate limited may get an integration banned.",
+    "When you announce unavailability with a known end, such as maintenance. The value can be an HTTP date as well as a whole number of seconds (delay-seconds). A 503 means the server can't handle the request now because of a temporary overload or scheduled maintenance."
+  ],
+  "whenNotToUse": [
+    "When every client rejected together gets the same value. They come back at the same moment and pile in again. The AWS SDKs' 2026 retry behavior applies no jitter to an x-amz-retry-after value and expects the service to jitter it. In this simulation, giving 20 clients the same value leads to 50 503s; giving each a value matched to the free slots, 20.",
+    "When you count on clients following the header and drop the server-side limit. Retry-After asks the client to wait, and the client decides whether to. By default urllib3's Retry retries just because Retry-After is present only for 413, 429 and 503, and Envoy reads it only on routes with reset_headers set.",
+    "When the value is longer than the client accepts. Envoy discards a value longer than rate_limited_retry_back_off's max_interval (300 s by default) and retries with exponential backoff. Given Retry-After: 60 with this page's config (max_interval 15s), Envoy v1.36.4 retried three times within 1 s and ended in a 429. With the 2026 retry behavior, the AWS SDKs wait no more than 5 s longer than the computed backoff."
+  ],
+  "cases": [
+    {
+      "title": "GitHub REST API: retry-after and x-ratelimit-reset",
+      "scenario": "Requests over a limit get 403 or 429. For secondary limits, clients should wait retry-after seconds when it is present, until x-ratelimit-reset when x-ratelimit-remaining is 0, and otherwise at least one minute. If requests keep failing, the docs suggest exponentially increasing waits and an error after a set number of retries.",
+      "sourceLabel": "GitHub Docs: Rate limits for the REST API",
+      "sourceUrl": "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api"
+    },
+    {
+      "title": "Microsoft Graph: 429 with Retry-After",
+      "scenario": "Over a throttling threshold, it returns 429 with the seconds to wait in Retry-After. The client waits that long and retries, and repeats with the new value on another 429. Without the header it recommends exponential backoff, and the Microsoft Graph SDKs already implement this handling.",
+      "sourceLabel": "Microsoft Learn: Microsoft Graph throttling guidance",
+      "sourceUrl": "https://learn.microsoft.com/en-us/graph/throttling"
+    },
+    {
+      "title": "AWS SDKs: x-amz-retry-after",
+      "scenario": "Some AWS services put x-amz-retry-after (milliseconds) in error responses. With the 2026 retry behavior (opted in with AWS_NEW_RETRIES_2026=true), the SDK clamps the value to at least the computed backoff and at most 5,000 ms more, without jitter. The backoff is capped at 20 s, so a server-directed wait is at most 25 s.",
+      "sourceLabel": "AWS SDKs and Tools Reference Guide: Retry behavior",
+      "sourceUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+    },
+    {
+      "title": "Envoy: rate_limited_retry_back_off",
+      "scenario": "It reads the retry wait from response headers and uses it instead of exponential backoff. Headers are tried in order, the first one that parses is used, and a value over max_interval is discarded. This site measured this page's config on Envoy v1.36.4. A request told Retry-After: 3 got a 200 between 3.0 and 4.5 s after one 429 from upstream; with the header not read, it got four 429s and ended there.",
+      "sourceLabel": "Envoy docs: RetryPolicy.RateLimitedRetryBackOff",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/api-v3/config/route/v3/route_components.proto"
+    },
+    {
+      "title": "urllib3: Retry and Retry-After",
+      "scenario": "In Python urllib3 2.8.0, Retry has respect_retry_after_header on by default, so it retries a 413, 429 or 503 response that carries Retry-After and waits that long. Without the header it uses exponential backoff from backoff_factor, which defaults to 0, meaning no wait. A value longer than retry_after_max (21,600 s by default) is not discarded but cut down to it.",
+      "sourceLabel": "urllib3 2.8.0 source: urllib3/util/retry.py",
+      "sourceUrl": "https://github.com/urllib3/urllib3/blob/2.8.0/src/urllib3/util/retry.py"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Exponential Backoff",
+      "slug": "exponential-backoff",
+      "reason": "When the server doesn't say when it will take requests again. Each retry doubles the wait to guess. Keep it as the fallback for when Retry-After is missing."
+    },
+    {
+      "name": "Jitter",
+      "slug": "jitter",
+      "reason": "When the client side must spread retry times. It mixes randomness into waits. Envoy v1.36.4 also adds jitter to a Retry-After value v, in [v, 1.5v). Both its docs and its source (JitteredLowerBoundBackOffStrategy) say so."
+    },
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "When the amount of retrying itself must be bounded. Even with the server saying when to come back, retries can pile up, so it caps retries as a share of all requests."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When the server must drop requests beyond what it can take now. The 503 it sends for them carries Retry-After, so the two are used together."
+    }
+  ]
+}
