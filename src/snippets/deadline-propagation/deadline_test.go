@@ -102,6 +102,9 @@ func TestSlowHopStopsWhenCallerGivesUp(t *testing.T) {
 			stopped <- false
 		case <-r.Context().Done():
 			stopped <- true
+			// The propagated deadline can end this hop a moment before the caller's own; holding
+			// the reply keeps the caller from getting an empty answer before its deadline fires.
+			time.Sleep(500 * time.Millisecond)
 		}
 	}))
 	c := httptest.NewServer(envoyHop(15*time.Second, slow))
