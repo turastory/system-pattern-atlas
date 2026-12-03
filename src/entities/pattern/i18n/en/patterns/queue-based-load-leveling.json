@@ -1,0 +1,13 @@
+{
+  "summary": "Puts requests in a queue that the service drains at its own pace, flattening bursts of load.",
+  "description": "A queue between tasks and a service takes bursts of requests, and the service retrieves them at the rate it can handle. The service needs only enough capacity for the average load, not the peak. If a burst never ends the queue only grows, so it comes with a maximum queue length, rejections back to the producer and a bound on how far consumers scale.",
+  "aliases": [
+    "load leveling",
+    "buffer queue",
+    "work queue",
+    "x-max-length",
+    "reject-publish",
+    "backlog per instance",
+    "MaximumConcurrency"
+  ]
+}

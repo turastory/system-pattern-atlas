@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When intermittent bursts would overwhelm a downstream service. The queue takes the burst and the service drains it at its own pace. The Azure Architecture Center explains that demand peaks can overload a service so that requests time out or fail. In this simulation (capacity 40/s, 80/s for 2 s), calling directly fails 80 requests, while with a queue nothing fails and the longest wait is 2 s.",
+    "When request intake must be decoupled from processing throughput. Tasks post to the queue and move on even while the service is slow or down. The service needs only enough instances for the average load rather than the peak.",
+    "When the rate into a downstream store must stay steady. The side that takes from the queue sets the pace. Slack put Kafka in front of its Redis job queue, and a relay writes to Redis within rate limits configured in Consul. AWS Lambda lets each SQS event source cap concurrent invocations at a value from 2 to 1,000."
+  ],
+  "whenNotToUse": [
+    "When the caller needs a low-latency, synchronous response. A queue is one-way. A reply needs its own path back, and the answer comes as late as the wait in the queue.",
+    "When the average load exceeds capacity. The queue never shrinks, it only grows. The Azure Architecture Center says that if the average producer rate exceeds the consumer rate, the queue continues to grow and latency increases. Add consumers or shed work at the producer. In this simulation 60/s against 40/s of capacity leaves 179 messages in the queue after 9 s.",
+    "When the load is predictably low and stable. A queue adds little. It only adds the cost of running the queue, handling duplicate deliveries and dealing with failed messages."
+  ],
+  "cases": [
+    {
+      "title": "Slack: Kafka in front of the Redis job queue",
+      "scenario": "While the database was slow, the Redis job queue's backlog hit its maximum memory and new jobs could not be enqueued. Dequeuing also needed memory, so the queue stayed stuck after the database recovered. Slack put Kafka in front of Redis, and JQRelay moves jobs from Kafka to Redis within rate limits configured in Consul. When a backlog builds, the limit can be matched to the dequeue rate or enqueues to Redis paused.",
+      "sourceLabel": "Slack Engineering: Scaling Slack's Job Queue",
+      "sourceUrl": "https://slack.engineering/scaling-slacks-job-queue/"
+    },
+    {
+      "title": "AWS: Auto Scaling on SQS backlog per instance",
+      "scenario": "Image processing jobs go into an SQS queue that an EC2 Auto Scaling group works through. Queue length alone ignores the number of instances and can add more than needed while the queue drains. Backlog per instance is the target tracking metric, and the target is the acceptable latency divided by the time to process a message.",
+      "sourceLabel": "Amazon EC2 Auto Scaling: Scaling policy based on Amazon SQS",
+      "sourceUrl": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+    },
+    {
+      "title": "AWS Lambda: maximum concurrency for an SQS event source",
+      "scenario": "A Lambda function consumes an SQS queue. In the default mode, for standard queues Lambda adds up to 300 concurrent invokes per minute while messages are available, and one event source mapping runs at most 1,250 at once. Setting maximum concurrency (2 to 1,000) keeps one queue from using all of the function's concurrency.",
+      "sourceLabel": "AWS Lambda: Configuring scaling behavior for SQS event source mappings",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/services-sqs-scaling.html"
+    },
+    {
+      "title": "Azure: a Service Bus queue and Functions protect a data store",
+      "scenario": "Several web app instances writing straight to an external data store hit timeouts and throttling. The web app posts messages to a Service Bus queue, and an Azure Functions app reads them and writes to the store. Functions scales on the queue backlog within configured bounds, and trigger concurrency is tuned to protect the store.",
+      "sourceLabel": "Azure Architecture Center: Queue-Based Load Leveling pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "When the excess can't wait to be handled later. Instead of queueing, requests past capacity are rejected at once, keeping latency for the accepted ones."
+    },
+    {
+      "name": "Backpressure",
+      "slug": "backpressure",
+      "reason": "When the producer can be slowed down. The receiver gets only what it can handle, so no queue builds up. A bounded queue that returns a rejection to the producer when full is backpressure too."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "When each caller must keep to a set rate. Requests over the limit are rejected at once, with no queue."
+    },
+    {
+      "name": "Leaky Bucket",
+      "slug": "leaky-bucket",
+      "reason": "When the output rate must be even without a separate message queue. Requests sit in a small buffer and flow out at a fixed rate."
+    }
+  ]
+}

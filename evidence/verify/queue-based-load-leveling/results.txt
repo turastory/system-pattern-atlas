@@ -1,0 +1,61 @@
+STEP start image=rabbitmq:4.1
+rabbitmq_version=4.1.8
+STEP start done
+STEP import start
+Importing definitions in JSON from a file at "/defs.json" ...
+Successfully started definition import. This process is asynchronous and can take some time. Watch target node logs for completion.
+[
+{"name":"orders","type":"classic","arguments":[["x-max-length","long",40],["x-overflow","longstr","reject-publish"],["x-queue-type","longstr","classic"]]}
+]
+STEP import done
+STEP publish start
+publish=1 result=ack
+publish=2 result=ack
+publish=3 result=ack
+publish=4 result=ack
+publish=5 result=ack
+publish=6 result=ack
+publish=7 result=ack
+publish=8 result=ack
+publish=9 result=ack
+publish=10 result=ack
+publish=11 result=ack
+publish=12 result=ack
+publish=13 result=ack
+publish=14 result=ack
+publish=15 result=ack
+publish=16 result=ack
+publish=17 result=ack
+publish=18 result=ack
+publish=19 result=ack
+publish=20 result=ack
+publish=21 result=ack
+publish=22 result=ack
+publish=23 result=ack
+publish=24 result=ack
+publish=25 result=ack
+publish=26 result=ack
+publish=27 result=ack
+publish=28 result=ack
+publish=29 result=ack
+publish=30 result=ack
+publish=31 result=ack
+publish=32 result=ack
+publish=33 result=ack
+publish=34 result=ack
+publish=35 result=ack
+publish=36 result=ack
+publish=37 result=ack
+publish=38 result=ack
+publish=39 result=ack
+publish=40 result=ack
+publish=41 result=nack
+publish=42 result=nack
+publish=43 result=nack
+publish=44 result=nack
+publish=45 result=nack
+acked=40 nacked=5 queue_messages=40
+STEP publish done
+result=pass
+STEP cleanup start
+STEP cleanup done
