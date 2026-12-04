@@ -1,0 +1,14 @@
+{
+  "summary": "Once you write a value, your own later reads always see it.",
+  "description": "A session guarantee: once a user writes a value, that user's later reads observe it. It does not apply to other users' reads. Reading from an asynchronous replica can miss a value just committed, so systems either read on the primary for a while after a write (Rails, GitLab) or remember the write's position and check that the replica has caught up (PostgreSQL LSN, MySQL GTID, Cosmos DB session tokens). The scenes replay runs recorded on a PostgreSQL 17.12 primary and asynchronous replicas.",
+  "aliases": [
+    "read-your-writes",
+    "read-after-write",
+    "read your own writes",
+    "session consistency",
+    "session guarantees",
+    "sticky reads",
+    "pg_last_wal_replay_lsn",
+    "WAIT_FOR_EXECUTED_GTID_SET"
+  ]
+}

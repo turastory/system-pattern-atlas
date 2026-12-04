@@ -1,0 +1,36 @@
+run_id	date	image	server_version	case	step	session	node	statement	invoked_ms	responded_ms	result	value	note
+postgresql/primary	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	primary	write	user	primary	UPDATE profile SET bio = 'v1' WHERE id = 1	0.2	2.8	ok	v1	autocommit; COMMIT returned
+postgresql/primary	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	primary	read.1	user	primary	SELECT bio FROM profile WHERE id = 1	2.9	5.9	fresh	v1	
+postgresql/primary	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	primary	apply.r1	watch	r1	SELECT bio FROM profile WHERE id = 1	23.0	24.7	applied	v1	polled every 20 ms
+postgresql/primary	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	primary	read.2	user	primary	SELECT bio FROM profile WHERE id = 1	802.4	808.3	fresh	v1	
+postgresql/primary	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	primary	apply.r2	watch	r2	SELECT bio FROM profile WHERE id = 1	1510.8	1512.0	applied	v1	polled every 20 ms
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	write	user	primary	UPDATE profile SET bio = 'v1' WHERE id = 1	0.1	2.6	ok	v1	autocommit; COMMIT returned
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	read.1	user	r2	SELECT bio FROM profile WHERE id = 1	2.7	3.5	stale	v0	
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	apply.r1	watch	r1	SELECT bio FROM profile WHERE id = 1	21.9	24.2	applied	v1	polled every 20 ms
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	read.2	user	r2	SELECT bio FROM profile WHERE id = 1	302.0	304.3	stale	v0	
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	read.3	user	r2	SELECT bio FROM profile WHERE id = 1	600.5	602.9	stale	v0	
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	read.4	user	r2	SELECT bio FROM profile WHERE id = 1	901.1	903.4	stale	v0	
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	read.5	user	r2	SELECT bio FROM profile WHERE id = 1	1200.5	1202.8	stale	v0	
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	read.6	user	r2	SELECT bio FROM profile WHERE id = 1	1501.4	1502.9	fresh	v1	
+postgresql/replica	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	replica	apply.r2	watch	r2	SELECT bio FROM profile WHERE id = 1	1514.3	1516.0	applied	v1	polled every 20 ms
+postgresql/window	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	window	write	user	primary	UPDATE profile SET bio = 'v1' WHERE id = 1	0.1	2.6	ok	v1	autocommit; COMMIT returned
+postgresql/window	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	window	apply.r1	watch	r1	SELECT bio FROM profile WHERE id = 1	22.3	24.2	applied	v1	polled every 20 ms
+postgresql/window	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	window	read.1	user	primary	SELECT bio FROM profile WHERE id = 1	100.4	102.8	fresh	v1	window_ms=1000 since_write_ms=100.0
+postgresql/window	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	window	read.2	user	primary	SELECT bio FROM profile WHERE id = 1	600.5	601.5	fresh	v1	window_ms=1000 since_write_ms=600.0
+postgresql/window	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	window	read.3	user	r2	SELECT bio FROM profile WHERE id = 1	1101.4	1102.4	stale	v0	window_ms=1000 since_write_ms=1100.0
+postgresql/window	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	window	apply.r2	watch	r2	SELECT bio FROM profile WHERE id = 1	1523.9	1525.2	applied	v1	polled every 20 ms
+postgresql/window	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	window	read.4	user	r2	SELECT bio FROM profile WHERE id = 1	1600.6	1603.3	fresh	v1	window_ms=1000 since_write_ms=1600.0
+postgresql/lsn-wait	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-wait	write	user	primary	UPDATE profile SET bio = 'v1' WHERE id = 1	0.1	2.6	ok	v1	autocommit; COMMIT returned
+postgresql/lsn-wait	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-wait	token	user	primary	SELECT pg_current_wal_lsn()::text AS token	2.8	5.3	ok	0/4035698	remembered in the session
+postgresql/lsn-wait	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-wait	apply.r1	watch	r1	SELECT bio FROM profile WHERE id = 1	23.0	24.9	applied	v1	polled every 20 ms
+postgresql/lsn-wait	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-wait	apply.r2	watch	r2	SELECT bio FROM profile WHERE id = 1	1523.4	1524.5	applied	v1	polled every 20 ms
+postgresql/lsn-wait	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-wait	check	user	r2	SELECT pg_last_wal_replay_lsn() >= '0/4035698'::pg_lsn AS caught_up	5.3	1539.6	caught-up	30	timeout_ms=3000 poll_ms=50 checks=30 waited_ms=1533.4
+postgresql/lsn-wait	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-wait	read.1	user	r2	SELECT bio FROM profile WHERE id = 1	1539.6	1540.3	fresh	v1	routed by readYourWrites.ts after 30 checks
+postgresql/lsn-fallback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-fallback	write	user	primary	UPDATE profile SET bio = 'v1' WHERE id = 1	0.1	5.2	ok	v1	autocommit; COMMIT returned
+postgresql/lsn-fallback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-fallback	token	user	primary	SELECT pg_current_wal_lsn()::text AS token	5.3	6.4	ok	0/4035778	remembered in the session
+postgresql/lsn-fallback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-fallback	apply.r1	watch	r1	SELECT bio FROM profile WHERE id = 1	24.6	26.6	applied	v1	polled every 20 ms
+postgresql/lsn-fallback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-fallback	check	user	r2	SELECT pg_last_wal_replay_lsn() >= '0/4035778'::pg_lsn AS caught_up	6.4	273.5	timeout	6	timeout_ms=300 poll_ms=50 checks=6 waited_ms=265.7
+postgresql/lsn-fallback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-fallback	read.1	user	primary	SELECT bio FROM profile WHERE id = 1	273.5	274.9	fresh	v1	routed by readYourWrites.ts after 6 checks
+postgresql/lsn-fallback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	lsn-fallback	apply.r2	watch	r2	SELECT bio FROM profile WHERE id = 1	1505.5	1506.6	applied	v1	polled every 20 ms
+postgresql/natural-lag	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	natural-lag	summary	user	r1	100 x (BEGIN; UPDATE profile ...; INSERT 5000 rows INTO events; COMMIT) then SELECT bio FROM profile WHERE id = 1 on r1			summary	99/100	stale_reads=99 iterations=100 r1_recovery_min_apply_delay=0 until_visible_median_ms=1.9 until_visible_max_ms=19.2
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup	config	setup	r2	SHOW recovery_min_apply_delay			ok	1500ms	requested 1500 ms; r1 runs with 0

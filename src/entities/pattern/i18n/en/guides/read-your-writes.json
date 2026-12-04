@@ -1,0 +1,67 @@
+{
+  "origin": "The name comes from \"Session Guarantees for Weakly Consistent Replicated Data\" (1994) by Douglas Terry and colleagues on the Bayou project at Xerox PARC. The paper layers four per-session guarantees (Read Your Writes, Monotonic Reads, Writes Follow Reads and Monotonic Writes) on a store where clients read from any server and write to any server. A session manager keeps the session's write-set and, before a read, picks a server that already has all of those writes. Werner Vogels later listed it in \"Eventually Consistent\" as a variation of eventual consistency, with session consistency, which guarantees it while a session lasts, as its practical version.",
+  "whenToUse": [
+    "When users look right back at what they just changed. A saved profile or a posted comment are typical. Terry and colleagues cite Grapevine users who changed their password and then occasionally had the new one rejected. Vogels calls read-your-writes and monotonic reads the two most desirable properties in practice.",
+    "When reads are spread over asynchronous replicas. PostgreSQL streaming replication is asynchronous by default, with a small delay between a commit on the primary and the change becoming visible on a standby. In this entry's recorded run, even a replica with no added delay returned the old value 99 times out of 100 right after a 5,000-row transaction (PostgreSQL 17.12).",
+    "When writes and reads can land on different instances. Aurora MySQL write forwarding sends writes received by a reader instance to the writer. With aurora_replica_read_consistency set to SESSION, a query waits for replication so that it sees the results of that session's writes."
+  ],
+  "whenNotToUse": [
+    "When other users must see the write right away too. Read your writes does not apply to operations by different processes. If every read must see every completed write, you need linearizability. On PostgreSQL, synchronous_commit = remote_apply makes a commit wait until the synchronous standby has replayed it.",
+    "When the guarantee has to outlive the session. Vogels notes that when a session ends a new one must be created, and the guarantees do not overlap sessions. The Cosmos DB docs likewise say a client without a session token reads as with eventual consistency. If another device must see the value, store the token per user or read on the primary.",
+    "When a read cannot wait. The token approach holds a read until the replica catches up. In this entry's recorded run, a read waiting for a replica that replays 1.5 s late waited 1,533 ms. Give the wait a limit and read on the primary past it."
+  ],
+  "cases": [
+    {
+      "title": "Rails: automatic role switching",
+      "scenario": "Requests right after a write go to the writer for a set time. With a database_selector delay, POST, PUT, DELETE and PATCH requests go to the writer, and so do GET and HEAD requests within the delay after a recent write. The default delay is 2 seconds, and the Rails guide says the switching is deliberately primitive.",
+      "sourceLabel": "Rails Guides: Multiple Databases with Active Record",
+      "sourceUrl": "https://guides.rubyonrails.org/active_record_multiple_databases.html"
+    },
+    {
+      "title": "GitLab: database load balancing",
+      "scenario": "After a write, GitLab routes that user's reads to the primary for up to 30 seconds. It goes back to replicas as soon as they have caught up. The code records the primary's pg_current_wal_insert_lsn() and compares it with each replica's pg_last_wal_replay_lsn() to pick a host that has caught up. If no secondaries are available, reads fall back to the primary.",
+      "sourceLabel": "GitLab Docs: Database Load Balancing",
+      "sourceUrl": "https://docs.gitlab.com/administration/postgresql/database_load_balancing/"
+    },
+    {
+      "title": "Azure Cosmos DB: session consistency",
+      "scenario": "A session token from each write sets a floor for later reads. The client sends the token with a read, and if the replica doesn't have data for it, the client retries another replica in the region and, if needed, other regions. Tokens are bound to a partition, and a client without a token reads as with eventual consistency.",
+      "sourceLabel": "Azure Cosmos DB docs: Consistency level choices",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+    },
+    {
+      "title": "Amazon Aurora MySQL: read consistency for write forwarding",
+      "scenario": "A session sees the writes it forwarded from a reader instance. With aurora_replica_read_consistency at EVENTUAL a query doesn't wait and may see older data; SESSION waits until that session's forwarded writes are replicated; GLOBAL waits for everything committed as of the query's start. Without a value, Aurora doesn't forward writes.",
+      "sourceLabel": "Amazon Aurora User Guide: Read consistency for write forwarding",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-mysql-write-forwarding-consistency.html"
+    },
+    {
+      "title": "MySQL: WAIT_FOR_EXECUTED_GTID_SET",
+      "scenario": "A function that waits until a replica has applied given transactions. Pass the write's GTID and the server waits until it has applied the whole GTID set, returning 0 on success and 1 on timeout. It does with GTIDs what the LSN comparison does on PostgreSQL.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Functions Used with Global Transaction Identifiers",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/gtid-functions.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Eventual Consistency",
+      "slug": "eventual-consistency",
+      "reason": "Use it when even the writer may see an old value for a while. It only promises convergence once writes stop, so there is no routing or waiting."
+    },
+    {
+      "name": "Monotonic Reads",
+      "slug": "monotonic-reads",
+      "reason": "Use it alongside when the anchor is what the reader already saw, not their own writes. Reading across several replicas never goes back to a value older than one already seen."
+    },
+    {
+      "name": "Causal Consistency",
+      "slug": "causal-consistency",
+      "reason": "Use it when other users, too, must see a causing write before its effect. MongoDB causally consistent sessions with \"majority\" reads and writes provide read your writes, monotonic reads, monotonic writes and writes follow reads together."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "Use it when every reader must see completed writes. On PostgreSQL, synchronous_commit = remote_apply makes commits wait for replica replay, which adds delay to every write."
+    }
+  ]
+}

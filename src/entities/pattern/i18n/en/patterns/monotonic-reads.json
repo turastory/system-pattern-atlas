@@ -1,0 +1,12 @@
+{
+  "summary": "You never see a value older than one you have already seen.",
+  "description": "A session guarantee: once a process has read a state, its later reads never return a state from before it. It covers only the same process's reads and does not promise the latest value. Reading across replicas that lag by different amounts can make values go back, so systems pin a user to one replica or carry the position already read and only read on replicas that have caught up to it (PostgreSQL LSN, Kubernetes resourceVersion, Cosmos DB session tokens). The scenes replay runs recorded on a PostgreSQL 17.12 primary and two asynchronous replicas.",
+  "aliases": [
+    "monotonic read",
+    "monotonic read consistency",
+    "session guarantees",
+    "sticky replica",
+    "resourceVersion",
+    "pg_last_wal_replay_lsn"
+  ]
+}

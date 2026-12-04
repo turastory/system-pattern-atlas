@@ -1,0 +1,61 @@
+{
+  "origin": "The name comes from \"Session Guarantees for Weakly Consistent Replicated Data\" (1994) by Douglas Terry and colleagues on the Bayou project at Xerox PARC. It is one of four session guarantees: if read R1 comes before read R2 in a session, R2 must run on a server that has every write R1 saw. A session manager carries the session's read-set as a version vector and checks that a server has all of it. Werner Vogels presented it in \"Eventually Consistent\" as the property that once a process has seen a value, later accesses never return an earlier one.",
+  "whenToUse": [
+    "When users keep refreshing the same view. Terry and colleagues describe a calendar that refreshes from servers with inconsistent copies, where recently added or deleted meetings appear to come and go. Vogels calls monotonic reads and read-your-writes the two most desirable properties in practice.",
+    "When one read's result shapes the next request. In Terry and colleagues' example, a user who lists their mail and then asks a server that doesn't hold the message yet might incorrectly be told that the message does not exist.",
+    "When reads are spread over replicas with different lag. In this entry's recorded run, alternating between a replica that replays at once and one that replays 1.5 s late returned a value lower than one already seen 4 times out of 8 (PostgreSQL 17.12). The Azure Cosmos DB docs also say that an eventually consistent read might return values older than those the client read in the past."
+  ],
+  "whenNotToUse": [
+    "When the latest value is needed. Monotonic reads only promises that reads don't go back. In this entry's recorded run, the reader that stayed on one replica never went back, but read 4 after the primary had committed 8. If every read must see completed writes, you need linearizability.",
+    "When users must see their own writes. Monotonic reads is anchored on values already read, so a value written but not yet read is outside it. To see a write right after making it, add read your writes.",
+    "When order across users matters. Monotonic reads applies only to reads by the same process. If you must see a cause before its effect, even when someone else saw the cause, you need causal consistency."
+  ],
+  "cases": [
+    {
+      "title": "Bayou: the session manager picks a server",
+      "scenario": "Before a read, pick a server that has every write the session has read. The session manager checks that the read-set is contained in the server's database and keeps trying available servers until one passes. If none does, it reports that the guarantee cannot be provided.",
+      "sourceLabel": "Terry et al.: Session Guarantees for Weakly Consistent Replicated Data (1994)",
+      "sourceUrl": "https://www.cs.cornell.edu/courses/cs734/2000FA/cached%20papers/SessionGuaranteesPDIS_1.html"
+    },
+    {
+      "title": "Kubernetes API: resourceVersion",
+      "scenario": "Pass a resourceVersion you have already seen so a request never returns an older state. With resourceVersion=\"0\" any version may be served, and the docs warn it can be a much older version than the client previously observed. For get, and for list with resourceVersionMatch=NotOlderThan, a non-zero value returns data at least as new as that version.",
+      "sourceLabel": "Kubernetes docs: API Concepts, Resource versions",
+      "sourceUrl": "https://kubernetes.io/docs/reference/using-api/api-concepts/"
+    },
+    {
+      "title": "MongoDB: causally consistent sessions",
+      "scenario": "Within a client session, a read never returns an earlier state than a preceding read. The session tracks the operation time and cluster time of each operation, and with \"majority\" reads and \"majority\" writes it provides read your writes, monotonic reads, monotonic writes and writes follow reads. Only one thread at a time may run a session's operations.",
+      "sourceLabel": "MongoDB Manual: Read Isolation, Consistency, and Recency",
+      "sourceUrl": "https://www.mongodb.com/docs/manual/core/read-isolation-consistency-recency/"
+    },
+    {
+      "title": "Azure Cosmos DB: session tokens",
+      "scenario": "An eventually consistent read may return values older than those the client read before. The client reads from any one of the four replicas in the region. With session consistency the client sends its session token as a minimum version barrier, and if the replica lacks data for it, the client retries another replica or region. The current docs list the session guarantees as read-your-writes and write-follows-reads, and say the token is updated after every write.",
+      "sourceLabel": "Azure Cosmos DB docs: Consistency level choices",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Read Your Writes",
+      "slug": "read-your-writes",
+      "reason": "Use it alongside when the anchor is your own writes rather than values already read. It has the same shape: remember a position after the write and check that the replica has caught up."
+    },
+    {
+      "name": "Causal Consistency",
+      "slug": "causal-consistency",
+      "reason": "Use it when order between different users' writes matters too. It shows a causing write before its effect, and MongoDB causally consistent sessions provide all four guarantees, monotonic reads included."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "Use it when reads must not be late either. Every read sees the last completed write, so reads never go back, but during a partition some nodes cannot answer."
+    },
+    {
+      "name": "Eventual Consistency",
+      "slug": "eventual-consistency",
+      "reason": "Use it when values may waver for a while. It only promises convergence once writes stop, so there is no sticky replica or waiting."
+    }
+  ]
+}
