@@ -1,0 +1,5 @@
+{
+  "setDefaultRWConcern": 1,
+  "defaultReadConcern": { "level": "majority" },
+  "defaultWriteConcern": { "w": "majority" }
+}

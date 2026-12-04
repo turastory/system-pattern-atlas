@@ -1,0 +1,12 @@
+{
+  "summary": "Makes every operation appear to take effect atomically at a single point between its invocation and its response.",
+  "description": "Each read and write of one value appears to take effect instantaneously at some point between its invocation and its response. An operation that starts after another completed must see its result or a newer one, so even with several replicas the system behaves as if there were a single copy. Reads from a PostgreSQL asynchronous replica don't keep it; etcd linearizes key-value operations through Raft consensus. The price is that some nodes can't answer during a partition, and it is a different condition from the serializability of transactions.",
+  "aliases": [
+    "linearizable",
+    "strong consistency",
+    "atomic consistency",
+    "strict serializability",
+    "remote_apply",
+    "--consistency=s"
+  ]
+}

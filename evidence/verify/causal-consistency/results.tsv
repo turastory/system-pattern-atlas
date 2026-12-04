@@ -1,0 +1,9 @@
+run_id	date	image	server_version	case	step	session	node	statement	invoked_ms	responded_ms	result	value	note
+mongodb/causal-session	2026-12-04	mongo:8.0	v8.0.38	causal-session	0	setup	m1	db.adminCommand(setDefaultRWConcern.json)	61	332	ok	majority majority	
+mongodb/causal-session	2026-12-04	mongo:8.0	v8.0.38	causal-session	1	setup	m1	insertOne({ _id: "q", text: "question" })	332	632	ok	ok	
+mongodb/causal-session	2026-12-04	mongo:8.0	v8.0.38	causal-session	2	operator	m3	db.fsyncLock()	906	1180	ok	1	m3 stops applying the oplog
+mongodb/causal-session	2026-12-04	mongo:8.0	v8.0.38	causal-session	3	Bob	m1	insertOne({ _id: "r", text: "reply" }) in a causal session	1180	1454	ok	ok	
+mongodb/causal-session	2026-12-04	mongo:8.0	v8.0.38	causal-session	4	Bob	m3	find({ _id: "r" }), no session	1454	1737	ok	(none)	
+mongodb/causal-session	2026-12-04	mongo:8.0	v8.0.38	causal-session	5	Bob	m3	find({ _id: "r" }), causal session, maxTimeMS 2000	1737	4046	error		MongoServerError: Error waiting for snapshot not less than { ts: Timestamp(1796351702, 1), t: -1 }, current relevant optime is { ts: Timestamp(1796351701, 4), t: 1 }. :: caused by :: operation exceeded time limit
+mongodb/causal-session	2026-12-04	mongo:8.0	v8.0.38	causal-session	6	Bob	m3	find({ _id: "r" }), causal session, maxTimeMS 10000	4046	6344	ok	reply	
+mongodb/causal-session	2026-12-04	mongo:8.0	v8.0.38	causal-session	7	operator	m3	db.fsyncUnlock()	6049	6344	ok	1	m3 applies the oplog again

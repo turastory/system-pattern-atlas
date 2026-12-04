@@ -1,0 +1,64 @@
+{
+  "origin": "Maurice Herlihy and Jeannette Wing defined it in the 1990 ACM TOPLAS paper \"Linearizability: A Correctness Condition for Concurrent Objects\" (a preliminary version appeared at POPL 1987). It gives the illusion that each operation applied by concurrent processes takes effect instantaneously at some point between its invocation and its response. The paper shows that the property is local, so a system is linearizable if each individual object is, and that linearizability can be viewed as strict serializability restricted to transactions of a single operation on a single object. The atomic consistency Gilbert and Lynch use in the CAP theorem is the same condition.",
+  "whenToUse": [
+    "When someone who heard a result through another channel reads right away. Martin Kleppmann's example: Alice sees the World Cup final result and tells Bob, but Bob's reload goes to a lagging replica and shows the game still on. If B started after A completed and sees a state older than A's, linearizability is violated.",
+    "When the product lets you pick the strength per read. In etcd, key-value operations are linearized by default, and a read marked serializable may return a stale value without a quorum check. MongoDB offers read concern linearizable for single-document reads on the primary.",
+    "When some nodes may stop answering during a partition. Jepsen notes that linearizability cannot be totally or sticky available, and during a partition some or all nodes can't make progress. In a run recorded on etcd 3.6.6, a linearizable read on a cut-off member got no answer before the --command-timeout=3s limit."
+  ],
+  "whenNotToUse": [
+    "When every node must answer reads and writes during a partition. Gilbert and Lynch state that in a network subject to communication failures no service can implement an atomic read/write shared memory that guarantees a response to every request. Causal consistency stays available during a partition as long as clients stick to the same server.",
+    "When you need an order across transactions on several objects. Linearizability is a single-object model. Real-time order across objects needs strict serializability, and serializability alone doesn't guarantee real-time order.",
+    "When a read may show a stale value during replication lag. Then there's no need to pay for waiting. The etcd docs say serializable reads skip consensus for lower latency and higher throughput."
+  ],
+  "cases": [
+    {
+      "title": "Jepsen: etcd 3.4.3",
+      "scenario": "Jepsen found no strict serializability violations in default key-value operations. In 2020 Jepsen tested etcd 3.4.3 under partitions, crashes, process pauses, clock skew and membership changes. Jepsen concluded that key-value operations are strict serializable by default, and reads with the serializable flag could read stale committed state. The same analysis found that etcd locks don't provide mutual exclusion.",
+      "sourceLabel": "Jepsen: etcd 3.4.3 (2020)",
+      "sourceUrl": "https://jepsen.io/analyses/etcd-3.4.3"
+    },
+    {
+      "title": "Jepsen: local leader reads in etcd and Consul (2014)",
+      "scenario": "A node that considered itself the leader answered from local state and returned stale values. In 2014 Kyle Kingsbury reported that etcd's registers were not linearizable, because consistent reads returned the local state of any node that considered itself the leader; Consul's consistent reads did the same. He proposed reads that confirm leadership with a round trip.",
+      "sourceLabel": "aphyr.com: Jepsen: etcd and Consul (2014)",
+      "sourceUrl": "https://aphyr.com/posts/316-jepsen-etcd-and-consul"
+    },
+    {
+      "title": "MongoDB: read concern linearizable",
+      "scenario": "Linearizes reads of one document on the primary. It reflects every majority-acknowledged write that completed before the read began, and checks with secondaries that the primary it reads from can still confirm majority writes. The guarantee applies only when the filter uniquely identifies one document, and the docs say to use maxTimeMS because the read can block without a majority. It may be significantly slower than majority or local.",
+      "sourceLabel": "MongoDB Manual: Read Concern",
+      "sourceUrl": "https://www.mongodb.com/docs/manual/reference/read-concern/"
+    },
+    {
+      "title": "Google Spanner: external consistency",
+      "scenario": "Gives multi-object transactions a real-time order. The Spanner docs describe external consistency as the system behaving as if all transactions ran sequentially, in an order consistent with the order in which commits can be observed. Linearizability is a special case for single reads or writes on one object, and external consistency is stricter than serializability. TrueTime produces the monotonically increasing timestamps it uses.",
+      "sourceLabel": "Spanner docs: TrueTime and external consistency",
+      "sourceUrl": "https://docs.cloud.google.com/spanner/docs/true-time-external-consistency"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Eventual Consistency",
+      "slug": "eventual-consistency",
+      "reason": "Use it when a read may be stale for a while. It only promises that replicas end up the same once writes stop, so the nearest replica answers without waiting. It is the weakest end of the consistency spectrum, and linearizability the strongest."
+    },
+    {
+      "name": "Causal Consistency",
+      "slug": "causal-consistency",
+      "reason": "Use it when it's enough that a write is seen after the writes that caused it. It can keep answering clients that stick to the same server during a partition, but it doesn't order concurrent operations."
+    },
+    {
+      "name": "Transaction Isolation Levels",
+      "slug": "isolation-levels",
+      "reason": "Serializability orders groups of transactions and asks for no real-time order. Linearizability orders single-object operations in real time, and the two are often confused. Together they make strict serializability."
+    },
+    {
+      "name": "Read Your Writes",
+      "reason": "Use it when a client only needs to see its own writes. Other clients' writes are outside the guarantee, so it is weaker than linearizability."
+    },
+    {
+      "name": "CAP Theorem",
+      "reason": "The consistency (C) in CAP means linearizability. During a partition you can't guarantee both linearizability and a response to every request."
+    }
+  ]
+}

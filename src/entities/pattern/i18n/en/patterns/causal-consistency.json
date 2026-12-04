@@ -1,0 +1,12 @@
+{
+  "summary": "Guarantees that every process observes causally related writes in the same order, while concurrent writes may appear in any order.",
+  "description": "A consistency model where causally related operations appear in the same order on all processes. A reply written after reading a question shows up after the question on every replica, but writes made without seeing each other have no order. In implementations such as COPS, replicas hold a write back until the dependencies it carries are applied, and converge concurrent writes with one shared rule such as last writer wins (causal+). It can answer clients that stick to the same server during a partition, so it is weaker than linearizability but more available. MongoDB offers it as causally consistent sessions with majority read and write concern.",
+  "aliases": [
+    "causal",
+    "causal+",
+    "causally consistent session",
+    "potential causality",
+    "afterClusterTime",
+    "COPS"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "origin": "According to Jepsen, Ahamad, Neiger, Burns and others formalized causal memory into a multiprocessor memory model in a 1993 paper. Causally related operations must appear in the same order on all processes, and concurrent operations are left unordered. The 2011 COPS paper (Lloyd et al.) defined causal+, causal consistency with convergent conflict handling, as the strongest model achievable by systems that want availability, low latency, partition tolerance and scalability together. Jepsen names Real-Time Causal as the model Mahajan, Alvisi and Dahlin proved strongest in an always-available, one-way convergent system.",
+  "whenToUse": [
+    "When some writes respond to what was read. A reply must come after its question, and a reference to a photo in an album after the photo. The COPS paper explains that under causal consistency nobody sees the reference without the photo.",
+    "When reads and writes must go on at the same server during a partition. Jepsen notes that causal consistency is sticky available. Clients that stick to the same server get answers during a partition.",
+    "When users move between replicas and must see the state after their earlier operations. MongoDB's causally consistent sessions give read your writes, monotonic reads, monotonic writes and writes follow reads. In a recorded mongo:8.0 run, a session read on a member held back with db.fsyncLock() waited until the member was unlocked."
+  ],
+  "whenNotToUse": [
+    "When even concurrent writes need one order. Causal consistency leaves concurrent operations unordered, so without conflict handling replicas can diverge forever. Lining up every operation in real time needs linearizability.",
+    "When someone reads after hearing about a result outside the store. The COPS model assumes threads communicate only through the data store. A write someone heard about by phone or chat is not in the session's dependencies.",
+    "When MongoDB reads and writes use w: 1 or read concern local. The MongoDB docs say causally consistent sessions with that combination cannot guarantee causal consistency. All four guarantees hold during failures only with read concern and write concern majority."
+  ],
+  "cases": [
+    {
+      "title": "COPS: geo-replication with dependency checks (research system)",
+      "scenario": "Remote clusters delay a write until its dependencies are satisfied. The COPS client library builds a write's dependencies from the session's context, and nodes in other datacenters commit the write only after those dependencies are satisfied in their local cluster. It checks only the nearest dependencies to cut the cost, and by default applies last writer wins on Lamport timestamps.",
+      "sourceLabel": "Lloyd et al., Don't Settle for Eventual (SOSP 2011)",
+      "sourceUrl": "https://www.cs.cmu.edu/~dga/papers/cops-sosp2011.pdf"
+    },
+    {
+      "title": "MongoDB: read and write concerns for causal sessions",
+      "scenario": "Majority reads and writes keep all four guarantees during failures. Even in a partition where two members briefly believe they are primary, only one of them can complete majority writes. The combination of read concern local and w: 1 may satisfy all four guarantees in some situations, but not in all.",
+      "sourceLabel": "MongoDB Manual: Causal Consistency and Read and Write Concerns",
+      "sourceUrl": "https://www.mongodb.com/docs/manual/core/causal-consistency-read-write-concerns/"
+    },
+    {
+      "title": "Jepsen: MongoDB causal sessions by default",
+      "scenario": "MongoDB 3.6.4's defaults did not preserve causal consistency in causal sessions. Jepsen's MongoDB 3.6.4 analysis reported that users had to specify both write and read concern majority (or higher) to get causal consistency. MongoDB closed the issue as working as designed and added a table of what weaker concerns provide to its docs.",
+      "sourceLabel": "Jepsen: MongoDB 4.2.6 (2020)",
+      "sourceUrl": "https://jepsen.io/analyses/mongodb-4.2.6"
+    },
+    {
+      "title": "PostgreSQL: spread reads with remote_apply (docs example)",
+      "scenario": "Commits return only once visible on the standby, so reads can go there. With synchronous_commit set to remote_apply, each commit waits until the synchronous standbys report that they have replayed the transaction, making it visible to user queries. The PostgreSQL docs say that in simple cases this allows load balancing with causal consistency.",
+      "sourceLabel": "PostgreSQL 17 Docs: Synchronous Replication",
+      "sourceUrl": "https://www.postgresql.org/docs/17/warm-standby.html#SYNCHRONOUS-REPLICATION"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Eventual Consistency",
+      "slug": "eventual-consistency",
+      "reason": "Use it when replicas only need to end up the same, with no causal order. Writes carry no dependencies and are never held back, but a reply can show up before its question."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "Use it when even concurrent operations must line up in real time. In exchange, some nodes can't answer during a partition."
+    },
+    {
+      "name": "Read Your Writes",
+      "reason": "Use it when one client only needs to see its own writes. It is one of the session guarantees causal consistency gives."
+    },
+    {
+      "name": "Vector Clock",
+      "reason": "A way to track causality between writes. With one counter per node, comparing two timestamps shows whether two events are causally ordered or concurrent."
+    },
+    {
+      "name": "CRDT",
+      "reason": "Use it when concurrent writes must be merged rather than dropped. Instead of last writer wins, it uses data structures that converge to the same value regardless of the order operations are applied."
+    }
+  ]
+}

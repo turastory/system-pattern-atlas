@@ -1,0 +1,10 @@
+run_id	date	image	server_version	case	step	session	node	statement	invoked_ms	responded_ms	result	value	note
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	1	client	e1	etcdctl put x 1	0.038	46.945	ok	OK	
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	2	client	e3	etcdctl get x --consistency=s	548.483	609.591	ok	1	before the partition
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	3	operator	e3	docker network disconnect lin-etcd-net e3	609.833	665.001	ok		e3 cut off from e1 and e2
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	4	client	e1	etcdctl put x 2	665.022	708.871	ok	OK	
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	5	client	e3	etcdctl get x --consistency=s	708.934	751.335	ok	1	
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	6	client	e3	etcdctl get x --consistency=l	751.412	3795.776	error		Error: context deadline exceeded
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	7	client	e1	etcdctl get x --consistency=l	3795.844	3861.859	ok	2	
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	8	operator	e3	docker network connect lin-etcd-net e3	3861.921	3893.640	ok		e3 back on the network
+etcd/partition	2026-12-04	quay.io/coreos/etcd:v3.6.6	etcd Version: 3.6.6	partition	9	client	e3	etcdctl get x --consistency=l	6894.812	7112.881	ok	2	after the partition heals
