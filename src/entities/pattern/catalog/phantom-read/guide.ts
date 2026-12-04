@@ -66,6 +66,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "반복 불가능한 읽기",
+      slug: "non-repeatable-read",
       reason: "이미 읽은 행의 값이 바뀌면 반복 불가능한 읽기, 조건에 맞는 행이 늘면 팬텀입니다.",
     },
     {

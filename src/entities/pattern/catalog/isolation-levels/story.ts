@@ -35,11 +35,13 @@ export const STORY: Record<
       {
         term: "더티 리드",
         gloss: "다른 트랜잭션이 아직 커밋하지 않은 값을 읽는 현상입니다. 표준의 P1입니다.",
+        slug: "dirty-read",
       },
       {
         term: "반복 불가능한 읽기",
         gloss:
           "한 트랜잭션이 같은 행을 다시 읽었을 때, 그 사이 다른 트랜잭션의 커밋으로 값이 바뀌어 있는 현상입니다. 표준의 P2입니다.",
+        slug: "non-repeatable-read",
       },
       {
         term: "일관 읽기",
@@ -140,11 +142,13 @@ export const STORY: Record<
         term: "Dirty read",
         gloss:
           "Reading a value another transaction hasn't committed yet. The standard calls it P1.",
+        slug: "dirty-read",
       },
       {
         term: "Non-repeatable read",
         gloss:
           "A transaction reads the same row again and finds its value changed by another transaction's commit in between. The standard calls it P2.",
+        slug: "non-repeatable-read",
       },
       {
         term: "Consistent read",

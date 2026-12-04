@@ -55,6 +55,7 @@
     },
     {
       "name": "Non-Repeatable Read",
+      "slug": "non-repeatable-read",
       "reason": "A changed value in a row already read is a non-repeatable read; more rows matching the condition is a phantom."
     },
     {
