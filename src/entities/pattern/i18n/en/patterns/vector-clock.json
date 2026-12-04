@@ -1,0 +1,5 @@
+{
+  "summary": "Keeps one counter per node in each timestamp so comparing two timestamps shows whether events are causally ordered or concurrent.",
+  "description": "A logical clock that marks events or versions with a vector holding one counter per node. A node increments its own entry and takes the entrywise maximum with vectors it receives. If every entry of one vector is less than or equal to the other's, the two are causally ordered; otherwise they are concurrent. Dynamo and Riak use this comparison to find concurrent writes, keep them as siblings, and let the application merge them. The vector grows with the number of nodes that handle writes, so Dynamo truncates old entries.",
+  "aliases": ["vector timestamp", "vector time", "version vector", "sibling", "X-Riak-Vclock"]
+}

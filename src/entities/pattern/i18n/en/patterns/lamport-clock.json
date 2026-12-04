@@ -1,0 +1,5 @@
+{
+  "summary": "Orders events with a counter that increments per event and jumps past timestamps in received messages, respecting happened-before.",
+  "description": "A logical clock: each process keeps a counter, increments it between events, and on receiving a message sets it past the value the message carries. If a happened before b then C(a) < C(b), but a smaller counter does not mean an earlier event, so the clock cannot tell whether two events were concurrent. Breaking ties by process name puts every event in one total order, which Lamport used to solve mutual exclusion. Raft terms and COPS version numbers follow these rules, and MongoDB's cluster time is a hybrid logical clock based on them.",
+  "aliases": ["logical clock", "happened-before", "Lamport timestamp", "cluster time"]
+}

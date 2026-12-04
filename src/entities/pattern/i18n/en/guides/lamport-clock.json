@@ -1,0 +1,55 @@
+{
+  "origin": "Leslie Lamport introduced it in the 1978 CACM paper \"Time, Clocks, and the Ordering of Events in a Distributed System\". He defined the happened-before relation from the order within each process and from messages alone, without physical clocks, and gave two counter rules that never contradict it. The same paper uses the counters to put all events in one order and solve mutual exclusion, and uses physical clocks to prevent the anomalies that paths outside the system can cause.",
+  "whenToUse": [
+    "When every node must apply commands in the same order. Lamport's paper orders requests by (counter, process) to solve mutual exclusion without a central scheduler. It generalizes the method to a state machine whose commands every process executes in the same order.",
+    "When stale information must be detected. The Raft paper explains that terms act as a logical clock. Servers exchange current terms whenever they communicate, update to the larger one, and reject requests with a stale term.",
+    "When every replica must keep one of two concurrent writes by the same rule. COPS fills the high-order bits of a version number with a Lamport clock and the low-order bits with the node id, and uses last writer wins by default. All replicas pick the same value, and one write is thrown away."
+  ],
+  "whenNotToUse": [
+    "When you need to know whether two events were concurrent. C(a) < C(b) does not mean a happened before b. Mattern calls the inability to tell causally related events from timestamps an important defect, and solves it with vector time.",
+    "When events linked outside the system must stay in order. Lamport's paper describes a person who issues request A and then phones a friend to issue request B, which can receive a lower timestamp. Either the user passes A's timestamp on to B, or the system needs synchronized physical clocks.",
+    "When the numbers must stand for real time. A Lamport clock has no relation to physical time and can be implemented with counters alone. MongoDB builds on the Lamport logical clock but uses a hybrid logical clock that starts from the wall clock."
+  ],
+  "cases": [
+    {
+      "title": "Raft: terms as a logical clock",
+      "scenario": "A server that sees a larger term updates its own. The Raft paper explains that terms act as a logical clock in the sense of Lamport and let servers detect obsolete information such as stale leaders. A candidate or leader that finds its term out of date reverts to follower at once, and requests with a stale term are rejected.",
+      "sourceLabel": "Ongaro, Ousterhout, In Search of an Understandable Consensus Algorithm (USENIX ATC 2014)",
+      "sourceUrl": "https://raft.github.io/raft.pdf"
+    },
+    {
+      "title": "MongoDB: cluster time as a hybrid logical clock",
+      "scenario": "A member stamps its next write past the $clusterTime it received. MongoDB's engineering blog explains that MongoDB implemented a hybrid logical clock based on the Lamport logical clock, and that every participant from drivers to data-bearing nodes sends its latest time in every message. In a recorded mongo:8.0 run, a member that received a time one hour ahead (i=7) gave its next write i=8, and the write after it from another connection i=9.",
+      "sourceLabel": "MongoDB Blog, Causal Guarantees Are Anything but Casual",
+      "sourceUrl": "https://www.mongodb.com/company/blog/engineering/casual-guarantees-anything-casual"
+    },
+    {
+      "title": "MongoDB: how far cluster time may run ahead of the wall clock",
+      "scenario": "A cluster time too far ahead of the wall clock is refused. The MongoDB 8.0 source rejects a received $clusterTime that is more than maxAcceptableLogicalClockDriftSecs seconds ahead of the node's wall clock, one year by default. The manual describes the value as the difference from the current cluster time, but in a recorded mongo:8.0 run with it set to 86400 s, a $clusterTime two days ahead failed as too far from the node's wall clock.",
+      "sourceLabel": "MongoDB r8.0.38 source: vector_clock_document.idl, maxAcceptableLogicalClockDriftSecs",
+      "sourceUrl": "https://github.com/mongodb/mongo/blob/r8.0.38/src/mongo/db/vector_clock_document.idl#L56-L67"
+    },
+    {
+      "title": "COPS: version numbers from a Lamport clock (research system)",
+      "scenario": "Every replica picks the same one of two concurrent writes. A COPS version number has a Lamport clock in its high-order bits and the node id in its low-order bits, and the default conflict handling is last writer wins on that number. Causal order itself comes from the dependency lists that writes carry.",
+      "sourceLabel": "Lloyd et al., Don't Settle for Eventual (SOSP 2011)",
+      "sourceUrl": "https://www.cs.cmu.edu/~dga/papers/cops-sosp2011.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Vector Clock",
+      "slug": "vector-clock",
+      "reason": "Use it when you must tell whether two events were concurrent. Timestamps grow by one counter per node, and comparing them separates causal order from concurrency."
+    },
+    {
+      "name": "Hybrid Logical Clock",
+      "reason": "Use it when timestamps should stay close to real time. It uses physical time, and when physical time is equal or behind, increments a counter like a Lamport clock."
+    },
+    {
+      "name": "Causal Consistency",
+      "slug": "causal-consistency",
+      "reason": "Use it when a write made after a read must never show up before its cause. Order numbers alone are not enough; the store has to carry and check dependencies, as COPS does."
+    }
+  ]
+}

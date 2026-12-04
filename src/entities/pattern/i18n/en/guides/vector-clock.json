@@ -1,0 +1,55 @@
+{
+  "origin": "Friedemann Mattern (workshop paper, 1988) and Colin Fidge (1988) proposed it independently. Each event carries a vector with one counter per node; on receiving a message a node takes the entrywise maximum and then increments its own entry. Mattern showed that comparing two vectors tells exactly whether two events are causally ordered or concurrent. Earlier, Parker et al. (1983) attached version vectors to file copies to detect copies modified independently at different sites during a partition.",
+  "whenToUse": [
+    "When concurrent writes must be detected rather than dropped. Dynamo attaches a vector clock, a list of (node, counter) pairs, to every version of an object. If one clock's counters are less than or equal to all of the other's, it is an ancestor and can be forgotten; otherwise the versions conflict and need reconciliation.",
+    "When no write may be lost and versions can be merged later. Dynamo's shopping cart has the client merge divergent versions, so an add to cart is never lost. Deleted items can resurface instead.",
+    "When several replicas must each accept writes. With allow_mult true, Riak creates siblings for concurrent writes and returns all values on a read. Riak's docs recommend always setting allow_mult to true."
+  ],
+  "whenNotToUse": [
+    "When keeping the last write per value is enough. Cassandra resolves each column with mutation timestamps and last write wins. Its correctness then depends on the nodes' clocks, so it needs time synchronization such as NTP.",
+    "When the application cannot merge siblings. Unreconciled siblings keep piling up on an object. Riak's docs call this sibling explosion and warn that, at the extreme, reading the enormous object can crash the entire node.",
+    "When many nodes handle writes and they change often. A vector gains an entry for every node that handles a write. Dynamo removes the oldest pair once the pairs reach a threshold (say 10), and says descendant relationships then cannot be derived accurately."
+  ],
+  "cases": [
+    {
+      "title": "Amazon Dynamo: versioning the shopping cart",
+      "scenario": "The client merges divergent versions of a cart. Dynamo makes every modification a new version and records causality between versions with vector clocks. A write passes the context from an earlier read to say which version it updates. Over 24 hours, 99.94% of requests to the shopping cart service saw exactly one version.",
+      "sourceLabel": "DeCandia et al., Dynamo (SOSP 2007)",
+      "sourceUrl": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "title": "Riak KV: siblings and causal context",
+      "scenario": "Concurrent writes stay as siblings for the reader to resolve. Riak attaches a vector clock to every object and has clients pass the context they read back with an update. In a recorded Riak KV 2.2.3 run, after two writes carrying the same clock a GET answered 300 with both values, and writing the merged value with that response's clock left one.",
+      "sourceLabel": "Riak KV 2.2.3 Docs: Causal Context",
+      "sourceUrl": "https://docs.riak.com/riak/kv/2.2.3/learn/concepts/causal-context/index.html"
+    },
+    {
+      "title": "Riak KV: timestamp resolution with allow_mult off",
+      "scenario": "With siblings off, one of two concurrent writes disappears. Riak's docs explain that with allow_mult and last_write_wins both false Riak resolves conflicts by timestamp, and that timestamps always bear the risk of data loss. In a recorded Riak KV 2.2.3 run, a GET on a bucket type with allow_mult false returned only milk,bread.",
+      "sourceLabel": "Riak KV 2.2.3 Docs: Conflict Resolution",
+      "sourceUrl": "https://docs.riak.com/riak/kv/2.2.3/developing/usage/conflict-resolution/index.html"
+    },
+    {
+      "title": "Apache Cassandra: timestamps instead of vector clocks",
+      "scenario": "Each column keeps only its last write. Cassandra's docs explain that instead of the vector clocks in the Dynamo paper it uses a simpler last-write-wins model in which every mutation is timestamped. Its correctness depends on the clocks, so the docs ask for a time synchronization process such as NTP.",
+      "sourceLabel": "Apache Cassandra Docs: Dynamo",
+      "sourceUrl": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Lamport Clock",
+      "slug": "lamport-clock",
+      "reason": "Use it when putting all events in one order is enough. It is a single counter, but a smaller counter does not mean an earlier event, so it cannot detect concurrent writes."
+    },
+    {
+      "name": "CRDT",
+      "reason": "Use it when siblings must merge automatically instead of by the application. It uses data types that give the same result in any merge order, and some CRDTs use vector clocks inside."
+    },
+    {
+      "name": "Eventual Consistency",
+      "slug": "eventual-consistency",
+      "reason": "Use it when replicas only need to end up the same. Keeping the last write by timestamp, as Cassandra does, carries no vectors, but one of two concurrent writes is thrown away."
+    }
+  ]
+}

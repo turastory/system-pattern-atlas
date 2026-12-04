@@ -1,0 +1,15 @@
+run_id	date	image	server_version	case	step	actor	statement	status	value	vclock	note
+riak/siblings	2026-12-04	basho/riak-kv:latest	2.2.3	siblings	0	setup	bucket type carts	200	allow_mult=true dvv_enabled=false last_write_wins=false		
+riak/siblings	2026-12-04	basho/riak-kv:latest	2.2.3	siblings	1	setup	PUT "milk"	204			
+riak/siblings	2026-12-04	basho/riak-kv:latest	2.2.3	siblings	2	Alice, Bob	GET	200	milk	566304:1	
+riak/siblings	2026-12-04	basho/riak-kv:latest	2.2.3	siblings	3	Alice	PUT "milk,eggs" with that vclock	204			
+riak/siblings	2026-12-04	basho/riak-kv:latest	2.2.3	siblings	4	Bob	PUT "milk,bread" with that vclock	204			
+riak/siblings	2026-12-04	basho/riak-kv:latest	2.2.3	siblings	5	Carol	GET	300	milk,bread | milk,eggs	566304:3	2 siblings
+riak/siblings	2026-12-04	basho/riak-kv:latest	2.2.3	siblings	6	Carol	PUT "milk,eggs,bread" with the siblings' vclock	204			
+riak/siblings	2026-12-04	basho/riak-kv:latest	2.2.3	siblings	7	Carol	GET	200	milk,eggs,bread	566304:4	
+riak/lww	2026-12-04	basho/riak-kv:latest	2.2.3	lww	8	setup	bucket type plain	200	allow_mult=false dvv_enabled=true last_write_wins=false		
+riak/lww	2026-12-04	basho/riak-kv:latest	2.2.3	lww	9	setup	PUT "milk"	204			
+riak/lww	2026-12-04	basho/riak-kv:latest	2.2.3	lww	10	Alice, Bob	GET	200	milk	566304:1	
+riak/lww	2026-12-04	basho/riak-kv:latest	2.2.3	lww	11	Alice	PUT "milk,eggs" with that vclock	204			
+riak/lww	2026-12-04	basho/riak-kv:latest	2.2.3	lww	12	Bob	PUT "milk,bread" with that vclock	204			
+riak/lww	2026-12-04	basho/riak-kv:latest	2.2.3	lww	13	Carol	GET	200	milk,bread	566304:3	

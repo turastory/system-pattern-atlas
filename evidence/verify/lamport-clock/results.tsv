@@ -1,0 +1,8 @@
+run_id	date	image	server_version	case	step	actor	statement	result	sent_offset_s	sent_i	time_offset_s	time_i	note
+mongodb/cluster-time	2026-12-04	mongo:8.0	v8.0.38	cluster-time	0	setup	getParameter maxAcceptableLogicalClockDriftSecs	ok					86400
+mongodb/cluster-time	2026-12-04	mongo:8.0	v8.0.38	cluster-time	1	client	ping, read $clusterTime	ok			-1	17	
+mongodb/cluster-time	2026-12-04	mongo:8.0	v8.0.38	cluster-time	2	client	insertOne in a new session	ok			0	2	
+mongodb/cluster-time	2026-12-04	mongo:8.0	v8.0.38	cluster-time	3	client	insertOne, session advanced to wall + 3600 s	ok	3600	7	3600	8	
+mongodb/cluster-time	2026-12-04	mongo:8.0	v8.0.38	cluster-time	4	client	insertOne in a new mongosh	ok			3600	9	
+mongodb/cluster-time	2026-12-04	mongo:8.0	v8.0.38	cluster-time	5	client	insertOne, session advanced to wall + 172800 s	error	172800	1			MongoServerError: New $clusterTime, 1796528726, is too far from this node's wall clock time, 1796355926.
+mongodb/cluster-time	2026-12-04	mongo:8.0	v8.0.38	cluster-time	6	client	ping, read $clusterTime	ok			3599	9	
