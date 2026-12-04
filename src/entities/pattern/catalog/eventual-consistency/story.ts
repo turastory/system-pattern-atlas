@@ -64,6 +64,7 @@ export const STORY: Record<
       {
         term: "선형화 가능성",
         gloss: "각 연산이 호출과 응답 사이 한 순간에 즉시 일어난 것처럼 보이는 성질입니다.",
+        slug: "linearizability",
       },
     ],
     chapters: [
@@ -165,6 +166,7 @@ export const STORY: Record<
         term: "Linearizability",
         gloss:
           "Each operation appears to take effect instantaneously at some point between its invocation and its response.",
+        slug: "linearizability",
       },
     ],
     chapters: [

@@ -46,6 +46,7 @@
   "alternatives": [
     {
       "name": "Linearizability",
+      "slug": "linearizability",
       "reason": "Use it when every read must see the last completed write. Under a partition some nodes cannot answer. Cassandra makes lightweight transactions linearizable with Paxos. With paxos_variant v1, the default in 4.1 and 5.0, a write takes four round trips; v2, added in 4.1, cuts that to two."
     },
     {

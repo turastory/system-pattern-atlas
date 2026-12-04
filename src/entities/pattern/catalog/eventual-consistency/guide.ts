@@ -58,6 +58,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "선형화 가능성",
+      slug: "linearizability",
       reason:
         "모든 읽기가 완료된 마지막 쓰기를 봐야 할 때 씁니다. 분할 중에는 일부 노드가 답하지 못합니다. Cassandra는 Paxos로 경량 트랜잭션을 선형화 가능하게 합니다. 4.1과 5.0의 기본값 paxos_variant v1에서는 쓰기 하나에 네 번 왕복하고, 4.1에 들어온 v2는 두 번으로 줄입니다.",
     },
