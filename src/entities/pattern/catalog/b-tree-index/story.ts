@@ -47,6 +47,7 @@ export const STORY: Record<
         term: "클러스터드 인덱스",
         gloss:
           "InnoDB에서 행을 잎에 담는 기본 키 B-tree입니다. 보조 인덱스는 기본 키를 담고, 그 값으로 클러스터드 인덱스를 다시 찾습니다.",
+        slug: "clustered-index",
       },
       {
         term: "복합 인덱스",
@@ -60,6 +61,7 @@ export const STORY: Record<
       {
         term: "커버링 인덱스",
         gloss: "쿼리에 필요한 컬럼을 모두 담아, 테이블을 읽지 않고 답할 수 있는 인덱스입니다.",
+        slug: "covering-index",
       },
     ],
     chapters: [
@@ -172,6 +174,7 @@ export const STORY: Record<
         term: "Clustered index",
         gloss:
           "The InnoDB primary key B-tree that holds the rows in its leaves. Secondary indexes hold the primary key and look the row up again in it.",
+        slug: "clustered-index",
       },
       {
         term: "Composite index",
@@ -186,6 +189,7 @@ export const STORY: Record<
         term: "Covering index",
         gloss:
           "An index that holds every column a query needs, so the query is answered without reading the table.",
+        slug: "covering-index",
       },
     ],
     chapters: [

@@ -41,10 +41,12 @@
     },
     {
       "name": "Covering Index",
+      "slug": "covering-index",
       "reason": "Puts every column a query needs into the index so the table isn't read. PostgreSQL can add non-key columns with INCLUDE."
     },
     {
       "name": "Clustered Index",
+      "slug": "clustered-index",
       "reason": "InnoDB keeps whole rows in the leaves of the primary key B-tree. PostgreSQL CLUSTER rewrites a table in index order once, and later changes don't keep that order."
     },
     {

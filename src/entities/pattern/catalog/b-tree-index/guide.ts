@@ -53,11 +53,13 @@ export const guide: PatternGuide = {
     },
     {
       name: "커버링 인덱스",
+      slug: "covering-index",
       reason:
         "쿼리에 필요한 컬럼을 모두 인덱스에 넣어 테이블을 읽지 않습니다. PostgreSQL은 INCLUDE로 키가 아닌 컬럼을 더할 수 있습니다.",
     },
     {
       name: "클러스터드 인덱스",
+      slug: "clustered-index",
       reason:
         "InnoDB는 행 전체를 기본 키 B-tree의 잎에 둡니다. PostgreSQL의 CLUSTER는 테이블을 인덱스 순서로 한 번 다시 쓸 뿐, 이후 바뀐 행은 그 순서를 따르지 않습니다.",
     },
