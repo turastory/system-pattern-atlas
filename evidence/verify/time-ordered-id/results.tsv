@@ -1,0 +1,28 @@
+run_id	date	image	server_version	case	key	metric	value	note
+postgresql/snippet	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	snippet	signup	row 1	01a23f29-d095-7e00-86b0-f25fa1ecab3c 2026-12-04T03:47:14.709Z	
+postgresql/snippet	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	snippet	login	row 2	01a23f29-d096-7248-970e-55c6d2f5cf57 2026-12-04T03:47:14.710Z	
+postgresql/snippet	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	snippet	logout	row 3	01a23f29-d096-726f-be05-c6b584732153 2026-12-04T03:47:14.710Z	
+postgresql/order	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	order	uuidv7	ids	100000	
+postgresql/order	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	order	uuidv7	inversions	0	id smaller than the id made just before it
+postgresql/order	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	order	uuidv7	distinct_ms	60	milliseconds carried by the ids
+postgresql/order	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	order	uuidv7	max_ids_per_ms	2139	second batch of the same size
+postgresql/order	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	order	uuidv4	ids	100000	
+postgresql/order	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	order	uuidv4	inversions	49969	id smaller than the id made just before it
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	bigint_identity	rows	1000000	1000 INSERT statements of 1000 rows
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	bigint_identity	index_bytes	22487040	
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	bigint_identity	leaf_pages	2733	
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	bigint_identity	avg_leaf_density	90.01	percent
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	bigint_identity	leaf_fragmentation	0	percent
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	bigint_identity	insert_ms	1249	one run, only the direction counts
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv7	rows	1000000	1000 INSERT statements of 1000 rows
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv7	index_bytes	31563776	
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv7	leaf_pages	3832	
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv7	avg_leaf_density	89.98	percent
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv7	leaf_fragmentation	0	percent
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv7	insert_ms	1896	one run, only the direction counts
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv4	rows	1000000	1000 INSERT statements of 1000 rows
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv4	index_bytes	39313408	
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv4	leaf_pages	4774	
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv4	avg_leaf_density	72.29	percent
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv4	leaf_fragmentation	49.96	percent
+postgresql/index	2026-12-04	postgres:18	18.7 (Debian 18.7-1.pgdg13+5)	index	uuidv4	insert_ms	3677	one run, only the direction counts

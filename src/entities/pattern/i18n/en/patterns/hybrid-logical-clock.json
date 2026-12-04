@@ -1,0 +1,12 @@
+{
+  "summary": "Combines physical time with a logical counter to produce timestamps that respect causality despite bounded clock skew.",
+  "description": "A clock that stamps events with two values (l, c). l is the largest physical time the node has read or heard of, and c counts events at that l. A receive gets a larger stamp than its send even when the receiver's clock is behind, and l follows physical time within the clock synchronization uncertainty. Like a Lamport clock it respects causality, and it also allows snapshot reads at a physical time. CockroachDB and YugabyteDB use it for transaction timestamps. CockroachDB shuts down a node whose clock drifts from the others close to the maximum offset.",
+  "aliases": [
+    "HLC",
+    "hybrid time",
+    "logical physical clock",
+    "cluster_logical_timestamp",
+    "max offset",
+    "uncertainty interval"
+  ]
+}

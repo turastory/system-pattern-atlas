@@ -1,0 +1,50 @@
+{
+  "origin": "Kulkarni, Demirbas and others proposed it in the 2014 technical report \"Logical Physical Clocks and Consistent Snapshots in Globally Distributed Databases\". Lamport's 1978 logical clock respects causality but has no relation to physical time, and physical clocks synchronized with NTP can order events backwards because of their errors. The paper's hybrid logical clock (HLC) combines the best of logical and physical clocks.",
+  "whenToUse": [
+    "When timestamps must stay close to physical time and still respect causality. The HLC paper proves that if e happened before f, e's (l, c) is smaller. In the same paper l is never below the node's physical clock and never ahead of it by more than the clock synchronization uncertainty ε.",
+    "When a multiversion store must read a snapshot at a point in time. The HLC paper explains that because l stays close to NTP time, HLC can replace the physical clock for snapshot reads in distributed key-value stores and databases. In the recorded CockroachDB run, AS OF SYSTEM TIME with an HLC timestamp returned the value as of that point.",
+    "When clocks are synchronized only to NTP levels, without atomic clocks or GPS. The HLC paper points out that TrueTime needs special hardware and a custom clock synchronization protocol, which is infeasible with nodes leased from public cloud providers. HLC only reads the physical clock and never changes it, and fits in the 64-bit NTP timestamp format."
+  ],
+  "whenNotToUse": [
+    "When you must tell whether two events are concurrent. HLC only guarantees one direction: an earlier event gets a smaller value. A smaller value does not mean a cause, so detecting concurrent writes needs a vector clock with a counter per node.",
+    "When clock skew cannot be kept under a bound. The |l - pt| ≤ ε bound comes from assuming every clock is within ε. CockroachDB's docs warn that skew beyond the configured maximum offset can break single-key linearizability between causally dependent transactions.",
+    "When you must promise real-time order as seen from outside. Cockroach Labs' blog explains that Spanner, with TrueTime, provides linearizability while CockroachDB only claims serializability. The same post adds that any system could wait out the maximum clock offset to get linearizability."
+  ],
+  "cases": [
+    {
+      "title": "CockroachDB: HLC transaction timestamps",
+      "scenario": "Nodes pick transaction timestamps from their HLC and send them with every message. A timestamp has a physical component close to wall time and a logical component, and a receiving node updates its HLC with the sender's timestamp. A node whose clock is out of sync with at least half of the other nodes by 80% of the maximum allowed offset crashes immediately.",
+      "sourceLabel": "CockroachDB Docs: Transaction Layer",
+      "sourceUrl": "https://www.cockroachlabs.com/docs/v25.4/architecture/transaction-layer"
+    },
+    {
+      "title": "CockroachDB: restart when a value falls in the uncertainty interval",
+      "scenario": "A value slightly after the read timestamp may in fact have been written first, so the read restarts. CockroachDB treats the span from the transaction's timestamp to that timestamp plus the maximum clock offset as the uncertainty interval. When it meets a value in that span, it bumps its timestamp just above that value and starts again (an uncertainty restart).",
+      "sourceLabel": "Cockroach Labs Blog: Living Without Atomic Clocks",
+      "sourceUrl": "https://www.cockroachlabs.com/blog/living-without-atomic-clocks/"
+    },
+    {
+      "title": "YugabyteDB: hybrid time picks the read point",
+      "scenario": "Nodes exchange HLC values on every RPC, and the node with the lower value moves up to the higher one. YugabyteDB's HLC has a physical component initialized from Linux CLOCK_REALTIME and a logical component that orders events at the same physical time. The same HLC sets the read point that decides which updates are visible.",
+      "sourceLabel": "YugabyteDB Docs: Fundamentals of Distributed Transactions",
+      "sourceUrl": "https://docs.yugabyte.com/stable/architecture/transactions/transactions-overview/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Lamport Clock",
+      "slug": "lamport-clock",
+      "reason": "Use it when only causal order matters, not physical time. It increments a counter per event and moves past received values, but its values cannot pick out the events at a given time."
+    },
+    {
+      "name": "Vector Clock",
+      "slug": "vector-clock",
+      "reason": "Use it when you must tell whether two events are concurrent. It keeps a counter per node, so a timestamp grows with the number of nodes."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "The model to aim for when every operation must fall in real-time order. HLC alone does not give it; it takes waiting out the clock offset bound, as Spanner does."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "summary": "Puts a timestamp in the leading bits of an identifier so IDs generated independently on many nodes sort roughly by creation time.",
+  "description": "An identifier that starts with the time it was made, so sorting the ids gives creation order. UUIDv7 puts the Unix time in milliseconds in its first 48 bits; Twitter's Snowflake puts a machine id and a sequence after a 41-bit millisecond time. Nodes can make ids without asking each other, and new keys gather at the end of a B-tree index, which stays smaller and denser than with random UUIDv4 keys. Order within one millisecond needs something like a counter, and order between nodes is only as good as their clocks. PostgreSQL 18 ships a built-in uuidv7() function.",
+  "aliases": ["UUIDv7", "Snowflake ID", "ULID", "k-sortable ID", "k-sorted", "uuidv7()", "RFC 9562"]
+}

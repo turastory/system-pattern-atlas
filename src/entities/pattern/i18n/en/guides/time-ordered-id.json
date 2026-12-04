@@ -1,0 +1,51 @@
+{
+  "origin": "Twitter's Snowflake (2010) made 64-bit ids that sort roughly by time by putting a millisecond timestamp first. Similar formats such as ULID and KSUID followed, and in 2024 RFC 9562 analyzed 16 implementations, Snowflake and ULID among them, and standardized UUIDv7. The Snowflake README calls such ids \"(Roughly) Time Ordered\" and k-sorted.",
+  "whenToUse": [
+    "When many nodes must make ids without asking each other. The Snowflake README requires that, for high availability, machines generating ids do not coordinate with each other. UUIDv7 needs only the time and random bits, and Snowflake tells nodes apart with a machine id.",
+    "When the id is a B-tree primary key. RFC 9562 explains that UUIDs that are not time ordered, such as UUIDv4, have poor database index locality, with effects on B-trees that can be dramatic. In the recorded PostgreSQL 18 run, the primary key index for one million rows took 31.6MB with uuidv7() and 39.3MB with uuidv4(), at 90.0% and 72.3% average leaf density.",
+    "When the ids alone must sort in creation order. Instagram designed its ids to be sortable by time so photos could be sorted without fetching more information about them. Discord uses Snowflake message ids as the Cassandra clustering key, which sorts the rows within a partition."
+  ],
+  "whenNotToUse": [
+    "When it is the first key part of a write-heavy table in a range-partitioned store. Spanner's docs warn that a monotonically increasing key such as a timestamp sends all new entries to the same range of the key space and creates a hotspot. Spanner recommends UUIDv4, and bit-reversing sequential values.",
+    "When an id must not reveal when it was made. RFC 9562 explains that a timestamp embedded in a UUID is a very small attack surface that signals the order of creation. It recommends UUIDv4 for any security-related use.",
+    "When ids from different nodes must be exactly in creation order. Ids from different nodes are only as well ordered as the nodes' clocks agree. The Snowflake README itself only guarantees k-sorted ids, and when the clock runs backwards it makes no ids until the time passes the last one's."
+  ],
+  "cases": [
+    {
+      "title": "Twitter Snowflake: 64-bit ids on each machine",
+      "scenario": "Each machine makes roughly time-ordered ids without asking the others. An id is a 41-bit millisecond time with a custom epoch, a 10-bit machine id and a 12-bit sequence that rolls over every 4096 per machine. Clocks are kept with NTP, and when a clock runs backwards Snowflake refuses to make ids until the time passes the last id's.",
+      "sourceLabel": "GitHub: twitter-archive/snowflake (snowflake-2010)",
+      "sourceUrl": "https://github.com/twitter-archive/snowflake/tree/snowflake-2010"
+    },
+    {
+      "title": "Instagram: time-ordered ids inside PostgreSQL",
+      "scenario": "Each table in each shard makes its ids in PL/pgSQL. An id joins a 41-bit millisecond time, a 13-bit logical shard id and a 10-bit auto-incrementing sequence modulo 1024. Instagram brought an approach like Snowflake's inside PostgreSQL to avoid the complexity of running an id service.",
+      "sourceLabel": "Instagram Engineering: Sharding & IDs at Instagram (2011)",
+      "sourceUrl": "https://instagram-engineering.tumblr.com/post/10853187575/sharding-ids-at-instagram"
+    },
+    {
+      "title": "Discord: Snowflake message ids as the clustering key",
+      "scenario": "A channel's messages are stored in id order. The primary key is (channel_id, message_id), and message_id is a chronologically sortable Snowflake. The clustering key acts as the primary key within the partition and sets how its rows are sorted.",
+      "sourceLabel": "Discord Blog: How Discord Stores Billions of Messages (2017)",
+      "sourceUrl": "https://discord.com/blog/how-discord-stores-billions-of-messages"
+    },
+    {
+      "title": "PostgreSQL 18: a uuidv7() default",
+      "scenario": "The database makes time-ordered UUIDs as a column default. PostgreSQL 18 added uuidv7(), which builds a UUIDv7 from the Unix time in milliseconds, a sub-millisecond time and random bits. The source explains that it uses the RFC's Method 3, sub-millisecond time in the 12 rand_a bits, so values keep increasing within one backend.",
+      "sourceLabel": "PostgreSQL 18 Docs: UUID Functions",
+      "sourceUrl": "https://www.postgresql.org/docs/18/functions-uuid.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Hybrid Logical Clock",
+      "slug": "hybrid-logical-clock",
+      "reason": "Use it when causal order must hold between nodes too. It stamps a value above every received one, so effects come after causes even on a node whose clock is behind."
+    },
+    {
+      "name": "Lamport Clock",
+      "slug": "lamport-clock",
+      "reason": "Use it when only causal order matters, not when things were made. It orders with a counter alone, so clock skew does not affect it."
+    }
+  ]
+}

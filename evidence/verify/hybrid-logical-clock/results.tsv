@@ -1,0 +1,16 @@
+run_id	date	image	server_version	case	step	session	statement	invoked_ms	responded_ms	result	value	note
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	0	setup	CREATE TABLE accounts (id STRING PRIMARY KEY, owner STRING)	0	6	ok		
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	1	setup	CREATE TABLE audit (id INT PRIMARY KEY)	6	12	ok		
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	2	setup	INSERT INTO accounts VALUES ('a', 'early')	12	13	ok		
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	3	s2	BEGIN	13	14	ok		
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	4	s2	SELECT count(*) FROM audit	14	15	ok	0	
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	5	s1	BEGIN	15	15	ok		
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	6	s1	SELECT owner FROM accounts WHERE id = 'a'	15	16	ok	early	
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	7	s1	SELECT cluster_logical_timestamp(), now()	16	17	ok	1796355992795567450.0000000000 2026-12-04T03:46:32.795Z	
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	8	s1	COMMIT	17	17	ok		
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	9	s2	UPSERT INTO accounts VALUES ('a', 'late')	17	18	ok		
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	10	s2	COMMIT	18	18	ok		
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	11	s1	SELECT owner, crdb_internal_mvcc_timestamp FROM accounts WHERE id = 'a'	18	19	ok	late 1796355992795567450.0000000001	
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	12	s1	SELECT owner FROM accounts AS OF SYSTEM TIME '1796355992795567450.0000000000' WHERE id = 'a'	19	20	ok	early	
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	hlc-timestamps	13	s1	SELECT owner FROM accounts AS OF SYSTEM TIME '1796355992795567450.0000000001' WHERE id = 'a'	20	20	ok	late	
+cockroachdb/hlc-timestamps	2026-12-04	cockroachdb/cockroach:latest-v25.4	CockroachDB CCL v25.4.22	check	check		compare t1 (s1 read) and t2 (s2 write)			same-wall-logical+1	t1=1796355992795567450.0000000000 t2=1796355992795567450.0000000001	wall equal: true; logical 0 then 1
