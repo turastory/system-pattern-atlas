@@ -1,0 +1,17 @@
+{
+  "summary": "Ensures serializability by having each transaction acquire all its locks in a growing phase before releasing any in a shrinking phase.",
+  "description": "A transaction that has released a lock may not obtain another, which puts conflicting operations in the same order on every item. Most implementations use Strict 2PL, releasing all of a transaction's locks together at commit or rollback. With autocommit off, MySQL InnoDB SERIALIZABLE reads even plain SELECTs with shared locks that block writes until commit, and when transactions wait for each other's locks it rolls one back as a deadlock. PostgreSQL SERIALIZABLE uses SSI instead of 2PL. Two-phase commit (2PC), despite the similar name, is a different concept.",
+  "aliases": [
+    "2PL",
+    "strict 2PL",
+    "S2PL",
+    "strict two-phase locking",
+    "growing phase",
+    "shrinking phase",
+    "shared lock",
+    "exclusive lock",
+    "FOR SHARE",
+    "lock point",
+    "cascading abort"
+  ]
+}

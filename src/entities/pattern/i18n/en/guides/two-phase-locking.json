@@ -1,0 +1,66 @@
+{
+  "origin": "Chapter 3 of Bernstein, Hadzilacos and Goodman's 1987 book \"Concurrency Control and Recovery in Database Systems\" says two phase locking was introduced by Eswaran et al. in 1976. The name comes from the two phase rule: once a transaction has released a lock, it may not obtain any more. Each transaction therefore has a growing phase, in which it obtains locks, and a shrinking phase, in which it releases them. The same chapter says almost all implementations use Strict 2PL, which releases all of a transaction's locks together when it terminates.",
+  "whenToUse": [
+    "When you use MySQL InnoDB SERIALIZABLE. With autocommit off, InnoDB turns plain SELECTs into SELECT ... FOR SHARE and releases the locks at commit or rollback. In this run on MySQL 8.4.13, T2's UPDATE of a row T1 had only read waited 1,516 ms for T1's COMMIT.",
+    "When a decision based on rows you read must be protected by locks while you change other rows. The shared locks on the rows read stay until commit, so no other transaction can change them. The MySQL docs say other sessions can read rows locked with FOR SHARE but cannot modify them until the transaction commits.",
+    "When you read lock waits and deadlock reports. MySQL performance_schema.data_locks shows the S,REC_NOT_GAP lock on a row that was read and the WAITING request of the transaction behind it. Strict 2PL explains why a lock outlives its statement and disappears only at COMMIT."
+  ],
+  "whenNotToUse": [
+    "When long reads run alongside writes. Under Strict 2PL read locks block writes until the transaction ends. On MySQL 8.4.13 REPEATABLE READ the same read took no lock, read a snapshot and blocked no writer. Leave reads to MVCC snapshots.",
+    "When you need serializability on PostgreSQL. PostgreSQL SERIALIZABLE is SSI, not 2PL, and its predicate locks block nothing. In this run on PostgreSQL 17.12, an UPDATE of a row read under SERIALIZABLE finished in 1 ms. Retry serialization failures (40001) instead.",
+    "When the commit of several databases or services must be decided together. That is a two-phase commit problem. 2PL is a rule about when a transaction obtains and releases locks and has nothing to say about agreement between participants."
+  ],
+  "cases": [
+    {
+      "title": "PostgreSQL 9.1: SSI instead of S2PL (2012)",
+      "scenario": "PostgreSQL chose not to implement serializable isolation with S2PL. Ports and Grittner wrote that nearly all databases that provide serializability use strict two-phase locking, but PostgreSQL had no serializable level because two-phase locking was seen as too expensive. Users used to MVCC, where readers don't block writers, would have been surprised by the extra blocking, and S2PL was unpalatable to most of the developer community. SERIALIZABLE in 9.1 was built on SSI instead.",
+      "sourceLabel": "Ports, Grittner: Serializable Snapshot Isolation in PostgreSQL (VLDB 2012)",
+      "sourceUrl": "https://www.vldb.org/pvldb/vol5/p1850_danrkports_vldb2012.pdf"
+    },
+    {
+      "title": "Google Spanner: read locks and wound-wait (docs example)",
+      "scenario": "Serializable read-write transactions take shared read locks on the data they read. At commit the transaction tries to upgrade its locks to exclusive locks. Deadlocks are handled with wound-wait, which lets older transactions abort younger ones.",
+      "sourceLabel": "Spanner docs: Transactions overview",
+      "sourceUrl": "https://docs.cloud.google.com/spanner/docs/transactions"
+    },
+    {
+      "title": "SQL Server: range locks under SERIALIZABLE (docs example)",
+      "scenario": "Key ranges that were read stay locked until the transaction completes. SQL Server SERIALIZABLE places range locks on the key values that match each statement's search conditions, blocking other transactions' updates and inserts. The docs advise using it only when necessary because concurrency is lower.",
+      "sourceLabel": "Microsoft Learn: SET TRANSACTION ISOLATION LEVEL",
+      "sourceUrl": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql"
+    },
+    {
+      "title": "MySQL docs: a deadlock that starts with shared locks (docs example)",
+      "scenario": "Two clients holding shared locks deadlock when each updates the other's row. Clients A and B each lock one row with FOR SHARE and then UPDATE the other's row. In this example InnoDB rolls back A, the transaction that caused the deadlock, with ERROR 1213 and lets B's update proceed.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: An InnoDB Deadlock Example",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlock-example.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "MVCC",
+      "slug": "mvcc",
+      "reason": "Reads take an old version instead of a lock and don't block writes. InnoDB combines MVCC for plain SELECTs with locks for UPDATEs and locking reads."
+    },
+    {
+      "name": "Serializable Snapshot Isolation",
+      "slug": "serializable-snapshot-isolation",
+      "reason": "Serializability without lock waits. It is how PostgreSQL SERIALIZABLE works, rolling one side back with 40001 when it sees a dangerous dependency."
+    },
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "Lock only the rows you need, with FOR UPDATE or FOR SHARE. It protects the rows a decision rests on without making the whole isolation level lock-based."
+    },
+    {
+      "name": "Deadlock",
+      "slug": "deadlock",
+      "reason": "The price of holding locks until commit under 2PL. Both databases detect it and roll one side back, so retries are needed."
+    },
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "Only the name is similar. 2PC is a commit agreement protocol between participants; 2PL is a rule about when a transaction obtains and releases locks."
+    }
+  ]
+}
