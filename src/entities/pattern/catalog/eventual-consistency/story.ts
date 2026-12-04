@@ -42,10 +42,12 @@ export const STORY: Record<
       {
         term: "단조 읽기",
         gloss: "한 번 본 값보다 옛 값을 다시 보지 않는다는 보장입니다.",
+        slug: "monotonic-reads",
       },
       {
         term: "자기 쓰기 읽기",
         gloss: "확인받은 자기 쓰기를 뒤이은 읽기에서 본다는 보장입니다.",
+        slug: "read-your-writes",
       },
       {
         term: "일관성 수준",
@@ -142,10 +144,12 @@ export const STORY: Record<
       {
         term: "Monotonic reads",
         gloss: "The guarantee that a reader never sees a value older than one it already saw.",
+        slug: "monotonic-reads",
       },
       {
         term: "Read your writes",
         gloss: "The guarantee that a later read sees your own acknowledged write.",
+        slug: "read-your-writes",
       },
       {
         term: "Consistency level",

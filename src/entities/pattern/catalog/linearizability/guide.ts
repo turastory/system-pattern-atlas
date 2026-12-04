@@ -66,6 +66,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "자기 쓰기 읽기",
+      slug: "read-your-writes",
       reason:
         "같은 클라이언트가 자기 쓰기만 보면 될 때 씁니다. 다른 클라이언트의 쓰기는 보장 범위 밖이라 선형화 가능성보다 약합니다.",
     },

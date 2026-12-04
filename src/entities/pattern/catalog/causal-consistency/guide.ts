@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "자기 쓰기 읽기",
+      slug: "read-your-writes",
       reason:
         "한 클라이언트가 자기 쓰기만 보면 될 때 씁니다. 인과적 일관성이 주는 세션 보장 가운데 하나입니다.",
     },

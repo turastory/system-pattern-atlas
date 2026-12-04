@@ -64,6 +64,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "자기 쓰기 읽기",
+      slug: "read-your-writes",
       reason:
         "사용자가 방금 쓴 값을 바로 봐야 할 때 최종 일관성 위에 더합니다. 클라이언트가 같은 서버에 붙어 있거나, 본 최신 버전을 세션에 들고 다니며 더 옛 읽기를 거릅니다.",
     },

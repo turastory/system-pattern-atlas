@@ -51,6 +51,7 @@
     },
     {
       "name": "Read Your Writes",
+      "slug": "read-your-writes",
       "reason": "Add it on top of eventual consistency when users must see what they just wrote. The client either sticks to one server or carries the newest version it has seen and rejects older reads."
     },
     {

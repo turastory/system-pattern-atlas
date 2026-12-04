@@ -49,6 +49,7 @@
     },
     {
       "name": "Read Your Writes",
+      "slug": "read-your-writes",
       "reason": "Use it when one client only needs to see its own writes. It is one of the session guarantees causal consistency gives."
     },
     {

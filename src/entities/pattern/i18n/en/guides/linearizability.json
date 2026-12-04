@@ -54,6 +54,7 @@
     },
     {
       "name": "Read Your Writes",
+      "slug": "read-your-writes",
       "reason": "Use it when a client only needs to see its own writes. Other clients' writes are outside the guarantee, so it is weaker than linearizability."
     },
     {
