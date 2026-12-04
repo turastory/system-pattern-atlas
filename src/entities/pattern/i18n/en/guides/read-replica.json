@@ -1,0 +1,57 @@
+{
+  "whenToUse": [
+    "When reads far outnumber writes. Amazon RDS says read replicas take load off the primary by routing queries to them, and scale read-heavy workloads beyond the capacity of a single instance. GitHub also writes to one MySQL primary and reads from its replicas.",
+    "When many reads can tolerate slightly old values. Replicas receive changes asynchronously and trail the primary. In this entry's recorded run, reads on a replica replaying 2 s late were 19 orders behind the primary (PostgreSQL 17.12).",
+    "When you move analytics or report queries off the primary. The PostgreSQL docs say a standby for decision support queries can hold replay back for hours, or wait forever, for its queries."
+  ],
+  "whenNotToUse": [
+    "When writes are the bottleneck. Replicas receive and replay every write on the primary, so adding replicas does not split the write load. To split writes too, partition the data.",
+    "When every read must see the latest commit. Asynchronous replicas return values as old as the replication lag. Send those reads to the primary, or make commits wait for replay on the replicas in synchronous_standby_names, as PostgreSQL synchronous_commit = remote_apply does, and read from those.",
+    "When a high availability standby also serves heavy analytics. The PostgreSQL docs suggest a low replay delay limit (down to zero) for a high availability standby and a long one for analytics. The two clash on one server, so keep a standby per role."
+  ],
+  "cases": [
+    {
+      "title": "GitHub: reads moved to replicas",
+      "scenario": "Sends reads that are safe right after a write to replicas. The rule of reading from replicas only 5 s after the last write was replaced by reading from replicas when the cluster's maximum replication lag, reported by freno, is smaller than the time since the last write. That moved about 30% of the requests that went to the primary over to replicas.",
+      "sourceLabel": "GitHub Blog: Mitigating replication lag and reducing read load with freno",
+      "sourceUrl": "https://github.blog/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/"
+    },
+    {
+      "title": "GitLab: database load balancing",
+      "scenario": "Spreads reads over the configured hosts and always sends writes to the primary. A secondary that falls behind max_replication_lag_time (60 s by default) or max_replication_difference (8 MB by default) is skipped until it catches up, and reads go to the primary when no secondary is available.",
+      "sourceLabel": "GitLab Docs: Database Load Balancing",
+      "sourceUrl": "https://docs.gitlab.com/administration/postgresql/database_load_balancing/"
+    },
+    {
+      "title": "Amazon Aurora: reader endpoint",
+      "scenario": "Gives read connections their own address that spreads them over the Aurora Replicas. Read-write connections use the cluster endpoint and read-only connections the reader endpoint, and Aurora balances connections among the replicas.",
+      "sourceLabel": "Amazon Aurora User Guide: Amazon Aurora endpoint connections",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+    },
+    {
+      "title": "ProxySQL: dropping replicas over a lag limit",
+      "scenario": "The proxy watches replica lag and takes replicas out of routing. A replica over max_replication_lag (seconds) in mysql_servers is SHUNNED until replication catches up. The bigger a server's weight, the more likely it is chosen within its hostgroup.",
+      "sourceLabel": "ProxySQL docs: MySQL Tables, mysql_servers",
+      "sourceUrl": "https://proxysql.com/documentation/main-runtime/mysql-tables/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Cache-Aside",
+      "reason": "Use it when the same data is read over and over. A cache instead of a replica takes the read load, cutting reads that reach the primary."
+    },
+    {
+      "name": "Sharding",
+      "reason": "Use it when writes must split too. Read replicas copy the same data and split only reads; sharding splits the data, and writes with it."
+    },
+    {
+      "name": "CQRS",
+      "reason": "Use it when reads need a model of their own. Replicas copy the same schema; CQRS designs the read model separately."
+    },
+    {
+      "name": "Read Your Writes",
+      "slug": "read-your-writes",
+      "reason": "Use it alongside replicas when the user who just wrote must see the value. Read on the primary for a while after the write, or wait until the replica reaches the write's position."
+    }
+  ]
+}

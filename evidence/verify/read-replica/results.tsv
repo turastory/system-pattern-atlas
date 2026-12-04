@@ -1,0 +1,57 @@
+run_id	date	image	server_version	case	phase	step	t_ms	node	result	value	note
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		lag_sql		primary	ok	SELECT application_name, EXTRACT(epoch FROM replay_lag) * 1000 AS replay_lag_ms, pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn) AS replay_bytes FROM pg_stat_replication	ReadRouter.refresh (readReplica.ts)
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		config		r1	ok	0	SHOW recovery_min_apply_delay
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		config		r2	ok	2s	SHOW recovery_min_apply_delay
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	refresh	4.4	primary	r1,r2	r1=0.0 r2=1980.2	max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.1	4.5	r1	fresh	0	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.2	108.3	r2	stale	19	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.3	211.3	r1	fresh	0	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.4	314.8	r2	stale	19	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.5	419.2	r1	fresh	0	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	refresh	527.5	primary	r1,r2	r1=0.0 r2=1938.2	max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.6	527.5	r2	stale	19	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.7	629.9	r1	fresh	0	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.8	739.1	r2	stale	19	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.9	844.7	r1	fresh	0	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.10	955.5	r2	stale	19	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	refresh	1065.1	primary	r1,r2	r1=0.0 r2=1939.0	max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.11	1065.2	r1	fresh	0	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	lenient	read.12	1171.2	r2	stale	19	orders behind the primary; max_lag_ms=5000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	refresh	1276.2	primary	r1	r1=0.0 r2=1938.8	max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.1	1276.3	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.2	1380.1	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.3	1489.4	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.4	1593.9	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.5	1697.3	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	refresh	1805.5	primary	r1	r1=0.0 r2=1939.9	max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.6	1805.5	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.7	1913.4	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.8	2022.6	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.9	2128.2	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.10	2230.2	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	refresh	2337.6	primary	r1	r1=0.0 r2=1933.5	max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.11	2337.6	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	strict	read.12	2439.7	r1	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	stop-r1	2701.0	r1	stopped		docker stop rr-pg1
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	refresh	2702.2	primary	none	r1=absent r2=2008.5	max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	read.1	2702.2	primary	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	read.2	2802.3	primary	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	read.3	2904.2	primary	fresh	-1	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	read.4	3009.4	primary	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	read.5	3113.2	primary	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	refresh	3230.0	primary	none	r1=absent r2=2016.7	max_lag_ms=1000
+postgresql/route	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	route	r1-down	read.6	3230.1	primary	fresh	0	orders behind the primary; max_lag_ms=1000
+postgresql/libpq	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	libpq		url			read	postgresql://postgres@rr-pg1:5432,rr-pg2:5432,rr-pg0:5432/postgres?target_session_attrs=prefer-standby&load_balance_hosts=random&connect_timeout=2	DATABASE_READ_URL with container hosts
+postgresql/libpq	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	libpq		url			write	postgresql://postgres@rr-pg0:5432,rr-pg1:5432,rr-pg2:5432/postgres?target_session_attrs=read-write	DATABASE_URL with container hosts
+postgresql/libpq	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	libpq	read-all-up	connect		r2 standby	connections	15	30 psql connections
+postgresql/libpq	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	libpq	read-all-up	connect		r1 standby	connections	15	30 psql connections
+postgresql/libpq	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	libpq	write-all-up	connect		pg0 read-write	connections	5	5 psql connections
+postgresql/libpq	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	libpq	read-replicas-down	connect		pg0 read-write	connections	5	5 psql connections
+postgresql/failover	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	failover		detach-r1	211.1	r1	ok		ALTER SYSTEM SET primary_conninfo = ''; SELECT pg_reload_conf(); r1 left pg_stat_replication
+postgresql/failover	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	failover		commit	328.4	primary	ok	159	100 single-row commits after r1 stopped receiving (59 before)
+postgresql/failover	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	failover		count-before-promote	830.9	r1	ok	59	SELECT count(*) FROM orders on the standby
+postgresql/failover	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	failover		count-before-promote	834.4	r2	ok	59	SELECT count(*) FROM orders on the standby
+postgresql/failover	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	failover		kill-primary	964.4	primary	ok		docker kill rr-pg0
+postgresql/failover	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	failover		promote	964.4	r2	promoted	159	SELECT pg_promote(); then SELECT count(*)::int AS n FROM orders; primary had 159
+postgresql/failover	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	failover		write-url	1148.8	r2 read-write	connected		DATABASE_URL (target_session_attrs=read-write) after r2 was promoted; rr-pg0 is gone, r1 still a standby
+postgresql/failover	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	failover		promote	1148.8	r1	promoted	59	SELECT pg_promote(); then SELECT count(*)::int AS n FROM orders; primary had 159

@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When you read from asynchronous replicas. PostgreSQL streaming replication is asynchronous by default, with a small delay between committing on the primary and the change becoming visible on a standby. The docs say it is typically under one second if the standby is powerful enough to keep up with the load. In this entry's recorded run, replay_lag had a median of 1.0 ms at about 40 commits a second (PostgreSQL 17.12).",
+    "When you run long queries on a replica. A PostgreSQL standby holds back replaying a VACUUM cleanup record that removes rows a query can still see, and cancels that query once max_standby_streaming_delay (30 s by default) is exceeded. In this entry's recorded run, a standby with a 5 s limit reached 5.1 s of replay_lag, then fell back to a few ms once the query was canceled.",
+    "When you run big batches or bulk changes. MySQL writes the whole transaction to the binary log at COMMIT, so the replica starts applying it only after the source commits. In this entry's recorded run, Seconds_Behind_Source rose to 10 after a 3-million-row UPDATE (MySQL 8.4.13). GitHub breaks bulk changes into small segments and pauses between them by watching replication lag.",
+    "When you promote a replica in a failover. The PostgreSQL docs say that with asynchronous replication some committed transactions may not have reached the standby when the primary crashes, and the data lost is proportional to the replication delay at the time of failover."
+  ],
+  "whenNotToUse": [
+    "When every read and write goes to the primary. Users never read old values if no one reads a replica. What a failover can lose stays the same.",
+    "When commits wait for the standby to replay. With PostgreSQL synchronous_commit = remote_apply, a commit returns after the standby in synchronous_standby_names has replayed it. The docs say replay_lag gauges the delay remote_apply incurred while committing. The delay moves from reads to commits.",
+    "When the replica lags on purpose. PostgreSQL recovery_min_apply_delay makes a standby replay each commit a set time late, which gives a chance to correct data loss errors. That delay is not something to reduce."
+  ],
+  "cases": [
+    {
+      "title": "GitHub: throttling bulk writes with freno",
+      "scenario": "Paces bulk changes by replication lag. The pt-heartbeat tool writes a timestamp on the primary every 100 ms, and each replica's lag is the current time minus the latest timestamp. Bulk changes go in small segments, and the next segment waits while serving replicas lag more than expected (subsecond). Replicas that lag are removed from the serving pool after a few seconds.",
+      "sourceLabel": "GitHub Blog: Mitigating replication lag and reducing read load with freno",
+      "sourceUrl": "https://github.blog/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/"
+    },
+    {
+      "title": "Amazon RDS: the ReplicaLag metric",
+      "scenario": "One metric name, computed differently per engine. For MySQL and MariaDB, ReplicaLag reports Seconds_Behind_Master from SHOW REPLICA STATUS; for PostgreSQL, the difference between now() and pg_last_xact_replay_timestamp(). On MySQL, -1 means replication is not active.",
+      "sourceLabel": "Amazon RDS User Guide: Monitoring read replication",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.Monitoring.html"
+    },
+    {
+      "title": "PostgreSQL: delay limits by standby role",
+      "scenario": "Sets max_standby_streaming_delay by what the standby is for. The docs suggest low settings, perhaps even zero, for a high availability standby, and many hours or -1 (wait forever for queries) for a standby that serves decision support queries.",
+      "sourceLabel": "PostgreSQL 17 docs: Hot Standby, Handling Query Conflicts",
+      "sourceUrl": "https://www.postgresql.org/docs/17/hot-standby.html"
+    },
+    {
+      "title": "MySQL 8.4: parallel apply by default",
+      "scenario": "Replicas apply transactions on several threads by default. The replica_parallel_workers default is 4, and replica_preserve_commit_order is on by default, so commits on the replica become visible in relay log order. With 1, a single worker applies transactions in sequence.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Replica Server Options and Variables",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/replication-options-replica.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Read Your Writes",
+      "slug": "read-your-writes",
+      "reason": "Use it to hide the lag from the user who wrote, without removing it. Read on the primary for a while after the write, or wait until the replica reaches the write's WAL position."
+    },
+    {
+      "name": "Monotonic Reads",
+      "slug": "monotonic-reads",
+      "reason": "Use it to stop values from going back as reads move between replicas with different lag. Pin the user to one replica, or read only on replicas that have reached the position already read."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "Use it when every reader must see completed writes. PostgreSQL remote_apply makes the commit wait for the standby's replay, which turns lag on reads into latency on commits."
+    },
+    {
+      "name": "Semi-Synchronous Replication",
+      "reason": "Use it to lose fewer commits in a failover. With MySQL semi-synchronous replication, the primary acknowledges a commit only once the change has shipped to one or more replicas. The replica may not have applied it yet, so reads still lag."
+    }
+  ]
+}

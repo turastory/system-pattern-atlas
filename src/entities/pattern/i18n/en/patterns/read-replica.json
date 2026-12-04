@@ -1,0 +1,16 @@
+{
+  "summary": "Splits reads onto replicas to take load off the leader.",
+  "description": "Keeps read-only copies that receive and replay the primary's changes asynchronously, sends writes to the primary and reads that can tolerate old values to the replicas. Replicas return values as old as the replication lag, so the router drops replicas whose lag exceeds a limit (GitLab, ProxySQL) and reads on the primary when none is left. When the primary dies a replica is promoted, but an asynchronous replica loses the commits it never received. Every replica replays every write, so writes do not split. The scenes replay routing and failover runs recorded on PostgreSQL 17.12.",
+  "aliases": [
+    "read scaling",
+    "read/write splitting",
+    "read-write split",
+    "replica routing",
+    "reader endpoint",
+    "hot standby",
+    "target_session_attrs",
+    "load_balance_hosts",
+    "max_replication_lag",
+    "pg_promote"
+  ]
+}

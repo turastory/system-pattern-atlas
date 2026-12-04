@@ -1,0 +1,898 @@
+run_id	date	image	server_version	case	t_ms	node	metric	value	note
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		r1	hot_standby_feedback	off	SHOW hot_standby_feedback
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		r1	max_standby_streaming_delay	5s	SHOW max_standby_streaming_delay
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		r1	cluster_name	r1	SHOW cluster_name
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		r2	hot_standby_feedback	on	SHOW hot_standby_feedback
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		r2	max_standby_streaming_delay	5s	SHOW max_standby_streaming_delay
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		r2	cluster_name	r2	SHOW cluster_name
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		primary	lag_sql	SELECT application_name, EXTRACT(epoch FROM write_lag) * 1000 AS write_lag_ms, EXTRACT(epoch FROM flush_lag) * 1000 AS flush_lag_ms, EXTRACT(epoch FROM replay_lag) * 1000 AS replay_lag_ms, pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn) AS replay_bytes FROM pg_stat_replication ORDER BY application_name	the sampler's query (replicationLag.ts)
+postgresql/setup	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	setup		r1	standby_sql	SELECT EXTRACT(epoch FROM now() - pg_last_xact_replay_timestamp()) * 1000 AS since_replay_ms	run on a standby
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	0.1	r1	write_lag_ms		
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	0.1	r1	flush_lag_ms		
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	0.1	r1	replay_lag_ms		
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	0.1	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	256.4	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	256.4	r1	flush_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	256.4	r1	replay_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	256.4	r1	replay_bytes	112	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	519.8	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	519.8	r1	flush_lag_ms	0.6	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	519.8	r1	replay_lag_ms	0.7	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	519.8	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	772.3	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	772.3	r1	flush_lag_ms	0.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	772.3	r1	replay_lag_ms	0.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	772.3	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1024.2	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1024.2	r1	flush_lag_ms	0.6	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1024.2	r1	replay_lag_ms	0.8	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1024.2	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1277.1	r1	write_lag_ms	0.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1277.1	r1	flush_lag_ms	0.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1277.1	r1	replay_lag_ms	0.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1277.1	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1529.4	r1	write_lag_ms	0.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1529.4	r1	flush_lag_ms	0.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1529.4	r1	replay_lag_ms	0.5	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1529.4	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1781.3	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1781.3	r1	flush_lag_ms	1.0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1781.3	r1	replay_lag_ms	1.0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	1781.3	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2034.1	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2034.1	r1	flush_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2034.1	r1	replay_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2034.1	r1	replay_bytes	112	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2292.4	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2292.4	r1	flush_lag_ms	0.7	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2292.4	r1	replay_lag_ms	1.0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2292.4	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2555.7	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2555.7	r1	flush_lag_ms	0.8	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2555.7	r1	replay_lag_ms	0.8	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2555.7	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2808.1	r1	write_lag_ms	0.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2808.1	r1	flush_lag_ms	1.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2808.1	r1	replay_lag_ms	1.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	2808.1	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3062.3	r1	write_lag_ms	0.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3062.3	r1	flush_lag_ms	0.8	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3062.3	r1	replay_lag_ms	0.9	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3062.3	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3317.3	r1	write_lag_ms	0.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3317.3	r1	flush_lag_ms	0.9	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3317.3	r1	replay_lag_ms	1.0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3317.3	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3572.2	r1	write_lag_ms	0.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3572.2	r1	flush_lag_ms	1.0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3572.2	r1	replay_lag_ms	1.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3572.2	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3825.2	r1	write_lag_ms	0.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3825.2	r1	flush_lag_ms	1.5	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3825.2	r1	replay_lag_ms	1.8	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	3825.2	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4081.2	r1	write_lag_ms	0.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4081.2	r1	flush_lag_ms	5.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4081.2	r1	replay_lag_ms	5.5	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4081.2	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4335.7	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4335.7	r1	flush_lag_ms	1.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4335.7	r1	replay_lag_ms	1.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4335.7	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4591.2	r1	write_lag_ms	0.5	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4591.2	r1	flush_lag_ms	3.0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4591.2	r1	replay_lag_ms	3.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4591.2	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4849.4	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4849.4	r1	flush_lag_ms	0.7	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4849.4	r1	replay_lag_ms	0.7	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	4849.4	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5106.4	r1	write_lag_ms	0.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5106.4	r1	flush_lag_ms	1.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5106.4	r1	replay_lag_ms	1.6	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5106.4	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5375.9	r1	write_lag_ms	0.4	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5375.9	r1	flush_lag_ms	0.9	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5375.9	r1	replay_lag_ms	1.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5375.9	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5648.0	r1	write_lag_ms	0.6	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5648.0	r1	flush_lag_ms	1.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5648.0	r1	replay_lag_ms	1.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5648.0	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5902.1	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5902.1	r1	flush_lag_ms	1.7	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5902.1	r1	replay_lag_ms	1.7	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	5902.1	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6155.2	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6155.2	r1	flush_lag_ms	1.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6155.2	r1	replay_lag_ms	1.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6155.2	r1	replay_bytes	112	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6408.9	r1	write_lag_ms	0.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6408.9	r1	flush_lag_ms	0.5	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6408.9	r1	replay_lag_ms	0.5	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6408.9	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6663.5	r1	write_lag_ms	0.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6663.5	r1	flush_lag_ms	0.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6663.5	r1	replay_lag_ms	0.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6663.5	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6916.0	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6916.0	r1	flush_lag_ms	0.8	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6916.0	r1	replay_lag_ms	0.8	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	6916.0	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7171.8	r1	write_lag_ms	0.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7171.8	r1	flush_lag_ms	2.9	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7171.8	r1	replay_lag_ms	2.9	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7171.8	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7424.7	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7424.7	r1	flush_lag_ms	1.0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7424.7	r1	replay_lag_ms	1.0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7424.7	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7681.3	r1	write_lag_ms	0.3	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7681.3	r1	flush_lag_ms	0.9	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7681.3	r1	replay_lag_ms	6.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7681.3	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7935.5	r1	write_lag_ms	0.2	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7935.5	r1	flush_lag_ms	1.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7935.5	r1	replay_lag_ms	1.1	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	7935.5	r1	replay_bytes	0	
+postgresql/steady	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	steady	8191.4	primary	commits	314	one-row UPDATE, about 50 per second
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	0.0	r1	write_lag_ms	0.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	0.0	r1	flush_lag_ms	1.3	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	0.0	r1	replay_lag_ms	1.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	0.0	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	0.0	r1	since_last_replay_ms	202.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	266.2	r1	write_lag_ms	0.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	266.2	r1	flush_lag_ms	1.3	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	266.2	r1	replay_lag_ms	1.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	266.2	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	266.2	r1	since_last_replay_ms	468.0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	526.7	r1	write_lag_ms	0.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	526.7	r1	flush_lag_ms	1.3	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	526.7	r1	replay_lag_ms	1.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	526.7	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	526.7	r1	since_last_replay_ms	724.2	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	781.0	r1	write_lag_ms	0.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	781.0	r1	flush_lag_ms	1.3	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	781.0	r1	replay_lag_ms	1.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	781.0	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	781.0	r1	since_last_replay_ms	985.2	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1042.7	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1042.7	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1042.7	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1042.7	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1042.7	r1	since_last_replay_ms	1241.7	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1300.1	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1300.1	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1300.1	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1300.1	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1300.1	r1	since_last_replay_ms	1502.9	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1560.0	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1560.0	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1560.0	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1560.0	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1560.0	r1	since_last_replay_ms	1762.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1824.3	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1824.3	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1824.3	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1824.3	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	1824.3	r1	since_last_replay_ms	2024.2	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2081.5	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2081.5	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2081.5	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2081.5	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2081.5	r1	since_last_replay_ms	2281.6	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2339.2	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2339.2	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2339.2	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2339.2	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2339.2	r1	since_last_replay_ms	2537.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2597.6	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2597.6	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2597.6	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2597.6	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2597.6	r1	since_last_replay_ms	2794.8	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2852.3	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2852.3	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2852.3	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2852.3	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	2852.3	r1	since_last_replay_ms	3051.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3109.3	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3109.3	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3109.3	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3109.3	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3109.3	r1	since_last_replay_ms	3308.9	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3366.8	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3366.8	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3366.8	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3366.8	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3366.8	r1	since_last_replay_ms	3567.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3624.8	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3624.8	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3624.8	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3624.8	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3624.8	r1	since_last_replay_ms	3823.5	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3881.1	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3881.1	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3881.1	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3881.1	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	3881.1	r1	since_last_replay_ms	4077.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4134.0	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4134.0	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4134.0	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4134.0	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4134.0	r1	since_last_replay_ms	4335.8	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4393.6	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4393.6	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4393.6	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4393.6	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4393.6	r1	since_last_replay_ms	4594.0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4651.5	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4651.5	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4651.5	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4651.5	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4651.5	r1	since_last_replay_ms	4850.3	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4908.7	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4908.7	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4908.7	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4908.7	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	4908.7	r1	since_last_replay_ms	5108.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5165.3	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5165.3	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5165.3	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5165.3	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5165.3	r1	since_last_replay_ms	5366.6	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5424.7	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5424.7	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5424.7	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5424.7	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5424.7	r1	since_last_replay_ms	5624.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5681.8	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5681.8	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5681.8	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5681.8	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5681.8	r1	since_last_replay_ms	5880.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5937.9	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5937.9	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5937.9	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5937.9	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	5937.9	r1	since_last_replay_ms	6135.2	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6192.7	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6192.7	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6192.7	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6192.7	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6192.7	r1	since_last_replay_ms	6392.2	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6450.8	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6450.8	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6450.8	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6450.8	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6450.8	r1	since_last_replay_ms	6650.8	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6708.1	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6708.1	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6708.1	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6708.1	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6708.1	r1	since_last_replay_ms	6908.8	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6966.2	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6966.2	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6966.2	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6966.2	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	6966.2	r1	since_last_replay_ms	7162.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7221.6	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7221.6	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7221.6	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7221.6	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7221.6	r1	since_last_replay_ms	7417.9	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7474.6	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7474.6	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7474.6	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7474.6	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7474.6	r1	since_last_replay_ms	7670.8	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7727.2	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7727.2	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7727.2	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7727.2	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7727.2	r1	since_last_replay_ms	7924.6	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7982.8	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7982.8	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7982.8	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7982.8	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	7982.8	r1	since_last_replay_ms	8179.7	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8237.0	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8237.0	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8237.0	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8237.0	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8237.0	r1	since_last_replay_ms	8433.2	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8490.4	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8490.4	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8490.4	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8490.4	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8490.4	r1	since_last_replay_ms	8686.6	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8743.0	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8743.0	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8743.0	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8743.0	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8743.0	r1	since_last_replay_ms	8939.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8996.2	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8996.2	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8996.2	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8996.2	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	8996.2	r1	since_last_replay_ms	9192.6	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9248.9	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9248.9	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9248.9	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9248.9	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9248.9	r1	since_last_replay_ms	9445.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9502.3	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9502.3	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9502.3	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9502.3	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9502.3	r1	since_last_replay_ms	9698.4	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9754.9	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9754.9	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9754.9	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9754.9	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	9754.9	r1	since_last_replay_ms	9951.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10008.3	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10008.3	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10008.3	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10008.3	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10008.3	r1	since_last_replay_ms	10209.7	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10267.6	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10267.6	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10267.6	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10267.6	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10267.6	r1	since_last_replay_ms	10470.0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10528.6	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10528.6	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10528.6	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10528.6	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10528.6	r1	since_last_replay_ms	10727.7	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10785.4	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10785.4	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10785.4	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10785.4	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	10785.4	r1	since_last_replay_ms	10984.1	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11042.3	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11042.3	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11042.3	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11042.3	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11042.3	r1	since_last_replay_ms	11243.8	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11300.3	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11300.3	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11300.3	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11300.3	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11300.3	r1	since_last_replay_ms	11500.0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11557.7	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11557.7	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11557.7	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11557.7	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11557.7	r1	since_last_replay_ms	11759.5	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11817.2	r1	write_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11817.2	r1	flush_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11817.2	r1	replay_lag_ms		
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11817.2	r1	replay_bytes	0	
+postgresql/idle	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	idle	11817.2	r1	since_last_replay_ms	12017.7	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	0.0	r1	write_lag_ms		
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	0.0	r1	flush_lag_ms		
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	0.0	r1	replay_lag_ms		
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	0.0	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	253.2	r1	write_lag_ms	0.9	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	253.2	r1	flush_lag_ms	4.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	253.2	r1	replay_lag_ms	4.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	253.2	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	510.7	r1	write_lag_ms	0.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	510.7	r1	flush_lag_ms	1.0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	510.7	r1	replay_lag_ms	1.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	510.7	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	764.2	r1	write_lag_ms	0.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	764.2	r1	flush_lag_ms	0.7	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	764.2	r1	replay_lag_ms	0.8	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	764.2	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1001.4	primary	event	begin	INSERT INTO big SELECT g, repeat('x', 100) FROM generate_series(1, 1000000) g
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1020.1	r1	write_lag_ms	0.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1020.1	r1	flush_lag_ms	1.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1020.1	r1	replay_lag_ms	1.9	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1020.1	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1277.1	r1	write_lag_ms	21.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1277.1	r1	flush_lag_ms	21.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1277.1	r1	replay_lag_ms	67.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1277.1	r1	replay_bytes	28612032	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1528.7	r1	write_lag_ms	6.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1528.7	r1	flush_lag_ms	100.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1528.7	r1	replay_lag_ms	100.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1528.7	r1	replay_bytes	23608776	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1786.0	r1	write_lag_ms	24.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1786.0	r1	flush_lag_ms	24.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1786.0	r1	replay_lag_ms	102.0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	1786.0	r1	replay_bytes	17091272	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2041.2	r1	write_lag_ms	54.9	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2041.2	r1	flush_lag_ms	57.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2041.2	r1	replay_lag_ms	75.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2041.2	r1	replay_bytes	16110504	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2178.5	primary	event	commit	1000000 rows in one transaction
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2295.9	r1	write_lag_ms	0.1	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2295.9	r1	flush_lag_ms	0.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2295.9	r1	replay_lag_ms	0.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2295.9	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2548.9	r1	write_lag_ms	0.1	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2548.9	r1	flush_lag_ms	0.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2548.9	r1	replay_lag_ms	0.7	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2548.9	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2802.7	r1	write_lag_ms	0.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2802.7	r1	flush_lag_ms	0.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2802.7	r1	replay_lag_ms	0.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	2802.7	r1	replay_bytes	104	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3061.1	r1	write_lag_ms	0.9	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3061.1	r1	flush_lag_ms	2.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3061.1	r1	replay_lag_ms	2.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3061.1	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3318.2	r1	write_lag_ms	0.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3318.2	r1	flush_lag_ms	1.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3318.2	r1	replay_lag_ms	1.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3318.2	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3574.6	r1	write_lag_ms	0.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3574.6	r1	flush_lag_ms	1.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3574.6	r1	replay_lag_ms	1.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3574.6	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3829.3	r1	write_lag_ms	0.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3829.3	r1	flush_lag_ms	1.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3829.3	r1	replay_lag_ms	1.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	3829.3	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4086.7	r1	write_lag_ms	0.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4086.7	r1	flush_lag_ms	2.0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4086.7	r1	replay_lag_ms	2.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4086.7	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4343.1	r1	write_lag_ms	0.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4343.1	r1	flush_lag_ms	0.9	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4343.1	r1	replay_lag_ms	1.0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4343.1	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4600.6	r1	write_lag_ms	0.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4600.6	r1	flush_lag_ms	2.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4600.6	r1	replay_lag_ms	2.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4600.6	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4853.3	r1	write_lag_ms	0.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4853.3	r1	flush_lag_ms	0.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4853.3	r1	replay_lag_ms	0.7	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	4853.3	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5107.2	r1	write_lag_ms	0.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5107.2	r1	flush_lag_ms	1.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5107.2	r1	replay_lag_ms	1.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5107.2	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5361.6	r1	write_lag_ms	0.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5361.6	r1	flush_lag_ms	2.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5361.6	r1	replay_lag_ms	6.1	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5361.6	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5615.9	r1	write_lag_ms	0.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5615.9	r1	flush_lag_ms	0.8	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5615.9	r1	replay_lag_ms	0.8	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5615.9	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5869.5	r1	write_lag_ms	3.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5869.5	r1	flush_lag_ms	4.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5869.5	r1	replay_lag_ms	4.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	5869.5	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6123.5	r1	write_lag_ms	0.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6123.5	r1	flush_lag_ms	5.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6123.5	r1	replay_lag_ms	5.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6123.5	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6376.6	r1	write_lag_ms	0.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6376.6	r1	flush_lag_ms	5.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6376.6	r1	replay_lag_ms	5.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6376.6	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6637.6	r1	write_lag_ms	0.2	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6637.6	r1	flush_lag_ms	0.8	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6637.6	r1	replay_lag_ms	0.9	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6637.6	r1	replay_bytes	104	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6895.7	r1	write_lag_ms	0.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6895.7	r1	flush_lag_ms	2.1	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6895.7	r1	replay_lag_ms	2.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	6895.7	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7154.0	r1	write_lag_ms	1.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7154.0	r1	flush_lag_ms	2.6	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7154.0	r1	replay_lag_ms	2.7	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7154.0	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7411.1	r1	write_lag_ms	0.1	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7411.1	r1	flush_lag_ms	0.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7411.1	r1	replay_lag_ms	0.5	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7411.1	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7662.5	r1	write_lag_ms	0.1	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7662.5	r1	flush_lag_ms	0.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7662.5	r1	replay_lag_ms	0.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7662.5	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7914.3	r1	write_lag_ms	3.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7914.3	r1	flush_lag_ms	3.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7914.3	r1	replay_lag_ms	3.4	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	7914.3	r1	replay_bytes	0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	8168.2	r1	write_lag_ms	0.3	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	8168.2	r1	flush_lag_ms	0.8	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	8168.2	r1	replay_lag_ms	1.0	
+postgresql/big-tx	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	big-tx	8168.2	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	0.0	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	0.0	r1	flush_lag_ms	0.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	0.0	r1	replay_lag_ms	1.0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	0.0	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	253.9	r1	write_lag_ms	0.1	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	253.9	r1	flush_lag_ms	0.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	253.9	r1	replay_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	253.9	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	509.6	r1	write_lag_ms	1.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	509.6	r1	flush_lag_ms	2.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	509.6	r1	replay_lag_ms	2.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	509.6	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	764.8	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	764.8	r1	flush_lag_ms	0.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	764.8	r1	replay_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	764.8	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1001.3	r1	event	query-start	SELECT (SELECT count(*) FROM c) AS n, pg_sleep(15)
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1020.5	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1020.5	r1	flush_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1020.5	r1	replay_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1020.5	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1276.0	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1276.0	r1	flush_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1276.0	r1	replay_lag_ms	0.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1276.0	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1530.5	r1	write_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1530.5	r1	flush_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1530.5	r1	replay_lag_ms	1.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1530.5	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1552.5	primary	event	delete	DELETE FROM c WHERE id % 2 = 0 (50000 rows), xid 1163
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1787.0	r1	write_lag_ms	1.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1787.0	r1	flush_lag_ms	2.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1787.0	r1	replay_lag_ms	2.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	1787.0	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2044.1	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2044.1	r1	flush_lag_ms	2.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2044.1	r1	replay_lag_ms	2.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2044.1	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2297.7	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2297.7	r1	flush_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2297.7	r1	replay_lag_ms	0.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2297.7	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2559.8	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2559.8	r1	flush_lag_ms	1.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2559.8	r1	replay_lag_ms	1.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2559.8	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2813.1	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2813.1	r1	flush_lag_ms	0.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2813.1	r1	replay_lag_ms	0.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	2813.1	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3056.1	primary	backend_xmin	1175	pg_stat_replication.backend_xmin of r2 (idle)
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3071.3	r1	write_lag_ms	0.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3071.3	r1	flush_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3071.3	r1	replay_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3071.3	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3083.6	primary	event	vacuum	VACUUM (VERBOSE) c: tuples: 50000 removed, 50000 remain, 0 are dead but not yet removable
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3327.4	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3327.4	r1	flush_lag_ms	2.1	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3327.4	r1	replay_lag_ms	223.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3327.4	r1	replay_bytes	621552	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3581.4	r1	write_lag_ms	2.0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3581.4	r1	flush_lag_ms	2.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3581.4	r1	replay_lag_ms	444.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3581.4	r1	replay_bytes	621760	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3836.8	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3836.8	r1	flush_lag_ms	4.0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3836.8	r1	replay_lag_ms	761.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	3836.8	r1	replay_bytes	622072	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4093.4	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4093.4	r1	flush_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4093.4	r1	replay_lag_ms	970.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4093.4	r1	replay_bytes	622280	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4355.2	r1	write_lag_ms	0.1	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4355.2	r1	flush_lag_ms	0.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4355.2	r1	replay_lag_ms	1178.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4355.2	r1	replay_bytes	622488	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4617.3	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4617.3	r1	flush_lag_ms	0.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4617.3	r1	replay_lag_ms	1497.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4617.3	r1	replay_bytes	622800	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4870.8	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4870.8	r1	flush_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4870.8	r1	replay_lag_ms	1705.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	4870.8	r1	replay_bytes	623032	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5128.0	r1	write_lag_ms	0.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5128.0	r1	flush_lag_ms	0.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5128.0	r1	replay_lag_ms	2023.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5128.0	r1	replay_bytes	623344	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5384.2	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5384.2	r1	flush_lag_ms	0.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5384.2	r1	replay_lag_ms	2234.1	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5384.2	r1	replay_bytes	623552	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5639.6	r1	write_lag_ms	0.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5639.6	r1	flush_lag_ms	1.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5639.6	r1	replay_lag_ms	2552.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5639.6	r1	replay_bytes	623864	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5895.1	r1	write_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5895.1	r1	flush_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5895.1	r1	replay_lag_ms	2766.0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	5895.1	r1	replay_bytes	624072	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6163.2	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6163.2	r1	flush_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6163.2	r1	replay_lag_ms	3091.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6163.2	r1	replay_bytes	624384	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6418.7	r1	write_lag_ms	0.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6418.7	r1	flush_lag_ms	1.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6418.7	r1	replay_lag_ms	3302.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6418.7	r1	replay_bytes	624592	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6672.5	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6672.5	r1	flush_lag_ms	1.1	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6672.5	r1	replay_lag_ms	3513.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6672.5	r1	replay_bytes	624800	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6934.2	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6934.2	r1	flush_lag_ms	1.0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6934.2	r1	replay_lag_ms	3841.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	6934.2	r1	replay_bytes	625112	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7186.7	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7186.7	r1	flush_lag_ms	0.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7186.7	r1	replay_lag_ms	4049.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7186.7	r1	replay_bytes	625320	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7442.0	r1	write_lag_ms	0.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7442.0	r1	flush_lag_ms	0.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7442.0	r1	replay_lag_ms	4363.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7442.0	r1	replay_bytes	625632	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7695.4	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7695.4	r1	flush_lag_ms	0.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7695.4	r1	replay_lag_ms	4584.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7695.4	r1	replay_bytes	625840	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7948.1	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7948.1	r1	flush_lag_ms	4.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7948.1	r1	replay_lag_ms	4795.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	7948.1	r1	replay_bytes	626048	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8204.7	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8204.7	r1	flush_lag_ms	1.0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8204.7	r1	replay_lag_ms	5115.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8204.7	r1	replay_bytes	626360	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8388.0	r1	event	query-canceled	40001 canceling statement due to conflict with recovery; User query might have needed to see row versions that must be removed.
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8464.7	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8464.7	r1	flush_lag_ms	0.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8464.7	r1	replay_lag_ms	4.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8464.7	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8717.3	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8717.3	r1	flush_lag_ms	0.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8717.3	r1	replay_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8717.3	r1	replay_bytes	104	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8971.2	r1	write_lag_ms	5.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8971.2	r1	flush_lag_ms	7.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8971.2	r1	replay_lag_ms	8.0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	8971.2	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9225.5	r1	write_lag_ms	0.1	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9225.5	r1	flush_lag_ms	0.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9225.5	r1	replay_lag_ms	0.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9225.5	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9480.8	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9480.8	r1	flush_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9480.8	r1	replay_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9480.8	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9736.5	r1	write_lag_ms	0.1	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9736.5	r1	flush_lag_ms	0.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9736.5	r1	replay_lag_ms	0.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9736.5	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9987.4	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9987.4	r1	flush_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9987.4	r1	replay_lag_ms	0.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	9987.4	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10243.3	r1	write_lag_ms	6.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10243.3	r1	flush_lag_ms	8.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10243.3	r1	replay_lag_ms	8.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10243.3	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10497.4	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10497.4	r1	flush_lag_ms	0.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10497.4	r1	replay_lag_ms	0.6	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10497.4	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10753.2	r1	write_lag_ms	0.4	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10753.2	r1	flush_lag_ms	1.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10753.2	r1	replay_lag_ms	1.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	10753.2	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11010.7	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11010.7	r1	flush_lag_ms	3.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11010.7	r1	replay_lag_ms	3.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11010.7	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11264.7	r1	write_lag_ms	4.5	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11264.7	r1	flush_lag_ms	6.7	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11264.7	r1	replay_lag_ms	7.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11264.7	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11527.3	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11527.3	r1	flush_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11527.3	r1	replay_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11527.3	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11786.9	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11786.9	r1	flush_lag_ms	0.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11786.9	r1	replay_lag_ms	0.9	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	11786.9	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	12046.7	r1	write_lag_ms	0.3	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	12046.7	r1	flush_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	12046.7	r1	replay_lag_ms	1.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	12046.7	r1	replay_bytes	0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	12302.8	r1	write_lag_ms	0.2	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	12302.8	r1	flush_lag_ms	2.8	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	12302.8	r1	replay_lag_ms	3.0	
+postgresql/conflict	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	conflict	12302.8	r1	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	0.0	r2	write_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	0.0	r2	flush_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	0.0	r2	replay_lag_ms	1.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	0.0	r2	replay_bytes	104	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	255.4	r2	write_lag_ms	0.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	255.4	r2	flush_lag_ms	0.6	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	255.4	r2	replay_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	255.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	509.1	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	509.1	r2	flush_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	509.1	r2	replay_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	509.1	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	767.3	r2	write_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	767.3	r2	flush_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	767.3	r2	replay_lag_ms	1.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	767.3	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1001.0	r2	event	query-start	SELECT (SELECT count(*) FROM f) AS n, pg_sleep(8)
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1023.2	r2	write_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1023.2	r2	flush_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1023.2	r2	replay_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1023.2	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1275.8	r2	write_lag_ms	0.9	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1275.8	r2	flush_lag_ms	1.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1275.8	r2	replay_lag_ms	1.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1275.8	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1533.7	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1533.7	r2	flush_lag_ms	0.9	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1533.7	r2	replay_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1533.7	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1573.3	primary	event	delete	DELETE FROM f WHERE id % 2 = 0 (50000 rows), xid 1281
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1793.6	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1793.6	r2	flush_lag_ms	1.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1793.6	r2	replay_lag_ms	1.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	1793.6	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2049.6	r2	write_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2049.6	r2	flush_lag_ms	2.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2049.6	r2	replay_lag_ms	2.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2049.6	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2307.1	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2307.1	r2	flush_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2307.1	r2	replay_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2307.1	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2558.4	r2	write_lag_ms	0.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2558.4	r2	flush_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2558.4	r2	replay_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2558.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2811.5	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2811.5	r2	flush_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2811.5	r2	replay_lag_ms	0.9	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	2811.5	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3065.7	r2	write_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3065.7	r2	flush_lag_ms	1.6	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3065.7	r2	replay_lag_ms	1.6	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3065.7	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3077.0	primary	backend_xmin	1276	pg_stat_replication.backend_xmin of r2 (running the query)
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3098.7	primary	event	vacuum	VACUUM (VERBOSE) f: tuples: 0 removed, 100000 remain, 50000 are dead but not yet removable
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3317.7	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3317.7	r2	flush_lag_ms	0.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3317.7	r2	replay_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3317.7	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3573.9	r2	write_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3573.9	r2	flush_lag_ms	1.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3573.9	r2	replay_lag_ms	1.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3573.9	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3829.4	r2	write_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3829.4	r2	flush_lag_ms	1.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3829.4	r2	replay_lag_ms	1.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	3829.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4086.0	r2	write_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4086.0	r2	flush_lag_ms	1.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4086.0	r2	replay_lag_ms	1.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4086.0	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4338.4	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4338.4	r2	flush_lag_ms	0.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4338.4	r2	replay_lag_ms	0.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4338.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4592.4	r2	write_lag_ms	0.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4592.4	r2	flush_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4592.4	r2	replay_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4592.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4852.3	r2	write_lag_ms	0.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4852.3	r2	flush_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4852.3	r2	replay_lag_ms	0.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	4852.3	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5106.4	r2	write_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5106.4	r2	flush_lag_ms	1.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5106.4	r2	replay_lag_ms	2.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5106.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5359.4	r2	write_lag_ms	0.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5359.4	r2	flush_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5359.4	r2	replay_lag_ms	0.6	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5359.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5614.8	r2	write_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5614.8	r2	flush_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5614.8	r2	replay_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5614.8	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5868.1	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5868.1	r2	flush_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5868.1	r2	replay_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	5868.1	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6124.4	r2	write_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6124.4	r2	flush_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6124.4	r2	replay_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6124.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6384.9	r2	write_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6384.9	r2	flush_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6384.9	r2	replay_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6384.9	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6640.4	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6640.4	r2	flush_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6640.4	r2	replay_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6640.4	r2	replay_bytes	104	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6898.1	r2	write_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6898.1	r2	flush_lag_ms	1.6	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6898.1	r2	replay_lag_ms	1.9	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	6898.1	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7152.0	r2	write_lag_ms		
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7152.0	r2	flush_lag_ms		
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7152.0	r2	replay_lag_ms		
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7152.0	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7407.8	r2	write_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7407.8	r2	flush_lag_ms	0.9	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7407.8	r2	replay_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7407.8	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7665.2	r2	write_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7665.2	r2	flush_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7665.2	r2	replay_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7665.2	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7916.9	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7916.9	r2	flush_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7916.9	r2	replay_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	7916.9	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8169.5	r2	write_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8169.5	r2	flush_lag_ms	2.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8169.5	r2	replay_lag_ms	2.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8169.5	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8426.4	r2	write_lag_ms	0.5	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8426.4	r2	flush_lag_ms	1.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8426.4	r2	replay_lag_ms	1.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8426.4	r2	replay_bytes	104	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8682.8	r2	write_lag_ms	0.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8682.8	r2	flush_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8682.8	r2	replay_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8682.8	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8940.1	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8940.1	r2	flush_lag_ms	4.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8940.1	r2	replay_lag_ms	4.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	8940.1	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9050.3	r2	event	query-done	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9197.9	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9197.9	r2	flush_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9197.9	r2	replay_lag_ms	1.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9197.9	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9452.8	r2	write_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9452.8	r2	flush_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9452.8	r2	replay_lag_ms	1.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9452.8	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9708.4	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9708.4	r2	flush_lag_ms	0.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9708.4	r2	replay_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9708.4	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9966.9	r2	write_lag_ms	0.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9966.9	r2	flush_lag_ms	8.9	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9966.9	r2	replay_lag_ms	9.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	9966.9	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10222.0	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10222.0	r2	flush_lag_ms	0.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10222.0	r2	replay_lag_ms	0.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10222.0	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10475.2	r2	write_lag_ms	3.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10475.2	r2	flush_lag_ms	4.0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10475.2	r2	replay_lag_ms	4.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10475.2	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10592.1	primary	event	vacuum-again	VACUUM (VERBOSE) f: tuples: 50000 removed, 50000 remain, 0 are dead but not yet removable
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10731.7	r2	write_lag_ms	0.7	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10731.7	r2	flush_lag_ms	1.4	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10731.7	r2	replay_lag_ms	1.6	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10731.7	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10985.1	r2	write_lag_ms	0.9	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10985.1	r2	flush_lag_ms	1.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10985.1	r2	replay_lag_ms	1.9	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	10985.1	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	11239.1	r2	write_lag_ms	0.6	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	11239.1	r2	flush_lag_ms	2.1	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	11239.1	r2	replay_lag_ms	2.3	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	11239.1	r2	replay_bytes	0	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	11493.7	r2	write_lag_ms	0.2	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	11493.7	r2	flush_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	11493.7	r2	replay_lag_ms	0.8	
+postgresql/feedback	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	feedback	11493.7	r2	replay_bytes	0	

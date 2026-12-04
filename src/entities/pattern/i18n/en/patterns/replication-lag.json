@@ -1,0 +1,16 @@
+{
+  "summary": "Changes committed on the primary reach a replica late, so replica reads return old values.",
+  "description": "The time between a commit on the primary and the change becoming visible on an asynchronous replica. PostgreSQL reports it as write_lag, flush_lag and replay_lag in pg_stat_replication, MySQL as Seconds_Behind_Source, and both behave unexpectedly when writes stop or nothing is being applied. Big transactions (on MySQL the replica starts applying only after the commit), long replica queries that clash with VACUUM (PostgreSQL max_standby_streaming_delay, hot_standby_feedback) and a single applier thread (MySQL replica_parallel_workers) make it grow. The scenes replay runs recorded on PostgreSQL 17.12 and MySQL 8.4.13.",
+  "aliases": [
+    "replica lag",
+    "seconds behind source",
+    "Seconds_Behind_Source",
+    "Seconds_Behind_Master",
+    "replay_lag",
+    "pg_stat_replication",
+    "hot_standby_feedback",
+    "max_standby_streaming_delay",
+    "replica_parallel_workers",
+    "ReplicaLag"
+  ]
+}
