@@ -1,0 +1,5 @@
+{
+  "summary": "Reads a change another transaction has not committed yet.",
+  "description": "One transaction reads a value another has changed but not yet committed or rolled back. If the writer rolls back, the reader acted on a value that never existed. The ANSI definitions allow it only at READ UNCOMMITTED. MySQL InnoDB at READ UNCOMMITTED does read uncommitted values; PostgreSQL's READ UNCOMMITTED behaves like READ COMMITTED, so it has no dirty reads.",
+  "aliases": ["P1", "A1", "G1a", "aborted read", "uncommitted read", "READ UNCOMMITTED", "NOLOCK"]
+}

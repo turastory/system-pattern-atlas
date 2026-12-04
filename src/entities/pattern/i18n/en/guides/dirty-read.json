@@ -1,0 +1,55 @@
+{
+  "origin": "It is the first of the three phenomena ANSI SQL-92 uses to define isolation levels. Berenson et al. formalized it as P1 Dirty Read in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 modifies a data item, and T2 reads it before T1 performs a COMMIT or ROLLBACK. If T1 then rolls back, T2 has read a data item that was never committed and so never really existed. The paper showed that the broad interpretation (P1), which forbids reading before the commit at all, is what the standard intended, rather than the strict one (A1) that only counts the rollback case. In the ANSI definitions dirty reads are allowed only at READ UNCOMMITTED.",
+  "whenToUse": [
+    "When some code uses READ UNCOMMITTED or NOLOCK. MySQL InnoDB at READ UNCOMMITTED runs SELECT without locks, and the MySQL manual calls this a dirty read. SQL Server READ UNCOMMITTED has the same effect as NOLOCK on every table in every SELECT.",
+    "When you act on a value you read or store it elsewhere. Showing a product as sold out, checking a balance, or a batch that copies data to another store fits. In the recorded run at MySQL 8.4 READ UNCOMMITTED, T2 read a stock of 0 that T1 was about to roll back.",
+    "When you move isolation settings between MySQL and PostgreSQL. PostgreSQL's READ UNCOMMITTED behaves like READ COMMITTED and has no dirty reads. MySQL InnoDB really does read uncommitted values."
+  ],
+  "whenNotToUse": [
+    "When the problem is a committed value changing between two reads. That is a non-repeatable read. READ COMMITTED prevents dirty reads but not non-repeatable reads.",
+    "When you only use PostgreSQL. No level there allows dirty reads. In the recorded run T2 read the committed 1 even at READ UNCOMMITTED.",
+    "When you run MySQL InnoDB with default settings. The default REPEATABLE READ, and READ COMMITTED, prevent dirty reads. Only check whether a session or global setting was changed to READ-UNCOMMITTED."
+  ],
+  "cases": [
+    {
+      "title": "SQL Server docs: READ UNCOMMITTED and NOLOCK (docs example)",
+      "scenario": "Uncommitted changes are read without locks. READ UNCOMMITTED transactions issue no shared locks and aren't blocked by the exclusive locks on rows other transactions modified. The docs call these dirty reads and say the level has the same effect as setting NOLOCK on all tables in all SELECT statements in a transaction.",
+      "sourceLabel": "Microsoft Learn: SET TRANSACTION ISOLATION LEVEL",
+      "sourceUrl": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql"
+    },
+    {
+      "title": "SQL Server docs: two implementations of READ COMMITTED (docs example)",
+      "scenario": "The same READ COMMITTED runs on locks or on row versions. With READ_COMMITTED_SNAPSHOT OFF (the SQL Server default), shared locks block reading rows other transactions modified until those transactions complete. With it ON, row versioning gives each statement a snapshot as of its start, and ON is the default on Azure SQL Database.",
+      "sourceLabel": "Microsoft Learn: SET TRANSACTION ISOLATION LEVEL",
+      "sourceUrl": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql"
+    },
+    {
+      "title": "Hermitage: dirty read tests per product",
+      "scenario": "Each product was tested on whether a level name prevents dirty reads. Hermitage splits dirty reads into G1a (aborted reads), G1b (intermediate reads) and G1c (circular information flow). MySQL InnoDB and SQL Server prevented none of them at read uncommitted, while read committed and above in both, and the three PostgreSQL levels it tests (read committed, repeatable read, serializable), prevented all three.",
+      "sourceLabel": "GitHub: ept/hermitage",
+      "sourceUrl": "https://github.com/ept/hermitage"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Transaction Isolation Levels",
+      "slug": "isolation-levels",
+      "reason": "In the ANSI definitions READ COMMITTED and above prevent it. PostgreSQL behaves like READ COMMITTED even when set to READ UNCOMMITTED."
+    },
+    {
+      "name": "MVCC",
+      "slug": "mvcc",
+      "reason": "Readers get a committed version without waiting. InnoDB READ COMMITTED and REPEATABLE READ, and plain SELECT in PostgreSQL, avoid dirty reads this way."
+    },
+    {
+      "name": "Snapshot Isolation",
+      "slug": "snapshot-isolation",
+      "reason": "It reads only values committed before the transaction started. Berenson et al. showed its timestamp mechanism prevents dirty reads (P1)."
+    },
+    {
+      "name": "Non-Repeatable Read",
+      "slug": "non-repeatable-read",
+      "reason": "It is a committed value changing between two reads. A dirty read reads an uncommitted value, and READ COMMITTED prevents only dirty reads."
+    }
+  ]
+}

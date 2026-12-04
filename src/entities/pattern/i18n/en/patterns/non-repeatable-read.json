@@ -1,0 +1,12 @@
+{
+  "summary": "Re-reading the same row returns a changed value, or no row, because another transaction committed in between.",
+  "description": "Another transaction modifies or deletes a row one transaction has read and commits, so the re-read differs from the first read. At READ COMMITTED both PostgreSQL and MySQL InnoDB allow it. At REPEATABLE READ plain SELECTs read a snapshot in both, but an InnoDB FOR UPDATE reads the latest value, and PostgreSQL rolls the same case back with a serialization error. Locking the rows read with FOR SHARE makes writers wait until commit.",
+  "aliases": [
+    "fuzzy read",
+    "nonrepeatable read",
+    "P2",
+    "A2",
+    "FOR SHARE",
+    "could not serialize access due to concurrent update"
+  ]
+}

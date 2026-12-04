@@ -1,0 +1,66 @@
+{
+  "origin": "It is the second of the three phenomena ANSI SQL-92 uses to define isolation levels. Berenson et al. formalized it as P2 Non-repeatable or Fuzzy Read in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 reads a data item, T2 modifies or deletes it and commits, and when T1 rereads it, it receives a modified value or finds the item deleted. The paper showed that the strict interpretation (A2), which counts only an actual reread, misses an inconsistent analysis where T1 reads two items separately, so the broad interpretation (P2), which forbids T2's write before T1 ends, is the right one. In the ANSI definitions non-repeatable reads are allowed at READ UNCOMMITTED and READ COMMITTED and prevented from REPEATABLE READ up.",
+  "whenToUse": [
+    "When one transaction reads the same row more than once. Code that reads a value to check it and reads it again to compute, or compares the value on screen with the value read at checkout, fits. In the recorded runs at READ COMMITTED on PostgreSQL 17 and MySQL 8.4 InnoDB, the two reads returned 100 and 120.",
+    "When a plain SELECT is the basis for locking or changing that row later. Even at InnoDB REPEATABLE READ, FOR UPDATE reads the latest value. In the recorded run a plain SELECT returned 100 and FOR UPDATE in the same transaction returned 120.",
+    "When you're about to move PostgreSQL to REPEATABLE READ. Non-repeatable reads go away, but locking or changing a row another transaction changed rolls back with 40001. You need code that runs the transaction again."
+  ],
+  "whenNotToUse": [
+    "When the set of rows matching a condition changes. That is a phantom. A non-repeatable read is a row already read that was modified or deleted.",
+    "When you read a value that isn't committed yet. That is a dirty read. READ COMMITTED prevents dirty reads but not non-repeatable reads.",
+    "When you read two related rows separately rather than the same row twice. That is read skew. Berenson et al. treat a fuzzy read as the degenerate form of read skew where both items are the same."
+  ],
+  "cases": [
+    {
+      "title": "PostgreSQL docs: successive SELECTs at READ COMMITTED (docs example)",
+      "scenario": "Two SELECTs in one transaction see different data. A READ COMMITTED SELECT sees data committed before the query began, so a commit between two SELECTs changes the result. The docs say successive SELECTs at REPEATABLE READ see the same data.",
+      "sourceLabel": "PostgreSQL 17 Docs: Transaction Isolation",
+      "sourceUrl": "https://www.postgresql.org/docs/17/transaction-iso.html"
+    },
+    {
+      "title": "MySQL docs: consistent reads and the freshest state (docs example)",
+      "scenario": "InnoDB REPEATABLE READ keeps reading the first snapshot. Plain SELECTs in a transaction read the snapshot the first read established. In the docs example session A sees the row B committed only after A has committed as well. For the freshest state the docs point to READ COMMITTED or a locking read, and say FOR SHARE blocks until the transaction containing the freshest rows ends.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Consistent Nonlocking Reads",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-consistent-read.html"
+    },
+    {
+      "title": "MySQL docs: check a parent row, then insert a child (docs example)",
+      "scenario": "A row checked with a plain SELECT can disappear before the write. Between a consistent read that finds the parent row and the insert of the child row, another session can delete the parent. The docs say to read the parent with SELECT ... FOR SHARE and then insert the child.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Locking Reads",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-locking-reads.html"
+    },
+    {
+      "title": "SQL Server docs: REPEATABLE READ with shared locks (docs example)",
+      "scenario": "Shared locks on rows read are held until the transaction completes. Other transactions can't modify rows the current transaction read. The docs say this makes concurrency lower than the default READ COMMITTED, so use it only when necessary.",
+      "sourceLabel": "Microsoft Learn: SET TRANSACTION ISOLATION LEVEL",
+      "sourceUrl": "https://learn.microsoft.com/en-us/sql/t-sql/statements/set-transaction-isolation-level-transact-sql"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Transaction Isolation Levels",
+      "slug": "isolation-levels",
+      "reason": "In the ANSI definitions REPEATABLE READ and above prevent it. Plain SELECTs are protected in both databases, but InnoDB locking reads see the latest value."
+    },
+    {
+      "name": "Snapshot Isolation",
+      "slug": "snapshot-isolation",
+      "reason": "Reading one snapshot for the whole transaction gives the same value again without blocking writers. PostgreSQL REPEATABLE READ works this way."
+    },
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "Locking the rows read makes writers wait until commit. Other transactions can't modify rows read with FOR SHARE or FOR UPDATE until the reader commits. In the recorded runs with FOR SHARE on the first read, T2's UPDATE waited for T1's commit at all four levels in both databases."
+    },
+    {
+      "name": "Phantom Read",
+      "slug": "phantom-read",
+      "reason": "It is the set of rows matching a condition changing. A row already read being modified or deleted is a non-repeatable read."
+    },
+    {
+      "name": "Dirty Read",
+      "slug": "dirty-read",
+      "reason": "It reads a value that is not committed yet. A non-repeatable read is a committed value changing between two reads."
+    }
+  ]
+}
