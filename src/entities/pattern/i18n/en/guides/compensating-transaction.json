@@ -1,0 +1,61 @@
+{
+  "whenToUse": [
+    "When earlier steps must be undone if a later one fails. The Azure docs name business operations that span multiple steps, services or data stores and can't rely on atomic transactions. The earlier steps have committed, so they are offset by operations with the opposite effect instead of a rollback.",
+    "When undoing takes business rules. Cancelling a reservation or issuing a partial refund isn't done by writing data back. Stripe says a payment can be cancelled at no cost before it completes, while a refund after it succeeds might incur a fee and the original processing fees aren't returned.",
+    "When a customer cancels work that already finished. Besides a later step failing, the Azure docs name a client explicitly requesting to cancel a completed operation as the second trigger for compensation. In both cases the stored compensation records are read and a compensation command goes to each service."
+  ],
+  "whenNotToUse": [
+    "When a retry can get past a transient fault. The Azure docs say that when operations can be safely retried and most failures are transient, retry logic alone is often sufficient and compensation adds unnecessary complexity. Their reference implementation also retries first and compensates only when retries are exhausted or the failure isn't transient.",
+    "When intermediate states must never disagree, even briefly. Compensation runs after the steps commit, so the inconsistency in between is visible. The Azure docs say to use strong consistency or atomic transactions when the system can't tolerate temporary inconsistency or compensation can't reliably restore a valid state.",
+    "When a step's effect can't be undone. External side effects and legally binding actions can't be safely undone. The Azure docs say to place such steps only after all critical validations succeed. In this simulation, mailing the confirmation first leaves the compensation only one more email to send, a cancellation notice.",
+    "When another path beats cancelling. In the Azure docs' travel example, when a hotel booking fails, offering another hotel is preferable to cancelling the flights, and the customer decides whether to cancel. They say to include a human when decisions are high impact or hard to automate."
+  ],
+  "cases": [
+    {
+      "title": "Temporal: compensations registered before the step",
+      "scenario": "Registers each compensation before its step runs and, on failure, runs them in reverse order of registration. This makes it run even when a credit card is charged but the step fails before returning success. So every compensation must be idempotent and do nothing when its step never ran. The docs say to give compensations generous retry policies and no Workflow-level timeouts.",
+      "sourceLabel": "Temporal docs: Saga Pattern",
+      "sourceUrl": "https://docs.temporal.io/design-patterns/saga-pattern"
+    },
+    {
+      "title": "Camunda 8: BPMN compensation events",
+      "scenario": "Invokes the compensation handlers of completed activities only. Those of active or terminated activities are never invoked. A compensation throw event invokes the handlers all at once without any specific order, so when order matters, compensation is triggered for each activity separately.",
+      "sourceLabel": "Camunda 8 Docs: Compensation events",
+      "sourceUrl": "https://docs.camunda.io/docs/components/modeler/bpmn/compensation-events/"
+    },
+    {
+      "title": "Stripe: cancelling and refunding a payment",
+      "scenario": "Cancels a payment at no cost before it completes, and offsets a successful one with a refund. A refund might incur a fee, and the original processing fees aren't returned. A refund can also fail, for example when the customer's bank account is closed; Stripe then sends a refund.failed event and says to arrange another way to refund the customer.",
+      "sourceLabel": "Stripe Docs: Refund and cancel payments",
+      "sourceUrl": "https://docs.stripe.com/refunds"
+    },
+    {
+      "title": "Azure reference implementation: an orchestrator and its compensation records",
+      "scenario": "Records each step's compensation as the step succeeds. An orchestrator in Azure Container Apps sends steps through Azure Service Bus and records the execution state and the compensating action in Azure Cosmos DB. A compensation that fails transiently is completed by Service Bus retries. When retries still fail, the message moves to a dead-letter queue and an alert goes out with the failure reason and correlation IDs.",
+      "sourceLabel": "Azure Architecture Center: Compensating Transaction pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Saga",
+      "slug": "saga",
+      "reason": "When several steps need compensating and the flow needs coordinating. A saga gives every step a compensating transaction and compensates the committed steps before the failed one, newest first. It also handles the pivot step that can't be undone and the retries after it."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "When the failure is transient and the work can still go forward. Use it before compensating. A compensation can't be abandoned either and is retried until it succeeds, so it must be idempotent."
+    },
+    {
+      "name": "Idempotency Key",
+      "slug": "idempotency-key",
+      "reason": "Use it with compensation. When every attempt of one compensation carries the same key, a cancellation resent after a lost reply refunds only once."
+    },
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "When intermediate states must stay invisible and every participant supports a prepare phase. It gets everyone's agreement before committing, so there is nothing to compensate. Locks stay held while the coordinator is down."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "summary": "Undoes the effect of an already committed step by running a semantically opposite operation, since a rollback is no longer possible.",
+  "description": "When a step fails in work that spans several services or data stores, the steps that already committed can't be rolled back. A compensating transaction offsets their effect with a new operation that does the opposite, such as cancelling a booking or issuing a refund. It doesn't necessarily bring back the original state. It can fail too, so it keeps a progress log and an idempotency key and is retried until it succeeds.",
+  "aliases": [
+    "compensation",
+    "compensating action",
+    "undo",
+    "semantic undo",
+    "apology",
+    "compensation handler"
+  ]
+}

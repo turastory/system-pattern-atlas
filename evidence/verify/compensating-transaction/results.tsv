@@ -1,0 +1,22 @@
+scenario	item	value
+env	image	postgres:17.12
+env	version	17.12 (Debian 17.12-1.pgdg13+1)
+cancel-once	book	BOOKED
+cancel-once	cancel	CANCELLED
+cancel-once	cancel-again	CANCELLED
+cancel-once	row	CANCELLED:100
+cancel-once	refunds	90
+cancel-first	cancel	CANCELLED
+cancel-first	late-book	CANCELLED
+cancel-first	row	CANCELLED:null
+cancel-first	refunds	
+race-book-first	second	CANCELLED
+race-book-first	first	BOOKED
+race-book-first	second-waited-ms	1550
+race-book-first	row	CANCELLED:100
+race-book-first	refunds	90
+race-cancel-first	second	CANCELLED
+race-cancel-first	first	CANCELLED
+race-cancel-first	second-waited-ms	1555
+race-cancel-first	row	CANCELLED:null
+race-cancel-first	refunds	
