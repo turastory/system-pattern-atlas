@@ -33,6 +33,7 @@
   "alternatives": [
     {
       "name": "Two-Phase Locking",
+      "slug": "two-phase-locking",
       "reason": "Enforces order with locks instead of old versions. Reads take locks too, so readers and writers wait for each other. InnoDB combines both: MVCC for plain SELECT, locks for UPDATE and locking reads."
     },
     {

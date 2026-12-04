@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "2단계 잠금",
+      slug: "two-phase-locking",
       reason:
         "잠금으로 직렬화를 얻는 방식입니다. InnoDB SERIALIZABLE도 일반 SELECT를 잠금 읽기로 바꿔 잠금에 기댑니다. 충돌은 40001 대신 잠금 대기로 나타나고, 교착 상태가 생기면 InnoDB가 한 트랜잭션을 되돌립니다.",
     },

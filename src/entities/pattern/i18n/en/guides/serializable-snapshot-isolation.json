@@ -43,6 +43,7 @@
     },
     {
       "name": "Two-Phase Locking",
+      "slug": "two-phase-locking",
       "reason": "Serializability through locks. InnoDB SERIALIZABLE also relies on locks by turning plain SELECT into a locking read. Conflicts show up as lock waits instead of 40001, and when a deadlock forms InnoDB rolls back one transaction."
     },
     {

@@ -43,6 +43,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "2단계 잠금",
+      slug: "two-phase-locking",
       reason:
         "이전 버전 대신 잠금으로 순서를 강제합니다. 읽기도 잠금을 잡아 쓰기와 서로 기다립니다. InnoDB는 일반 SELECT에 MVCC를, UPDATE와 잠금 읽기에 잠금을 함께 씁니다.",
     },

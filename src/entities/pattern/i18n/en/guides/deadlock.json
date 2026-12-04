@@ -55,6 +55,7 @@
     },
     {
       "name": "Two-Phase Locking",
+      "slug": "two-phase-locking",
       "reason": "The rule that splits a transaction into a phase that acquires locks and a phase that releases them. It doesn't prevent deadlocks: transactions that lock in different orders still deadlock under it."
     }
   ]

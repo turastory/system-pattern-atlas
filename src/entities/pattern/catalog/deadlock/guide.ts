@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "2단계 잠금",
+      slug: "two-phase-locking",
       reason:
         "잠금을 얻는 단계와 푸는 단계를 나누는 규칙입니다. 이 규칙은 교착을 막지 못해, 서로 다른 순서로 잠그는 트랜잭션끼리 교착이 생깁니다.",
     },
