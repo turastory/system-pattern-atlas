@@ -1,0 +1,55 @@
+{
+  "origin": "Chapter 6 of Bernstein, Hadzilacos and Goodman's 1987 book \"Concurrency Control and Recovery in Database Systems\" states two rules every recovery manager must observe. The Undo Rule says the last committed value of an item must be saved in stable storage before an uncommitted value overwrites it, and the book notes this is often called the write ahead log protocol. The Redo Rule says that before a transaction commits, every value it wrote must be in stable storage, in the database or the log. The PostgreSQL docs describe WAL as flushing the records that describe changes to permanent storage before the data files are changed.",
+  "whenToUse": [
+    "When you set commit latency against durability. PostgreSQL synchronous_commit and MySQL innodb_flush_log_at_trx_commit decide whether a commit waits for the log flush. The defaults (on, 1) flush the log before the commit is acknowledged. In this run on PostgreSQL 17.12, every row committed with the default survived killing the server processes with kill -9 and a restart. Power loss was not tested.",
+    "When you tune recovery time against WAL volume. Recovery reapplies the WAL from the latest checkpoint's redo position. Lowering checkpoint_timeout and max_wal_size shortens recovery but flushes dirty pages more often. With full_page_writes on (the default), every first change to a page after a checkpoint writes the whole page to the WAL, so the WAL grows too.",
+    "When you work with replication or change data capture. PostgreSQL streaming replication ships WAL to standbys, which apply it, and logical decoding reads row changes from the WAL. wal_level decides how much is logged. The default, replica, is enough for WAL archiving and replication; logical decoding needs logical."
+  ],
+  "whenNotToUse": [
+    "When you want faster commits by turning fsync off. The PostgreSQL docs warn that fsync = off can cause unrecoverable data corruption in a power failure or system crash. If losing the latest commits is acceptable, use synchronous_commit = off, which doesn't break consistency.",
+    "When commits that must not be lost use synchronous_commit = off. Even acknowledged commits can disappear in a crash. In this run on PostgreSQL 17.12 with wal_writer_delay at 10s, after the server processes were killed with kill -9, all three commits made with off were gone after the restart. It can be set per transaction, so turn it off with SET LOCAL only for writes like logs.",
+    "When you treat the WAL alone as a backup. WAL segments before the last checkpoint are recycled. Point-in-time recovery needs a base backup plus archived WAL."
+  ],
+  "cases": [
+    {
+      "title": "PostgreSQL: fsync error handling (fsyncgate, 2018)",
+      "scenario": "PostgreSQL changed to PANIC on fsync failure instead of retrying. On Linux, fsync errors could be reported only once or lost, and failed buffers could be marked clean so a retried fsync wrongly succeeded. PostgreSQL had assumed that a successful fsync meant all of a file's data was on disk. The PostgreSQL 12 change was backpatched to 11, 10, 9.6, 9.5 and 9.4.",
+      "sourceLabel": "PostgreSQL Wiki: Fsync Errors",
+      "sourceUrl": "https://wiki.postgresql.org/wiki/Fsync_Errors"
+    },
+    {
+      "title": "Amazon Aurora: redo processing moved to storage (2017)",
+      "scenario": "The database sends only redo log to storage. Aurora pushes redo processing to a multi-tenant scale-out storage service built for it. The paper says this reduces network traffic and enables fast crash recovery and failover to replicas without data loss.",
+      "sourceLabel": "Verbitski et al.: Amazon Aurora (SIGMOD 2017)",
+      "sourceUrl": "https://www.amazon.science/publications/amazon-aurora-design-considerations-for-high-throughput-cloud-native-relational-databases"
+    },
+    {
+      "title": "SQLite: WAL mode (docs example)",
+      "scenario": "Changes are appended to a separate WAL file and the original database file stays unchanged. A commit is a commit record appended to the WAL, and readers don't block writers nor a writer readers. When the WAL reaches 1000 pages, a checkpoint moves the changes back into the database file. PRAGMA journal_mode=WAL turns it on.",
+      "sourceLabel": "SQLite: Write-Ahead Logging",
+      "sourceUrl": "https://www.sqlite.org/wal.html"
+    },
+    {
+      "title": "MySQL InnoDB: innodb_flush_log_at_trx_commit (docs example)",
+      "scenario": "When the redo log is flushed trades durability for speed. The default, 1, writes and flushes the log at every commit and is required for full ACID compliance. With 0 and 2 the log is flushed about once per second, and transactions whose log was not flushed can be lost in a crash.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: InnoDB Startup Options and System Variables",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-parameters.html#sysvar_innodb_flush_log_at_trx_commit"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Change Data Capture",
+      "slug": "change-data-capture",
+      "reason": "Reads the WAL to send row changes to other systems. It uses a commit log such as the PostgreSQL WAL or the MySQL binlog."
+    },
+    {
+      "name": "Read Replica",
+      "reason": "Builds replicas from the WAL. PostgreSQL streaming replication ships the WAL to standbys, which apply it; MySQL replication uses the binlog, not the redo log."
+    },
+    {
+      "name": "MVCC",
+      "slug": "mvcc",
+      "reason": "The WAL handles recovery after a crash, MVCC handles reads while transactions run. In PostgreSQL the new row version an update creates is logged in the WAL too."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "summary": "Flushes a record of each change to a durable log before modifying data files, so the database can recover by replaying it.",
+  "description": "Changes to data files are written only after the log records describing them have been flushed to permanent storage. A commit only has to flush the sequentially written log; the changed data pages are written later by a checkpoint. After a crash the database reapplies the log from the latest checkpoint (REDO) to bring back committed changes. PostgreSQL calls this log the WAL and MySQL InnoDB the redo log. A commit that doesn't wait for the flush, as with PostgreSQL synchronous_commit = off, can lose the latest acknowledged commits.",
+  "aliases": [
+    "WAL",
+    "redo log",
+    "write-ahead logging",
+    "REDO",
+    "crash recovery",
+    "checkpoint",
+    "LSN",
+    "pg_waldump",
+    "full_page_writes",
+    "synchronous_commit",
+    "asynchronous commit",
+    "innodb_flush_log_at_trx_commit"
+  ]
+}
