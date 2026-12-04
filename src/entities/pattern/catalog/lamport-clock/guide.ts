@@ -58,6 +58,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "하이브리드 논리 시계",
+      slug: "hybrid-logical-clock",
       reason:
         "타임스탬프가 실제 시각에 가까워야 할 때 씁니다. 물리 시각을 쓰다가, 물리 시각이 같거나 뒤처지면 램포트 시계처럼 카운터를 올립니다.",
     },

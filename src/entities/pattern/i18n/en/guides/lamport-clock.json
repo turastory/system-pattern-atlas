@@ -44,6 +44,7 @@
     },
     {
       "name": "Hybrid Logical Clock",
+      "slug": "hybrid-logical-clock",
       "reason": "Use it when timestamps should stay close to real time. It uses physical time, and when physical time is equal or behind, increments a counter like a Lamport clock."
     },
     {
