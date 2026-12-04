@@ -66,6 +66,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "벡터 시계",
+      slug: "vector-clock",
       reason:
         "쓰기 사이 인과 관계를 추적하는 방법입니다. 노드마다 카운터를 둬 두 사건이 인과 순서인지 동시인지 가립니다.",
     },

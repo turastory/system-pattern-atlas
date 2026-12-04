@@ -54,6 +54,7 @@
     },
     {
       "name": "Vector Clock",
+      "slug": "vector-clock",
       "reason": "A way to track causality between writes. With one counter per node, comparing two timestamps shows whether two events are causally ordered or concurrent."
     },
     {
