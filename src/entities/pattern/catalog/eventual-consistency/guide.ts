@@ -70,6 +70,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "CRDT",
+      slug: "crdt",
       reason:
         "여러 곳에서 동시에 쓰는 값을 잃지 않고 합쳐야 할 때 씁니다. 증가 연산을 모으는 G-counter처럼 적용 순서와 관계없이 같은 값으로 수렴하므로, 마지막 쓰기 승리로 쓰기를 버리지 않습니다.",
     },

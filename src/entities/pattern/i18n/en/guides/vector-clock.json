@@ -44,6 +44,7 @@
     },
     {
       "name": "CRDT",
+      "slug": "crdt",
       "reason": "Use it when siblings must merge automatically instead of by the application. It uses data types that give the same result in any merge order, and some CRDTs use vector clocks inside."
     },
     {

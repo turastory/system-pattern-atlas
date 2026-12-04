@@ -59,6 +59,7 @@
     },
     {
       "name": "CRDT",
+      "slug": "crdt",
       "reason": "Use it when concurrent writes must be merged rather than dropped. Instead of last writer wins, it uses data structures that converge to the same value regardless of the order operations are applied."
     }
   ]

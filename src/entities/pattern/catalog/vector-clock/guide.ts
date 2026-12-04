@@ -55,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "CRDT",
+      slug: "crdt",
       reason:
         "형제를 애플리케이션이 합치지 않고 자동으로 합쳐야 할 때 씁니다. 어느 순서로 합쳐도 같은 결과가 나오는 자료 구조를 쓰고, 일부 CRDT는 안에서 벡터 시계를 씁니다.",
     },

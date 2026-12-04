@@ -56,6 +56,7 @@
     },
     {
       "name": "CRDT",
+      "slug": "crdt",
       "reason": "Use it when values written in several places at once must merge without loss. Like a G-counter that collects increments, it converges to the same value in any order, so no write is dropped by last write wins."
     },
     {

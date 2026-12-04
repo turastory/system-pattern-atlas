@@ -72,6 +72,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "CRDT",
+      slug: "crdt",
       reason:
         "동시 쓰기를 버리지 않고 합쳐야 할 때 씁니다. 마지막 쓰기 승리 대신 적용 순서와 관계없이 같은 값으로 수렴하는 자료 구조를 씁니다.",
     },
