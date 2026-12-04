@@ -44,6 +44,7 @@
     },
     {
       "name": "Read Replica",
+      "slug": "read-replica",
       "reason": "Builds replicas from the WAL. PostgreSQL streaming replication ships the WAL to standbys, which apply it; MySQL replication uses the binlog, not the redo log."
     },
     {

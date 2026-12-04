@@ -57,6 +57,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "읽기 복제본",
+      slug: "read-replica",
       reason:
         "WAL로 복제본을 만듭니다. PostgreSQL 스트리밍 복제는 WAL을 복제본에 보내 적용하고, MySQL 복제는 redo 로그가 아닌 binlog를 씁니다.",
     },

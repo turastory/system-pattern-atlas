@@ -37,6 +37,7 @@ export const STORY: Record<
       {
         term: "복제 지연",
         gloss: "프라이머리에 커밋된 변경이 복제본에서 보이기까지 걸리는 시간입니다.",
+        slug: "replication-lag",
       },
       {
         term: "시간 창",
@@ -136,6 +137,7 @@ export const STORY: Record<
         term: "Replication lag",
         gloss:
           "The time between a commit on the primary and the change becoming visible on a replica.",
+        slug: "replication-lag",
       },
       {
         term: "Time window",
