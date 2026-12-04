@@ -1,0 +1,60 @@
+{
+  "origin": "The SQL Server docs call an index that sorts and stores the data rows by key value a clustered index; a table with one is a clustered table, and the unordered structure of a table without one is a heap. Rows can be stored in only one order, so a table has only one clustered index. MySQL InnoDB uses the primary key as its clustered index, and every PostgreSQL index is a secondary index stored separately from the heap.",
+  "whenToUse": [
+    "When rows are often read by primary key range or in primary key order. An InnoDB clustered index keeps the row data in its leaf pages, so the index search leads directly to the page that holds the row. In the recorded run (MySQL 8.4.13), rows inserted with ids 5, 3, 1, 4, 2 and read with a Table scan and no ORDER BY came back as 1, 2, 3, 4, 5 from InnoDB, and in insert order from PostgreSQL 17.12.",
+    "When rows read together can share the leading primary key column. With the unit read at once, such as a shop or a customer, as the first primary key column, those rows sit in neighbouring leaves of the clustered index. Shopify sped up the common queries on its orders table this way (see the cases).",
+    "When choosing the primary key of a MySQL InnoDB table. An InnoDB table always has one clustered index. Without a primary key it uses the first UNIQUE index whose key columns are all NOT NULL, and without that a hidden GEN_CLUST_INDEX on a 6-byte row ID. In the run's information_schema.INNODB_INDEXES the first two were TYPE 3 (clustered) and GEN_CLUST_INDEX was TYPE 1."
+  ],
+  "whenNotToUse": [
+    "When the primary key is long or random. Every InnoDB secondary index record carries the primary key, so a long key makes every secondary index larger. Records inserted in random order leave pages from 1/2 to 15/16 full. In the recorded run with 200,000 rows, the customer index had 286 leaf pages with a BIGINT key and 741 with a CHAR(36) UUID key, and PRIMARY had 1,853 leaf pages for ascending inserts and 2,255 for scrambled ones.",
+    "When most queries find rows through a secondary index and read other columns. InnoDB searches the clustered index again, row by row, with the primary key found in the secondary index. In the recorded run, reading one customer's 100 rows took 8 buffer pool page requests for SELECT id (Using index) and 408 for SELECT amount. These are differences of the server-wide Innodb_buffer_pool_read_requests counter read before and after each query, so read them as orders of magnitude rather than exact counts. Putting the columns read often into the secondary index skips that step.",
+    "When a PostgreSQL table should stay in index order. A PostgreSQL table is a heap and CLUSTER sorts it only once. In the recorded run (PostgreSQL 17.12), the correlation of customer_id was 1.0 after CLUSTER and 0.674 after inserting 20,000 rows and updating 20,000. Running CLUSTER again holds an ACCESS EXCLUSIVE lock that blocks both reads and writes."
+  ],
+  "cases": [
+    {
+      "title": "Shopify: (shop_id, id) as the orders primary key (2020)",
+      "scenario": "Gathered one shop's orders on neighbouring pages of the clustered index. Each database instance holds rows from many shops while most queries read a single shop's rows, and some of the most important queries read an average of 0.9 pages per result row. With (shop_id, id) as the primary key, the most common queries that consumed most database capacity had a 5 to 6 times improvement in elapsed time, and on the most queried table median buffer pool reads per query fell from 1.8 to 1.2. Inserts became about 10 times slower. The post calls this the right tradeoff in most cases, since most data is queried and updated far more often than inserted.",
+      "sourceLabel": "Shopify Engineering: How to Introduce Composite Primary Keys in Rails",
+      "sourceUrl": "https://shopify.engineering/how-to-introduce-composite-primary-keys-in-rails"
+    },
+    {
+      "title": "PlanetScale: UUID primary keys in MySQL (2024)",
+      "scenario": "Explained how a random UUID primary key leaves InnoDB pages emptier and secondary indexes larger. With a random primary key, the space used in each page can be as low as 50%, and secondary indexes store the primary key as their pointer to the row. The post recommends storing UUIDs in BINARY(16) instead of CHAR(36), or using time-ordered values such as UUIDv7.",
+      "sourceLabel": "PlanetScale Blog: The Problem with Using a UUID Primary Key in MySQL",
+      "sourceUrl": "https://planetscale.com/blog/the-problem-with-using-a-uuid-primary-key-in-mysql"
+    },
+    {
+      "title": "SQL Server docs: clustered and nonclustered indexes (docs example)",
+      "scenario": "How a nonclustered index points at a row depends on the table. On a heap its row locator is a pointer to the row; on a clustered table it is the clustered index key. A PRIMARY KEY constraint creates a clustered index unless one already exists.",
+      "sourceLabel": "Microsoft Learn: Clustered and Nonclustered Indexes",
+      "sourceUrl": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/clustered-and-nonclustered-indexes-described"
+    },
+    {
+      "title": "PostgreSQL docs: CLUSTER (docs example)",
+      "scenario": "Gathers rows that are read together in index order, once. For a range of index values, or one value with many matching rows, the other rows are probably on the same page as the first, which saves disk accesses. Later changes are not clustered, so the docs suggest reclustering periodically, and a fillfactor below 100% helps keep the order.",
+      "sourceLabel": "PostgreSQL 17 Docs: CLUSTER",
+      "sourceUrl": "https://www.postgresql.org/docs/17/sql-cluster.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "B-Tree Index",
+      "slug": "b-tree-index",
+      "reason": "A clustered index is a B-tree too. It differs only in keeping the row data in its leaves instead of row locations."
+    },
+    {
+      "name": "Covering Index",
+      "slug": "covering-index",
+      "reason": "Puts every column a query reads into the secondary index, so there is no second lookup by primary key. InnoDB secondary indexes already hold the primary key, so a query that reads only it needs nothing added."
+    },
+    {
+      "name": "Time-Ordered ID",
+      "slug": "time-ordered-id",
+      "reason": "Makes keys with an increasing leading part without nodes asking each other. Used instead of random UUIDs, new rows go to the end of the clustered index."
+    },
+    {
+      "name": "Composite Index Column Order",
+      "reason": "With a multi-column primary key, the leading column becomes the unit rows are grouped by. Put the columns searched by equality first."
+    }
+  ]
+}

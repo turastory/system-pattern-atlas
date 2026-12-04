@@ -1,0 +1,12 @@
+{
+  "summary": "Stores the table's rows themselves in the leaf pages of the primary key index, ordered by that key.",
+  "description": "An index whose leaf pages hold the row data in key order. Rows can be stored in only one order, so a table has only one. MySQL InnoDB uses the primary key as the clustered index, and a secondary index record holds the primary key, which is used to look the row up again. So a long primary key makes every secondary index larger, and random keys split leaf pages and leave them less full. A PostgreSQL table is a heap and every index is a secondary index; the CLUSTER command sorts the table in an index's order only once.",
+  "aliases": [
+    "primary key index",
+    "index-organized table",
+    "clustered table",
+    "GEN_CLUST_INDEX",
+    "CLUSTER",
+    "secondary index"
+  ]
+}

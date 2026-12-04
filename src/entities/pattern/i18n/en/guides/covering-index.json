@@ -1,0 +1,64 @@
+{
+  "origin": "The SQL Server docs say an index that contains all the columns a query references is covering the query. The PostgreSQL 11 release notes added the INCLUDE clause of CREATE INDEX to build covering indexes. MySQL marks a table read this way with Using index in EXPLAIN's Extra column.",
+  "whenToUse": [
+    "When a frequent query reads only a few columns. With the columns it reads stored next to the ones it searches, the table isn't read row by row. In the recorded run (MySQL 8.4.13), reading one customer's 100 rows took 408 buffer pool page requests with a (customer_id) index and 11 with (customer_id, amount). The counts are differences of a server-wide counter read before and after the query, so read them as orders of magnitude.",
+    "When the rows found are scattered over the table. Use The Index, Luke! explains that the gain of an index-only scan depends on the number of rows accessed and the index clustering factor; with the rows in few table blocks the advantage is lower. In the recorded run (PostgreSQL 17.12), a Bitmap Heap Scan for 100 scattered rows read 100 heap blocks, and an Index Only Scan on the vacuumed INCLUDE index read 4 buffers.",
+    "When most rows of a PostgreSQL table rarely change. An Index Only Scan skips the heap only for pages the visibility map marks all-visible. The docs explain that it wins only when a significant fraction of the heap pages have that bit set."
+  ],
+  "whenNotToUse": [
+    "When a write-heavy PostgreSQL table often has VACUUM falling behind. Only VACUUM sets the bits, and any data-modifying operation on a page clears its bit. In the recorded run the planner chose a Bitmap Heap Scan over the Index Only Scan before VACUUM, and an Index Only Scan forced by turning off enable_bitmapscan and enable_seqscan had Heap Fetches of 100. After VACUUM the planner chose the Index Only Scan, with Heap Fetches of 0, and 16 after updating 200 rows.",
+    "When the columns read are wide. The PostgreSQL docs advise being conservative about adding non-key columns, especially wide ones. An index tuple over the maximum size makes inserts fail, and the duplicated table data bloats the index. INCLUDE indexes can never use B-tree deduplication either. In the recorded run, with 200,000 rows and each key repeated 100 times, the (customer_id) index took 169 pages and (customer_id) INCLUDE (amount) took 554. The gap depends on deduplication as well as on the width of amount, and the run didn't measure the two apart.",
+    "When the query's columns change often. Adding a single column to the WHERE clause, not the SELECT list, can break the index-only scan and bring the table access back. Use The Index, Luke! warns against designing an index for an index-only scan on suspicion only, since it uses more memory and slows updates."
+  ],
+  "cases": [
+    {
+      "title": "Use The Index, Luke!: a sales total query (book example)",
+      "scenario": "Answers a SUM query from the index without table access. The index sales (subsidiary_id, eur_value) covers SELECT SUM(eur_value) FROM sales WHERE subsidiary_id = ?, and the Oracle plan has no table access step. The optimizer expected to aggregate more than 40,000 rows, which avoids that many table reads when each row is in a different block. Adding a sale_date filter brought the table access back, and the query got slower although it selected fewer rows.",
+      "sourceLabel": "Use The Index, Luke!: Index-Only Scan",
+      "sourceUrl": "https://use-the-index-luke.com/sql/clustering/index-only-scan-covering-index"
+    },
+    {
+      "title": "PostgreSQL docs: a covering index with INCLUDE (docs example)",
+      "scenario": "Adds a column that isn't searched on as payload to get index-only scans. For frequent queries like SELECT y FROM tab WHERE x = 'key', CREATE INDEX tab_x_y ON tab(x) INCLUDE (y) answers them without visiting the heap. Because y isn't part of the search key, it need not be a data type the index can handle.",
+      "sourceLabel": "PostgreSQL 17 Docs: Index-Only Scans and Covering Indexes",
+      "sourceUrl": "https://www.postgresql.org/docs/17/indexes-index-only-scans.html"
+    },
+    {
+      "title": "SQL Server docs: included columns (docs example)",
+      "scenario": "Keeps the key small and stores the other columns in the leaves only. The docs recommend making only the columns used for searching key columns and the other covering columns nonkey columns. Nonkey columns don't count toward the limits of 32 key columns and a 1,700-byte key. For very wide indexes, verify that the cost of updating them doesn't outweigh reading the table directly.",
+      "sourceLabel": "Microsoft Learn: Create Indexes with Included Columns",
+      "sourceUrl": "https://learn.microsoft.com/en-us/sql/relational-databases/indexes/create-indexes-with-included-columns"
+    },
+    {
+      "title": "MySQL docs: InnoDB secondary indexes and MVCC (docs example)",
+      "scenario": "Recently changed secondary index records aren't answered by covering. InnoDB doesn't update secondary index records in place: it delete-marks the old record and inserts a new one. When a record is delete-marked or its page was updated by a newer transaction, InnoDB looks the row up in the clustered index instead of returning values from the index.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Multi-Versioning and Secondary Indexes",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-multi-versioning.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "B-Tree Index",
+      "slug": "b-tree-index",
+      "reason": "PostgreSQL B-trees always support index-only scans. Indexes whose entries hold only part of the original value, such as GIN, don't."
+    },
+    {
+      "name": "Clustered Index",
+      "slug": "clustered-index",
+      "reason": "The second lookup by primary key to read an InnoDB row is the cost a covering index skips. The primary key is already in every secondary index."
+    },
+    {
+      "name": "MVCC",
+      "slug": "mvcc",
+      "reason": "PostgreSQL marks a page all-visible only after VACUUM finds every row on it visible to all transactions. Until then an Index Only Scan checks row visibility in the heap too."
+    },
+    {
+      "name": "Composite Index Column Order",
+      "reason": "With the searched columns first and the columns only read after them, a composite index becomes a covering index. MySQL has no INCLUDE, so this is how it is done there."
+    },
+    {
+      "name": "Query Execution Plan",
+      "reason": "EXPLAIN shows Using index (MySQL) or an Index Only Scan with its Heap Fetches (PostgreSQL), which confirms whether the index covers the query."
+    }
+  ]
+}

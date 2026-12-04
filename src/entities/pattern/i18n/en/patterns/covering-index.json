@@ -1,0 +1,13 @@
+{
+  "summary": "Contains every column a query needs, so the query is answered from the index alone without reading the table.",
+  "description": "An index that holds every column a query reads, so the query is answered from the index without reading the table. PostgreSQL adds non-key columns to the leaves with INCLUDE and runs such queries as an Index Only Scan; MySQL marks them Using index in EXPLAIN. The per-row table read goes away, but the index grows and writes cost more. PostgreSQL skips the heap only for pages the visibility map marks all-visible, so VACUUM has to keep up with writes, and InnoDB also looks recently changed secondary index records up in the clustered index.",
+  "aliases": [
+    "index-only scan",
+    "Index Only Scan",
+    "Using index",
+    "INCLUDE",
+    "included columns",
+    "visibility map",
+    "Heap Fetches"
+  ]
+}
