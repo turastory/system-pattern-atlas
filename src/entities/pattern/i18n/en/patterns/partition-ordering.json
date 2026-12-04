@@ -1,0 +1,16 @@
+{
+  "summary": "Routes messages with the same key to the same partition, guaranteeing order within that partition but not across partitions.",
+  "description": "A log-based broker such as Kafka guarantees that a partition is read in the order it was written, and promises nothing between partitions. Events that must stay in order get the same message key, so they land in the same partition and keep their order. Events with different keys interleave, and changing the partition count moves keys to other partitions.",
+  "aliases": [
+    "message key",
+    "ordering key",
+    "partition key",
+    "key ordering",
+    "murmur2",
+    "sticky partitioner",
+    "enable.idempotence",
+    "max.in.flight.requests.per.connection",
+    "message group id",
+    "hot partition"
+  ]
+}

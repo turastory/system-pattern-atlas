@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "When one entity's events must be applied in order. Give the entity id (an order, an account, a row) as the message key and that entity's events gather in one partition. Kafka guarantees that any consumer of a partition reads its events in exactly the order they were written. On Kafka 4.1.1, events 1, 2 and 3 of keys A, D, F and N sent interleaved were read 1, 2, 3 for every key.",
+    "When you want order and parallel processing together. Within a consumer group each partition is read by exactly one consumer at a time. Keeping the whole topic in order takes one partition, which caps throughput at one consumer. Keeping order per key lets a different consumer read each partition at the same time.",
+    "When consumers keep per-key state in one place. The Kafka design docs say that partitioning by key sends all data for a given user to the same partition, which lets consumers make locality assumptions about their consumption."
+  ],
+  "whenNotToUse": [
+    "When events with different keys must stay in order. Kafka gives no order between partitions. On Kafka 4.1.1, keys A, D, F and N sent in turn and read by one consumer came back as all of D and N, then A and F. Order across keys needs the same key on those events, or a single partition.",
+    "When the partition count has to change. Adding partitions doesn't move existing data, and a hash(key) % number_of_partitions assignment is shuffled. On Kafka 4.1.1, growing from 3 to 4 partitions moved 19 of the 26 keys A to Z to another partition. A moved key's new events can be processed before the events still waiting in its old partition.",
+    "When one key gets most of the events. Only that key's partition falls behind, and more consumers don't speed it up. On Kafka 4.1.1, sending 60 of 100 records with key A to a topic with 3 partitions gave A's partition 74 records and the others 12 and 14. Amazon Kinesis Data Streams caps writes to one shard at 1,000 records or 1 MB per second.",
+    "When producers in different languages hash keys differently. The same key lands in different partitions and its order breaks. The Java producer uses murmur2, librdkafka's default consistent_random uses CRC32, and the default hash partitioner of Sarama, a Go client, uses FNV-1a. librdkafka matches the Java producer with partitioner=murmur2_random."
+  ],
+  "cases": [
+    {
+      "title": "Debezium: the primary key as the message key",
+      "scenario": "Uses the row's primary key as the change event's key, so one row's changes gather in one partition. The MySQL connector's event key reflects the structure of the table's primary key, or its unique key when there is none. The message.key.columns setting overrides the key columns.",
+      "sourceLabel": "Debezium Docs: Debezium connector for MySQL",
+      "sourceUrl": "https://debezium.io/documentation/reference/stable/connectors/mysql.html"
+    },
+    {
+      "title": "Amazon Kinesis Data Streams: partition keys and shards",
+      "scenario": "Maps a record to a shard with the MD5 hash of its partition key. Each shard is read by one stream consumer instance at a time, which preserves the order within the shard. Each shard takes up to 1,000 records or 1 MB per second of writes.",
+      "sourceLabel": "Amazon Kinesis Data Streams Developer Guide: Terminology and concepts",
+      "sourceUrl": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+    },
+    {
+      "title": "Amazon SQS FIFO: message group ID",
+      "scenario": "Messages in the same message group are processed one at a time, in strict order. In a FIFO queue the MessageGroupId plays the part of Kafka's message key. No two messages of the same group are processed at the same time.",
+      "sourceLabel": "Amazon SQS Developer Guide: FIFO queue key terms",
+      "sourceUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-key-terms.html"
+    },
+    {
+      "title": "Confluent Parallel Consumer: split one partition by key",
+      "scenario": "Processes different keys of one partition at the same time, without more partitions. The KEY ordering mode keeps each key in order and commits no offset until every offset before it in its partition is done. In PARTITION ordering mode, one slow message holds up the messages behind it in its partition.",
+      "sourceLabel": "GitHub: confluentinc/parallel-consumer, README",
+      "sourceUrl": "https://github.com/confluentinc/parallel-consumer"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Change Data Capture",
+      "slug": "change-data-capture",
+      "reason": "Use it alongside when database changes must leave in per-row order. Debezium uses the primary key as the message key, so changes to one row gather in one partition."
+    },
+    {
+      "name": "Idempotent Consumer",
+      "slug": "idempotent-consumer",
+      "reason": "Use it alongside when order holds but redeliveries remain. Remembering the last number applied per key lets a consumer skip an event that comes again and spot one that comes early."
+    },
+    {
+      "name": "Hot Partition",
+      "reason": "The price of per-key order. Routing a key to one partition for ordering makes only the popular key's partition fall behind."
+    }
+  ]
+}
