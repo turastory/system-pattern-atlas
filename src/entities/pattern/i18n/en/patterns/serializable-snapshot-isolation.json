@@ -1,0 +1,16 @@
+{
+  "summary": "Adds detection of dangerous read-write dependency patterns to snapshot isolation and aborts one transaction to guarantee serializability.",
+  "description": "Transactions read and write under snapshot isolation while the database tracks read/write dependencies (rw-conflicts) between concurrent transactions. When two such dependencies in a row form a dangerous structure, it rolls one transaction back with SQLSTATE 40001, so the committed result matches some serial execution. It adds no lock waits, but it sometimes rolls back transactions that had no anomaly, so retry code is required. PostgreSQL SERIALIZABLE has worked this way since 9.1.",
+  "aliases": [
+    "SSI",
+    "PostgreSQL SERIALIZABLE",
+    "could not serialize access due to read/write dependencies among transactions",
+    "40001",
+    "serialization_failure",
+    "SIReadLock",
+    "predicate lock",
+    "READ ONLY DEFERRABLE",
+    "dangerous structure",
+    "rw-conflict"
+  ]
+}

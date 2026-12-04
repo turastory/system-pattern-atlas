@@ -1,0 +1,5 @@
+{
+  "summary": "While a transaction reads two related values one at a time, another transaction changes both, so it sees a combination that doesn't add up.",
+  "description": "A transaction reads x, another transaction changes x and y together and commits, then the first one reads y and sees a combination no committed state ever had. On PostgreSQL and MySQL InnoDB it happens at READ COMMITTED and not at REPEATABLE READ, where one transaction reads one snapshot. At InnoDB REPEATABLE READ it comes back when a locking read such as FOR SHARE reads the latest rows.",
+  "aliases": ["A5A", "G-single", "inconsistent read", "consistent read"]
+}

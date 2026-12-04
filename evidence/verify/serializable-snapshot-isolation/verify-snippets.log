@@ -1,0 +1,9 @@
+check=setting name=default_transaction_isolation value=serializable
+check=setting name=max_pred_locks_per_transaction value=128
+check=setting name=max_pred_locks_per_relation value=-2
+check=setting name=max_pred_locks_per_page value=2
+check=setting name=random_page_cost value=1.1
+check=setting name=idle_in_transaction_session_timeout value=5min
+check=typescript-runSerializable rounds=20 one_left_each_round=true rounds_with_retry=20 result=pass
+check=typescript-runReport waited_ms=1508 waited_for_writer=true printed=x=0,y=0 result=pass
+check=go-statement-order transaction_deferrable=on transaction_read_only=on result=pass

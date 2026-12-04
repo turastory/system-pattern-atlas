@@ -1,0 +1,17 @@
+run=postgresql/write-skew/repeatable-read anomaly=true state=on_call=0 detail="committed: T1,T2"
+run=postgresql/write-skew/serializable anomaly=false state=on_call=1 detail="committed: T1"
+run=postgresql/write-skew-retry/repeatable-read anomaly=true state=on_call=0 detail="committed: T1,T2"
+run=postgresql/write-skew-retry/serializable anomaly=false state=on_call=1 detail="committed: T1"
+run=postgresql/read-only-anomaly/repeatable-read anomaly=true state=x=-11,y=20 detail="T3 printed x=0,y=20"
+run=postgresql/read-only-anomaly/serializable anomaly=false state=x=0,y=20 detail="T3 printed x=0,y=20; a transaction did not commit"
+run=postgresql/read-only-deferrable/repeatable-read anomaly=true state=x=-11,y=20 detail="T3 printed x=0,y=20"
+run=postgresql/read-only-deferrable/serializable anomaly=false state=x=-11,y=20 detail="T3 printed x=-11,y=20"
+run=postgresql/disjoint-seqscan/repeatable-read anomaly=false state=Alice=off,Bob=on,Carol=on,Dave=off detail="committed: T1,T2"
+run=postgresql/disjoint-seqscan/serializable anomaly=false state=Alice=off,Bob=on,Carol=on,Dave=on detail="committed: T1"
+run=postgresql/disjoint-index/repeatable-read anomaly=false state=Alice=off,Bob=on,Carol=on,Dave=off detail="committed: T1,T2"
+run=postgresql/disjoint-index/serializable anomaly=false state=Alice=off,Bob=on,Carol=on,Dave=on detail="committed: T1"
+run=postgresql/disjoint-index-hot/repeatable-read anomaly=false state=Alice=off,Bob=on,Carol=on,Dave=off detail="committed: T1,T2"
+run=postgresql/disjoint-index-hot/serializable anomaly=false state=Alice=off,Bob=on,Carol=on,Dave=off detail="committed: T1,T2"
+plan indexed=false fillfactor=100 rows=Alice@(0,1),Dave@(0,4) plan="Seq Scan on doctors |   Filter: (on_call AND (shift_id = 1))" siread=relation:doctors dave_after_update=(27,8) hot_updates=0
+plan indexed=true fillfactor=100 rows=Alice@(0,1),Dave@(0,4) plan="Bitmap Heap Scan on doctors |   Recheck Cond: (shift_id = 1) |   Filter: on_call |   ->  Bitmap Index Scan on doctors_shift |         Index Cond: (shift_id = 1)" siread=page:doctors_shift:1,tuple:doctors:0:1,tuple:doctors:0:2 dave_after_update=(27,8) hot_updates=0
+plan indexed=true fillfactor=50 rows=Alice@(0,1),Dave@(0,4) plan="Bitmap Heap Scan on doctors |   Recheck Cond: (shift_id = 1) |   Filter: on_call |   ->  Bitmap Index Scan on doctors_shift |         Index Cond: (shift_id = 1)" siread=page:doctors_shift:1,tuple:doctors:0:1,tuple:doctors:0:2 dave_after_update=(0,95) hot_updates=1

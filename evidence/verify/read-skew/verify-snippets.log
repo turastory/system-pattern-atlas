@@ -1,0 +1,10 @@
+check=control-read-committed db=postgresql reads=50,60 sum=110 result=pass
+check=snapshot-section db=postgresql reads=50,50 sum=100 result=pass
+check=one-statement-section db=postgresql total=100 result=pass
+check=lock-both-section db=postgresql reads=x=50,y=50 transfer_waited=true result=pass
+check=control-read-committed db=mysql reads=50,60 sum=110 result=pass
+check=snapshot-section db=mysql reads=50,50 sum=100 result=pass
+check=one-statement-section db=mysql total=100 result=pass
+check=lock-both-section db=mysql reads=x=50,y=50 transfer_waited=true result=pass
+check=typescript-readBalances db=postgresql reads=x=50,y=50 result=pass
+check=typescript-totalBalance db=postgresql total=100 result=pass

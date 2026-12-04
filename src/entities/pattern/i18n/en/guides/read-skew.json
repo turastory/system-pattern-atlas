@@ -1,0 +1,65 @@
+{
+  "origin": "Berenson et al. named it A5A Read Skew in their 1995 paper \"A Critique of ANSI SQL Isolation Levels\": T1 reads x, then T2 updates x and y and commits, and when T1 now reads y it may see an inconsistent state. The same paper showed that it can happen under READ COMMITTED but not under Snapshot Isolation, and treated the non-repeatable read (P2) as the degenerate case where x and y are the same item. The Hermitage test suite lists it as G-single.",
+  "whenToUse": [
+    "When related values are read with several queries. Balances of several accounts, a report that reads totals and details separately, backups and exports are examples. If a change commits between two queries and only the later one sees it, the totals don't add up.",
+    "When several statements read at READ COMMITTED. READ COMMITTED on PostgreSQL and InnoDB reads a fresh snapshot for every statement. It is the PostgreSQL default. In the recorded runs on both databases, T1 read x = 50 and y = 60 and saw a sum of 110.",
+    "When InnoDB code mixes snapshot reads and locking reads. In InnoDB, FOR SHARE and FOR UPDATE read the latest committed rows, not the snapshot. In the recorded run, even at REPEATABLE READ a plain SELECT read x = 50 and FOR SHARE read y = 60."
+  ],
+  "whenNotToUse": [
+    "When the same row is read twice. A row whose value changes between reads is a non-repeatable read, the special case of read skew where x and y are the same.",
+    "When the mismatched values lead to a change in another row. Once the decision turns into a write it is write skew. Snapshot isolation prevents read skew but not write skew.",
+    "When one statement can do the reading. Even at PostgreSQL READ COMMITTED, a single SELECT sees a snapshot as of the instant it starts. Computing the total in one query needs no stronger isolation level."
+  ],
+  "cases": [
+    {
+      "title": "MySQL mysqldump --single-transaction",
+      "scenario": "The whole dump reads one snapshot. The option sets the isolation level to REPEATABLE READ and sends START TRANSACTION before dumping, so it captures a consistent state without blocking applications. It covers only transactional tables such as InnoDB, and DDL such as ALTER TABLE from other connections during the dump isn't isolated by the snapshot.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: mysqldump",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/mysqldump.html"
+    },
+    {
+      "title": "PostgreSQL pg_dump consistent backups",
+      "scenario": "A point-in-time backup is taken while the database is in use. The docs say pg_dump makes consistent backups without blocking other readers or writers. A parallel dump (-j) uses several connections, so it relies on synchronized snapshots to make every worker see the same data; the docs say that without them the backup could be inconsistent.",
+      "sourceLabel": "PostgreSQL 17 Docs: pg_dump",
+      "sourceUrl": "https://www.postgresql.org/docs/17/app-pgdump.html"
+    },
+    {
+      "title": "Hermitage: G-single by isolation level",
+      "scenario": "Levels with the same name stop read skew differently in each product. In the Hermitage table, PostgreSQL allows G-single (read skew) only at READ COMMITTED. MySQL InnoDB allows it at READ COMMITTED and prevents it at REPEATABLE READ only for read-only transactions.",
+      "sourceLabel": "Hermitage (Martin Kleppmann)",
+      "sourceUrl": "https://github.com/ept/hermitage"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Snapshot Isolation",
+      "slug": "snapshot-isolation",
+      "reason": "Each transaction reads from one snapshot, so related values agree. PostgreSQL REPEATABLE READ works this way."
+    },
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "Locking the rows with FOR SHARE before reading makes the writer wait. Writes stop while the reader runs."
+    },
+    {
+      "name": "Write Skew",
+      "slug": "write-skew",
+      "reason": "Write skew goes on to write from a mismatched decision. Read skew only sees mismatched values, and snapshot isolation doesn't stop write skew."
+    },
+    {
+      "name": "Serializable Snapshot Isolation",
+      "slug": "serializable-snapshot-isolation",
+      "reason": "Use it when even a read-only report has to match a serial order. PostgreSQL waits for a safe snapshot with SERIALIZABLE READ ONLY DEFERRABLE and then reads."
+    },
+    {
+      "name": "Transaction Isolation Levels",
+      "slug": "isolation-levels",
+      "reason": "Read skew isn't one of the phenomena in the ANSI table. That entry's recorded runs show which product levels prevent it."
+    },
+    {
+      "name": "Non-Repeatable Read",
+      "slug": "non-repeatable-read",
+      "reason": "Reading the same row twice and getting different values. It is read skew where both rows are the same row."
+    }
+  ]
+}

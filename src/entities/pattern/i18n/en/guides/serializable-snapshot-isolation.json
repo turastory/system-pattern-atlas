@@ -1,0 +1,64 @@
+{
+  "origin": "Cahill, Röhm and Fekete proposed it in the 2008 SIGMOD paper \"Serializable Isolation for Snapshot Databases\". It rests on the observation that every snapshot isolation anomaly is a cycle in the dependency graph, and that the cycle contains a dangerous structure of two adjacent read/write dependencies (rw-conflicts) between concurrent transactions. Kevin Grittner and Dan Ports implemented it as PostgreSQL 9.1's SERIALIZABLE and described it in the 2012 VLDB paper \"Serializable Snapshot Isolation in PostgreSQL\".",
+  "whenToUse": [
+    "When a check reads several rows and then changes a different row. On-call doctors and room bookings are checks where write skew can happen. In the recorded runs on PostgreSQL 17, REPEATABLE READ let both commit and left nobody on call, while at SERIALIZABLE T2's COMMIT failed with 40001.",
+    "When you can't know which transactions will run alongside. The PostgreSQL docs say that if a transaction does the right thing when run alone, it will do the right thing in any mix of Serializable transactions, or it will not commit. There's no need to find the rows to lock for each transaction.",
+    "When reads must not block writes. SSI's predicate locks (SIReadLock) block nothing and only flag dependencies. The PostgreSQL docs say the monitoring adds no blocking beyond what REPEATABLE READ has."
+  ],
+  "whenNotToUse": [
+    "When a failed transaction can't be run again. SSI sometimes rolls back transactions that had no anomaly, and on 40001 the whole transaction must run again from the start, including the logic that decides which SQL to issue.",
+    "When only some transactions run at SERIALIZABLE. The protection holds when all writes and all reads that need a consistent view run at SERIALIZABLE. It does not yet extend to hot standby or logical replicas.",
+    "When you expect the same behavior from MySQL InnoDB. InnoDB SERIALIZABLE isn't SSI; with autocommit off it turns plain SELECT into SELECT ... FOR SHARE and relies on locks."
+  ],
+  "cases": [
+    {
+      "title": "Jepsen: an SSI bug in PostgreSQL 12.3",
+      "scenario": "A bug in the SSI implementation let serialization anomalies through SERIALIZABLE. In 2020 Jepsen found G2-item under PostgreSQL 12.3 SERIALIZABLE, and the same analysis describes SSI as preventing dangerous structures. Jepsen wrote that the patch was scheduled for the next minor release, and the PostgreSQL 12.4 release notes list a fix for conflict-checking anomalies in SERIALIZABLE isolation mode.",
+      "sourceLabel": "Jepsen: PostgreSQL 12.3",
+      "sourceUrl": "https://jepsen.io/analyses/postgresql-12.3"
+    },
+    {
+      "title": "Badger: SSI transactions in a Go key-value store",
+      "scenario": "An embedded store, not only a relational database, uses SSI. Badger, a key-value store written in Go, says in its README that it supports concurrent ACID transactions with serializable snapshot isolation (SSI) guarantees.",
+      "sourceLabel": "Badger README (GitHub)",
+      "sourceUrl": "https://github.com/hypermodeinc/badger"
+    },
+    {
+      "title": "PostgreSQL pg_dump --serializable-deferrable",
+      "scenario": "A dump for reporting waits for a safe point before it starts. The option dumps in a serializable transaction but waits for a point where no anomalies can be present, so the dump can't fail or roll other transactions back. Without it, the docs say, a dump may show a batch as closed without all of its items.",
+      "sourceLabel": "PostgreSQL 17 Docs: pg_dump",
+      "sourceUrl": "https://www.postgresql.org/docs/17/app-pgdump.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Snapshot Isolation",
+      "slug": "snapshot-isolation",
+      "reason": "The base SSI adds dependency tracking to. PostgreSQL REPEATABLE READ works this way and allows write skew and the read-only anomaly."
+    },
+    {
+      "name": "Write Skew",
+      "slug": "write-skew",
+      "reason": "The best-known anomaly SSI prevents. That entry also covers stopping the same check with locks or constraints."
+    },
+    {
+      "name": "Two-Phase Locking",
+      "reason": "Serializability through locks. InnoDB SERIALIZABLE also relies on locks by turning plain SELECT into a locking read. Conflicts show up as lock waits instead of 40001, and when a deadlock forms InnoDB rolls back one transaction."
+    },
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "Lock the rows the decision rests on with FOR UPDATE first. It works at READ COMMITTED or REPEATABLE READ, blocks other transactions, and can't lock rows that don't exist yet."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "A transaction that failed with 40001 has to run again from the start. A retry isn't guaranteed to finish on the first try."
+    },
+    {
+      "name": "Read Skew",
+      "slug": "read-skew",
+      "reason": "An anomaly that reading from one snapshot already prevents. SSI goes further and makes what read-only transactions see match a serial order."
+    }
+  ]
+}
