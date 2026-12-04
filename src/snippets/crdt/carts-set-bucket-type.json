@@ -1,0 +1,8 @@
+{
+  "props": {
+    "datatype": "set",
+    "allow_mult": true,
+    "last_write_wins": false,
+    "n_val": 3
+  }
+}

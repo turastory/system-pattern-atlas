@@ -1,0 +1,12 @@
+run_id	date	image	server_version	case	step	actor	statement	status	value	note
+riak/type	2026-12-04	basho/riak-kv:latest	2.2.3	type	0	operator	riak-admin bucket-type status carts	ok	datatype: set, allow_mult: true, last_write_wins: false, n_val: 3	
+riak/other-item	2026-12-04	basho/riak-kv:latest	2.2.3	other-item	1	setup	POST {"add_all":["milk"]}	204		
+riak/other-item	2026-12-04	basho/riak-kv:latest	2.2.3	other-item	2	Alice	GET (keeps the context)	200	milk	
+riak/other-item	2026-12-04	basho/riak-kv:latest	2.2.3	other-item	3	Bob	POST {"add_all":["eggs"]}, no context	204		
+riak/other-item	2026-12-04	basho/riak-kv:latest	2.2.3	other-item	4	Alice	POST {"remove":"milk","context":<context from her GET>}	204		
+riak/other-item	2026-12-04	basho/riak-kv:latest	2.2.3	other-item	5	Carol	GET	200	eggs	
+riak/same-item	2026-12-04	basho/riak-kv:latest	2.2.3	same-item	6	setup	POST {"add_all":["milk"]}	204		
+riak/same-item	2026-12-04	basho/riak-kv:latest	2.2.3	same-item	7	Alice	GET (keeps the context)	200	milk	
+riak/same-item	2026-12-04	basho/riak-kv:latest	2.2.3	same-item	8	Bob	POST {"add_all":["milk"]}, no context	204		
+riak/same-item	2026-12-04	basho/riak-kv:latest	2.2.3	same-item	9	Alice	POST {"remove":"milk","context":<context from her GET>}	204		
+riak/same-item	2026-12-04	basho/riak-kv:latest	2.2.3	same-item	10	Carol	GET	200	milk	

@@ -1,0 +1,15 @@
+{
+  "summary": "Defines replicated data types whose concurrent updates merge deterministically in any order, so replicas converge without coordination.",
+  "description": "A replicated data type that any replica can update without coordinating, where replicas that received the same updates reach the same state deterministically. State-based CRDTs converge despite duplicated and reordered messages because their merge is commutative, associative and idempotent; operation-based CRDTs ship commuting operations, usually in causal order. A counter reflects every increment and decrement, and an OR-Set keeps an element when it is added and removed concurrently. The price is metadata such as tags and tombstones, and decisions that must pick exactly one winner still need consensus. Riak KV data types, Redis Active-Active and Automerge use them.",
+  "aliases": [
+    "conflict-free replicated data type",
+    "convergent replicated data type",
+    "commutative replicated data type",
+    "strong eventual consistency",
+    "G-Counter",
+    "PN-Counter",
+    "OR-Set",
+    "add-wins set",
+    "Automerge"
+  ]
+}

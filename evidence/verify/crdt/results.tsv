@@ -1,0 +1,8 @@
+run_id	date	library	version	step	replica	statement	cart	likes	plain_likes	title	note
+automerge/cart	2026-12-04	@automerge/automerge	3.5.0	0	base	cart = ["milk"], likes = new Counter(0), plainLikes = 0, title = "cart"	milk	0	0	cart	
+automerge/cart	2026-12-04	@automerge/automerge	3.5.0	1	A	cart.deleteAt(0); 2 x (likes.increment(1), plainLikes += 1); title = "Alice"	(empty)	2	2	Alice	
+automerge/cart	2026-12-04	@automerge/automerge	3.5.0	2	B	cart.push("eggs"); 3 x (likes.increment(1), plainLikes += 1); title = "Bob"	milk,eggs	3	3	Bob	
+automerge/cart	2026-12-04	@automerge/automerge	3.5.0	3	AB	merge(A, B)	eggs	5	3	Bob	plainLikes conflicts: 2 (op 18@aa), 3 (op 24@bb); title conflicts: Alice (op 19@aa), Bob (op 25@bb)
+automerge/cart	2026-12-04	@automerge/automerge	3.5.0	4	BA	merge(B, A)	eggs	5	3	Bob	plainLikes conflicts: 2 (op 18@aa), 3 (op 24@bb); title conflicts: Alice (op 19@aa), Bob (op 25@bb)
+automerge/cart	2026-12-04	@automerge/automerge	3.5.0	5	AB=BA	JSON.stringify(AB) === JSON.stringify(BA) and same heads	eggs	5	3	Bob	same_value=true same_heads=true changes=10 save_bytes=455
+automerge/cart	2026-12-04	@automerge/automerge	3.5.0	6	AB+B	merge(AB, B) again	eggs	5	3	Bob	same_heads_as_AB=true

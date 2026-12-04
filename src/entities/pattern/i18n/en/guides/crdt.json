@@ -1,0 +1,63 @@
+{
+  "origin": "Shapiro, Preguiça, Baquero and Zawirski set out CRDTs in the 2011 SSS paper \"Conflict-free Replicated Data Types\". The encyclopedia entry by Preguiça, Baquero and Shapiro (2018) defines a CRDT by two properties: any replica can be modified without coordinating with other replicas, and any two replicas that have received the same set of updates reach the same state, deterministically. Gomes, Kleppmann et al. (2017) call this guarantee strong eventual consistency (SEC): nodes that received the same updates, possibly in a different order, have identical state, and conflicting updates are merged automatically.",
+  "whenToUse": [
+    "When writes accepted at several sites without coordination must all be kept. The Redis Active-Active docs explain that if two regions add an element to a set at the same time, last writer wins (LWW) keeps only one of them. A CRDT set keeps both adds.",
+    "When the operations commute, like increments and decrements. The encyclopedia entry explains that a counter's increments and decrements commute, so it naturally converges. In the Redis Active-Active example, two members run INCRBY 7 and INCRBY 3, and both read 10 after sync.",
+    "When messages can be lost, duplicated or reordered. Almeida et al. explain that state-based CRDTs converge despite message loss, duplication, reordering and temporary partitions, because merge is commutative, associative and idempotent. Operation-based CRDTs instead need every operation delivered reliably, and most designs need causal delivery.",
+    "When documents are edited offline or by several people at once. Automerge lets each node change its own copy of a document and merge later. It keeps all concurrent insertions and deletions in lists and text, and places concurrent inserts at the same position in the same order on every node."
+  ],
+  "whenNotToUse": [
+    "When a decision must pick exactly one, or a global invariant must hold. The encyclopedia entry notes that an auction can collect bids without coordination, but closing it and selecting a single winning bid needs global agreement. A counter that must never go negative needs its own design, such as the Bounded Counter, which gives each replica a share of allowed decrements.",
+    "When concurrent writes overwrite the same value as a whole. When two users update the same property of the same object at once, Automerge has no well-defined resolution: it picks one winner and exposes the other values only through getConflicts. In the research/verify/crdt run, a plain number plainLikes raised twice on one replica and three times on the other merged to 3, not 5.",
+    "When a central server can decide the order. Figma says it isn't using true CRDTs because its server makes the final call. It took ideas from the last-writer-wins register and set, and avoided the performance and memory overhead CRDTs carry for decentralized systems.",
+    "When there are very many replicas or frequent deletes, and metadata becomes a burden. The encyclopedia entry explains that causality-tracking metadata often grows linearly with the number of replicas and can limit scalability beyond a few hundred replicas. Redis Active-Active keeps a deleted key in memory as a tombstone and collects it only after every instance has observed the delete."
+  ],
+  "cases": [
+    {
+      "title": "Riak KV: Data Types",
+      "scenario": "Set datatype on a bucket type and Riak merges the values as CRDTs. Counters are PN-Counters, so every increment and decrement is applied; in sets a concurrent add beats a remove, and in maps a field's add or update beats a remove. The convergence logic, riak_dt, is state-based behind the scenes, and removing an element requires the context from an earlier fetch. In the single-node Riak KV 2.2.3 run, removing milk with a context read earlier left the milk another client had added in between.",
+      "sourceLabel": "Riak KV 2.2.3 Docs: Data Types",
+      "sourceUrl": "https://docs.riak.com/riak/kv/2.2.3/learn/concepts/crdts/index.html"
+    },
+    {
+      "title": "Redis Software: Active-Active databases",
+      "scenario": "Clusters in several regions write the same keys and resolve conflicts with CRDTs. Applications keep using the usual Redis commands, and INCR or INCRBY merge by their additive nature. In return each type keeps more metadata, and a deleted key stays as a tombstone until every instance has observed the delete.",
+      "sourceLabel": "Redis Docs: Develop applications with Active-Active databases",
+      "sourceUrl": "https://redis.io/docs/latest/operate/rs/databases/active-active/develop/develop-for-aa/"
+    },
+    {
+      "title": "SoundCloud Roshi: stream index",
+      "scenario": "Timestamped events were stored in a LWW-element-set CRDT. An element is in the set if its most recent operation was an add, and not if it was a remove. A write whose timestamp is lower than the existing one is a no-op. A stateless layer written in Go ran on top of Redis, and the first use case was the SoundCloud stream. The repository is now archived.",
+      "sourceLabel": "GitHub: soundcloud/roshi",
+      "sourceUrl": "https://github.com/soundcloud/roshi"
+    },
+    {
+      "title": "Automerge: a JSON document CRDT",
+      "scenario": "Only concurrent assignments to the same property pick a winner. Lists, text and counters keep every concurrent change. The winner is decided by operation id (counter, actor id), not by wall-clock time, and is the same on every node. The docs recommend the Counter type over ++ on a number, because concurrent increments of a number conflict.",
+      "sourceLabel": "Automerge Docs: Conflicts",
+      "sourceUrl": "https://automerge.org/docs/reference/documents/conflicts/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Eventual Consistency",
+      "slug": "eventual-consistency",
+      "reason": "The consistency model a CRDT guarantees convergence for. Eventual consistency alone doesn't say how to merge concurrent writes, so some systems, such as Cassandra, keep one by last writer wins."
+    },
+    {
+      "name": "Vector Clock",
+      "slug": "vector-clock",
+      "reason": "Use it to detect concurrent writes, keep them as siblings and leave the merge to the application. Some CRDT implementations, such as optimized OR-Sets, use version vectors to tell concurrent adds and removes apart."
+    },
+    {
+      "name": "Causal Consistency",
+      "slug": "causal-consistency",
+      "reason": "Use it alongside when a cause must show up before its effect. Most operation-based CRDTs need their operations delivered in causal order to converge."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "Use it for decisions that must pick exactly one, such as choosing the winning bid. In return some nodes can't answer during a partition."
+    }
+  ]
+}
