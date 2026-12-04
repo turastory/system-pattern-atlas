@@ -1,0 +1,18 @@
+step=start images=mysql:8.4.13,postgres:17.12
+step=ready
+check=migration-sql statements=4
+check=migration-sql statement=1 sql="SET SESSION lock_wait_timeout = 5" affected=0 took_ms=1 table_id_changed=false result=pass
+check=migration-sql statement=2 sql="ALTER TABLE orders ADD COLUMN coupon_id INT NULL, ALGORITHM=INSTANT" affected=0 took_ms=5 table_id_changed=false result=pass
+check=migration-sql statement=3 sql="ALTER TABLE orders ADD INDEX idx_coupon (coupon_id), ALGORITHM=INPLACE, LOCK=NONE" affected=0 took_ms=372 concurrent_update_ms=2 table_id_changed=false result=pass
+check=migration-sql statement=4 sql="SET SESSION lock_wait_timeout = DEFAULT" affected=0 took_ms=0 table_id_changed=false result=pass
+check=instant-with-lock-clause errno=1221 message="Incorrect usage of ALGORITHM=INSTANT and LOCK=NONE/SHARED/EXCLUSIVE"
+check=typescript-alterOnline change="ADD COLUMN coupon_id INT NULL" allowCopy=false got=INSTANT table_id_changed=false result=pass
+check=typescript-alterOnline change="ADD INDEX idx_customer (customer_id)" allowCopy=false got=INPLACE table_id_changed=false result=pass
+check=typescript-alterOnline change="MODIFY amount BIGINT NOT NULL" allowCopy=false got=CopyRequired table_id_changed=false result=pass
+check=typescript-alterOnline change="MODIFY amount BIGINT NOT NULL" allowCopy=true got=COPY table_id_changed=true result=pass
+check=typescript-alterOnline session_lock_wait_timeout_after=31536000 result=pass
+check=go-CreateConcurrently index=idx_customer took_ms=230 concurrent_update_ms=11 err=<nil> indexes="idx_customer valid=true" result=pass
+check=go-CreateConcurrently-invalid err="dropped the invalid index the failed build left: ERROR: could not create unique index \"idx_customer_unique\" (SQLSTATE 23505)" dropped=true indexes_after="idx_customer valid=true" result=pass
+check=go-CreateConcurrently-lock-timeout took_ms=1263 err="dropped the invalid index the failed build left: ERROR: canceling statement due to lock timeout (SQLSTATE 55P03)" dropped=true indexes_after="idx_customer valid=true" result=pass
+check=cic-in-transaction err="ERROR: CREATE INDEX CONCURRENTLY cannot run inside a transaction block (SQLSTATE 25001)" result=pass
+step=done

@@ -1,0 +1,209 @@
+scenario	key	value
+versions	date	2026-12-04
+versions	toolkit_image	percona/percona-toolkit@sha256:d028fbc5ad40a421f106172de449e084e2e62bec1b2ec2c7ca56d883e91a8dc7
+versions	mysql	8.4.13
+versions	postgresql	PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+instant-add-column	rows	3000000
+instant-add-column	ddl.sql	ALTER TABLE orders ADD COLUMN coupon_id INT NULL, ALGORITHM=INSTANT
+instant-add-column	ddl.start_ms	1
+instant-add-column	ddl.end_ms	10
+instant-add-column	ddl.took_ms	9
+instant-add-column	ddl.result	ok affected=0
+instant-add-column	dml.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+instant-add-column	dml.start_ms	301
+instant-add-column	dml.end_ms	307
+instant-add-column	dml.took_ms	7
+instant-add-column	dml.result	ok affected=1
+instant-add-column	table_id_changed	false
+instant-add-column	total_row_versions	0->1
+inplace-add-index	rows	3000000
+inplace-add-index	ddl.sql	ALTER TABLE orders ADD INDEX idx_customer (customer_id), ALGORITHM=INPLACE, LOCK=NONE
+inplace-add-index	ddl.start_ms	1
+inplace-add-index	dml.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+inplace-add-index	dml.start_ms	301
+inplace-add-index	dml.end_ms	319
+inplace-add-index	dml.took_ms	17
+inplace-add-index	dml.result	ok affected=1
+inplace-add-index	ddl.end_ms	1254
+inplace-add-index	ddl.took_ms	1252
+inplace-add-index	ddl.result	ok affected=0
+inplace-add-index	table_id_changed	false
+inplace-add-index	total_row_versions	0->0
+copy-add-index	rows	3000000
+copy-add-index	ddl.sql	ALTER TABLE orders ADD INDEX idx_customer (customer_id), ALGORITHM=COPY
+copy-add-index	ddl.start_ms	1
+copy-add-index	dml.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+copy-add-index	dml.start_ms	300
+copy-add-index	ddl.end_ms	6258
+copy-add-index	ddl.took_ms	6256
+copy-add-index	ddl.result	ok affected=3000000
+copy-add-index	dml.end_ms	6258
+copy-add-index	dml.took_ms	5958
+copy-add-index	dml.result	ok affected=1
+copy-add-index	table_id_changed	true
+copy-add-index	total_row_versions	0->0
+instant-add-index-refused	rows	3000000
+instant-add-index-refused	ddl.sql	ALTER TABLE orders ADD INDEX idx_amount (amount), ALGORITHM=INSTANT
+instant-add-index-refused	ddl.start_ms	1
+instant-add-index-refused	ddl.end_ms	3
+instant-add-index-refused	ddl.took_ms	2
+instant-add-index-refused	ddl.result	error errno=1845 sqlstate=0A000 message=ALGORITHM=INSTANT is not supported for this operation. Try ALGORITHM=COPY/INPLACE.
+instant-add-index-refused	table_id_changed	false
+instant-add-index-refused	total_row_versions	0->0
+inplace-change-type-refused	rows	3000000
+inplace-change-type-refused	ddl.sql	ALTER TABLE orders MODIFY amount BIGINT NOT NULL, ALGORITHM=INPLACE
+inplace-change-type-refused	ddl.start_ms	1
+inplace-change-type-refused	ddl.end_ms	2
+inplace-change-type-refused	ddl.took_ms	1
+inplace-change-type-refused	ddl.result	error errno=1846 sqlstate=0A000 message=ALGORITHM=INPLACE is not supported. Reason: Cannot change column type INPLACE. Try ALGORITHM=COPY.
+inplace-change-type-refused	table_id_changed	false
+inplace-change-type-refused	total_row_versions	0->0
+copy-lock-none-refused	rows	3000000
+copy-lock-none-refused	ddl.sql	ALTER TABLE orders MODIFY amount BIGINT NOT NULL, ALGORITHM=COPY, LOCK=NONE
+copy-lock-none-refused	ddl.start_ms	0
+copy-lock-none-refused	ddl.end_ms	1
+copy-lock-none-refused	ddl.took_ms	1
+copy-lock-none-refused	ddl.result	error errno=1846 sqlstate=0A000 message=LOCK=NONE is not supported. Reason: COPY algorithm requires a lock. Try LOCK=SHARED.
+copy-lock-none-refused	table_id_changed	false
+copy-lock-none-refused	total_row_versions	0->0
+copy-change-type	rows	3000000
+copy-change-type	ddl.sql	ALTER TABLE orders MODIFY amount BIGINT NOT NULL
+copy-change-type	ddl.start_ms	2
+copy-change-type	dml.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+copy-change-type	dml.start_ms	300
+copy-change-type	ddl.end_ms	3133
+copy-change-type	ddl.took_ms	3131
+copy-change-type	ddl.result	ok affected=3000000
+copy-change-type	dml.end_ms	3135
+copy-change-type	dml.took_ms	2836
+copy-change-type	dml.result	ok affected=1
+copy-change-type	table_id_changed	true
+copy-change-type	total_row_versions	0->0
+pg-add-column-default	rows	3000000
+pg-add-column-default	ddl.sql	ALTER TABLE orders ADD COLUMN coupon_id int NOT NULL DEFAULT 0
+pg-add-column-default	ddl.start_ms	1
+pg-add-column-default	ddl.end_ms	5
+pg-add-column-default	ddl.took_ms	4
+pg-add-column-default	ddl.result	ok
+pg-add-column-default	dml.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-add-column-default	dml.start_ms	302
+pg-add-column-default	dml.end_ms	311
+pg-add-column-default	dml.took_ms	9
+pg-add-column-default	dml.result	ok affected=1
+pg-add-column-default	table_rewritten	false
+pg-change-type	rows	3000000
+pg-change-type	ddl.sql	ALTER TABLE orders ALTER COLUMN amount TYPE bigint
+pg-change-type	ddl.start_ms	1
+pg-change-type	dml.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-change-type	dml.start_ms	299
+pg-change-type	dml.end_ms	1856
+pg-change-type	dml.took_ms	1557
+pg-change-type	dml.result	ok affected=1
+pg-change-type	ddl.end_ms	1867
+pg-change-type	ddl.took_ms	1866
+pg-change-type	ddl.result	ok
+pg-change-type	table_rewritten	true
+pg-create-index	rows	3000000
+pg-create-index	ddl.sql	CREATE INDEX idx_note ON orders (note, customer_id)
+pg-create-index	ddl.start_ms	1
+pg-create-index	dml.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-create-index	dml.start_ms	300
+pg-create-index	ddl.end_ms	1329
+pg-create-index	ddl.took_ms	1328
+pg-create-index	ddl.result	ok
+pg-create-index	dml.end_ms	1330
+pg-create-index	dml.took_ms	1030
+pg-create-index	dml.result	ok affected=1
+pg-create-index	table_rewritten	false
+pg-create-index-concurrently	rows	3000000
+pg-create-index-concurrently	ddl.sql	CREATE INDEX CONCURRENTLY idx_note ON orders (note, customer_id)
+pg-create-index-concurrently	ddl.start_ms	1
+pg-create-index-concurrently	dml.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-create-index-concurrently	dml.start_ms	301
+pg-create-index-concurrently	dml.end_ms	355
+pg-create-index-concurrently	dml.took_ms	54
+pg-create-index-concurrently	dml.result	ok affected=1
+pg-create-index-concurrently	ddl.end_ms	1722
+pg-create-index-concurrently	ddl.took_ms	1721
+pg-create-index-concurrently	ddl.result	ok
+pg-create-index-concurrently	table_rewritten	false
+pg-cic-in-transaction	result	error sqlstate=25001 message=CREATE INDEX CONCURRENTLY cannot run inside a transaction block
+pg-cic-waits-for-old-transaction	A1.sql	BEGIN ISOLATION LEVEL REPEATABLE READ
+pg-cic-waits-for-old-transaction	A1.start_ms	1
+pg-cic-waits-for-old-transaction	A1.end_ms	2
+pg-cic-waits-for-old-transaction	A1.took_ms	1
+pg-cic-waits-for-old-transaction	A1.result	ok
+pg-cic-waits-for-old-transaction	A2.sql	SELECT count(*) FROM customers
+pg-cic-waits-for-old-transaction	A2.start_ms	4
+pg-cic-waits-for-old-transaction	A2.end_ms	6
+pg-cic-waits-for-old-transaction	A2.took_ms	3
+pg-cic-waits-for-old-transaction	A2.result	ok affected=1
+pg-cic-waits-for-old-transaction	ddl.sql	CREATE INDEX CONCURRENTLY idx_customer ON orders (customer_id)
+pg-cic-waits-for-old-transaction	ddl.start_ms	300
+pg-cic-waits-for-old-transaction	before_commit.ddl_wait	Lock/virtualxid blocked_by=A
+pg-cic-waits-for-old-transaction	before_commit.progress_phase	waiting for old snapshots
+pg-cic-waits-for-old-transaction	before_commit.index	idx_customer valid=false ready=true
+pg-cic-waits-for-old-transaction	A3.sql	COMMIT
+pg-cic-waits-for-old-transaction	A3.start_ms	8001
+pg-cic-waits-for-old-transaction	A3.end_ms	8003
+pg-cic-waits-for-old-transaction	A3.took_ms	2
+pg-cic-waits-for-old-transaction	A3.result	ok
+pg-cic-waits-for-old-transaction	ddl.end_ms	8004
+pg-cic-waits-for-old-transaction	ddl.took_ms	7704
+pg-cic-waits-for-old-transaction	ddl.result	ok
+pg-cic-waits-for-old-transaction	after.index	idx_customer valid=true ready=true
+pg-cic-failed-leaves-invalid	ddl.sql	CREATE UNIQUE INDEX CONCURRENTLY idx_customer_unique ON orders (customer_id)
+pg-cic-failed-leaves-invalid	ddl.start_ms	1
+pg-cic-failed-leaves-invalid	ddl.end_ms	60
+pg-cic-failed-leaves-invalid	ddl.took_ms	59
+pg-cic-failed-leaves-invalid	ddl.result	error errno= sqlstate=23505 message=could not create unique index "idx_customer_unique"
+pg-cic-failed-leaves-invalid	after.index	idx_customer_unique valid=false ready=false
+pg-cic-failed-leaves-invalid	cleanup.sql	DROP INDEX CONCURRENTLY idx_customer_unique
+pg-cic-failed-leaves-invalid	cleanup.start_ms	1
+pg-cic-failed-leaves-invalid	cleanup.end_ms	3
+pg-cic-failed-leaves-invalid	cleanup.took_ms	2
+pg-cic-failed-leaves-invalid	cleanup.result	ok
+pg-cic-failed-leaves-invalid	after_cleanup.index	none
+pt-osc-add-column	rows	1000000
+pt-osc-add-column	tool	pt-online-schema-change 3.7.2
+pt-osc-add-column	tool.end_ms	3646
+pt-osc-add-column	new_table_seen_ms	1539
+pt-osc-add-column	triggers_seen_ms	1539
+pt-osc-add-column	copy_first_seen_ms	1594
+pt-osc-add-column	copy_last_seen_ms	3192
+pt-osc-add-column	copy_last_max_id	831150
+pt-osc-add-column	swapped_seen_ms	3625
+pt-osc-add-column	tool.exit	0
+pt-osc-add-column	tool.log.0	Not checking replica lag because no replicas were found and --check-replica-lag was not specified.
+pt-osc-add-column	tool.log.1	Altering `atlas`.`orders`...
+pt-osc-add-column	tool.log.2	Creating new table...
+pt-osc-add-column	tool.log.3	Created new table atlas._orders_new OK.
+pt-osc-add-column	tool.log.4	Altering new table...
+pt-osc-add-column	tool.log.5	Altered `atlas`.`_orders_new` OK.
+pt-osc-add-column	tool.log.6	2026-12-04T06:51:33 Creating triggers...
+pt-osc-add-column	tool.log.7	2026-12-04T06:51:33 Created triggers OK.
+pt-osc-add-column	tool.log.8	2026-12-04T06:51:33 Copying approximately 992790 rows...
+pt-osc-add-column	tool.log.9	2026-12-04T06:51:36 Copied rows OK.
+pt-osc-add-column	tool.log.10	2026-12-04T06:51:36 Analyzing new table...
+pt-osc-add-column	tool.log.11	2026-12-04T06:51:36 Swapping tables...
+pt-osc-add-column	tool.log.12	2026-12-04T06:51:36 Swapped original and new tables OK.
+pt-osc-add-column	tool.log.13	2026-12-04T06:51:36 Dropping old table...
+pt-osc-add-column	tool.log.14	2026-12-04T06:51:36 Dropped old table `atlas`.`_orders_old` OK.
+pt-osc-add-column	tool.log.15	2026-12-04T06:51:36 Dropping triggers...
+pt-osc-add-column	tool.log.16	2026-12-04T06:51:36 Dropped triggers OK.
+pt-osc-add-column	tool.log.17	Successfully altered `atlas`.`orders`.
+pt-osc-add-column	updates.count	17
+pt-osc-add-column	updates.failed	0
+pt-osc-add-column	updates.max_ms	264
+pt-osc-add-column	updates.median_ms	5
+pt-osc-add-column	columns_after	id,customer_id,amount,note,coupon_id
+pt-osc-add-column	rows_after	1000000
+pt-osc-blocked	A	START TRANSACTION; SELECT COUNT(*) FROM orders (left open)
+pt-osc-blocked	tool.end_ms	10538
+pt-osc-blocked	tool.exit	12
+pt-osc-blocked	tool.log.0	2026-12-04T06:51:38 Creating triggers...
+pt-osc-blocked	tool.log.1	Error creating triggers: 2026-12-04T06:51:46 DBD::mysql::db do failed: Lock wait timeout exceeded; try restarting transaction
+pt-osc-blocked	tool.log.2	2026-12-04T06:51:46 DBD::mysql::db do failed: Lock wait timeout exceeded; try restarting transaction
+pt-osc-blocked	tool.log.3	DROP TABLE IF EXISTS `atlas`.`_orders_new`;
+pt-osc-blocked	tool.log.4	`atlas`.`orders` was not altered.
+pt-osc-blocked	tables_after	_orders_new,orders

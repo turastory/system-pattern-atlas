@@ -1,0 +1,222 @@
+scenario	key	value
+versions	date	2026-12-04
+versions	mysql	8.4.13
+versions	postgresql	PostgreSQL 17.12 (Debian 17.12-1.pgdg13+1) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+mysql-queue	lock_wait_timeout.global	31536000
+mysql-queue	A1.sql	START TRANSACTION
+mysql-queue	A1.start_ms	1
+mysql-queue	A1.end_ms	2
+mysql-queue	A1.waited_ms	1
+mysql-queue	A1.result	ok affected=0
+mysql-queue	A2.sql	SELECT COUNT(*) FROM orders
+mysql-queue	A2.start_ms	4
+mysql-queue	A2.end_ms	5
+mysql-queue	A2.waited_ms	2
+mysql-queue	A2.result	ok
+mysql-queue	B.sql	ALTER TABLE orders ADD COLUMN coupon_id INT NULL, ALGORITHM=INSTANT
+mysql-queue	B.start_ms	300
+mysql-queue	C.sql	SELECT amount FROM orders WHERE id = 1
+mysql-queue	C.start_ms	600
+mysql-queue	D.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+mysql-queue	D.start_ms	900
+mysql-queue	at1500.processlist.A	|
+mysql-queue	at1500.processlist.B	Waiting for table metadata lock | ALTER TABLE orders ADD COLUMN coupon_id INT NULL, ALGORITHM=INSTANT
+mysql-queue	at1500.processlist.C	Waiting for table metadata lock | SELECT amount FROM orders WHERE id = 1
+mysql-queue	at1500.processlist.D	Waiting for table metadata lock | UPDATE orders SET amount = amount + 1 WHERE id = 2
+mysql-queue	at1500.metadata_locks.0	A SHARED_READ TRANSACTION GRANTED
+mysql-queue	at1500.metadata_locks.1	B SHARED_UPGRADABLE TRANSACTION GRANTED
+mysql-queue	at1500.metadata_locks.2	B EXCLUSIVE TRANSACTION PENDING
+mysql-queue	at1500.metadata_locks.3	C SHARED_READ TRANSACTION PENDING
+mysql-queue	at1500.metadata_locks.4	D SHARED_WRITE TRANSACTION PENDING
+mysql-queue	A3.sql	COMMIT
+mysql-queue	A3.start_ms	3007
+mysql-queue	A3.end_ms	3015
+mysql-queue	A3.waited_ms	8
+mysql-queue	A3.result	ok affected=0
+mysql-queue	B.end_ms	3026
+mysql-queue	B.waited_ms	2726
+mysql-queue	B.result	ok affected=0
+mysql-queue	C.end_ms	3027
+mysql-queue	C.waited_ms	2427
+mysql-queue	C.result	ok
+mysql-queue	D.end_ms	3029
+mysql-queue	D.waited_ms	2129
+mysql-queue	D.result	ok affected=1
+mysql-queue	columns_after	id,customer_id,amount,note,coupon_id
+mysql-timeout	lock_wait_timeout.global	31536000
+mysql-timeout	B.lock_wait_timeout	2
+mysql-timeout	A1.sql	START TRANSACTION
+mysql-timeout	A1.start_ms	1
+mysql-timeout	A1.end_ms	3
+mysql-timeout	A1.waited_ms	1
+mysql-timeout	A1.result	ok affected=0
+mysql-timeout	A2.sql	SELECT COUNT(*) FROM orders
+mysql-timeout	A2.start_ms	3
+mysql-timeout	A2.end_ms	4
+mysql-timeout	A2.waited_ms	1
+mysql-timeout	A2.result	ok
+mysql-timeout	B.sql	ALTER TABLE orders ADD COLUMN coupon_id INT NULL, ALGORITHM=INSTANT
+mysql-timeout	B.start_ms	301
+mysql-timeout	C.sql	SELECT amount FROM orders WHERE id = 1
+mysql-timeout	C.start_ms	601
+mysql-timeout	D.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+mysql-timeout	D.start_ms	900
+mysql-timeout	at1500.processlist.A	|
+mysql-timeout	at1500.processlist.B	Waiting for table metadata lock | ALTER TABLE orders ADD COLUMN coupon_id INT NULL, ALGORITHM=INSTANT
+mysql-timeout	at1500.processlist.C	Waiting for table metadata lock | SELECT amount FROM orders WHERE id = 1
+mysql-timeout	at1500.processlist.D	Waiting for table metadata lock | UPDATE orders SET amount = amount + 1 WHERE id = 2
+mysql-timeout	at1500.metadata_locks.0	A SHARED_READ TRANSACTION GRANTED
+mysql-timeout	at1500.metadata_locks.1	B SHARED_UPGRADABLE TRANSACTION GRANTED
+mysql-timeout	at1500.metadata_locks.2	B EXCLUSIVE TRANSACTION PENDING
+mysql-timeout	at1500.metadata_locks.3	C SHARED_READ TRANSACTION PENDING
+mysql-timeout	at1500.metadata_locks.4	D SHARED_WRITE TRANSACTION PENDING
+mysql-timeout	B.end_ms	2304
+mysql-timeout	B.waited_ms	2004
+mysql-timeout	B.result	error errno=1205 sqlstate=HY000 message=Lock wait timeout exceeded; try restarting transaction
+mysql-timeout	C.end_ms	2305
+mysql-timeout	C.waited_ms	1704
+mysql-timeout	C.result	ok
+mysql-timeout	D.end_ms	2306
+mysql-timeout	D.waited_ms	1406
+mysql-timeout	D.result	ok affected=1
+mysql-timeout	at2800.processlist.A	|
+mysql-timeout	at2800.processlist.B	|
+mysql-timeout	at2800.processlist.C	|
+mysql-timeout	at2800.processlist.D	|
+mysql-timeout	at2800.metadata_locks.0	A SHARED_READ TRANSACTION GRANTED
+mysql-timeout	A3.sql	COMMIT
+mysql-timeout	A3.start_ms	4000
+mysql-timeout	A3.end_ms	4003
+mysql-timeout	A3.waited_ms	3
+mysql-timeout	A3.result	ok affected=0
+mysql-timeout	columns_after	id,customer_id,amount,note
+mysql-inplace-end	rows	3000000
+mysql-inplace-end	B.state.0	1ms
+mysql-inplace-end	B.sql	ALTER TABLE orders ADD INDEX idx_customer (customer_id), ALGORITHM=INPLACE, LOCK=NONE
+mysql-inplace-end	B.start_ms	1
+mysql-inplace-end	B.state.1	23ms alter table (read PK and internal sort)
+mysql-inplace-end	A1.sql	START TRANSACTION
+mysql-inplace-end	A1.start_ms	499
+mysql-inplace-end	A1.end_ms	501
+mysql-inplace-end	A1.waited_ms	2
+mysql-inplace-end	A1.result	ok affected=0
+mysql-inplace-end	A2.sql	SELECT amount FROM orders WHERE id = 1
+mysql-inplace-end	A2.start_ms	503
+mysql-inplace-end	A2.end_ms	504
+mysql-inplace-end	A2.waited_ms	1
+mysql-inplace-end	A2.result	ok
+mysql-inplace-end	D.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+mysql-inplace-end	D.start_ms	1000
+mysql-inplace-end	D.end_ms	1003
+mysql-inplace-end	D.waited_ms	3
+mysql-inplace-end	D.result	ok affected=1
+mysql-inplace-end	B.state.2	1296ms Waiting for table metadata lock
+mysql-inplace-end	B.waiting_seen_ms	1296
+mysql-inplace-end	C.sql	SELECT amount FROM orders WHERE id = 3
+mysql-inplace-end	C.start_ms	1596
+mysql-inplace-end	before_commit.processlist.A	|
+mysql-inplace-end	before_commit.processlist.B	Waiting for table metadata lock | ALTER TABLE orders ADD INDEX idx_customer (customer_id), ALGORITHM=INPLACE, LOCK=NONE
+mysql-inplace-end	before_commit.processlist.C	Waiting for table metadata lock | SELECT amount FROM orders WHERE id = 3
+mysql-inplace-end	before_commit.processlist.D	|
+mysql-inplace-end	before_commit.metadata_locks.0	A SHARED_READ TRANSACTION GRANTED
+mysql-inplace-end	before_commit.metadata_locks.1	B SHARED_UPGRADABLE TRANSACTION GRANTED
+mysql-inplace-end	before_commit.metadata_locks.2	null SHARED EXPLICIT PENDING
+mysql-inplace-end	before_commit.metadata_locks.3	B EXCLUSIVE TRANSACTION PENDING
+mysql-inplace-end	before_commit.metadata_locks.4	C SHARED_READ TRANSACTION PENDING
+mysql-inplace-end	A3.sql	COMMIT
+mysql-inplace-end	A3.start_ms	12003
+mysql-inplace-end	A3.end_ms	12005
+mysql-inplace-end	A3.waited_ms	2
+mysql-inplace-end	A3.result	ok affected=0
+mysql-inplace-end	B.end_ms	12023
+mysql-inplace-end	B.waited_ms	12022
+mysql-inplace-end	B.result	ok affected=0
+mysql-inplace-end	C.end_ms	12023
+mysql-inplace-end	C.waited_ms	10427
+mysql-inplace-end	C.result	ok
+pg-queue	lock_timeout.default	0
+pg-queue	A1.sql	BEGIN
+pg-queue	A1.start_ms	1
+pg-queue	A1.end_ms	2
+pg-queue	A1.waited_ms	1
+pg-queue	A1.result	ok
+pg-queue	A2.sql	SELECT count(*) FROM orders
+pg-queue	A2.start_ms	2
+pg-queue	A2.end_ms	3
+pg-queue	A2.waited_ms	1
+pg-queue	A2.result	ok affected=1
+pg-queue	B.sql	ALTER TABLE orders ADD COLUMN coupon_id int
+pg-queue	B.start_ms	299
+pg-queue	C.sql	SELECT amount FROM orders WHERE id = 1
+pg-queue	C.start_ms	600
+pg-queue	D.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-queue	D.start_ms	900
+pg-queue	at1500.activity.A	idle in transaction wait=Client/ClientRead blocked_by=- | SELECT count(*) FROM orders
+pg-queue	at1500.activity.B	active wait=Lock/relation blocked_by=A | ALTER TABLE orders ADD COLUMN coupon_id int
+pg-queue	at1500.activity.C	active wait=Lock/relation blocked_by=B | SELECT amount FROM orders WHERE id = 1
+pg-queue	at1500.activity.D	active wait=Lock/relation blocked_by=B | UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-queue	at1500.pg_locks.0	A AccessShareLock granted=true
+pg-queue	at1500.pg_locks.1	B AccessExclusiveLock granted=false
+pg-queue	at1500.pg_locks.2	C AccessShareLock granted=false
+pg-queue	at1500.pg_locks.3	D RowExclusiveLock granted=false
+pg-queue	A3.sql	COMMIT
+pg-queue	A3.start_ms	3001
+pg-queue	A3.end_ms	3006
+pg-queue	A3.waited_ms	5
+pg-queue	A3.result	ok
+pg-queue	B.end_ms	3009
+pg-queue	B.waited_ms	2710
+pg-queue	B.result	ok
+pg-queue	C.end_ms	3009
+pg-queue	C.waited_ms	2410
+pg-queue	C.result	ok affected=1
+pg-queue	D.end_ms	3010
+pg-queue	D.waited_ms	2110
+pg-queue	D.result	ok affected=1
+pg-queue	columns_after	id,customer_id,amount,coupon_id
+pg-lock-timeout	lock_timeout.default	0
+pg-lock-timeout	B.lock_timeout	2s
+pg-lock-timeout	A1.sql	BEGIN
+pg-lock-timeout	A1.start_ms	1
+pg-lock-timeout	A1.end_ms	2
+pg-lock-timeout	A1.waited_ms	1
+pg-lock-timeout	A1.result	ok
+pg-lock-timeout	A2.sql	SELECT count(*) FROM orders
+pg-lock-timeout	A2.start_ms	3
+pg-lock-timeout	A2.end_ms	4
+pg-lock-timeout	A2.waited_ms	1
+pg-lock-timeout	A2.result	ok affected=1
+pg-lock-timeout	B.sql	ALTER TABLE orders ADD COLUMN coupon_id int
+pg-lock-timeout	B.start_ms	300
+pg-lock-timeout	C.sql	SELECT amount FROM orders WHERE id = 1
+pg-lock-timeout	C.start_ms	600
+pg-lock-timeout	D.sql	UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-lock-timeout	D.start_ms	900
+pg-lock-timeout	at1500.activity.A	idle in transaction wait=Client/ClientRead blocked_by=- | SELECT count(*) FROM orders
+pg-lock-timeout	at1500.activity.B	active wait=Lock/relation blocked_by=A | ALTER TABLE orders ADD COLUMN coupon_id int
+pg-lock-timeout	at1500.activity.C	active wait=Lock/relation blocked_by=B | SELECT amount FROM orders WHERE id = 1
+pg-lock-timeout	at1500.activity.D	active wait=Lock/relation blocked_by=B | UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-lock-timeout	at1500.pg_locks.0	A AccessShareLock granted=true
+pg-lock-timeout	at1500.pg_locks.1	B AccessExclusiveLock granted=false
+pg-lock-timeout	at1500.pg_locks.2	C AccessShareLock granted=false
+pg-lock-timeout	at1500.pg_locks.3	D RowExclusiveLock granted=false
+pg-lock-timeout	B.end_ms	2304
+pg-lock-timeout	B.waited_ms	2004
+pg-lock-timeout	B.result	error errno= sqlstate=55P03 message=canceling statement due to lock timeout
+pg-lock-timeout	C.end_ms	2305
+pg-lock-timeout	C.waited_ms	1705
+pg-lock-timeout	C.result	ok affected=1
+pg-lock-timeout	D.end_ms	2308
+pg-lock-timeout	D.waited_ms	1407
+pg-lock-timeout	D.result	ok affected=1
+pg-lock-timeout	at2800.activity.A	idle in transaction wait=Client/ClientRead blocked_by=- | SELECT count(*) FROM orders
+pg-lock-timeout	at2800.activity.B	idle wait=Client/ClientRead blocked_by=- | ALTER TABLE orders ADD COLUMN coupon_id int
+pg-lock-timeout	at2800.activity.C	idle wait=Client/ClientRead blocked_by=- | SELECT amount FROM orders WHERE id = 1
+pg-lock-timeout	at2800.activity.D	idle wait=Client/ClientRead blocked_by=- | UPDATE orders SET amount = amount + 1 WHERE id = 2
+pg-lock-timeout	at2800.pg_locks.0	A AccessShareLock granted=true
+pg-lock-timeout	A3.sql	COMMIT
+pg-lock-timeout	A3.start_ms	3999
+pg-lock-timeout	A3.end_ms	4001
+pg-lock-timeout	A3.waited_ms	2
+pg-lock-timeout	A3.result	ok
+pg-lock-timeout	columns_after	id,customer_id,amount

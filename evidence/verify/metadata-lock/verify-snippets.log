@@ -1,0 +1,18 @@
+step=start images=mysql:8.4.13,postgres:17.12
+step=ready
+check=find-blockers statements=3
+check=find-blockers query=1 PROCESSLIST_ID=A LOCK_TYPE=SHARED_READ LOCK_DURATION=TRANSACTION LOCK_STATUS=GRANTED PROCESSLIST_INFO=NULL
+check=find-blockers query=1 PROCESSLIST_ID=B LOCK_TYPE=SHARED_UPGRADABLE LOCK_DURATION=TRANSACTION LOCK_STATUS=GRANTED PROCESSLIST_INFO=ALTER TABLE orders ADD COLUMN coupon_id INT NULL
+check=find-blockers query=1 PROCESSLIST_ID=B LOCK_TYPE=EXCLUSIVE LOCK_DURATION=TRANSACTION LOCK_STATUS=PENDING PROCESSLIST_INFO=ALTER TABLE orders ADD COLUMN coupon_id INT NULL
+check=find-blockers query=1 PROCESSLIST_ID=C LOCK_TYPE=SHARED_READ LOCK_DURATION=TRANSACTION LOCK_STATUS=PENDING PROCESSLIST_INFO=SELECT amount FROM orders WHERE id = 1
+check=find-blockers query=2 trx_mysql_thread_id=A trx_started=<time> trx_state=RUNNING trx_query=NULL
+check=find-blockers query=3 waiting_pid=B waiting_lock_type=EXCLUSIVE waiting_query=ALTER TABLE orders ADD COLUMN coupon_id INT NULL blocking_pid=A blocking_lock_type=SHARED_READ sql_kill_blocking_query=KILL QUERY A
+check=find-blockers query=3 waiting_pid=C waiting_lock_type=SHARED_READ waiting_query=SELECT amount FROM orders WHERE id = 1 blocking_pid=A blocking_lock_type=SHARED_READ sql_kill_blocking_query=KILL QUERY A
+check=find-blockers query=3 waiting_pid=B waiting_lock_type=EXCLUSIVE waiting_query=ALTER TABLE orders ADD COLUMN coupon_id INT NULL blocking_pid=B blocking_lock_type=SHARED_UPGRADABLE sql_kill_blocking_query=KILL QUERY B
+check=find-blockers query=3 waiting_pid=C waiting_lock_type=SHARED_READ waiting_query=SELECT amount FROM orders WHERE id = 1 blocking_pid=B blocking_lock_type=SHARED_UPGRADABLE sql_kill_blocking_query=KILL QUERY B
+check=typescript-metadataLockHolders holders=A:SHARED_READ result=pass
+check=typescript-alterWithShortLockWait lock_wait_timeout=1 retries_at_ms=1008 a_commit_ms=2206 succeeded_attempt=2 done_ms=2230 queued_select_done_ms=1008 session_timeout_after=31536000 column_added=true result=pass
+check=go-Blockers blocking=A state="idle in transaction" query="SELECT pg_backend_pid()" result=pass
+check=go-AlterWithLockTimeout lock_timeout=1s retries_at_ms=1007 a_commit_ms=2204 succeeded_attempt=2 done_ms=2206 err=<nil> column_added=true session_lock_timeout_after=0 result=pass
+check=go-other-error err="ERROR: column \"coupon_id\" of relation \"orders\" already exists (SQLSTATE 42701)" is_lock_timeout=false result=pass
+step=done

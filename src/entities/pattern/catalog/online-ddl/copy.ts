@@ -1,0 +1,71 @@
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the online DDL scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "온라인 DDL 시뮬레이션",
+    observed: (engine: string) => `${engine}에서 관찰`,
+    rows: {
+      "copy-add-index": "ALTER ADD INDEX, ALGORITHM=COPY",
+      "inplace-add-index": "ALTER ADD INDEX, ALGORITHM=INPLACE",
+      "instant-add-column": "ALTER ADD COLUMN, ALGORITHM=INSTANT",
+      "copy-change-type": "ALTER MODIFY BIGINT",
+      "pg-create-index": "CREATE INDEX",
+      "pg-create-index-concurrently": "CREATE INDEX CONCURRENTLY",
+      "pg-change-type": "ALTER COLUMN TYPE bigint",
+      "pg-add-column-default": "ADD COLUMN DEFAULT 0",
+      "pt-osc-add-column": "pt-online-schema-change",
+      update: "다른 세션의 UPDATE",
+      updates: "다른 세션의 UPDATE, 200ms마다",
+    },
+    short: { copy: "COPY", inplace: "INPLACE" },
+    phases: { setup: "준비", work: "작업", waiting: "대기", swap: "교체" },
+    events: {
+      ddl: "DDL 시작",
+      update: "UPDATE 전송",
+      waiting: "UPDATE가 DDL이 끝나기를 기다림",
+      ran: "UPDATE가 DDL과 함께 끝남",
+      triggers: "새 테이블과 트리거를 만들고 행 복사 시작",
+      swap: "RENAME TABLE로 두 테이블 교체",
+    },
+    ends: {
+      blocked: (ddl: string, update: string) => `DDL ${ddl}, UPDATE ${update} 대기`,
+      online: (ddl: string, update: string) => `DDL ${ddl}, UPDATE ${update}에 끝남`,
+      ptosc: (count: number, max: string) => `UPDATE ${count}건 모두 성공, 최대 ${max}`,
+    },
+    updateValue: (ms: string) => `UPDATE ${ms}`,
+  },
+  en: {
+    title: "Online DDL simulation",
+    observed: (engine: string) => `observed on ${engine}`,
+    rows: {
+      "copy-add-index": "ALTER ADD INDEX, ALGORITHM=COPY",
+      "inplace-add-index": "ALTER ADD INDEX, ALGORITHM=INPLACE",
+      "instant-add-column": "ALTER ADD COLUMN, ALGORITHM=INSTANT",
+      "copy-change-type": "ALTER MODIFY BIGINT",
+      "pg-create-index": "CREATE INDEX",
+      "pg-create-index-concurrently": "CREATE INDEX CONCURRENTLY",
+      "pg-change-type": "ALTER COLUMN TYPE bigint",
+      "pg-add-column-default": "ADD COLUMN DEFAULT 0",
+      "pt-osc-add-column": "pt-online-schema-change",
+      update: "UPDATE from another session",
+      updates: "UPDATE every 200 ms from another session",
+    },
+    short: { copy: "COPY", inplace: "INPLACE" },
+    phases: { setup: "setup", work: "work", waiting: "waiting", swap: "swap" },
+    events: {
+      ddl: "DDL starts",
+      update: "UPDATE sent",
+      waiting: "the UPDATE waits for the DDL to finish",
+      ran: "the UPDATE finishes during the DDL",
+      triggers: "new table and triggers created, row copy starts",
+      swap: "RENAME TABLE swaps the two tables",
+    },
+    ends: {
+      blocked: (ddl: string, update: string) => `DDL ${ddl}, UPDATE waited ${update}`,
+      online: (ddl: string, update: string) => `DDL ${ddl}, UPDATE done in ${update}`,
+      ptosc: (count: number, max: string) => `all ${count} UPDATEs succeeded, slowest ${max}`,
+    },
+    updateValue: (ms: string) => `UPDATE ${ms}`,
+  },
+} as const satisfies Record<Locale, unknown>;

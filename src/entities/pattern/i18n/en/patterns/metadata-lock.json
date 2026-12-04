@@ -1,0 +1,14 @@
+{
+  "summary": "Protects a table's structure while transactions use it, so a waiting DDL statement also blocks every query queued behind it.",
+  "description": "MySQL takes a metadata lock on each table a transaction uses and releases it when the transaction ends. ALTER TABLE needs an exclusive metadata lock, so it waits while a transaction that read the table is open. SELECT and UPDATE statements that arrive after the waiting exclusive request wait as well, and one open transaction stops the whole table. On PostgreSQL, the ACCESS EXCLUSIVE lock most ALTER TABLE forms take forms the same queue. Set a short MySQL lock_wait_timeout or PostgreSQL lock_timeout for the DDL session only, and retry.",
+  "aliases": [
+    "MDL",
+    "Waiting for table metadata lock",
+    "ACCESS EXCLUSIVE",
+    "AccessExclusiveLock",
+    "lock_wait_timeout",
+    "lock_timeout",
+    "55P03",
+    "performance_schema.metadata_locks"
+  ]
+}

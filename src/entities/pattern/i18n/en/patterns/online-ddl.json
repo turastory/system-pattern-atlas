@@ -1,0 +1,14 @@
+{
+  "summary": "Changes a table's schema while allowing concurrent reads and writes, holding exclusive locks only briefly or not at all.",
+  "description": "Changes the structure of a table in service without blocking reads and writes. MySQL InnoDB supports ALGORITHM=INSTANT, which changes only metadata, and ALGORITHM=INPLACE with LOCK=NONE, which alters the table in place without copying it; when neither applies, it copies the table and blocks writes (ALGORITHM=COPY). PostgreSQL builds an index without blocking writes with CREATE INDEX CONCURRENTLY. For changes that need the table rebuilt, gh-ost or pt-online-schema-change copies rows into a shadow table in chunks, applies ongoing changes to it, and swaps it in by renaming. Every method takes an exclusive lock briefly at the start or the end, so it waits when a long transaction is open.",
+  "aliases": [
+    "online schema change",
+    "gh-ost",
+    "pt-online-schema-change",
+    "ALGORITHM=INSTANT",
+    "ALGORITHM=INPLACE",
+    "LOCK=NONE",
+    "CREATE INDEX CONCURRENTLY",
+    "shadow table"
+  ]
+}

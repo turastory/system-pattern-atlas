@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When you add an index or a column to a MySQL table in service. With ALGORITHM and LOCK stated, MySQL refuses a change it can't make that way with an error instead of running it. In the recorded runs an INSTANT index add was refused with ERROR 1845 and an INPLACE column type change with ERROR 1846, and the table stayed as it was.",
+    "When you want to know in advance whether a DDL rewrites the table. The MySQL docs explain that 0 rows affected means the table wasn't copied, and a nonzero count means it was rebuilt. In the recorded runs the COPY index add reported 3000000 rows affected and the INSTANT column add reported 0. Run it first on a small copy with the same structure as the production table.",
+    "When you build an index on a PostgreSQL table in production. A plain CREATE INDEX blocks writes until the build ends. In the recorded runs on 3,000,000 rows an UPDATE waited 1030 ms, and under CREATE INDEX CONCURRENTLY it finished in 54 ms.",
+    "When a change that rewrites the table, such as a new column type, has to run on a large table. MySQL copies under ALGORITHM=COPY while blocking writes, and PostgreSQL's ALTER COLUMN TYPE rewrites the table under an ACCESS EXCLUSIVE lock. In the recorded runs the UPDATE waited 2836 ms and 1557 ms. Copying into a shadow table in chunks with gh-ost or pt-online-schema-change lets writes go on."
+  ],
+  "whenNotToUse": [
+    "When a long transaction that read the table is open. Online DDL also takes an exclusive metadata lock briefly at the end (the commit phase), and at the start when the change requires it. The lock waits until that transaction ends, and queries that arrive meanwhile are blocked too. Given lock_wait_timeout=2 and 3 tries to create triggers for the test (the defaults are 60 seconds and 10 tries), pt-online-schema-change waited for the same lock while creating its triggers and exited with code 12 after 10538 ms. Check for long transactions first, and give the DDL session a short lock wait timeout.",
+    "When you run CREATE INDEX CONCURRENTLY inside a transaction. PostgreSQL refuses this command inside a transaction block (SQLSTATE 25001). If the migration tool wraps statements in a transaction, run this one outside it.",
+    "When you leave a failed CREATE INDEX CONCURRENTLY as it is. A failure such as a uniqueness violation leaves an INVALID index behind. Queries don't use it, but writes still pay for it. In the recorded run a build failed with 23505, left a valid=false index, and DROP INDEX CONCURRENTLY removed it.",
+    "When you use pt-online-schema-change on a table that already has triggers. The docs say the tool won't work if any triggers are already defined on the table. gh-ost reads the binlog instead of using triggers."
+  ],
+  "cases": [
+    {
+      "title": "GitHub: gh-ost follows the binlog without triggers",
+      "scenario": "GitHub built gh-ost, which reads the binlog instead of using triggers. GitHub reports that trigger-based tools caused near or complete lock downs in production, and that while they can suspend the row copy, they can't suspend the triggers. The tool connects as a replica, reads the binary log, and writes row copies and applied changes to the ghost table over one connection. It checks replication lag with a heartbeat and stops writing while throttled, and an operator can postpone the cut-over.",
+      "sourceLabel": "GitHub Blog: gh-ost: GitHub's online migration tool for MySQL (2016)",
+      "sourceUrl": "https://github.blog/news-insights/company-news/gh-ost-github-s-online-migration-tool-for-mysql/"
+    },
+    {
+      "title": "pt-online-schema-change: swap with triggers and RENAME TABLE",
+      "scenario": "The tool creates an empty copy of the table, alters it, and copies rows in small chunks. Meanwhile triggers on the original table update the matching rows in the new one, and at the end an atomic RENAME TABLE swaps the two. It sets lock_wait_timeout=60 and innodb_lock_wait_timeout=1 on its own session so that it is more likely than other transactions to be the victim of lock contention.",
+      "sourceLabel": "Percona Toolkit Docs: pt-online-schema-change",
+      "sourceUrl": "https://docs.percona.com/percona-toolkit/pt-online-schema-change.html"
+    },
+    {
+      "title": "MySQL docs: check rows affected to see whether the table was copied (docs example)",
+      "scenario": "A nonzero rows affected count means the table was rebuilt. In the docs example a column type change returns Query OK, 1671168 rows affected (1 min 35.54 sec), and 0 rows affected means the table wasn't copied. The docs suggest cloning the production table and running the DDL on sample data first.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Online DDL Performance and Concurrency",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-performance.html"
+    },
+    {
+      "title": "PostgreSQL docs: recovering from a failed CONCURRENTLY build (docs example)",
+      "scenario": "A failed CONCURRENTLY build leaves an invalid index behind. When CREATE INDEX CONCURRENTLY fails on a deadlock or a uniqueness violation, the leftover index is ignored by queries but still costs updates. The recommended recovery is to drop the index and run CREATE INDEX CONCURRENTLY again; REINDEX INDEX CONCURRENTLY can also rebuild it.",
+      "sourceLabel": "PostgreSQL 17 Documentation: CREATE INDEX, Building Indexes Concurrently",
+      "sourceUrl": "https://www.postgresql.org/docs/17/sql-createindex.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Metadata Lock",
+      "slug": "metadata-lock",
+      "reason": "The wait online DDL can't avoid. When the brief exclusive lock at the end waits behind a long transaction, every query on the table lines up behind it."
+    },
+    {
+      "name": "Change Data Capture",
+      "slug": "change-data-capture",
+      "reason": "The approach gh-ost uses. It reads the binlog and applies changes to the shadow table, so it needs no triggers."
+    },
+    {
+      "name": "Schema migration",
+      "reason": "The process that ships online DDL. GitHub changes schemas several times a day and applies the changes with an online schema migration tool to minimize user-facing impact."
+    },
+    {
+      "name": "Replication lag",
+      "reason": "MySQL online DDL causes replication lag on replicas. GitHub explains that the replication stream serializes the ALTER, which causes lag. gh-ost and pt-online-schema-change watch replication lag and pause the copy."
+    }
+  ]
+}
