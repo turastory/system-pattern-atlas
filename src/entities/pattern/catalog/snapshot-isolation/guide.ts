@@ -49,6 +49,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "직렬화 가능 스냅샷 격리",
+      slug: "serializable-snapshot-isolation",
       reason:
         "스냅샷 격리 위에서 위험한 읽기/쓰기 의존을 찾아 한쪽을 되돌립니다. 쓰기 스큐와 읽기 전용 이상까지 막고, PostgreSQL SERIALIZABLE이 이 방식입니다.",
     },

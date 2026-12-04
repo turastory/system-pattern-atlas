@@ -87,6 +87,7 @@ export const STORY: Record<
         term: "SSI",
         gloss:
           "Serializable Snapshot Isolation. 트랜잭션 사이의 읽기/쓰기 의존을 추적해 한쪽을 40001로 되돌립니다.",
+        slug: "serializable-snapshot-isolation",
       },
       {
         term: "교착 상태",
@@ -223,6 +224,7 @@ export const STORY: Record<
         term: "SSI",
         gloss:
           "Serializable Snapshot Isolation. It tracks read/write dependencies between transactions and rolls one side back with 40001.",
+        slug: "serializable-snapshot-isolation",
       },
       {
         term: "Deadlock",

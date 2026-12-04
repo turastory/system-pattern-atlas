@@ -53,6 +53,7 @@ export const STORY: Record<
         term: "읽기 스큐",
         gloss:
           "한 트랜잭션의 두 읽기 사이에 다른 트랜잭션이 커밋해, 서로 맞아야 할 값이 한쪽 쿼리에만 반영되는 이상입니다.",
+        slug: "read-skew",
       },
       {
         term: "스냅샷 격리",
@@ -77,6 +78,7 @@ export const STORY: Record<
         term: "SSI",
         gloss:
           "스냅샷 격리 위에서 두 개의 연속된 읽기/쓰기 의존을 찾아 한 트랜잭션을 되돌리는 방식입니다. PostgreSQL SERIALIZABLE이 이 방식입니다.",
+        slug: "serializable-snapshot-isolation",
       },
     ],
     chapters: [
@@ -166,6 +168,7 @@ export const STORY: Record<
         term: "Read skew",
         gloss:
           "Another transaction commits between two reads of one transaction, so values that must agree are reflected in only one of the queries.",
+        slug: "read-skew",
       },
       {
         term: "Snapshot isolation",
@@ -192,6 +195,7 @@ export const STORY: Record<
         term: "SSI",
         gloss:
           "Finds two consecutive read/write dependencies on top of snapshot isolation and rolls one transaction back. PostgreSQL SERIALIZABLE works this way.",
+        slug: "serializable-snapshot-isolation",
       },
     ],
     chapters: [

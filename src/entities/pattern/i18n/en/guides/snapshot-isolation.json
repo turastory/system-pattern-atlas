@@ -38,6 +38,7 @@
     },
     {
       "name": "Serializable Snapshot Isolation",
+      "slug": "serializable-snapshot-isolation",
       "reason": "Finds dangerous read/write dependencies on top of snapshot isolation and rolls one side back. It also stops write skew and the read-only anomaly; PostgreSQL SERIALIZABLE works this way."
     },
     {
