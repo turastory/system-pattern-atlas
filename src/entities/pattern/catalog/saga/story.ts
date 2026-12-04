@@ -37,6 +37,7 @@ export const STORY: Record<
       {
         term: "보상 트랜잭션",
         gloss: "이미 커밋한 단계의 효과를 업무상 상쇄하는 트랜잭션입니다.",
+        slug: "compensating-transaction",
       },
       {
         term: "semantic lock",
@@ -167,6 +168,7 @@ export const STORY: Record<
       {
         term: "Compensating transaction",
         gloss: "A transaction that offsets the business effect of a step that already committed.",
+        slug: "compensating-transaction",
       },
       {
         term: "Semantic lock",

@@ -48,6 +48,7 @@
     },
     {
       "name": "Compensating Transaction",
+      "slug": "compensating-transaction",
       "reason": "Use it to undo a single operation without coordinating several steps. A saga keeps one per step and runs them in reverse from the point of failure."
     }
   ]

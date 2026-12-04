@@ -43,6 +43,11 @@
       "name": "Two-Phase Commit",
       "slug": "two-phase-commit",
       "reason": "Use it when another store must change at the same moment as the source. Both stores must support a distributed transaction such as XA, and participants hold locks until the decision."
+    },
+    {
+      "name": "Per-Partition Ordering",
+      "slug": "partition-ordering",
+      "reason": "Use it with CDC. The primary key becomes the message key, so changes to one row land in one partition and a consumer applies them in partition order."
     }
   ]
 }

@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "보상 트랜잭션",
+      slug: "compensating-transaction",
       reason:
         "여러 단계를 조율하지 않고 한 작업만 되돌릴 때 씁니다. 사가는 단계마다 이것을 하나씩 두고 실패 지점에서 역순으로 실행합니다.",
     },
