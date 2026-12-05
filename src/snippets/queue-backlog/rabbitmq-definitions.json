@@ -1,0 +1,46 @@
+{
+  "rabbit_version": "4.1",
+  "exchanges": [
+    {
+      "name": "jobs.expired",
+      "vhost": "/",
+      "type": "fanout",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "jobs",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "classic",
+        "x-message-ttl": 900,
+        "x-dead-letter-exchange": "jobs.expired"
+      }
+    },
+    {
+      "name": "jobs.expired",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "classic"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "source": "jobs.expired",
+      "vhost": "/",
+      "destination": "jobs.expired",
+      "destination_type": "queue",
+      "routing_key": "",
+      "arguments": {}
+    }
+  ]
+}

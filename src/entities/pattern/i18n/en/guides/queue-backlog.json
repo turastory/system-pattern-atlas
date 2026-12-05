@@ -1,0 +1,63 @@
+{
+  "whenToUse": [
+    "When queue latency stays up after a burst or an outage ends. The AWS Builders' Library explains that once arrivals exceed the processing rate, latency keeps growing, and working through the backlog back to the fast mode can take a long time. It also gives an example: if the messages queued in the 30 minutes before operators mitigate are 10x what the consumer side can process, working through the backlog and recovering takes 300 minutes.",
+    "When the age of queued messages grows. AWS focuses on measuring the age of messages in the queue rather than the latency the producer sees. SQS provides the time each message reached the queue, so each dequeue can record how far behind the system is.",
+    "When nobody can use the results anymore. AWS notes that with a backlog, work can be completed too late for the results to be useful. Facebook explains that with a long queue, the user behind the first-in request may already have aborted the action.",
+    "When normal utilization is close to 1. Small fluctuations then make waits grow a lot. Marc Brooker explains that the average number of messages in an M/M/1 queue is ρ / (1 - ρ): 1 at ρ = 0.5, 99 at ρ = 0.99."
+  ],
+  "whenNotToUse": [
+    "When the average arrival rate stays above the processing rate. Recovery isn't slow; it never comes. Azure Architecture Center says that if the average producer rate exceeds the consumer rate, the queue continues to grow and latency increases. Add consumers or shed work at the producer.",
+    "When one message keeps failing and consumption stops. That's a poison message. The backlog is a result; take out the failing message first.",
+    "When a small backlog is expected. AWS says backlogs are expected, and are okay, for some messages. In AWS IoT, a separate first-attempt age tells a backlog from devices that are offline or read slowly apart from a system-wide one."
+  ],
+  "cases": [
+    {
+      "title": "GitHub, October 21, 2018",
+      "scenario": "Messages that outlived a TTL were dropped while processing the backlog after the database recovery. To protect data, GitHub paused webhook delivery and GitHub Pages builds, and over five million hook events and 80 thousand Pages builds queued up. When processing resumed, about 200,000 webhook payloads that had outlived an internal TTL were dropped; GitHub paused processing and raised the TTL. It set the status to green at 23:03 UTC the next day, after the whole backlog was processed.",
+      "sourceLabel": "GitHub Blog: October 21 post-incident analysis",
+      "sourceUrl": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+    },
+    {
+      "title": "AWS Lambda, June 13, 2023, us-east-1",
+      "scenario": "Processing the backlog of asynchronous events took about two more hours after synchronous invocations recovered. While one cell could not provision execution environments, the event backlog of asynchronous and streaming event sources grew. Synchronous invocations recovered at 1:45 PM PDT, and the asynchronous event backlog was processed by 3:37 PM.",
+      "sourceLabel": "AWS: Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region (June 13, 2023)",
+      "sourceUrl": "https://aws.amazon.com/message/061323/"
+    },
+    {
+      "title": "Amazon EC2 DWFM, October 2025, us-east-1",
+      "scenario": "Work that couldn't finish in time was queued again and DWFM entered congestive collapse. After DynamoDB recovered, DWFM tried to re-establish leases with many physical servers, but the work timed out before completing and work to reattempt it was queued. Processing times came down only after engineers throttled incoming work and restarted selected hosts, which cleared the queues.",
+      "sourceLabel": "AWS: Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region",
+      "sourceUrl": "https://aws.amazon.com/message/101925/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "Rejects requests over the processing limit early instead of queuing them. It stops a backlog before it builds."
+    },
+    {
+      "name": "Backpressure",
+      "slug": "backpressure",
+      "reason": "Slows producers to what consumers can take. Use it when producers can be slowed."
+    },
+    {
+      "name": "Horizontal Pod Autoscaler",
+      "reason": "Adds consumer Pods based on a metric. It can compare an external metric with a target, adding spare capacity so recovery comes sooner."
+    },
+    {
+      "name": "Little's Law",
+      "reason": "Relates queue length to waiting time. The average number of messages in the system divided by the average arrival rate gives the average time in the system (W = L / λ)."
+    },
+    {
+      "name": "Metastable Failure",
+      "slug": "metastable-failure",
+      "reason": "When late work and retries from a backlog form a feedback loop, the overload continues after the trigger ends. That entry covers the feedback."
+    },
+    {
+      "name": "Poison Message",
+      "slug": "poison-message",
+      "reason": "A message that keeps failing blocks consumption, so the messages behind it pile up. A common cause of backlogs."
+    }
+  ]
+}

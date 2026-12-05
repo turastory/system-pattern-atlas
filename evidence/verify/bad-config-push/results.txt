@@ -1,0 +1,23 @@
+STEP start image=python:3.13-slim
+python_version=Python 3.13.18
+STEP start done
+STEP global start
+scenario=global nodes=6 accepted=6 failed=6 push_ms=2
+STEP global done
+STEP staged-nohalt start
+scenario=staged-nohalt wave=1 pushed=1 t_ms=0
+scenario=staged-nohalt wave=2 pushed=2 t_ms=2056
+scenario=staged-nohalt wave=3 pushed=3 t_ms=4100
+scenario=staged-nohalt nodes=6 reached=6 max_failed=6 failed_end=6
+STEP staged-nohalt done
+STEP staged-halt start
+scenario=staged-halt wave=1 pushed=1 t_ms=1
+scenario=staged-halt nodes=6 reached=1 max_failed=1 detect_ms=2 failed_end=0 versions_end=[6]
+STEP staged-halt done
+STEP invalid start
+scenario=invalid nodes=6 rejected=6 failed=0 kept_version=[8] last_good=8
+STEP invalid done
+checks=[True, True, True, True]
+result=pass
+STEP cleanup start
+STEP cleanup done

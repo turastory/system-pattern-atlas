@@ -1,0 +1,53 @@
+{
+  "whenToUse": [
+    "When many servers or regions fail together right after a config change. If an outage started with no code deploy, look first at data changes such as configs, policies, rules and feature files. Google Cloud's June 2025 outage was triggered by a policy data change, and the code path that failed was never exercised during the region-by-region binary rollout before it.",
+    "When configs ship down a path faster and less checked than code. Cloudflare's WAF rules spread worldwide in seconds through Quicksilver, and skipped its staged software rollout by design to respond to threats quickly.",
+    "When a generated config file is pushed to the whole fleet on a schedule. Cloudflare's Bot Management feature file is refreshed every few minutes and published to its entire network. On 18 November 2025 good and bad files went out in turn every five minutes, so the system recovered and then failed again.",
+    "When a change spread everywhere despite a canary or staged rollout. In the April 2016 Google Compute Engine outage the canary step identified the new configuration as unsafe, but that conclusion never reached the push process."
+  ],
+  "whenNotToUse": [
+    "When a new code binary just went out. Staged rollout and rollback of code are covered by the canary release and rollback entries. As in Google Cloud's June 2025 outage, though, new code may first run only on a later config change.",
+    "When the config is unchanged and the system falls over under growing load. Overload and its feedback loops are covered by the retry storm and metastable failure entries.",
+    "When other servers that got the same config are fine. A bad config push makes the servers that got the same value fail together. If only one server misbehaves, look at its hardware or state first."
+  ],
+  "cases": [
+    {
+      "title": "Cloudflare WAF, 2 July 2019",
+      "scenario": "A WAF rule with a regular expression that backtracked enormously spread globally in seconds. Though it was in simulate mode, CPUs serving HTTP traffic spiked to nearly 100% across the network and visitors got 502 errors for 27 minutes. A global kill of the WAF restored service, and Cloudflare decided to roll out WAF rules in stages too.",
+      "sourceLabel": "Cloudflare Blog: Details of the Cloudflare outage on July 2, 2019",
+      "sourceUrl": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+    },
+    {
+      "title": "Google Compute Engine, 11 April 2016",
+      "scenario": "A bad network configuration that the canary had caught was rolled out anyway. Removing an unused IP block triggered a bug in the configuration management software, and a second bug kept the canary's conclusion from reaching the push process. GCE instances in all regions lost external connectivity for 18 minutes.",
+      "sourceLabel": "Google Cloud Status Dashboard: Google Compute Engine Incident #16007",
+      "sourceUrl": "https://status.cloud.google.com/incident/compute/16007"
+    },
+    {
+      "title": "Google Cloud Service Control, 12 June 2025",
+      "scenario": "Policy data with blank fields replicated globally within seconds. Service Control crashed on a null pointer; the code had neither appropriate error handling nor a feature flag. The red button that disabled the serving path was rolled out within 40 minutes, but us-central1 took up to about 2 h 40 min to fully recover.",
+      "sourceLabel": "Google Cloud Service Health: Incident report, 12 June 2025",
+      "sourceUrl": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"
+    },
+    {
+      "title": "Cloudflare Bot Management, 18 November 2025",
+      "scenario": "A feature file that had doubled in size spread across the network and made the proxy panic. A database permissions change made a query return duplicate rows, and the feature count went over the proxy's run-time limit of 200. Stopping the generation and propagation of the bad file and putting a known good file in the distribution queue ended it.",
+      "sourceLabel": "Cloudflare Blog: Cloudflare outage on November 18, 2025",
+      "sourceUrl": "https://blog.cloudflare.com/18-november-2025-outage/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Canary Release",
+      "reason": "Applies a config change to a few places first. It stops a wrong value before it spreads everywhere. The Google SRE workbook advises pausing and rolling back when the canary's error rate differs widely from the control's."
+    },
+    {
+      "name": "Cell-Based Architecture",
+      "reason": "Deploys cell by independent cell. AWS explains that applying a change one isolation boundary at a time means fewer customers and resources are hit when a failure occurs."
+    },
+    {
+      "name": "Rollback",
+      "reason": "Returns to the previous config before the cause is found. AWS AppConfig rolls a deployment back automatically if a CloudWatch alarm goes off during the deployment or its bake time."
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+STEP start image=rabbitmq:4.1
+rabbitmq_version=4.1.8
+STEP start done
+STEP import start
+Importing definitions in JSON from a file at "/defs.json" ...
+Successfully started definition import. This process is asynchronous and can take some time. Watch target node logs for completion.
+[
+{"name":"jobs.expired","type":"classic","arguments":[["x-queue-type","longstr","classic"]]}
+,{"name":"jobs","type":"classic","arguments":[["x-dead-letter-exchange","longstr","jobs.expired"],["x-message-ttl","long",900],["x-queue-type","longstr","classic"]]}
+]
+STEP import done
+STEP load start
+sample phase=fifo-80 t=-0.25 in_system=0 processed=0 broker_ready=0 expired=0
+sample phase=fifo-80 t=0.01 in_system=1 processed=0 broker_ready=0 expired=0
+sample phase=fifo-80 t=0.26 in_system=1 processed=20 broker_ready=0 expired=0
+sample phase=fifo-80 t=0.52 in_system=1 processed=41 broker_ready=0 expired=0
+sample phase=fifo-80 t=0.77 in_system=1 processed=62 broker_ready=0 expired=0
+sample phase=fifo-80 t=1.03 in_system=4 processed=82 broker_ready=0 expired=0
+sample phase=fifo-80 t=1.28 in_system=56 processed=107 broker_ready=51 expired=0
+sample phase=fifo-80 t=1.54 in_system=107 processed=133 broker_ready=101 expired=0
+sample phase=fifo-80 t=1.80 in_system=160 processed=159 broker_ready=154 expired=0
+sample phase=fifo-80 t=2.06 in_system=199 processed=184 broker_ready=193 expired=0
+sample phase=fifo-80 t=2.31 in_system=193 processed=210 broker_ready=188 expired=0
+sample phase=fifo-80 t=2.56 in_system=188 processed=235 broker_ready=183 expired=0
+sample phase=fifo-80 t=2.82 in_system=183 processed=261 broker_ready=177 expired=0
+sample phase=fifo-80 t=3.07 in_system=179 processed=285 broker_ready=174 expired=0
+sample phase=fifo-80 t=3.33 in_system=174 processed=311 broker_ready=169 expired=0
+sample phase=fifo-80 t=3.59 in_system=168 processed=337 broker_ready=164 expired=0
+sample phase=fifo-80 t=3.84 in_system=165 processed=361 broker_ready=160 expired=0
+sample phase=fifo-80 t=4.10 in_system=160 processed=386 broker_ready=155 expired=0
+sample phase=fifo-80 t=4.35 in_system=154 processed=412 broker_ready=149 expired=0
+sample phase=fifo-80 t=4.61 in_system=149 processed=438 broker_ready=145 expired=0
+sample phase=fifo-80 t=4.86 in_system=144 processed=463 broker_ready=139 expired=0
+sample phase=fifo-80 t=5.12 in_system=139 processed=489 broker_ready=134 expired=0
+sample phase=fifo-80 t=5.37 in_system=135 processed=513 broker_ready=131 expired=0
+sample phase=fifo-80 t=5.63 in_system=131 processed=538 broker_ready=126 expired=0
+sample phase=fifo-80 t=5.89 in_system=125 processed=564 broker_ready=121 expired=0
+sample phase=fifo-80 t=6.14 in_system=122 processed=588 broker_ready=116 expired=0
+sample phase=fifo-80 t=6.39 in_system=116 processed=614 broker_ready=112 expired=0
+sample phase=fifo-80 t=6.65 in_system=111 processed=639 broker_ready=106 expired=0
+sample phase=fifo-80 t=6.90 in_system=108 processed=663 broker_ready=103 expired=0
+sample phase=fifo-80 t=7.16 in_system=102 processed=689 broker_ready=98 expired=0
+sample phase=fifo-80 t=7.42 in_system=98 processed=714 broker_ready=92 expired=0
+sample phase=fifo-80 t=7.67 in_system=94 processed=738 broker_ready=90 expired=0
+sample phase=fifo-80 t=7.93 in_system=90 processed=763 broker_ready=85 expired=0
+sample phase=fifo-80 t=8.19 in_system=84 processed=789 broker_ready=79 expired=0
+sample phase=fifo-80 t=8.44 in_system=80 processed=814 broker_ready=75 expired=0
+sample phase=fifo-80 t=8.70 in_system=75 processed=839 broker_ready=70 expired=0
+sample phase=fifo-80 t=8.95 in_system=69 processed=865 broker_ready=64 expired=0
+sample phase=fifo-80 t=9.20 in_system=64 processed=890 broker_ready=59 expired=0
+sample phase=fifo-80 t=9.46 in_system=60 processed=915 broker_ready=55 expired=0
+sample phase=fifo-80 t=9.71 in_system=54 processed=941 broker_ready=49 expired=0
+sample phase=fifo-80 t=9.96 in_system=49 processed=967 broker_ready=44 expired=0
+sample phase=fifo-80 t=10.22 in_system=44 processed=992 broker_ready=39 expired=0
+sample phase=fifo-80 t=10.47 in_system=39 processed=1017 broker_ready=34 expired=0
+sample phase=fifo-80 t=10.73 in_system=35 processed=1042 broker_ready=29 expired=0
+sample phase=fifo-80 t=10.98 in_system=29 processed=1068 broker_ready=25 expired=0
+sample phase=fifo-80 t=11.25 in_system=25 processed=1093 broker_ready=20 expired=0
+sample phase=fifo-80 t=11.50 in_system=19 processed=1119 broker_ready=14 expired=0
+sample phase=fifo-80 t=11.76 in_system=14 processed=1145 broker_ready=9 expired=0
+sample phase=fifo-80 t=12.02 in_system=9 processed=1171 broker_ready=4 expired=0
+sample phase=fifo-80 t=12.27 in_system=4 processed=1196 broker_ready=0 expired=0
+sample phase=fifo-80 t=12.53 in_system=1 processed=1220 broker_ready=0 expired=0
+sample phase=fifo-80 t=12.79 in_system=1 processed=1240 broker_ready=0 expired=0
+sample phase=fifo-80 t=13.04 in_system=0 processed=1261 broker_ready=0 expired=0
+sample phase=fifo-80 t=13.30 in_system=0 processed=1282 broker_ready=0 expired=0
+sample phase=fifo-80 t=13.55 in_system=2 processed=1301 broker_ready=0 expired=0
+phase=fifo-80 published=1304 processed=1303 expired=0 peak=199 backlog_at_burst_end=160 recovered_after_burst_s=10.53 process_rate=99.0 predicted_drain_s=10.45 max_wait_s=2.01 little_L=82.1 little_lambdaW=85.1 lambda=96.2 W_s=0.885
+sample phase=fifo-50 t=-0.24 in_system=0 processed=0 broker_ready=0 expired=0
+sample phase=fifo-50 t=0.01 in_system=1 processed=0 broker_ready=0 expired=0
+sample phase=fifo-50 t=0.26 in_system=1 processed=13 broker_ready=0 expired=0
+sample phase=fifo-50 t=0.52 in_system=0 processed=26 broker_ready=0 expired=0
+sample phase=fifo-50 t=0.78 in_system=1 processed=38 broker_ready=0 expired=0
+sample phase=fifo-50 t=1.03 in_system=7 processed=53 broker_ready=2 expired=0
+sample phase=fifo-50 t=1.29 in_system=58 processed=79 broker_ready=53 expired=0
+sample phase=fifo-50 t=1.54 in_system=110 processed=104 broker_ready=104 expired=0
+sample phase=fifo-50 t=1.80 in_system=161 processed=130 broker_ready=155 expired=0
+sample phase=fifo-50 t=2.06 in_system=197 processed=156 broker_ready=193 expired=0
+sample phase=fifo-50 t=2.31 in_system=185 processed=181 broker_ready=180 expired=0
+sample phase=fifo-50 t=2.57 in_system=172 processed=207 broker_ready=167 expired=0
+sample phase=fifo-50 t=2.82 in_system=159 processed=232 broker_ready=154 expired=0
+sample phase=fifo-50 t=3.08 in_system=146 processed=258 broker_ready=141 expired=0
+sample phase=fifo-50 t=3.34 in_system=134 processed=283 broker_ready=129 expired=0
+sample phase=fifo-50 t=3.59 in_system=121 processed=309 broker_ready=116 expired=0
+sample phase=fifo-50 t=3.84 in_system=109 processed=334 broker_ready=103 expired=0
+sample phase=fifo-50 t=4.10 in_system=95 processed=360 broker_ready=90 expired=0
+sample phase=fifo-50 t=4.35 in_system=83 processed=385 broker_ready=78 expired=0
+sample phase=fifo-50 t=4.61 in_system=70 processed=411 broker_ready=65 expired=0
+sample phase=fifo-50 t=4.86 in_system=57 processed=436 broker_ready=52 expired=0
+sample phase=fifo-50 t=5.11 in_system=45 processed=461 broker_ready=40 expired=0
+sample phase=fifo-50 t=5.37 in_system=32 processed=487 broker_ready=27 expired=0
+sample phase=fifo-50 t=5.62 in_system=20 processed=512 broker_ready=14 expired=0
+sample phase=fifo-50 t=5.88 in_system=6 processed=538 broker_ready=1 expired=0
+sample phase=fifo-50 t=6.13 in_system=1 processed=556 broker_ready=0 expired=0
+sample phase=fifo-50 t=6.39 in_system=1 processed=569 broker_ready=0 expired=0
+sample phase=fifo-50 t=6.64 in_system=1 processed=582 broker_ready=0 expired=0
+sample phase=fifo-50 t=6.90 in_system=0 processed=595 broker_ready=0 expired=0
+sample phase=fifo-50 t=7.15 in_system=0 processed=608 broker_ready=0 expired=0
+phase=fifo-50 published=609 processed=609 expired=0 peak=197 backlog_at_burst_end=161 recovered_after_burst_s=4.13 process_rate=100.0 predicted_drain_s=3.94 max_wait_s=2.00 little_L=65.8 little_lambdaW=70.3 lambda=85.1 W_s=0.826
+sample phase=ttl-80 t=-0.24 in_system=0 processed=0 broker_ready=0 expired=0
+sample phase=ttl-80 t=0.01 in_system=2 processed=0 broker_ready=0 expired=0
+sample phase=ttl-80 t=0.27 in_system=1 processed=21 broker_ready=0 expired=0
+sample phase=ttl-80 t=0.53 in_system=0 processed=43 broker_ready=0 expired=0
+sample phase=ttl-80 t=0.79 in_system=1 processed=63 broker_ready=0 expired=0
+sample phase=ttl-80 t=1.05 in_system=8 processed=85 broker_ready=3 expired=0
+sample phase=ttl-80 t=1.31 in_system=61 processed=111 broker_ready=55 expired=0
+sample phase=ttl-80 t=1.57 in_system=114 processed=134 broker_ready=109 expired=0
+sample phase=ttl-80 t=1.82 in_system=165 processed=160 broker_ready=160 expired=0
+sample phase=ttl-80 t=2.08 in_system=199 processed=186 broker_ready=194 expired=0
+sample phase=ttl-80 t=2.34 in_system=194 processed=212 broker_ready=189 expired=0
+sample phase=ttl-80 t=2.60 in_system=145 processed=237 broker_ready=140 expired=44
+sample phase=ttl-80 t=2.85 in_system=89 processed=263 broker_ready=83 expired=95
+sample phase=ttl-80 t=3.11 in_system=73 processed=288 broker_ready=68 expired=106
+sample phase=ttl-80 t=3.36 in_system=67 processed=314 broker_ready=62 expired=106
+sample phase=ttl-80 t=3.62 in_system=62 processed=340 broker_ready=58 expired=106
+sample phase=ttl-80 t=3.87 in_system=57 processed=365 broker_ready=52 expired=106
+sample phase=ttl-80 t=4.13 in_system=52 processed=391 broker_ready=47 expired=106
+sample phase=ttl-80 t=4.39 in_system=47 processed=416 broker_ready=42 expired=106
+sample phase=ttl-80 t=4.65 in_system=42 processed=442 broker_ready=37 expired=106
+sample phase=ttl-80 t=4.90 in_system=36 processed=468 broker_ready=31 expired=106
+sample phase=ttl-80 t=5.16 in_system=31 processed=494 broker_ready=27 expired=106
+sample phase=ttl-80 t=5.42 in_system=26 processed=519 broker_ready=21 expired=106
+sample phase=ttl-80 t=5.67 in_system=21 processed=545 broker_ready=16 expired=106
+sample phase=ttl-80 t=5.93 in_system=16 processed=570 broker_ready=11 expired=106
+sample phase=ttl-80 t=6.18 in_system=11 processed=596 broker_ready=6 expired=106
+sample phase=ttl-80 t=6.44 in_system=6 processed=622 broker_ready=0 expired=106
+sample phase=ttl-80 t=6.69 in_system=1 processed=647 broker_ready=0 expired=106
+sample phase=ttl-80 t=6.95 in_system=0 processed=668 broker_ready=0 expired=106
+sample phase=ttl-80 t=7.21 in_system=1 processed=688 broker_ready=0 expired=106
+sample phase=ttl-80 t=7.46 in_system=1 processed=708 broker_ready=0 expired=106
+sample phase=ttl-80 t=7.71 in_system=0 processed=729 broker_ready=0 expired=106
+phase=ttl-80 published=836 processed=730 expired=106 peak=199 backlog_at_burst_end=165 recovered_after_burst_s=4.69 process_rate=100.1 predicted_drain_s=9.91 max_wait_s=0.94 little_L=47.8 little_lambdaW=44.0 lambda=108.4 W_s=0.406
+STEP load done
+check fifo-80_drain_matches_prediction pass
+check fifo-80_little_law pass
+check fifo-50_drain_matches_prediction pass
+check fifo-50_little_law pass
+check less_spare_drains_slower pass
+check ttl_drops_old_messages pass
+check ttl_drains_faster pass
+result=pass
+STEP cleanup start
+STEP cleanup done

@@ -1,0 +1,11 @@
+{
+  "summary": "Messages arrive faster than they are processed, the queue piles up, and it takes long to recover after the cause is gone.",
+  "description": "When the arrival rate exceeds the processing rate even briefly, the messages that pile up stay behind as a backlog. By Little's law, waits grow with the queue, and the backlog shrinks only at the spare capacity: the processing rate minus the arrival rate. A short burst turns into a long recovery, and the old messages processed meanwhile may be work their callers have already given up on.",
+  "aliases": [
+    "insurmountable backlog",
+    "queue buildup",
+    "message backlog",
+    "x-message-ttl",
+    "adaptive LIFO"
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "summary": "A bad configuration spreads to everything at once, and every place stops together.",
+  "description": "Data such as configs, policies and rules often ships down a path apart from code deploys, and as with Cloudflare's WAF rules, that path can be faster and less checked. When a wrong value is applied to every server at once, every server that got it fails together. Servers that check a new config, reject it and keep their last known good config, rollouts that widen from a few servers in stages, and pushes that stop and roll back on health metrics all shrink the damage.",
+  "aliases": ["config rollout", "global config change", "last known good", "staged rollout"]
+}

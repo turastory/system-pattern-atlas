@@ -1,0 +1,9 @@
+{
+  "Name": "config-staged-20-percent",
+  "Description": "20% of targets per step over 30 minutes, then 30 minutes of alarm watch with automatic rollback",
+  "DeploymentDurationInMinutes": 30,
+  "GrowthType": "LINEAR",
+  "GrowthFactor": 20,
+  "FinalBakeTimeInMinutes": 30,
+  "ReplicateTo": "NONE"
+}
