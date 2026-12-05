@@ -37,6 +37,7 @@
     },
     {
       "name": "Active-Passive",
+      "slug": "active-passive",
       "reason": "Used together when a standby gets promoted. Semi-synchronous replication ensures committed transactions reach a replica, reducing data loss when the standby is promoted."
     },
     {

@@ -48,6 +48,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "액티브-패시브",
+      slug: "active-passive",
       reason:
         "standby를 승격하는 구성에서 반동기 복제를 함께 씁니다. 커밋된 트랜잭션이 복제본에 있음을 보장해 승격 때 데이터 유실을 줄입니다.",
     },
