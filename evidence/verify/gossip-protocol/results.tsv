@@ -1,0 +1,1933 @@
+date	image	go	memberlist	case	n	run	node	kind	ms	value	note
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	1	n000	received	0.000	0	event-8-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	1	n006	received	199.273	1	event-8-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	1	n003	received	199.300	1	event-8-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	1	n002	received	199.316	1	event-8-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	1	n004	received	398.087	2	event-8-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	1	n001	received	398.986	2	event-8-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	1	n007	received	399.057	2	event-8-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	1	n005	received	599.734	3	event-8-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n000	received	0.000	0	event-8-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n003	received	198.152	1	event-8-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n001	received	198.774	1	event-8-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n007	received	198.850	1	event-8-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n006	received	395.696	2	event-8-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n002	received	395.707	2	event-8-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n004	received	397.413	3	event-8-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n006	suspect	8997.341	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n000	suspect	8998.494	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n007	suspect	8999.793	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n001	suspect	9001.143	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	2	n005	suspect	9001.169	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	3	n000	received	0.000	0	event-8-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	3	n006	received	196.281	1	event-8-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	3	n001	received	196.284	1	event-8-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	3	n002	received	196.308	1	event-8-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	3	n005	received	197.885	2	event-8-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	3	n003	received	397.160	1	event-8-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	3	n004	received	398.224	2	event-8-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	8	3	n007	received	398.349	2	event-8-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n000	received	0.000	0	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n010	received	193.086	1	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n014	received	193.120	1	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n013	received	193.148	1	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n015	received	196.210	2	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n009	received	196.234	2	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n005	received	196.265	2	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n012	received	196.273	2	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n004	received	197.123	2	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n008	received	197.946	2	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n011	received	198.178	3	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n006	received	394.361	1	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n002	received	394.739	3	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n001	received	394.805	1	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n007	received	395.583	3	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	1	n003	received	595.153	3	event-16-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n000	received	0.000	0	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n004	received	185.834	1	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n012	received	185.905	1	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n011	received	185.833	1	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n007	received	187.183	2	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n015	received	187.217	2	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n008	received	187.219	2	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n002	received	189.747	3	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n001	received	190.172	3	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n014	received	191.039	3	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n010	received	191.095	3	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n003	received	191.350	2	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n013	received	191.367	2	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n005	received	194.494	4	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n009	received	385.726	1	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	2	n006	received	385.805	4	event-16-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n000	received	0.000	0	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n004	received	176.196	1	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n009	received	176.200	1	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n011	received	176.214	1	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n010	received	179.328	2	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n007	received	179.331	2	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n002	received	180.851	3	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n005	received	180.875	3	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n008	received	180.880	3	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n003	received	182.598	4	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n012	received	183.031	2	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n013	received	184.608	2	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n014	received	184.621	3	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n015	received	188.800	4	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n001	received	376.383	1	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	16	3	n006	received	382.901	4	event-16-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n000	received	0.000	0	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n004	received	166.600	1	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n024	received	166.631	1	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n009	received	166.634	1	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n014	received	168.087	2	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n005	received	168.117	2	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n020	received	168.123	2	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n006	received	169.524	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n012	received	169.563	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n015	received	173.241	2	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n028	received	175.356	4	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n007	received	175.681	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n002	received	175.728	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n021	received	175.747	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n013	received	176.700	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n023	received	176.727	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n026	received	176.700	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n010	received	178.164	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n016	received	178.179	3	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n031	received	178.201	4	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n017	received	178.209	4	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n003	received	179.562	4	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n018	received	179.648	2	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n029	received	181.765	4	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n001	received	182.765	5	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n008	received	185.713	5	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n025	received	366.190	6	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n030	received	366.193	6	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n019	received	367.620	5	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n022	received	367.649	4	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n027	received	373.396	2	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	1	n011	received	380.782	7	event-32-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n000	received	0.000	0	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n019	received	157.690	1	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n023	received	157.736	1	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n013	received	157.754	1	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n020	received	169.474	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n008	received	169.531	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n028	received	169.551	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n011	received	172.438	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n014	received	172.478	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n016	received	172.488	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n030	received	172.502	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n005	received	172.517	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n012	received	173.021	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n031	received	174.798	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n007	received	174.817	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n010	received	174.798	2	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n009	received	182.104	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n006	received	182.136	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n001	received	184.844	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n027	received	184.852	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n029	received	184.856	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n021	received	355.852	4	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n018	received	365.128	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n025	received	365.132	4	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n004	received	365.154	4	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n026	received	366.531	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n015	received	366.552	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n017	received	368.361	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n002	received	368.605	3	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n024	received	370.095	4	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n003	received	371.637	4	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	2	n022	received	554.480	4	event-32-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n000	received	0.000	0	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n021	received	161.061	1	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n009	received	161.136	1	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n002	received	161.165	1	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n011	received	168.630	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n031	received	168.669	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n023	received	168.712	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n027	received	170.157	3	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n025	received	170.212	3	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n010	received	184.145	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n005	received	186.370	3	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n030	received	186.385	3	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n024	received	186.484	3	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n006	received	187.873	4	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n008	received	187.928	4	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n012	received	187.979	4	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n026	received	188.078	4	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n003	received	188.231	4	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n028	received	189.512	4	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n029	received	190.967	3	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n014	received	361.012	1	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n013	received	361.188	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n018	received	361.230	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n022	received	361.949	5	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n017	received	365.631	5	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n019	received	367.138	5	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n016	received	368.508	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n004	received	368.509	3	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n001	received	384.014	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n007	received	384.250	2	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n015	received	391.702	4	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	32	3	n020	received	564.928	5	event-32-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n000	received	0.000	0	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n030	received	138.388	1	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n058	received	138.394	1	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n027	received	138.411	1	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n032	received	148.854	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n006	received	149.047	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n029	received	149.221	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n005	received	153.829	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n062	received	153.841	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n019	received	153.874	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n040	received	153.913	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n010	received	153.924	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n028	received	155.566	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n053	received	155.626	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n011	received	155.641	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n012	received	158.680	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n017	received	163.154	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n059	received	163.196	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n013	received	167.387	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n046	received	167.395	5	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n022	received	167.397	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n041	received	167.427	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n024	received	167.442	5	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n014	received	337.924	1	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n035	received	337.946	1	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n018	received	337.924	1	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n054	received	340.280	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n036	received	341.604	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n015	received	341.611	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n048	received	341.637	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n061	received	341.933	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n047	received	342.395	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n045	received	342.441	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n056	received	343.983	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n037	received	344.018	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n001	received	344.021	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n044	received	344.056	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n049	received	345.563	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n020	received	345.582	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n063	received	345.607	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n031	received	345.631	5	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n043	received	345.903	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n060	received	347.613	6	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n016	received	347.635	6	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n002	received	347.657	6	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n042	received	349.041	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n052	received	349.070	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n008	received	349.090	4	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n033	received	353.929	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n009	received	353.959	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n034	received	356.907	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n003	received	357.144	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n050	received	357.196	5	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n038	received	358.088	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n004	received	358.135	5	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n055	received	358.203	5	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n007	received	359.650	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n023	received	359.676	5	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n039	received	361.284	5	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n025	received	362.917	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n026	received	365.744	6	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n051	received	367.470	7	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n021	received	543.787	3	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	1	n057	received	549.164	2	event-64-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n000	received	0.000	0	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n061	received	140.238	1	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n024	received	140.305	1	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n037	received	140.323	1	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n006	received	160.458	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n062	received	160.482	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n034	received	169.657	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n003	received	169.657	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n017	received	179.136	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n040	received	179.172	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n010	received	179.189	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n060	received	179.136	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n054	received	179.207	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n021	received	340.332	1	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n019	received	340.396	1	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n001	received	342.122	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n004	received	342.154	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n002	received	343.552	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n028	received	344.795	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n055	received	344.812	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n058	received	347.307	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n059	received	356.277	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n035	received	357.008	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n045	received	357.684	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n023	received	357.770	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n012	received	360.028	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n050	received	360.047	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n013	received	367.539	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n014	received	367.590	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n047	received	368.920	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n048	received	368.923	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n022	received	369.038	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n020	received	372.307	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n007	received	372.498	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n005	received	372.573	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n056	received	372.800	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n015	received	372.851	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n042	received	373.316	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n027	received	375.740	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n052	received	375.979	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n018	received	375.985	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n063	received	376.254	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n016	received	376.338	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n032	received	376.522	5	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n044	received	377.383	5	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n043	received	378.806	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n030	received	379.248	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n011	received	379.273	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n029	received	543.162	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n036	received	543.174	3	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n049	received	543.217	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n053	received	544.649	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n046	received	544.683	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n009	received	549.488	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n026	received	550.289	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n039	received	551.853	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n025	received	553.242	5	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n057	received	553.278	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n031	received	553.308	5	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n041	received	553.376	5	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n008	received	556.683	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n033	received	556.878	4	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n038	received	558.911	2	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	2	n051	received	763.413	5	event-64-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n000	received	0.000	0	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n053	received	124.499	1	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n019	received	124.618	1	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n033	received	124.662	1	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n022	received	144.962	2	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n063	received	144.994	2	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n012	received	145.044	2	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n025	received	148.061	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n031	received	148.062	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n054	received	148.230	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n027	received	152.213	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n003	received	152.246	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n007	received	152.632	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n062	received	152.656	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n057	received	155.319	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n015	received	155.380	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n061	received	159.103	2	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n029	received	159.156	2	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n043	received	159.194	2	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n040	received	163.805	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n004	received	163.887	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n052	received	170.046	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n010	received	170.071	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n006	received	170.150	2	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n044	received	172.513	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n055	received	172.594	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n008	received	172.787	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n034	received	172.873	6	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n028	received	173.086	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n023	received	173.801	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n039	received	173.804	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n047	received	325.370	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n060	received	325.522	1	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n058	received	325.579	1	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n021	received	325.635	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n018	received	326.185	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n005	received	326.551	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n032	received	327.910	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n050	received	327.936	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n016	received	329.565	6	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n017	received	329.623	6	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n048	received	331.211	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n036	received	331.274	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n013	received	334.285	6	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n049	received	334.545	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n011	received	338.738	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n009	received	342.547	7	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n037	received	342.583	7	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n045	received	342.609	7	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n056	received	344.471	6	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n038	received	346.775	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n030	received	348.381	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n035	received	348.388	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n059	received	352.633	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n026	received	354.194	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n042	received	355.113	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n041	received	355.252	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n051	received	357.013	7	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n002	received	361.162	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n014	received	365.829	5	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n046	received	535.808	3	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n024	received	537.528	6	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	64	3	n020	received	555.626	4	event-64-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n000	received	0.000	0	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n013	received	59.380	1	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n114	received	59.403	1	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n053	received	59.380	1	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n026	received	66.814	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n095	received	66.852	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n027	received	66.853	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n021	received	70.185	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n097	received	70.302	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n110	received	70.345	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n122	received	70.408	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n054	received	70.587	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n063	received	70.805	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n104	received	88.290	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n108	received	88.484	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n028	received	88.905	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n057	received	89.563	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n119	received	89.679	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n088	received	89.732	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n109	received	90.007	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n072	received	90.031	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n112	received	90.037	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n083	received	98.362	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n045	received	98.381	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n044	received	98.402	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n024	received	103.142	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n036	received	103.147	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n103	received	107.686	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n001	received	107.834	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n066	received	110.391	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n055	received	110.408	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n099	received	110.547	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n006	received	113.880	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n082	received	113.902	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n012	received	113.936	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n032	received	113.988	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n030	received	114.046	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n089	received	116.762	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n049	received	116.838	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n091	received	118.322	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n025	received	118.396	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n023	received	118.449	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n018	received	120.154	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n127	received	120.614	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n015	received	120.787	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n078	received	121.084	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n039	received	121.098	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n009	received	123.439	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n065	received	123.528	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n093	received	123.544	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n048	received	126.505	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n074	received	126.531	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n105	received	128.112	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n121	received	128.171	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n010	received	137.645	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n071	received	137.669	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n085	received	137.703	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n111	received	260.908	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n096	received	261.815	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n041	received	261.992	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n051	received	262.238	1	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n094	received	263.450	1	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n061	received	267.646	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n034	received	270.463	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n037	received	272.094	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n116	received	273.897	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n011	received	275.156	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n003	received	275.229	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n092	received	275.279	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n047	received	275.306	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n002	received	275.472	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n059	received	275.529	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n075	received	275.747	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n004	received	275.821	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n064	received	276.115	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n069	received	276.248	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n058	received	276.266	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n070	received	276.345	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n086	received	276.362	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n113	received	279.507	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n123	received	281.101	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n068	received	281.124	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n017	received	281.180	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n060	received	289.050	2	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n052	received	289.617	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n073	received	290.262	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n080	received	290.385	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n090	received	290.548	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n120	received	290.802	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n014	received	291.849	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n076	received	292.018	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n029	received	292.121	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n081	received	292.187	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n016	received	292.771	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n084	received	299.051	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n007	received	299.164	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n056	received	300.188	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n125	received	300.645	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n046	received	301.014	3	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n117	received	301.223	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n087	received	301.722	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n005	received	301.939	8	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n022	received	302.384	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n100	received	304.370	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n008	received	304.648	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n043	received	306.045	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n050	received	306.678	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n033	received	306.910	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n035	received	307.842	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n126	received	308.120	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n031	received	308.352	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n106	received	310.076	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n115	received	311.518	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n038	received	311.634	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n042	received	312.325	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n124	received	312.429	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n040	received	312.434	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n098	received	312.574	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n118	received	318.662	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n067	received	323.531	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n077	received	327.318	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n079	received	330.616	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n019	received	472.114	4	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n102	received	480.155	7	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n062	received	480.724	5	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n107	received	481.953	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n020	received	483.971	6	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	1	n101	received	505.538	8	event-128-1
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n000	received	0.000	0	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n093	received	60.733	1	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n090	received	61.232	1	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n096	received	69.950	1	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n008	received	143.435	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n114	received	144.779	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n121	received	145.046	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n016	received	145.723	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n057	received	145.922	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n119	received	146.341	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n066	received	146.615	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n108	received	146.807	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n109	received	146.987	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n032	received	260.118	1	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n006	received	260.191	1	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n100	received	260.313	1	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n017	received	263.486	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n013	received	263.530	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n124	received	263.558	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n102	received	266.333	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n011	received	266.347	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n071	received	266.385	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n036	received	267.903	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n022	received	267.928	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n034	received	267.946	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n040	received	269.487	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n107	received	269.500	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n082	received	269.530	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n120	received	272.346	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n098	received	272.372	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n039	received	272.636	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n113	received	272.993	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n095	received	280.372	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n075	received	280.390	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n062	received	291.715	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n069	received	291.715	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n085	received	291.799	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n078	received	291.808	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n042	received	291.850	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n087	received	294.937	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n088	received	294.967	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n023	received	295.011	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n091	received	295.257	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n056	received	295.728	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n073	received	296.526	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n081	received	296.708	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n025	received	296.814	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n126	received	297.110	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n054	received	297.271	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n059	received	297.520	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n010	received	303.961	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n020	received	304.009	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n007	received	304.140	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n048	received	304.270	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n055	received	304.400	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n086	received	304.422	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n050	received	304.448	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n002	received	307.315	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n018	received	307.337	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n035	received	310.589	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n027	received	313.495	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n043	received	313.972	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n003	received	314.189	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n029	received	314.610	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n058	received	314.744	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n105	received	314.867	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n080	received	315.051	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n053	received	315.126	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n052	received	316.041	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n051	received	316.365	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n028	received	316.538	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n046	received	317.108	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n031	received	317.323	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n089	received	317.348	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n005	received	320.251	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n065	received	320.331	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n116	received	320.336	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n111	received	320.461	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n012	received	320.533	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n122	received	320.587	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n110	received	321.719	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n019	received	321.758	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n045	received	321.936	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n004	received	323.483	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n067	received	324.761	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n092	received	326.072	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n049	received	326.138	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n084	received	326.188	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n079	received	326.225	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n060	received	326.348	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n072	received	328.290	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n104	received	328.323	2	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n044	received	330.619	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n030	received	330.887	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n123	received	331.464	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n064	received	332.269	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n097	received	333.273	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n112	received	333.444	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n001	received	333.610	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n118	received	334.425	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n033	received	335.890	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n063	received	338.468	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n094	received	341.447	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n103	received	464.834	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n038	received	465.252	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n127	received	475.930	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n014	received	476.350	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n041	received	483.801	8	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n061	received	485.622	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n047	received	487.541	7	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n074	received	487.814	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n083	received	489.170	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n077	received	489.433	6	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n115	received	493.106	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n037	received	495.081	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n117	received	495.588	4	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n024	received	496.244	9	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n068	received	498.151	8	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n076	received	503.501	8	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n106	received	504.524	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n021	received	504.739	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n026	received	505.030	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n099	received	512.073	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n015	received	514.635	5	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n101	received	540.016	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n009	received	669.242	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n125	received	675.565	3	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	2	n070	received	681.091	8	event-128-2
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n000	received	0.000	0	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n120	received	63.108	1	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n040	received	63.275	1	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n001	received	63.911	1	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n121	received	91.272	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n050	received	91.292	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n017	received	91.354	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n112	received	97.020	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n110	received	97.045	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n054	received	97.259	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n111	received	98.911	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n046	received	98.989	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n018	received	99.016	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n051	received	131.956	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n002	received	132.129	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n079	received	132.350	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n027	received	132.572	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n122	received	132.688	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n116	received	132.979	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n067	received	133.707	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n100	received	133.944	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n125	received	134.053	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n043	received	136.808	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n012	received	136.853	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n064	received	136.910	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n015	received	136.983	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n056	received	137.018	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n083	received	137.035	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n041	received	138.605	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n057	received	138.635	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n047	received	138.681	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n061	received	138.744	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n031	received	138.756	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n005	received	138.855	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n086	received	263.105	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n076	received	263.155	1	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n089	received	264.822	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n014	received	265.529	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n105	received	266.448	1	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n011	received	266.555	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n035	received	266.226	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n013	received	266.808	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n088	received	267.237	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n066	received	274.031	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n021	received	274.451	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n003	received	275.142	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n071	received	275.219	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n026	received	275.585	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n033	received	276.841	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n113	received	277.157	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n107	received	277.298	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n060	received	277.565	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n087	received	277.754	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n074	received	278.020	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n032	received	282.399	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n106	received	283.259	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n010	received	283.579	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n082	received	283.773	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n098	received	283.822	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n004	received	284.239	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n078	received	284.308	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n095	received	284.407	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n103	received	284.447	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n048	received	284.803	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n099	received	284.814	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n030	received	285.016	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n045	received	285.501	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n042	received	285.741	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n058	received	286.037	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n075	received	290.308	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n127	received	291.035	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n008	received	291.057	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n084	received	291.102	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n080	received	292.074	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n072	received	294.120	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n053	received	294.155	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n055	received	295.286	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n102	received	295.383	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n092	received	295.534	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n009	received	296.512	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n044	received	296.528	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n081	received	298.472	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n062	received	298.802	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n090	received	301.703	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n091	received	301.869	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n019	received	301.938	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n093	received	301.966	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n108	received	302.037	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n006	received	303.556	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n123	received	309.014	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n023	received	310.869	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n034	received	311.790	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n065	received	313.665	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n068	received	315.087	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n069	received	315.445	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n077	received	315.828	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n024	received	315.943	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n115	received	316.248	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n052	received	316.945	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n063	received	317.182	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n049	received	317.390	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n016	received	318.062	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n029	received	318.526	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n094	received	318.654	3	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n038	received	320.102	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n097	received	322.313	10	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n101	received	322.330	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n025	received	324.144	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n096	received	324.324	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n126	received	328.682	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n039	received	328.701	2	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n109	received	331.003	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n073	received	332.261	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n028	received	340.258	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n085	received	463.231	1	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n070	received	476.998	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n124	received	477.100	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n037	received	477.293	6	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n036	received	477.521	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n114	received	477.999	5	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n118	received	480.269	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n117	received	482.074	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n007	received	482.252	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n022	received	482.352	7	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n104	received	484.667	9	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n059	received	502.946	4	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n020	received	525.405	10	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	spread	128	3	n119	received	536.644	8	event-128-3
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n007	shutdown	0.000	n007	Shutdown without Leave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n003	suspect	1997.513	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n004	suspect	2996.492	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n006	suspect	2996.553	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n000	suspect	2996.730	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n001	suspect	3996.195	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n005	suspect	3997.829	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n002	suspect	4996.321	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n000	marked-failed	6000.097	n007	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n000	dead	6000.250	n007	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n001	dead	6001.669	n007	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n004	dead	6003.282	n007	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n003	dead	6003.372	n007	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n002	dead	6003.446	n007	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n005	dead	6195.612	n007	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n006	marked-failed	6195.838	n007	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n006	dead	6195.923	n007	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	8	1	n005	suspect	8000.659	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n015	shutdown	0.000	n015	Shutdown without Leave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n005	suspect	1990.364	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n012	suspect	1991.997	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n000	suspect	3988.009	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n008	suspect	3990.915	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n001	suspect	5988.717	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n002	suspect	5990.693	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n011	suspect	5991.426	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n005	marked-failed	6807.264	n015	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n009	marked-failed	6807.289	n015	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n005	dead	6807.400	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n009	dead	6807.400	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n012	marked-failed	6808.568	n015	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n012	dead	6808.695	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n002	marked-failed	6808.590	n015	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n002	dead	6808.719	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n013	dead	6991.567	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n004	dead	6991.812	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n014	dead	6992.560	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n003	dead	6991.819	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n011	dead	6993.954	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n007	dead	6994.084	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n010	dead	6994.165	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n001	dead	6994.167	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n006	dead	6999.054	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n000	dead	6999.077	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n008	marked-failed	7005.564	n015	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n008	dead	7005.695	n015	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	16	1	n006	suspect	7990.207	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n031	shutdown	0.000	n031	Shutdown without Leave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n015	suspect	1983.130	n031	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n007	suspect	2978.280	n031	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n004	suspect	2978.474	n031	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n011	suspect	5980.025	n031	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n019	suspect	5986.123	n031	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n024	suspect	6985.969	n031	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n021	suspect	7988.412	n031	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n015	marked-failed	8003.416	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n015	dead	8003.531	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n005	marked-failed	8009.239	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n005	dead	8009.387	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n012	dead	8177.682	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n002	dead	8177.703	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n020	dead	8179.987	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n024	dead	8180.009	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n029	dead	8181.402	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n030	dead	8181.411	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n018	dead	8181.405	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n028	dead	8182.646	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n011	dead	8182.649	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n026	dead	8182.655	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n025	dead	8182.883	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n009	dead	8182.892	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n000	dead	8184.440	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n021	dead	8184.442	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n019	dead	8184.513	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n023	dead	8184.518	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n013	dead	8184.522	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n001	dead	8185.903	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n010	dead	8191.176	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n017	marked-failed	8199.709	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n017	dead	8199.750	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n027	marked-failed	8199.719	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n027	dead	8199.757	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n016	marked-failed	8202.392	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n016	dead	8202.416	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n004	marked-failed	8204.653	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n004	dead	8204.668	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n003	marked-failed	8205.985	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n003	dead	8206.003	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n008	marked-failed	8206.000	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n008	dead	8206.010	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n022	marked-failed	8206.011	n031	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n022	dead	8206.019	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n007	dead	8377.960	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n006	dead	8379.825	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	32	1	n014	dead	8379.860	n031	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n063	shutdown	0.000	n063	Shutdown without Leave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n017	suspect	1940.410	n063	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n002	suspect	2930.863	n063	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n061	suspect	6978.923	n063	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n036	suspect	8955.299	n063	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n025	marked-failed	9165.058	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n025	dead	9165.405	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n017	marked-failed	9165.081	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n017	dead	9165.442	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n011	marked-failed	9167.547	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n050	marked-failed	9167.654	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n011	dead	9167.697	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n002	marked-failed	9167.562	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n002	dead	9167.717	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n050	dead	9167.700	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n018	marked-failed	9167.633	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n018	dead	9167.735	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n005	marked-failed	9183.982	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n005	dead	9184.166	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n053	marked-failed	9184.207	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n053	dead	9184.243	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n040	marked-failed	9184.264	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n040	dead	9184.281	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n044	marked-failed	9184.295	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n044	dead	9184.354	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n035	marked-failed	9191.490	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n035	dead	9191.599	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n045	marked-failed	9192.785	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n030	marked-failed	9192.819	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n028	marked-failed	9192.837	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n028	dead	9192.856	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n045	dead	9192.844	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n047	marked-failed	9192.859	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n047	dead	9192.870	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n029	marked-failed	9192.869	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n030	dead	9192.843	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n026	marked-failed	9192.804	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n026	dead	9192.997	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n029	dead	9193.022	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n016	dead	9331.488	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n003	dead	9331.514	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n023	dead	9331.542	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n046	dead	9333.042	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n057	dead	9337.475	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n039	dead	9337.478	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n031	dead	9338.922	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n032	dead	9339.078	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n027	dead	9339.086	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n033	dead	9341.974	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n037	dead	9343.883	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n051	dead	9344.192	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n059	dead	9344.656	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n012	dead	9344.657	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n062	dead	9345.291	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n010	dead	9345.398	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n061	dead	9345.418	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n043	dead	9345.483	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n049	dead	9345.516	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n006	dead	9345.575	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n034	dead	9351.260	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n007	dead	9351.455	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n041	dead	9351.536	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n060	dead	9352.608	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n024	dead	9352.890	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n009	dead	9353.083	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n054	marked-failed	9359.019	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n054	dead	9359.337	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n004	marked-failed	9360.016	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n004	dead	9360.042	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n042	marked-failed	9360.057	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n042	dead	9360.070	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n014	marked-failed	9360.614	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n014	dead	9360.728	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n019	dead	9362.177	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n020	dead	9362.255	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n000	dead	9363.617	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n015	dead	9364.217	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n055	dead	9365.109	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n048	marked-failed	9368.264	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n021	marked-failed	9368.285	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n048	dead	9368.290	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n008	marked-failed	9368.270	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n021	dead	9368.295	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n008	dead	9368.299	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n038	dead	9368.329	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n052	marked-failed	9375.001	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n052	dead	9375.051	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n013	marked-failed	9377.573	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n013	dead	9377.641	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n001	marked-failed	9378.154	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n001	dead	9378.199	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n058	marked-failed	9384.317	n063	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n058	dead	9384.384	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n022	dead	9455.214	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n056	dead	9455.342	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n036	dead	9560.346	n063	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n034	suspect	9952.683	n063	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	64	1	n052	suspect	9962.945	n063	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n127	shutdown	0.000	n127	Shutdown without Leave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n012	suspect	1849.986	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n100	suspect	2906.566	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n081	suspect	3898.129	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n055	suspect	7876.887	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n091	suspect	7901.858	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n042	suspect	8872.993	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n058	suspect	8880.082	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n105	suspect	8910.724	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n117	suspect	8915.203	n127	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n123	marked-failed	10279.342	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n012	marked-failed	10279.381	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n123	dead	10279.458	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n012	dead	10279.458	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n029	marked-failed	10294.744	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n029	dead	10294.806	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n062	marked-failed	10319.072	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n062	dead	10319.144	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n069	dead	10319.305	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n027	dead	10319.395	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n085	dead	10319.417	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n068	marked-failed	10319.860	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n068	dead	10319.933	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n078	marked-failed	10327.085	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n078	dead	10327.151	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n111	marked-failed	10344.626	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n111	dead	10344.821	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n036	marked-failed	10348.539	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n091	marked-failed	10348.567	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n091	dead	10348.586	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n036	dead	10348.586	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n114	marked-failed	10348.546	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n114	dead	10348.600	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n017	marked-failed	10348.600	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n017	dead	10348.612	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n126	marked-failed	10366.240	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n126	dead	10366.336	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n106	dead	10450.693	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n083	dead	10450.697	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n088	dead	10450.705	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n102	dead	10453.995	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n112	dead	10454.030	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n052	dead	10454.072	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n058	dead	10458.611	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n120	dead	10458.718	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n101	dead	10458.763	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n053	dead	10465.958	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n065	dead	10465.993	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n107	dead	10465.994	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n048	dead	10471.458	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n084	dead	10471.485	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n010	dead	10471.496	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n008	dead	10474.920	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n047	dead	10475.301	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n015	dead	10475.473	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n113	dead	10475.734	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n125	dead	10475.816	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n026	dead	10477.495	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n039	dead	10477.530	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n038	dead	10477.579	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n005	dead	10477.963	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n043	marked-failed	10479.375	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n043	dead	10479.400	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n020	dead	10479.456	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n081	marked-failed	10482.858	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n081	dead	10482.905	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n119	dead	10488.998	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n090	dead	10489.084	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n007	dead	10491.105	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n018	dead	10491.240	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n051	dead	10492.786	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n121	dead	10492.799	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n014	dead	10492.950	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n104	dead	10492.976	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n124	marked-failed	10495.778	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n124	dead	10495.867	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n117	dead	10497.446	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n074	marked-failed	10498.964	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n074	dead	10498.996	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n093	marked-failed	10499.000	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n093	dead	10499.033	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n115	dead	10499.061	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n092	dead	10499.087	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n056	dead	10499.100	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n075	dead	10499.130	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n033	dead	10499.136	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n109	dead	10499.170	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n009	marked-failed	10499.222	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n009	dead	10499.265	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n061	dead	10500.768	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n001	dead	10503.575	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n089	dead	10504.526	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n024	dead	10505.045	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n073	dead	10506.027	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n108	dead	10506.468	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n011	dead	10506.725	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n041	marked-failed	10506.802	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n041	dead	10506.832	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n000	dead	10513.106	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n055	dead	10513.184	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n103	dead	10513.252	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n030	dead	10513.290	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n046	dead	10513.645	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n110	dead	10513.709	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n019	dead	10513.719	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n040	dead	10513.724	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n116	dead	10513.762	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n044	dead	10513.823	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n042	dead	10513.922	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n070	dead	10513.927	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n095	dead	10513.949	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n028	dead	10513.966	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n086	dead	10513.969	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n076	dead	10513.988	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n118	dead	10514.126	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n059	dead	10514.218	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n072	dead	10514.328	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n063	dead	10516.469	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n096	dead	10517.955	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n071	marked-failed	10521.232	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n071	dead	10521.305	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n023	marked-failed	10522.484	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n023	dead	10522.558	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n064	marked-failed	10526.561	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n050	marked-failed	10526.610	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n064	dead	10526.643	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n050	dead	10526.649	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n049	marked-failed	10531.896	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n049	dead	10531.968	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n002	marked-failed	10538.027	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n002	dead	10538.109	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n097	dead	10538.393	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n057	dead	10538.457	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n054	dead	10538.686	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n016	dead	10538.718	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n122	marked-failed	10540.069	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n122	dead	10540.133	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n099	marked-failed	10541.356	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n066	marked-failed	10541.376	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n099	dead	10541.411	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n066	dead	10541.414	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n004	marked-failed	10541.435	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n098	marked-failed	10541.439	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n004	dead	10541.444	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n098	dead	10541.448	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n077	marked-failed	10546.883	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n077	dead	10546.946	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n037	marked-failed	10548.181	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n037	dead	10548.214	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n034	marked-failed	10549.445	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n034	dead	10549.482	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n079	marked-failed	10549.453	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n079	dead	10549.493	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n006	dead	10646.715	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n087	dead	10649.254	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n035	dead	10649.598	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n022	dead	10659.643	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n060	dead	10660.379	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n025	dead	10666.227	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n032	dead	10670.407	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n067	dead	10671.368	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n013	marked-failed	10676.349	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n013	dead	10676.395	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n082	marked-failed	10676.418	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n082	dead	10676.455	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n105	dead	10676.493	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n100	dead	10676.551	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n094	dead	10676.626	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n080	dead	10678.238	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n045	marked-failed	10690.883	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n045	dead	10690.940	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n021	marked-failed	10694.701	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n021	dead	10694.783	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n003	marked-failed	10697.755	n127	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n003	dead	10697.802	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	detect	128	1	n031	dead	10699.548	n127	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	-	loss-on	0.000	10	IndirectChecks=0 DisableTcpPings=true
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	1987.976	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	2181.580	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	2983.085	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	suspect	2983.542	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	2983.698	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	refute	2987.453	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	2990.780	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	3183.224	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	refute	3183.336	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	refute	3186.444	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	3985.830	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	4985.821	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	refute	5187.095	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	5982.541	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	5986.824	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	refute	5987.005	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	5987.095	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	5987.744	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	5988.510	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	5991.641	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	refute	6182.019	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	6384.491	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	refute	6385.398	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	6583.849	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	7983.275	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	7985.498	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	7991.457	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	refute	8183.847	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	suspect	8986.534	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	8988.411	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	8988.785	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	refute	9185.359	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	refute	9381.724	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	9987.582	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	suspect	9987.807	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	9992.824	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	refute	10186.761	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	refute	10186.838	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	refute	10383.214	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	10983.985	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	11190.677	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	12987.942	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	12990.844	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	13190.835	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	refute	13388.000	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	13982.778	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	13988.750	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	14988.956	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	refute	15182.877	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	15981.313	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	15981.617	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	15986.392	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	refute	16181.939	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	refute	16186.315	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	suspect	16983.168	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	16985.442	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	suspect	16986.059	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	16986.262	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	16987.262	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	16987.778	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	refute	16988.333	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	refute	17187.641	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	17381.653	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	refute	17586.717	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	17981.766	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	17987.354	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	refute	17989.779	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	suspect	18983.422	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	18985.834	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	18986.845	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	18990.248	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	19183.247	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	refute	19183.257	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	refute	19188.436	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	refute	19188.661	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	19982.085	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	19984.799	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	19989.697	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	19991.448	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	19994.509	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	19996.701	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	refute	20386.492	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	20387.632	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	suspect	21986.806	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	21992.958	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	refute	22188.432	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	22984.694	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	22984.873	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	refute	22984.980	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	refute	22985.689	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	22986.477	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	22989.180	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	refute	23191.527	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	23992.021	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	refute	24185.767	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	24985.077	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	suspect	24987.253	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	24991.943	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	24992.976	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	refute	25184.765	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	refute	25190.907	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	refute	25385.330	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	25983.343	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	suspect	25985.285	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	25989.376	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	26184.847	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	26582.353	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	26989.045	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	refute	27386.001	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	27984.233	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	27986.247	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	refute	27990.991	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	refute	28185.193	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	28981.782	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	suspect	28984.942	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	28988.779	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	28990.355	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	28990.378	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	29185.981	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	refute	29186.970	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	refute	29384.153	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	29384.211	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	29988.879	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	29991.006	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	30182.393	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	refute	30185.564	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	suspect	30984.111	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	30988.856	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	30991.986	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	31183.316	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	refute	31190.251	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	refute	31388.544	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	31986.662	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	31986.931	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	refute	32382.655	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	refute	32389.059	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	suspect	32983.365	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	32984.125	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	32985.807	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	32991.283	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	refute	33190.731	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	33982.890	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	33988.465	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	refute	34181.813	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	refute	34187.823	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	34981.419	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	34988.422	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	34992.655	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	34993.933	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	35184.887	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	35190.792	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	35191.676	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	35989.623	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	suspect	36985.584	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	36988.078	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	refute	37184.702	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	37981.654	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	37982.576	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	37984.075	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	37989.297	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	refute	37989.374	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	marked-failed	38804.778	n005	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	dead	38804.977	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	marked-failed	38809.648	n005	2 peer confirmations
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	dead	38809.758	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	dead	38983.534	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	dead	38984.237	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	dead	38984.617	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	dead	38989.745	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	dead	38990.933	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	dead	38990.975	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	38991.030	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	dead	38991.311	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	dead	38991.321	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	38991.395	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	dead	38993.098	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	dead	38995.258	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	dead	38995.264	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	dead	38995.301	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	38991.477	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	38996.849	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	dead	38996.890	n005	NotifyLeave
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	39187.374	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	refute	39400.836	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	refute	39583.049	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	39983.480	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	suspect	39989.378	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	39994.306	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	39997.954	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	refute	40182.755	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	40188.175	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	40981.968	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	40993.731	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	40995.701	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	refute	41183.479	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	refute	41582.224	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	41985.770	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	41986.533	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	41991.174	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	41991.212	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	refute	42196.373	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	42382.091	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	refute	42393.579	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	42983.017	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	42983.064	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	suspect	42985.568	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	refute	43182.372	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	refute	43185.225	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	43388.863	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	43988.642	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	suspect	43990.793	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	43990.967	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	44984.437	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	44987.345	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	44992.707	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	45199.477	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	refute	45783.286	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	45981.973	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	45983.572	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	45987.282	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	refute	45990.616	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	refute	46188.761	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	46191.299	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	47983.063	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	suspect	48983.143	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	48986.132	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	48988.353	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	48988.508	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	refute	48989.652	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	49189.578	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	49382.151	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	refute	49385.464	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	49981.975	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	49989.645	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	refute	50181.549	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	50981.901	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	suspect	50983.225	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	50984.762	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	50987.064	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	50988.940	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	50990.868	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	refute	51182.886	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	refute	51381.156	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	51382.627	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	51992.574	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	refute	52381.623	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	52981.352	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	52983.488	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	52991.836	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	refute	53184.266	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	refute	53186.708	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	53190.943	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	suspect	53983.658	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n004	suspect	53986.268	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	53989.759	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	53991.814	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	53991.840	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	refute	54187.244	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	54190.984	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	suspect	54981.473	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	54981.488	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n007	suspect	54990.251	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	54991.038	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	refute	55185.821	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n002	refute	55187.975	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	refute	55188.876	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	55988.063	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	refute	56181.119	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n006	suspect	56984.426	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n009	suspect	56986.354	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	suspect	56991.892	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	refute	57185.874	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	refute	57382.022	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n003	suspect	57983.048	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	suspect	57983.345	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	57986.790	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	suspect	57992.907	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n014	refute	57999.385	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n015	refute	58187.411	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	refute	58190.914	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n010	suspect	58986.246	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n013	suspect	58988.308	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n000	refute	58990.187	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n001	refute	59188.718	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n005	suspect	59983.956	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n008	suspect	59986.216	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	suspect	59987.570	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n011	suspect	59987.551	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	n012	refute	59990.075	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	-	loss-off	60013.427	0	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k0	16	1	-	members-seen	60013.503	256	sum of NumMembers over all nodes right after loss stops
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	-	loss-on	0.000	10	IndirectChecks=3 DisableTcpPings=true
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n010	suspect	7990.451	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n012	refute	7993.111	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n006	suspect	20988.128	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n004	refute	21189.251	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n015	suspect	31995.779	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n003	refute	32196.090	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n006	suspect	41988.742	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n008	refute	42188.496	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n001	suspect	50986.917	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	n014	refute	50992.611	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	-	loss-off	60008.025	0	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-10-k3	16	1	-	members-seen	60008.095	256	sum of NumMembers over all nodes right after loss stops
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	-	loss-on	0.000	25	IndirectChecks=0 DisableTcpPings=true
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	1989.069	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	1989.210	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	1991.653	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	1991.658	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	1993.625	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	1994.481	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	1995.601	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	1995.797	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	1996.020	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	1996.242	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	refute	1996.461	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	refute	2187.775	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	refute	2191.501	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	2193.858	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	refute	2194.994	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	refute	2587.623	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	refute	2791.645	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	2992.034	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	3989.367	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	3989.477	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	3991.434	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	3996.393	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	refute	4189.949	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	refute	4195.183	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	4992.443	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	4993.534	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	4994.183	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	4994.256	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	4993.693	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	4994.422	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	4994.504	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	4994.520	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	4995.938	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	5000.455	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	refute	5191.698	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	5193.843	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	refute	5196.277	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	refute	5196.601	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	refute	5388.758	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	refute	5389.070	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	refute	5390.863	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	5992.195	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	refute	6192.309	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	6990.287	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	6994.235	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	6994.667	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	6999.381	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	refute	7196.417	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	refute	7198.377	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	7989.212	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	7989.331	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	7991.655	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	7992.574	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	7992.725	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	refute	7996.069	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	7996.361	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	7999.405	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	refute	8189.172	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	refute	8194.174	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	8789.671	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	8992.025	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	8994.032	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	8994.119	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	refute	9390.610	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	refute	9391.630	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	9992.632	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	9993.262	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	9995.735	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	refute	10193.698	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	refute	10194.067	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	10990.594	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	10993.755	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	10994.359	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	10998.803	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	10996.645	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	11000.084	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	11000.383	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	11001.462	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	refute	11191.649	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	11393.687	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	refute	11394.937	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	refute	11395.146	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	refute	11594.721	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	11990.634	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	11990.704	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	11991.018	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	11994.441	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	12392.853	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	refute	12395.966	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	refute	12591.722	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	12993.683	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	12994.968	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	12999.805	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	13000.690	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	refute	13201.107	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	refute	13393.251	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	13991.005	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	13995.574	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	13995.952	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	13999.562	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	refute	14195.246	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	refute	14391.656	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	14991.455	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	15003.155	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	refute	15192.286	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	15991.008	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	15991.046	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	15992.814	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	15994.480	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	15996.292	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	16000.101	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	16000.101	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	refute	16392.459	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	16988.678	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	16991.643	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	16996.055	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	17191.403	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	refute	17792.115	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	17989.105	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	17992.595	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	17994.521	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	17996.171	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	refute	18191.863	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	refute	18389.325	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	refute	18395.000	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	refute	18588.922	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	18991.015	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	18993.621	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	18995.224	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	refute	19195.892	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	19991.224	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	20991.853	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	20991.950	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	20995.255	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	20995.784	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	20996.712	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	21992.852	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	21993.533	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	21995.378	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	refute	22195.549	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	refute	22595.484	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	22991.944	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	22992.317	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	refute	23191.019	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	23991.805	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	23993.988	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	23997.520	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	refute	24191.862	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	24991.625	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	24992.291	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	24993.400	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	refute	24995.370	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	refute	25194.516	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	25990.619	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	25991.471	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	25992.337	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	refute	26191.134	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	26195.757	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	refute	26389.126	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	26991.565	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	26995.103	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	26996.344	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	26997.055	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	27990.427	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	27992.818	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	27994.721	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	27995.253	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	28993.031	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	refute	29396.450	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	29990.811	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	29993.885	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	refute	30190.307	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	30993.129	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	30993.210	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	30993.364	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	refute	31196.836	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	refute	31391.223	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	31992.469	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	31993.420	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	31997.694	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	32992.587	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	32995.649	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	refute	33393.377	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	refute	33590.813	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	33989.206	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	33989.937	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	33995.838	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	34001.208	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	34188.873	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	34196.346	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	refute	34590.943	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	34989.119	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	34990.219	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	34991.914	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	refute	34994.806	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	34997.051	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	35993.615	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	35996.775	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	refute	36396.240	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	36993.595	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	37997.752	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	38993.091	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	38993.356	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	38996.723	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	39389.042	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	refute	39395.436	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	39991.670	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	refute	39993.002	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	39994.517	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	39996.179	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	39997.998	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	refute	40196.366	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	refute	40197.400	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	40990.114	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	refute	40990.906	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	40997.978	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	refute	41194.572	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	41991.825	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	41997.508	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	41997.556	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	42000.993	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	42001.086	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	refute	42187.651	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	refute	42192.780	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	refute	42389.337	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	42990.538	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	42994.613	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	42996.462	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	refute	43192.322	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	refute	43192.899	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	44993.287	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	44998.516	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	refute	45392.813	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	45989.023	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	46388.984	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	46990.477	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	46993.781	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	46993.900	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	46994.533	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	refute	46995.713	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	46996.447	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	refute	47197.509	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	refute	47394.450	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	47991.016	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	47992.156	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	47998.675	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	48991.536	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	48993.048	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	48996.191	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	refute	49196.441	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	refute	49389.471	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	49995.075	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	50001.357	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	50589.986	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	50990.674	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	50990.718	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	50992.192	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	refute	51188.712	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	refute	51390.812	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	51989.771	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	51993.552	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	51995.646	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	refute	52188.865	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	refute	52189.364	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	refute	52194.344	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	suspect	52993.383	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	53990.496	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	53993.358	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	refute	54189.783	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	refute	54193.887	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	suspect	54990.695	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n011	suspect	54996.695	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	suspect	54996.720	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	refute	55394.816	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n007	suspect	55992.234	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n008	suspect	55993.120	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	55999.446	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	suspect	55999.564	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	56387.730	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n010	refute	56392.540	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	56988.571	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	suspect	56988.736	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n003	suspect	56990.742	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n000	suspect	56990.519	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n015	refute	56991.918	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n004	refute	57198.684	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n012	refute	57200.806	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	suspect	57995.812	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	suspect	57995.826	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n014	refute	58395.771	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n001	suspect	58991.186	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n006	suspect	58991.339	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n005	suspect	58991.419	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	suspect	58992.813	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n013	refute	59188.729	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n009	refute	59390.460	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	n002	refute	59398.246	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	-	loss-off	60010.178	0	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k0	16	1	-	members-seen	60010.211	256	sum of NumMembers over all nodes right after loss stops
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	-	loss-on	0.000	25	IndirectChecks=3 DisableTcpPings=true
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	suspect	2000.951	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	2000.965	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	refute	2198.006	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	2499.215	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	suspect	2995.617	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	suspect	2995.690	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	refute	2997.701	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	3598.295	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	suspect	3992.754	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	refute	4394.958	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	suspect	5002.707	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	refute	5993.194	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	suspect	5993.423	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	refute	5994.071	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	5996.702	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	5997.402	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	refute	6393.269	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	refute	6395.988	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	suspect	6994.042	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	suspect	6995.612	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	suspect	7004.405	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	suspect	7005.718	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	refute	7197.414	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	refute	7197.891	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	suspect	7995.972	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	8005.189	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	refute	8194.370	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	refute	8397.850	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	suspect	8994.528	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	suspect	8998.969	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	refute	9193.563	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	refute	9194.409	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	suspect	10991.718	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	suspect	10994.300	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	refute	11392.564	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	suspect	11993.653	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	11994.839	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	suspect	12013.740	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	12195.448	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	refute	12393.788	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	12394.720	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	suspect	12992.729	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	suspect	13994.520	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	14001.949	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	14002.500	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	refute	14194.620	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	suspect	15997.604	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	15998.045	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	16395.232	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	suspect	16995.686	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	suspect	16998.753	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	refute	17193.482	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	refute	17396.883	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	17996.373	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	suspect	18009.032	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	suspect	18010.178	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	refute	18011.414	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	18401.219	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	suspect	18995.582	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	suspect	18999.628	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	19008.277	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	refute	19011.219	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	refute	19191.938	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	suspect	19994.475	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	suspect	20000.561	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	refute	20194.846	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	refute	20394.489	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	suspect	20995.826	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	suspect	21994.294	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	refute	22397.773	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	suspect	22993.504	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	refute	23197.373	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	suspect	23992.621	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	refute	24394.468	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	suspect	24993.818	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	suspect	24999.564	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	suspect	24999.819	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	refute	25200.334	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	refute	25200.617	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	25402.281	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	suspect	25996.411	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	25997.635	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	refute	26195.199	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	refute	26395.918	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	27000.577	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	refute	27394.493	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	suspect	27994.297	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	refute	28524.208	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	suspect	28993.393	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	suspect	28995.071	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	suspect	28999.171	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	suspect	29000.002	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	suspect	29001.510	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	29202.080	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	29399.718	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	refute	29401.372	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	suspect	29996.948	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	30004.530	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	refute	30193.367	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	refute	30200.934	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	30997.395	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	refute	31193.085	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	suspect	31992.174	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	refute	31992.461	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	suspect	31992.589	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	refute	32195.643	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	suspect	33000.725	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	suspect	33001.014	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	33005.115	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	refute	33193.724	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	refute	33399.313	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	suspect	34007.269	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	refute	34194.237	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	suspect	34993.693	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	34999.257	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	35000.099	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	refute	35000.433	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	refute	35200.191	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	35501.345	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	suspect	35993.544	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	suspect	36004.846	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	suspect	36992.932	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	suspect	36994.120	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	suspect	36997.989	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	refute	37395.229	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	refute	37395.846	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	refute	37395.959	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	suspect	37993.044	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	refute	38193.008	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	suspect	39995.078	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	39997.662	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	40001.912	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	suspect	40001.942	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	refute	40193.599	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	40193.817	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	refute	40197.464	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	refute	40394.545	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	suspect	41001.598	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	refute	41399.349	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	suspect	41995.390	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	suspect	42016.958	n006	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	suspect	42017.188	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	refute	42193.627	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	refute	42194.709	n006	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	refute	42197.132	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	suspect	42993.134	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	suspect	42996.032	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	43195.905	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	43395.103	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	43996.592	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	43997.447	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	refute	43999.419	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	suspect	44002.563	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	suspect	44002.730	n014	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	refute	44017.029	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	refute	44393.912	n014	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	suspect	45003.933	n015	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	suspect	45006.048	n004	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	45016.462	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	refute	45392.854	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	refute	45393.222	n004	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	refute	45399.211	n015	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	suspect	45993.958	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	refute	46200.566	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	47996.831	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	suspect	47998.185	n000	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	suspect	48002.237	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	refute	48596.419	n000	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	suspect	48995.477	n009	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	refute	49392.596	n009	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	49996.491	n005	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	refute	50198.703	n005	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	suspect	51001.984	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	suspect	51004.179	n010	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	suspect	51003.479	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	refute	51192.856	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	51195.594	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	refute	51395.751	n010	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	suspect	52996.779	n013	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n015	suspect	53005.092	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	refute	53194.807	n013	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	refute	53397.820	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n014	suspect	54997.148	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	suspect	54998.189	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n013	suspect	55002.696	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	refute	55198.660	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	refute	55593.525	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	suspect	55995.032	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	suspect	55993.622	n003	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	55998.817	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n009	suspect	55998.816	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	refute	56195.817	n008	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	refute	56796.464	n003	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n003	suspect	56992.176	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	57200.274	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n005	suspect	57995.742	n001	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	refute	58392.947	n001	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	suspect	58993.443	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n000	suspect	58997.843	n002	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n006	suspect	58993.551	n012	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n008	suspect	58997.862	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n001	suspect	59000.807	n011	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n004	suspect	59001.862	n007	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n002	refute	59204.426	n002	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n007	refute	59398.298	n007	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n011	refute	59399.668	n011	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n012	refute	59399.777	n012	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	n010	suspect	60009.681	n008	no acks received
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	-	loss-off	60016.974	0	
+2026-12-05	golang:1.26	go1.26.11	v0.5.4	lossy-25-k3	16	1	-	members-seen	60016.992	256	sum of NumMembers over all nodes right after loss stops

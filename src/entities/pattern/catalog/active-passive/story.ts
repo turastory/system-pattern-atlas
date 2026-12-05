@@ -27,6 +27,7 @@ export const STORY: Record<
       {
         term: "하트비트",
         gloss: "주 서버에 주기적으로 보내는 생존 확인입니다. 정해진 횟수만큼 끊기면 장애로 봅니다.",
+        slug: "heartbeat",
       },
       {
         term: "스플릿 브레인",
@@ -132,6 +133,7 @@ export const STORY: Record<
         term: "Heartbeat",
         gloss:
           "A periodic liveness check on the active server. A set number of misses in a row counts as a failure.",
+        slug: "heartbeat",
       },
       {
         term: "Split brain",

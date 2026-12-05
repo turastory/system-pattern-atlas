@@ -1,0 +1,46 @@
+{
+  "origin": "Demers et al. described epidemic algorithms for replicated database maintenance in a 1987 PODC paper, extended in 1989 as Xerox PARC report CSL-89-1. Das, Gupta and Motivala applied them to membership and failure detection in SWIM in 2002, and HashiCorp memberlist implements SWIM with the Lifeguard extensions.",
+  "whenToUse": [
+    "When hundreds of nodes or more must know each other's membership and failures. In SWIM the expected time to first detection and the message load per node do not vary with group size. Consul uses the LAN gossip pool to discover servers and distribute failure detection throughout the cluster.",
+    "When state must spread without a central coordinator. If each node only exchanges with random nodes, an update reaches all of them in time proportional to the log of the number of nodes. In Cassandra every node exchanges state with one random other node every second.",
+    "When the membership list may differ between nodes for a while. While an update spreads, nodes see different lists. SWIM is a weakly-consistent membership protocol."
+  ],
+  "whenNotToUse": [
+    "When every node must see the same list at the same moment. Rumor mongering can miss some nodes. In this entry's recording (one process, loopback), in 2 of 15 runs one node did not hear the message within 8 s; the cause was not investigated.",
+    "When everyone must know about a dead node within seconds. HashiCorp memberlist lengthens the suspicion timeout as the cluster grows. In this entry's recording a 128-node cluster declared a shut-down node dead after 10.3 s.",
+    "When there are only a few nodes. Five nodes sending heartbeats to everyone make 20 messages per interval. Unmesh Joshi says consensus implementations like ZAB or Raft, which run on three to five nodes, use fixed time window failure detection."
+  ],
+  "cases": [
+    {
+      "title": "HashiCorp memberlist: SWIM and Lifeguard",
+      "scenario": "Based on SWIM, with the Lifeguard extensions to stay robust under slow message processing (CPU starvation, network delay or loss). The LAN defaults are ProbeInterval 1 s, ProbeTimeout 500 ms, IndirectChecks 3, GossipInterval 200 ms, GossipNodes 3 and SuspicionMult 4.",
+      "sourceLabel": "GitHub: hashicorp/memberlist",
+      "sourceUrl": "https://github.com/hashicorp/memberlist"
+    },
+    {
+      "title": "Consul: LAN and WAN gossip pools",
+      "scenario": "Uses Serf to manage membership and broadcast messages to the cluster. The LAN gossip pool discovers servers and distributes failure detection throughout the cluster; the WAN gossip pool links servers across datacenters.",
+      "sourceLabel": "Consul docs: Gossip protocol",
+      "sourceUrl": "https://developer.hashicorp.com/consul/docs/concept/gossip"
+    },
+    {
+      "title": "Apache Cassandra: node state gossip",
+      "scenario": "Every second, every node updates its own heartbeat state and exchanges endpoint state with one random other node. It also probabilistically gossips with unreachable nodes, and with a seed node if the node it picked was not one.",
+      "sourceLabel": "Apache Cassandra docs: Dynamo (Gossip)",
+      "sourceUrl": "https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html"
+    },
+    {
+      "title": "Amazon S3: corrupted gossip messages in 2008",
+      "scenario": "S3 spread server state information with a gossip protocol. Messages with a single corrupted bit spread through the system, and S3 had to shut down all communication between servers, clear the state and restart. It then deployed a change that reduces the amount of gossip and said it was adding checksums to state messages.",
+      "sourceLabel": "AWS: Amazon S3 Availability Event, July 20, 2008",
+      "sourceUrl": "https://web.archive.org/web/20210704032358/https://status.aws.amazon.com/s3-20080720.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Heartbeat",
+      "slug": "heartbeat",
+      "reason": "Use it when there are few nodes or only a pair to watch. The watcher receives the heartbeats itself, so there is no step that spreads the news."
+    }
+  ]
+}

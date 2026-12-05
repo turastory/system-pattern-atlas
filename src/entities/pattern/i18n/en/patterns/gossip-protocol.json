@@ -1,0 +1,14 @@
+{
+  "summary": "Nodes exchange state with random peers, spreading membership and failure information across the cluster.",
+  "description": "If every node sends heartbeats to every other node, messages grow with the square of the number of nodes. In gossip, a node that heard something passes it on to a few random nodes, and an update spreads in time proportional to the log of the number of nodes. SWIM pings one random node per period, asks other nodes to check when there is no answer, and puts a node in a suspect state before declaring it dead so it can refute. The scenes replay spreading, packet loss and failure detection recorded with hashicorp/memberlist.",
+  "aliases": [
+    "SWIM",
+    "epidemic protocol",
+    "membership",
+    "memberlist",
+    "Serf",
+    "anti-entropy",
+    "rumor mongering",
+    "Lifeguard"
+  ]
+}

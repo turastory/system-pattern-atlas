@@ -1,0 +1,56 @@
+import type { Outcome } from "@/entities/pattern/catalog/gossip-protocol/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the gossip scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "가십 프로토콜 실행 기록",
+    allHeader: "간격마다 하트비트 메시지",
+    allCaption: "모두가 모두에게: n(n-1)",
+    nodes: (n: number) => `노드 ${n}개`,
+    tableN: "n",
+    tableMessages: "메시지",
+    spreadHeader: (got: number, n: number) => `받은 노드 ${got}/${n}`,
+    spreadCaption: "200ms마다 임의의 노드 3개에 전달",
+    tableLast: "마지막",
+    tableHop: "hop",
+    probeHeader: "노드 16개, 60초 동안 의심 횟수",
+    probeRow: (loss: number, indirect: number) => `손실 ${loss}%, 간접 ${indirect}`,
+    declared: (count: number) => `죽음 선언 ${count}`,
+    suspicionHeader: "노드 하나를 끈 뒤",
+    suspicionCaption: "의심 타임아웃 최소 = 4 × max(1, log10 n) × 1s",
+    legendSuspect: "의심",
+    legendDead: "죽음 선언",
+    outcome: {
+      quadratic: "제곱으로 늘어남",
+      "reached-all": "모두 받음",
+      "fewer-suspicions": "간접 프로브로 의심 감소",
+      "slower-with-size": "클수록 늦게 선언",
+    } satisfies Record<Outcome, string>,
+  },
+  en: {
+    title: "Recorded gossip runs",
+    allHeader: "Heartbeat messages per interval",
+    allCaption: "Everyone to everyone: n(n-1)",
+    nodes: (n: number) => `${n} nodes`,
+    tableN: "n",
+    tableMessages: "messages",
+    spreadHeader: (got: number, n: number) => `${got}/${n} nodes heard it`,
+    spreadCaption: "Passed to 3 random nodes every 200ms",
+    tableLast: "last",
+    tableHop: "hop",
+    probeHeader: "16 nodes, suspicions in 60 s",
+    probeRow: (loss: number, indirect: number) => `${loss}% loss, ${indirect} indirect`,
+    declared: (count: number) => `${count} declared dead`,
+    suspicionHeader: "After one node shuts down",
+    suspicionCaption: "suspicion timeout ≥ 4 × max(1, log10 n) s",
+    legendSuspect: "suspect",
+    legendDead: "declared dead",
+    outcome: {
+      quadratic: "Grows quadratically",
+      "reached-all": "Everyone heard it",
+      "fewer-suspicions": "Fewer suspicions",
+      "slower-with-size": "Larger, later",
+    } satisfies Record<Outcome, string>,
+  },
+} as const satisfies Record<Locale, unknown>;

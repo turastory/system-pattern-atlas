@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "하트비트",
+      slug: "heartbeat",
       reason:
         "Raft가 리더 장애를 알아채는 수단입니다. 리더는 빈 AppendEntries를 하트비트로 보내고, 팔로워는 선거 타임아웃 동안 받지 못하면 선거를 시작합니다.",
     },

@@ -48,6 +48,7 @@
     },
     {
       "name": "Heartbeat",
+      "slug": "heartbeat",
       "reason": "How Raft notices a failed leader. The leader sends empty AppendEntries as heartbeats, and a follower that receives none for the election timeout starts an election."
     },
     {

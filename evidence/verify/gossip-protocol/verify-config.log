@@ -1,0 +1,4 @@
+step=start image=hashicorp/consul:1.22 version=Consul v1.22.7
+validate: Configuration is valid!
+negative-check: rejected Config validation failed: failed to parse /cfg/consul.hcl: 1 error occurred: 	* invalid config key gossip_lan.probe_timeout_typo   
+step=done

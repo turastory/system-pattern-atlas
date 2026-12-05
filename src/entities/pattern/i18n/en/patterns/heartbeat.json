@@ -1,0 +1,13 @@
+{
+  "summary": "Sends periodic signals that a server is alive, and treats their absence as a failure.",
+  "description": "The watched side sends a heartbeat at a set interval, and the receiver infers a failure from how long the signal has been missing. A short timeout detects crashes quickly but suspects more living nodes; a long one makes fewer wrong suspicions and detects later. The receiver cannot tell a paused process from a crashed one. A φ accrual failure detector computes a suspicion level from the distribution of recent inter-arrival times, so the wait fits each path. The scenes replay heartbeats recorded with SIGKILL, SIGSTOP and tc netem.",
+  "aliases": [
+    "failure detector",
+    "phi accrual failure detector",
+    "φ accrual",
+    "keepalive",
+    "liveness signal",
+    "phi_convict_threshold",
+    "acceptable-heartbeat-pause"
+  ]
+}

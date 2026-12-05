@@ -1,0 +1,60 @@
+{
+  "origin": "Chandra and Toueg described failure detectors by completeness and accuracy in a 1996 paper. Hayashibara et al. proposed the φ accrual failure detector, which outputs a suspicion level from the distribution of heartbeat inter-arrival times, in 2004.",
+  "whenToUse": [
+    "When someone must take over the work of a peer that died. Promoting a standby, electing a new leader and removing a member all start with noticing the failure. A Raft leader sends periodic empty AppendEntries as heartbeats, and a follower starts an election when they stop.",
+    "When the watched side can announce that it is alive. The Kubernetes kubelet updates its own Lease object every 10 seconds by default, and the node controller sets the Ready condition of a node it has not heard from within node-monitor-grace-period (50 seconds by default) to Unknown.",
+    "When you can pick the balance between detection time and wrong suspicions as numbers. The interval and timeout, or the φ threshold, set that balance. In this entry's recording, a 100 ms interval with a 200 ms timeout detected after 0.23 s and made 18 wrong suspicions in 60 s; a 500 ms timeout detected after 0.53 s and made none."
+  ],
+  "whenNotToUse": [
+    "When you must tell a paused process from a crashed one. To the receiver both only look like heartbeats that stopped. In this entry's recording a process stopped with SIGSTOP for 2 s was suspected at 0.30 s and sent heartbeats again at 2.01 s. A separate mechanism must stop the suspected side from writing.",
+    "When hundreds of nodes must all watch each other. If everyone sends heartbeats to everyone, the network load grows quadratically with group size. SWIM and gossip protocols cut that load.",
+    "When you need to catch failures where heartbeats flow but requests fail. A heartbeat only shows that the process can send a signal. Failures on the real request path are checked with real responses (gray failure)."
+  ],
+  "cases": [
+    {
+      "title": "Akka Cluster: φ accrual failure detector",
+      "scenario": "Members exchange heartbeats and a φ accrual detector decides reachability. The defaults are heartbeat-interval 1 s, threshold 8.0, acceptable-heartbeat-pause 3 s and min-std-deviation 100 ms, and each member is monitored by 9 others. The docs say the threshold could be increased to 12 in cloud environments such as Amazon EC2.",
+      "sourceLabel": "Akka docs: Phi Accrual Failure Detector",
+      "sourceUrl": "https://doc.akka.io/libraries/akka-core/current/typed/failure-detector.html"
+    },
+    {
+      "title": "Apache Cassandra: phi_convict_threshold",
+      "scenario": "Every node runs a variant of the φ accrual failure detector. phi_convict_threshold, the φ value at which a host is marked down, defaults to 8, and the config file says most users should never need to adjust it.",
+      "sourceLabel": "Apache Cassandra docs: Dynamo (Failure Detection)",
+      "sourceUrl": "https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html"
+    },
+    {
+      "title": "Kubernetes: node heartbeats",
+      "scenario": "The kubelet updates a Lease object in the kube-node-lease namespace every 10 seconds by default. The node controller sets the Ready condition of a node it has not heard from within node-monitor-grace-period (50 seconds by default) to Unknown.",
+      "sourceLabel": "Kubernetes docs: Node Status, Heartbeats",
+      "sourceUrl": "https://kubernetes.io/docs/reference/node/node-status/"
+    },
+    {
+      "title": "etcd: heartbeat-interval and election-timeout",
+      "scenario": "The Raft leader's heartbeat interval defaults to 100 ms and the election timeout to 1000 ms. The docs recommend a heartbeat interval of 0.5 to 1.5 times the average round trip between members, and an election timeout of at least 10 times the round trip.",
+      "sourceLabel": "etcd docs: Tuning",
+      "sourceUrl": "https://etcd.io/docs/v3.6/tuning/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Health Check",
+      "reason": "Use it when the watcher asks for status from outside. A heartbeat is announced by the target itself, while a health check asks from outside, so the direction differs."
+    },
+    {
+      "name": "Gossip Protocol",
+      "slug": "gossip-protocol",
+      "reason": "Use it alongside when there are many nodes. Instead of everyone sending to everyone, each member checks a random member and failure news spreads through neighbors."
+    },
+    {
+      "name": "Raft",
+      "slug": "raft",
+      "reason": "Use it alongside to elect a new leader when the leader's heartbeats stop. A follower that receives no heartbeat within the election timeout starts an election."
+    },
+    {
+      "name": "Active-Passive",
+      "slug": "active-passive",
+      "reason": "Use it alongside so a standby takes over once heartbeats show the primary failed."
+    }
+  ]
+}
