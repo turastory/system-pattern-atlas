@@ -36,6 +36,7 @@ export const STORY: Record<
       {
         term: "시계 오차",
         gloss: "노드마다 물리 시계가 서로 다른 시각을 가리키는 차이입니다.",
+        slug: "clock-skew",
       },
       {
         term: "램포트 시계",
@@ -133,6 +134,7 @@ export const STORY: Record<
       {
         term: "Clock skew",
         gloss: "The difference between the times that nodes' physical clocks show.",
+        slug: "clock-skew",
       },
       {
         term: "Lamport clock",
