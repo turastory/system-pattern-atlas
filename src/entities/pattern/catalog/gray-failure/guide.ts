@@ -44,6 +44,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "이상치 감지",
+      slug: "outlier-detection",
       reason:
         "실제 요청의 오류와 지연으로 나쁜 호스트를 골라 뺍니다. Envoy에서는 /healthz 성공이 퇴출을 풀지 않도록 successful_active_health_check_uneject_host를 false로 둡니다.",
     },

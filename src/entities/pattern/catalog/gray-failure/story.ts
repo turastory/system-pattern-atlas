@@ -46,6 +46,7 @@ export const STORY: Record<
         term: "이상치 감지",
         gloss:
           "따로 검사하지 않고 실제 요청의 응답으로 다른 호스트와 다르게 실패하는 호스트를 골라 뺍니다.",
+        slug: "outlier-detection",
       },
     ],
     chapters: [
@@ -126,6 +127,7 @@ export const STORY: Record<
         term: "Outlier detection",
         gloss:
           "Picks out hosts that fail unlike the others from the responses to real requests, with no separate probe, and removes them.",
+        slug: "outlier-detection",
       },
     ],
     chapters: [

@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When a host passes its health check while real requests to it fail. Outlier detection judges by real responses instead of asking separately. In this entry's recording, health checks alone could not take out b, whose /healthz kept answering 200, and all 79 requests to b in 8 s failed; the rule of 5 consecutive 5xx took b out at 0.44 s.",
+    "When slow hosts must leave the request path. In its default mode Envoy counts local errors such as timeouts in the same counter as 5xx. In this entry's recording, b answering 1 s late hit the 0.5 s route timeout and got 504s, and Envoy took b out at 0.93 s.",
+    "When hosts that fail only now and then must be caught too. Failure percentage and success rate detection count failures that do not come in a row. In this entry's recording, the consecutive 5xx rule never took out a b that failed 3 of every 10 requests apart, and a failure percentage rule of 20% took it out at 0.93 s."
+  ],
+  "whenNotToUse": [
+    "When a small cluster runs on Envoy's defaults. With the default max_ejection_percent of 10, Envoy ejects only while (ejected hosts + 1) / all hosts stays at or below 10%, so it ejects nobody in a cluster of fewer than 10 hosts. In this entry's recording, b answered every request with 503 in a cluster of 5 and was never ejected. Turn on always_eject_one_host or raise the percentage.",
+    "When every host fails together. When a shared dependency stops, the hosts left in fail as well. max_ejection_percent limits how many go out at once: in this entry's recording, with all five hosts answering 503, Envoy ejected one at a time and all 400 requests failed. Solve this at the dependency, not with outlier detection.",
+    "When traffic is too light for each host to see many requests. By default Envoy's success rate detection runs only when at least 5 hosts had 100 or more requests in an interval, and failure percentage needs 50 per host. An interval that misses the minimum is skipped."
+  ],
+  "cases": [
+    {
+      "title": "Envoy: outlier detection",
+      "scenario": "Envoy calls outlier detection a form of passive health checking and lets it run alongside active health checking. It ejects hosts by consecutive 5xx (5 by default), consecutive gateway failure, success rate and failure percentage. The ejection time is base_ejection_time (30 s by default) times the number of times in a row the host was ejected, up to max_ejection_time (300 s by default). By default a passing active health check unejects the host at once.",
+      "sourceLabel": "Envoy docs: Outlier detection (v1.36.4)",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/intro/arch_overview/upstream/outlier"
+    },
+    {
+      "title": "Istio: outlierDetection in a DestinationRule",
+      "scenario": "Istio describes outlierDetection as a circuit breaker implementation that tracks the status of each individual host. A host that continually returns 5xx is ejected from the load balancing pool for a set time. The defaults are consecutive5xxErrors 5, interval 10 s, baseEjectionTime 30 s and maxEjectionPercent 10%.",
+      "sourceLabel": "Istio docs: Destination Rule",
+      "sourceUrl": "https://istio.io/latest/docs/reference/config/networking/destination-rule/"
+    },
+    {
+      "title": "gRPC: xDS outlier detection (A50)",
+      "scenario": "gRPC supports only two of Envoy's detection methods, success rate and failure percentage. Consecutive 5xx and consecutive gateway failure rely on HTTP/1.1 error codes that gRPC does not track. Detection is an outlier_detection load balancing policy that wraps the child policy doing the actual balancing.",
+      "sourceLabel": "gRPC proposal A50: xDS Outlier Detection Support",
+      "sourceUrl": "https://github.com/grpc/proposal/blob/master/A50-xds-outlier-detection.md"
+    },
+    {
+      "title": "AWS Application Load Balancer: Automatic Target Weights",
+      "scenario": "The ALB finds anomalous targets by comparing a target's percent errors with the other targets in its target group. It watches HTTP 5xx and connection failures, needs at least three healthy targets and works independently from health checks. With the weighted random algorithm it adjusts the traffic to anomalous targets every five seconds and gradually routes more to targets that recover.",
+      "sourceLabel": "AWS docs: Edit target group attributes for your Application Load Balancer",
+      "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Health Check",
+      "slug": "health-check",
+      "reason": "Use them together. A health check asks separately and takes dead hosts out, while outlier detection judges by real request results. Used together in Envoy, a passing health check unejects a host at once, so check successful_active_health_check_uneject_host."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "Use it to stop calls to a whole service. Istio describes outlierDetection as a circuit breaker implementation that tracks each host, but outlier detection takes problem hosts out of load balancing instead of blocking calls."
+    },
+    {
+      "name": "Gray Failure",
+      "slug": "gray-failure",
+      "reason": "The failure where health checks pass while requests fail. Outlier detection catches the cases confined to some hosts by the errors of real requests."
+    },
+    {
+      "name": "Tail Latency Amplification",
+      "slug": "tail-latency-amplification",
+      "reason": "The problem of fan-out requests waiting on the slowest host. When timeouts count as errors, outlier detection takes unusually slow hosts out."
+    }
+  ]
+}

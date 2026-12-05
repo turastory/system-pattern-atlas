@@ -1,0 +1,80 @@
+# Envoy v1.36: a cell router. The partition key is the x-tenant header; the route table maps
+# each tenant to one of three cells, and each cell is its own cluster of two hosts.
+# Checked with `envoy --mode validate` and used by the recorded runs of this entry
+# (research/verify/cell-based-architecture/run.sh), which point the hosts at 127.0.0.1 and add an
+# admin listener; the shared-fleet case sends every route to one cluster of all six hosts.
+static_resources:
+  listeners:
+    - name: ingress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: ingress
+                route_config:
+                  virtual_hosts:
+                    - name: api
+                      domains: ["*"]
+                      # Retries stay inside the cluster the route picked: inside one cell.
+                      retry_policy:
+                        retry_on: reset,connect-failure,5xx
+                        num_retries: 2
+                        retry_host_predicate:
+                          - name: envoy.retry_host_predicates.previous_hosts
+                            typed_config:
+                              "@type": type.googleapis.com/envoy.extensions.retry.host.previous_hosts.v3.PreviousHostsPredicate
+                        host_selection_retry_max_attempts: 3
+                      routes:
+                        - match:
+                            prefix: "/"
+                            headers:
+                              - name: x-tenant
+                                string_match: { safe_regex: { regex: "t0[1-4]" } }
+                          route: { cluster: cell-1, timeout: 1s }
+                        - match:
+                            prefix: "/"
+                            headers:
+                              - name: x-tenant
+                                string_match: { safe_regex: { regex: "t0[5-8]" } }
+                          route: { cluster: cell-2, timeout: 1s }
+                        - match:
+                            prefix: "/"
+                            headers:
+                              - name: x-tenant
+                                string_match: { safe_regex: { regex: "t09|t1[0-2]" } }
+                          route: { cluster: cell-3, timeout: 1s }
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: cell-1
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: cell-1
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: cell-1-a, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: cell-1-b, port_value: 8080 } } }
+    - name: cell-2
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: cell-2
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: cell-2-a, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: cell-2-b, port_value: 8080 } } }
+    - name: cell-3
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: cell-3
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: cell-3-a, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: cell-3-b, port_value: 8080 } } }

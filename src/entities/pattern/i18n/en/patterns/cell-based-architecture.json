@@ -1,0 +1,13 @@
+{
+  "summary": "Splits a workload into multiple isolated replicas called cells, so a failure's blast radius is limited to one cell.",
+  "description": "The workload is split into several isolated instances that share no state, and a thin cell router sends each request to its cell by a partition key. Failures such as poison requests and bad deployments stay inside one cell, and changes go out one cell at a time to limit the customers exposed. In exchange there are more copies of the infrastructure and more deployment automation, every cell shares the router and its mapping, and customers in the same cell share their fate. The scenes are local runs recorded with Envoy 1.36.4 as the cell router and groups of processes in one container as cells.",
+  "aliases": [
+    "cells",
+    "cellular architecture",
+    "blast radius",
+    "cell router",
+    "partition key",
+    "deployment stamps",
+    "scale unit"
+  ]
+}

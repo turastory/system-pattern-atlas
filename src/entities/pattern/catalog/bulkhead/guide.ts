@@ -46,6 +46,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "셀 기반 아키텍처",
+      slug: "cell-based-architecture",
       reason:
         "격리 단위를 스레드 풀이 아니라 서비스 스택 전체로 키울 때. 셀 하나가 장애 나도 다른 셀의 고객은 영향받지 않습니다.",
     },

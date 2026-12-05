@@ -57,6 +57,7 @@
     },
     {
       "name": "Cell-Based Architecture",
+      "slug": "cell-based-architecture",
       "reason": "Use it to confine a service to each zone so a whole zone can be drained. Slack moved to this structure after an Availability Zone failure."
     }
   ]

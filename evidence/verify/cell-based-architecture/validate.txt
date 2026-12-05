@@ -1,0 +1,1 @@
+configuration '/etc/envoy/envoy.yaml' OK

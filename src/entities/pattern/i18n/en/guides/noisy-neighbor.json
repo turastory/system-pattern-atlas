@@ -48,6 +48,7 @@
     },
     {
       "name": "Cell-Based Architecture",
+      "slug": "cell-based-architecture",
       "reason": "Splits tenants into cells. A problem in one cell does not reach tenants in other cells."
     },
     {

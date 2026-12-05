@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "셀 기반 아키텍처",
+      slug: "cell-based-architecture",
       reason:
         "격리 단위를 작업자가 아니라 서비스 스택 전체로 키울 때. 고객을 고정된 셀에 나눠, 한 셀의 문제가 다른 셀의 고객에게 닿지 않게 합니다.",
     },

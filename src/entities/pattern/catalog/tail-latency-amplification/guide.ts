@@ -57,6 +57,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "이상치 감지",
+      slug: "outlier-detection",
       reason:
         "오류가 잦은 호스트를 부하 분산 대상에서 잠시 뺍니다. Envoy의 outlier detection은 연속 5xx, 타임아웃 같은 연결 실패, 성공률로 판정하고 지연은 보지 않습니다. 타임아웃 안에 답하는 느린 호스트는 빼지 못하므로 지연 기반 격리와 다릅니다.",
     },

@@ -52,6 +52,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "셀 기반 아키텍처",
+      slug: "cell-based-architecture",
       reason:
         "독립된 셀 단위로 차례로 배포합니다. AWS는 변경을 격리 경계 하나씩 적용하면 실패가 났을 때 영향받는 고객과 자원이 줄어든다고 설명합니다.",
     },

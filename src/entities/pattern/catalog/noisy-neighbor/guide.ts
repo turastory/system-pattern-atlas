@@ -58,6 +58,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "셀 기반 아키텍처",
+      slug: "cell-based-architecture",
       reason: "테넌트를 셀로 나눕니다. 한 셀의 문제가 다른 셀의 테넌트에게 닿지 않습니다.",
     },
     {

@@ -38,6 +38,7 @@
     },
     {
       "name": "Cell-Based Architecture",
+      "slug": "cell-based-architecture",
       "reason": "To widen the unit of isolation from a thread pool to the whole service stack. When one cell fails, customers in other cells aren't affected."
     },
     {

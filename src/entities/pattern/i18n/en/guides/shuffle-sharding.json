@@ -43,6 +43,7 @@
     },
     {
       "name": "Cell-Based Architecture",
+      "slug": "cell-based-architecture",
       "reason": "When the unit of isolation grows from workers to a whole service stack. Customers are split into fixed cells, so a problem in one cell doesn't reach customers in another."
     }
   ]

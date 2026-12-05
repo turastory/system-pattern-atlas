@@ -56,6 +56,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "이상치 감지",
+      slug: "outlier-detection",
       reason:
         "따로 묻지 않고 실제 요청의 결과로 나쁜 호스트를 뺄 때 씁니다. 헬스 체크가 보지 못하는 요청 경로의 실패를 잡습니다.",
     },

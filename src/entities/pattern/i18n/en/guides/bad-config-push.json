@@ -43,6 +43,7 @@
     },
     {
       "name": "Cell-Based Architecture",
+      "slug": "cell-based-architecture",
       "reason": "Deploys cell by independent cell. AWS explains that applying a change one isolation boundary at a time means fewer customers and resources are hit when a failure occurs."
     },
     {

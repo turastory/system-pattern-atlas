@@ -33,6 +33,7 @@
   "alternatives": [
     {
       "name": "Outlier Detection",
+      "slug": "outlier-detection",
       "reason": "Picks out bad hosts by the errors and latency of real requests. In Envoy, set successful_active_health_check_uneject_host to false so a passing /healthz doesn't undo the ejection."
     },
     {

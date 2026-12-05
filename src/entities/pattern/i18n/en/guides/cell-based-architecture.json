@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "When one failure or deployment must not reach every customer. Cells contain failures such as bad deployments and poison requests within one cell. AWS says that with 10 cells serving 100 requests, a failure in one cell leaves 90% of the requests unaffected. In this entry's recording, where each cell was a pair of processes in one container, a request that kills hosts caused failures for all twelve tenants of a shared fleet, and only for the four tenants of its own cell among three cells.",
+    "When there is a clear partition key to split requests by. A value easily accessible in most API calls, such as a customer ID or a resource ID, works well. Requests that span cells are inevitable but should be the minority. As one approach, AWS describes sending cross-cell calls back through the cell router instead of letting cells talk directly.",
+    "When one instance reaches its scale limits or nonlinear costs. The Azure Architecture Center describes scaling almost linearly by deploying more cells (stamps). AWS notes that capping the cell size lets you test a cell at full scale."
+  ],
+  "whenNotToUse": [
+    "When the service is simple and one instance scales far enough. The Azure Architecture Center says the pattern might not be suitable then. Cells deploy multiple copies of the infrastructure, which substantially increases the cost of operating it.",
+    "When every instance must see the same data. Cells do not share state. Azure suggests the Geode pattern when data must be replicated across all instances, and sharding the data store when only some components need to scale.",
+    "When there is no automation to deploy and move cells. With cells you operate tens or hundreds of workload instances, and AWS says an automated CI/CD pipeline is essential from the beginning. Moving tenants between cells also needs custom logic."
+  ],
+  "cases": [
+    {
+      "title": "AWS: reducing the scope of impact with cell-based architecture",
+      "scenario": "AWS Well-Architected guidance splits a cell-based architecture into the cell router, the cells and the control plane. The cell router is the thinnest possible layer, responsible only for routing requests to the right cell, and the control plane provisions and deprovisions cells and migrates customers. It notes that an application of 30 hosts can keep the same 30 hosts when split into cells.",
+      "sourceLabel": "AWS Well-Architected: What is a cell-based architecture?",
+      "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/what-is-a-cell-based-architecture.html"
+    },
+    {
+      "title": "Slack: availability zones as cells",
+      "scenario": "Slack moved to a cellular architecture after a June 2021 gray failure in which the network between availability zones failed intermittently. It treats each availability zone as a cell and siloes services so they receive traffic only from within their zone. A drain removes as much traffic as possible from a zone within 5 minutes, in weights with a granularity of 1%.",
+      "sourceLabel": "Slack Engineering: Slack's Migration to a Cellular Architecture",
+      "sourceUrl": "https://slack.engineering/slacks-migration-to-a-cellular-architecture/"
+    },
+    {
+      "title": "Azure: Deployment Stamps",
+      "scenario": "Azure deploys multiple independent copies of application components, data stores included, and each copy (a stamp, scale unit or cell) serves a predefined set of tenants. In the example architecture, API Management reads the mapping between tenants and stamps from Azure Cosmos DB to route requests. Updates can go to some stamps first and then progressively to the others.",
+      "sourceLabel": "Azure Architecture Center: Deployment Stamps pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp"
+    },
+    {
+      "title": "Amazon: eight workers in four shards",
+      "scenario": "The AWS Builders' Library explains that when every worker takes all the work, a particular request can take down the first worker and then cascade through the rest. Splitting eight workers into four shards of two cuts the scope of impact to 25%. Shuffle sharding, which gives each customer a different combination of workers, narrows it further.",
+      "sourceLabel": "AWS Builders' Library: Workload isolation using shuffle-sharding",
+      "sourceUrl": "https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Shuffle Sharding",
+      "slug": "shuffle-sharding",
+      "reason": "Use it to also keep customers of the same cell from sharing their fate. Both reduce blast radius, but cells use fixed partitions while shuffle sharding gives each customer a different combination of nodes."
+    },
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "Use it to split resources inside one process. Cell-based architecture applies the bulkhead idea at the scale of a full service stack."
+    },
+    {
+      "name": "Multi-AZ Deployment",
+      "slug": "multi-az",
+      "reason": "Use them together. Cells can be zonal, regional or global, and Slack treats each availability zone as a cell."
+    },
+    {
+      "name": "Bad Configuration Push",
+      "slug": "bad-config-push",
+      "reason": "A failure cells prevent. Deploying cell by cell keeps a bad configuration from spreading everywhere at once."
+    },
+    {
+      "name": "Noisy Neighbor",
+      "slug": "noisy-neighbor",
+      "reason": "A failure whose blast radius cells reduce. AWS notes that when every customer shares every instance, one busy customer may swamp everyone else, and Azure notes that customers who consume more system resources can be grouped on different sets of infrastructure. Tenants in the same cell still share the effect."
+    }
+  ]
+}

@@ -45,6 +45,7 @@
     },
     {
       "name": "Outlier Detection",
+      "slug": "outlier-detection",
       "reason": "Takes hosts with frequent errors out of load balancing for a while. Envoy outlier detection judges by consecutive 5xx, local failures such as timeouts, and success rate, not by latency. A slow host that still answers before the timeout stays in, so it differs from latency-induced probation."
     },
     {

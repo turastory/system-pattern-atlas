@@ -1,0 +1,15 @@
+{
+  "summary": "Ejects hosts whose real request errors or latency stand out from the rest from the load balancing pool for a while.",
+  "description": "The load balancer counts the results of real requests per host instead of asking separately. A host whose errors in a row or failed share in one interval cross a threshold goes out for a set time, and longer each time it goes out again. It catches hosts that fail requests while passing health checks and slow hosts that hit timeouts, but a cap on how many hosts may be out at once means it cannot stop a failure every host shares. The scenes replay runs recorded in front of Envoy 1.36.4.",
+  "aliases": [
+    "passive health check",
+    "ejection",
+    "consecutive_5xx",
+    "failure percentage",
+    "success rate",
+    "max_ejection_percent",
+    "base_ejection_time",
+    "outlierDetection",
+    "anomaly detection"
+  ]
+}

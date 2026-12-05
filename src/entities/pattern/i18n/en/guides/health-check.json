@@ -43,6 +43,7 @@
     },
     {
       "name": "Outlier Detection",
+      "slug": "outlier-detection",
       "reason": "Use it to take bad hosts out by the results of real requests instead of asking separately. It catches failures on the request path that a health check does not see."
     },
     {

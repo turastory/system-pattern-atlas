@@ -70,6 +70,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "셀 기반 아키텍처",
+      slug: "cell-based-architecture",
       reason:
         "영역 하나를 통째로 비울 수 있게 서비스를 영역마다 가둘 때 씁니다. Slack은 가용 영역 장애 뒤 이 구조로 옮겼습니다.",
     },
