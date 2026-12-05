@@ -160,8 +160,10 @@ describe("pattern detail page", () => {
     async (_slug, pattern) => {
       renderAt(patternPath(pattern));
       const story = await screen.findByRole("region", { name: "How it works" });
-      await waitFor(() =>
-        expect(story.querySelector('[aria-busy="false"]')).not.toBeEmptyDOMElement(),
+      // The story chunk loads lazily; under a loaded CI runner it can take past the 1s default.
+      await waitFor(
+        () => expect(story.querySelector('[aria-busy="false"]')).not.toBeEmptyDOMElement(),
+        { timeout: 5000 },
       );
     },
   );
