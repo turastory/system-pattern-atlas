@@ -1,0 +1,58 @@
+{
+  "whenToUse": [
+    "When restarting a container and taking it out of traffic must be separate decisions. When a liveness probe fails, the kubelet restarts the container; when a readiness probe fails, the Pod only leaves its Services' EndpointSlices. In this entry's recording, a Pod whose /readyz failed for 10 s left the endpoints and came back with 0 restarts.",
+    "When a process keeps running without making progress and does not crash by itself. The Kubernetes docs give a deadlock as the example for a liveness probe. In this entry's recording, an app that stopped answering only /livez while /readyz kept passing stayed Ready meanwhile, and was replaced by a new container 3.20 s after the first unanswered probe.",
+    "When an app takes long to start. Liveness and readiness probes do not run until the startup probe succeeds. In this entry's recording, an app that needs 30 s to start restarted 4 times in 100 s without becoming Ready when it had only a liveness probe, and became Ready with no restart once a startup probe was added."
+  ],
+  "whenNotToUse": [
+    "When you want the liveness probe to check an external dependency such as a database. One stopped dependency restarts every replica together. In this entry's recording a 40 s dependency outage restarted 3 Pods 12 times in all, and traffic did not come back sooner than on the side that checked the dependency only in readiness.",
+    "When the process crashes by itself when something goes wrong. The Kubernetes docs say you do not necessarily need a liveness probe then. The kubelet restarts the container according to the Pod's restartPolicy.",
+    "When liveness and readiness have the same settings. Both fail at the same moment, so the Pod leaves traffic and restarts at once. The Kubernetes docs describe a common pattern of using the same low-cost endpoint with a higher failureThreshold for liveness. Liveness fails later, so the Pod is observed as not-ready for some time before it is hard killed."
+  ],
+  "cases": [
+    {
+      "title": "Kubernetes: three probes and their defaults",
+      "scenario": "The kubelet runs three probes with four mechanisms. Startup, liveness and readiness probes each use one of exec, grpc, httpGet or tcpSocket. The defaults are periodSeconds 10 s, timeoutSeconds 1 s, failureThreshold 3 and successThreshold 1, and successThreshold must be 1 for liveness and startup probes. An HTTP probe counts any code from 200 up to 400 as success.",
+      "sourceLabel": "Kubernetes docs: Liveness, Readiness, and Startup Probes",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    },
+    {
+      "title": "Spring Boot Actuator: liveness and readiness groups",
+      "scenario": "Spring Boot exposes separate liveness and readiness endpoints. They are /actuator/health/liveness and /actuator/health/readiness. The docs say the liveness probe should not depend on health checks for external systems: if a database or an external cache fails, Kubernetes might restart all application instances and create cascading failures.",
+      "sourceLabel": "Spring Boot docs: Actuator Endpoints, Kubernetes Probes",
+      "sourceUrl": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"
+    },
+    {
+      "title": "Zalando: liveness probes are dangerous",
+      "scenario": "A brief Redis outage marked every Pod down. Henning Jacobs traces it to Spring Data Redis checking the Redis connection by default. He recommends always defining a readiness probe and using liveness probes only when there is a clear use case.",
+      "sourceLabel": "Henning Jacobs: Kubernetes Liveness Probes are Dangerous",
+      "sourceUrl": "https://srcco.de/posts/kubernetes-liveness-probes-are-dangerous.html"
+    },
+    {
+      "title": "Azure: separate liveness and readiness endpoints",
+      "scenario": "Only the readiness endpoint checks dependencies. In the ASP.NET Core example of the Azure Architecture Center, /healthz/live returns 200 if the process can respond, without querying dependencies, and /healthz/ready checks Azure SQL Database and Redis and returns 503 when a required check fails. A dependency failure then changes readiness without changing the process liveness signal.",
+      "sourceLabel": "Azure Architecture Center: Health Endpoint Monitoring pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Health Check",
+      "slug": "health-check",
+      "reason": "The technique the probes use. Kubernetes probes call health checks separately for startup, restarts and receiving traffic."
+    },
+    {
+      "name": "Heartbeat",
+      "slug": "heartbeat",
+      "reason": "Use it to notice a failed node. The kubelet renews its node's Lease every 10 s by default, and the node controller sets the Ready condition of a node it has not heard from within node-monitor-grace-period to Unknown."
+    },
+    {
+      "name": "Graceful Shutdown",
+      "reason": "Use it alongside. When a Pod is deleted, the ready condition of its endpoint in the EndpointSlice becomes false, so no new requests come in."
+    },
+    {
+      "name": "Rolling Update",
+      "reason": "Use it alongside. A Deployment counts a new Pod as available once it is ready, and scales down old Pods by that count."
+    }
+  ]
+}

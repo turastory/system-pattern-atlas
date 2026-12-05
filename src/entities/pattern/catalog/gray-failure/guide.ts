@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "헬스 체크",
+      slug: "health-check",
       reason:
         "검사 경로를 실제 요청에 가깝게 깊게 만듭니다. 의존성까지 보면 그 의존성이 멈출 때 모든 서버가 함께 빠지므로 fail open과 함께 씁니다.",
     },

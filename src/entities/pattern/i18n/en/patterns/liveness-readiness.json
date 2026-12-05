@@ -1,0 +1,14 @@
+{
+  "summary": "Separate probes decide whether a container has started, must be restarted, or can take traffic.",
+  "description": "The Kubernetes kubelet runs three kinds of probes on a container periodically. After liveness probe failures in a row it restarts the container; when a readiness probe fails it takes the Pod out of its Services' EndpointSlices without a restart. A startup probe holds the other two back until a slow app finishes starting. A liveness probe that checks an external dependency makes one dependency failure restart every replica. The scenes replay runs recorded on k3s v1.34.2.",
+  "aliases": [
+    "liveness probe",
+    "readiness probe",
+    "startup probe",
+    "livenessProbe",
+    "readinessProbe",
+    "startupProbe",
+    "failureThreshold",
+    "CrashLoopBackOff"
+  ]
+}

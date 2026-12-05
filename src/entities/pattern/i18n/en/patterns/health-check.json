@@ -1,0 +1,14 @@
+{
+  "summary": "Asks an endpoint for the status of an instance to decide whether to send it traffic.",
+  "description": "A load balancer or platform asks each instance's endpoint at a set interval and takes instances that fail in a row out of the request pool. A lower failure count takes them out sooner but makes a briefly slow instance go out and come back again and again. A deep health check that also verifies dependencies takes out instances that cannot serve, but takes every instance out at once when a shared dependency stops. Envoy, ALB and NLB can fail open, sending to every instance when all of them fail. The scenes replay runs recorded in front of Envoy 1.36.4.",
+  "aliases": [
+    "health endpoint monitoring",
+    "active health check",
+    "deep health check",
+    "shallow health check",
+    "/healthz",
+    "unhealthy_threshold",
+    "healthy_panic_threshold",
+    "fail open"
+  ]
+}

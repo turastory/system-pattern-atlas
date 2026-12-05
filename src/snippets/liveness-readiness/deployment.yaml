@@ -1,0 +1,39 @@
+# Kubernetes 1.34: an API that takes up to a minute to start and needs a database to serve.
+# Checked with kubeconform (strict, Kubernetes 1.34 schemas) and `kubectl apply --dry-run=server`
+# on k3s v1.34.2 (research/verify/liveness-readiness/run.sh).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: api }
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/api:1.0
+          ports:
+            - containerPort: 8080
+          # Liveness and readiness wait until this succeeds once:
+          # up to failureThreshold x periodSeconds = 30 x 2 s = 60 s to start.
+          startupProbe:
+            httpGet: { path: /livez, port: 8080 }
+            periodSeconds: 2
+            failureThreshold: 30
+          # Restart only when the process itself is stuck. /livez checks no dependency, so a
+          # database outage does not restart every replica at once.
+          livenessProbe:
+            httpGet: { path: /livez, port: 8080 }
+            periodSeconds: 10
+            timeoutSeconds: 1
+            failureThreshold: 3
+          # Take the pod out of the Service while it cannot serve: /readyz checks the database.
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8080 }
+            periodSeconds: 5
+            timeoutSeconds: 1
+            failureThreshold: 2

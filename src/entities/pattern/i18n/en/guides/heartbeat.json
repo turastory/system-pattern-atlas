@@ -39,6 +39,7 @@
   "alternatives": [
     {
       "name": "Health Check",
+      "slug": "health-check",
       "reason": "Use it when the watcher asks for status from outside. A heartbeat is announced by the target itself, while a health check asks from outside, so the direction differs."
     },
     {

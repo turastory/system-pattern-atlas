@@ -1,0 +1,63 @@
+{
+  "whenToUse": [
+    "When a load balancer must choose which instances get requests. Load balancers and platforms such as Envoy, AWS ALB and Azure App Service take instances that fail their health check out of the request pool. Requests to a dead instance stop without anyone stepping in.",
+    "When an instance must leave before it gets requests it cannot serve. A deep health check also verifies the dependencies requests need. In this entry's recording, a check that only asked /healthz could not take out a host that had lost its database connection, and 54 writes failed; a check that also asked the database took it out at 0.94 s, and only 6 failed.",
+    "When you can pick the balance between detection speed and wrong removals as numbers. The interval, the timeout and the failures in a row set that balance. In this entry's recording, 3 failures in a row took a dead host out after 2.96 s, and 1 failure after 0.97 s."
+  ],
+  "whenNotToUse": [
+    "When requests fail on a path the health check does not take. A health check can pass while real requests fail. The AWS Builders' Library gives the example of a health check deep enough to ensure that the rendering process was running and responding, but not that it was responding correctly. Pair it with outlier detection, which judges by real responses.",
+    "When a shared dependency is in the deep health check and nothing fails open. If that dependency stops, every instance goes out together. In this entry's recording, with Envoy's panic threshold at 0, 61 of 80 reads that needed no database failed too.",
+    "When the check itself is heavy. The Azure Architecture Center says excessive processing in the check can overload the application and exceed the monitoring system's timeout, marking the application as unavailable. Keep a deep check short with a timeout per dependency."
+  ],
+  "cases": [
+    {
+      "title": "Envoy: active health checking and the panic threshold",
+      "scenario": "Envoy takes a host out after failures in a row. It checks each host every interval and takes it out after unhealthy_threshold failures in a row. A response whose status is not expected (200 by default) marks the host unhealthy at once unless it is in retriable_statuses. When fewer hosts than the panic threshold (50% by default) are healthy, Envoy balances across all hosts.",
+      "sourceLabel": "Envoy docs: HealthCheck (v1.36.4)",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/api-v3/config/core/v3/health_check.proto"
+    },
+    {
+      "title": "AWS Application Load Balancer: target group health checks",
+      "scenario": "The ALB routes requests only to healthy targets. The defaults for instance and ip targets are a 30 s interval, a 5 s timeout, out after 2 failures in a row, back after 5 successes in a row, and success code 200. If every target in the group is unhealthy, it routes requests to all of them regardless of their health (fail open).",
+      "sourceLabel": "AWS docs: Health checks for Application Load Balancer target groups",
+      "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+    },
+    {
+      "title": "Amazon: health check depth and failing open",
+      "scenario": "The AWS Builders' Library sorts health checks by depth. They are liveness, local and dependency health checks. Dependency health checks can cause a cascading failure. Load balancers that fail open when every server fails, such as NLB, ALB and Route 53, help make them safe, but Amazon teams tend to restrict fast-acting load balancer health checks to local health checks. In overload, servers should prioritize their health checks over their regular work.",
+      "sourceLabel": "AWS Builders' Library: Implementing health checks",
+      "sourceUrl": "https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks"
+    },
+    {
+      "title": "Azure App Service: Health check",
+      "scenario": "App Service probes each instance every minute. It probes the configured path and accepts responses from 200 through 299. It can remove an instance from load balancing after the configured number of consecutive failures, but if all instances are unhealthy, it doesn't exclude all of them.",
+      "sourceLabel": "Azure Architecture Center: Health Endpoint Monitoring pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Heartbeat",
+      "slug": "heartbeat",
+      "reason": "Use it when the target can announce that it is alive. A health check asks from outside, while a heartbeat is sent by the target itself."
+    },
+    {
+      "name": "Outlier Detection",
+      "reason": "Use it to take bad hosts out by the results of real requests instead of asking separately. It catches failures on the request path that a health check does not see."
+    },
+    {
+      "name": "Gray Failure",
+      "slug": "gray-failure",
+      "reason": "The failure where health checks pass while requests fail. That entry covers what health checks alone cannot stop."
+    },
+    {
+      "name": "Liveness and Readiness Probes",
+      "slug": "liveness-readiness",
+      "reason": "Use them together on Kubernetes. They call health checks separately to restart, to receive traffic and to wait for startup."
+    },
+    {
+      "name": "Service Discovery",
+      "reason": "Use it alongside. Consul's DNS interface omits service instances that fail their health check from its results."
+    }
+  ]
+}

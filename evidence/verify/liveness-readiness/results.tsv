@@ -1,0 +1,1440 @@
+date	image	kubernetes	go	phase	case	kind	at_ms	pod	what	value
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a		event	0.000		t0	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	168.931	live-hang	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	eps	171.801		ready-blip	-
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	pod	179.279	ready-blip	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	181.371	slow-nostartup	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	pod	187.709	slow-startup	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	start	1681.164	slow-startup		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	start	1697.815	ready-blip		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	start	1698.329	slow-nostartup		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	start	1730.551	live-hang		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	1920.060	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	1921.083	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	1922.591	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	1927.507	live-hang	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	pod	1931.892	ready-blip	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	eps	1933.880		ready-blip	ready-blip=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	1937.560	slow-nostartup	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	pod	1941.339	slow-startup	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	1945.568	live-hang	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	2466.256	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	2474.141	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	2478.101	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	2484.831	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	2921.413	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	2927.176	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	2929.806	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	3467.962	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	3475.774	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	3921.470	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	3924.412	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	4466.511	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	4473.473	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	4478.303	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	4484.860	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	4920.894	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	4925.052	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	4930.239	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	5468.376	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	5478.622	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	5920.405	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	5923.065	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	6467.374	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	6473.943	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	6479.145	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	6497.124	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	6497.499	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	start	6593.183	slow-nostartup		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	6921.683	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	6924.407	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	6945.224	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	6956.630	slow-nostartup	ready=false,restarts=1,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	7467.609	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	7474.167	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	7921.285	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	7923.260	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	7947.305	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	8466.202	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	8474.283	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	8477.616	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	8484.337	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	8921.966	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	8923.391	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	9467.271	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	9473.665	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	9920.572	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	9923.718	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	9947.940	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	10466.896	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	10473.284	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	10478.307	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	10484.552	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	10920.631	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	10923.564	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	11470.110	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	11477.283	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	11919.923	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	11923.406	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	11947.294	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	12468.131	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	12474.509	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	12478.444	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	12495.926	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	12496.260	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	start	12574.040	slow-nostartup		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	12920.894	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	12923.821	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	12962.623	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	12986.057	slow-nostartup	ready=false,restarts=2,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	13472.275	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	13474.157	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	13921.226	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	13924.088	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	13969.337	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	14468.211	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	14474.662	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	14477.723	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	14484.764	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	14919.974	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	14923.431	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	15467.001	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	15474.244	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	15920.477	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	15923.106	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	15985.935	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	16468.264	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	16473.937	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	16478.029	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	16485.156	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	16921.544	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	16922.912	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	17467.733	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	17475.337	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	17920.840	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	17923.080	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	17969.474	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	18478.081	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	18478.670	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	18479.777	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	18497.873	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	18508.177	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	18921.049	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	18923.426	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	18928.578	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	pod	18948.097	ready-blip	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	eps	18955.148		ready-blip	ready-blip=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	18999.567	slow-nostartup	ready=false,restarts=2,state=waiting/CrashLoopBackOff	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	19474.079	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	19562.754	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	19920.064	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	19929.403	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	20474.533	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	20484.961	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	start	20668.913	live-hang		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	20920.688	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	20928.602	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	21006.718	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	21013.045	live-hang	ready=false,restarts=1,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	21015.819	live-hang	ready=true,restarts=1,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	21469.012	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	21473.358	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	21931.485	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	22007.916	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	22466.663	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	22473.965	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	22484.766	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	22929.339	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	23007.506	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	23467.337	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	23474.771	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	23929.535	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	24007.405	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	24467.528	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	24473.600	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	24485.105	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	24928.917	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	25008.802	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	25466.973	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	25474.298	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	25928.878	ready-blip	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	26007.010	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	26468.317	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	26473.352	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	26485.596	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	26929.212	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	pod	26951.174	ready-blip	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	eps	26960.433		ready-blip	ready-blip=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	27006.911	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	27467.923	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	27479.608	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	27928.351	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	28011.023	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	28468.197	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	28473.569	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	28484.903	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	28929.105	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	29007.843	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	29467.907	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	29476.679	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	29929.646	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	30007.542	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	30467.076	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	30473.645	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	30505.464	slow-startup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	30928.308	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	start	30929.822	slow-nostartup		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	31007.046	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	31038.643	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	31043.757	slow-nostartup	ready=false,restarts=3,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	31467.042	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	31473.845	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	31929.299	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	32010.025	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	32044.428	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	32467.141	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	32474.008	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	32478.504	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	32484.646	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	32486.801	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	pod	32515.318	slow-startup	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	32929.442	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	33009.009	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	33474.281	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	33475.972	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	33929.946	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	34009.840	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	34045.548	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	34467.411	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	34474.240	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	34480.528	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	34485.403	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	34488.641	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	34929.478	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	35007.409	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	35467.724	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	35474.004	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	35934.903	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	36007.630	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	36044.085	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	36467.814	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	36473.636	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	36477.960	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	36479.144	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	36484.395	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	36486.613	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	36929.973	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	37007.982	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	37073.772	slow-nostartup	ready=false,restarts=3,state=waiting/CrashLoopBackOff	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	37480.005	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	37511.943	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	37929.645	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	38007.044	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	38475.550	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	38485.920	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	38487.009	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	38563.455	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	38929.573	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	39007.822	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	39477.720	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	start	39688.211	live-hang		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	39929.636	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	40009.565	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	40076.682	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	40094.627	live-hang	ready=false,restarts=2,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	40104.018	live-hang	ready=true,restarts=2,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	40468.856	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	40473.492	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	40486.201	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	40487.199	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	40928.482	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	41077.195	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	41467.363	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	41475.296	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	41929.877	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	42078.005	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	42467.467	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	42474.121	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	42496.587	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	42497.460	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	42929.731	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	43078.871	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	43467.193	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	43473.909	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	43929.840	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	44078.868	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	44468.334	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	44474.482	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	44485.253	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	44487.498	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	44928.924	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	45078.339	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	45467.544	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	45474.336	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	45929.256	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	46078.012	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	46467.927	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	46474.680	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	46485.362	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	46488.667	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	46929.294	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	47076.798	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	47467.516	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	47473.976	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	47929.090	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	48079.218	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	48468.504	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	48473.571	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	48497.708	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	48497.712	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	48931.473	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	49076.996	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	49468.035	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	49473.579	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	49929.677	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	50078.936	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	50467.363	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	50473.460	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	50485.873	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	50486.689	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	50929.358	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	51076.767	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	51468.013	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	51473.537	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	51930.955	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	52079.663	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	52469.308	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	52473.759	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	52486.237	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	52487.735	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	52928.867	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	53077.631	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	53467.349	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	53475.799	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	53928.883	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	54076.916	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	54467.730	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	54474.420	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	54492.629	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	54492.631	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	54930.099	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	55078.064	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	55467.647	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	55478.859	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	55928.854	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	56079.089	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	56476.626	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	56485.053	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	56487.889	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	56510.894	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	56928.542	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	57076.879	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	57473.604	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	57555.423	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	57929.170	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	58077.346	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	58476.131	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	58486.079	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	58487.106	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	start	58665.968	live-hang		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	58928.812	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	59076.984	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	59131.654	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	59136.567	live-hang	ready=false,restarts=3,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	59139.666	live-hang	ready=true,restarts=3,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	59467.925	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	59474.585	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	59930.327	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	60132.460	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	60467.526	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	60473.284	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	60484.901	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	60487.470	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	60929.918	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	61132.079	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	61468.167	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	61473.887	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	61928.204	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	start	61945.633	slow-nostartup		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	62134.457	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	62147.391	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	62161.529	slow-nostartup	ready=false,restarts=4,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	62469.878	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	62474.852	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	62478.575	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	62485.189	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	62487.394	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	62929.280	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	63132.783	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	63147.431	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	63468.325	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	63473.766	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	63930.949	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	64134.442	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	64466.246	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	64473.467	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	64478.125	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	64484.195	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	64487.047	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	64928.957	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	65132.617	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	65148.326	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	65467.531	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	65473.440	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	65929.978	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	66134.824	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	66467.877	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	66474.371	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	66481.329	slow-nostartup	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	66509.795	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	66509.795	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	probe	66510.532	slow-nostartup	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	66929.615	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	67132.840	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	67173.177	slow-nostartup	ready=false,restarts=4,state=waiting/CrashLoopBackOff	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	67467.798	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	67473.854	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	67930.188	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	68132.081	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	68467.978	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	68474.036	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	68485.843	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	68487.214	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	68929.570	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	69132.958	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	69467.187	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	69474.343	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	69929.395	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	70133.216	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	70467.404	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	70473.404	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	70490.035	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	70491.523	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	70928.986	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	71132.322	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	71467.654	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	71474.111	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	71930.034	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	72132.982	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	72468.030	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	72474.129	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	72486.670	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	72486.952	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	72929.659	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	73133.730	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	73467.320	live-hang	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	73473.793	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	73930.068	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	74133.299	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	74467.979	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	74474.070	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	74485.913	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	74487.026	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	74928.350	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	75131.731	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	75474.935	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	75508.429	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	75930.264	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	76132.684	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	76474.922	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	76485.472	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	76487.538	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	76551.497	live-hang	/livez	hang
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	76929.547	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	probe	77132.342	live-hang	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	77474.978	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	77929.926	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	78230.353	live-hang	ready=false,restarts=3,state=waiting/CrashLoopBackOff	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	78474.125	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	78496.039	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	78496.573	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	78929.931	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	79476.414	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	79928.849	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	80474.078	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	80485.531	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	80486.865	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	80930.279	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	81474.698	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	81930.837	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	82475.065	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	82486.592	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	82487.828	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	82930.087	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	83474.967	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	83929.484	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	84474.404	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	84488.662	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	84488.712	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	84929.792	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	85474.336	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	85930.546	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	86474.635	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	86487.602	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	86488.324	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	86929.287	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	87474.673	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	87930.251	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	88473.981	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	88485.621	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	88487.892	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	88929.473	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	89474.686	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	89929.867	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	90473.311	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	90485.039	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	90486.687	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	90929.874	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	91474.452	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	91931.769	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	92473.537	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	92484.910	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	92487.049	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	92934.239	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	93474.016	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	93929.769	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	94474.409	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	94487.577	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	94487.902	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	94930.689	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	95474.136	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	95928.761	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	96474.661	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	96494.929	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	96495.152	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	96931.062	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	97474.406	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	97931.371	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	98479.346	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	98488.342	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	98488.625	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	98929.410	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	99474.586	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	99929.528	ready-blip	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	probe	100473.272	ready-blip	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	100484.817	slow-startup	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	probe	100487.328	slow-startup	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	live-hang	pod	100518.245	live-hang	ready=false,restarts=3,state=terminated/Error	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	eps	100519.047		ready-blip	ready-blip=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-nostartup	pod	100531.100	slow-nostartup	ready=false,restarts=4,state=terminated/Error	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	slow-startup	pod	100664.269	slow-startup	ready=false,restarts=0,state=terminated/Error	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	a	ready-blip	pod	100674.837	ready-blip	ready=false,restarts=0,state=terminated/Error	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	eps	-11654.942		lr-dep	-
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	pod	-11648.033	lr-dep-7d6fc95967-xjsqx	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	-11628.253		live-dep	-
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	-11611.015	live-dep-684cfc966b-xst6f	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	-11594.715		ready-dep	-
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	-11593.122	live-dep-684cfc966b-cl8kt	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	-11587.954	live-dep-684cfc966b-8gmh6	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	-11585.707	ready-dep-6bf6fb9dcc-t8759	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	-11582.104	ready-dep-6bf6fb9dcc-fhmtq	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	-11569.337	ready-dep-6bf6fb9dcc-s6gx5	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	start	-11237.135	lr-dep-7d6fc95967-xjsqx		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	eps	-11154.633		lr-dep	lr-dep-7d6fc95967-xjsqx=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	pod	-11150.492	lr-dep-7d6fc95967-xjsqx	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	pod	-11150.438	lr-dep-7d6fc95967-xjsqx	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	-11149.480	live-dep-684cfc966b-xst6f		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	eps	-11140.988		lr-dep	lr-dep-7d6fc95967-xjsqx=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	-11104.181	live-dep-684cfc966b-cl8kt		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	-11073.108	live-dep-684cfc966b-8gmh6		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	start	-11066.234	ready-dep-6bf6fb9dcc-s6gx5		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	start	-11051.153	ready-dep-6bf6fb9dcc-t8759		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	start	-11050.942	ready-dep-6bf6fb9dcc-fhmtq		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-10163.182	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-10160.953	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-10160.147	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	-10158.397	live-dep-684cfc966b-8gmh6	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-10156.803	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	-10154.355	ready-dep-6bf6fb9dcc-s6gx5	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	-10153.326		live-dep	live-dep-684cfc966b-8gmh6=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-10151.402	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	-10151.019	live-dep-684cfc966b-xst6f	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	-10148.433		ready-dep	ready-dep-6bf6fb9dcc-s6gx5=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-10147.949	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	-10144.755		live-dep	live-dep-684cfc966b-8gmh6=false,live-dep-684cfc966b-xst6f=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	-10144.561	live-dep-684cfc966b-8gmh6	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	-10140.230		live-dep	live-dep-684cfc966b-8gmh6=true,live-dep-684cfc966b-xst6f=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	-10137.944	ready-dep-6bf6fb9dcc-fhmtq	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	-10137.494		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=true,ready-dep-6bf6fb9dcc-s6gx5=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	-10135.103	live-dep-684cfc966b-cl8kt	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	-10133.617	ready-dep-6bf6fb9dcc-t8759	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	-10131.574		live-dep	live-dep-684cfc966b-8gmh6=true,live-dep-684cfc966b-cl8kt=true,live-dep-684cfc966b-xst6f=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	-10124.647		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=true,ready-dep-6bf6fb9dcc-s6gx5=true,ready-dep-6bf6fb9dcc-t8759=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	-10115.098	ready-dep-6bf6fb9dcc-t8759	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	-10113.788		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=true,ready-dep-6bf6fb9dcc-s6gx5=true,ready-dep-6bf6fb9dcc-t8759=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-9324.207	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-9320.626	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-9318.996	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-9309.425	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-9286.335	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-9286.053	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-8158.052	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-8157.672	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-8157.624	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-8155.598	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-8152.036	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-8144.011	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-7323.693	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-7320.656	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-7318.436	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-7309.375	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-7285.906	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-7285.900	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-6162.808	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-6159.803	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-6159.771	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-6155.932	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-6153.461	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-6147.910	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-5324.008	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-5320.028	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-5318.839	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-5307.894	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-5284.718	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-5284.519	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-4159.057	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-4158.888	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-4158.678	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-4156.164	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-4152.498	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-4147.046	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-3323.661	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-3319.125	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-3319.105	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-3308.437	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-3285.408	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-3285.001	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-2160.925	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-2160.335	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-2159.566	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-2155.946	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-2152.178	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-2147.487	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-1324.119	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-1320.175	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-1319.783	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-1308.597	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-1286.102	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-1285.945	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-161.112	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-160.871	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-160.223	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	-155.720	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-152.091	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	-146.121	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b		event	0.000		t0	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	eps	142.953		lr-dep	lr-dep-7d6fc95967-xjsqx=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	pod	226.414	lr-dep-7d6fc95967-xjsqx	ready=false,restarts=0,state=terminated/Error	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	eps	226.515		lr-dep	-
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	676.567	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	680.188	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	680.549	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	691.262	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	714.191	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	714.365	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	1841.034	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	1841.389	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	1841.777	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	1843.561	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	1847.344	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	1855.291	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	2676.359	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	2679.802	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	2681.828	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	2690.912	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	2714.929	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	2714.960	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	3841.637	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	3841.637	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	3841.688	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	3846.658	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	3847.207	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	3858.904	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	4675.543	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	4679.320	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	4680.254	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	4691.410	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	4713.833	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	4713.841	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	4735.995	live-dep-684cfc966b-xst6f		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	4743.238	live-dep-684cfc966b-cl8kt		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	4746.839	live-dep-684cfc966b-8gmh6		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	4907.137	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	4909.830	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	4911.718	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	4913.440	live-dep-684cfc966b-xst6f	ready=false,restarts=1,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	4917.379		live-dep	live-dep-684cfc966b-8gmh6=true,live-dep-684cfc966b-cl8kt=true,live-dep-684cfc966b-xst6f=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	4920.991	live-dep-684cfc966b-cl8kt	ready=false,restarts=1,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	4923.326		live-dep	live-dep-684cfc966b-8gmh6=true,live-dep-684cfc966b-cl8kt=false,live-dep-684cfc966b-xst6f=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	4926.202	live-dep-684cfc966b-8gmh6	ready=false,restarts=1,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	4926.910		live-dep	live-dep-684cfc966b-8gmh6=false,live-dep-684cfc966b-cl8kt=false,live-dep-684cfc966b-xst6f=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	5841.784	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	5846.241	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	5847.294	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	5850.066	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	5854.697	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	5856.528	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	5871.836	ready-dep-6bf6fb9dcc-s6gx5	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	5879.818		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=true,ready-dep-6bf6fb9dcc-s6gx5=false,ready-dep-6bf6fb9dcc-t8759=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	5885.523	ready-dep-6bf6fb9dcc-fhmtq	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	5888.790		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=false,ready-dep-6bf6fb9dcc-s6gx5=false,ready-dep-6bf6fb9dcc-t8759=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	5889.518	ready-dep-6bf6fb9dcc-t8759	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	5891.884		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=false,ready-dep-6bf6fb9dcc-s6gx5=false,ready-dep-6bf6fb9dcc-t8759=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	5913.116	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	5913.116	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	5913.116	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	6676.524	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	6680.202	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	6681.069	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	6691.212	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	6714.375	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	6714.378	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	7847.014	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	7849.913	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	7857.590	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	7915.056	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	7915.130	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	7915.706	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	8675.498	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	8679.951	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	8680.649	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	8691.302	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	8716.050	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	8716.072	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	9846.684	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	9850.200	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	9856.633	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	9913.789	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	9913.805	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	9914.099	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10676.807	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10680.341	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10680.767	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10681.887	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10684.753	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10684.810	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	10692.925	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	10714.610	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	10714.866	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	10778.169	live-dep-684cfc966b-xst6f		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	10778.453	live-dep-684cfc966b-8gmh6		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	10782.263	live-dep-684cfc966b-cl8kt		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10937.328	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10942.102	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	10945.257	live-dep-684cfc966b-cl8kt	ready=false,restarts=2,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	10945.864	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	10949.729	live-dep-684cfc966b-8gmh6	ready=false,restarts=2,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	10952.584	live-dep-684cfc966b-xst6f	ready=false,restarts=2,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	11847.264	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	11849.975	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	11856.957	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	11953.267	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	11961.967	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	11967.011	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	12676.230	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	12680.583	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	12681.122	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	12691.150	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	12714.221	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	12714.238	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	13846.184	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	13849.836	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	13856.998	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	13956.299	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	13961.882	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	13967.025	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	14676.232	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	14679.962	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	14681.078	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	14691.214	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	14714.418	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	14714.521	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	15847.132	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	15850.777	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	15857.790	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	15954.843	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	15962.312	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	15967.749	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	16675.766	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	16678.657	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	16680.159	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	16681.825	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	16683.386	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	16685.406	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	16693.291	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	16714.184	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	16714.475	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	17004.431	live-dep-684cfc966b-8gmh6	ready=false,restarts=2,state=waiting/CrashLoopBackOff	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	17011.054	live-dep-684cfc966b-xst6f	ready=false,restarts=2,state=waiting/CrashLoopBackOff	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	17017.315	live-dep-684cfc966b-cl8kt	ready=false,restarts=2,state=waiting/CrashLoopBackOff	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	17846.424	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	17849.965	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	17859.436	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	18691.756	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	18716.620	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	18716.922	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	19846.856	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	19850.555	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	19857.124	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	20691.767	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	20715.359	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	20715.406	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	21847.330	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	21849.884	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	21857.557	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	22691.366	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	22715.273	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	22715.346	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	23847.343	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	23850.052	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	23857.466	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	24691.225	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	24715.492	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	24715.631	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	25847.067	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	25850.048	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	25857.236	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	26693.432	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	26716.481	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	26716.597	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	27846.893	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	27850.550	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	27857.003	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	28692.206	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	28714.886	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	28714.997	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	29846.993	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	29850.441	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	29856.894	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	30691.805	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	30714.265	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	30714.278	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	31472.365	live-dep-684cfc966b-cl8kt		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	31472.724	live-dep-684cfc966b-xst6f		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	31846.790	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	31856.165	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	31858.787	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	32063.831	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	32066.130	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	32079.816	live-dep-684cfc966b-cl8kt	ready=false,restarts=3,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	32084.889	live-dep-684cfc966b-xst6f	ready=false,restarts=3,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	32483.022	live-dep-684cfc966b-8gmh6		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	32676.239	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	32679.160	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	32691.791	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	32713.768	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	32713.837	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	33076.202	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	33076.223	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	33096.173	live-dep-684cfc966b-8gmh6	ready=false,restarts=3,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	33845.924	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	33854.104	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	33857.368	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	34675.705	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	34680.128	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	34680.889	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	34691.267	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	34714.667	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	34714.682	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	35076.544	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	35078.076	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	35078.099	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	35080.676	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	35846.390	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	35849.488	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	35856.483	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	36676.249	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	36678.525	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	36682.188	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	36683.088	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	36691.594	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	36692.317	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	36714.049	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	36714.091	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	36760.885	live-dep-684cfc966b-xst6f		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	36761.283	live-dep-684cfc966b-cl8kt		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	37082.307	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	37098.256	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	37110.938	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	37116.003	live-dep-684cfc966b-cl8kt	ready=false,restarts=4,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	37122.134	live-dep-684cfc966b-xst6f	ready=false,restarts=4,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	37847.404	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	37849.962	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	37856.877	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	38119.951	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	38126.987	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	38676.230	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	38680.642	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	38680.655	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	38684.478	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	38692.459	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	38714.253	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	38714.308	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	start	38766.026	live-dep-684cfc966b-8gmh6		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	39136.410	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	39137.242	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	39157.342	live-dep-684cfc966b-8gmh6	ready=false,restarts=4,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	39846.295	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	39850.224	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	39857.247	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	40121.419	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	40148.353	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b		event	40215.370		dep-back	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	pod	40347.138	lr-dep-7d6fc95967-bcfh6	ready=false,restarts=0,state=waiting/ContainerCreating	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	40675.668	live-dep-684cfc966b-xst6f	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	40679.322	live-dep-684cfc966b-cl8kt	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	40680.836	live-dep-684cfc966b-8gmh6	/livez	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	40691.273	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	40714.637	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	40714.839	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	start	40720.170	lr-dep-7d6fc95967-bcfh6		
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	41135.781	live-dep-684cfc966b-cl8kt	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	pod	41154.478	lr-dep-7d6fc95967-bcfh6	ready=false,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	eps	41156.852		lr-dep	lr-dep-7d6fc95967-bcfh6=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	pod	41157.083	lr-dep-7d6fc95967-bcfh6	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	lr-dep	eps	41160.792		lr-dep	lr-dep-7d6fc95967-bcfh6=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	41846.207	ready-dep-6bf6fb9dcc-s6gx5	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	41850.163	ready-dep-6bf6fb9dcc-fhmtq	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	41857.989	ready-dep-6bf6fb9dcc-t8759	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	42120.978	live-dep-684cfc966b-xst6f	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	42149.306	live-dep-684cfc966b-8gmh6	/readyz	503
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	42676.885	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	42682.068	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	42682.212	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	42692.389	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	42717.097	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	42717.275	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	43136.708	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	43160.365	live-dep-684cfc966b-cl8kt	ready=true,restarts=4,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	43164.965		live-dep	live-dep-684cfc966b-8gmh6=false,live-dep-684cfc966b-cl8kt=true,live-dep-684cfc966b-xst6f=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	43847.169	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	43851.217	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	43858.035	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	43877.415	ready-dep-6bf6fb9dcc-s6gx5	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	43881.015		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=false,ready-dep-6bf6fb9dcc-s6gx5=true,ready-dep-6bf6fb9dcc-t8759=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	43887.481	ready-dep-6bf6fb9dcc-fhmtq	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	43891.242		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=true,ready-dep-6bf6fb9dcc-s6gx5=true,ready-dep-6bf6fb9dcc-t8759=false
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	pod	43891.538	ready-dep-6bf6fb9dcc-t8759	ready=true,restarts=0,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	eps	43893.986		ready-dep	ready-dep-6bf6fb9dcc-fhmtq=true,ready-dep-6bf6fb9dcc-s6gx5=true,ready-dep-6bf6fb9dcc-t8759=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	44121.708	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	44144.287	live-dep-684cfc966b-xst6f	ready=true,restarts=4,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	44151.307	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	44151.576		live-dep	live-dep-684cfc966b-8gmh6=false,live-dep-684cfc966b-cl8kt=true,live-dep-684cfc966b-xst6f=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	pod	44161.216	live-dep-684cfc966b-8gmh6	ready=true,restarts=4,state=running	
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	eps	44162.915		live-dep	live-dep-684cfc966b-8gmh6=true,live-dep-684cfc966b-cl8kt=true,live-dep-684cfc966b-xst6f=true
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	44676.320	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	44679.593	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	44680.739	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	44692.000	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	44716.417	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	44716.455	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	45136.300	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	45851.673	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	45851.902	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	45857.713	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	46119.701	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	46147.850	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	46676.186	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	46680.272	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	46680.694	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	46692.252	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	46715.426	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	46715.426	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	47136.302	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	47847.051	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	47849.948	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	47857.858	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	48121.410	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	48150.583	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	48676.009	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	48680.823	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	48680.880	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	48691.419	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	48717.346	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	48717.433	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	49136.747	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	49852.642	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	49852.814	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	49860.988	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	50120.627	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	50148.581	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	50676.346	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	50680.693	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	50680.962	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	50692.036	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	50715.945	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	50716.046	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	51136.306	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	51849.350	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	51850.294	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	51857.736	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	52120.433	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	52148.825	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	52675.833	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	52680.350	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	52680.418	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	52690.957	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	52714.838	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	52714.839	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	53136.500	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	53847.226	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	53850.047	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	53857.952	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	54127.275	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	54148.656	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	54676.545	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	54680.797	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	54680.840	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	54692.148	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	54715.208	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	54715.486	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	55137.484	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	55846.528	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	55850.752	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	55857.612	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	56120.576	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	56149.470	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	56676.098	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	56680.068	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	56680.232	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	56691.141	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	56713.816	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	56713.816	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	57136.974	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	57846.888	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	57850.988	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	57858.576	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	58120.205	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	58149.204	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	58683.057	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	58683.058	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	58683.070	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	58691.509	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	58714.524	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	58714.738	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	59137.330	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	59847.458	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	59850.226	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	59857.427	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	60120.462	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	60148.474	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	60676.152	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	60680.756	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	60681.256	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	60691.451	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	60715.109	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	60715.121	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	61136.652	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	61846.799	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	61851.659	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	61857.194	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	62119.332	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	62148.778	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	62675.700	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	62679.332	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	62681.138	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	62691.248	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	62714.462	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	62714.473	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	63136.523	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	63846.338	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	63851.062	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	63858.429	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	64120.913	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	64148.497	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	64676.081	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	64679.928	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	64680.289	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	64690.709	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	64714.106	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	64714.110	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	65137.227	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	65846.042	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	65850.851	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	65857.250	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	66120.181	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	66148.871	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	66676.346	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	66679.636	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	66682.153	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	66692.321	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	66715.623	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	66715.623	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	67136.197	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	67847.154	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	67851.269	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	67858.740	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	68120.796	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	68149.164	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	68676.003	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	68680.013	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	68682.754	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	68693.082	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	68715.130	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	68715.134	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	69136.212	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	69846.953	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	69851.958	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	69857.630	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	70121.086	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	70148.888	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	70676.630	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	70681.937	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	70682.204	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	70693.922	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	70715.594	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	70715.638	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	71136.463	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	71847.041	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	71850.908	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	71857.045	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	72120.364	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	72149.374	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	72675.260	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	72680.158	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	72680.527	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	72691.888	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	72714.009	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	72714.098	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	73137.673	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	73848.773	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	73852.218	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	73863.675	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	74125.778	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	74148.815	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	74675.598	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	74681.809	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	74681.827	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	74691.954	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	74715.494	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	74715.505	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	75136.513	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	75847.276	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	75850.106	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	75857.201	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	76120.416	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	76149.106	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	76675.799	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	76681.151	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	76681.507	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	76691.718	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	76715.586	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	76716.022	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	77137.532	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	77846.004	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	77849.975	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	77857.298	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	78120.212	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	78149.244	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	78675.279	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	78679.711	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	78680.353	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	78691.372	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	78715.068	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	78715.246	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	79137.273	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	79846.609	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	79850.658	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	79857.280	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	80121.664	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	80149.664	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	80676.857	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	80680.224	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	80680.986	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	80691.677	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	80715.487	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	80715.494	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	81137.497	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	81847.271	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	81849.940	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	81858.054	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	82121.640	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	82149.546	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	82676.001	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	82679.767	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	82682.296	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	82691.517	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	82714.612	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	82714.677	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	83136.261	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	83846.572	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	83849.905	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	83857.044	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	84120.838	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	84148.574	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	84676.284	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	84679.856	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	84680.868	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	84691.601	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	84714.476	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	84714.563	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	85139.473	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	85847.874	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	85850.664	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	85859.456	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	86120.520	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	86149.842	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	86676.069	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	86679.730	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	86680.434	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	86691.635	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	86714.510	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	86714.676	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	87137.059	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	87847.511	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	87850.289	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	87857.287	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	88119.450	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	88147.974	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	88676.202	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	88679.830	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	88680.751	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	88691.844	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	88714.454	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	88714.525	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	89137.614	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	89845.796	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	89849.383	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	89856.832	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	90121.817	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	90149.207	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	90676.299	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	90680.531	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	90680.738	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	90691.626	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	90715.385	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	90715.398	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	91137.046	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	91846.880	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	91850.810	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	91858.117	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	92120.751	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	92148.929	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	92676.682	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	92680.572	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	92680.592	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	92691.782	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	92714.749	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	92714.749	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	93136.992	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	93846.848	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	93850.133	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	93858.779	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	94122.096	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	94148.958	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	94677.222	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	94680.966	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	94681.108	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	94691.208	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	94715.287	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	94715.327	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	95137.677	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	95846.650	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	95850.363	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	95858.750	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	96119.982	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	96148.281	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	96675.957	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	96679.974	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	96681.176	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	96691.926	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	96715.375	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	96715.375	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	97136.910	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	97846.176	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	97850.945	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	97859.937	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	98120.555	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	98147.859	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	98676.346	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	98679.206	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	98680.907	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	98690.512	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	98714.174	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	98714.204	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	99137.770	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	99846.478	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	99850.352	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	99857.516	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	100122.370	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	100149.321	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	100676.660	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	100681.245	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	100681.412	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	100693.531	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	100714.266	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	100714.390	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	101137.515	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	101847.027	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	101850.521	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	101857.930	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	102121.452	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	102149.627	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	102678.305	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	102679.903	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	102681.241	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	102692.121	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	102715.425	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	102715.641	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	103137.502	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	103846.916	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	103850.435	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	103856.910	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	104120.040	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	104147.621	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	104676.964	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	104679.592	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	104681.331	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	104692.844	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	104715.165	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	104715.165	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	105137.342	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	105847.606	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	105850.700	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	105860.897	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	106120.858	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	106149.017	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	106677.576	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	106680.798	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	106680.825	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	106692.498	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	106714.878	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	106714.909	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	107136.687	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	107847.222	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	107849.658	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	107859.149	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	108120.967	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	108148.843	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	108677.764	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	108680.683	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	108681.358	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	108692.054	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	108714.451	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	108714.471	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	109135.802	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	109847.144	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	109850.405	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	109857.122	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	110119.416	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	110148.046	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	110677.674	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	110680.900	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	110680.923	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	110691.619	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	110717.179	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	110718.003	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	111136.561	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	111847.284	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	111850.006	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	111858.281	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	112120.377	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	112148.944	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	112675.615	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	112680.216	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	112680.529	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	112691.046	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	112713.992	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	112713.995	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	113136.566	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	113846.187	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	113850.194	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	113859.432	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	114121.400	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	114149.676	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	114676.255	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	114680.102	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	114680.275	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	114690.997	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	114714.562	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	114714.609	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	115148.124	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	115846.321	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	115850.541	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	115861.438	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	116119.507	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	116148.203	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	116678.395	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	116679.840	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	116681.474	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	116694.375	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	116715.153	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	116715.155	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	117136.895	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	117846.509	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	117851.457	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	117857.060	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	118121.256	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	118149.098	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	118683.873	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	118684.394	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	118684.402	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	118693.484	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	118716.334	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	118716.712	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	119135.957	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	119845.538	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	119850.306	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	119856.743	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	120119.425	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	120147.545	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	120677.847	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	120680.632	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	120680.781	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	120693.495	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	120714.885	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	120715.556	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	121136.571	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	121846.596	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	121850.609	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	121857.096	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	122121.003	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	122156.911	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	122676.305	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	122680.908	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	122681.173	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	122695.183	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	122714.775	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	122715.008	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	123136.951	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	123846.856	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	123850.454	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	123857.013	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	124119.856	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	124149.581	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	124676.483	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	124679.184	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	124680.732	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	124691.475	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	124714.649	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	124714.652	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	125135.765	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	125846.344	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	125851.110	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	125857.443	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	126121.050	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	126151.514	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	126676.310	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	126679.869	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	126681.285	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	126691.974	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	126716.201	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	126716.317	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	127136.586	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	127846.010	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	127850.883	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	127857.607	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	128120.333	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	128149.797	live-dep-684cfc966b-8gmh6	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	128676.639	live-dep-684cfc966b-xst6f	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	128680.838	live-dep-684cfc966b-8gmh6	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	128680.938	live-dep-684cfc966b-cl8kt	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	128695.131	ready-dep-6bf6fb9dcc-t8759	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	128716.170	ready-dep-6bf6fb9dcc-fhmtq	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	128716.228	ready-dep-6bf6fb9dcc-s6gx5	/livez	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	129138.771	live-dep-684cfc966b-cl8kt	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	129846.440	ready-dep-6bf6fb9dcc-s6gx5	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	129850.523	ready-dep-6bf6fb9dcc-fhmtq	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	ready-dep	probe	129857.640	ready-dep-6bf6fb9dcc-t8759	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	130120.849	live-dep-684cfc966b-xst6f	/readyz	200
+2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	go1.26.11	b	live-dep	probe	130148.296	live-dep-684cfc966b-8gmh6	/readyz	200

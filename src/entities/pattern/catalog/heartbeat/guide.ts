@@ -48,6 +48,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "헬스 체크",
+      slug: "health-check",
       reason:
         "감시하는 쪽이 밖에서 상태를 물을 때 씁니다. 하트비트는 대상이 스스로 알리고, 헬스 체크는 밖에서 묻는다는 방향이 다릅니다.",
     },

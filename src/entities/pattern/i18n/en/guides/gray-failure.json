@@ -41,6 +41,7 @@
     },
     {
       "name": "Health Check",
+      "slug": "health-check",
       "reason": "Makes the probe path deeper, closer to real requests. A check that covers a dependency takes every server out when that dependency stops, so pair it with fail open."
     },
     {
