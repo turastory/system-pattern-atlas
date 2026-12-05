@@ -72,6 +72,7 @@ export const STORY: Record<
       {
         term: "큐 적체",
         gloss: "꺼내는 속도보다 넣는 속도가 빨라 큐에 메시지가 쌓인 상태입니다.",
+        slug: "queue-backlog",
       },
       {
         term: "큐 길이 상한",
@@ -173,6 +174,7 @@ export const STORY: Record<
       {
         term: "Queue backlog",
         gloss: "Messages piled up in a queue because they arrive faster than they are taken out.",
+        slug: "queue-backlog",
       },
       {
         term: "Max queue length",
