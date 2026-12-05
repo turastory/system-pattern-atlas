@@ -1,0 +1,59 @@
+{
+  "whenToUse": [
+    "When you must move everything to another data center or Region. Route 53 can check the health of servers in several data centers and answer DNS queries with only the healthy ones. Failover records answer with the primary while it is healthy, and with the secondary when the primary is unhealthy and the secondary healthy.",
+    "When clients connect by name and can live with a switch that takes tens of seconds. Clients move once the health check has confirmed the failure and the resolver's cache has expired. In this entry's local runs the record changed at 3.06 s, and the client moved to b at 5.43 s with a TTL of 5 s and at 25.11 s with a TTL of 30 s.",
+    "When the network does not let you move an IP between machines. VRRP elects which router on one LAN takes a virtual router. Between endpoints on different networks you switch by changing the address the name points to."
+  ],
+  "whenNotToUse": [
+    "When every client must move within seconds. The Azure Traffic Manager docs say that after an endpoint leaves DNS answers, resolvers and clients that cached earlier answers keep using it until the cache expires. Within one LAN, virtual IP failover does not wait for caches.",
+    "When clients do not honour the TTL. The JVM keeps lookup results in its own cache, and the AWS SDK for Java docs warn that some configurations never refresh DNS entries until the JVM restarts. In this entry's local run, a client that looked the name up once at start kept sending to a after the resolver answered b, and all 137 requests failed.",
+    "When existing connections must move too. Traffic Manager works at the DNS level, so it cannot influence existing connections and directs only new connections to other endpoints. Existing connections can stay on the old endpoint until their sessions end."
+  ],
+  "cases": [
+    {
+      "title": "Amazon Route 53: failover records",
+      "scenario": "Route 53 switches with a pair of PRIMARY and SECONDARY records. It answers with the primary while it is healthy, with the secondary when the primary is unhealthy and the secondary healthy, and with the primary when both are unhealthy. If the secondary has no health check, an unhealthy primary always sends queries to the secondary, whatever the secondary's health.",
+      "sourceLabel": "Route 53 docs: How Route 53 chooses records when health checking is configured",
+      "sourceUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html"
+    },
+    {
+      "title": "Amazon Route 53: health checkers in many locations",
+      "scenario": "Route 53 checks endpoints from health checkers around the world. The interval is 10 or 30 seconds. If more than 18% of health checkers report an endpoint healthy, Route 53 considers it healthy. The value keeps an endpoint from being considered unhealthy only because network conditions isolated it from some locations.",
+      "sourceLabel": "Route 53 docs: How Route 53 determines whether a health check is healthy",
+      "sourceUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-determining-health-of-endpoints.html"
+    },
+    {
+      "title": "Azure Traffic Manager: priority routing and DNS caches",
+      "scenario": "Traffic Manager leaves unhealthy endpoints out of DNS answers and returns the next endpoint by priority. The docs' example uses a 30 s interval, 3 tolerated failures, a 10 s timeout and a 30 s TTL, and marks the endpoint Degraded after the fourth consecutive failure. If every endpoint is Degraded, it answers as if all of them were online.",
+      "sourceLabel": "Azure docs: Traffic Manager endpoint monitoring",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-monitoring"
+    },
+    {
+      "title": "AWS SDK for Java: the JVM's DNS cache TTL",
+      "scenario": "The JVM caches DNS lookups for a set TTL. On some Java configurations it never refreshes DNS entries until the JVM restarts. AWS recommends setting networkaddress.cache.ttl to 5 seconds so the application looks the address up again when a resource's IP changes.",
+      "sourceLabel": "AWS SDK for Java docs: Set the JVM TTL for DNS name lookups",
+      "sourceUrl": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/jvm-ttl-dns.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Virtual IP Failover",
+      "slug": "virtual-ip-failover",
+      "reason": "Use it to switch within one LAN. Another machine takes over the same IP instead of the DNS answer changing, so nothing waits for resolver or client caches."
+    },
+    {
+      "name": "Health Check",
+      "slug": "health-check",
+      "reason": "Use it alongside. The health check result decides which record DNS failover answers with."
+    },
+    {
+      "name": "Active-Passive",
+      "slug": "active-passive",
+      "reason": "Use it alongside. Route 53 calls failover records that send traffic to standby resources only when all primary resources are unhealthy active-passive failover."
+    },
+    {
+      "name": "DNS Resolution",
+      "reason": "The behaviour DNS failover relies on. Resolvers cache answers for the TTL, so the switch is bound by the TTL."
+    }
+  ]
+}

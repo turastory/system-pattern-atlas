@@ -1,0 +1,14 @@
+{
+  "summary": "Several machines share one virtual IP, and a backup takes the IP over when the master dies.",
+  "description": "The master sends VRRP advertisements at a set interval, and a backup that hears none for three intervals plus Skew_Time takes the virtual IP and sends a gratuitous ARP. Clients keep sending to the same address, so nothing waits for DNS caches. An advertisement only means keepalived is alive, so the service check has to be tracked, and when only the advertisements between the machines stop, both become master. The scenes replay local runs of keepalived 2.3.3 on one Docker bridge network.",
+  "aliases": [
+    "VRRP",
+    "floating IP",
+    "keepalived",
+    "VIP",
+    "advert_int",
+    "track_script",
+    "gratuitous ARP",
+    "Elastic IP"
+  ]
+}

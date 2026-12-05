@@ -1,0 +1,12 @@
+{
+  "summary": "Takes endpoints that fail their health check out of DNS answers so traffic goes to the healthy side.",
+  "description": "When a health check confirms that the primary endpoint failed, the name is pointed at the secondary. Resolvers cache the old answer for the TTL, so clients move as late as the detection time plus the TTL, and clients that cache the address themselves do not move even after the TTL. A shorter TTL moves them sooner but brings more resolver queries. The scenes replay local runs of BIND 9.20 and Unbound 1.26 on one Docker VM.",
+  "aliases": [
+    "health-checked DNS",
+    "Route 53 failover",
+    "failover routing",
+    "Traffic Manager priority routing",
+    "TTL",
+    "networkaddress.cache.ttl"
+  ]
+}

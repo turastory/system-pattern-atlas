@@ -1,0 +1,88 @@
+import type { CaseId, Outcome } from "@/entities/pattern/catalog/virtual-ip-failover/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the virtual IP failover scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "가상 IP 장애 조치 로컬 실행 기록",
+    setup: {
+      "down-1": "advert_int 1, lb1의 링크를 끊음",
+      "down-0.1": "advert_int 0.1, lb1의 링크를 끊음",
+      "web-untracked": "track_script 없음, lb1의 웹 서버만 죽임",
+      "web-tracked": "track_script(fall 2), lb1의 웹 서버만 죽임",
+      split: "lb2가 VRRP 광고를 주고받지 못함",
+    } satisfies Record<CaseId, string>,
+    clock: (s: string) => `장애 뒤 ${s}`,
+    client: "클라이언트",
+    node: (name: string, priority: number) => `${name} (우선순위 ${priority})`,
+    vip: "VIP",
+    adverts: "VRRP 광고",
+    blocked: "광고 차단",
+    linkDown: "링크 끊김",
+    webDown: "웹 서버 중단",
+    failed: (n: number) => `실패 ${n}건`,
+    answeredAt: (s: string) => `lb2 응답 ${s}`,
+    toLb2: (n: number) => `lb2로 ${n}건`,
+    twoMacs: (n: number) => `ARP 응답 MAC 2개, ${n}번`,
+    steps: {
+      steady: "lb1이 가상 IP로 응답",
+      waiting: "광고가 끊김, lb2는 기다리는 중",
+      takenOver: "lb2가 가상 IP를 넘겨받음",
+      webDead: "광고는 계속, 요청은 거절됨",
+      split: "lb1과 lb2가 모두 MASTER",
+      healed: "광고가 다시 닿아 lb2는 BACKUP",
+    },
+    compare: {
+      advert: { "down-1": "advert_int 1", "down-0.1": "advert_int 0.1" },
+      track: { "web-untracked": "track_script 없음", "web-tracked": "track_script 있음" },
+      header: "장애 뒤 8초 동안 보낸 요청",
+    },
+    outcome: {
+      "taken-over": "lb2가 같은 IP로 응답",
+      faster: "간격을 줄이자 빨리 넘김",
+      tracked: "검사를 묶어야 IP가 움직임",
+      "two-masters": "두 장비가 같은 IP를 가짐",
+    } satisfies Record<Outcome, string>,
+  },
+  en: {
+    title: "Recorded local virtual IP failover runs",
+    setup: {
+      "down-1": "advert_int 1, lb1's link down",
+      "down-0.1": "advert_int 0.1, lb1's link down",
+      "web-untracked": "no track_script, lb1's web dies",
+      "web-tracked": "track_script (fall 2), lb1's web dies",
+      split: "lb2 cannot exchange VRRP adverts",
+    } satisfies Record<CaseId, string>,
+    clock: (s: string) => `fault +${s}`,
+    client: "client",
+    node: (name: string, priority: number) => `${name} (priority ${priority})`,
+    vip: "VIP",
+    adverts: "VRRP adverts",
+    blocked: "adverts blocked",
+    linkDown: "link down",
+    webDown: "web server down",
+    failed: (n: number) => `${n} failed`,
+    answeredAt: (s: string) => `lb2 answers at ${s}`,
+    toLb2: (n: number) => `${n} to lb2`,
+    twoMacs: (n: number) => `two MACs answer ARP, ${n} times`,
+    steps: {
+      steady: "lb1 answers on the virtual IP",
+      waiting: "Adverts stopped; lb2 is waiting",
+      takenOver: "lb2 took over the virtual IP",
+      webDead: "Adverts go on; requests are refused",
+      split: "lb1 and lb2 are both MASTER",
+      healed: "Adverts reach lb2 again: BACKUP",
+    },
+    compare: {
+      advert: { "down-1": "advert_int 1", "down-0.1": "advert_int 0.1" },
+      track: { "web-untracked": "no track_script", "web-tracked": "track_script" },
+      header: "Requests in the 8 s after the fault",
+    },
+    outcome: {
+      "taken-over": "lb2 answers on the same IP",
+      faster: "A shorter interval moves sooner",
+      tracked: "The IP moves only when tracked",
+      "two-masters": "Two machines hold one IP",
+    } satisfies Record<Outcome, string>,
+  },
+} as const satisfies Record<Locale, unknown>;

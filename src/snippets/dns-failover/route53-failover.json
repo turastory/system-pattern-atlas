@@ -1,0 +1,29 @@
+{
+  "Comment": "api.example.com: primary in one Region, secondary in another. Use with aws route53 change-resource-record-sets --change-batch file://route53-failover.json",
+  "Changes": [
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "api.example.com",
+        "Type": "A",
+        "SetIdentifier": "api-primary",
+        "Failover": "PRIMARY",
+        "TTL": 60,
+        "ResourceRecords": [{ "Value": "192.0.2.10" }],
+        "HealthCheckId": "11111111-2222-3333-4444-555555555555"
+      }
+    },
+    {
+      "Action": "UPSERT",
+      "ResourceRecordSet": {
+        "Name": "api.example.com",
+        "Type": "A",
+        "SetIdentifier": "api-secondary",
+        "Failover": "SECONDARY",
+        "TTL": 60,
+        "ResourceRecords": [{ "Value": "198.51.100.10" }],
+        "HealthCheckId": "66666666-7777-8888-9999-000000000000"
+      }
+    }
+  ]
+}

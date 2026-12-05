@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When you must switch within seconds inside one LAN. A backup takes over when it has had no advertisement for three intervals plus Skew_Time. In this entry's local runs, lb2 answered the requests sent from 3.00 s after the fault with advert_int 1, and from 0.30 s with advert_int 0.1.",
+    "When clients cannot change the address or wait for DNS caches to expire. Clients keep sending to the same IP, and the new master sends a gratuitous ARP so that machines on the LAN send packets for that IP to it.",
+    "When a public IP can be moved to another instance in the cloud. The AWS docs say you can mask the failure of an instance or software by rapidly remapping an Elastic IP address to another instance."
+  ],
+  "whenNotToUse": [
+    "When the machines sit on different networks or in different Regions. VRRP elects which router on one LAN takes the virtual router. Across networks, use DNS failover, which changes the address the name points to.",
+    "When advertisements cannot tell you the service is healthy. In this entry's local run, lb1 with only its web server dead kept sending VRRP advertisements and kept the virtual IP, and all 155 requests after that failed. The IP moves only when keepalived's track_script ties a service check to it.",
+    "When only the advertisements between the two machines stop while clients reach both. Both become master. RFC 9568 says multiple Active Routers can cause as much disruption as no routers. Pacemaker fences an unresponsive node so it cannot run resources."
+  ],
+  "cases": [
+    {
+      "title": "keepalived: VRRP instances and track_script",
+      "scenario": "keepalived shares a virtual IP through a vrrp_instance. The higher priority becomes master and sends an advertisement every advert_int. A vrrp_script runs every interval, and with the default weight 0 an instance whose script fails fall times in a row goes to FAULT and gives up the IP. With nopreempt, a higher priority machine that comes back does not take the master role again.",
+      "sourceLabel": "keepalived.conf(5), v2.3.3",
+      "sourceUrl": "https://github.com/acassen/keepalived/blob/v2.3.3/doc/man/man5/keepalived.conf.5.in"
+    },
+    {
+      "title": "RFC 9568: VRRP version 3",
+      "scenario": "VRRP elects which router on a LAN is the Active Router for a virtual router's addresses. The advertisement interval defaults to 1 second, and a backup waits three intervals plus a Skew_Time that is shorter for a higher priority before taking over. An Active Router that shuts down sends an advertisement with priority 0, so the backup waits only Skew_Time.",
+      "sourceLabel": "RFC 9568: Virtual Router Redundancy Protocol (VRRP) Version 3",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9568"
+    },
+    {
+      "title": "Amazon EC2: remapping an Elastic IP",
+      "scenario": "Remapping an Elastic IP address rapidly to another instance masks the failure of an instance or software. AWS asks you to close all active connections before moving the association. It recommends using Elastic IPs mainly to remap them on instance failure, and DNS hostnames for all other communication between nodes.",
+      "sourceLabel": "Amazon EC2 docs: Elastic IP addresses",
+      "sourceUrl": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html"
+    },
+    {
+      "title": "Pacemaker: fencing",
+      "scenario": "Pacemaker uses fencing against split brain, where nodes have lost the ability to communicate but still run resources. An unresponsive node may still be running resources, so before starting them elsewhere the cluster makes that node unable to run them. An IP address brought up on two hosts gets packets sent randomly to one or the other, which renders the IP useless.",
+      "sourceLabel": "Pacemaker Explained: Fencing",
+      "sourceUrl": "https://clusterlabs.org/projects/pacemaker/doc/3.0/Pacemaker_Explained/html/fencing.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "DNS Failover",
+      "slug": "dns-failover",
+      "reason": "Use it when the machines sit on different networks or in different Regions. It changes the address the name points to instead of moving the IP, and waits for resolver caches to expire."
+    },
+    {
+      "name": "Heartbeat",
+      "slug": "heartbeat",
+      "reason": "VRRP advertisements are a heartbeat. The master sends them periodically, and when they stop a backup takes the IP."
+    },
+    {
+      "name": "Split Brain",
+      "slug": "split-brain",
+      "reason": "A failure virtual IP failover can cause. When the advertisements between two machines stop, both hold the virtual IP."
+    },
+    {
+      "name": "Active-Passive",
+      "slug": "active-passive",
+      "reason": "Use it alongside. The standby takes over the virtual IP, so the switch needs no client configuration change."
+    }
+  ]
+}

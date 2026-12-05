@@ -1,0 +1,1338 @@
+date	keepalived	go	case	kind	at_ms	node	value	note
+2026-12-05	v2.3.3	go1.26.11	down-1	config				case=down-1 advert_int=1 track=on fault=link-down warm_s=3 seconds=8 hold_s=8 priority_lb1=150 priority_lb2=100 mac_lb1=c2:77:88:51:c5:dd mac_lb2=8a:d4:93:84:17:41
+2026-12-05	v2.3.3	go1.26.11	down-1	state	-8053.713	lb1	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-1	state	-8011.962	lb2	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-1	state	-4624.772	lb1	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-3249.364	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-3197.983	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	neigh	-3195.399	lb1		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-3149.104	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	vip	-3134.558	lb1	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-3099.218	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	vip	-3094.736	lb2	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-3048.649	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2999.303	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2948.877	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2899.246	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2849.452	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2799.602	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2748.502	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2699.649	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2649.689	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2598.679	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2549.214	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2497.338	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2448.888	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2398.989	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2349.031	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2298.114	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2249.360	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2199.643	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2148.952	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2099.113	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-2049.063	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1999.095	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1949.154	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1898.963	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1848.874	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1798.606	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1749.698	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1698.244	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1648.576	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1598.640	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1549.146	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1498.334	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1449.525	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1399.409	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1349.350	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1299.106	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1249.129	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1198.752	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1148.888	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1099.711	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-1049.357	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-999.561	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-948.833	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-899.239	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-849.698	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-797.895	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-748.940	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-698.796	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-648.601	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-599.613	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-548.545	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-499.306	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-449.227	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-397.394	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-349.753	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-296.979	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-248.750	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-199.441	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-148.776	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-98.991	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	-49.488	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	fault	0.000	lb1		link-down
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1.115	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	state	9.082	lb1	FAULT	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-1	req	50.540	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	vip	89.142	lb1	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	down-1	req	100.733	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	150.579	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	200.958	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	250.536	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	300.969	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	350.603	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	401.255	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	452.593	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	503.521	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	551.495	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	601.506	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	652.423	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	701.398	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	751.034	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	801.187	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	851.145	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	901.415	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	952.077	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1001.000	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1050.487	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1101.245	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1150.851	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1201.519	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1250.808	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1300.251	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1351.141	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1400.792	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1451.822	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1500.663	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1551.636	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1601.107	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1668.492	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1701.100	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1750.792	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1800.301	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1851.567	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1901.963	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	1951.827	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2000.298	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2050.742	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2102.431	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2153.010	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2200.253	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2251.372	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2300.318	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2351.304	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2400.644	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2451.368	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2500.971	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2550.456	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2601.087	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2651.136	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2701.300	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2751.052	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2801.057	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2850.740	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2901.181	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	req	2952.812	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-1	state	2981.036	lb2	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-1	neigh	2981.863	lb2		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	down-1	vip	2990.025	lb2	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3001.054	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3051.138	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3101.026	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3151.156	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3200.742	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3250.789	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3300.493	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3350.936	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3401.713	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3453.744	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3501.285	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3551.149	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3601.130	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3651.049	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3700.415	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3751.025	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3801.145	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3850.855	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3900.905	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	3950.368	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4000.507	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4052.392	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4100.737	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4151.059	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4201.326	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4250.507	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4301.321	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4351.089	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4406.886	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4451.265	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4501.351	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4552.392	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4601.467	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4651.381	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4700.413	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4750.687	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4802.210	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4850.294	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4900.362	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	4951.479	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5000.678	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5050.609	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5102.453	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5153.951	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5202.608	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5250.699	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5300.950	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5351.120	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5400.860	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5452.332	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5501.017	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5550.862	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5600.517	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5651.127	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5705.059	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5751.508	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5800.550	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5851.353	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5903.115	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	5950.605	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6000.848	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6052.352	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6102.818	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6150.432	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6203.217	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6251.159	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6301.150	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6350.840	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6401.330	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6450.340	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6500.870	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6550.871	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6600.827	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6650.814	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6701.532	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6751.189	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6801.115	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6850.898	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6901.321	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	6951.971	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7001.137	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7051.496	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7101.098	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7150.261	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7201.232	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7250.665	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7301.011	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7350.893	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7400.519	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7451.614	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7500.693	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7550.534	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7601.484	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-1	req	7652.150	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	config				case=down-0.1 advert_int=0.1 track=on fault=link-down warm_s=3 seconds=8 hold_s=8 priority_lb1=150 priority_lb2=100 mac_lb1=16:9d:73:c0:c8:d5 mac_lb2=b2:73:eb:44:ff:58
+2026-12-05	v2.3.3	go1.26.11	down-0.1	state	-4954.703	lb1	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-0.1	state	-4924.524	lb2	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-0.1	state	-4611.606	lb1	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-3197.918	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	neigh	-3188.615	lb1		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-3147.307	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	vip	-3138.698	lb1	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-3097.134	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	vip	-3080.936	lb2	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-3047.585	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2997.297	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2948.124	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2897.058	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2847.155	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2797.120	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2747.000	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2696.786	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2647.810	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2597.125	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2547.313	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2497.399	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2447.701	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2397.549	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2347.694	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2297.091	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2246.772	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2197.322	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2147.738	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2097.856	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-2047.750	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1997.382	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1947.450	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1897.697	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1847.817	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1797.798	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1748.036	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1696.972	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1646.003	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1597.156	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1546.806	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1495.527	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1447.640	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1397.136	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1347.110	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1297.111	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1247.195	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1197.289	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1147.325	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1096.914	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-1047.713	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-997.733	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-946.254	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-897.203	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-847.036	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-797.727	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-747.147	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-697.841	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-646.897	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-596.969	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-546.559	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-497.542	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-447.551	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-397.352	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-347.211	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-296.594	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-246.965	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-197.221	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-147.159	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-97.686	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	-46.388	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	fault	0.000	lb1		link-down
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2.914	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-0.1	state	7.676	lb1	FAULT	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	52.221	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-0.1	vip	68.344	lb1	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	102.581	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	152.794	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	202.579	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	252.763	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	down-0.1	state	275.795	lb2	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	302.350	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	352.237	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	vip	377.635	lb2	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	down-0.1	neigh	379.499	lb2		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	403.462	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	452.616	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	502.783	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	552.851	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	605.576	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	652.797	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	701.873	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	752.246	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	802.570	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	852.016	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	902.788	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	952.756	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1002.846	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1052.735	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1102.383	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1152.556	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1203.329	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1253.318	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1302.285	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1373.100	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1402.871	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1453.140	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1502.887	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1552.851	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1602.653	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1652.829	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1702.701	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1752.011	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1801.871	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1852.412	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1902.832	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	1952.344	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2002.321	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2052.855	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2102.807	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2152.645	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2202.681	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2252.799	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2303.053	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2354.277	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2402.336	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2453.350	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2502.761	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2552.173	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2602.706	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2652.351	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2702.591	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2752.318	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2801.855	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2852.480	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2902.202	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	2952.834	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3002.398	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3051.940	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3102.631	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3152.783	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3202.774	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3251.873	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3303.328	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3353.337	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3402.484	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3452.435	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3503.006	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3552.831	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3610.589	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3652.456	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3702.410	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3752.667	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3803.021	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3851.980	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3903.289	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	3952.849	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4001.949	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4052.641	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4102.649	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4152.563	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4202.864	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4254.026	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4302.961	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4368.535	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4402.731	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4454.129	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4501.964	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4552.938	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4603.176	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4652.423	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4702.324	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4753.016	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4802.906	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4852.495	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4903.110	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	4954.809	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5003.008	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5052.717	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5102.371	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5153.641	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5202.176	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5252.419	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5302.818	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5351.890	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5402.001	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5452.898	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5502.812	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5552.390	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5602.945	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5652.084	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5702.065	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5751.883	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5803.483	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5851.911	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5902.078	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	5955.134	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6003.160	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6052.853	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6103.091	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6152.463	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6203.112	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6252.778	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6301.979	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6352.029	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6402.480	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6453.834	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6502.572	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6553.112	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6611.149	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6653.245	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6701.982	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6752.361	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6803.165	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6854.185	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6902.323	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	6952.009	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7003.302	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7051.922	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7103.219	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7152.381	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7202.971	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7252.961	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7302.951	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7352.996	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7402.228	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7453.339	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7502.569	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7552.772	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7603.421	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7652.199	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7702.886	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	down-0.1	req	7752.716	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	config				case=web-untracked advert_int=1 track=off fault=kill-web warm_s=3 seconds=8 hold_s=8 priority_lb1=150 priority_lb2=100 mac_lb1=96:92:b9:5c:1b:5b mac_lb2=e2:d0:46:50:9e:4e
+2026-12-05	v2.3.3	go1.26.11	web-untracked	state	-7769.344	lb1	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	web-untracked	state	-7725.652	lb2	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	web-untracked	state	-4335.964	lb1	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-3169.859	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	neigh	-3154.247	lb1		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-3118.689	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	vip	-3098.962	lb1	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-3068.679	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	vip	-3062.373	lb2	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-3019.922	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2969.528	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2919.548	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2869.032	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2820.058	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2769.724	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2718.984	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2669.172	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2619.167	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2570.028	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2519.335	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2470.013	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2418.909	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2368.246	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2318.869	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2268.824	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2219.243	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2168.749	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2119.957	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2069.918	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-2020.019	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1969.405	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1918.439	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1868.926	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1819.635	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1769.180	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1718.968	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1669.268	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1619.186	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1569.086	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1519.185	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1467.317	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1419.865	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1369.219	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1318.708	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1269.551	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1219.553	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1169.475	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1120.018	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1069.662	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-1019.251	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-969.188	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-918.779	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-869.420	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-815.961	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-769.100	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-715.079	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-669.676	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-619.138	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-569.394	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-516.286	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-468.953	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-419.405	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-369.395	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-319.608	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-261.482	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-219.357	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-170.100	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-119.493	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-69.600	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	-20.049	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-untracked	fault	0.000	lb1		kill-web
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	31.278	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	81.441	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	130.364	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	180.113	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	230.825	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	280.489	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	333.272	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	380.063	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	429.902	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	480.327	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	531.011	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	580.908	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	630.654	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	681.501	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	737.054	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	780.216	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	830.070	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	880.576	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	930.993	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	980.151	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1029.893	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1080.785	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1130.572	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1181.538	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1231.367	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1280.297	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1332.424	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1380.978	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1430.076	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1480.926	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1530.593	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1580.343	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1632.955	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1680.549	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1730.280	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1780.262	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1830.360	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1880.038	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1930.003	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	1980.844	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2030.475	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2080.244	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2132.028	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2179.977	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2229.943	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2280.546	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2330.222	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2380.931	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2431.226	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2480.868	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2530.169	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2580.260	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2631.175	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2680.577	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2731.000	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2781.586	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2830.942	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2880.829	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2930.382	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	2981.145	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3029.971	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3080.949	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3130.922	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3181.327	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3230.136	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3280.587	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3330.263	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3380.647	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3431.166	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3480.692	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3530.425	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3580.747	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3630.462	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3680.966	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3731.025	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3781.864	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3830.579	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3880.427	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3931.851	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	3979.989	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4029.937	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4080.824	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4129.927	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4182.489	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4230.944	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4280.486	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4330.984	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4380.047	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4432.126	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4480.669	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4530.253	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4580.226	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4630.085	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4679.955	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4731.471	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4780.434	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4834.623	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4880.848	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4930.963	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	4981.231	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5030.026	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5080.007	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5130.809	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5181.078	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5230.475	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5279.996	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5330.603	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5380.884	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5430.524	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5480.614	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5530.010	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5581.224	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5631.330	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5680.747	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5731.331	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5780.457	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5830.479	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5880.280	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5929.990	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	5980.702	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6030.726	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6080.524	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6131.079	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6180.884	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6230.932	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6279.984	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6334.049	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6380.019	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6430.713	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6480.063	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6530.320	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6581.460	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6631.428	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6680.881	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6731.814	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6781.384	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6833.990	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6880.834	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6931.649	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	6980.430	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7032.419	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7081.425	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7130.245	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7180.477	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7231.113	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7281.565	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7330.145	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7381.379	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7431.882	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7481.598	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7530.903	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7580.566	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7630.032	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7680.814	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-untracked	req	7730.622	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	config				case=web-tracked advert_int=1 track=on fault=kill-web warm_s=3 seconds=8 hold_s=8 priority_lb1=150 priority_lb2=100 mac_lb1=2e:62:65:6c:d9:b9 mac_lb2=7e:f7:7c:d8:ea:89
+2026-12-05	v2.3.3	go1.26.11	web-tracked	state	-7785.558	lb1	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	web-tracked	state	-7746.734	lb2	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	web-tracked	state	-4342.434	lb1	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	web-tracked	neigh	-3174.078	-		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-3166.851	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	vip	-3132.852	lb1	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-3116.501	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	vip	-3081.547	lb2	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-3066.539	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	neigh	-3064.343	lb1		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-3016.301	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2966.326	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2916.194	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2866.358	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2816.668	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2767.053	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2716.558	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2666.638	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2616.257	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2566.216	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2517.135	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2466.324	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2416.882	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2366.844	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2316.607	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2266.652	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2216.767	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2166.756	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2116.452	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2066.431	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-2016.275	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1966.290	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1916.603	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1865.963	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1816.571	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1766.446	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1716.740	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1666.774	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1616.093	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1566.389	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1514.138	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1465.711	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1416.341	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1366.539	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1316.658	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1266.786	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1216.813	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1166.981	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1116.605	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1066.986	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-1016.318	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-966.631	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-916.960	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-866.672	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-816.810	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-766.589	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-716.453	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-666.982	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-617.143	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-565.900	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-516.964	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-466.190	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-417.254	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-366.288	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-312.468	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-266.485	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-217.016	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-167.058	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-116.504	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-67.259	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	-17.023	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	fault	0.000	lb1		kill-web
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	33.373	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	84.239	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	133.976	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	183.392	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	233.034	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	283.765	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	332.690	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	385.070	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	433.588	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	483.649	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	533.457	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	584.276	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	633.457	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	683.367	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	733.110	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	784.226	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	832.921	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	888.408	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	933.361	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	983.205	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1033.343	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1083.024	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1133.537	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1182.744	-	0	refused
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1233.473	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	web-tracked	state	1242.928	lb1	FAULT	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	web-tracked	vip	1269.062	lb1	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1282.879	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1333.153	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1383.617	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1460.015	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1482.989	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1535.001	-	0	timeout
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1585.321	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1633.432	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1683.354	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1732.668	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1784.486	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1832.816	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	state	1852.858	lb2	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1884.124	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1933.907	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	vip	1941.000	lb2	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	web-tracked	neigh	1941.004	lb2		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	1983.410	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2033.758	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2083.650	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2133.391	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2183.105	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2232.866	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2284.043	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2332.996	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2383.167	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2432.732	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2483.266	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2533.862	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2583.084	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2634.192	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2683.179	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2733.840	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2782.881	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2834.714	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2883.283	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2932.854	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	2984.170	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3032.754	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3082.844	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3133.716	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3183.682	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3234.528	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3283.508	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3334.794	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3383.442	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3435.834	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3483.218	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3532.860	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3583.242	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3632.746	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3697.685	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3733.591	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3783.656	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3836.265	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3883.587	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3933.109	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	3983.728	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4033.412	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4083.718	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4132.974	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4184.072	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4234.723	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4283.447	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4333.234	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4383.735	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4433.412	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4483.489	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4533.446	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4583.780	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4632.831	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4683.198	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4733.711	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4783.030	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4835.272	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4882.804	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4933.966	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	4983.112	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5033.845	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5083.767	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5132.851	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5182.958	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5233.850	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5283.176	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5334.236	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5383.574	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5433.210	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5483.635	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5532.889	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5582.690	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5632.920	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5683.045	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5732.908	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5784.455	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5833.824	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5882.895	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5933.192	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	5983.426	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6033.613	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6083.897	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6133.116	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6183.157	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6233.849	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6283.145	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6333.784	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6384.179	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6432.819	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6484.036	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6535.081	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6583.004	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6633.891	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6683.454	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6732.901	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6784.136	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6834.715	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6883.734	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6935.953	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	6983.561	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7033.212	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7082.844	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7133.693	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7182.723	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7232.904	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7283.339	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7333.018	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7383.028	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7432.864	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7483.720	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7533.254	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7583.321	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7635.537	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7683.635	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7733.898	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	web-tracked	req	7782.703	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	config				case=split advert_int=1 track=on fault=block-vrrp warm_s=3 seconds=16 hold_s=8 priority_lb1=150 priority_lb2=100 mac_lb1=3e:48:0f:60:5b:94 mac_lb2=ca:bc:15:bf:20:14
+2026-12-05	v2.3.3	go1.26.11	split	state	-8112.090	lb1	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	split	state	-8069.441	lb2	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	split	state	-4680.848	lb1	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	split	arp	-3281.639	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	-3178.911	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	neigh	-3163.242	lb1		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	split	req	-3127.671	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	vip	-3126.343	lb1	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	split	vip	-3083.799	lb2	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	split	req	-3078.886	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-3028.355	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2978.882	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2928.814	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2878.810	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2828.760	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2778.352	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2728.694	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2678.103	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2628.265	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2577.998	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2528.188	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2478.226	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2428.146	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2378.449	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2328.707	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2277.084	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2228.349	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2172.927	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2128.450	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2078.581	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-2028.089	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1977.241	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1928.508	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1878.680	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1828.829	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1779.175	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	-1744.775	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	-1728.530	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1679.178	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1629.045	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1578.539	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1527.172	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1477.955	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1429.042	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1377.124	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1328.350	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1278.248	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1228.971	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1178.783	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1128.986	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1078.936	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-1028.015	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-978.354	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-928.601	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-876.817	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-828.130	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-776.468	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-728.648	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-678.423	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-628.146	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-578.299	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-528.160	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-478.445	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-428.418	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-379.017	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-328.694	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-278.360	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-227.111	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	-224.348	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	-178.154	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-127.996	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-78.313	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	-28.274	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	fault	0.000	lb2		block-vrrp
+2026-12-05	v2.3.3	go1.26.11	split	req	21.870	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	71.897	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	121.964	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	171.438	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	221.336	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	272.078	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	321.766	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	371.810	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	421.475	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	471.546	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	521.215	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	571.492	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	622.084	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	673.402	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	722.076	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	771.440	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	821.046	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	872.605	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	920.975	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	971.722	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1020.999	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1070.913	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1123.845	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1170.862	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1222.770	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1271.922	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	1302.158	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	1322.555	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1372.098	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1421.166	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1471.268	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1521.199	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1571.608	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1622.390	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1671.301	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1721.663	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1771.291	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1822.636	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1883.807	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1921.577	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	1971.170	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2021.767	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2070.987	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2125.138	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2171.827	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2221.928	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2272.761	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2320.966	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2372.119	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2421.000	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2471.162	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2521.596	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2571.320	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2621.351	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2671.545	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2721.650	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2771.012	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2821.480	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	2829.841	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	2872.330	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	2922.267	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	state	2923.298	lb2	MASTER	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	split	req	2972.301	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	neigh	3019.600	lb2		client ARP entry for the VIP
+2026-12-05	v2.3.3	go1.26.11	split	vip	3019.605	lb2	1	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	split	req	3021.062	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3073.491	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3121.910	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3172.262	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3221.527	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3271.636	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3320.910	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3371.232	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3420.941	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3471.117	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3523.868	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3570.978	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3622.056	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3674.360	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3724.409	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3772.154	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3821.098	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3871.384	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3921.093	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	3971.289	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4022.132	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4072.075	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4121.997	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4172.110	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4221.159	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4273.684	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4321.631	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	4351.986	lb1+lb2	2	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	4371.574	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4420.997	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4471.610	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4522.165	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4570.936	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4622.118	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4671.155	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4722.159	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4771.285	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4822.072	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4872.191	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	4874.839	lb1+lb2	2	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	4921.501	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	4971.348	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5020.843	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5072.346	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5121.169	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5177.795	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5220.839	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5271.874	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5321.746	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5371.989	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	5397.607	lb1+lb2	2	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	5421.994	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5474.740	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5521.571	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5572.328	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5621.510	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5670.937	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5721.954	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5772.608	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5821.058	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5871.787	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	5914.962	lb1+lb2	2	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	5923.146	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	5971.093	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6021.847	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6071.752	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6122.761	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6174.993	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6220.986	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6272.142	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6321.664	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6371.961	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6421.398	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	6441.251	lb1+lb2	2	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	6472.123	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6522.608	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6571.666	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6621.929	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6671.806	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6724.915	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6770.998	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6822.054	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6871.023	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	6920.925	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	6957.552	lb1+lb2	2	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	6972.162	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7020.825	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7071.046	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7121.544	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7171.392	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7221.504	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7270.984	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7321.066	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7371.873	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7420.900	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7471.869	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	7474.613	lb1+lb2	2	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	7521.473	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7571.572	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7622.365	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7671.710	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7721.754	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7771.602	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7821.525	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7871.187	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7921.565	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	7971.100	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	7990.915	lb1+lb2	2	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	8021.294	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8073.962	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8122.033	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	heal	8123.765	lb2		unblock-vrrp
+2026-12-05	v2.3.3	go1.26.11	split	req	8171.389	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8221.686	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8270.967	lb2	200	
+2026-12-05	v2.3.3	go1.26.11	split	state	8316.682	lb2	BACKUP	keepalived notify
+2026-12-05	v2.3.3	go1.26.11	split	req	8321.515	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8371.756	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	vip	8419.905	lb2	0	holds 10.78.0.100
+2026-12-05	v2.3.3	go1.26.11	split	req	8422.121	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8471.021	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8526.436	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	8529.045	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	8574.837	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8622.386	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8672.083	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8722.012	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8771.064	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8821.471	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8871.483	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8922.111	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	8971.093	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9021.336	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9071.330	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9122.421	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9171.102	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9222.765	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9271.361	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9321.053	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9370.963	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9422.226	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9472.027	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9521.601	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9571.513	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9623.561	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9671.104	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9721.659	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9771.852	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9821.325	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9871.591	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9922.498	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	9972.001	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10024.885	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	10055.034	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	10072.289	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10123.617	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10171.453	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10221.590	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10271.601	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10321.029	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10370.884	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10421.193	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10473.276	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10521.383	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10571.916	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10621.414	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10671.252	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10726.565	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10773.923	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10821.660	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10871.487	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10922.141	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	10971.637	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11021.575	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11071.560	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11122.463	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11171.321	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11228.343	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11271.085	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11321.516	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11371.794	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11424.972	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11473.950	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11521.694	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11572.636	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	11576.427	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	11621.552	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11672.742	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11721.926	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11771.837	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11821.803	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11871.255	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11921.828	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	11972.479	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12021.512	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12072.047	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12121.214	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12171.785	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12221.403	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12270.952	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12321.002	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12371.425	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12421.801	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12472.871	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12521.447	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12571.446	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12621.084	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12671.412	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12721.010	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12771.028	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12821.584	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12871.990	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12921.491	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	12971.349	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13021.847	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13072.080	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	13096.361	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	13121.401	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13171.598	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13220.956	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13271.667	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13321.496	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13371.145	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13421.566	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13471.692	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13521.413	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13572.887	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13621.788	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13671.810	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13721.015	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13771.534	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13821.676	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13876.458	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13920.969	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	13971.785	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14021.643	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14071.330	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14121.674	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14171.166	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14222.060	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14271.693	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14321.454	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14370.932	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14421.686	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14471.425	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14521.173	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14571.539	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	arp	14616.696	lb1	1	MACs answering ARP
+2026-12-05	v2.3.3	go1.26.11	split	req	14621.588	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14671.800	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14720.836	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14771.457	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14821.747	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14871.323	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14920.911	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	14970.920	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15021.498	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15071.229	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15121.663	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15175.326	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15221.799	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15272.869	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15321.785	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15373.634	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15421.818	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15474.287	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15521.249	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15572.078	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15621.448	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15675.909	lb1	200	
+2026-12-05	v2.3.3	go1.26.11	split	req	15721.382	lb1	200	

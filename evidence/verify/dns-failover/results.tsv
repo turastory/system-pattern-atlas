@@ -1,0 +1,1257 @@
+date	bind	unbound	go	case	kind	at_ms	server	value	note
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	config				case=none ttl=5 checker=off client=each warm_s=4 seconds=12 interval=1s threshold=3 every=100ms
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	fault	0.000	a		web server SIGKILL
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-4045.053	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3931.480	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3844.357	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3742.549	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3645.351	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3544.492	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3444.965	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3343.534	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3244.939	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3144.517	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-3043.637	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2944.290	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2843.578	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2745.149	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2642.294	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2544.857	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2444.894	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2344.703	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2245.174	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2144.252	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-2044.371	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1938.703	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1843.921	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1743.028	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1644.477	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1544.708	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1444.291	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1344.706	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1244.799	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1143.937	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-1045.230	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-942.956	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-844.963	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-744.188	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-644.541	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-544.625	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-444.771	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-345.230	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-244.867	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-145.007	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	-45.020	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	55.032	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	155.058	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	256.839	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	354.837	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	455.845	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	556.018	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	654.601	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	754.891	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	855.986	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	955.464	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1054.757	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1155.901	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1255.616	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1355.629	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1455.078	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1557.763	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1654.864	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1761.122	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1855.679	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	1954.930	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2055.897	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2170.408	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2257.405	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2354.847	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2455.200	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2555.936	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2655.491	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2755.456	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2854.923	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	2955.044	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3055.799	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3155.625	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3256.809	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3356.088	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3455.433	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3555.554	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3657.174	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3754.733	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3856.038	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	3955.955	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4054.581	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4155.648	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4254.804	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4355.372	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4455.287	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4554.778	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4654.821	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4754.732	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4854.953	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	4955.650	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5054.999	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5155.262	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5256.032	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5355.075	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5454.642	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5555.914	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5655.976	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5754.898	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5855.590	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	5955.283	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6054.901	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6154.743	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6255.560	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6355.117	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6456.417	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6556.889	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6663.406	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6754.761	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6855.983	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	6954.662	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7056.659	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7156.538	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7255.674	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7359.091	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7455.929	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7554.782	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7656.317	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7755.518	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7855.605	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	7960.315	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8054.977	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8154.750	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8256.023	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8355.250	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8455.089	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8565.556	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8655.272	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8758.237	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8854.876	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	8954.664	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9055.563	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9155.479	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9255.831	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9356.066	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9455.649	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9555.616	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9656.887	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9755.796	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9856.913	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	9956.261	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10058.960	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10155.152	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10255.218	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10355.399	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10456.166	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10554.982	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10655.402	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10755.664	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10855.427	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	10954.985	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	11056.309	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	11154.868	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	11255.652	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	11354.934	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	11455.180	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	11555.489	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	11655.482	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	req	11754.914	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-4082.676	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-3797.685	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-3502.623	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-3215.377	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-2929.585	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-2639.957	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-2346.399	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-2061.787	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-1767.064	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-1496.349	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-1232.171	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-940.683	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-654.770	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-364.923	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	-84.814	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	203.010	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	485.714	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	767.365	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	1068.932	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	1355.244	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	1652.593	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	1918.155	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	2188.027	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	2467.229	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	2747.808	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	3041.026	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	3315.084	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	3614.751	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	3879.196	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	4158.217	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	4448.645	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	4739.204	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	5019.341	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	5303.107	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	5585.153	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	5879.759	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	6170.862	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	6457.835	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	6742.499	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	7031.523	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	7321.183	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	7608.252	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	7906.176	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	8194.447	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	8477.150	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	8761.093	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	9025.781	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	9290.743	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	9574.851	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	9859.091	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	10122.800	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	10401.537	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	10689.547	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	10977.452	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	11266.268	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	none	ttl	11548.471	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	config				case=ttl-5 ttl=5 checker=on client=each warm_s=4 seconds=14 interval=1s threshold=3 every=100ms
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	fault	0.000	a		web server SIGKILL
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	probe	997.032	a	1	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	probe	2019.875	a	2	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	probe	3035.668	a	3	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	switch	3055.764	b		api.app.test now points at b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-4073.525	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3974.372	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3874.226	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3774.337	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3674.599	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3573.879	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3473.728	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3373.779	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3274.250	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3173.648	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-3073.563	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2973.247	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2874.426	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2773.959	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2673.246	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2574.491	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2473.057	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2374.202	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2273.438	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2173.530	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-2072.708	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1973.158	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1874.450	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1772.303	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1673.159	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1574.204	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1473.437	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1374.259	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1274.060	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1173.453	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-1073.212	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-974.289	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-873.976	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-774.257	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-673.701	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-574.517	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-473.911	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-372.831	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-274.383	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-173.653	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	-73.201	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	26.487	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	126.744	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	226.372	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	326.562	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	428.254	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	525.670	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	625.802	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	726.279	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	825.761	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	925.676	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1025.815	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1126.686	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1226.760	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1326.526	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1426.974	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1528.297	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1626.663	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1726.209	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1826.088	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	1926.910	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2026.129	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2128.229	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2226.536	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2326.957	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2426.998	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2526.194	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2626.237	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2727.285	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2826.216	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	2928.969	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3025.891	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3126.390	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3226.374	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3326.550	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3426.287	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3526.511	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3626.354	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3725.614	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3825.661	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	3926.720	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4027.106	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4126.098	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4227.032	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4325.592	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4425.485	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4525.653	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4625.573	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4726.326	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4825.993	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	4926.356	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5025.687	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5126.366	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5226.646	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5327.084	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5425.633	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5526.004	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5625.841	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5725.410	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5826.454	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	5927.518	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6025.978	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6126.065	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6226.487	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6325.393	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6425.579	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6525.896	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6625.696	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6725.979	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6827.322	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	6926.519	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7026.390	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7125.816	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7227.053	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7329.637	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7426.983	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7525.637	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7625.870	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7726.342	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7825.804	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	7926.617	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8026.205	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8125.827	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8226.521	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8325.939	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8426.565	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8526.357	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8625.703	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8725.873	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8826.185	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	8926.205	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9025.405	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9137.084	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9227.121	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9325.447	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9426.095	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9526.359	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9626.014	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9725.463	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9826.212	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	9925.713	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10027.201	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10126.989	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10228.616	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10326.465	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10426.111	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10527.288	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10625.386	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10725.639	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10826.009	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	10929.303	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11026.539	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11126.069	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11226.694	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11326.347	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11426.265	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11525.969	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11626.750	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11726.222	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11826.496	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	11925.678	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12025.454	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12125.568	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12225.730	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12325.704	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12427.542	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12528.475	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12627.528	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12725.820	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12826.622	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	12926.543	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	13025.525	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	13126.826	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	13228.723	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	13325.445	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	13426.868	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	13527.231	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	13625.774	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	req	13726.606	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-4118.824	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-3838.951	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-3556.727	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-3276.374	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-2987.601	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-2691.083	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-2408.942	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-2118.703	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-1829.115	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-1544.944	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-1263.963	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-978.282	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-716.419	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-438.557	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	-158.263	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	117.025	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	403.779	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	693.240	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	977.586	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	1277.679	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	1573.069	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	1853.833	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	2149.708	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	2428.323	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	2711.688	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	3007.329	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	3295.947	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	3590.247	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	3900.546	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	4191.115	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	4458.079	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	4737.189	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	5015.486	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	5304.392	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	5597.708	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	5891.805	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	6171.371	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	6461.131	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	6745.918	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	7038.339	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	7338.229	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	7622.115	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	7909.293	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	8194.029	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	8486.650	b	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	8776.211	b	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	9061.505	b	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	9356.042	b	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	9625.228	b	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	9899.582	b	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	10189.806	b	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	10474.613	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	10754.793	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	11045.102	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	11336.925	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	11628.850	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	11905.002	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	12187.926	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	12480.033	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	12764.970	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	13050.398	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-5	ttl	13344.207	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	config				case=ttl-30 ttl=30 checker=on client=each warm_s=4 seconds=36 interval=1s threshold=3 every=100ms
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	fault	0.000	a		web server SIGKILL
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	probe	989.665	a	1	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	probe	2016.608	a	2	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	probe	3025.873	a	3	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	switch	3037.927	b		api.app.test now points at b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-4091.559	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3991.154	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3890.700	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3789.900	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3690.404	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3590.345	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3491.233	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3390.427	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3291.516	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3190.338	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-3090.630	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2991.328	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2891.206	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2790.662	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2690.510	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2590.945	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2490.719	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2390.400	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2290.775	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2190.634	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-2091.333	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1990.014	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1890.633	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1789.783	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1691.215	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1591.264	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1490.416	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1391.192	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1291.145	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1190.604	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-1091.087	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-991.410	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-891.440	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-790.900	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-690.818	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-591.650	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-491.387	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-391.478	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-291.607	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-191.052	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	-88.476	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8.592	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	109.007	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	209.250	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	309.302	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	410.668	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	509.338	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	609.487	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	709.137	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	808.959	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	909.495	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1008.783	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1109.663	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1210.150	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1312.832	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1408.583	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1509.721	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1609.578	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1710.391	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1809.235	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	1916.700	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2010.380	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2108.245	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2208.967	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2309.761	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2409.392	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2509.234	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2608.840	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2709.061	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2811.621	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	2909.275	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3009.427	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3108.941	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3209.757	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3308.960	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3408.543	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3509.241	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3609.037	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3708.902	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3809.638	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	3908.438	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4008.815	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4110.370	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4209.233	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4308.728	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4409.361	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4513.065	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4608.873	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4709.653	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4809.274	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	4908.829	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5009.720	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5108.334	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5209.245	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5309.972	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5409.557	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5508.379	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5609.260	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5708.947	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5808.920	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	5910.947	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6009.733	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6109.418	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6208.953	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6309.561	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6409.118	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6524.270	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6609.631	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6709.596	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6809.077	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	6910.369	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7009.119	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7111.066	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7208.888	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7308.884	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7408.304	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7508.342	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7609.089	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7709.184	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7808.367	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	7909.921	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8015.625	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8108.528	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8208.408	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8309.842	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8408.692	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8509.607	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8608.775	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8709.876	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8809.322	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	8910.129	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9008.597	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9109.121	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9209.591	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9309.352	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9408.843	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9508.527	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9610.747	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9709.020	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9809.034	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	9909.350	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10009.146	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10108.388	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10209.043	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10308.615	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10409.291	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10510.688	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10609.436	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10709.621	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10808.731	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	10908.320	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11008.944	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11108.407	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11210.348	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11308.454	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11410.441	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11509.384	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11609.756	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11708.455	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11809.715	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	11909.910	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12008.340	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12108.349	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12209.681	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12310.190	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12409.473	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12510.851	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12611.279	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12708.920	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12809.093	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	12908.505	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13010.145	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13108.597	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13209.380	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13308.490	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13408.932	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13508.560	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13608.541	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13709.511	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13808.284	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	13909.549	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14008.733	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14108.789	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14209.787	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14308.834	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14408.863	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14509.280	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14608.424	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14710.973	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14808.396	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	14908.672	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15008.761	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15108.767	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15209.272	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15308.462	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15409.140	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15509.004	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15609.091	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15710.239	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15809.776	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	15909.688	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16009.388	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16109.387	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16209.686	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16308.977	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16408.603	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16508.957	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16609.056	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16708.470	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16812.628	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	16908.299	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17009.480	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17108.882	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17209.493	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17309.210	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17410.125	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17509.280	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17608.402	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17709.337	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17809.589	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	17909.615	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18009.092	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18109.456	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18209.437	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18308.855	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18408.973	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18508.970	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18609.303	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18708.884	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18808.661	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	18909.283	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19009.907	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19108.895	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19209.576	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19309.643	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19408.581	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19508.826	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19608.741	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19711.733	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19812.203	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	19909.975	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20009.166	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20109.440	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20210.096	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20308.597	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20409.272	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20509.606	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20609.595	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20708.956	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20809.057	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	20909.728	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21009.228	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21108.826	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21209.257	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21309.714	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21409.951	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21508.563	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21609.444	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21708.556	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21809.206	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	21908.694	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22010.434	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22110.493	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22208.697	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22308.836	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22408.488	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22508.801	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22609.586	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22708.666	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22809.278	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	22908.319	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23008.500	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23109.732	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23209.456	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23308.915	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23409.272	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23508.662	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23609.339	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23708.314	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23810.336	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	23909.002	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24009.264	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24109.086	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24209.412	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24308.926	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24408.914	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24509.363	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24608.820	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24708.346	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24822.646	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	24909.818	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25008.713	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25108.959	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25209.284	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25309.227	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25408.813	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25508.695	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25608.516	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25708.533	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25809.139	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	25908.660	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26008.672	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26108.684	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26208.834	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26309.018	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26409.075	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26509.670	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26609.855	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26709.006	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26809.193	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	26908.717	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27008.858	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27109.012	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27209.143	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27308.446	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27408.637	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27508.738	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27610.001	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27708.362	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27809.010	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	27909.411	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28009.370	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28109.629	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28208.530	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28308.963	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28408.935	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28508.651	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28609.304	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28710.431	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28810.574	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	28908.799	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29008.355	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29109.055	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29209.101	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29309.231	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29409.541	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29508.399	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29608.819	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29708.645	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29808.406	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	29909.776	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30008.622	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30110.361	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30209.900	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30308.774	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30409.784	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30509.666	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30608.647	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30709.238	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30810.784	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	30908.613	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31009.233	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31109.503	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31208.540	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31308.732	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31410.307	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31508.539	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31608.562	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31710.658	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31808.385	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	31909.195	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32009.136	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32108.689	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32209.189	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32309.118	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32408.803	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32509.426	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32609.476	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32709.370	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32810.279	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	32909.521	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33009.398	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33109.730	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33208.518	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33309.434	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33409.782	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33509.149	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33609.513	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33709.032	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33809.039	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	33910.089	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34010.414	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34109.038	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34209.725	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34308.665	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34410.226	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34508.776	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34609.157	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34708.643	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34810.906	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	34910.911	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	35008.942	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	35108.630	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	35210.037	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	35308.436	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	35409.878	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	35508.878	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	35608.983	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	req	35708.606	b	200	b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-4125.165	a	30	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-3841.647	a	29	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-3543.737	a	29	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-3259.750	a	29	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-2969.450	a	29	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-2694.917	a	28	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-2409.395	a	28	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-2145.382	a	28	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-1857.173	a	27	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-1567.412	a	27	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-1274.279	a	27	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-990.466	a	27	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-701.247	a	26	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-430.751	a	26	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	-143.475	a	26	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	133.119	a	25	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	413.895	a	25	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	704.123	a	25	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	989.664	a	25	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	1283.002	a	24	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	1564.363	a	24	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	1849.462	a	24	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	2129.151	a	23	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	2422.193	a	23	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	2710.341	a	23	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	2975.663	a	23	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	3245.538	a	22	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	3522.146	a	22	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	3811.852	a	22	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	4096.153	a	21	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	4391.318	a	21	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	4674.063	a	21	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	4962.672	a	21	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	5256.146	a	20	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	5543.024	a	20	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	5836.379	a	20	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	6126.329	a	19	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	6419.028	a	19	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	6711.376	a	19	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	7001.971	a	19	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	7282.291	a	18	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	7566.876	a	18	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	7850.679	a	18	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	8144.149	a	17	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	8409.429	a	17	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	8693.486	a	17	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	8989.450	a	17	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	9287.832	a	16	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	9551.714	a	16	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	9838.165	a	16	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	10135.469	a	15	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	10420.196	a	15	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	10710.815	a	15	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	11002.002	a	15	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	11294.118	a	14	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	11570.065	a	14	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	11860.038	a	14	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	12139.416	a	13	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	12430.547	a	13	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	12710.651	a	13	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	13013.710	a	13	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	13303.005	a	12	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	13567.920	a	12	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	13848.401	a	12	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	14128.056	a	11	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	14427.253	a	11	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	14713.809	a	11	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	15010.031	a	11	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	15303.702	a	10	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	15588.565	a	10	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	15879.217	a	10	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	16168.335	a	9	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	16463.277	a	9	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	16748.516	a	9	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	17034.854	a	9	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	17319.914	a	8	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	17606.606	a	8	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	17898.325	a	8	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	18185.683	a	7	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	18473.617	a	7	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	18739.988	a	7	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	19011.497	a	7	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	19302.436	a	6	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	19571.483	a	6	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	19855.977	a	6	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	20150.929	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	20448.364	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	20727.580	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	21011.861	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	21312.261	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	21596.475	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	21885.443	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	22167.963	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	22434.804	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	22731.814	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	23018.927	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	23304.677	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	23597.447	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	23889.237	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	24152.403	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	24436.158	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	24726.093	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	25022.674	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	25308.847	b	30	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	25599.100	b	30	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	25889.460	b	30	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	26175.915	b	29	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	26470.210	b	29	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	26760.088	b	29	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	27051.380	b	28	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	27335.744	b	28	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	27612.378	b	28	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	27898.975	b	28	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	28186.238	b	27	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	28476.097	b	27	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	28766.708	b	27	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	29054.066	b	26	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	29318.842	b	26	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	29592.208	b	26	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	29875.333	b	26	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	30159.749	b	25	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	30453.072	b	25	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	30742.755	b	25	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	31033.600	b	25	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	31329.735	b	24	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	31616.548	b	24	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	31907.529	b	24	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	32186.007	b	23	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	32471.120	b	23	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	32765.464	b	23	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	33049.248	b	22	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	33336.717	b	22	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	33633.403	b	22	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	33921.432	b	22	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	34211.209	b	21	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	34476.457	b	21	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	34739.873	b	21	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	ttl-30	ttl	35009.998	b	21	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	config				case=pinned ttl=5 checker=on client=once warm_s=4 seconds=14 interval=1s threshold=3 every=100ms
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	fault	0.000	a		web server SIGKILL
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	probe	988.747	a	1	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	probe	2018.957	a	2	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	probe	3034.765	a	3	fail
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	switch	3048.871	b		api.app.test now points at b
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	resolve	-4213.550	a		resolved once at start
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-4112.746	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-4012.553	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3911.960	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3807.937	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3712.575	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3612.388	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3511.232	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3412.794	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3312.931	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3212.386	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3112.255	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-3010.487	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2911.718	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2812.885	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2712.714	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2612.559	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2511.703	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2412.162	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2312.920	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2212.820	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2112.433	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-2009.958	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1911.276	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1812.842	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1712.720	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1611.932	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1509.583	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1412.311	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1312.871	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1211.778	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1112.930	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-1012.111	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-908.237	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-812.795	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-712.578	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-611.882	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-511.276	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-412.578	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-312.549	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-212.977	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-111.961	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	-12.197	a	200	a
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	88.341	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	188.262	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	287.618	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	388.225	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	487.678	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	587.512	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	687.021	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	787.365	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	888.221	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	987.618	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1087.962	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1187.199	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1288.063	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1387.094	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1487.208	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1587.775	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1688.155	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1787.675	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1890.262	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	1988.278	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2087.787	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2187.382	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2287.325	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2387.839	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2487.717	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2588.076	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2688.093	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2789.108	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2888.143	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	2987.624	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3088.746	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3188.221	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3288.086	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3391.754	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3490.360	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3587.127	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3687.712	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3787.772	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3888.051	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	3989.757	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4087.861	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4188.004	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4287.338	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4387.492	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4488.713	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4587.268	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4687.855	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4788.967	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4887.851	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	4987.397	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5088.385	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5187.085	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5287.172	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5387.510	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5487.364	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5587.316	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5692.708	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5788.077	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5887.875	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	5987.313	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6088.098	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6188.410	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6291.579	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6387.937	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6490.604	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6587.323	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6687.697	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6788.265	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6887.803	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	6988.267	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7087.699	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7187.499	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7287.332	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7389.579	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7491.781	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7588.534	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7687.962	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7787.296	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7887.472	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	7987.939	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8087.345	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8187.157	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8288.083	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8387.527	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8487.727	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8587.781	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8687.300	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8793.042	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8887.809	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	8987.484	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9088.302	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9188.042	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9287.203	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9388.918	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9491.192	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9587.089	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9691.995	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9788.111	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9892.592	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	9987.380	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10088.103	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10187.758	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10287.742	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10387.745	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10487.474	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10587.760	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10686.995	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10787.843	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10889.488	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	10987.680	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11087.690	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11187.841	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11287.879	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11388.328	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11491.393	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11588.028	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11687.936	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11787.000	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11887.302	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	11987.632	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12087.693	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12187.302	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12287.522	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12391.538	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12487.918	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12587.315	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12688.100	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12787.505	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12888.156	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	12989.458	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	13088.152	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	13187.448	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	13287.849	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	13388.727	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	13487.730	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	13587.005	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	req	13691.524	a	0	refused
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-4148.023	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-3859.324	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-3575.270	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-3294.923	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-3008.336	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-2715.650	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-2428.013	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-2134.582	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-1844.948	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-1551.549	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-1266.195	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-980.537	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-688.538	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-402.705	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	-114.615	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	149.911	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	429.397	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	693.139	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	989.032	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	1280.667	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	1556.432	a	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	1845.264	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	2139.586	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	2429.584	a	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	2724.359	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	3019.538	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	3283.201	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	3579.804	a	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	3866.805	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	4156.884	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	4456.135	a	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	4746.269	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	5039.709	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	5327.576	a	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	5619.260	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	5883.667	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	6158.007	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	6450.519	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	6741.462	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	7010.088	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	7301.847	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	7590.286	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	7878.274	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	8160.519	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	8449.004	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	8737.863	b	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	9024.677	b	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	9319.913	b	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	9605.116	b	2	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	9878.135	b	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	10169.616	b	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	10460.462	b	1	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	10752.451	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	11025.245	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	11289.106	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	11579.579	b	5	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	11880.536	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	12186.867	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	12474.298	b	4	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	12760.678	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	13046.292	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	13320.102	b	3	resolver answer, TTL left
+2026-12-05	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	pinned	ttl	13613.880	b	3	resolver answer, TTL left

@@ -89,7 +89,7 @@ export const STORY: Record<
         body: [
           "대기 서버가 primary의 WAL을 계속 받아 재생하고 있으면, 장애 때 **승격**만 하면 됩니다. PostgreSQL에서는 대기 서버에서 pg_promote()를 부릅니다. 운영 부하를 그대로 받을 용량으로 늘 떠 있는 대기 서버를 AWS는 **핫 스탠바이**라고 부릅니다. PostgreSQL 문서의 hot standby는 읽기 쿼리를 받는 대기 서버라는 뜻이라 맥락을 확인합니다.",
           "이 장면에서 모니터는 0.90초에 장애로 판단하고 pg_promote()를 불러 1.01초에 승격을 마쳤습니다. 앱의 쓰기는 1.06초에 새 primary에서 다시 성공했고, primary가 확인한 쓰기 14087건 중 잃은 것은 없었습니다.",
-          "앱이 새 주 서버를 찾는 방법도 필요합니다. Amazon RDS Multi-AZ는 장애 조치 때 DB 인스턴스의 DNS 레코드를 대기 쪽으로 바꾸고, 기존 연결은 다시 맺어야 합니다. 그 장애 조치는 보통 60초에서 120초 걸립니다.",
+          "앱이 새 주 서버를 찾는 방법도 필요합니다. Amazon RDS Multi-AZ는 장애 조치 때 DB 인스턴스의 [DNS 레코드를 대기 쪽으로 바꾸고](dns-failover), 기존 연결은 다시 맺어야 합니다. 그 장애 조치는 보통 60초에서 120초 걸립니다.",
         ],
         note: {
           kind: "limit",
@@ -198,7 +198,7 @@ export const STORY: Record<
         body: [
           "A standby that keeps receiving and replaying the primary's WAL needs only **promotion** at a failure. In PostgreSQL, call pg_promote() on the standby. AWS calls a standby that always runs with enough capacity for the full production load a **hot standby**. In the PostgreSQL docs, a hot standby is one that serves read-only queries, so check which meaning is in use.",
           "In this scene the monitor called the failure at 0.90 s, called pg_promote(), and promotion finished at 1.01 s. The app's writes succeeded on the new primary again at 1.06 s, and none of the 14087 writes the primary acknowledged were lost.",
-          "The app also needs a way to find the new primary. Amazon RDS Multi-AZ changes the DB instance's DNS record to point at the standby, and existing connections must be re-established. That failover typically takes 60 to 120 seconds.",
+          "The app also needs a way to find the new primary. Amazon RDS Multi-AZ changes the DB instance's [DNS record to point at the standby](dns-failover), and existing connections must be re-established. That failover typically takes 60 to 120 seconds.",
         ],
         note: {
           kind: "limit",
