@@ -1,0 +1,11 @@
+{
+  "summary": "A component appears healthy to failure detectors while some application requests fail, because observations of its health differ.",
+  "description": "A failure of a component that is partly broken but not dead. Health checks or heartbeats see it as healthy while real requests are slow or fail, so the failure detector never removes the host. A host that fails fast can even look fast and attract more requests. Deep health checks that exercise the real request path, outlier detection that removes hosts by their real responses, and monitoring from the user's side close the gap between those views.",
+  "aliases": [
+    "partial failure",
+    "differential observability",
+    "fail-slow",
+    "black hole",
+    "outlier detection"
+  ]
+}

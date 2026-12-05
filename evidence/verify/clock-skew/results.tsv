@@ -1,0 +1,21 @@
+date	experiment	step	actor	clock_offset	detail	value
+2026-12-05	meta	images	-	-	postgres:17; redis:7.4 + libfaketime; python:3.13-slim + libfaketime	libfaketime 0.9.10+2024-06-05+gba9ed5b2-0.6
+2026-12-05	meta	server_version	-	-		17.12 (Debian 17.12-1.pgdg13+1)
+2026-12-05	lww	skewed:write	a	+0	value=from-a written_at_ms=1796479860534	INSERT 0 1
+2026-12-05	lww	skewed:write	b	-5	value=from-b written_at_ms=1796479856785	INSERT 0 0
+2026-12-05	lww	skewed:stored	pg	-	SELECT value, writer, written_at_ms	from-a a 1796479860534
+2026-12-05	lww	control:write	a	+0	value=from-a written_at_ms=1796479862086	INSERT 0 1
+2026-12-05	lww	control:write	b	+0	value=from-b written_at_ms=1796479863313	INSERT 0 1
+2026-12-05	lww	control:stored	pg	-	SELECT value, writer, written_at_ms	from-b b 1796479863313
+2026-12-05	ttl	version	cs-redis	-		v=7.4.12
+2026-12-05	ttl	set	cs-redis	+0	SET session:42 alive EX 60	OK
+2026-12-05	ttl	set	cs-redis	+0	SET session:43 alive EX 300	OK
+2026-12-05	ttl	before	cs-redis	+0	TTL session:42; TTL session:43	60 300
+2026-12-05	ttl	jump	cs-redis	+120	wall clock moved 120 s forward	
+2026-12-05	ttl	after	cs-redis	+120	GET session:42	(nil)
+2026-12-05	ttl	after	cs-redis	+120	TTL session:42; TTL session:43	-2 180
+2026-12-05	lease	start	probe	wall=1796479864.151	mono=666836.210	lease=3.0s
+2026-12-05	lease	step-back	probe	wall=1796479835.151	mono=666837.210	wall_delta=-30.000s
+2026-12-05	lease	check	probe	wall=1796479838.151	mono=666840.210	wall_elapsed=-26.000s mono_elapsed=4.000s
+2026-12-05	lease	verdict-wall	probe	wall=-	mono=-	held
+2026-12-05	lease	verdict-mono	probe	wall=-	mono=-	expired

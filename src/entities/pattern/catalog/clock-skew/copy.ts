@@ -1,0 +1,91 @@
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the clock skew scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "시계 오차 시뮬레이션",
+    header: {
+      drift: "B 시계가 1.2배 빠름",
+      lww: "B 시계 -50, 저장소는 큰 시각을 남김",
+      leaseWall: "A가 벽시계로 리스를 판단",
+      leaseMonotonic: "A가 단조 시계로 리스를 판단, 여유 10",
+      commitWait: "시계 오차 상한 ε 55",
+    },
+    reference: "기준 시계",
+    clock: (value: number) => `시계 ${value}`,
+    time: (value: number) => `실제 ${value}`,
+    label: {
+      tick: (stamp: number) => `@${stamp}`,
+      step: (by: number) => `시계 ${by}`,
+      write: (value: string, stamp: number) => `${value} @${stamp}`,
+      kept: (value: string) => `${value} 저장`,
+      dropped: (value: string) => `${value} 버림`,
+      grant: (to: string) => `${to}에 리스`,
+      leaseWrite: "쓰기",
+      leaseStop: "멈춤",
+      visible: (value: string) => `${value} 보임`,
+    },
+    caption: {
+      tick: (node: string, stamp: number) => `${node} 사건: @${stamp}`,
+      step: (node: string, by: number) => `${node} 시계를 ${by} 조정`,
+      write: (node: string, value: string, stamp: number) => `${node}가 ${value} 씀: @${stamp}`,
+      kept: (value: string) => `S가 ${value} 저장`,
+      dropped: (value: string) => `S가 ${value} 버림, 시각이 더 작음`,
+      grant: (to: string) => `S가 ${to}에 리스를 줌`,
+      leaseWrite: (node: string) => `${node}가 리스로 씀`,
+      leaseStop: (node: string) => `${node}가 리스 끝으로 판단`,
+      visible: (node: string, value: string) => `${node}의 ${value}가 보임`,
+    },
+    outcome: {
+      backwards: (before: number, after: number) => `B 시각이 ${before}에서 ${after}로 뒤로 감`,
+      lost: (kept: string, lost: string) => `${kept} 유지, 나중에 쓴 ${lost} 사라짐`,
+      twoLeaders: (from: number, to: number) => `${from}에서 ${to}까지 리더가 둘`,
+      disjoint: (stoppedAt: number, nextFrom: number) =>
+        `A는 ${stoppedAt}에 멈춤, B는 ${nextFrom}부터`,
+      ordered: (kept: string, wait: number) => `${kept} 유지, 쓰기마다 ${wait} 대기`,
+    },
+  },
+  en: {
+    title: "Clock skew simulation",
+    header: {
+      drift: "B's clock runs 1.2x fast",
+      lww: "B's clock -50; the store keeps the larger stamp",
+      leaseWall: "A judges its lease on the wall clock",
+      leaseMonotonic: "A judges its lease on a monotonic clock, margin 10",
+      commitWait: "Clock error bound ε 55",
+    },
+    reference: "reference",
+    clock: (value: number) => `clock ${value}`,
+    time: (value: number) => `true ${value}`,
+    label: {
+      tick: (stamp: number) => `@${stamp}`,
+      step: (by: number) => `clock ${by}`,
+      write: (value: string, stamp: number) => `${value} @${stamp}`,
+      kept: (value: string) => `${value} stored`,
+      dropped: (value: string) => `${value} dropped`,
+      grant: (to: string) => `lease to ${to}`,
+      leaseWrite: "write",
+      leaseStop: "stops",
+      visible: (value: string) => `${value} visible`,
+    },
+    caption: {
+      tick: (node: string, stamp: number) => `${node} event: @${stamp}`,
+      step: (node: string, by: number) => `${node}'s clock stepped ${by}`,
+      write: (node: string, value: string, stamp: number) => `${node} writes ${value}: @${stamp}`,
+      kept: (value: string) => `S stores ${value}`,
+      dropped: (value: string) => `S drops ${value}: smaller stamp`,
+      grant: (to: string) => `S grants the lease to ${to}`,
+      leaseWrite: (node: string) => `${node} writes under its lease`,
+      leaseStop: (node: string) => `${node} decides its lease is over`,
+      visible: (node: string, value: string) => `${node}'s ${value} is visible`,
+    },
+    outcome: {
+      backwards: (before: number, after: number) => `B's clock went back: ${before}, then ${after}`,
+      lost: (kept: string, lost: string) => `${kept} kept; the later ${lost} is lost`,
+      twoLeaders: (from: number, to: number) => `Two leaders from ${from} to ${to}`,
+      disjoint: (stoppedAt: number, nextFrom: number) =>
+        `A stops at ${stoppedAt}, B starts at ${nextFrom}`,
+      ordered: (kept: string, wait: number) => `${kept} kept; each write waits ${wait}`,
+    },
+  },
+} as const satisfies Record<Locale, unknown>;

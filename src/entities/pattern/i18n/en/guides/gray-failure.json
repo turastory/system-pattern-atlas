@@ -1,0 +1,52 @@
+{
+  "origin": "Huang et al. defined it in the HotOS 2017 paper \"Gray Failure: The Achilles' Heel of Cloud-Scale Systems\", drawing on incidents in Azure. The paper names differential observability as its key trait: at least one app sees the system as unhealthy while the failure detector sees it as healthy.",
+  "whenToUse": [
+    "When every health check passes but some user requests fail. In an Envoy 1.36.4 run, a health check that asked only /healthz kept a host that answered every /checkout with 503 healthy.",
+    "When customers report an incident before monitoring does. Huang et al. explain that when failure detection doesn't exercise an important path, a long gap opens between the time a user is affected and the time the system becomes aware of the failure.",
+    "When only one host or part is slow or fails some requests. Gunawi et al. report that all hardware types, such as disk, SSD, CPU, memory and network components, can exhibit performance faults without stopping.",
+    "When more redundancy brings more latency. Huang et al. explain that for work that fans out to many back ends per request, a gray failure at any one core switch delays nearly every request, and the more core switches there are, the more likely one of them has a gray failure."
+  ],
+  "whenNotToUse": [
+    "When a process crashes or stops answering. Both the app and the detector see the failure; the paper places crash and fail-stop failures there. Health checks catch it and recovery follows.",
+    "When every host is slow or failing the same way. That points to a shared dependency or overload rather than one host. Outlier detection is built to remove hosts that behave unlike the others, so it can't single out the cause, and Envoy ejects no more than max_ejection_percent of the hosts."
+  ],
+  "cases": [
+    {
+      "title": "Azure IaaS: a VM network failure the detector missed",
+      "scenario": "The failure detector and the apps in the VM looked at different paths. A driver bug cut the VM's network connectivity, but the remote compute manager only received VM heartbeats forwarded by a host agent that talks to the VM over local RPC. No recovery happened until a user reported the issue.",
+      "sourceLabel": "Huang et al., Gray Failure: The Achilles' Heel of Cloud-Scale Systems (HotOS 2017)",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf"
+    },
+    {
+      "title": "Azure Storage: recovery that made it worse",
+      "scenario": "A reporting bug kept sending writes to a data server short of capacity. The server crashed and rebooted again and again until a detector took it out of service, and the lost capacity pressured the remaining servers until more of them met the same fate. It ended in a large cascading failure.",
+      "sourceLabel": "Huang et al., Gray Failure: The Achilles' Heel of Cloud-Scale Systems (HotOS 2017)",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/wp-content/uploads/2017/06/paper-1.pdf"
+    },
+    {
+      "title": "101 reports of fail-slow hardware (FAST 2018)",
+      "scenario": "Hardware that slowed down without dying slowed whole clusters. In reports from 12 institutions, one machine whose 1 Gbps NIC dropped to 1 Kbps held task slots for a long time and slowed a 100-machine cluster. Many cases took hours to months to pinpoint.",
+      "sourceLabel": "Gunawi et al., Fail-Slow at Scale: Evidence of Hardware Performance Faults in Large Production Systems (FAST 2018)",
+      "sourceUrl": "https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Outlier Detection",
+      "reason": "Picks out bad hosts by the errors and latency of real requests. In Envoy, set successful_active_health_check_uneject_host to false so a passing /healthz doesn't undo the ejection."
+    },
+    {
+      "name": "Black-Box Monitoring",
+      "reason": "Sends real requests from outside, as a user would. It catches partial failures that internal health checks miss, from the user's point of view."
+    },
+    {
+      "name": "Health Check",
+      "reason": "Makes the probe path deeper, closer to real requests. A check that covers a dependency takes every server out when that dependency stops, so pair it with fail open."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "Stops calling once failures pile up on the caller's side. It cuts off the whole target, so when only one of several hosts is bad, outlier detection, which removes single hosts, fits better."
+    }
+  ]
+}

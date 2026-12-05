@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "When clocks on other nodes decide which write wins. Under LWW the write with the larger timestamp wins, so a later write from a slow clock loses. On PostgreSQL 17.12, a write made 1 s later from a clock 5 s behind was dropped with INSERT 0 0.",
+    "When TTLs, expiry or leases are judged on the wall clock. Redis documents that moving the clock 2000 s forward expires a key with a 1000 s TTL at once. Running Redis 7.4.12 under libfaketime and moving its clock 120 s removed an EX 60 key at once.",
+    "When elapsed time is the difference of two wall clock readings. On Linux, CLOCK_REALTIME is affected by discontinuous jumps in the system time. If the clock goes back, the elapsed time comes out negative.",
+    "When trusting the time on virtual machines or heavily loaded servers. VMware documents that a guest OS that keeps time by counting timer interrupts falls behind real time while its virtual machine isn't running. The AWS Builders' Library notes that server clocks have been known to skew abruptly and drastically under high load."
+  ],
+  "whenNotToUse": [
+    "When elapsed time within one node is measured on a monotonic clock. CLOCK_MONOTONIC is not affected by discontinuous jumps in the system time. APIs that use the monotonic reading, such as Go's time.Since, are unchanged when the wall clock moves.",
+    "When the clock is right but the process paused and woke up. The lease ends while the process is stopped, as in a GC pause. A monotonic clock doesn't help; Kleppmann recommends that the storage reject writes with an older fencing token.",
+    "When only order matters, not physical time. Causal order can come from a logical clock, which clock skew doesn't affect."
+  ],
+  "cases": [
+    {
+      "title": "Cloudflare DNS, leap second of January 1, 2017",
+      "scenario": "Time went back at the leap second, and response times came out negative. RRDNS measured upstream response time as the difference of two timestamps, and a negative value passed to rand.Int63n caused a panic. At peak about 0.2% of DNS queries were affected. Go didn't offer a monotonic time source at the time.",
+      "sourceLabel": "Cloudflare Blog: How and why the leap second affected Cloudflare DNS",
+      "sourceUrl": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/"
+    },
+    {
+      "title": "Google Spanner: TrueTime and commit wait",
+      "scenario": "Spanner exposes clock uncertainty as an interval and waits it out to keep order. TrueTime syncs to time masters with GPS and atomic clocks, and its error bound is usually between 1 and 7 ms. Machines whose frequency excursions exceed the worst-case bound are evicted. The paper reports that in its machine statistics bad CPUs were 6 times more likely than bad clocks.",
+      "sourceLabel": "Corbett et al., Spanner: Google's Globally-Distributed Database (OSDI 2012)",
+      "sourceUrl": "https://www.usenix.org/system/files/conference/osdi12/osdi12-final-16.pdf"
+    },
+    {
+      "title": "Apache Cassandra: LWW and time synchronization",
+      "scenario": "The write with the larger timestamp wins, so node clocks decide correctness. Cassandra resolves concurrent updates per column with LWW, and when the client supplies no timestamp it comes from the coordinator node's clock. The documentation asks for time synchronization such as NTP.",
+      "sourceLabel": "Apache Cassandra Documentation: Dynamo",
+      "sourceUrl": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html"
+    },
+    {
+      "title": "Redlock analysis: locks that overlap after a clock jump",
+      "scenario": "When one Redis node's clock jumps forward, the lock is released early. Kleppmann explains that both clients then believe they hold the lock. He also points out that Redis judges key expiry with gettimeofday, not a monotonic clock.",
+      "sourceLabel": "Martin Kleppmann: How to do distributed locking",
+      "sourceUrl": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Hybrid Logical Clock",
+      "slug": "hybrid-logical-clock",
+      "reason": "Adds a logical counter to physical time to keep causal order. A receive is stamped above the received message, so order holds even when the receiver's clock is behind."
+    },
+    {
+      "name": "Lamport Clock",
+      "slug": "lamport-clock",
+      "reason": "Keeps causal order with a counter and no physical time. Clock skew doesn't affect it, but its values say nothing about real time."
+    },
+    {
+      "name": "Fencing Token",
+      "reason": "Hands out a number that grows with every lease. The storage rejects writes with a smaller number, which stops an old leader that learns of its expiry too late."
+    }
+  ]
+}

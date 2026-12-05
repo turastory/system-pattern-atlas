@@ -1,0 +1,13 @@
+{
+  "summary": "Clocks on different servers disagree, so ordering, expiry, or timeout decisions based on timestamps become wrong.",
+  "description": "Server clocks run at slightly different rates and drift apart, and NTP synchronization or leap second handling can step them back. When clocks on different nodes pick the last write, a later write from a slow clock is dropped without an error. When expiry and leases are judged on the wall clock, keys vanish early or an old leader keeps writing without knowing its lease is over. Measure elapsed time on a monotonic clock, and order across nodes with a logical clock or by waiting out a bound on clock error.",
+  "aliases": [
+    "clock drift",
+    "time skew",
+    "leap second",
+    "last write wins",
+    "LWW",
+    "monotonic clock",
+    "TrueTime"
+  ]
+}

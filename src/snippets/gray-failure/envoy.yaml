@@ -1,0 +1,56 @@
+# Envoy v1.36: the checkout cluster behind two health signals.
+# The active health check asks /healthz, which a gray-failing host still answers with 200.
+# Outlier detection watches the real requests and ejects a host after 3 consecutive 5xx.
+# Checked with `envoy --mode validate` and a live run against three hosts, one of which fails
+# every /checkout (research/verify/gray-failure/run.sh). The live run adds an admin listener and
+# no_traffic_interval: 1s, which are not part of this file.
+static_resources:
+  listeners:
+    - name: ingress
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: ingress
+                route_config:
+                  virtual_hosts:
+                    - name: checkout
+                      domains: ["*"]
+                      routes:
+                        - match: { prefix: "/" }
+                          route: { cluster: checkout, timeout: 2s }
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: checkout
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: checkout
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: checkout-a, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: checkout-b, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: checkout-c, port_value: 8080 } } }
+      # Active check: a host leaves after 3 failed probes and returns after 2 good ones.
+      health_checks:
+        - timeout: 0.5s
+          interval: 1s
+          unhealthy_threshold: 3
+          healthy_threshold: 2
+          http_health_check: { path: /healthz }
+      # Passive check on real responses. Envoy ejects only while the share out, this host
+      # included, stays within max_ejection_percent: the default 10 ejects none of 3 hosts.
+      # A passing /healthz would uneject the host at once, so that is turned off.
+      outlier_detection:
+        consecutive_5xx: 3
+        interval: 1s
+        base_ejection_time: 30s
+        max_ejection_percent: 50
+        successful_active_health_check_uneject_host: false

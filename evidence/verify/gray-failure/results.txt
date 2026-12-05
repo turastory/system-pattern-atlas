@@ -1,0 +1,250 @@
+step=validate image=envoyproxy/envoy:v1.36.4 date=2026-12-05
+configuration '/etc/envoy/envoy.yaml' OK
+step=mode mode=health-only requests=30 parallel=1
+before: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::healthy checkout::172.20.0.4:8080::health_flags::healthy 
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-c status=200
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-c status=200
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-c status=200
+mode=health-only host=checkout-c status=200
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-c status=200
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-c status=200
+mode=health-only host=checkout-a status=200
+mode=health-only host=checkout-b status=503
+mode=health-only host=checkout-c status=200
+mode=health-only summary host=checkout-a ok=11 failed=0
+mode=health-only summary host=checkout-b ok=0 failed=12
+mode=health-only summary host=checkout-c ok=7 failed=0
+after: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::healthy checkout::172.20.0.4:8080::health_flags::healthy 
+stats: cluster.checkout.health_check.failure: 0 cluster.checkout.health_check.success: 15 cluster.checkout.upstream_rq_503: 12 
+step=mode mode=least-request requests=60 parallel=6
+before: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::healthy checkout::172.20.0.4:8080::health_flags::healthy 
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-b status=503
+mode=least-request host=checkout-a status=200
+mode=least-request host=checkout-a status=200
+mode=least-request summary host=checkout-a ok=10 failed=0
+mode=least-request summary host=checkout-b ok=0 failed=50
+mode=least-request summary host=checkout-c ok=0 failed=0
+after: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::healthy checkout::172.20.0.4:8080::health_flags::healthy 
+stats: cluster.checkout.health_check.failure: 0 cluster.checkout.health_check.success: 9 cluster.checkout.upstream_rq_503: 50 
+step=mode mode=outlier-uneject requests=30 parallel=1
+before: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::healthy checkout::172.20.0.4:8080::health_flags::healthy 
+mode=outlier-uneject pause=3s flags: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::healthy checkout::172.20.0.4:8080::health_flags::healthy 
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-c status=200
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-a status=200
+mode=outlier-uneject host=checkout-b status=503
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-b status=503
+mode=outlier-uneject second host=checkout-b status=503
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-b status=503
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-b status=503
+mode=outlier-uneject second host=checkout-b status=503
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-b status=503
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-c status=200
+mode=outlier-uneject second host=checkout-a status=200
+mode=outlier-uneject second host=checkout-b status=503
+mode=outlier-uneject summary host=checkout-a ok=9 failed=0
+mode=outlier-uneject summary-second host=checkout-a ok=9 failed=0
+mode=outlier-uneject summary host=checkout-b ok=0 failed=9
+mode=outlier-uneject summary-second host=checkout-b ok=0 failed=7
+mode=outlier-uneject summary host=checkout-c ok=12 failed=0
+mode=outlier-uneject summary-second host=checkout-c ok=14 failed=0
+after: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::healthy checkout::172.20.0.4:8080::health_flags::healthy 
+stats: cluster.checkout.health_check.failure: 0 cluster.checkout.health_check.success: 39 cluster.checkout.outlier_detection.ejections_enforced_consecutive_5xx: 4 cluster.checkout.upstream_rq_503: 16 
+step=mode mode=outlier requests=30 parallel=1
+before: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::healthy checkout::172.20.0.4:8080::health_flags::healthy 
+mode=outlier pause=3s flags: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::/failed_outlier_check checkout::172.20.0.4:8080::health_flags::healthy 
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-b status=503
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-b status=503
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-b status=503
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-b status=503
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-b status=503
+mode=outlier host=checkout-b status=503
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-a status=200
+mode=outlier host=checkout-c status=200
+mode=outlier host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-c status=200
+mode=outlier second host=checkout-a status=200
+mode=outlier summary host=checkout-a ok=10 failed=0
+mode=outlier summary-second host=checkout-a ok=15 failed=0
+mode=outlier summary host=checkout-b ok=0 failed=6
+mode=outlier summary-second host=checkout-b ok=0 failed=0
+mode=outlier summary host=checkout-c ok=14 failed=0
+mode=outlier summary-second host=checkout-c ok=15 failed=0
+after: checkout::172.20.0.2:8080::health_flags::healthy checkout::172.20.0.3:8080::health_flags::/failed_outlier_check checkout::172.20.0.4:8080::health_flags::healthy 
+stats: cluster.checkout.health_check.failure: 0 cluster.checkout.health_check.success: 42 cluster.checkout.outlier_detection.ejections_enforced_consecutive_5xx: 1 cluster.checkout.upstream_rq_503: 6 
+summary health_only_b_failed=12/30 least_request_b_failed=50/60 uneject_default_second_b_failed=7/30 outlier_b_failed=6/30 outlier_second_b_failed=0/30
+result=pass
