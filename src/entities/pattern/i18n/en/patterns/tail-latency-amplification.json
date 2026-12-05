@@ -1,0 +1,13 @@
+{
+  "summary": "A request fanned out to many servers is as slow as its slowest response, so rare per-server delays become common overall.",
+  "description": "When one request fans out to many servers and waits for every response, it is as slow as the slowest server. If each server is slow with probability p, independently, a request fanned out to n servers meets a slow one with probability 1-(1-p)^n. Collecting responses from 100 servers that each take one second for 1 request in 100, 63% of user requests take more than one second. Tail latency that is rare on one server becomes common for the whole service.",
+  "aliases": [
+    "fan-out latency",
+    "tail at scale",
+    "The Tail at Scale",
+    "tail latency",
+    "p99",
+    "latency-induced probation",
+    "good enough"
+  ]
+}

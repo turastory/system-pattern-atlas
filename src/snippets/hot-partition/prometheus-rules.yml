@@ -1,0 +1,21 @@
+# Find the Redis Cluster master that takes far more commands than the others.
+# redis_commands_processed_total comes from redis_exporter (INFO total_commands_processed),
+# scraped from every master of one cluster under job="redis-cluster".
+groups:
+  - name: hot-partition
+    rules:
+      - record: instance:redis_commands_processed:rate5m
+        expr: sum by (instance) (rate(redis_commands_processed_total{job="redis-cluster"}[5m]))
+      # 1 when the load is even; 3 when one of three masters takes everything.
+      - record: cluster:redis_commands_processed:max_over_avg
+        expr: >
+          max(instance:redis_commands_processed:rate5m)
+          / avg(instance:redis_commands_processed:rate5m)
+      - alert: RedisHotMaster
+        expr: cluster:redis_commands_processed:max_over_avg > 2
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: One Redis master takes over twice the average command rate
+          description: Look for a hot key on {{ with query "topk(1, instance:redis_commands_processed:rate5m)" }}{{ . | first | label "instance" }}{{ end }}.

@@ -1,0 +1,60 @@
+{
+  "origin": "Described by Jeffrey Dean and Luiz André Barroso in the 2013 CACM article The Tail at Scale. It shows how variability in the latency of individual components is magnified at the service level, and calls systems that tolerate it tail-tolerant.",
+  "whenToUse": [
+    "When one request waits for responses from many servers. The request is as slow as the slowest server. Collecting responses from 100 servers that each take one second for 1 request in 100, 63% of user requests take more than one second.",
+    "When every server's latency looks normal but user p99 is high. In a real Google fan-out service, the 99th-percentile latency for one leaf was 10 ms and for all leaves to finish was 140 ms. For 95% of the leaves it was 70 ms, so waiting for the slowest 5% took half of the total.",
+    "When the median slows down as the fan-out grows. The Google SRE book notes that the 99th percentile of one backend can easily become the median response of the frontend. In the recorded run, fanning out to 100 leaves raised p50 from 11.4 ms to 102.6 ms.",
+    "When background tasks run at different times on each server. The Tail at Scale says that without synchronization a few machines are always doing background activity, pushing out the latency tail on all requests. For large fan-out services it can help to run background activity on many machines in the same brief window, slowing only the requests handled during it."
+  ],
+  "whenNotToUse": [
+    "When every server slows down together. The formula 1-(1-p)^n holds when servers are slow independently. When they slow down together, requests are slow whatever the fan-out, so look for a shared resource or overload. The within-request techniques in The Tail at Scale also work only when the cause does not affect several replicas at once.",
+    "When a request waits on only one or two servers. With one server, the share of slow requests is that server's share. The Tail at Scale says canary requests sent first to one or two leaves add only a little latency, because waiting for a single server has much less variability than waiting for all of them.",
+    "When the latency comes from a serial chain of calls. The total is then the sum of each call's latency, so the distribution changes shape differently from a fan-out. Marc Brooker shows that in serial chains too a rare tail greatly increases the variance of the distribution."
+  ],
+  "cases": [
+    {
+      "title": "Google: leaf finishing times in a large fan-out service",
+      "scenario": "A root distributes a request through intermediate servers to a very large number of leaf servers. Measured at the root, the 99th-percentile latency was 10 ms for one leaf and 140 ms for all leaves. Waiting for 95% of the leaves took 70 ms, so waiting for the slowest 5% accounted for half of the total 99th-percentile latency.",
+      "sourceLabel": "Dean, Barroso: The Tail at Scale (CACM, 2013), Table 1",
+      "sourceUrl": "https://www.barroso.org/publications/TheTailAtScale.pdf"
+    },
+    {
+      "title": "Amazon: over 150 services and a 99.9th-percentile SLA",
+      "scenario": "A page request typically sends requests to over 150 services to build its response. An SLA stated in terms of mean or median does not address customers at the high end of the distribution, so Amazon expresses and measures SLAs at the 99.9th percentile. A typical SLA for services that use Dynamo is that 99.9% of reads and writes execute within 300 ms.",
+      "sourceLabel": "DeCandia et al.: Dynamo, Amazon's Highly Available Key-value Store (SOSP 2007)",
+      "sourceUrl": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "title": "Google search: good-enough results and skippable subsystems",
+      "scenario": "Once a sufficient fraction of leaf servers has responded, the system answers with slightly incomplete results. The chance that a particular leaf has the best result is less than one in 1,000. Ads or spelling-correction results that do not respond in time are skipped, and the systems are tuned so that such answers remain rare.",
+      "sourceLabel": "Dean, Barroso: The Tail at Scale (CACM, 2013), Large Information Retrieval Systems",
+      "sourceUrl": "https://www.barroso.org/publications/TheTailAtScale.pdf"
+    },
+    {
+      "title": "Elasticsearch: adaptive replica selection",
+      "scenario": "A search goes to the copy chosen by response latency and queue length. It is on by default and looks at the response time of prior requests, how long the node took to run previous searches, and the queue size of its search thread pool. Setting cluster.routing.use_adaptive_replica_selection to false falls back to round-robin, which may result in slower searches.",
+      "sourceLabel": "Elastic Docs: Search shard routing",
+      "sourceUrl": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-shard-routing"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Hedged Requests",
+      "slug": "hedged-requests",
+      "reason": "Sends a late sub-request to another replica as well. It stops waiting on the single slowest one, at the cost of the copies' load, and suits only requests safe to run more than once."
+    },
+    {
+      "name": "Outlier Detection",
+      "reason": "Takes hosts with frequent errors out of load balancing for a while. Envoy outlier detection judges by consecutive 5xx, local failures such as timeouts, and success rate, not by latency. A slow host that still answers before the timeout stays in, so it differs from latency-induced probation."
+    },
+    {
+      "name": "Percentiles vs Averages",
+      "reason": "The measurement that reveals the tail. Averages obscure the tail and changes in it, so a high percentile such as p99 shows this failure early."
+    },
+    {
+      "name": "Noisy Neighbor",
+      "slug": "noisy-neighbor",
+      "reason": "A common cause. Contention for shared resources intermittently slows some servers and delays the whole fan-out request."
+    }
+  ]
+}

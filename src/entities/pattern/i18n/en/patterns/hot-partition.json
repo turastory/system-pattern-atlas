@@ -1,0 +1,5 @@
+{
+  "summary": "Traffic concentrates on a few keys or partitions, so those partitions exceed their throughput limits while others stay idle.",
+  "description": "Distributed stores split data across partitions by key and give each partition its own throughput limit. When requests concentrate on one popular key, or on a key that keeps growing such as a timestamp, that partition alone passes its limit and requests are throttled or queue up. The other partitions sit idle, so the table as a whole still has capacity. Other keys on the same node slow down with it.",
+  "aliases": ["hot key", "hot shard", "hotspot", "write sharding", "adaptive capacity"]
+}

@@ -1,0 +1,59 @@
+{
+  "whenToUse": [
+    "When some requests are refused while the table as a whole has capacity left. Each partition has its own limit. DynamoDB throttles a partition that receives more than 3,000 reads or more than 1,000 writes per second.",
+    "When one node is busy and its other keys slow down too. In Discord's Cassandra cluster, a hot partition slowed other queries to the same node. On a Redis 7.4.12 cluster, sending 70% of writes to one key delayed the other keys on that master to p50 2,628.4 ms, while keys on the other masters had p50 0.9 ms.",
+    "When keys start with a timestamp or a sequence. In stores split by key range, every new write goes to the last range. Spanner says a monotonic key directs all insert traffic to a single server, and Bigtable says row keys that start with a timestamp push sequential writes onto a single node.",
+    "When the partition key has few values, or one value is far more popular. DynamoDB lists a status code with only a few possible values, and a device ID where one device is by far more popular than all the others, as keys with bad uniformity."
+  ],
+  "whenNotToUse": [
+    "When every partition reaches its limit together. The whole table is short of capacity, so add capacity or reduce load. DynamoDB adaptive capacity also raises a hot partition only while traffic stays within the table's total capacity.",
+    "When the table fits in one partition and its throughput stays within it. DynamoDB says such an application won't encounter unexpected throttling as a result of partitioning.",
+    "When the skew is only a short spike. DynamoDB retains up to five minutes of unused capacity for bursts. Check how long the skew lasts before redesigning keys."
+  ],
+  "cases": [
+    {
+      "title": "Amazon DynamoDB: adaptive capacity and write sharding",
+      "scenario": "Each partition delivers up to 3,000 read units and 1,000 write units per second. Adaptive capacity automatically raises the throughput of partitions that receive more traffic, within the table's total capacity and the partition maximum, and isolates frequently accessed items on separate partitions. Keys beyond that limit get suffixes, such as 2014-07-09.1 through .200, to spread their writes, and reads query every suffix and merge.",
+      "sourceLabel": "Amazon DynamoDB Developer Guide: Burst and adaptive capacity, Write sharding",
+      "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/burst-adaptive-capacity.html"
+    },
+    {
+      "title": "Discord: hot partitions in Cassandra and request coalescing",
+      "scenario": "Messages were partitioned by channel and a static time bucket, and a channel and bucket pair with a large amount of traffic became a hot partition. As that node's latency rose, other queries to the same node suffered. Discord put data services in front of the database that coalesce concurrent requests for the same row, and used consistent hash-based routing by channel ID to make coalescing more effective.",
+      "sourceLabel": "Discord Blog: How Discord Stores Trillions of Messages (2023)",
+      "sourceUrl": "https://discord.com/blog/how-discord-stores-trillions-of-messages"
+    },
+    {
+      "title": "Google Cloud Spanner: monotonically increasing primary keys",
+      "scenario": "Spanner distributes data across servers by key range. With a timestamp as the first key part, all inserts go to one split at the end of the table and its server becomes a bottleneck; when a new split is created, the next inserts go to it again. Spanner recommends UUID version 4, bit-reversed sequences, or swapping the key order.",
+      "sourceLabel": "Google Cloud: Spanner schema design best practices",
+      "sourceUrl": "https://cloud.google.com/spanner/docs/schema-design"
+    },
+    {
+      "title": "Azure Cosmos DB: physical partition throughput",
+      "scenario": "Provisioned throughput divides evenly among a container's physical partitions, and each physical partition provides up to 10,000 RU/s. When requests concentrate on a few partitions they become hot, wasting provisioned throughput and possibly hitting rate limiting. Microsoft recommends a key with more distinct values, or a synthetic key, over low-cardinality fields such as status or country.",
+      "sourceLabel": "Microsoft Learn: Partitioning and horizontal scaling in Azure Cosmos DB",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Cache-Aside",
+      "reason": "Serves a popular key's reads from the cache. Reads to the partition holding it drop, but write skew is untouched."
+    },
+    {
+      "name": "Sharding",
+      "reason": "The ground hot partitions grow on. A skewed shard key distribution or a popular key concentrates load on one shard."
+    },
+    {
+      "name": "Per-Partition Ordering",
+      "slug": "partition-ordering",
+      "reason": "Keeps the same key on one partition for order. Only the popular key's partition falls behind, and adding consumers does not help."
+    },
+    {
+      "name": "Time-Ordered ID",
+      "slug": "time-ordered-id",
+      "reason": "Keys that grow with time. In range-partitioned stores such as Bigtable, Spanner and HBase, writes land on the last range."
+    }
+  ]
+}

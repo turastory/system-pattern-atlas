@@ -1,0 +1,14 @@
+date	2026-12-05
+go_image	golang:1.26
+prom_image	prom/prometheus:v3.8.0
+promtool_check	SUCCESS: 4 rules found
+promtool_test	SUCCESS
+scenario	n	requests	p50_ms	p90_ms	p99_ms	max_ms	slow_share	leaf_slow_rate	formula_share	extra_calls
+all	1	1000	11.4	12.5	30.2	104.3	0.0100	0.0100	0.0100	0
+all	5	1000	11.7	14.9	102.2	108.9	0.0440	0.0090	0.0442	0
+all	10	1000	11.7	18.6	102.6	107.9	0.0920	0.0094	0.0901	0
+all	20	1000	12.4	101.8	104.7	122.8	0.1770	0.0103	0.1870	0
+all	50	1000	15.5	103.6	109.2	127.3	0.3790	0.0093	0.3726	0
+all	100	1000	102.6	106.7	114.4	131.4	0.6440	0.0102	0.6427	0
+good-enough	100	1000	13.5	16.2	21.3	30.9	0.0000	0.0000	0.0000	0
+hedge	100	1000	42.5	46.9	77.5	106.5	0.0180	0.0001	0.0100	1252

@@ -1,0 +1,23 @@
+# Compare the latency users see with the latency of the calls behind it.
+# http_server_request_duration_seconds: one user request, which fans out to many backends.
+# http_client_request_duration_seconds: each call it makes to a backend.
+# Both are OpenTelemetry HTTP duration histograms as Prometheus stores them.
+groups:
+  - name: fanout-tail
+    rules:
+      - record: backend:http_client_request_duration_seconds:p99_5m
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_client_request_duration_seconds_bucket[5m])))
+      - record: frontend:http_server_request_duration_seconds:p50_5m
+        expr: histogram_quantile(0.50, sum by (le) (rate(http_server_request_duration_seconds_bucket[5m])))
+      - record: frontend:http_server_request_duration_seconds:p99_5m
+        expr: histogram_quantile(0.99, sum by (le) (rate(http_server_request_duration_seconds_bucket[5m])))
+      # The backends' rare slow calls have become the typical user request.
+      - alert: BackendTailIsFrontendMedian
+        expr: >
+          frontend:http_server_request_duration_seconds:p50_5m
+          > backend:http_client_request_duration_seconds:p99_5m
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: Median user request is slower than the backends' p99

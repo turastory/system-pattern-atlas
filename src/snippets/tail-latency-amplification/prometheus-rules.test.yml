@@ -1,0 +1,48 @@
+# promtool test rules prometheus-rules.test.yml
+# Backends: per minute 990 calls under 25 ms and 10 between 50 and 100 ms (1% slow).
+# Users: per minute 100 requests that each wait for 100 backends; 37 fast, 63 slow,
+# the 63% that 1 - 0.99^100 predicts.
+rule_files:
+  - prometheus-rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'http_client_request_duration_seconds_bucket{le="0.025"}'
+        values: "0+990x30"
+      - series: 'http_client_request_duration_seconds_bucket{le="0.05"}'
+        values: "0+990x30"
+      - series: 'http_client_request_duration_seconds_bucket{le="0.1"}'
+        values: "0+1000x30"
+      - series: 'http_client_request_duration_seconds_bucket{le="+Inf"}'
+        values: "0+1000x30"
+      - series: 'http_server_request_duration_seconds_bucket{le="0.025"}'
+        values: "0+37x30"
+      - series: 'http_server_request_duration_seconds_bucket{le="0.05"}'
+        values: "0+37x30"
+      - series: 'http_server_request_duration_seconds_bucket{le="0.1"}'
+        values: "0+100x30"
+      - series: 'http_server_request_duration_seconds_bucket{le="+Inf"}'
+        values: "0+100x30"
+    promql_expr_test:
+      - expr: backend:http_client_request_duration_seconds:p99_5m
+        eval_time: 10m
+        exp_samples:
+          - labels: "backend:http_client_request_duration_seconds:p99_5m"
+            value: 0.025
+      - expr: frontend:http_server_request_duration_seconds:p50_5m
+        eval_time: 10m
+        exp_samples:
+          - labels: "frontend:http_server_request_duration_seconds:p50_5m"
+            value: 0.06031746031746032
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: BackendTailIsFrontendMedian
+        exp_alerts: []
+      - eval_time: 20m
+        alertname: BackendTailIsFrontendMedian
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+            exp_annotations:
+              summary: Median user request is slower than the backends' p99
