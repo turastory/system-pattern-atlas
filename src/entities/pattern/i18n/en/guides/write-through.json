@@ -1,0 +1,53 @@
+{
+  "origin": "The AWS ElastiCache docs describe lazy loading and write-through side by side as strategies for populating a cache. The Oracle Coherence docs separate write-through and write-behind as the two ways a cache writes to its data source.",
+  "whenToUse": [
+    "When a read right after a write must see the new value in the cache. The AWS docs say the cached data is never stale because the cache is updated every time the database is written. The DAX docs also call this helpful for applications that re-read an item right after writing it. In the recorded local run, all 100 reads right after a write returned the new value.",
+    "When a little more write latency is worth less read latency. Every write goes to both the cache and the database, which adds latency. The AWS docs note that users are generally more tolerant of latency when updating data than when retrieving it. In the recorded local run the median write latency was 3.35 ms writing PostgreSQL only and 4.87 ms with write-through.",
+    "When a caching layer takes over the database write. DAX passes writes to DynamoDB synchronously and caches the item only after the write succeeds. In the Hazelcast 5.6 docs, MapStore is write-through when write-delay-seconds is 0."
+  ],
+  "whenNotToUse": [
+    "When most written data is never read again. The AWS docs list cache churn as a write-through disadvantage: data that is never read wastes cache resources. The DAX docs suggest writing bulk loads, of which only a small part is read, directly to DynamoDB.",
+    "When the same database is also changed by paths that skip the cache. The DAX docs say a change written directly to DynamoDB stays invisible through DAX until the item's TTL expires or it is evicted. In the recorded local run, after rows with a 1000 ms TTL were changed directly in PostgreSQL, reads returned old values for up to 1035 ms.",
+    "When write latency has to go down. The Coherence docs say write-through still has the latency of the write to the data source and does not improve write performance. Improving write performance is what write-behind is for."
+  ],
+  "cases": [
+    {
+      "title": "Amazon DynamoDB Accelerator (DAX)",
+      "scenario": "A write-through caching service in front of DynamoDB. A write request goes to DynamoDB; after DynamoDB confirms it, DAX writes the item to its item cache and then returns success. When the DynamoDB write fails, the item is not cached.",
+      "sourceLabel": "Amazon DynamoDB Developer Guide: DAX and DynamoDB consistency models",
+      "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html"
+    },
+    {
+      "title": "Hazelcast MapStore",
+      "scenario": "The interface that stores Hazelcast map entries in an external data store. With write-delay-seconds at 0 it is write-through, above 0 write-behind, and the default is 0.",
+      "sourceLabel": "Hazelcast 5.6: MapStore configuration guide",
+      "sourceUrl": "https://docs.hazelcast.com/hazelcast/5.6/mapstore/configuration-guide"
+    },
+    {
+      "title": "Oracle Coherence",
+      "scenario": "A Coherence cache writes to its data source through a CacheStore. With write-through, put does not return until the data source has stored the data. Coherence does not support two-phase operations across cache store instances, so the docs note that one of two database updates can succeed while the other fails.",
+      "sourceLabel": "Oracle Coherence 14.1.1: Caching Data Sources",
+      "sourceUrl": "https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.2206/develop-applications/caching-data-sources.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Write-Behind Cache",
+      "slug": "write-behind",
+      "reason": "Moves the database write out of the write request. Write latency and the number of database writes go down, and acknowledged writes can be lost if the process dies before they reach the database."
+    },
+    {
+      "name": "Cache-Aside",
+      "reason": "Writes go to the database only, and reads fill the cache. The AWS docs recommend lazy loading together with write-through to fill the empty cache of a new node."
+    },
+    {
+      "name": "Read-Through Cache",
+      "reason": "Pairs with a setup where the caching layer fills reads. Sending writes through the cache too keeps the cache and the database in step on one path."
+    },
+    {
+      "name": "Dual Write",
+      "slug": "dual-write",
+      "reason": "Write-through done by the app, writing the database and the cache separately, is a dual write to two stores. The general case of one side succeeding alone is in that entry."
+    }
+  ]
+}

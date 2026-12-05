@@ -1,0 +1,60 @@
+{
+  "origin": "The Oracle Coherence docs divide the ways a cache writes to its data source into write-through and write-behind, and present write-behind as the feature for write performance. Operating systems have the same idea: the Linux kernel keeps modified pages in memory and its flusher threads write them to disk later.",
+  "whenToUse": [
+    "When write latency must be decoupled from database write latency. The Coherence docs say performance improves because the user does not wait for data to be written to the data source. In the recorded local run the median write latency was 5.10 ms waiting for PostgreSQL on every write and 1.86 ms replying after an in-memory queue.",
+    "When the same keys change often within short intervals. When a key changes several times between flushes, only its last value is written, once. In the Hazelcast 5.6 docs, this write coalescing is the default. In the recorded local run 200 writes over 10 keys became 7 statements writing 66 rows.",
+    "When writes must be accepted while the database is briefly down. The Coherence docs say write-behind can be configured to requeue a failed write, so the application can keep working without the database as long as its data is in the cache."
+  ],
+  "whenNotToUse": [
+    "When no acknowledged write may ever be lost. The Coherence docs say write-behind makes the cache the system of record until the queue has been written to disk, so business rules must allow cluster-durable rather than disk-durable storage. In the recorded local run, killing the app between flushes left 14 acknowledged writes out of PostgreSQL.",
+    "When other systems read or write the same database directly. In the recorded local run, reading PostgreSQL right after each reply returned the previous value all 200 times, and a write took up to 507 ms to land. The Coherence docs say that when other applications share the database there is no way to guarantee a write-behind transaction does not conflict with an external update.",
+    "When database writes can fail or their order matters. The Coherence docs say database updates happen after the cache transaction completes, so the database transactions must never fail, or rollbacks must be accommodated. The same docs note that write-behind may reorder database updates, so referential integrity constraints must allow out-of-order updates."
+  ],
+  "cases": [
+    {
+      "title": "Oracle Coherence",
+      "scenario": "A modified cache entry goes on the write-behind queue, and after the configured delay the CacheStore stores the latest state of the entry. An entry already on the queue is replaced rather than added. Several entries can be combined into one database transaction with storeAll.",
+      "sourceLabel": "Oracle Coherence 14.1.1: Caching Data Sources",
+      "sourceUrl": "https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.2206/develop-applications/caching-data-sources.html"
+    },
+    {
+      "title": "Hazelcast MapStore",
+      "scenario": "Write-behind when write-delay-seconds is above 0. For fault tolerance, dirty entries are kept in a queue on the primary member and on a backup member. With write coalescing off, once the per-member write-behind queue capacity is reached, further put operations fail with ReachedMaxSizeException.",
+      "sourceLabel": "Hazelcast 5.0: Working with External Data",
+      "sourceUrl": "https://docs.hazelcast.com/hazelcast/5.0/data-structures/working-with-external-data"
+    },
+    {
+      "title": "Linux page cache",
+      "scenario": "A write modifies pages in memory. Kernel flusher threads wake every dirty_writeback_centisecs and write out pages dirty for longer than dirty_expire_centisecs. When dirty pages reach dirty_ratio, a process generating writes starts writing them out itself.",
+      "sourceLabel": "Linux kernel documentation: /proc/sys/vm",
+      "sourceUrl": "https://docs.kernel.org/admin-guide/sysctl/vm.html"
+    },
+    {
+      "title": "PostgreSQL asynchronous commit",
+      "scenario": "With synchronous_commit off, the server reports success before the WAL reaches disk. A crash in between loses the most recent transactions, and the risk window is at most three times wal_writer_delay. The docs call this a risk of data loss, not data corruption.",
+      "sourceLabel": "PostgreSQL 17: Asynchronous Commit",
+      "sourceUrl": "https://www.postgresql.org/docs/17/wal-async-commit.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Write-Through Cache",
+      "slug": "write-through",
+      "reason": "Finishes the database write inside the write request. Every write waits for the database, and every acknowledged write is in it."
+    },
+    {
+      "name": "Batching",
+      "reason": "Groups several writes into one statement or transaction. The write-behind flush uses it."
+    },
+    {
+      "name": "Transactional Outbox",
+      "slug": "transactional-outbox",
+      "reason": "Records the state and what to send in one store and delivers later. Writing the write-behind queue in the same transaction as the cache is the same idea."
+    },
+    {
+      "name": "RTO and RPO",
+      "slug": "rto-rpo",
+      "reason": "Writes that were acknowledged but are not in the database are what a failure loses. How much of that to allow is decided in that entry."
+    }
+  ]
+}

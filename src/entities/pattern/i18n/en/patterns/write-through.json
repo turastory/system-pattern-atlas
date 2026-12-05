@@ -1,0 +1,5 @@
+{
+  "summary": "Write every change to the cache and the database together.",
+  "description": "A pattern that updates the cache in the same request as every database write. The database is written first and the cache second, so the cache never holds a value the database lacks. Reads right after a write see the new value in the cache, and every write pays for two trips. When the cache write fails after the commit, or another path changes the database, the cache keeps an old value, so the app deletes keys whose cache write failed and bounds stale values with a TTL.",
+  "aliases": ["write through", "write-through caching", "DAX", "MapStore"]
+}

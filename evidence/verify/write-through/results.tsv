@@ -1,0 +1,705 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	all	config	db-only	N=100 keys=10 gap=10ms
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	INSERT INTO items (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value	writeThrough.ts UPSERT_SQL
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	SELECT value FROM items WHERE id = $1	writeThrough.ts SELECT_SQL
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1247.3	app	write	4.05	k1=v1 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1248.7	app	read	stale	k1 got v0, wrote v1
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1261.3	app	write	2.44	k2=v2 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1262.7	app	read	stale	k2 got v0, wrote v2
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1276.5	app	write	2.76	k3=v3 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1277.5	app	read	stale	k3 got v0, wrote v3
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1293.4	app	write	4.78	k4=v4 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1294.6	app	read	stale	k4 got v0, wrote v4
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1307.5	app	write	1.77	k5=v5 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1309.4	app	read	stale	k5 got v0, wrote v5
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1324.0	app	write	3.52	k6=v6 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1328.0	app	read	stale	k6 got v0, wrote v6
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1341.5	app	write	2.43	k7=v7 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1345.0	app	read	stale	k7 got v0, wrote v7
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1361.5	app	write	5.32	k8=v8 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1362.5	app	read	stale	k8 got v0, wrote v8
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1375.8	app	write	2.13	k9=v9 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1381.1	app	read	stale	k9 got v0, wrote v9
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1394.2	app	write	1.97	k0=v10 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1395.1	app	read	stale	k0 got v0, wrote v10
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1409.3	app	write	3.11	k1=v11 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1410.3	app	read	stale	k1 got v0, wrote v11
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1424.1	app	write	2.75	k2=v12 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1425.8	app	read	stale	k2 got v0, wrote v12
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1439.7	app	write	2.76	k3=v13 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1441.0	app	read	stale	k3 got v0, wrote v13
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1455.4	app	write	3.35	k4=v14 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1456.7	app	read	stale	k4 got v0, wrote v14
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1470.3	app	write	2.57	k5=v15 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1471.7	app	read	stale	k5 got v0, wrote v15
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1487.6	app	write	4.83	k6=v16 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1488.6	app	read	stale	k6 got v0, wrote v16
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1503.6	app	write	3.85	k7=v17 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1505.5	app	read	stale	k7 got v0, wrote v17
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1519.8	app	write	3.28	k8=v18 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1520.9	app	read	stale	k8 got v0, wrote v18
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1534.3	app	write	2.32	k9=v19 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1535.1	app	read	stale	k9 got v0, wrote v19
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1547.9	app	write	1.76	k0=v20 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1548.7	app	read	stale	k0 got v0, wrote v20
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1561.6	app	write	1.78	k1=v21 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1562.4	app	read	stale	k1 got v0, wrote v21
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1575.3	app	write	1.85	k2=v22 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1575.9	app	read	stale	k2 got v0, wrote v22
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1589.8	app	write	2.81	k3=v23 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1591.1	app	read	stale	k3 got v0, wrote v23
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1607.0	app	write	4.79	k4=v24 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1608.3	app	read	stale	k4 got v0, wrote v24
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1622.4	app	write	2.99	k5=v25 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1623.6	app	read	stale	k5 got v0, wrote v25
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1637.5	app	write	2.87	k6=v26 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1638.9	app	read	stale	k6 got v0, wrote v26
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1652.8	app	write	2.94	k7=v27 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1655.2	app	read	stale	k7 got v0, wrote v27
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1670.5	app	write	4.16	k8=v28 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1672.2	app	read	stale	k8 got v0, wrote v28
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1685.6	app	write	2.33	k9=v29 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1686.8	app	read	stale	k9 got v0, wrote v29
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1700.2	app	write	2.38	k0=v30 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1701.4	app	read	stale	k0 got v0, wrote v30
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1714.4	app	write	1.94	k1=v31 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1715.2	app	read	stale	k1 got v0, wrote v31
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1729.3	app	write	2.99	k2=v32 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1730.7	app	read	stale	k2 got v0, wrote v32
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1744.4	app	write	2.61	k3=v33 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1745.1	app	read	stale	k3 got v0, wrote v33
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1759.0	app	write	2.80	k4=v34 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1760.2	app	read	stale	k4 got v0, wrote v34
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1774.2	app	write	2.95	k5=v35 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1775.9	app	read	stale	k5 got v0, wrote v35
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1789.6	app	write	2.69	k6=v36 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1791.1	app	read	stale	k6 got v0, wrote v36
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1805.4	app	write	3.18	k7=v37 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1806.7	app	read	stale	k7 got v0, wrote v37
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1820.2	app	write	2.46	k8=v38 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1821.4	app	read	stale	k8 got v0, wrote v38
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1838.2	app	write	5.81	k9=v39 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1839.8	app	read	stale	k9 got v0, wrote v39
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1854.0	app	write	3.20	k0=v40 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1855.4	app	read	stale	k0 got v0, wrote v40
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1869.5	app	write	3.73	k1=v41 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1870.8	app	read	stale	k1 got v0, wrote v41
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1885.9	app	write	4.16	k2=v42 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1887.1	app	read	stale	k2 got v0, wrote v42
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1901.5	app	write	3.26	k3=v43 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1902.7	app	read	stale	k3 got v0, wrote v43
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1915.9	app	write	2.06	k4=v44 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1916.8	app	read	stale	k4 got v0, wrote v44
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1930.1	app	write	2.22	k5=v45 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1931.2	app	read	stale	k5 got v0, wrote v45
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1944.9	app	write	2.60	k6=v46 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1945.8	app	read	stale	k6 got v0, wrote v46
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1960.8	app	write	3.91	k7=v47 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1962.2	app	read	stale	k7 got v0, wrote v47
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1979.7	app	write	6.45	k8=v48 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1980.7	app	read	stale	k8 got v0, wrote v48
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1997.3	app	write	5.53	k9=v49 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1998.1	app	read	stale	k9 got v0, wrote v49
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2014.7	app	write	5.47	k0=v50 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2015.9	app	read	stale	k0 got v0, wrote v50
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2030.9	app	write	3.94	k1=v51 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2031.9	app	read	stale	k1 got v0, wrote v51
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2046.8	app	write	3.82	k2=v52 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2047.8	app	read	stale	k2 got v0, wrote v52
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2065.7	app	write	4.64	k3=v53 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2068.0	app	read	stale	k3 got v0, wrote v53
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2082.0	app	write	2.92	k4=v54 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2083.7	app	read	stale	k4 got v0, wrote v54
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2097.4	app	write	2.95	k5=v55 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2098.8	app	read	stale	k5 got v0, wrote v55
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2113.6	app	write	3.51	k6=v56 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2115.3	app	read	stale	k6 got v0, wrote v56
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2128.5	app	write	2.69	k7=v57 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2130.1	app	read	stale	k7 got v0, wrote v57
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2145.4	app	write	4.08	k8=v58 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2147.7	app	read	stale	k8 got v0, wrote v58
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2168.1	app	write	9.05	k9=v59 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2171.6	app	read	stale	k9 got v0, wrote v59
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2211.1	app	write	28.03	k0=v60 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2213.0	app	read	stale	k0 got v0, wrote v60
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2230.3	app	write	6.02	k1=v61 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2231.9	app	read	stale	k1 got v0, wrote v61
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2255.6	app	write	10.07	k2=v62 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2257.0	app	read	stale	k2 got v0, wrote v62
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2271.8	app	write	3.23	k3=v63 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2273.7	app	read	stale	k3 got v0, wrote v63
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2288.9	app	write	3.98	k4=v64 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2291.5	app	read	stale	k4 got v0, wrote v64
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2306.4	app	write	3.94	k5=v65 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2308.3	app	read	stale	k5 got v0, wrote v65
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2323.2	app	write	3.63	k6=v66 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2324.8	app	read	stale	k6 got v0, wrote v66
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2339.7	app	write	3.70	k7=v67 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2340.9	app	read	stale	k7 got v0, wrote v67
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2355.7	app	write	3.55	k8=v68 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2357.3	app	read	stale	k8 got v0, wrote v68
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2372.5	app	write	4.01	k9=v69 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2374.2	app	read	stale	k9 got v0, wrote v69
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2388.6	app	write	3.87	k0=v70 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2389.9	app	read	stale	k0 got v0, wrote v70
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2404.6	app	write	3.72	k1=v71 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2406.1	app	read	stale	k1 got v0, wrote v71
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2420.0	app	write	3.03	k2=v72 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2421.2	app	read	stale	k2 got v0, wrote v72
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2438.1	app	write	5.70	k3=v73 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2441.3	app	read	stale	k3 got v0, wrote v73
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2457.0	app	write	4.44	k4=v74 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2458.7	app	read	stale	k4 got v0, wrote v74
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2473.8	app	write	3.68	k5=v75 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2475.9	app	read	stale	k5 got v0, wrote v75
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2490.5	app	write	3.30	k6=v76 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2493.3	app	read	stale	k6 got v0, wrote v76
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2507.3	app	write	4.19	k7=v77 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2509.7	app	read	stale	k7 got v0, wrote v77
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2524.2	app	write	3.35	k8=v78 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2528.7	app	read	stale	k8 got v0, wrote v78
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2546.0	app	write	5.92	k9=v79 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2547.0	app	read	stale	k9 got v0, wrote v79
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2564.0	app	write	6.06	k0=v80 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2565.7	app	read	stale	k0 got v0, wrote v80
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2580.6	app	write	3.93	k1=v81 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2582.4	app	read	stale	k1 got v0, wrote v81
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2607.8	app	write	10.90	k2=v82 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2620.2	app	read	stale	k2 got v0, wrote v82
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2633.2	app	write	2.00	k3=v83 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2634.0	app	read	stale	k3 got v0, wrote v83
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2647.5	app	write	2.40	k4=v84 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2649.0	app	read	stale	k4 got v0, wrote v84
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2662.0	app	write	1.95	k5=v85 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2663.2	app	read	stale	k5 got v0, wrote v85
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2677.2	app	write	2.88	k6=v86 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2678.2	app	read	stale	k6 got v0, wrote v86
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2691.9	app	write	2.71	k7=v87 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2693.1	app	read	stale	k7 got v0, wrote v87
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2706.8	app	write	2.66	k8=v88 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2708.3	app	read	stale	k8 got v0, wrote v88
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2722.6	app	write	3.22	k9=v89 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2723.6	app	read	stale	k9 got v0, wrote v89
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2738.3	app	write	3.68	k0=v90 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2739.4	app	read	stale	k0 got v0, wrote v90
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2753.8	app	write	4.05	k1=v91 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2755.1	app	read	stale	k1 got v0, wrote v91
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2770.7	app	write	4.52	k2=v92 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2772.1	app	read	stale	k2 got v0, wrote v92
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2786.4	app	write	3.92	k3=v93 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2787.7	app	read	stale	k3 got v0, wrote v93
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2803.2	app	write	4.24	k4=v94 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2805.6	app	read	stale	k4 got v0, wrote v94
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2821.5	app	write	4.83	k5=v95 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2822.9	app	read	stale	k5 got v0, wrote v95
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2838.5	app	write	3.89	k6=v96 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2840.0	app	read	stale	k6 got v0, wrote v96
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2854.8	app	write	3.41	k7=v97 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2856.0	app	read	stale	k7 got v0, wrote v97
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2870.0	app	write	3.34	k8=v98 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2871.0	app	read	stale	k8 got v0, wrote v98
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2885.8	app	write	3.61	k9=v99 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2886.8	app	read	stale	k9 got v0, wrote v99
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2901.9	app	write	3.88	k0=v100 cache=untouched
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2903.0	app	read	stale	k0 got v0, wrote v100
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2914.3	app	summary	p50 3.35 ms	write latency p50
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2914.3	app	summary	p99 10.90 ms	write latency p99
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2914.3	app	reads	fresh 0, stale 100	read after each write through readCached
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2948.2	redis	stale_keys	10	keys whose cached value differs from PostgreSQL, right after the writes
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4159.9	pg	rows_written	100	pg_stat_user_tables n_tup_ins + n_tup_upd; 100 statements from the app
+wt/db-only	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4159.9	all	end		
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	all	config	sync	N=100 keys=10 gap=10ms
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	INSERT INTO items (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value	writeThrough.ts UPSERT_SQL
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	SELECT value FROM items WHERE id = $1	writeThrough.ts SELECT_SQL
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1280.8	app	write	6.72	k1=v1 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1304.2	app	write	7.00	k2=v2 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1335.2	app	write	18.03	k3=v3 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1358.5	app	write	10.67	k4=v4 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1374.1	app	write	3.47	k5=v5 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1390.7	app	write	4.65	k6=v6 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1405.6	app	write	2.96	k7=v7 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1420.1	app	write	3.60	k8=v8 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1436.0	app	write	3.74	k9=v9 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1451.2	app	write	3.00	k0=v10 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1466.4	app	write	3.18	k1=v11 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1481.8	app	write	3.70	k2=v12 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1501.1	app	write	6.53	k3=v13 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1518.1	app	write	5.05	k4=v14 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1533.7	app	write	2.81	k5=v15 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1549.9	app	write	4.02	k6=v16 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1567.2	app	write	6.32	k7=v17 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1584.9	app	write	4.28	k8=v18 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1601.2	app	write	3.61	k9=v19 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1616.2	app	write	3.58	k0=v20 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1640.0	app	write	4.42	k1=v21 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1654.6	app	write	2.86	k2=v22 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1670.2	app	write	3.74	k3=v23 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1696.0	app	write	4.04	k4=v24 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1711.2	app	write	4.05	k5=v25 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1726.2	app	write	2.81	k6=v26 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1743.1	app	write	5.53	k7=v27 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1761.2	app	write	6.10	k8=v28 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1780.1	app	write	6.50	k9=v29 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1800.2	app	write	5.50	k0=v30 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1816.8	app	write	3.71	k1=v31 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1833.6	app	write	4.59	k2=v32 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1856.5	app	write	10.42	k3=v33 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1878.8	app	write	9.09	k4=v34 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1896.7	app	write	5.39	k5=v35 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1912.3	app	write	3.26	k6=v36 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1930.3	app	write	5.53	k7=v37 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1951.8	app	write	8.48	k8=v38 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1967.3	app	write	3.35	k9=v39 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1987.8	app	write	4.93	k0=v40 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2004.7	app	write	4.15	k1=v41 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2022.4	app	write	5.34	k2=v42 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2041.4	app	write	5.98	k3=v43 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2059.6	app	write	5.72	k4=v44 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2077.9	app	write	5.89	k5=v45 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2094.5	app	write	4.87	k6=v46 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2110.3	app	write	4.59	k7=v47 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2126.2	app	write	5.00	k8=v48 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2143.2	app	write	5.15	k9=v49 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2167.8	app	write	12.57	k0=v50 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2186.8	app	write	6.91	k1=v51 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2207.2	app	write	8.41	k2=v52 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2224.1	app	write	4.61	k3=v53 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2240.9	app	write	4.57	k4=v54 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2258.0	app	write	5.55	k5=v55 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2276.1	app	write	5.77	k6=v56 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2297.2	app	write	8.87	k7=v57 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2316.1	app	write	4.18	k8=v58 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2333.3	app	write	6.05	k9=v59 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2354.9	app	write	9.51	k0=v60 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2370.9	app	write	3.43	k1=v61 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2387.7	app	write	4.72	k2=v62 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2404.8	app	write	5.44	k3=v63 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2418.6	app	write	2.18	k4=v64 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2431.6	app	write	1.78	k5=v65 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2444.9	app	write	1.55	k6=v66 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2458.2	app	write	1.79	k7=v67 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2474.8	app	write	5.00	k8=v68 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2491.1	app	write	4.42	k9=v69 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2507.6	app	write	4.57	k0=v70 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2524.2	app	write	4.88	k1=v71 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2542.0	app	write	5.41	k2=v72 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2559.1	app	write	5.22	k3=v73 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2578.0	app	write	6.08	k4=v74 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2596.4	app	write	6.07	k5=v75 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2612.1	app	write	4.55	k6=v76 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2630.3	app	write	5.43	k7=v77 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2646.2	app	write	4.77	k8=v78 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2665.5	app	write	7.48	k9=v79 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2682.1	app	write	4.29	k0=v80 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2698.2	app	write	4.35	k1=v81 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2714.4	app	write	4.09	k2=v82 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2736.6	app	write	8.69	k3=v83 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2756.1	app	write	5.87	k4=v84 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2772.5	app	write	4.23	k5=v85 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2790.8	app	write	5.54	k6=v86 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2807.0	app	write	4.58	k7=v87 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2824.9	app	write	5.50	k8=v88 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2841.7	app	write	4.74	k9=v89 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2859.8	app	write	6.32	k0=v90 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2877.6	app	write	5.60	k1=v91 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2893.4	app	write	4.70	k2=v92 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2910.5	app	write	5.22	k3=v93 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2927.4	app	write	5.04	k4=v94 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2945.3	app	write	5.76	k5=v95 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2967.8	app	write	10.33	k6=v96 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3006.9	app	write	3.20	k7=v97 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3021.2	app	write	3.61	k8=v98 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3037.3	app	write	4.06	k9=v99 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3052.7	app	write	3.91	k0=v100 cache=set
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3065.5	app	summary	p50 4.87 ms	write latency p50
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3065.5	app	summary	p99 12.57 ms	write latency p99
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3065.6	app	reads	fresh 100, stale 0	read after each write through readCached
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3065.6	app	cache	set 100, deleted 0, stale 0	writeThrough outcomes
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3096.2	redis	stale_keys	0	keys whose cached value differs from PostgreSQL, right after the writes
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4301.6	pg	rows_written	100	pg_stat_user_tables n_tup_ins + n_tup_upd; 100 statements from the app
+wt/sync	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4301.6	all	end		
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	all	config	oom-keep	N=100 keys=10 gap=10ms
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	INSERT INTO items (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value	writeThrough.ts UPSERT_SQL
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	SELECT value FROM items WHERE id = $1	writeThrough.ts SELECT_SQL
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1230.6	app	write	2.22	k1=v1 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1244.6	app	write	2.34	k2=v2 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1271.8	app	write	13.84	k3=v3 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1287.3	app	write	3.12	k4=v4 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1304.5	app	write	4.15	k5=v5 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1319.3	app	write	2.64	k6=v6 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1333.1	app	write	2.07	k7=v7 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1347.1	app	write	2.11	k8=v8 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1361.0	app	write	2.25	k9=v9 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1375.1	app	write	2.18	k0=v10 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1388.9	app	write	2.67	k1=v11 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1405.2	app	write	4.67	k2=v12 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1420.0	app	write	2.56	k3=v13 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1434.9	app	write	2.93	k4=v14 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1449.3	app	write	2.33	k5=v15 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1463.5	app	write	2.16	k6=v16 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1477.6	app	write	2.49	k7=v17 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1492.2	app	write	3.13	k8=v18 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1506.7	app	write	2.57	k9=v19 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1521.0	app	write	2.66	k0=v20 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1536.5	app	write	3.34	k1=v21 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1557.5	app	write	9.92	k2=v22 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1576.3	app	write	6.19	k3=v23 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1592.9	app	write	3.81	k4=v24 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1610.8	app	write	6.79	k5=v25 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1632.2	app	write	8.45	k6=v26 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1649.3	app	write	3.67	k7=v27 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1669.3	app	write	7.25	k8=v28 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1688.2	app	write	5.55	k9=v29 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1742.7	app	write	41.52	k0=v30 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1779.0	app	write	9.15	k1=v31 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1811.7	app	write	15.57	k2=v32 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1833.0	app	write	7.01	k3=v33 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1859.1	app	write	12.17	k4=v34 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1883.0	app	write	10.13	k5=v35 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1915.6	app	write	13.92	k6=v36 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1942.8	app	write	12.75	k7=v37 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1971.1	app	write	12.04	k8=v38 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2019.0	app	write	31.37	k9=v39 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2089.8	app	write	48.18	k0=v40 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2164.4	app	write	27.03	k1=v41 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2190.1	app	write	13.02	k2=v42 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2212.3	app	write	8.21	k3=v43 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2242.7	app	write	12.42	k4=v44 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2276.5	app	write	14.60	k5=v45 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2302.4	app	write	9.78	k6=v46 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2326.0	app	write	10.26	k7=v47 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2344.3	app	write	4.88	k8=v48 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2374.8	app	write	16.17	k9=v49 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2395.8	app	write	6.26	k0=v50 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2415.2	app	write	6.07	k1=v51 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2446.2	app	write	15.72	k2=v52 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2474.1	app	write	9.37	k3=v53 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2492.6	app	write	4.22	k4=v54 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2511.8	app	write	5.90	k5=v55 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2536.7	app	write	11.31	k6=v56 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2557.0	app	write	6.79	k7=v57 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2574.8	app	write	4.67	k8=v58 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2598.1	app	write	10.83	k9=v59 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2617.7	app	write	5.16	k0=v60 cache=set
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2632.5	redis	event	maxmemory 1	CONFIG SET maxmemory 1, noeviction: SET fails with OOM
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2638.3	app	write	5.83	k1=v61 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2639.9	app	read	stale	k1 got v51, wrote v61
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2659.0	app	write	7.58	k2=v62 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2661.4	app	read	stale	k2 got v52, wrote v62
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2679.7	app	write	8.22	k3=v63 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2681.6	app	read	stale	k3 got v53, wrote v63
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2698.9	app	write	6.09	k4=v64 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2701.7	app	read	stale	k4 got v54, wrote v64
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2716.6	app	write	4.65	k5=v65 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2718.9	app	read	stale	k5 got v55, wrote v65
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2736.6	app	write	6.07	k6=v66 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2738.5	app	read	stale	k6 got v56, wrote v66
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2754.0	app	write	4.33	k7=v67 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2755.2	app	read	stale	k7 got v57, wrote v67
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2771.0	app	write	5.23	k8=v68 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2772.0	app	read	stale	k8 got v58, wrote v68
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2788.2	app	write	4.89	k9=v69 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2789.4	app	read	stale	k9 got v59, wrote v69
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2806.8	app	write	6.17	k0=v70 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2809.4	app	read	stale	k0 got v60, wrote v70
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2826.7	app	write	5.84	k1=v71 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2831.1	app	read	stale	k1 got v51, wrote v71
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2846.6	app	write	4.98	k2=v72 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2848.0	app	read	stale	k2 got v52, wrote v72
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2864.0	app	write	4.77	k3=v73 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2866.4	app	read	stale	k3 got v53, wrote v73
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2881.5	app	write	3.88	k4=v74 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2882.9	app	read	stale	k4 got v54, wrote v74
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2898.1	app	write	4.34	k5=v75 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2899.2	app	read	stale	k5 got v55, wrote v75
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2920.2	app	write	9.78	k6=v76 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2921.7	app	read	stale	k6 got v56, wrote v76
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2937.1	app	write	5.21	k7=v77 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2938.3	app	read	stale	k7 got v57, wrote v77
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2956.3	app	write	7.72	k8=v78 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2957.3	app	read	stale	k8 got v58, wrote v78
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2971.8	app	write	3.18	k9=v79 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2972.8	app	read	stale	k9 got v59, wrote v79
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2986.4	app	write	2.66	k0=v80 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2987.3	app	read	stale	k0 got v60, wrote v80
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3000.5	app	write	2.15	k1=v81 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3001.1	app	read	stale	k1 got v51, wrote v81
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3014.0	app	write	1.83	k2=v82 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3014.5	app	read	stale	k2 got v52, wrote v82
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3027.3	app	write	1.76	k3=v83 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3027.8	app	read	stale	k3 got v53, wrote v83
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3040.7	app	write	1.80	k4=v84 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3041.1	app	read	stale	k4 got v54, wrote v84
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3054.3	app	write	2.05	k5=v85 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3054.7	app	read	stale	k5 got v55, wrote v85
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3066.6	app	write	1.80	k6=v86 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3067.2	app	read	stale	k6 got v56, wrote v86
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3079.9	app	write	1.64	k7=v87 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3080.3	app	read	stale	k7 got v57, wrote v87
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3093.1	app	write	1.69	k8=v88 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3093.5	app	read	stale	k8 got v58, wrote v88
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3106.3	app	write	1.69	k9=v89 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3106.7	app	read	stale	k9 got v59, wrote v89
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3119.5	app	write	1.68	k0=v90 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3119.9	app	read	stale	k0 got v60, wrote v90
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3132.6	app	write	1.62	k1=v91 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3133.0	app	read	stale	k1 got v51, wrote v91
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3145.5	app	write	1.57	k2=v92 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3145.8	app	read	stale	k2 got v52, wrote v92
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3158.5	app	write	1.59	k3=v93 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3158.9	app	read	stale	k3 got v53, wrote v93
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3171.6	app	write	1.74	k4=v94 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3172.0	app	read	stale	k4 got v54, wrote v94
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3184.4	app	write	1.74	k5=v95 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3185.0	app	read	stale	k5 got v55, wrote v95
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3202.4	app	write	6.36	k6=v96 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3202.8	app	read	stale	k6 got v56, wrote v96
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3219.2	app	write	5.28	k7=v97 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3219.6	app	read	stale	k7 got v57, wrote v97
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3232.4	app	write	1.69	k8=v98 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3232.9	app	read	stale	k8 got v58, wrote v98
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3245.5	app	write	1.56	k9=v99 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3245.9	app	read	stale	k9 got v59, wrote v99
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3258.8	app	write	1.68	k0=v100 cache=stale
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3259.2	app	read	stale	k0 got v60, wrote v100
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3270.6	app	summary	p50 4.88 ms	write latency p50
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3270.6	app	summary	p99 41.52 ms	write latency p99
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3270.6	app	reads	fresh 60, stale 40	read after each write through readCached
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3270.6	app	cache	set 60, deleted 0, stale 40	writeThrough outcomes
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3280.5	redis	stale_keys	10	keys whose cached value differs from PostgreSQL, right after the writes
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4789.6	redis	stale_keys	10	the same, 1500 ms later
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	6004.4	pg	rows_written	100	pg_stat_user_tables n_tup_ins + n_tup_upd; 100 statements from the app
+wt/oom-keep	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	6004.4	all	end		
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	all	config	oom-delete	N=100 keys=10 gap=10ms
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	INSERT INTO items (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value	writeThrough.ts UPSERT_SQL
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	SELECT value FROM items WHERE id = $1	writeThrough.ts SELECT_SQL
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1274.4	app	write	1.58	k1=v1 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1287.6	app	write	2.60	k2=v2 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1302.8	app	write	3.34	k3=v3 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1319.1	app	write	4.26	k4=v4 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1336.3	app	write	4.95	k5=v5 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1353.5	app	write	4.95	k6=v6 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1372.1	app	write	6.19	k7=v7 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1391.1	app	write	6.57	k8=v8 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1410.1	app	write	6.02	k9=v9 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1436.2	app	write	7.15	k0=v10 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1453.1	app	write	4.74	k1=v11 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1470.1	app	write	4.63	k2=v12 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1487.9	app	write	5.13	k3=v13 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1504.0	app	write	4.75	k4=v14 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1522.1	app	write	5.79	k5=v15 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1574.1	app	write	4.19	k6=v16 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1588.3	app	write	2.77	k7=v17 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1603.9	app	write	3.69	k8=v18 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1620.4	app	write	4.66	k9=v19 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1636.3	app	write	3.98	k0=v20 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1651.6	app	write	4.24	k1=v21 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1668.9	app	write	5.47	k2=v22 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1688.8	app	write	7.45	k3=v23 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1705.3	app	write	4.11	k4=v24 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1721.7	app	write	4.12	k5=v25 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1736.4	app	write	2.86	k6=v26 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1751.2	app	write	3.97	k7=v27 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1765.7	app	write	3.55	k8=v28 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1783.0	app	write	4.78	k9=v29 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1805.2	app	write	10.05	k0=v30 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1819.2	app	write	2.94	k1=v31 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1835.5	app	write	4.35	k2=v32 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1851.3	app	write	4.43	k3=v33 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1866.9	app	write	4.25	k4=v34 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1882.1	app	write	3.17	k5=v35 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1897.1	app	write	3.31	k6=v36 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1910.8	app	write	2.84	k7=v37 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1924.8	app	write	2.38	k8=v38 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1938.7	app	write	3.98	k9=v39 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1953.6	app	write	3.49	k0=v40 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1968.0	app	write	2.52	k1=v41 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1982.7	app	write	2.87	k2=v42 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1997.2	app	write	3.64	k3=v43 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2015.2	app	write	5.48	k4=v44 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2031.9	app	write	4.05	k5=v45 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2048.2	app	write	4.05	k6=v46 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2066.6	app	write	5.23	k7=v47 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2083.9	app	write	4.43	k8=v48 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2100.9	app	write	4.03	k9=v49 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2117.4	app	write	4.17	k0=v50 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2134.3	app	write	4.39	k1=v51 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2150.9	app	write	4.32	k2=v52 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2166.5	app	write	3.74	k3=v53 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2183.1	app	write	4.90	k4=v54 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2202.4	app	write	6.86	k5=v55 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2220.9	app	write	5.41	k6=v56 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2243.0	app	write	10.00	k7=v57 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2266.4	app	write	10.33	k8=v58 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2283.7	app	write	4.26	k9=v59 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2316.2	app	write	19.89	k0=v60 cache=set
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2330.6	redis	event	maxmemory 1	CONFIG SET maxmemory 1, noeviction: SET fails with OOM
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2333.6	app	write	2.93	k1=v61 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2352.8	app	write	5.71	k2=v62 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2373.1	app	write	6.29	k3=v63 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2393.7	app	write	5.77	k4=v64 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2415.0	app	write	6.62	k5=v65 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2440.0	app	write	7.99	k6=v66 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2472.1	app	write	9.09	k7=v67 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2513.3	app	write	20.91	k8=v68 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2530.4	app	write	3.11	k9=v69 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2547.1	app	write	3.57	k0=v70 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2563.8	app	write	3.28	k1=v71 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2583.4	app	write	6.40	k2=v72 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2606.6	app	write	3.76	k3=v73 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2620.3	app	write	1.35	k4=v74 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2635.7	app	write	3.38	k5=v75 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2654.4	app	write	4.66	k6=v76 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2673.0	app	write	4.48	k7=v77 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2689.1	app	write	3.66	k8=v78 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2706.1	app	write	3.94	k9=v79 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2725.1	app	write	5.32	k0=v80 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2744.2	app	write	5.20	k1=v81 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2764.8	app	write	7.02	k2=v82 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2782.9	app	write	4.93	k3=v83 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2802.5	app	write	5.63	k4=v84 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2826.3	app	write	9.48	k5=v85 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2850.3	app	write	3.92	k6=v86 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2866.1	app	write	3.40	k7=v87 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2882.3	app	write	2.91	k8=v88 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2896.9	app	write	2.18	k9=v89 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2911.8	app	write	2.86	k0=v90 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2926.3	app	write	2.10	k1=v91 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2940.6	app	write	1.85	k2=v92 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2954.4	app	write	1.97	k3=v93 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2967.5	app	write	1.44	k4=v94 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2981.3	app	write	1.61	k5=v95 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2995.3	app	write	1.67	k6=v96 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3009.3	app	write	1.85	k7=v97 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3023.8	app	write	1.89	k8=v98 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3038.1	app	write	2.01	k9=v99 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3061.7	app	write	11.02	k0=v100 cache=deleted
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3074.8	app	summary	p50 4.19 ms	write latency p50
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3074.8	app	summary	p99 19.89 ms	write latency p99
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3074.8	app	reads	fresh 100, stale 0	read after each write through readCached
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3074.8	app	cache	set 60, deleted 40, stale 0	writeThrough outcomes
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3089.7	redis	stale_keys	0	keys whose cached value differs from PostgreSQL, right after the writes
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4598.6	redis	stale_keys	0	the same, 1500 ms later
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	5805.4	pg	rows_written	100	pg_stat_user_tables n_tup_ins + n_tup_upd; 100 statements from the app
+wt/oom-delete	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	5805.4	all	end		
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	all	config	bypass-ttl	N=100 keys=10 gap=10ms
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	INSERT INTO items (id, value) VALUES ($1, $2) ON CONFLICT (id) DO UPDATE SET value = EXCLUDED.value	writeThrough.ts UPSERT_SQL
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	0.0	file	statement	SELECT value FROM items WHERE id = $1	writeThrough.ts SELECT_SQL
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1272.9	app	write	4.62	k1=v1 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1294.1	app	write	9.00	k2=v2 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1312.3	app	write	3.35	k3=v3 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1329.6	app	write	3.62	k4=v4 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1348.0	app	write	4.79	k5=v5 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1363.0	app	write	2.82	k6=v6 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1377.5	app	write	2.90	k7=v7 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1392.2	app	write	3.04	k8=v8 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1407.2	app	write	3.15	k9=v9 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1421.9	app	write	2.90	k0=v10 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1435.7	app	write	2.62	k1=v11 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1450.4	app	write	2.91	k2=v12 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1465.8	app	write	3.71	k3=v13 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1482.0	app	write	4.05	k4=v14 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1500.4	app	write	6.41	k5=v15 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1516.7	app	write	4.28	k6=v16 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1532.4	app	write	3.43	k7=v17 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1549.1	app	write	3.78	k8=v18 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1566.8	app	write	4.76	k9=v19 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1583.6	app	write	4.55	k0=v20 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1601.7	app	write	6.37	k1=v21 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1617.7	app	write	3.71	k2=v22 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1636.9	app	write	4.93	k3=v23 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1652.5	app	write	3.24	k4=v24 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1666.9	app	write	3.12	k5=v25 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1682.8	app	write	4.05	k6=v26 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1698.1	app	write	3.10	k7=v27 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1713.7	app	write	3.29	k8=v28 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1731.8	app	write	5.76	k9=v29 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1749.7	app	write	5.97	k0=v30 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1767.2	app	write	5.29	k1=v31 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1784.1	app	write	4.88	k2=v32 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1801.3	app	write	5.99	k3=v33 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1818.9	app	write	5.33	k4=v34 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1835.1	app	write	3.26	k5=v35 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1851.6	app	write	4.59	k6=v36 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1871.5	app	write	7.37	k7=v37 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1889.1	app	write	4.77	k8=v38 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1903.9	app	write	3.69	k9=v39 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1919.8	app	write	4.17	k0=v40 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1937.9	app	write	4.55	k1=v41 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1954.5	app	write	4.45	k2=v42 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1970.4	app	write	3.46	k3=v43 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	1985.7	app	write	3.50	k4=v44 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2002.7	app	write	4.95	k5=v45 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2019.2	app	write	3.81	k6=v46 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2035.4	app	write	3.79	k7=v47 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2050.2	app	write	3.51	k8=v48 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2066.8	app	write	5.74	k9=v49 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2081.8	app	write	3.71	k0=v50 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2097.9	app	write	4.93	k1=v51 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2116.8	app	write	7.37	k2=v52 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2136.0	app	write	6.97	k3=v53 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2152.0	app	write	3.80	k4=v54 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2169.6	app	write	4.81	k5=v55 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2186.1	app	write	3.85	k6=v56 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2204.2	app	write	5.79	k7=v57 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2221.8	app	write	5.40	k8=v58 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2238.9	app	write	4.65	k9=v59 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2258.1	app	write	7.05	k0=v60 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2277.3	app	write	6.48	k1=v61 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2298.7	app	write	9.47	k2=v62 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2325.7	app	write	15.31	k3=v63 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2364.4	app	write	20.43	k4=v64 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2377.9	app	write	1.76	k5=v65 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2392.4	app	write	2.72	k6=v66 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2410.0	app	write	5.21	k7=v67 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2426.8	app	write	5.05	k8=v68 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2444.0	app	write	3.81	k9=v69 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2466.4	app	write	9.22	k0=v70 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2486.6	app	write	5.72	k1=v71 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2503.7	app	write	4.70	k2=v72 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2524.5	app	write	9.39	k3=v73 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2543.5	app	write	4.79	k4=v74 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2559.4	app	write	3.94	k5=v75 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2573.9	app	write	2.70	k6=v76 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2587.7	app	write	3.08	k7=v77 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2604.0	app	write	4.57	k8=v78 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2622.8	app	write	6.73	k9=v79 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2643.6	app	write	7.52	k0=v80 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2661.5	app	write	5.02	k1=v81 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2682.7	app	write	7.21	k2=v82 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2717.2	app	write	23.51	k3=v83 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2736.2	app	write	6.12	k4=v84 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2753.7	app	write	5.76	k5=v85 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2772.0	app	write	6.38	k6=v86 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2793.0	app	write	8.79	k7=v87 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2816.7	app	write	11.78	k8=v88 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2836.9	app	write	5.88	k9=v89 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2854.2	app	write	4.88	k0=v90 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2871.6	app	write	5.21	k1=v91 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2896.3	app	write	12.62	k2=v92 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2921.9	app	write	9.21	k3=v93 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2941.5	app	write	6.01	k4=v94 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2958.7	app	write	4.58	k5=v95 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	2976.1	app	write	4.89	k6=v96 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3008.5	app	write	13.80	k7=v97 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3023.8	app	write	3.02	k8=v98 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3040.2	app	write	4.30	k9=v99 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3056.4	app	write	3.90	k0=v100 cache=set
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3068.3	app	summary	p50 4.76 ms	write latency p50
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3068.4	app	summary	p99 20.43 ms	write latency p99
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3068.4	app	reads	fresh 100, stale 0	read after each write through readCached
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3068.4	app	cache	set 100, deleted 0, stale 0	writeThrough outcomes
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3068.4	pg	event	bypass	another writer: UPDATE items SET value = 'other'
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3935.7	app	fresh_again	867	k1: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3939.4	app	fresh_again	871	k2: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3942.3	app	fresh_again	874	k3: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	3944.6	app	fresh_again	876	k4: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4015.4	app	fresh_again	947	k5: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4022.2	app	fresh_again	954	k6: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4026.6	app	fresh_again	958	k7: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4031.0	app	fresh_again	963	k8: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4098.9	app	fresh_again	1030	k0: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4103.7	app	fresh_again	1035	k9: ms after the bypass write
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	4154.8	app	summary	stale up to 1035 ms	TTL 1000 ms; 10/10 keys fresh again
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	5358.0	pg	rows_written	110	pg_stat_user_tables n_tup_ins + n_tup_upd; 100 statements from the app
+wt/bypass-ttl	2026-12-06	postgres:17.12 + redis:7.4	17.12; 7.4.12	5358.0	all	end		

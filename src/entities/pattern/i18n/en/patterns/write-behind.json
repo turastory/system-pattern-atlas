@@ -1,0 +1,5 @@
+{
+  "summary": "Write to the cache first and update the database later, in batches.",
+  "description": "A pattern that writes to the cache and replies at once, then writes the queued changes to the database later in batches. Writes do not wait for the database, and a key changed several times between flushes is written once with its last value. In exchange the database lags the cache, and if the queue lives only in process memory, acknowledged writes are lost when the process dies before a flush. Keeping the queue in a durable store, written in the same transaction as the cache, lets a restarted process carry on.",
+  "aliases": ["write-back", "write behind", "write coalescing", "write-behind caching"]
+}
