@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "반동기 복제",
+      slug: "semi-sync-replication",
       reason:
         "장애 조치에서 잃는 커밋을 줄일 때 씁니다. MySQL 반동기 복제에서 프라이머리는 변경이 복제본 하나 이상에 전달된 뒤에 커밋을 확인합니다. 복제본은 받은 변경을 아직 적용하지 않았을 수 있어 읽기의 지연은 남습니다.",
     },

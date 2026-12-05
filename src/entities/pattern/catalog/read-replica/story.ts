@@ -97,7 +97,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "PostgreSQL 문서는 비동기 복제에서 잃는 양이 장애 조치 시점의 복제 지연에 비례한다고 설명합니다. GitHub은 MySQL 반동기 복제로 변경이 복제본에 전달된 뒤에 커밋을 확인하고, 500ms 안에 답이 없으면 비동기로 돌아갑니다. 읽기는 이렇게 늘렸는데, 쓰기는 어떨까요?",
+          text: "PostgreSQL 문서는 비동기 복제에서 잃는 양이 장애 조치 시점의 복제 지연에 비례한다고 설명합니다. GitHub은 MySQL [반동기 복제](semi-sync-replication)로 변경이 복제본에 전달된 뒤에 커밋을 확인하고, 500ms 안에 답이 없으면 비동기로 돌아갑니다. 읽기는 이렇게 늘렸는데, 쓰기는 어떨까요?",
         },
       },
       {
@@ -192,7 +192,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "The PostgreSQL docs say the data lost with asynchronous replication is proportional to the replication delay at the time of failover. GitHub uses MySQL semi-synchronous replication, so a commit is acknowledged once the change has shipped to a replica, and falls back to asynchronous after a 500 ms timeout. Reads scale this way; what about writes?",
+          text: "The PostgreSQL docs say the data lost with asynchronous replication is proportional to the replication delay at the time of failover. GitHub uses MySQL [semi-synchronous replication](semi-sync-replication), so a commit is acknowledged once the change has shipped to a replica, and falls back to asynchronous after a 500 ms timeout. Reads scale this way; what about writes?",
         },
       },
       {

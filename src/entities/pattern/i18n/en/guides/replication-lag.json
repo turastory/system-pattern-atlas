@@ -54,6 +54,7 @@
     },
     {
       "name": "Semi-Synchronous Replication",
+      "slug": "semi-sync-replication",
       "reason": "Use it to lose fewer commits in a failover. With MySQL semi-synchronous replication, the primary acknowledges a commit only once the change has shipped to one or more replicas. The replica may not have applied it yet, so reads still lag."
     }
   ]
