@@ -24,6 +24,7 @@ export const STORY: Record<
       {
         term: "분산 락",
         gloss: "여러 프로세스 중 하나만 공유 자원을 다루도록 조정 서비스에서 잡는 잠금입니다.",
+        slug: "distributed-lock",
       },
       {
         term: "펜싱 토큰",
@@ -125,6 +126,7 @@ export const STORY: Record<
         term: "Distributed lock",
         gloss:
           "A lock taken in a coordination service so that only one of several processes works on a shared resource.",
+        slug: "distributed-lock",
       },
       {
         term: "Fencing token",

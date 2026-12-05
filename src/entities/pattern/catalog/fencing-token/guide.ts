@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "분산 락",
+      slug: "distributed-lock",
       reason:
         "펜싱 토큰은 분산 락을 대신하지 않고 보완합니다. 잠금은 동시에 일하는 클라이언트를 줄이고, 토큰은 잠금이 틀렸을 때 저장소에서 막습니다.",
     },

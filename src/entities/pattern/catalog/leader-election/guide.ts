@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "분산 락",
+      slug: "distributed-lock",
       reason:
         "리더 선출은 흔히 잠금 획득으로 구현해 둘의 경계가 자주 혼동됩니다. 잠금은 작업 하나 동안 쥐고, 리더 자리는 프로세스가 사는 동안 쥐는 경우가 많습니다.",
     },

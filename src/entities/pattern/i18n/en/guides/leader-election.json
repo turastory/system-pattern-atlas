@@ -48,6 +48,7 @@
     },
     {
       "name": "Distributed Lock",
+      "slug": "distributed-lock",
       "reason": "Leader election is often built on acquiring a lock, so the two are easily confused. A lock is often held for one task, while a leader slot is often held for as long as the process lives."
     },
     {

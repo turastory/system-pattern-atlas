@@ -1,0 +1,14 @@
+{
+  "summary": "Take a lock in a coordination service so that only one of several processes works on a shared resource at a time.",
+  "description": "A pattern that takes a lock in a coordination service such as Redis, etcd or ZooKeeper, so that only one process across many machines works on a shared resource. The lock carries an expiry so it frees itself if its holder dies, and release deletes it only while it still holds the holder's own value. A lock on a single Redis fits efficiency; replica failover can lose a lock not yet replicated, and Redlock does not stop a holder that pauses too long. When correctness matters, the store must check a fencing token.",
+  "aliases": [
+    "lock service",
+    "Redlock",
+    "distributed mutex",
+    "SET NX PX",
+    "Redis lock",
+    "etcd lock",
+    "ZooKeeper lock",
+    "InterProcessMutex"
+  ]
+}

@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "분산 락",
+      slug: "distributed-lock",
       reason:
         "보유자가 죽어도 잠금이 영원히 남지 않도록 만료 시간을 둡니다. 잠금에 리스를 붙이는 것이 흔한 구현입니다.",
     },

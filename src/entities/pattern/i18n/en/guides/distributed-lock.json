@@ -1,0 +1,55 @@
+{
+  "origin": "The Redis docs describe a lock on one Redis key and the Redlock algorithm, which takes the lock on a majority of several independent Redis instances. In a 2016 post Martin Kleppmann criticised Redlock for depending on timing assumptions and for not producing fencing tokens, and antirez wrote a reply. The Redis docs point readers to both.",
+  "whenToUse": [
+    "When you want to keep processes from doing the same work twice. Kleppmann separates locks for efficiency from locks for correctness, and for efficiency recommends a single Redis instance. The Redis docs also call the single instance lock viable where a race condition from time to time is acceptable.",
+    "When another process must take over if the lock holder dies. An expiry on the lock key frees the lock even if its holder dies. In the recorded run, after A, which had taken the lock with SET NX and no expiry, was killed, B tried 8 more times and got nil every time, and the key stayed with PTTL -1.",
+    "When concurrent changes to a shared resource would corrupt data. Kleppmann recommends a consensus system such as ZooKeeper in that case, with the store checking fencing tokens. The etcd Lock API also releases the lock when its lease ends."
+  ],
+  "whenNotToUse": [
+    "When the protected resource lives in one database. Kleppmann notes that a database with reasonable transactional guarantees can serve a correctness lock instead of a consensus system. Inside one database, that database's row locks or a version compare can do the job.",
+    "When the lock alone has to keep things correct. With an expiring lock, a holder that pauses longer than the expiry ends up holding it together with the next one. In the recorded Redlock run A, stopped for 3 s, woke up after its 2 s TTL had ended and overwrote B's write. The Redis docs also advise implementing fencing tokens when correctness matters.",
+    "When Redis replica failover has to keep the lock safe. Redis replication is asynchronous, so if the primary dies before the lock write is replicated, the promoted replica has no lock. The recorded run forced this order by cutting the replica off the network on purpose, and B took the lock A held again on the promoted replica."
+  ],
+  "cases": [
+    {
+      "title": "Google Chubby",
+      "scenario": "A lock service providing coarse-grained locking for loosely-coupled distributed systems. It offers an interface much like a distributed file system with advisory locks. Its design puts availability and reliability ahead of high performance.",
+      "sourceLabel": "Burrows, The Chubby lock service (OSDI 2006)",
+      "sourceUrl": "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/"
+    },
+    {
+      "title": "Apache Curator InterProcessMutex",
+      "scenario": "Curator's lock recipe on top of ZooKeeper. The Curator docs present it as a lock where at any snapshot in time no two clients think they hold the same lock. The same docs say that after a SUSPENDED connection state you cannot be certain you still hold the lock and after LOST you certainly do not, and recommend a connection state listener. Kleppmann argues that because a holder can pause or its write can arrive late, a lock alone is unsafe whatever lock service you use, and asks for fencing tokens with Curator locks too.",
+      "sourceLabel": "Apache Curator: Shared Reentrant Lock",
+      "sourceUrl": "https://curator.apache.org/docs/recipes-shared-reentrant-lock/"
+    },
+    {
+      "title": "HBase",
+      "scenario": "A system Kleppmann names as a real case of the expired lease problem. He explains that a GC pause longer than the lease lets a client make an unsafe change without realising the lease expired, and notes that HBase used to have this problem.",
+      "sourceLabel": "Martin Kleppmann: How to do distributed locking (2016)",
+      "sourceUrl": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Pessimistic Locking",
+      "slug": "pessimistic-locking",
+      "reason": "When the resource lives in one database, a database row lock is often enough. Which of the two is needed is often confused."
+    },
+    {
+      "name": "Fencing Token",
+      "slug": "fencing-token",
+      "reason": "It complements a distributed lock rather than replacing it. The store compares the token to stop writes from an old holder that paused and came back after the lock ended."
+    },
+    {
+      "name": "Lease",
+      "slug": "lease",
+      "reason": "The expiry mechanism a distributed lock uses. The timing that keeps a lock from staying forever when its holder dies is covered there."
+    },
+    {
+      "name": "Leader Election",
+      "slug": "leader-election",
+      "reason": "Leader election is often built on taking a lock, so the two are often confused. How the leader renews and hands over its role is covered there."
+    }
+  ]
+}

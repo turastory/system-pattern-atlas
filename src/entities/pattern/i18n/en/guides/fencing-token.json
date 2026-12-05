@@ -41,6 +41,7 @@
     },
     {
       "name": "Distributed Lock",
+      "slug": "distributed-lock",
       "reason": "Fencing tokens complement a distributed lock rather than replace it. The lock keeps clients from working at once, and the token stops writes at the store when the lock is wrong."
     },
     {

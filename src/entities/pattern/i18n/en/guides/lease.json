@@ -42,6 +42,7 @@
     },
     {
       "name": "Distributed Lock",
+      "slug": "distributed-lock",
       "reason": "Gives the lock an expiry so that it does not stay held forever after the holder dies. Attaching a lease to the lock is the usual way."
     },
     {

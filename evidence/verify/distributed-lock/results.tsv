@@ -1,0 +1,89 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+redis/nx	2026-12-06	redis:7.4	7.4.12	4.0	all	config	SET job NX, no expiry	A killed 1000 ms after it has the lock
+redis/nx	2026-12-06	redis:7.4	7.4.12	7.0	redis	key	none	GET job
+redis/nx	2026-12-06	redis:7.4	7.4.12	71.0	A	set	OK	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	95.0	redis	key	A	GET job
+redis/nx	2026-12-06	redis:7.4	7.4.12	459.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	966.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	1072.0	A	event	killed	SIGKILL
+redis/nx	2026-12-06	redis:7.4	7.4.12	1497.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	2003.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	2508.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	3011.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	3514.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	4017.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	4520.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	5023.0	B	set	nil	SET job NX
+redis/nx	2026-12-06	redis:7.4	7.4.12	5569.0	redis	final_owner	A	GET job
+redis/nx	2026-12-06	redis:7.4	7.4.12	5571.0	redis	final_pttl	-1	PTTL job (-1: no expiry)
+redis/del	2026-12-06	redis:7.4	7.4.12	4.0	all	config	TTL 2000 ms, A releases with DEL	A stopped 3000 ms after it has the lock
+redis/del	2026-12-06	redis:7.4	7.4.12	12.0	redis	key	none	GET job
+redis/del	2026-12-06	redis:7.4	7.4.12	71.0	A	acquired	OK	tries 1
+redis/del	2026-12-06	redis:7.4	7.4.12	72.0	A	event	stopped	SIGSTOP
+redis/del	2026-12-06	redis:7.4	7.4.12	101.0	redis	key	A	GET job
+redis/del	2026-12-06	redis:7.4	7.4.12	2100.0	redis	key	none	GET job
+redis/del	2026-12-06	redis:7.4	7.4.12	2139.0	B	acquired	OK	tries 18
+redis/del	2026-12-06	redis:7.4	7.4.12	2155.0	redis	key	B	GET job
+redis/del	2026-12-06	redis:7.4	7.4.12	3072.0	A	event	resumed	SIGCONT after 3000 ms
+redis/del	2026-12-06	redis:7.4	7.4.12	3078.0	A	release	1	DEL
+redis/del	2026-12-06	redis:7.4	7.4.12	3086.0	redis	key	none	GET job
+redis/del	2026-12-06	redis:7.4	7.4.12	3286.0	C	acquired	OK	tries 1
+redis/del	2026-12-06	redis:7.4	7.4.12	3303.0	redis	key	C	GET job
+redis/del	2026-12-06	redis:7.4	7.4.12	3644.0	B	release	0	script
+redis/del	2026-12-06	redis:7.4	7.4.12	3789.0	C	release	1	script
+redis/del	2026-12-06	redis:7.4	7.4.12	3801.0	redis	key	none	GET job
+redis/lua	2026-12-06	redis:7.4	7.4.12	4.0	all	config	TTL 2000 ms, A releases with release.lua	A stopped 3000 ms after it has the lock
+redis/lua	2026-12-06	redis:7.4	7.4.12	6.0	redis	key	none	GET job
+redis/lua	2026-12-06	redis:7.4	7.4.12	67.0	A	acquired	OK	tries 1
+redis/lua	2026-12-06	redis:7.4	7.4.12	67.0	A	event	stopped	SIGSTOP
+redis/lua	2026-12-06	redis:7.4	7.4.12	88.0	redis	key	A	GET job
+redis/lua	2026-12-06	redis:7.4	7.4.12	2070.0	redis	key	none	GET job
+redis/lua	2026-12-06	redis:7.4	7.4.12	2161.0	B	acquired	OK	tries 18
+redis/lua	2026-12-06	redis:7.4	7.4.12	2191.0	redis	key	B	GET job
+redis/lua	2026-12-06	redis:7.4	7.4.12	3068.0	A	event	resumed	SIGCONT after 3000 ms
+redis/lua	2026-12-06	redis:7.4	7.4.12	3073.0	A	release	0	script
+redis/lua	2026-12-06	redis:7.4	7.4.12	3665.0	B	release	1	script
+redis/lua	2026-12-06	redis:7.4	7.4.12	3676.0	redis	key	none	GET job
+redis/lua	2026-12-06	redis:7.4	7.4.12	3695.0	C	acquired	OK	tries 5
+redis/lua	2026-12-06	redis:7.4	7.4.12	3711.0	redis	key	C	GET job
+redis/lua	2026-12-06	redis:7.4	7.4.12	4200.0	C	release	1	script
+redis/lua	2026-12-06	redis:7.4	7.4.12	4218.0	redis	key	none	GET job
+redis/failover	2026-12-06	redis:7.4	7.4.12	8.0	all	config	primary and replica, TTL 10000 ms	replica cut off the network before A's SET
+redis/failover	2026-12-06	redis:7.4	7.4.12	84.0	replica	event	link up	master_link_status:up
+redis/failover	2026-12-06	redis:7.4	7.4.12	199.0	replica	event	cut off	docker network disconnect
+redis/failover	2026-12-06	redis:7.4	7.4.12	202.0	A	acquired	OK	SET job NX PX 10000 on primary
+redis/failover	2026-12-06	redis:7.4	7.4.12	203.0	primary	key	A	GET job
+redis/failover	2026-12-06	redis:7.4	7.4.12	666.0	primary	event	killed	docker kill
+redis/failover	2026-12-06	redis:7.4	7.4.12	721.0	replica	event	promoted	REPLICAOF NO ONE
+redis/failover	2026-12-06	redis:7.4	7.4.12	758.0	replica	key	none	GET job
+redis/failover	2026-12-06	redis:7.4	7.4.12	1169.0	B	acquired	OK	SET job NX PX 10000 on promoted replica
+redis/failover	2026-12-06	redis:7.4	7.4.12	1249.0	replica	key	B	GET job
+redis/failover	2026-12-06	redis:7.4	7.4.12	1550.0	all	end	A and B	clients that got OK within A's 10000 ms TTL
+redis/redlock	2026-12-06	redis:7.4	7.4.12	73.0	all	config	Redlock on r1..r5, TTL 2000 ms, 50 ms per instance, drift 10 ms	r5 paused; A stopped 3000 ms after it has the lock
+redis/redlock	2026-12-06	redis:7.4	7.4.12	73.0	r5	event	paused	docker pause
+redis/redlock	2026-12-06	redis:7.4	7.4.12	94.0	redis	key	none 4/5	GET job on r1..r5
+redis/redlock	2026-12-06	redis:7.4	7.4.12	188.0	redis	key	A 4/5	GET job on r1..r5
+redis/redlock	2026-12-06	redis:7.4	7.4.12	190.0	A	acquired	OK	tries 1, votes 4/5, validity 1938 ms
+redis/redlock	2026-12-06	redis:7.4	7.4.12	190.0	A	event	stopped	SIGSTOP
+redis/redlock	2026-12-06	redis:7.4	7.4.12	2173.0	redis	key	none 4/5	GET job on r1..r5
+redis/redlock	2026-12-06	redis:7.4	7.4.12	2315.0	redis	key	B 4/5	GET job on r1..r5
+redis/redlock	2026-12-06	redis:7.4	7.4.12	2324.0	B	acquired	OK	tries 8, votes 4/5, validity 1939 ms
+redis/redlock	2026-12-06	redis:7.4	7.4.12	2379.0	B	write	OK	plain SET
+redis/redlock	2026-12-06	redis:7.4	7.4.12	3192.0	A	event	resumed	SIGCONT after 3000 ms
+redis/redlock	2026-12-06	redis:7.4	7.4.12	3201.0	A	write	OK	plain SET
+redis/redlock	2026-12-06	redis:7.4	7.4.12	3253.0	A	release	0	script
+redis/redlock	2026-12-06	redis:7.4	7.4.12	3402.0	redis	key	none 2/5, B 2/5	GET job on r1..r5
+redis/redlock	2026-12-06	redis:7.4	7.4.12	3432.0	B	release	4	script
+redis/redlock	2026-12-06	redis:7.4	7.4.12	3450.0	redis	key	none 4/5	GET job on r1..r5
+redis/redlock	2026-12-06	redis:7.4	7.4.12	3549.0	r5	event	unpaused	docker unpause
+redis/redlock	2026-12-06	redis:7.4	7.4.12	3551.0	store	final_doc	A	GET doc
+redis/lua	2026-12-06	redis:7.4	7.4.12	0.0	file	snippet_sha256	4b77aee45218416d471b6333d6acb83d311ee70525aeebf5b877502821f05335	site/src/snippets/distributed-lock/release.lua
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	9.0	all	config	etcd lock, lease 2 s, store checks the token	A stopped 5000 ms after it has the lock
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	107.0	A	acquired	2	tries 1, token 2
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	107.0	A	event	stopped	SIGSTOP
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	2297.0	B	acquired	3	tries 1, token 3
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	2354.0	B	write	1	token 3
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	5107.0	A	event	resumed	SIGCONT after 5000 ms
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	5126.0	A	write	0	token 2
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	5169.0	store	final_doc	B	GET doc
+etcd/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + redis:7.4	3.6.6; 7.4.12	5172.0	store	final_fence	3	GET doc:fence
