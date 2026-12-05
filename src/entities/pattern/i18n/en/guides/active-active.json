@@ -42,6 +42,7 @@
     },
     {
       "name": "Disaster Recovery Strategies",
+      "slug": "disaster-recovery-strategies",
       "reason": "Look at it to pick a cost that fits your recovery time and data loss targets. AWS orders backup and restore, pilot light, warm standby and multi-site active/active by rising cost and complexity."
     }
   ]

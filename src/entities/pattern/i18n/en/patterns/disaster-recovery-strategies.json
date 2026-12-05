@@ -1,0 +1,14 @@
+{
+  "summary": "Four levels of preparation for bringing a service back in another Region after losing a whole Region.",
+  "description": "AWS sorts disaster recovery strategies into four: backup and restore, pilot light, warm standby and multi-site active/active. Each keeps more running in the recovery Region in normal operation, so cost and complexity rise while RTO and RPO fall. Backup and restore rebuilds starting from the data, pilot light keeps only the data live, warm standby runs a small copy, and active/active has both Regions take requests all along. The scenes are local runs that emulate two Regions on one host with PostgreSQL 17 and a Node app server.",
+  "aliases": [
+    "disaster recovery",
+    "DR",
+    "backup and restore",
+    "pilot light",
+    "warm standby",
+    "multi-site active/active",
+    "write global",
+    "Route 53 failover"
+  ]
+}

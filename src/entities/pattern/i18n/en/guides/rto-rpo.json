@@ -1,0 +1,53 @@
+{
+  "whenToUse": [
+    "When deciding how much to spend on preparing for failures. AWS says a business impact analysis should determine how quickly the workload needs to be made available and how much data loss can be tolerated. Those answers are the RTO and RPO, and they decide which disaster recovery strategy fits.",
+    "When choosing a backup schedule or a replication mode. AWS says how often you run your backup determines your achievable recovery point. The PostgreSQL docs say the data lost with asynchronous replication is proportional to the replication delay at the time of failover.",
+    "When testing whether a recovery procedure meets its targets. Google Cloud recommends testing a DR plan regularly and adjusting it. A test measures the recovery time and the data lost to compare with the RTO and RPO."
+  ],
+  "whenNotToUse": [
+    "When tighter objectives become a goal of their own. AWS says a strategy more stringent than needed incurs unnecessary costs, and that a recovery option costing more than the failure or loss should not be put in place unless there is a secondary driver such as regulation.",
+    "When replication is expected to cover data corruption or deletion too. AWS says continuous replication may not protect against corruption or destruction, so point-in-time backups are still needed. The recovery point is then some time before the corruption was discovered.",
+    "When one objective is set for workloads that differ. AWS says business impact may be time dependent, with a payroll system that matters more just before payday than just after. Objectives are set per workload and situation."
+  ],
+  "cases": [
+    {
+      "title": "GitLab.com: recovering from a 6-hour-old snapshot (2017)",
+      "scenario": "After production database data was deleted by mistake, the pg_dump backups turned out empty because of a version mismatch, and disk snapshots had not been enabled. GitLab recovered from an LVM snapshot taken 6 hours before the outage and lost the data created in between: roughly 5,000 projects, 5,000 comments and 700 user accounts. The service was down for about 18 hours, and nobody owned testing the backup procedure.",
+      "sourceLabel": "GitLab: Postmortem of database outage of January 31",
+      "sourceUrl": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"
+    },
+    {
+      "title": "GitHub: data integrity over time to recovery (2018)",
+      "scenario": "After a 43-second network partition, Orchestrator moved writes to the US West Coast databases, and the East Coast kept writes that had not been replicated there. GitHub chose to prioritize data integrity over site usability and time to recovery and restored from backups; restoring multiple terabytes took hours, and service was degraded for 24 hours and 11 minutes.",
+      "sourceLabel": "GitHub Blog: October 21 post-incident analysis",
+      "sourceUrl": "https://github.blog/2018-10-30-oct21-post-incident-analysis/"
+    },
+    {
+      "title": "Amazon Aurora PostgreSQL: blocking commits beyond the RPO",
+      "scenario": "Aurora global database replicates across Regions asynchronously, so the RPO of a failover is typically measured in seconds. With rds.global_db_rpo set, Aurora blocks transactions on the primary cluster while every secondary cluster's RPO lag exceeds it. The value can be as low as 20 seconds.",
+      "sourceLabel": "Amazon Aurora User Guide: Using switchover or failover in Amazon Aurora Global Database",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Disaster Recovery Strategies",
+      "slug": "disaster-recovery-strategies",
+      "reason": "Chosen once the RTO and RPO are set. Backup and restore, pilot light, warm standby and multi-site cost more in that order and lower the RTO and RPO."
+    },
+    {
+      "name": "Semi-Synchronous Replication",
+      "slug": "semi-sync-replication",
+      "reason": "Use it to bring the RPO close to zero. MySQL semi-synchronous replication returns a commit after a replica confirms it received it."
+    },
+    {
+      "name": "Replication Lag",
+      "slug": "replication-lag",
+      "reason": "The value that sets the RPO with asynchronous replication. Whatever the replica had not received at the failure is lost."
+    },
+    {
+      "name": "MTTR (Mean Time to Recovery)",
+      "reason": "The mean of recovery times measured in real incidents. The RTO is a target set in advance; the MTTR is a measured result."
+    }
+  ]
+}

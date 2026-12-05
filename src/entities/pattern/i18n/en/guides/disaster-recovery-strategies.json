@@ -1,0 +1,64 @@
+{
+  "whenToUse": [
+    "When the service must come back even after a whole Region is lost. AWS says to consider pilot light, warm standby or multi-site active/active when your definition of a disaster goes beyond one data center to a whole Region, or when regulation requires it. For a well-architected, highly available workload, backup and restore may be enough if only one data center's failure is the concern.",
+    "When RTO and RPO are set and you are choosing what to pay for them. AWS lists the four strategies in order of rising cost and complexity and falling RTO and RPO. Backup and restore has an RPO of hours and an RTO of 24 hours or less, pilot light an RPO of minutes and an RTO of tens of minutes, warm standby an RPO of seconds and an RTO of minutes, and multi-site active/active pushes the RPO and RTO toward zero.",
+    "When data broken by mistakes or attacks must be covered too. AWS says continuous replication may not protect against corruption or deletion, so every strategy should keep point-in-time backups as well."
+  ],
+  "whenNotToUse": [
+    "When a Multi-AZ deployment reduces the risk enough. AWS says the Availability Zones of a Region are placed far enough apart that most common disasters should affect only one, so a multi-AZ architecture may already meet much of the risk mitigation need. It adds that data-residency rules sometimes rule out a separate Region.",
+    "When recovery costs more than the failure would. AWS says such a recovery option should not be put in place unless there is a secondary driver such as regulation, and that having no disaster recovery for a low-priority workload is a valid choice.",
+    "When the failover cannot be tested. AWS says recovery objectives are hard to meet without a strategy that has been planned, implemented and tested. An untested backup can be empty when it is needed, as in GitLab's 2017 outage."
+  ],
+  "cases": [
+    {
+      "title": "GitLab.com: an untested backup (2017)",
+      "scenario": "After production database data was deleted, the pg_dump backups found turned out empty because of a version mismatch, and Azure disk snapshots had not been enabled. GitLab recovered from a 6-hour-old LVM snapshot and the service was down for about 18 hours. GitLab said its improvements would focus on disaster recovery.",
+      "sourceLabel": "GitLab: Postmortem of database outage of January 31",
+      "sourceUrl": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"
+    },
+    {
+      "title": "GitHub: automatic promotion across Regions (2018)",
+      "scenario": "After a 43-second network partition, Orchestrator moved the database primaries to the US West Coast, leaving writes on the East Coast that had not been replicated. The sudden cross-country latency made the outage worse. After 24 hours and 11 minutes of degraded service, GitHub said it would change Orchestrator's configuration to prevent primaries from being promoted across Regional boundaries.",
+      "sourceLabel": "GitHub Blog: October 21 post-incident analysis",
+      "sourceUrl": "https://github.blog/2018-10-30-oct21-post-incident-analysis/"
+    },
+    {
+      "title": "Amazon Aurora Global Database: write global",
+      "scenario": "Every write goes to one Region and is replicated asynchronously to the others. In an unplanned outage you fail over by promoting a secondary Region, and the RPO is then typically a few seconds rather than zero. A switchover, done while every cluster is healthy, synchronizes first and loses no data.",
+      "sourceLabel": "Amazon Aurora User Guide: Using switchover or failover in Amazon Aurora Global Database",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html"
+    },
+    {
+      "title": "Amazon Route 53: DNS failover records",
+      "scenario": "One name gets a PRIMARY and a SECONDARY record, each with its own health check. When the primary is unhealthy and the secondary healthy, Route 53 answers with the secondary record. A health check changes status only after a set number of consecutive failures (FailureThreshold, 3 by default).",
+      "sourceLabel": "AWS CloudFormation: AWS::Route53::RecordSet",
+      "sourceUrl": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-route53-recordset.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "RTO and RPO",
+      "slug": "rto-rpo",
+      "reason": "Set before choosing a strategy. The RTO and RPO objectives decide which strategy is enough."
+    },
+    {
+      "name": "Multi-AZ Deployment",
+      "slug": "multi-az",
+      "reason": "Use it to ride out failures inside one Region. Multi-AZ deployment covers failures within a Region; disaster recovery strategies cover the loss of a whole Region."
+    },
+    {
+      "name": "Active-Passive",
+      "slug": "active-passive",
+      "reason": "Pilot light and warm standby take this shape. Only the primary Region takes traffic in normal operation, and the standby Region takes over in a disaster."
+    },
+    {
+      "name": "Active-Active",
+      "slug": "active-active",
+      "reason": "The most expensive, multi-site strategy takes this shape. Every Region takes traffic in normal operation, and the remaining Regions carry on when one is lost."
+    },
+    {
+      "name": "Game Day",
+      "reason": "Use together. Only an actual failover shows whether recovery finishes within the objective."
+    }
+  ]
+}

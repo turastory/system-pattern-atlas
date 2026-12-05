@@ -1,0 +1,67 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  DNS failover from the primary Region to the recovery Region for a pilot light or warm standby
+  setup. Route 53 answers with the primary record while its health check is healthy and with the
+  secondary record when the primary is unhealthy and the secondary is healthy.
+
+Parameters:
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+  RecordName:
+    Type: String
+    Default: app.example.com
+  PrimaryEndpoint:
+    Type: String
+    Description: DNS name of the load balancer in the primary Region.
+  RecoveryEndpoint:
+    Type: String
+    Description: DNS name of the load balancer in the recovery Region.
+
+Resources:
+  PrimaryHealthCheck:
+    Type: AWS::Route53::HealthCheck
+    Properties:
+      HealthCheckConfig:
+        Type: HTTPS
+        FullyQualifiedDomainName: !Ref PrimaryEndpoint
+        ResourcePath: /health
+        # 10 s between checks, unhealthy after 3 failures in a row: detection takes about 30 s.
+        RequestInterval: 10
+        FailureThreshold: 3
+
+  RecoveryHealthCheck:
+    Type: AWS::Route53::HealthCheck
+    Properties:
+      HealthCheckConfig:
+        Type: HTTPS
+        FullyQualifiedDomainName: !Ref RecoveryEndpoint
+        ResourcePath: /health
+        RequestInterval: 10
+        FailureThreshold: 3
+
+  PrimaryRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref RecordName
+      Type: CNAME
+      # Resolvers may keep the old answer for up to the TTL; it adds to the recovery time.
+      TTL: "60"
+      SetIdentifier: primary-region
+      Failover: PRIMARY
+      HealthCheckId: !Ref PrimaryHealthCheck
+      ResourceRecords:
+        - !Ref PrimaryEndpoint
+
+  RecoveryRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref RecordName
+      Type: CNAME
+      TTL: "60"
+      SetIdentifier: recovery-region
+      Failover: SECONDARY
+      HealthCheckId: !Ref RecoveryHealthCheck
+      ResourceRecords:
+        - !Ref RecoveryEndpoint

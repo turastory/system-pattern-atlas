@@ -1,0 +1,98 @@
+import type { CaseId, Outcome } from "@/entities/pattern/catalog/rto-rpo/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the rto-rpo scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "PostgreSQL 17로 한 호스트에 흉내 낸 두 리전",
+    load: "region-a에 초당 쓰기 100건",
+    clock: (s: string) => `t = ${s}`,
+    regionLost: "잃음",
+    regionServes: "쓰기 받음",
+    standby: {
+      backup: "10초마다 백업",
+      archive: "백업과 WAL 보관",
+      async: "비동기 복제본",
+      sync: "동기 복제본",
+    } satisfies Record<CaseId, string>,
+    restoring: "복원 중",
+    promoting: "승격 중",
+    backup: "백업",
+    loss: "0s",
+    rto: (d: string) => `RTO ${d}`,
+    rpo: (d: string) => `RPO ${d}`,
+    lost: (n: number) => `잃은 쓰기 ${n}건`,
+    commit: (d: string) => `커밋 중앙값 ${d}`,
+    steps: {
+      steady: "region-a가 쓰기를 받음",
+      detect: "region-a를 잃음, 헬스 체크 중",
+      restore: "region-b에서 백업 복원",
+      promote: "region-b의 복제본 승격",
+      serving: "region-b가 쓰기를 받음",
+    },
+    compare: {
+      head: ["보호 방식", "RPO (잃은 시간)", "RTO"],
+      rows: {
+        backup: "10초 백업",
+        archive: "WAL 보관",
+        async: "비동기 복제",
+        sync: "동기 복제",
+      } satisfies Record<CaseId, string>,
+      commit: (d: string) => `커밋 ${d}`,
+    },
+    outcome: {
+      downtime: "멈춘 시간이 RTO",
+      "lost-since-backup": "백업 뒤의 쓰기를 잃음",
+      "lost-since-archive": "마지막 보관 뒤만 잃음",
+      "lost-in-flight": "전송 중이던 쓰기만 잃음",
+      "nothing-lost": "잃은 쓰기 없음",
+      ranked: "아래로 갈수록 RPO가 줄어듦",
+    } satisfies Record<Outcome, string>,
+  },
+  en: {
+    title: "Two Regions emulated on one host with PostgreSQL 17",
+    load: "100 writes/s to region-a",
+    clock: (s: string) => `t = ${s}`,
+    regionLost: "lost",
+    regionServes: "takes writes",
+    standby: {
+      backup: "backup every 10 s",
+      archive: "backup and WAL",
+      async: "async replica",
+      sync: "sync replica",
+    } satisfies Record<CaseId, string>,
+    restoring: "restoring",
+    promoting: "promoting",
+    backup: "backup",
+    loss: "0s",
+    rto: (d: string) => `RTO ${d}`,
+    rpo: (d: string) => `RPO ${d}`,
+    lost: (n: number) => `${n} writes lost`,
+    commit: (d: string) => `median commit ${d}`,
+    steps: {
+      steady: "region-a takes the writes",
+      detect: "region-a is lost, health check running",
+      restore: "Restoring the backup in region-b",
+      promote: "Promoting the replica in region-b",
+      serving: "region-b takes the writes",
+    },
+    compare: {
+      head: ["Protection", "RPO (time lost)", "RTO"],
+      rows: {
+        backup: "10 s backups",
+        archive: "WAL archive",
+        async: "async replica",
+        sync: "sync replica",
+      } satisfies Record<CaseId, string>,
+      commit: (d: string) => `commit ${d}`,
+    },
+    outcome: {
+      downtime: "The downtime is the RTO",
+      "lost-since-backup": "Writes since the backup lost",
+      "lost-since-archive": "Only the unarchived tail lost",
+      "lost-in-flight": "Only in-flight writes lost",
+      "nothing-lost": "No write lost",
+      ranked: "RPO shrinks down the list",
+    } satisfies Record<Outcome, string>,
+  },
+} as const satisfies Record<Locale, unknown>;

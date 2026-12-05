@@ -53,6 +53,7 @@
     },
     {
       "name": "Disaster Recovery Strategies",
+      "slug": "disaster-recovery-strategies",
       "reason": "Use them against the loss of a whole Region. A multi-AZ deployment covers failures inside a Region, disaster recovery strategies cover the Region itself."
     },
     {

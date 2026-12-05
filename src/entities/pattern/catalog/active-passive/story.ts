@@ -47,10 +47,12 @@ export const STORY: Record<
         term: "RPO",
         gloss:
           "복구 시점 목표입니다. 마지막 복구 지점부터 장애까지 잃어도 되는 데이터의 최대 범위입니다.",
+        slug: "rto-rpo",
       },
       {
         term: "웜 스탠바이",
         gloss: "운영 환경을 작게 줄였지만 바로 요청을 받을 수 있게 떠 있는 사본입니다.",
+        slug: "disaster-recovery-strategies",
       },
     ],
     chapters: [
@@ -154,10 +156,12 @@ export const STORY: Record<
         term: "RPO",
         gloss:
           "Recovery point objective: the most data, counted back from the failure to the last recovery point, you accept losing.",
+        slug: "rto-rpo",
       },
       {
         term: "Warm standby",
         gloss: "A scaled-down copy of production that runs and can take requests right away.",
+        slug: "disaster-recovery-strategies",
       },
     ],
     chapters: [

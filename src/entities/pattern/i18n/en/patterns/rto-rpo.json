@@ -1,0 +1,13 @@
+{
+  "summary": "The longest acceptable time to restore service after a failure (RTO) and the longest acceptable span of data loss (RPO).",
+  "description": "The RTO is the maximum acceptable delay between the interruption of service and its restoration; the RPO is the maximum acceptable amount of time since the last data recovery point. With backups alone the worst RPO is the backup interval; archiving WAL brings it down to the archive interval, an asynchronous replica to its replication lag, and a synchronous standby to zero. Each step down adds a cost such as commit latency or archive storage. The objectives come from a business impact analysis, and only a test shows they hold. The scenes are local runs that emulate two Regions on one host with PostgreSQL 17.",
+  "aliases": [
+    "RTO",
+    "RPO",
+    "recovery time objective",
+    "recovery point objective",
+    "point-in-time recovery",
+    "PITR",
+    "archive_timeout"
+  ]
+}

@@ -65,6 +65,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "재해 복구 전략",
+      slug: "disaster-recovery-strategies",
       reason:
         "리전 전체의 장애에 대비할 때 씁니다. 다중 가용 영역 배포는 리전 안의 장애를, 재해 복구 전략은 리전 전체의 장애를 다룹니다.",
     },

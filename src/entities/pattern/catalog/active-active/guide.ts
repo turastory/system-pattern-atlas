@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "재해 복구 전략",
+      slug: "disaster-recovery-strategies",
       reason:
         "복구 시간과 데이터 유실 목표에 맞는 비용을 고를 때 봅니다. AWS는 백업 복원, 파일럿 라이트, 웜 스탠바이, 멀티 사이트 active/active 순으로 비용과 복잡도가 커진다고 설명합니다.",
     },
