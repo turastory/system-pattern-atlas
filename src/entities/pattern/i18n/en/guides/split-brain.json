@@ -37,10 +37,12 @@
     },
     {
       "name": "Quorum",
+      "slug": "quorum",
       "reason": "Commits a write only once a majority confirms it, so two groups cannot both decide. The minority side takes no writes."
     },
     {
-      "name": "Fencing token",
+      "name": "Fencing Token",
+      "slug": "fencing-token",
       "reason": "The store checks a number that grows with every lock grant and refuses the old holder's writes. The store must be able to compare the number."
     },
     {

@@ -43,6 +43,7 @@ export const STORY: Record<
         term: "쿼럼",
         gloss:
           "결정을 내리는 데 필요한 최소 노드 수입니다. 과반으로 정하면 갈라진 두 무리가 동시에 결정을 내리지 못합니다.",
+        slug: "quorum",
       },
       {
         term: "리스",
@@ -53,6 +54,7 @@ export const STORY: Record<
         term: "펜싱 토큰",
         gloss:
           "잠금을 내줄 때마다 커지는 번호입니다. 저장소는 이미 본 번호보다 작은 번호의 쓰기를 거절합니다.",
+        slug: "fencing-token",
       },
     ],
     chapters: [
@@ -167,6 +169,7 @@ export const STORY: Record<
         term: "Quorum",
         gloss:
           "The fewest nodes needed for a decision. With a majority, two split groups cannot both decide.",
+        slug: "quorum",
       },
       {
         term: "Lease",
@@ -177,6 +180,7 @@ export const STORY: Record<
         term: "Fencing token",
         gloss:
           "A number that grows each time the lock is granted. The store refuses writes with a lower number than one it has seen.",
+        slug: "fencing-token",
       },
     ],
     chapters: [

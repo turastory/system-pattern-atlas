@@ -59,6 +59,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "펜싱 토큰",
+      slug: "fencing-token",
       reason:
         "리스를 줄 때마다 커지는 번호를 함께 줍니다. 저장소가 더 작은 번호의 쓰기를 거절하므로, 만료를 늦게 안 옛 리더의 쓰기가 막힙니다.",
     },

@@ -46,11 +46,13 @@ export const guide: PatternGuide = {
     },
     {
       name: "쿼럼",
+      slug: "quorum",
       reason:
         "과반의 확인을 받아야 쓰기를 커밋하게 해 두 무리가 동시에 결정하지 못하게 합니다. 소수 쪽은 쓰기를 받지 못합니다.",
     },
     {
       name: "펜싱 토큰",
+      slug: "fencing-token",
       reason:
         "잠금을 내줄 때마다 커지는 번호를 저장소가 확인해 옛 보유자의 쓰기를 거절합니다. 저장소가 번호를 비교할 수 있어야 합니다.",
     },

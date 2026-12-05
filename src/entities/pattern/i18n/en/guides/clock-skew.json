@@ -49,6 +49,7 @@
     },
     {
       "name": "Fencing Token",
+      "slug": "fencing-token",
       "reason": "Hands out a number that grows with every lease. The storage rejects writes with a smaller number, which stops an old leader that learns of its expiry too late."
     }
   ]
