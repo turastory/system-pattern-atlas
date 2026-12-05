@@ -52,6 +52,7 @@ export const STORY: Record<
       {
         term: "복합 인덱스",
         gloss: "여러 컬럼을 키로 쓰는 인덱스입니다. 앞 컬럼부터 정렬돼 있습니다.",
+        slug: "composite-index-order",
       },
       {
         term: "skip scan",
@@ -179,6 +180,7 @@ export const STORY: Record<
       {
         term: "Composite index",
         gloss: "An index keyed on several columns, sorted by the first column first.",
+        slug: "composite-index-order",
       },
       {
         term: "Skip scan",

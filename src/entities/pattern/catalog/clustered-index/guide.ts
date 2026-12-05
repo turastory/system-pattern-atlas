@@ -68,6 +68,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "복합 인덱스 컬럼 순서",
+      slug: "composite-index-order",
       reason:
         "기본 키를 여러 컬럼으로 둘 때 앞 컬럼이 행을 묶는 단위가 됩니다. 등호로 찾는 컬럼을 앞에 둡니다.",
     },

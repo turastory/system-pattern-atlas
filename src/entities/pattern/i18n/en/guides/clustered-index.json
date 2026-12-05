@@ -54,6 +54,7 @@
     },
     {
       "name": "Composite Index Column Order",
+      "slug": "composite-index-order",
       "reason": "With a multi-column primary key, the leading column becomes the unit rows are grouped by. Put the columns searched by equality first."
     }
   ]

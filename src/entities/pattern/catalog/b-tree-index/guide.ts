@@ -48,6 +48,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "복합 인덱스 컬럼 순서",
+      slug: "composite-index-order",
       reason:
         "앞 컬럼 조건 없이 뒤 컬럼만으로는 범위를 좁히지 못합니다. 등호 조건 컬럼을 앞에, 범위와 정렬 컬럼을 뒤에 둡니다.",
     },

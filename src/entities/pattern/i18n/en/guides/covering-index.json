@@ -54,6 +54,7 @@
     },
     {
       "name": "Composite Index Column Order",
+      "slug": "composite-index-order",
       "reason": "With the searched columns first and the columns only read after them, a composite index becomes a covering index. MySQL has no INCLUDE, so this is how it is done there."
     },
     {

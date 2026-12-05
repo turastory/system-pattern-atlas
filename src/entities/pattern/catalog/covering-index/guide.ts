@@ -68,6 +68,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "복합 인덱스 컬럼 순서",
+      slug: "composite-index-order",
       reason:
         "찾는 컬럼을 앞에, 읽기만 하는 컬럼을 뒤에 두면 복합 인덱스가 커버링 인덱스가 됩니다. MySQL에는 INCLUDE가 없어 이렇게 만듭니다.",
     },

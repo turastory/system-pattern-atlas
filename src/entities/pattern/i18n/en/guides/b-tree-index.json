@@ -37,6 +37,7 @@
     },
     {
       "name": "Composite Index Column Order",
+      "slug": "composite-index-order",
       "reason": "A later column alone can't narrow the scan without a condition on the columns before it. Put equality columns first, then range and sort columns."
     },
     {
