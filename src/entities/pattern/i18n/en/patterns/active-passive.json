@@ -1,0 +1,14 @@
+{
+  "summary": "Only one side works in normal times; the standby takes over on a failure.",
+  "description": "The active side takes all requests, and the passive side serves no traffic until a failover. A monitor outside the database notices that the active side stopped answering, promotes the standby, and the app reconnects to it. A cold standby (backups only), a warm standby (a scaled-down copy that runs) and a hot standby (full production capacity) cost more in that order and shorten recovery and data loss. With asynchronous replication a promotion loses the commits the standby never received, and an old primary that takes writes again causes split brain. The scenes replay failovers to the three kinds of standby recorded on PostgreSQL 17.12.",
+  "aliases": [
+    "hot standby",
+    "warm standby",
+    "cold standby",
+    "primary-standby",
+    "active/passive",
+    "failover",
+    "pg_promote",
+    "Multi-AZ"
+  ]
+}

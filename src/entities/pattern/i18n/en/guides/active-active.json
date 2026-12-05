@@ -1,0 +1,48 @@
+{
+  "whenToUse": [
+    "When requests must keep flowing with no takeover delay at a failure. AWS says there is no such thing as failover in multi-site active/active, and with the correct technology choices and implementation it can reduce recovery time to near zero for most disasters.",
+    "When you want requests handled close to the user. AWS says it is common to serve user reads from the Region closest to them (read local). Route 53 supports routing policies based on geoproximity and latency.",
+    "When a second environment at production scale already stands. AWS says most customers find that if they stand up a full environment in a second Region, it makes sense to use it active/active."
+  ],
+  "whenNotToUse": [
+    "When each side must run above half its capacity in normal times. When one of two sides drops out, the other takes every request. In this entry's recording, with both sides at 60%, removing one took the survivor out of nginx too, and from about 1.5 s later every request failed.",
+    "When the same data is changed in several places and there is no rule to merge it. In this entry's PostgreSQL recording, both sides changed the same row and ended with each other's value, and 400 increments ended at 214. DynamoDB global tables in MREC mode keep only the last write.",
+    "When you cannot afford the setup and the cost. AWS calls multi-site active/active the most complex and costly approach to disaster recovery, and says warm standby is more economical if you do not need both Regions to serve users."
+  ],
+  "cases": [
+    {
+      "title": "Amazon DynamoDB: global tables",
+      "scenario": "Replicas in every Region take reads and writes. The default mode (MREC) replicates changes asynchronously, typically within a second, and keeps only the last write for an item changed concurrently. MRSC mode replicates writes synchronously to another Region and supports an RPO of zero, with higher write latency.",
+      "sourceLabel": "Amazon DynamoDB Developer Guide: How global tables work",
+      "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html"
+    },
+    {
+      "title": "Amazon: overprovisioning to survive the loss of an Availability Zone",
+      "scenario": "Provisions capacity ahead so the service keeps working without launching new EC2 instances when an Availability Zone is impaired. With three Availability Zones it overprovisions by 50 percent.",
+      "sourceLabel": "Amazon Builders' Library: Static stability using Availability Zones",
+      "sourceUrl": "https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones"
+    },
+    {
+      "title": "Uber: compute in every region, update from one",
+      "scenario": "A Flink job in each region computes surge pricing. A service running in all regions assigns one primary region to update the results, and assigns another region as primary when that one fails.",
+      "sourceLabel": "Uber Engineering: Disaster Recovery for Multi-Region Kafka at Uber",
+      "sourceUrl": "https://www.uber.com/blog/kafka/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Active-Passive",
+      "slug": "active-passive",
+      "reason": "Use it when writes should be taken in one place only. There are no write conflicts, but a failure pauses traffic while the standby is detected and promoted, and the standby sits idle in normal times."
+    },
+    {
+      "name": "CRDT",
+      "slug": "crdt",
+      "reason": "Use it alongside when several sides must write the same data at once. Merging gives the same result in any order, so writes do not conflict."
+    },
+    {
+      "name": "Disaster Recovery Strategies",
+      "reason": "Look at it to pick a cost that fits your recovery time and data loss targets. AWS orders backup and restore, pilot light, warm standby and multi-site active/active by rising cost and complexity."
+    }
+  ]
+}

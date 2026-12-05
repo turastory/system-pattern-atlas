@@ -1,0 +1,190 @@
+run_id	date	image	case	phase	step	t_ms	node	result	value	note
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	setup	backend		aa-b1 aa-b2	ok	WORK_MS=10	python:3.13-slim, docker --cpus 1, backend.py
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	515.3	aa-b1	up	0.326	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	515.3	aa-b2	up	0.304	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	1011.8	aa-b1	up	0.302	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	1011.8	aa-b2	up	0.322	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	1514.4	aa-b1	up	0.298	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	1514.4	aa-b2	up	0.298	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	2012.9	aa-b1	up	0.301	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	2012.9	aa-b2	up	0.301	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	2511.5	aa-b1	up	0.301	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	2511.5	aa-b2	up	0.281	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	3013.5	aa-b1	up	0.299	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	3013.5	aa-b2	up	0.319	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	3515.0	aa-b1	up	0.299	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	3515.0	aa-b2	up	0.299	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	4013.2	aa-b1	up	0.301	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	4013.2	aa-b2	up	0.301	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	4513.4	aa-b1	up	0.300	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	4513.4	aa-b2	up	0.300	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	5011.9	aa-b1	up	0.301	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	5011.9	aa-b2	up	0.281	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	5516.1	aa-b1	up	0.298	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	5516.1	aa-b2	up	0.298	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	kill	6076.8	aa-b2	ok		SIGKILL to the backend process in aa-b2; the container keeps its address
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	6081.7	aa-b1	up	0.265	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	6081.7	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	6505.7	aa-b1	up	0.708	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	6505.7	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	7005.6	aa-b1	up	0.600	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	7005.6	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	7504.6	aa-b1	up	0.601	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	7504.6	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	8008.2	aa-b1	up	0.596	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	8008.2	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	8504.2	aa-b1	up	0.605	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	8504.2	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	9005.4	aa-b1	up	0.599	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	9005.4	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	9501.8	aa-b1	up	0.605	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	9501.8	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	10003.9	aa-b1	up	0.598	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	10003.9	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	10512.5	aa-b1	up	0.610	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	10512.5	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	11001.7	aa-b1	up	0.593	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	11001.7	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	11508.5	aa-b1	up	0.592	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	11508.5	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	12004.5	aa-b1	up	0.605	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	12004.5	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	12507.3	aa-b1	up	0.597	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	12507.3	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	13003.9	aa-b1	up	0.604	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	13003.9	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	13511.5	aa-b1	up	0.611	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	13511.5	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	14002.1	aa-b1	up	0.591	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	util	14002.1	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	nginx-log		aa-b2	connect() failed (111: Connection refused) while connecting to upstream	1	nginx error log lines in this phase with this reason
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	500.0	aa-lb	b1=15 b2=15 errors=0	p50=12.2 p95=16.1 max=17.3	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	1000.0	aa-lb	b1=15 b2=15 errors=0	p50=11.9 p95=14.2 max=15.2	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	1500.0	aa-lb	b1=15 b2=16 errors=0	p50=11.9 p95=15.1 max=21.3	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	2000.0	aa-lb	b1=15 b2=14 errors=0	p50=11.9 p95=13.8 max=25.3	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	2500.0	aa-lb	b1=15 b2=16 errors=0	p50=11.8 p95=13.1 max=13.1	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	3000.0	aa-lb	b1=15 b2=14 errors=0	p50=12.1 p95=14.6 max=15.0	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	3500.0	aa-lb	b1=15 b2=15 errors=0	p50=12.3 p95=15.3 max=15.7	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	4000.0	aa-lb	b1=15 b2=15 errors=0	p50=12.2 p95=17.6 max=25.6	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	4500.0	aa-lb	b1=15 b2=15 errors=0	p50=11.9 p95=14.3 max=14.3	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	5000.0	aa-lb	b1=15 b2=15 errors=0	p50=11.5 p95=13.9 max=25.5	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	5500.0	aa-lb	b1=15 b2=15 errors=0	p50=11.9 p95=15.4 max=27.6	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	6000.0	aa-lb	b1=15 b2=15 errors=0	p50=12.1 p95=15.1 max=16.8	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	6500.0	aa-lb	b1=30 b2=0 errors=0	p50=13.3 p95=59.4 max=61.6	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	7000.0	aa-lb	b1=30 b2=0 errors=0	p50=11.8 p95=22.7 max=25.9	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	7500.0	aa-lb	b1=30 b2=0 errors=0	p50=11.7 p95=13.5 max=14.9	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	8000.0	aa-lb	b1=30 b2=0 errors=0	p50=12.0 p95=15.4 max=25.1	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	8500.0	aa-lb	b1=30 b2=0 errors=0	p50=11.8 p95=16.9 max=22.1	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	9000.0	aa-lb	b1=30 b2=0 errors=0	p50=11.7 p95=13.6 max=14.8	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	9500.0	aa-lb	b1=30 b2=0 errors=0	p50=11.8 p95=20.6 max=28.9	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	10000.0	aa-lb	b1=30 b2=0 errors=0	p50=11.6 p95=21.7 max=24.3	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	10500.0	aa-lb	b1=31 b2=0 errors=0	p50=11.8 p95=12.8 max=14.4	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	11000.0	aa-lb	b1=30 b2=0 errors=0	p50=11.8 p95=13.6 max=15.3	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	11500.0	aa-lb	b1=29 b2=0 errors=0	p50=11.7 p95=27.7 max=40.4	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	12000.0	aa-lb	b1=30 b2=0 errors=0	p50=11.9 p95=15.4 max=17.2	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	12500.0	aa-lb	b1=31 b2=0 errors=0	p50=11.6 p95=13.6 max=19.4	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	13000.0	aa-lb	b1=29 b2=0 errors=0	p50=12.0 p95=14.2 max=19.2	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	13500.0	aa-lb	b1=31 b2=0 errors=0	p50=11.7 p95=12.8 max=12.9	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	window	14000.0	aa-lb	b1=29 b2=0 errors=0	p50=11.8 p95=22.6 max=26.6	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-60	predict		aa-b1	ok	0.603	survivorUtilization(mean utilization of aa-b1 and aa-b2 before the kill, 1)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	518.0	aa-b1	up	0.606	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	518.0	aa-b2	up	0.602	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	1014.1	aa-b1	up	0.605	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	1014.1	aa-b2	up	0.585	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	1510.3	aa-b1	up	0.605	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	1510.3	aa-b2	up	0.625	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	2010.8	aa-b1	up	0.599	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	2010.8	aa-b2	up	0.599	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	2511.3	aa-b1	up	0.600	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	2511.3	aa-b2	up	0.600	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	3011.7	aa-b1	up	0.600	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	3011.7	aa-b2	up	0.600	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	3513.2	aa-b1	up	0.598	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	3513.2	aa-b2	up	0.598	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	4031.9	aa-b1	up	0.578	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	4031.9	aa-b2	up	0.598	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	4513.1	aa-b1	up	0.624	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	4513.1	aa-b2	up	0.582	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	5014.6	aa-b1	up	0.598	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	5014.6	aa-b2	up	0.618	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	5514.8	aa-b1	up	0.600	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	5514.8	aa-b2	up	0.600	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	kill	6073.7	aa-b2	ok		SIGKILL to the backend process in aa-b2; the container keeps its address
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	6080.5	aa-b1	up	0.530	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	6080.5	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	7560.2	aa-b1	up	0.689	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	7560.2	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	8004.9	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	8004.9	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	8513.7	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	8513.7	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	9008.8	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	9008.8	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	9508.3	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	9508.3	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	10010.7	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	10010.7	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	10503.9	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	10503.9	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	11005.1	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	11005.1	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	11511.0	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	11511.0	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	12010.6	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	12010.6	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	12505.1	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	12505.1	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	13010.6	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	13010.6	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	13512.3	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	13512.3	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	14006.6	aa-b1	up	0.000	busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	util	14006.6	aa-b2	down		busy CPU seconds per second since the last sample (/stats)
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	nginx-log		aa-b2	connect() failed (111: Connection refused) while connecting to upstream	3	nginx error log lines in this phase with this reason
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	nginx-log		aa-b1	upstream timed out (110: Operation timed out) while connecting to upstream	28	nginx error log lines in this phase with this reason
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	nginx-log		aa-lb	no live upstreams while connecting to upstream	858	nginx error log lines in this phase with this reason
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	500.0	aa-lb	b1=30 b2=30 errors=0	p50=11.5 p95=18.0 max=20.9	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	1000.0	aa-lb	b1=30 b2=31 errors=0	p50=11.3 p95=13.1 max=16.8	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	1500.0	aa-lb	b1=30 b2=30 errors=0	p50=11.2 p95=11.8 max=12.2	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	2000.0	aa-lb	b1=30 b2=30 errors=0	p50=11.1 p95=12.0 max=13.4	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	2500.0	aa-lb	b1=30 b2=30 errors=0	p50=11.5 p95=15.6 max=19.5	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	3000.0	aa-lb	b1=30 b2=30 errors=0	p50=11.8 p95=15.9 max=17.7	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	3500.0	aa-lb	b1=30 b2=29 errors=0	p50=13.6 p95=31.0 max=33.3	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	4000.0	aa-lb	b1=30 b2=30 errors=0	p50=11.5 p95=32.8 max=37.3	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	4500.0	aa-lb	b1=30 b2=31 errors=0	p50=11.4 p95=16.1 max=22.6	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	5000.0	aa-lb	b1=30 b2=30 errors=0	p50=12.0 p95=14.7 max=16.8	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	5500.0	aa-lb	b1=30 b2=29 errors=0	p50=11.9 p95=14.8 max=16.7	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	6000.0	aa-lb	b1=30 b2=30 errors=0	p50=12.5 p95=27.7 max=82.2	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	6500.0	aa-lb	b1=47 b2=0 errors=13	p50=81.3 p95=97.0 max=107.9	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	7000.0	aa-lb	b1=47 b2=0 errors=14	p50=80.4 p95=103.2 max=118.9	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	7500.0	aa-lb	b1=8 b2=0 errors=51	p50=75.8 p95=93.6 max=93.6	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	8000.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	8500.0	aa-lb	b1=0 b2=0 errors=61	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	9000.0	aa-lb	b1=0 b2=0 errors=59	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	9500.0	aa-lb	b1=0 b2=0 errors=61	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	10000.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	10500.0	aa-lb	b1=0 b2=0 errors=59	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	11000.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	11500.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	12000.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	12500.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	13000.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	13500.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	window	14000.0	aa-lb	b1=0 b2=0 errors=60	p50= p95= max=	requests started in this 500 ms window
+active-active/lb	2026-12-05	nginx:1.29.3-alpine	lb	rate-120	predict		aa-b1	ok	1.202	survivorUtilization(mean utilization of aa-b1 and aa-b2 before the kill, 1)
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	setup	publication		a	ok	CREATE PUBLICATION pub FOR TABLE counters	wal_level=logical
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	setup	publication		b	ok	CREATE PUBLICATION pub FOR TABLE counters	wal_level=logical
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	setup	subscription		a	ok	CREATE SUBSCRIPTION sub_a CONNECTION 'host=aa-pgb port=5432 user=postgres dbname=postgres' PUBLICATION pub WITH (origin = none, copy_data = false)	a applies the changes made on aa-pgb
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	setup	subscription		b	ok	CREATE SUBSCRIPTION sub_b CONNECTION 'host=aa-pga port=5432 user=postgres dbname=postgres' PUBLICATION pub WITH (origin = none, copy_data = false)	b applies the changes made on aa-pga
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	same-key	write		a	ok	UPDATE counters SET owner = 'a' WHERE id = 'same'	both subscriptions disabled
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	same-key	write		b	ok	UPDATE counters SET owner = 'b' WHERE id = 'same'	both subscriptions disabled
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	same-key	read		a	ok	b	owner after both subscriptions caught up
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	same-key	read		b	ok	a	owner after both subscriptions caught up
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	counter	write	757.3	a	ok	200	UPDATE counters SET n = n + 1 WHERE id = 'counter', one at a time, replication running
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	counter	write	759.5	b	ok	200	UPDATE counters SET n = n + 1 WHERE id = 'counter', one at a time, replication running
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	counter	read		a	ok	214	n after both caught up; 400 increments were acknowledged
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	counter	read		b	ok	214	n after both caught up; 400 increments were acknowledged
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	home	home		a	ok	user:2	homeSide(key, ['a', 'b'])
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	home	home		b	ok	user:1	homeSide(key, ['a', 'b'])
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	home	read		a	ok	user:1=200 user:2=200	2 clients, each 100 increments per key, sent to the key's home
+active-active/conflict	2026-12-05	postgres:17.12 (17.12 (Debian 17.12-1.pgdg13+1))	conflict	home	read		b	ok	user:1=200 user:2=200	2 clients, each 100 increments per key, sent to the key's home

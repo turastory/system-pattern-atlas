@@ -1,0 +1,91 @@
+import type {
+  Outcome,
+  SameKeyStep,
+  WriteMode,
+} from "@/entities/pattern/catalog/active-active/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the active-active scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "액티브-액티브 실행 기록",
+    rate: (rate: number) => `초당 ${rate}건, 요청당 CPU 10ms`,
+    lb: "nginx",
+    p50: (ms: string) => `p50 ${ms}`,
+    failed: (count: number) => `실패 ${count}건`,
+    lbSteps: {
+      both: "두 쪽이 나눠 받음",
+      killed: "b2 프로세스 중지",
+      alone: "b1이 혼자 받음",
+      out: "b1도 빠짐: no live upstreams",
+    },
+    down: "중지",
+    out: "빠짐",
+    sideA: "a",
+    sideB: "b",
+    sameKeySteps: {
+      start: "두 쪽 모두 owner = init",
+      write: "구독을 멈추고 각자 씀",
+      replicate: "구독을 다시 켬",
+      settled: "복제가 끝남",
+    } satisfies Record<SameKeyStep, string>,
+    homeHeader: (n: number) => `키마다 증가 ${n}번 확인`,
+    bothSides: "양쪽에서 씀",
+    homeOn: (side: string) => `홈 ${side}`,
+    model: "모델",
+    modes: { async: "비동기 복제", sync: "다른 리전 확인" } satisfies Record<WriteMode, string>,
+    local: "로컬 커밋",
+    rtt: "리전 간 왕복",
+    done: (ms: number) => `${ms}ms`,
+    outcome: {
+      balanced: "고르게 나눔",
+      absorbed: "남은 쪽이 받음",
+      "all-failed": "모든 요청 실패",
+      diverged: "두 쪽이 갈라짐",
+      converged: "두 쪽이 같음",
+      "slower-writes": "쓰기마다 왕복",
+    } satisfies Record<Outcome, string>,
+  },
+  en: {
+    title: "Recorded active-active runs",
+    rate: (rate: number) => `${rate} requests/s, 10 ms CPU each`,
+    lb: "nginx",
+    p50: (ms: string) => `p50 ${ms}`,
+    failed: (count: number) => `${count} failed`,
+    lbSteps: {
+      both: "Both sides share requests",
+      killed: "b2 process killed",
+      alone: "b1 takes everything",
+      out: "b1 out too: no live upstreams",
+    },
+    down: "down",
+    out: "out",
+    sideA: "a",
+    sideB: "b",
+    sameKeySteps: {
+      start: "owner = init on both sides",
+      write: "Subscriptions off, each side writes",
+      replicate: "Subscriptions back on",
+      settled: "Replication done",
+    } satisfies Record<SameKeyStep, string>,
+    homeHeader: (n: number) => `${n} increments acknowledged per key`,
+    bothSides: "written on both",
+    homeOn: (side: string) => `home ${side}`,
+    model: "model",
+    modes: { async: "async replication", sync: "confirmed remotely" } satisfies Record<
+      WriteMode,
+      string
+    >,
+    local: "local commit",
+    rtt: "cross-region round trip",
+    done: (ms: number) => `${ms} ms`,
+    outcome: {
+      balanced: "Evenly shared",
+      absorbed: "Survivor takes it",
+      "all-failed": "Every request fails",
+      diverged: "Sides diverge",
+      converged: "Sides agree",
+      "slower-writes": "A round trip per write",
+    } satisfies Record<Outcome, string>,
+  },
+} as const satisfies Record<Locale, unknown>;

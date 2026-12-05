@@ -1,0 +1,58 @@
+{
+  "whenToUse": [
+    "When writes must be taken in one place only. Writes always go to the one active side, so no two places change the same data and conflict. AWS says that with active/passive strategies, writes occur only to the primary Region.",
+    "When a short pause at a failure is acceptable. Detection, promotion and reconnection take time before the standby takes over. In this entry's recording that was a little over a second (PostgreSQL 17.12); Amazon RDS Multi-AZ failovers typically take 60 to 120 seconds, and GitHub saw 10 to 13 seconds in most cases.",
+    "When you prepare for the loss of one server or one Availability Zone. Amazon RDS Multi-AZ keeps a synchronous standby in another Availability Zone and fails over automatically. AWS describes pilot light and warm standby as active/passive forms of disaster recovery."
+  ],
+  "whenNotToUse": [
+    "When downtime must be close to zero. The standby starts working only after the failure is noticed. AWS says multi-site active/active, with several Regions serving traffic at once, can reduce recovery time to near zero.",
+    "When you cannot test the standby's capacity and the failover. In this entry's recording, a standby with a quarter of the CPU did a third of the old primary's inserts per second after promotion. AWS says to regularly assess and test your disaster recovery strategy.",
+    "When you fail over automatically on a network where you cannot tell whether the active side is alive. Promoting without a way to stop the old primary lets both servers take writes. The PostgreSQL docs say the old primary must be told it is no longer the primary (STONITH)."
+  ],
+  "cases": [
+    {
+      "title": "Amazon RDS: Multi-AZ DB instance",
+      "scenario": "Replicates synchronously to a standby in another Availability Zone and fails over automatically. The standby does not serve reads. A failover changes the DB instance's DNS record to the standby and typically takes 60 to 120 seconds.",
+      "sourceLabel": "Amazon RDS User Guide: Multi-AZ DB instance deployments",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+    },
+    {
+      "title": "GitHub: MySQL failover with orchestrator",
+      "scenario": "When orchestrator detects a failed primary, it promotes a replica to be the new primary. It communicates the change to Consul, and HAProxy redirects client traffic to the new primary. Total outage was 10 to 13 seconds in most cases and up to 25 seconds in extreme cases. Semi-synchronous replication on local data center replicas is meant to make failovers lossless.",
+      "sourceLabel": "GitHub Blog: MySQL High Availability at GitHub",
+      "sourceUrl": "https://github.blog/engineering/infrastructure/mysql-high-availability-at-github/"
+    },
+    {
+      "title": "Patroni: automatic PostgreSQL failover",
+      "scenario": "The leader lock has a ttl (30 s by default), and the loop sleeps loop_wait (10 s by default). Patroni requires loop_wait + 2 * retry_timeout <= ttl, and a follower lagging more than maximum_lag_on_failover bytes does not take part in the leader election.",
+      "sourceLabel": "Patroni docs: Dynamic Configuration Settings",
+      "sourceUrl": "https://patroni.readthedocs.io/en/latest/dynamic_configuration.html"
+    },
+    {
+      "title": "Uber: active/passive mode for Kafka consumers",
+      "scenario": "Only one consumer with a given name reads in the primary region. When the primary region fails, the consumer fails over to another region, and an offset sync job keeps the two regions' offsets in step.",
+      "sourceLabel": "Uber Engineering: Disaster Recovery for Multi-Region Kafka at Uber",
+      "sourceUrl": "https://www.uber.com/blog/kafka/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Active-Active",
+      "slug": "active-active",
+      "reason": "Use it when the standby side should work in normal times too. There is no takeover delay, but the survivors' spare capacity and write conflicts need their own answers."
+    },
+    {
+      "name": "Semi-Synchronous Replication",
+      "slug": "semi-sync-replication",
+      "reason": "Use it alongside to lose fewer commits on promotion. It holds the commit reply until at least one replica says it received the change."
+    },
+    {
+      "name": "DNS Failover",
+      "reason": "Use it alongside so the app finds the new active side. Addresses that fail health checks are dropped from DNS answers and the standby's address is returned."
+    },
+    {
+      "name": "Virtual IP Failover",
+      "reason": "Use it alongside to fail over without changing client settings. The standby machine takes over the virtual IP."
+    }
+  ]
+}

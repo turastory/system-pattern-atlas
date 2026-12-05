@@ -1,0 +1,56 @@
+run_id	date	image	server_version	case	step	t_ms	node	result	value	note
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	config		primary	ok	1	docker --cpus
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	config		standby	ok		no running standby; a new server (docker --cpus 1) is restored from the backup on failure
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	tps		primary	ok	11237	inserts per second, 8 connections for 4000 ms
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	backup		primary	ok	44947	rows in orders when pg_basebackup finished
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	kill	0.0	primary	ok		docker kill ap-pg0 returned (the command took 99.5 ms); t_ms counts from here
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	probe	-567.5	primary	ok		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	probe	-65.4	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	probe	436.9	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	probe	939.0	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	detected	939.0	standby	ok		3 misses in a row
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	promote-start	939.1	standby	ok		docker run ap-pgc from the backup volume
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	restored	1183.3	standby	ok		restored server accepted SELECT 1; write target switched
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	first-write	1232.0	standby	ok	4	first acknowledged insert of this writer on the new primary
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	first-write	1232.1	standby	ok	2	first acknowledged insert of this writer on the new primary
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	first-write	1232.2	standby	ok	3	first acknowledged insert of this writer on the new primary
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	first-write	1232.3	standby	ok	1	first acknowledged insert of this writer on the new primary
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	acked-on-primary		primary	ok	17578	inserts the old primary acknowledged to 4 writers (the last ones may arrive while docker kill runs)
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	lost		standby	lost	13165	acknowledged by the old primary, missing on the new primary
+postgresql/cold	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cold	tps		standby	ok	14007	inserts per second on the new primary, 8 connections for 4000 ms
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	config		primary	ok	1	docker --cpus
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	config		standby	ok	0.25	docker --cpus; streaming replication (asynchronous)
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	tps		primary	ok	10358	inserts per second, 8 connections for 4000 ms
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	kill	0.0	primary	ok		docker kill ap-pg0 returned (the command took 123.1 ms); t_ms counts from here
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	probe	-597.4	primary	ok		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	probe	-95.8	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	probe	405.4	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	probe	907.9	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	detected	908.0	standby	ok		3 misses in a row
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	promote-start	908.0	standby	ok		SELECT pg_promote() on the standby
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	promoted	1031.6	standby	ok		pg_promote() returned true; write target switched
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	first-write	1072.0	standby	ok	4	first acknowledged insert of this writer on the new primary
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	first-write	1072.1	standby	ok	1	first acknowledged insert of this writer on the new primary
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	first-write	1072.1	standby	ok	3	first acknowledged insert of this writer on the new primary
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	first-write	1072.1	standby	ok	2	first acknowledged insert of this writer on the new primary
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	acked-on-primary		primary	ok	13619	inserts the old primary acknowledged to 4 writers (the last ones may arrive while docker kill runs)
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	lost		standby	none	0	acknowledged by the old primary, missing on the new primary
+postgresql/warm	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	warm	tps		standby	ok	3407	inserts per second on the new primary, 8 connections for 4000 ms
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	config		primary	ok	1	docker --cpus
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	config		standby	ok	1	docker --cpus; streaming replication (asynchronous)
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	tps		primary	ok	11221	inserts per second, 8 connections for 4000 ms
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	kill	0.0	primary	ok		docker kill ap-pg0 returned (the command took 130.1 ms); t_ms counts from here
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	probe	-603.8	primary	ok		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	probe	-102.4	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	probe	399.3	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	probe	900.7	primary	miss		SELECT 1 on the primary; interval 500 ms, failureThreshold 3
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	detected	900.7	standby	ok		3 misses in a row
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	promote-start	900.7	standby	ok		SELECT pg_promote() on the standby
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	promoted	1015.0	standby	ok		pg_promote() returned true; write target switched
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	first-write	1063.0	standby	ok	3	first acknowledged insert of this writer on the new primary
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	first-write	1063.1	standby	ok	1	first acknowledged insert of this writer on the new primary
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	first-write	1063.2	standby	ok	2	first acknowledged insert of this writer on the new primary
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	first-write	1063.2	standby	ok	4	first acknowledged insert of this writer on the new primary
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	acked-on-primary		primary	ok	14087	inserts the old primary acknowledged to 4 writers (the last ones may arrive while docker kill runs)
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	lost		standby	none	0	acknowledged by the old primary, missing on the new primary
+postgresql/hot	2026-12-05	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hot	tps		standby	ok	13940	inserts per second on the new primary, 8 connections for 4000 ms

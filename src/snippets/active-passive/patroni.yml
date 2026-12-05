@@ -1,0 +1,58 @@
+# Patroni 4 config for one node of a PostgreSQL primary-standby pair (the other node differs only
+# in name and addresses). Patroni runs next to PostgreSQL, holds the leader lock in etcd and
+# promotes a standby when the leader stops renewing it.
+# https://patroni.readthedocs.io/en/latest/yaml_configuration.html
+# https://patroni.readthedocs.io/en/latest/dynamic_configuration.html
+#
+# Failure detection and loss bound:
+# - ttl: the TTL of the leader lock, in seconds (default 30). A shorter ttl fails over sooner and
+#   also on a primary that is only slow.
+# - loop_wait: seconds the loop sleeps (default 10). retry_timeout: timeout for DCS and
+#   PostgreSQL operation retries (default 10). Patroni requires loop_wait + 2 * retry_timeout <= ttl.
+# - maximum_lag_on_failover: a follower lagging more bytes than this does not take part in the
+#   leader election. In asynchronous mode this bounds the loss on failover (worst case, plus the
+#   data written in the last ttl seconds).
+# - synchronous_mode: on makes a commit wait for a synchronous standby, and Patroni promotes only a
+#   standby certain to hold every acknowledged transaction. The cost is commit latency, and writes
+#   may stop while no synchronous standby is available.
+#
+# research/verify/active-passive/verify-config.sh runs `patroni --validate-config` on this file.
+
+scope: orders
+name: pg-a
+
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: pg-a:8008
+
+etcd3:
+  hosts:
+    - etcd-1:2379
+    - etcd-2:2379
+    - etcd-3:2379
+
+bootstrap:
+  dcs:
+    ttl: 30
+    loop_wait: 10
+    retry_timeout: 10
+    maximum_lag_on_failover: 1048576
+    synchronous_mode: false
+    postgresql:
+      use_pg_rewind: true
+      parameters:
+        wal_level: replica
+        hot_standby: "on"
+
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: pg-a:5432
+  data_dir: /var/lib/postgresql/data
+  bin_dir: /usr/lib/postgresql/17/bin
+  authentication:
+    superuser:
+      username: postgres
+      password: change-me
+    replication:
+      username: replicator
+      password: change-me

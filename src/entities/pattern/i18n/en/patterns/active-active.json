@@ -1,0 +1,14 @@
+{
+  "summary": "Several sides share the work at the same time.",
+  "description": "A load balancer or DNS in front splits requests over several sides, and every side works in normal times. When a side drops out, the others take its share with no takeover step, so each side must keep enough spare capacity for the survivors. When every side takes writes, changing the same data at once causes write conflicts: give each key one side for its writes, merge with CRDTs, or wait for another region to confirm and pay the cross-region latency. The scenes replay runs recorded with nginx 1.29.3 and PostgreSQL 17.12.",
+  "aliases": [
+    "active/active",
+    "multi-site active/active",
+    "multi-region active-active",
+    "multi-master",
+    "write partitioned",
+    "write local",
+    "N+1",
+    "static stability"
+  ]
+}
