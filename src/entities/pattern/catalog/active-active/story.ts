@@ -32,6 +32,7 @@ export const STORY: Record<
         term: "정적 안정성",
         gloss:
           "의존 대상이 망가져도 새 용량을 띄우지 않고 지금 있는 자원으로 계속 일하는 설계입니다.",
+        slug: "static-stability",
       },
       {
         term: "쓰기 충돌",
@@ -149,6 +150,7 @@ export const STORY: Record<
         term: "Static stability",
         gloss:
           "A design that keeps working on the resources it has when a dependency is impaired, without launching new capacity.",
+        slug: "static-stability",
       },
       {
         term: "Write conflict",

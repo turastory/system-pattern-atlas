@@ -1,0 +1,14 @@
+{
+  "summary": "Spreads resources across multiple isolated Availability Zones within a region so the workload survives the loss of one zone.",
+  "description": "An Availability Zone is a group of data centers with its own power, networking and cooling, linked to the other zones of its Region with low latency. With replicas spread over several zones, the other zones keep serving when one stops. After a zone is lost, requests sent to it fail until it is taken out, the capacity left shrinks, and replacement replicas may stay Pending under the placement rules. A zone that only slows down can still pass health checks and stay in, so its traffic has to be shifted away as a whole. The scenes are local runs that emulate three zones on k3s.",
+  "aliases": [
+    "availability zone",
+    "Multi-AZ",
+    "zone redundancy",
+    "zone-redundant",
+    "topology spread constraints",
+    "topology.kubernetes.io/zone",
+    "zonal shift",
+    "AZ evacuation"
+  ]
+}

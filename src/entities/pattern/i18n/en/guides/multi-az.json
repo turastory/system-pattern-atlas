@@ -1,0 +1,63 @@
+{
+  "whenToUse": [
+    "When the workload must survive the failure of one data center. An AWS Availability Zone is a group of data centers with independent power, networking and connectivity, and zones of the same Region do not share generators or cooling equipment. An application that uses several zones is better isolated from issues that hit the physical infrastructure of one.",
+    "When the data cannot leave the Region. Azure recommends deploying across multiple availability zones as the primary way to maximize availability for workloads constrained to a single region by data residency requirements. The replicas stay inside the region.",
+    "When synchronous replication latency between zones is acceptable. AWS says the zones of a Region are close enough for synchronous replication with single-digit millisecond latency, and Azure aims for inter-zone round trips under about 2 milliseconds. Amazon RDS Multi-AZ accepts this latency to replicate synchronously to a standby in another zone."
+  ],
+  "whenNotToUse": [
+    "When the workload must also survive the loss of a whole Region. Azure says availability zones don't protect against a full-region outage. Disaster recovery strategies across Regions cover that case.",
+    "When the zones left after a loss would not have enough capacity. AWS explains that a service deployed across three Availability Zones loses a third of its capacity with one zone, which can lead to overload. It holds only together with static stability, which keeps enough capacity in the zones left in advance.",
+    "When chatty components would pile up inter-zone latency. Azure names zonal deployment of chatty virtual machines in one zone as an option for latency-sensitive workloads. Amazon RDS also says Multi-AZ instances can have higher write and commit latency than Single-AZ because of synchronous replication."
+  ],
+  "cases": [
+    {
+      "title": "AWS Tokyo Region: cooling failure in one Availability Zone (2019)",
+      "scenario": "A control system bug made the redundant cooling of one Availability Zone fail together, and some EC2 servers shut down from overheating. Customers running thoroughly across multiple zones maintained availability throughout, and EC2 and EBS in the other zones were not affected. Some customers using ALB with AWS WAF or sticky sessions still saw more Internal Server Errors than expected despite running in several zones.",
+      "sourceLabel": "AWS: Summary of the Amazon EC2 Issues in the Asia Pacific (Tokyo) Region",
+      "sourceUrl": "https://aws.amazon.com/message/56489/"
+    },
+    {
+      "title": "Slack: a button that drains an Availability Zone",
+      "scenario": "On June 30, 2021 a network disruption hit one Availability Zone of Slack's cloud provider, and users saw errors although the service spanned several zones. Slack classified it as a gray failure, where components see availability differently, and built a drain with the goal of removing a zone's traffic within 5 minutes. It sets Envoy weights to zero so new requests go to other zones.",
+      "sourceLabel": "Slack Engineering: Slack's Migration to a Cellular Architecture",
+      "sourceUrl": "https://slack.engineering/slacks-migration-to-a-cellular-architecture/"
+    },
+    {
+      "title": "Amazon RDS: Multi-AZ DB instances",
+      "scenario": "Replicates synchronously to a standby instance in another Availability Zone and fails over to it automatically. The standby does not serve reads. A failover points the DB instance's DNS record at the standby and typically takes 60 to 120 seconds.",
+      "sourceLabel": "Amazon RDS User Guide: Multi-AZ DB instance deployments",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+    },
+    {
+      "title": "Kubernetes: running in multiple zones",
+      "scenario": "The kubelet labels nodes with their zone, and topology spread constraints spread pods over the zones. Kubernetes itself does not create nodes, so healing a cluster after a whole-zone disruption is left to tools such as the Cluster API. The docs also recommend replicating control plane components across at least three zones.",
+      "sourceLabel": "Kubernetes docs: Running in multiple zones",
+      "sourceUrl": "https://kubernetes.io/docs/setup/best-practices/multiple-zones/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Static Stability",
+      "slug": "static-stability",
+      "reason": "Use together. A multi-AZ deployment holds only when the zones left already have the capacity to carry the load after one is lost."
+    },
+    {
+      "name": "Active-Passive",
+      "slug": "active-passive",
+      "reason": "Use it for components that take writes in one place, such as a database, across zones. Amazon RDS Multi-AZ keeps a standby in another zone and fails over to it."
+    },
+    {
+      "name": "Active-Active",
+      "slug": "active-active",
+      "reason": "Use it when stateless servers in every zone all take requests. The scenes of this entry have this shape."
+    },
+    {
+      "name": "Disaster Recovery Strategies",
+      "reason": "Use them against the loss of a whole Region. A multi-AZ deployment covers failures inside a Region, disaster recovery strategies cover the Region itself."
+    },
+    {
+      "name": "Cell-Based Architecture",
+      "reason": "Use it to confine a service to each zone so a whole zone can be drained. Slack moved to this structure after an Availability Zone failure."
+    }
+  ]
+}

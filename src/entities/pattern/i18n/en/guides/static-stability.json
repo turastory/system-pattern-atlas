@@ -1,0 +1,60 @@
+{
+  "origin": "The Amazon Builders' Library article 'Static stability using Availability Zones' described it under this name, and the AWS Fault Isolation Boundaries whitepaper calls static stability a concept deeply ingrained in how AWS designs its services.",
+  "whenToUse": [
+    "When new resources may not be creatable during the failure. AWS explains that letting Auto Scaling replace lost instances creates a dependency on the EC2 control plane, and that control plane systems are necessarily more complex than those in the data plane. In this entry's local recording, with zones emulated on k3s, 115 of 653 requests got 503 during the 10.9 s spent waiting for replacement pods. Before the failure it was 9 of 486.",
+    "When existing work must go on while the control plane is down. Amazon EC2 keeps the configuration of running instances in the data plane as a read-only copy of the control plane's information, so the data plane works without the control plane. In the same local recording, requests were still served after the k3s server was killed; only the command to add pods failed.",
+    "When the load must be served through the loss of one Availability Zone. Amazon overprovisions by 50 percent for services that use three Availability Zones, so the zones left take the load when one is impaired."
+  ],
+  "whenNotToUse": [
+    "When the cost of spare capacity cannot be carried. With three zones you always run 50% more than the load needs. The AWS disaster recovery whitepaper says provisioning less and depending on Auto Scaling costs less but is less resilient.",
+    "When noticing and removing the failure is a separate problem. Pre-provisioned capacity is used only after the failed zone is taken out. In this entry's local recording, with zones emulated on k3s and 9 pods, 332 of 1,021 requests still timed out in the 17.0 s before Kubernetes took zone-a out.",
+    "When the last known state would lead to wrong behavior. Running on the last configuration received misses the changes made since. AWS notes that the service might not have the most recent updates."
+  ],
+  "cases": [
+    {
+      "title": "Amazon EC2: control plane and data plane",
+      "scenario": "Launching instances is control plane work; the packets running instances send and receive are data plane work. When the control plane is impaired, the traffic that worked before keeps working. The configuration of running instances is kept in the data plane as a read-only copy of the control plane's information.",
+      "sourceLabel": "Amazon Builders' Library: Static stability using Availability Zones",
+      "sourceUrl": "https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones"
+    },
+    {
+      "title": "AWS services: 50% more over three Availability Zones",
+      "scenario": "A load-balanced service runs in three Availability Zones overprovisioned by 50 percent. Each zone normally runs at 66 percent of the level it was load-tested for, and when one zone is impaired the others take the load with no action. All capacity needed during an impairment is already provisioned.",
+      "sourceLabel": "Amazon Builders' Library: Static stability using Availability Zones",
+      "sourceUrl": "https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones"
+    },
+    {
+      "title": "AWS disaster recovery: hot standby",
+      "scenario": "AWS says that Auto Scaling is a control plane activity, so depending on it lowers the resiliency of a recovery strategy. It calls a recovery Region provisioned for the full production load a statically stable configuration, hot standby, and recommends using only data plane operations in a failover.",
+      "sourceLabel": "AWS whitepaper: Disaster recovery options in the cloud",
+      "sourceUrl": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+    },
+    {
+      "title": "Kubernetes: when the API server stops",
+      "scenario": "With the API server down, pods and services cannot be started or updated, but existing pods and services keep working unless they depend on the Kubernetes API. Kubelets that cannot reach it keep running the same pods and provide the same service proxying.",
+      "sourceLabel": "Kubernetes docs: Troubleshooting Clusters",
+      "sourceUrl": "https://kubernetes.io/docs/tasks/debug/debug-cluster/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Multi-AZ Deployment",
+      "slug": "multi-az",
+      "reason": "Use together. Spreading over zones is what leaves capacity after one zone is lost; static stability makes that capacity enough."
+    },
+    {
+      "name": "Horizontal Pod Autoscaler",
+      "reason": "Use it to add capacity as the load grows. Static stability keeps the capacity a failure needs in advance instead of autoscaling it at the time."
+    },
+    {
+      "name": "Active-Active",
+      "slug": "active-active",
+      "reason": "Use it when several sides take requests at once. Leaving each side enough room to carry the load when another drops out is static stability."
+    },
+    {
+      "name": "Graceful Degradation",
+      "slug": "graceful-degradation",
+      "reason": "Use it to keep working with fewer features when a dependency fails. AWS describes data planes that keep operating in a predictable, possibly degraded mode when a dependency fails as graceful degradation."
+    }
+  ]
+}

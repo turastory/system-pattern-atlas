@@ -1,0 +1,41 @@
+# Pre-provision for the loss of one zone out of three.
+# The load needs 6 replicas. With 3 zones, one zone may be lost, so the 2 that remain must carry
+# all 6: 3 per zone, 9 in total (50% more than the load needs).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 9
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      topologySpreadConstraints:
+        # 3 per zone. minDomains 3 keeps pods Pending instead of packing them into fewer zones
+        # when a zone has no node.
+        - maxSkew: 1
+          minDomains: 3
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app: web
+      containers:
+        - name: app
+          image: registry.example.com/web:1.0.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 500m
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 8080
+            periodSeconds: 5
