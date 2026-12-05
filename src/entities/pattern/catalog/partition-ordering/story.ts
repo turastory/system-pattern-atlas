@@ -102,6 +102,7 @@ export const STORY: Record<
         term: "핫 파티션",
         gloss:
           "인기 키가 몰려 다른 파티션보다 훨씬 많은 레코드를 받는 파티션입니다. 그 파티션의 컨슈머만 밀립니다.",
+        slug: "hot-partition",
       },
     ],
     chapters: [
@@ -220,6 +221,7 @@ export const STORY: Record<
         term: "Hot partition",
         gloss:
           "A partition that gets far more records than the others because a popular key lands there. Only its consumer falls behind.",
+        slug: "hot-partition",
       },
     ],
     chapters: [

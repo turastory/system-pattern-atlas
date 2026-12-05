@@ -49,6 +49,7 @@
     },
     {
       "name": "Hot Partition",
+      "slug": "hot-partition",
       "reason": "The price of per-key order. Routing a key to one partition for ordering makes only the popular key's partition fall behind."
     }
   ]

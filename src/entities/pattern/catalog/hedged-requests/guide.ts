@@ -75,6 +75,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "꼬리 지연 증폭",
+      slug: "tail-latency-amplification",
       reason:
         "헤지 요청이 막는 문제입니다. 요청 하나가 여러 서버의 응답을 모두 기다리면 가장 느린 서버가 전체 지연을 정합니다.",
     },

@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "핫 파티션",
+      slug: "hot-partition",
       reason:
         "키 단위 순서의 대가입니다. 순서를 위해 같은 키를 한 파티션에 몰면 인기 키의 파티션만 밀립니다.",
     },

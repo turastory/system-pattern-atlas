@@ -60,6 +60,7 @@
     },
     {
       "name": "Tail Latency Amplification",
+      "slug": "tail-latency-amplification",
       "reason": "The problem hedged requests prevent. When a request waits for responses from many servers, the slowest one sets the overall latency."
     }
   ]
