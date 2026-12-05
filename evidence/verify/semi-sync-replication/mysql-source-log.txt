@@ -1,0 +1,3 @@
+# ss-my0 log: 2026-12-04T09:23:31.493571Z 9 [Warning] [MY-011153] [Repl] Timeout waiting for reply of binlog (file: binlog.000002, pos: 380), semi-sync up to file , position 0.
+# ss-my0 log: 2026-12-04T09:23:52.501996Z 13 [Warning] [MY-011153] [Repl] Timeout waiting for reply of binlog (file: binlog.000002, pos: 7522168), semi-sync up to file binlog.000002, position 7521884.
+# ss-my0 log: 2026-12-04T09:23:54.590759Z 13 [Warning] [MY-011153] [Repl] Timeout waiting for reply of binlog (file: binlog.000002, pos: 7522454), semi-sync up to file binlog.000002, position 7522168.

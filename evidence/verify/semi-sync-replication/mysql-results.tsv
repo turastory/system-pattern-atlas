@@ -1,0 +1,165 @@
+run_id	date	image	server_version	case	t_ms	node	metric	value	note
+mysql/defaults	2026-12-04	mysql:8.4.13	8.4.13	defaults	0.0	ss-my0	rpl_semi_sync_source_timeout	10000	value after INSTALL PLUGIN, before this script changes it
+mysql/defaults	2026-12-04	mysql:8.4.13	8.4.13	defaults	0.0	ss-my0	rpl_semi_sync_source_wait_point	AFTER_SYNC	value after INSTALL PLUGIN, before this script changes it
+mysql/defaults	2026-12-04	mysql:8.4.13	8.4.13	defaults	0.0	ss-my0	rpl_semi_sync_source_wait_for_replica_count	1	value after INSTALL PLUGIN, before this script changes it
+mysql/defaults	2026-12-04	mysql:8.4.13	8.4.13	defaults	0.0	ss-my0	rpl_semi_sync_source_wait_no_replica	1	value after INSTALL PLUGIN, before this script changes it
+mysql/defaults	2026-12-04	mysql:8.4.13	8.4.13	defaults	0.0	ss-my0	sync_binlog	1	value after INSTALL PLUGIN, before this script changes it
+mysql/defaults	2026-12-04	mysql:8.4.13	8.4.13	defaults	0.0	ss-my0	innodb_flush_log_at_trx_commit	1	value after INSTALL PLUGIN, before this script changes it
+mysql/latency/async	2026-12-04	mysql:8.4.13	8.4.13	latency/async	0.0	client	commits	600	one-row autocommit INSERT, 6 rounds of 100 interleaved with the other modes
+mysql/latency/async	2026-12-04	mysql:8.4.13	8.4.13	latency/async	0.0	client	median_ms	1.106	
+mysql/latency/async	2026-12-04	mysql:8.4.13	8.4.13	latency/async	0.0	client	p99_ms	3.330	
+mysql/latency/async	2026-12-04	mysql:8.4.13	8.4.13	latency/async	0.0	ss-my0	yes_tx_delta	0	Rpl_semi_sync_source_yes_tx increase over the measured commits
+mysql/latency/semisync-count-1	2026-12-04	mysql:8.4.13	8.4.13	latency/semisync-count-1	0.0	client	commits	600	one-row autocommit INSERT, 6 rounds of 100 interleaved with the other modes
+mysql/latency/semisync-count-1	2026-12-04	mysql:8.4.13	8.4.13	latency/semisync-count-1	0.0	client	median_ms	1.068	
+mysql/latency/semisync-count-1	2026-12-04	mysql:8.4.13	8.4.13	latency/semisync-count-1	0.0	client	p99_ms	3.683	
+mysql/latency/semisync-count-1	2026-12-04	mysql:8.4.13	8.4.13	latency/semisync-count-1	0.0	ss-my0	yes_tx_delta	600	Rpl_semi_sync_source_yes_tx increase over the measured commits
+mysql/latency/semisync-count-2	2026-12-04	mysql:8.4.13	8.4.13	latency/semisync-count-2	0.0	client	commits	600	one-row autocommit INSERT, 6 rounds of 100 interleaved with the other modes
+mysql/latency/semisync-count-2	2026-12-04	mysql:8.4.13	8.4.13	latency/semisync-count-2	0.0	client	median_ms	1.017	
+mysql/latency/semisync-count-2	2026-12-04	mysql:8.4.13	8.4.13	latency/semisync-count-2	0.0	client	p99_ms	4.472	
+mysql/latency/semisync-count-2	2026-12-04	mysql:8.4.13	8.4.13	latency/semisync-count-2	0.0	ss-my0	yes_tx_delta	600	Rpl_semi_sync_source_yes_tx increase over the measured commits
+mysql/applied-after-ack	2026-12-04	mysql:8.4.13	8.4.13	applied-after-ack	0.0	ss-my1	rows_per_update	5000	
+mysql/applied-after-ack	2026-12-04	mysql:8.4.13	8.4.13	applied-after-ack	0.0	ss-my1	stale_reads	50	of 50: replica read right after the semisync commit returned
+mysql/visibility/AFTER_COMMIT	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_COMMIT	31.7	ss-my1,ss-my2	event	paused	
+mysql/visibility/AFTER_COMMIT	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_COMMIT	31.8	A	invoke	INSERT id 9001	
+mysql/visibility/AFTER_COMMIT	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_COMMIT	535.3	B	read_on_source	visible	
+mysql/visibility/AFTER_COMMIT	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_COMMIT	532.8	B	invoke	SELECT id 9001	
+mysql/visibility/AFTER_COMMIT	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_COMMIT	1588.9	ss-my1,ss-my2	event	unpaused	
+mysql/visibility/AFTER_COMMIT	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_COMMIT	1589.1	A	respond	ok	
+mysql/visibility/AFTER_SYNC	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_SYNC	57.4	ss-my1,ss-my2	event	paused	
+mysql/visibility/AFTER_SYNC	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_SYNC	57.4	A	invoke	INSERT id 9002	
+mysql/visibility/AFTER_SYNC	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_SYNC	560.1	B	read_on_source	not visible	
+mysql/visibility/AFTER_SYNC	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_SYNC	558.5	B	invoke	SELECT id 9002	
+mysql/visibility/AFTER_SYNC	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_SYNC	1586.6	ss-my1,ss-my2	event	unpaused	
+mysql/visibility/AFTER_SYNC	2026-12-04	mysql:8.4.13	8.4.13	visibility/AFTER_SYNC	1586.7	A	respond	ok	
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	1.1	ss-my0	Rpl_semi_sync_source_status	ON	before
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	1.1	ss-my0	Rpl_semi_sync_source_clients	2	before
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	1.1	ss-my0	Rpl_semi_sync_source_yes_tx	1373	before
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	1.1	ss-my0	Rpl_semi_sync_source_no_tx	3	before
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	57.8	ss-my2	event	paused	
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	57.8	client	invoke	INSERT	
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	59.2	client	respond	ok	
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	59.2	client	commit_ms	1.4	
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	59.9	ss-my0	Rpl_semi_sync_source_status	ON	after the commit
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	59.9	ss-my0	Rpl_semi_sync_source_clients	2	after the commit
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	59.9	ss-my0	Rpl_semi_sync_source_yes_tx	1374	after the commit
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	59.9	ss-my0	Rpl_semi_sync_source_no_tx	3	after the commit
+mysql/wait-count/1	2026-12-04	mysql:8.4.13	8.4.13	wait-count/1	93.6	ss-my2	event	unpaused	
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	0.6	ss-my0	Rpl_semi_sync_source_status	ON	before
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	0.6	ss-my0	Rpl_semi_sync_source_clients	2	before
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	0.6	ss-my0	Rpl_semi_sync_source_yes_tx	1374	before
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	0.6	ss-my0	Rpl_semi_sync_source_no_tx	3	before
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	39.4	ss-my2	event	paused	
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	39.4	client	invoke	INSERT	
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	2041.7	client	respond	ok	
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	2041.7	client	commit_ms	2002.3	
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	2045.4	ss-my0	Rpl_semi_sync_source_status	OFF	after the commit
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	2045.4	ss-my0	Rpl_semi_sync_source_clients	2	after the commit
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	2045.4	ss-my0	Rpl_semi_sync_source_yes_tx	1374	after the commit
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	2045.4	ss-my0	Rpl_semi_sync_source_no_tx	4	after the commit
+mysql/wait-count/2	2026-12-04	mysql:8.4.13	8.4.13	wait-count/2	2089.5	ss-my2	event	unpaused	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	1.5	ss-my0	Rpl_semi_sync_source_status	ON	before
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	1.5	ss-my0	Rpl_semi_sync_source_clients	2	before
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	1.5	ss-my0	Rpl_semi_sync_source_yes_tx	1374	before
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	1.5	ss-my0	Rpl_semi_sync_source_no_tx	4	before
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	32.7	ss-my1,ss-my2	event	paused	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	32.7	client	invoke	commit 1	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2035.5	client	respond	ok	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2035.5	client	commit_ms	2002.9	commit 1
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2037.4	ss-my0	Rpl_semi_sync_source_status	OFF	after commit 1
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2037.4	ss-my0	Rpl_semi_sync_source_clients	2	after commit 1
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2037.4	ss-my0	Rpl_semi_sync_source_yes_tx	1374	after commit 1
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2037.4	ss-my0	Rpl_semi_sync_source_no_tx	5	after commit 1
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2338.4	client	invoke	commit 2	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2340.9	client	respond	ok	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2340.9	client	commit_ms	2.5	commit 2
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2342.4	ss-my0	Rpl_semi_sync_source_status	OFF	after commit 2
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2342.4	ss-my0	Rpl_semi_sync_source_clients	2	after commit 2
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2342.4	ss-my0	Rpl_semi_sync_source_yes_tx	1374	after commit 2
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2342.4	ss-my0	Rpl_semi_sync_source_no_tx	6	after commit 2
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2643.6	client	invoke	commit 3	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2652.2	client	respond	ok	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2652.2	client	commit_ms	8.6	commit 3
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2654.8	ss-my0	Rpl_semi_sync_source_status	OFF	after commit 3
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2654.8	ss-my0	Rpl_semi_sync_source_clients	2	after commit 3
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2654.8	ss-my0	Rpl_semi_sync_source_yes_tx	1374	after commit 3
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2654.8	ss-my0	Rpl_semi_sync_source_no_tx	7	after commit 3
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2955.9	client	invoke	commit 4	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2960.7	client	respond	ok	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2960.7	client	commit_ms	4.8	commit 4
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2966.4	ss-my0	Rpl_semi_sync_source_status	OFF	after commit 4
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2966.4	ss-my0	Rpl_semi_sync_source_clients	2	after commit 4
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2966.4	ss-my0	Rpl_semi_sync_source_yes_tx	1374	after commit 4
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	2966.4	ss-my0	Rpl_semi_sync_source_no_tx	8	after commit 4
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	3550.4	ss-my1,ss-my2	event	unpaused	
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	3552.0	ss-my0	event	Rpl_semi_sync_source_status ON	2 ms after unpause
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	3553.5	ss-my0	Rpl_semi_sync_source_status	ON	after unpause
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	3553.5	ss-my0	Rpl_semi_sync_source_clients	2	after unpause
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	3553.5	ss-my0	Rpl_semi_sync_source_yes_tx	1374	after unpause
+mysql/timeout	2026-12-04	mysql:8.4.13	8.4.13	timeout	3553.5	ss-my0	Rpl_semi_sync_source_no_tx	8	after unpause
+mysql/latency-delayed	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed	0.0	ss-my1	netem	qdisc netem 8002: root refcnt 5 limit 1000 delay 5ms seed 10703287430238209142	delay on packets leaving ss-my1
+mysql/latency-delayed	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed	0.0	ss-my2	netem	qdisc netem 8003: root refcnt 5 limit 1000 delay 10ms seed 16705060691373553125	delay on packets leaving ss-my2
+mysql/latency-delayed/async	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/async	0.0	client	commits	300	one-row autocommit INSERT, 3 rounds of 100 interleaved with the other modes
+mysql/latency-delayed/async	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/async	0.0	client	median_ms	1.158	
+mysql/latency-delayed/async	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/async	0.0	client	p99_ms	4.555	
+mysql/latency-delayed/async	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/async	0.0	ss-my0	yes_tx_delta	0	Rpl_semi_sync_source_yes_tx increase over the measured commits
+mysql/latency-delayed/semisync-count-1	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/semisync-count-1	0.0	client	commits	300	one-row autocommit INSERT, 3 rounds of 100 interleaved with the other modes
+mysql/latency-delayed/semisync-count-1	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/semisync-count-1	0.0	client	median_ms	6.974	
+mysql/latency-delayed/semisync-count-1	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/semisync-count-1	0.0	client	p99_ms	24.780	
+mysql/latency-delayed/semisync-count-1	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/semisync-count-1	0.0	ss-my0	yes_tx_delta	300	Rpl_semi_sync_source_yes_tx increase over the measured commits
+mysql/latency-delayed/semisync-count-2	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/semisync-count-2	0.0	client	commits	300	one-row autocommit INSERT, 3 rounds of 100 interleaved with the other modes
+mysql/latency-delayed/semisync-count-2	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/semisync-count-2	0.0	client	median_ms	12.391	
+mysql/latency-delayed/semisync-count-2	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/semisync-count-2	0.0	client	p99_ms	19.840	
+mysql/latency-delayed/semisync-count-2	2026-12-04	mysql:8.4.13	8.4.13	latency-delayed/semisync-count-2	0.0	ss-my0	yes_tx_delta	300	Rpl_semi_sync_source_yes_tx increase over the measured commits
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	502.3	ss-my1,ss-my2	event	cut off the network	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	502.4	client	invoke	commit 1	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	514.1	client	respond	ok	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	514.1	client	invoke	commit 2	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	516.3	client	respond	ok	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	516.4	client	invoke	commit 3	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	521.1	client	respond	ok	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	521.1	client	invoke	commit 4	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	523.6	client	respond	ok	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	524.3	client	invoke	commit 5	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	528.2	client	respond	ok	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	912.4	ss-my0	event	docker kill (SIGKILL)	
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	912.5	ss-my1	acked_rows_present	0	of 5 acknowledged commits
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	1018.9	ss-my2	acked_rows_present	0	of 5 acknowledged commits
+mysql/failover/async-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/async-cut	3572.0	ss-my0	rows_after_restart	5	old source restarted after the kill (crash recovery)
+mysql/failover/after-sync-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-cut	178.9	ss-my1,ss-my2	event	cut off the network	
+mysql/failover/after-sync-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-cut	178.9	client	invoke	commit 1	
+mysql/failover/after-sync-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-cut	1356.5	ss-my0	event	docker kill (SIGKILL)	
+mysql/failover/after-sync-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-cut	1357.7	client	respond	PROTOCOL_CONNECTION_LOST	
+mysql/failover/after-sync-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-cut	1357.7	ss-my1	row_present	0	the commit that never returned
+mysql/failover/after-sync-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-cut	1415.9	ss-my2	row_present	0	the commit that never returned
+mysql/failover/after-sync-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-cut	3806.4	ss-my0	rows_after_restart	1	old source restarted after the kill (crash recovery)
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	201.5	ss-my1,ss-my2	event	cut off the network	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	201.6	client	invoke	commit 1	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1206.9	client	respond	ok	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1206.9	client	invoke	commit 2	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1209.1	client	respond	ok	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1209.1	client	invoke	commit 3	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1210.5	client	respond	ok	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1210.5	client	invoke	commit 4	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1213.5	client	respond	ok	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1213.5	client	invoke	commit 5	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1215.3	client	respond	ok	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1218.6	ss-my0	Rpl_semi_sync_source_status	OFF	before the kill
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1218.6	ss-my0	Rpl_semi_sync_source_clients	2	before the kill
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1218.6	ss-my0	Rpl_semi_sync_source_yes_tx	0	before the kill
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1218.6	ss-my0	Rpl_semi_sync_source_no_tx	8	before the kill
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1372.2	ss-my0	event	docker kill (SIGKILL)	
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1372.2	ss-my1	acked_rows_present	0	of 5 acknowledged commits
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	1426.4	ss-my2	acked_rows_present	0	of 5 acknowledged commits
+mysql/failover/fallback-cut	2026-12-04	mysql:8.4.13	8.4.13	failover/fallback-cut	3810.5	ss-my0	rows_after_restart	5	old source restarted after the kill (crash recovery)
+mysql/failover/async-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/async-loop	1641.6	ss-my0	event	docker kill (SIGKILL)	
+mysql/failover/async-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/async-loop	1641.7	client	acked_commits	1491	4 clients, one-row autocommit INSERTs until the kill
+mysql/failover/async-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/async-loop	1686.7	ss-my1	acked_rows_missing	0	of 1491
+mysql/failover/async-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/async-loop	1686.7	ss-my1	unacked_rows_present	0	rows the replica has whose commit never returned to a client
+mysql/failover/async-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/async-loop	1733.1	ss-my2	acked_rows_missing	0	of 1491
+mysql/failover/async-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/async-loop	1733.1	ss-my2	unacked_rows_present	0	rows the replica has whose commit never returned to a client
+mysql/failover/after-sync-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-loop	1695.1	ss-my0	event	docker kill (SIGKILL)	
+mysql/failover/after-sync-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-loop	1695.3	client	acked_commits	1869	4 clients, one-row autocommit INSERTs until the kill
+mysql/failover/after-sync-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-loop	1757.9	ss-my1	acked_rows_missing	0	of 1869
+mysql/failover/after-sync-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-loop	1757.9	ss-my1	unacked_rows_present	0	rows the replica has whose commit never returned to a client
+mysql/failover/after-sync-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-loop	1809.9	ss-my2	acked_rows_missing	0	of 1869
+mysql/failover/after-sync-loop	2026-12-04	mysql:8.4.13	8.4.13	failover/after-sync-loop	1809.9	ss-my2	unacked_rows_present	0	rows the replica has whose commit never returned to a client

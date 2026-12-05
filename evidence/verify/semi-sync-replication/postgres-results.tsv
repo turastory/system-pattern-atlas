@@ -1,0 +1,56 @@
+run_id	date	image	server_version	case	t_ms	node	metric	value	note
+postgresql/latency/async	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/async	0.0	client	settings	synchronous_standby_names='' synchronous_commit=on	s1=async,s2=async
+postgresql/latency/async	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/async	0.0	client	median_ms	0.559	600 one-row autocommit INSERTs, 6 rounds interleaved with the other settings
+postgresql/latency/async	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/async	0.0	client	p99_ms	3.990	
+postgresql/latency/off	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/off	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=off	s1=sync,s2=async
+postgresql/latency/off	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/off	0.0	client	median_ms	0.423	600 one-row autocommit INSERTs, 6 rounds interleaved with the other settings
+postgresql/latency/off	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/off	0.0	client	p99_ms	3.191	
+postgresql/latency/local	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/local	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=local	s1=sync,s2=async
+postgresql/latency/local	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/local	0.0	client	median_ms	0.549	600 one-row autocommit INSERTs, 6 rounds interleaved with the other settings
+postgresql/latency/local	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/local	0.0	client	p99_ms	4.091	
+postgresql/latency/remote_write	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/remote_write	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=remote_write	s1=sync,s2=async
+postgresql/latency/remote_write	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/remote_write	0.0	client	median_ms	0.610	600 one-row autocommit INSERTs, 6 rounds interleaved with the other settings
+postgresql/latency/remote_write	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/remote_write	0.0	client	p99_ms	4.882	
+postgresql/latency/on	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/on	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=on	s1=sync,s2=async
+postgresql/latency/on	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/on	0.0	client	median_ms	0.821	600 one-row autocommit INSERTs, 6 rounds interleaved with the other settings
+postgresql/latency/on	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/on	0.0	client	p99_ms	7.164	
+postgresql/latency/remote_apply	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/remote_apply	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=remote_apply	s1=sync,s2=async
+postgresql/latency/remote_apply	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/remote_apply	0.0	client	median_ms	0.722	600 one-row autocommit INSERTs, 6 rounds interleaved with the other settings
+postgresql/latency/remote_apply	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency/remote_apply	0.0	client	p99_ms	3.114	
+postgresql/hang	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hang	30.2	s1	event	paused	
+postgresql/hang	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hang	30.2	A	invoke	INSERT id 9001	
+postgresql/hang	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hang	1032.3	A	wait_event	IPC/SyncRep	state=active
+postgresql/hang	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hang	5034.0	A	wait_event	SyncRep	still waiting
+postgresql/hang	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hang	5063.0	s1	event	unpaused	
+postgresql/hang	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	hang	5063.1	A	respond	ok	
+postgresql/cancel	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cancel	54.7	s1	event	paused	
+postgresql/cancel	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cancel	54.7	A	invoke	INSERT id 9002	
+postgresql/cancel	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cancel	1060.9	A	wait_event	IPC/SyncRep	state=active
+postgresql/cancel	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cancel	1063.1	admin	event	pg_cancel_backend(A)	
+postgresql/cancel	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cancel	1063.0	A	respond	ok	
+postgresql/cancel	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cancel	1063.0	A	notice	WARNING: canceling wait for synchronous replication due to user request DETAIL: The transaction has already committed locally, but might not have been replicated to the standby.	
+postgresql/cancel	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cancel	1065.6	B	row_on_primary	visible	
+postgresql/cancel	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	cancel	1131.5	s1	event	unpaused	
+postgresql/any	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	any	0.0	ss-pg1	sync_state	s1=quorum,s2=quorum	
+postgresql/any	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	any	67.0	s1	event	paused	
+postgresql/any	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	any	69.8	client	commit_ms	2.8	ok
+postgresql/any	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	any	106.2	s1	event	unpaused	
+postgresql/latency-delayed	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed	0.0	s1	netem	qdisc netem 8001: root refcnt 5 limit 1000 delay 5ms seed 2504108181790490248	delay on packets leaving ss-pg2
+postgresql/latency-delayed/async	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/async	0.0	client	settings	synchronous_standby_names='' synchronous_commit=on	s1=async,s2=async
+postgresql/latency-delayed/async	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/async	0.0	client	median_ms	0.491	300 one-row autocommit INSERTs, 3 rounds interleaved with the other settings
+postgresql/latency-delayed/async	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/async	0.0	client	p99_ms	1.323	
+postgresql/latency-delayed/off	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/off	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=off	s1=sync,s2=async
+postgresql/latency-delayed/off	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/off	0.0	client	median_ms	0.452	300 one-row autocommit INSERTs, 3 rounds interleaved with the other settings
+postgresql/latency-delayed/off	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/off	0.0	client	p99_ms	1.971	
+postgresql/latency-delayed/local	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/local	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=local	s1=sync,s2=async
+postgresql/latency-delayed/local	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/local	0.0	client	median_ms	0.475	300 one-row autocommit INSERTs, 3 rounds interleaved with the other settings
+postgresql/latency-delayed/local	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/local	0.0	client	p99_ms	4.012	
+postgresql/latency-delayed/remote_write	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/remote_write	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=remote_write	s1=sync,s2=async
+postgresql/latency-delayed/remote_write	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/remote_write	0.0	client	median_ms	7.233	300 one-row autocommit INSERTs, 3 rounds interleaved with the other settings
+postgresql/latency-delayed/remote_write	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/remote_write	0.0	client	p99_ms	15.565	
+postgresql/latency-delayed/on	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/on	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=on	s1=sync,s2=async
+postgresql/latency-delayed/on	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/on	0.0	client	median_ms	7.297	300 one-row autocommit INSERTs, 3 rounds interleaved with the other settings
+postgresql/latency-delayed/on	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/on	0.0	client	p99_ms	17.294	
+postgresql/latency-delayed/remote_apply	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/remote_apply	0.0	client	settings	synchronous_standby_names='s1' synchronous_commit=remote_apply	s1=sync,s2=async
+postgresql/latency-delayed/remote_apply	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/remote_apply	0.0	client	median_ms	8.272	300 one-row autocommit INSERTs, 3 rounds interleaved with the other settings
+postgresql/latency-delayed/remote_apply	2026-12-04	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	latency-delayed/remote_apply	0.0	client	p99_ms	34.696	

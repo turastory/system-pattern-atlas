@@ -1,0 +1,15 @@
+{
+  "summary": "Makes the primary wait until at least one replica acknowledges receiving a transaction's events before returning the commit to the client.",
+  "description": "A replication mode where the source waits for a replica to acknowledge receiving a transaction before returning the commit to the client. If the source dies, every commit it acknowledged is on at least one replica, so a failover loses none of them. MySQL sets where the wait happens (AFTER_SYNC, AFTER_COMMIT), how many acknowledgments to wait for and a timeout, after which it reverts to asynchronous replication. PostgreSQL synchronous replication picks what to wait for with synchronous_commit and waits with no timeout. Each commit pays the round trip to a replica, and the wait covers receipt only, not apply.",
+  "aliases": [
+    "semisync",
+    "semi-synchronous",
+    "AFTER_SYNC",
+    "AFTER_COMMIT",
+    "rpl_semi_sync_source_timeout",
+    "synchronous_commit",
+    "synchronous_standby_names",
+    "synchronous replication",
+    "lossless semisync"
+  ]
+}

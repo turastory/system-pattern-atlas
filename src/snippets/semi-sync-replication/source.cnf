@@ -1,0 +1,22 @@
+# my.cnf on the MySQL 8.4 source. Each replica needs the replica side as well:
+#   [mysqld]
+#   plugin_load_add = semisync_replica.so
+#   loose_rpl_semi_sync_replica_enabled = ON
+# If only one side is enabled, replication stays asynchronous.
+# The loose- prefix lets mysqld start when the plugin is not loaded yet (the image's
+# initialization run starts mysqld without plugins); once loaded, the values apply.
+[mysqld]
+plugin_load_add = semisync_source.so
+loose_rpl_semi_sync_source_enabled = ON
+
+# Wait for the ack after the binary log sync and before the storage engine commit, so no session
+# sees a transaction that no replica has received. This is the default.
+loose_rpl_semi_sync_source_wait_point = AFTER_SYNC
+
+# Acks to wait for per commit. Each commit then needs this many replicas up and answering.
+loose_rpl_semi_sync_source_wait_for_replica_count = 1
+
+# How long a commit may wait before the source falls back to asynchronous replication (default
+# 10000 ms). Commits after the fallback can be lost in a failover; watch
+# Rpl_semi_sync_source_status and Rpl_semi_sync_source_no_tx.
+loose_rpl_semi_sync_source_timeout = 1000

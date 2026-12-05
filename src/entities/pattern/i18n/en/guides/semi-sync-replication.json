@@ -1,0 +1,47 @@
+{
+  "whenToUse": [
+    "When a commit the client got back must survive the source dying. The MySQL docs say that with asynchronous replication, if the source crashes, transactions it has committed might not have been transmitted to any replica. Semisynchronous replication guarantees that if the source crashes, all transactions it has committed have been transmitted to at least one replica. In a run recorded on mysql:8.4.13, 5 commits an asynchronous source had acknowledged were on neither replica.",
+    "When replicas are close and the network is fast. The MySQL docs say the slowdown is at least the TCP/IP round trip to a replica, so it works best for close servers on fast networks. GitHub enables semi-sync on replicas in the same data center.",
+    "When a brief write stall is better than data loss. If no replica answers, a commit waits up to rpl_semi_sync_source_timeout. GitHub sets it to 500 ms and accepts a very short blocking period when acknowledgments fail."
+  ],
+  "whenNotToUse": [
+    "When a replica read right after the commit must be current. Semisynchronous replication waits only for replicas to receive changes, not to apply them. In the recorded run, all 50 replica reads right after a semisync commit of a 5,000-row UPDATE returned the old value. PostgreSQL can wait for replay with synchronous_commit = remote_apply.",
+    "When nothing may be lost even after a timeout. A MySQL source reverts to asynchronous replication after the timeout, and commits acknowledged meanwhile may be missing from every replica. In the recorded run, 5 commits acknowledged after the fallback were missing from the replica that would be promoted. PostgreSQL synchronous replication waits with no timeout, and Meta moved from semisync to Raft to guarantee no data loss.",
+    "When failover must be lossless even if a whole data center fails. The farther the replica you wait for, the more every commit pays its round trip. GitHub writes that lossless failover on a complete data center failure is costly and not something it expects."
+  ],
+  "cases": [
+    {
+      "title": "GitHub: semi-sync on same-data-center replicas",
+      "scenario": "Semi-sync runs on local data center replicas with a 500 ms timeout. The primary does not acknowledge a commit until the change is known to have shipped to one or more replicas. GitHub writes that with this value it observes no fallback to asynchronous replication. When a primary dies it expects, but does not strictly enforce, a lossless failover.",
+      "sourceLabel": "GitHub Blog: MySQL High Availability at GitHub (2018)",
+      "sourceUrl": "https://blog.github.com/engineering/infrastructure/mysql-high-availability-at-github/"
+    },
+    {
+      "title": "Meta: from semisync to MySQL Raft",
+      "scenario": "Two log-only replicas sent the semisync acknowledgments. Meta describes the primary replicating semisynchronously to these two logtailers, where an ACK means the transaction has been written locally. Commits took under a millisecond, but making promotions and failovers safe through automation was hard. Meta moved to Raft-based replication so the no-data-loss guarantee lives in the server itself.",
+      "sourceLabel": "Engineering at Meta: Building and deploying MySQL Raft at Meta (2023)",
+      "sourceUrl": "https://engineering.fb.com/2023/05/16/data-infrastructure/mysql-raft-meta/"
+    },
+    {
+      "title": "Amazon RDS: Multi-AZ DB clusters",
+      "scenario": "A commit needs an acknowledgment from at least one of two readers. RDS for MySQL and PostgreSQL Multi-AZ DB clusters put a writer and two readers in separate Availability Zones and use semisynchronous replication. They don't require acknowledgment that events were executed and committed on all replicas. On failover RDS picks the reader with the most recent change record, and replica lag must be resolved before promotion.",
+      "sourceLabel": "Amazon RDS User Guide: Multi-AZ DB cluster deployments",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Replication Lag",
+      "slug": "replication-lag",
+      "reason": "Semi-sync waits only for replicas to receive changes, not to apply them, so it does not eliminate replication lag. Replica reads can still be stale after the commit returns, so measure the lag separately."
+    },
+    {
+      "name": "Active-Passive",
+      "reason": "Used together when a standby gets promoted. Semi-synchronous replication ensures committed transactions reach a replica, reducing data loss when the standby is promoted."
+    },
+    {
+      "name": "PACELC",
+      "reason": "The theorem that even without a partition a system trades latency against consistency. Semi-synchronous replication pays some commit latency to move toward consistency."
+    }
+  ]
+}
