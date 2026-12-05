@@ -1,0 +1,22 @@
+# One member of a 3-member etcd v3.6 cluster (start with: etcd --config-file etcd.conf.yml).
+# Commits need 2 of the 3 members, so the side of a partition with only one member refuses
+# writes and linearizable reads until the partition heals.
+name: e1
+data-dir: /var/lib/etcd
+listen-peer-urls: http://0.0.0.0:2380
+listen-client-urls: http://0.0.0.0:2379
+initial-advertise-peer-urls: http://10.77.10.11:2380
+advertise-client-urls: http://10.77.10.11:2379
+initial-cluster: e1=http://10.77.10.11:2380,e2=http://10.77.10.12:2380,e3=http://10.77.10.13:2380
+initial-cluster-token: np
+initial-cluster-state: new
+
+# A follower that hears no heartbeat for election-timeout starts an election. The tuning guide
+# puts the heartbeat around the round-trip time (RTT) between members and the election timeout at
+# least 10 times the RTT.
+heartbeat-interval: 100
+election-timeout: 1000
+
+# Pre-Vote (default true): a member cut off from the leader asks whether it could win before
+# raising its term, so it doesn't unseat a healthy leader when the partition heals.
+pre-vote: true

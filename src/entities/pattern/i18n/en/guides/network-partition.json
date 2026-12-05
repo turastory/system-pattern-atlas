@@ -1,0 +1,53 @@
+{
+  "whenToUse": [
+    "When links between nodes can fail, all of them or only some. Alquraan et al. (OSDI 2018) analyzed 136 failures caused by network partitions in 25 distributed systems. Most had catastrophic effects such as data loss, reappearance of deleted data and broken locks, and 88% could be triggered by isolating a single node.",
+    "When timeouts pile up with no visible cause. Brewer writes that, pragmatically, a partition is a time bound on communication. In the recorded etcd run, a member cut off from the others and a member paused with docker pause produced the same 3000 ms client timeout.",
+    "When nodes disagree about the state of the cluster. In a partial partition, nodes disagree on whether a server is up or down. In the same study, 29% of the failures were caused by partial partitions.",
+    "When the system has leader election or automatic failover. In the same study, leader election was involved in 40% of the partition failures, more than any other mechanism. The most common flaw was two leaders at once, and the split brain entry covers what follows."
+  ],
+  "whenNotToUse": [
+    "When the connection is refused right away. The process is down. In the recorded run, a put to a killed member got connection refused in 0.9 ms. Unlike a partition or a pause, it is certain the request never reached a server.",
+    "When failure detectors are quiet but applications fail. Treat it as gray failure. Huang et al. (HotOS 2017) name differential observability, where failure detectors miss problems that applications suffer, as the key feature of gray failure."
+  ],
+  "cases": [
+    {
+      "title": "Cloudflare, November 2, 2020",
+      "scenario": "A partially failed switch left etcd members with conflicting views of the cluster. Node 1 could not reach the leader, node 3, but could reach node 2, which could still reach node 3. While node 1 kept starting elections, writes were blocked, and the cluster stayed read-only until the switch recovered about six minutes later. An automatic promotion during that time affected API and dashboard availability for six hours and 33 minutes.",
+      "sourceLabel": "Cloudflare Blog: A Byzantine failure in the real world (2020)",
+      "sourceUrl": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/"
+    },
+    {
+      "title": "MongoDB arbiter and a partial partition",
+      "scenario": "Leadership flipped back and forth while only the arbiter could reach both replicas. When replicas A and B were cut off from each other, B started an election and won, and the arbiter told A to step down. A then missed B's heartbeats and did the same, and the thrashing continued until the partition healed. MongoDB does not serve client requests during leader election.",
+      "sourceLabel": "Alquraan et al., An Analysis of Network-Partitioning Failures in Cloud Systems (OSDI 2018)",
+      "sourceUrl": "https://www.usenix.org/conference/osdi18/presentation/alquraan"
+    },
+    {
+      "title": "HDFS data node and a simplex partition",
+      "scenario": "A data node that could send heartbeats but could not receive requests was still considered healthy. In a simplex partition only the direction that reports status works, so the side watching it sees no problem.",
+      "sourceLabel": "Alquraan et al., An Analysis of Network-Partitioning Failures in Cloud Systems (OSDI 2018)",
+      "sourceUrl": "https://www.usenix.org/conference/osdi18/presentation/alquraan"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Split Brain",
+      "slug": "split-brain",
+      "reason": "The typical result of a partition. When each side assumes the other is dead and becomes leader on its own, writes diverge. Quorums, leases and fencing tokens prevent it."
+    },
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "How a partition gets noticed. The etcd docs recommend an election timeout of at least 10 times the round-trip time between members, and note that a higher one takes longer to detect a leader failure."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "Keeping it through a partition means the minority side must refuse. In the recorded run, a linearizable read on the cut-off member got no answer before a 3 s timeout, and a serializable read returned the old value."
+    },
+    {
+      "name": "CAP Theorem",
+      "reason": "States that during a partition a system cannot guarantee both consistency and availability. In Gilbert and Lynch's proof, a server on the cut-off side must either return a response that may be wrong or never respond. Brewer writes that the choice happens at a timeout: cancel the operation and decrease availability, or proceed and risk inconsistency."
+    }
+  ]
+}

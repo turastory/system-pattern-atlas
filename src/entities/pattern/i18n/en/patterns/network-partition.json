@@ -1,0 +1,14 @@
+{
+  "summary": "A network failure splits nodes into groups that can communicate within each group but not across groups.",
+  "description": "A failure that splits nodes into groups that cannot communicate with each other. To clients and nodes a partition looks like a timeout, so a cut-off node, a paused one and a slow one are hard to tell apart. Sometimes every link fails, but often only some links do, or only one direction, and nodes see the cluster differently. In systems with a majority quorum such as etcd, only the majority side accepts writes; the minority side refuses or serves old data. Leader election and automatic failover are the most vulnerable to partitions, and the typical result is split brain.",
+  "aliases": [
+    "partition",
+    "netsplit",
+    "network split",
+    "partial partition",
+    "simplex partition",
+    "one-way partition",
+    "pre-vote",
+    "CheckQuorum"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "summary": "A network partition leaves two or more nodes each acting as leader and accepting writes, so their data diverges.",
+  "description": "A failure in which both sides of a split act as leader and take writes, so the data diverges. It usually starts with a network partition: each side decides the other is dead, and automatic failover puts a new leader on the far side while the old one keeps working. When the sides rejoin, one side's acknowledged writes are dropped or must be reconciled by hand. Lowering the risk costs availability: refusing writes without enough replicas, committing only with a majority quorum, and leases that expire. A lock holder that pauses past its lease is stopped only when the store checks a fencing token.",
+  "aliases": [
+    "split-brain",
+    "dual primary",
+    "two leaders",
+    "two masters",
+    "last failover wins",
+    "min-replicas-to-write",
+    "fencing token",
+    "STONITH"
+  ]
+}

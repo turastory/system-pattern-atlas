@@ -1,0 +1,57 @@
+{
+  "whenToUse": [
+    "When the system replaces its master or leader through automatic failover. In the network partition failures Alquraan et al. (OSDI 2018) analysed, leader election was involved in 40%, and the most common flaw was two leaders at once. In the recorded Redis Sentinel run, the cut-off old master and the new master took writes together for about 11 s.",
+    "When, after a partition heals, one side's data has to be dropped or reconciled by hand. The Redis Sentinel docs say the old master turns into a replica and loses the writes it took during the partition. In the recorded run, all 55 writes the old master had answered OK were gone.",
+    "When a lock or lease lets only one client write at a time. Kleppmann explains that if a GC pause lasts longer than the lease, the client can write to shared storage without noticing that the lease expired. In the recorded run, a client stopped for 5 s overwrote the new lock holder's write after its 2 s lease had ended.",
+    "When a high-availability pair hands over a virtual IP or a shared disk. The Pacemaker docs explain that fencing is needed because an IP address brought up on two hosts becomes useless, and a database can be corrupted or diverge. On Linode, two VMs paired with Heartbeat each declared the other dead and claimed the shared IP for themselves."
+  ],
+  "whenNotToUse": [
+    "When the leader changes inside a store that commits with a majority quorum. In the recorded etcd run, every write sent through the cut-off leader timed out, and no acknowledged write was lost. What to look at there is a write that was applied after its timeout.",
+    "When only one side takes writes and the other reads old values. The data has not diverged, the reads are late, so treat it as a replication lag or linearizability problem."
+  ],
+  "cases": [
+    {
+      "title": "GitHub, October 21, 2018",
+      "scenario": "During a 43-second network partition, Orchestrator moved the MySQL primaries to the US West data centre. When the partition healed, both the US East and US West data centres had writes the other lacked. GitHub ran degraded for 24 hours and 11 minutes while it restored from backups and resynchronised the replicas in both sites, and kept the binlogs of the diverged writes to analyse separately.",
+      "sourceLabel": "GitHub Blog: October 21 post-incident analysis (2018)",
+      "sourceUrl": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+    },
+    {
+      "title": "GitHub, December 22, 2012",
+      "scenario": "A 90-second network partition made fileserver pairs that failed over with Pacemaker and DRBD declare each other dead. Both nodes believed they were active and shot each other. Recovery took five hours.",
+      "sourceLabel": "Kingsbury and Bailis, The network is reliable (2013)",
+      "sourceUrl": "https://aphyr.com/posts/288-the-network-is-reliable"
+    },
+    {
+      "title": "Two Elasticsearch primaries",
+      "scenario": "In several production reports, Elasticsearch elected two primaries at once during a partition or under GC pressure, leading to inconsistency and downtime. The current Elasticsearch docs describe master election with a majority quorum as what prevents split brain.",
+      "sourceLabel": "Kingsbury and Bailis, The network is reliable (2013)",
+      "sourceUrl": "https://aphyr.com/posts/288-the-network-is-reliable"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Network Partition",
+      "slug": "network-partition",
+      "reason": "The usual cause of split brain. How a partition starts and how it looks to clients is covered there."
+    },
+    {
+      "name": "Quorum",
+      "reason": "Commits a write only once a majority confirms it, so two groups cannot both decide. The minority side takes no writes."
+    },
+    {
+      "name": "Fencing token",
+      "reason": "The store checks a number that grows with every lock grant and refuses the old holder's writes. The store must be able to compare the number."
+    },
+    {
+      "name": "Clock Skew",
+      "slug": "clock-skew",
+      "reason": "When lease expiry is judged by a clock, a clock that goes wrong can let two clients hold the same lock. In Kleppmann's example the clock on one Redis node jumps forward, the lock expires early, and both clients believe they hold it. Redlock assumes clock drift is small relative to the lock's time to live."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "With two leaders, two clients see different latest values. Keeping linearizability means keeping a single leader."
+    }
+  ]
+}

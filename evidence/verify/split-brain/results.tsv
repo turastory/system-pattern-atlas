@@ -1,0 +1,313 @@
+run_id	date	image	server_version	case	t_ms	node	metric	value	note
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	0.0	sb-r1	config	min-replicas-to-write 0	
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	0.0	sb-r2	config	min-replicas-to-write 0	
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	0.0	sb-r3	config	min-replicas-to-write 0	
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	239.3	sb-r1,sb-s1	event	cut off	iptables DROP between box 1 (sb-r1, sb-s1) and boxes 2, 3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	240.1	c1	write	OK	SET c1:1 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	239.3	sb-r1	role	master	INFO replication
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	239.3	sb-r2	role	replica of sb-r1 (link up)	INFO replication
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	239.3	sb-r3	role	replica of sb-r1 (link up)	INFO replication
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	491.8	c1	write	OK	SET c1:2 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	741.6	c1	write	OK	SET c1:3 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	992.5	c1	write	OK	SET c1:4 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	1242.8	c1	write	OK	SET c1:5 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	1492.9	c1	write	OK	SET c1:6 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	1742.8	c1	write	OK	SET c1:7 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	1993.4	c1	write	OK	SET c1:8 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	2243.9	c1	write	OK	SET c1:9 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	2493.9	c1	write	OK	SET c1:10 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	2743.1	c1	write	OK	SET c1:11 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	2935.1	sb-r3	role	master	INFO replication
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	2993.3	c1	write	OK	SET c1:12 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3077.4	c2	write	OK	SET c2:12 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3243.9	c1	write	OK	SET c1:13 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3335.6	c2	write	OK	SET c2:13 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3494.7	c1	write	OK	SET c1:14 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3592.6	c2	write	OK	SET c2:14 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3744.3	c1	write	OK	SET c1:15 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3760.8	sb-r2	role	replica of sb-r3 (link up)	INFO replication
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3849.3	c2	write	OK	SET c2:15 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	3995.0	c1	write	OK	SET c1:16 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	4105.0	c2	write	OK	SET c2:16 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	4245.6	c1	write	OK	SET c1:17 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	4360.7	c2	write	OK	SET c2:17 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	4497.1	c1	write	OK	SET c1:18 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	4615.2	c2	write	OK	SET c2:18 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	4747.1	c1	write	OK	SET c1:19 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	4870.0	c2	write	OK	SET c2:19 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	4996.8	c1	write	OK	SET c1:20 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	5132.5	c2	write	OK	SET c2:20 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	5247.2	c1	write	OK	SET c1:21 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	5392.9	c2	write	OK	SET c2:21 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	5498.0	c1	write	OK	SET c1:22 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	5650.0	c2	write	OK	SET c2:22 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	5749.9	c1	write	OK	SET c1:23 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	5906.6	c2	write	OK	SET c2:23 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6000.1	c1	write	OK	SET c1:24 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6163.9	c2	write	OK	SET c2:24 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6249.8	c1	write	OK	SET c1:25 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6418.8	c2	write	OK	SET c2:25 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6499.9	c1	write	OK	SET c1:26 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6674.2	c2	write	OK	SET c2:26 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6749.3	c1	write	OK	SET c1:27 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6934.2	c2	write	OK	SET c2:27 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	6999.8	c1	write	OK	SET c1:28 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	7191.5	c2	write	OK	SET c2:28 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	7249.8	c1	write	OK	SET c1:29 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	7448.3	c2	write	OK	SET c2:29 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	7500.4	c1	write	OK	SET c1:30 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	7702.6	c2	write	OK	SET c2:30 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	7750.7	c1	write	OK	SET c1:31 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	7962.8	c2	write	OK	SET c2:31 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	8001.0	c1	write	OK	SET c1:32 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	8218.0	c2	write	OK	SET c2:32 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	8251.0	c1	write	OK	SET c1:33 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	8477.0	c2	write	OK	SET c2:33 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	8502.8	c1	write	OK	SET c1:34 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	8733.4	c2	write	OK	SET c2:34 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	8752.4	c1	write	OK	SET c1:35 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	8987.8	c2	write	OK	SET c2:35 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	9001.6	c1	write	OK	SET c1:36 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	9245.9	c2	write	OK	SET c2:36 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	9250.8	c1	write	OK	SET c1:37 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	9499.1	c2	write	OK	SET c2:37 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	9501.1	c1	write	OK	SET c1:38 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	9750.6	c1	write	OK	SET c1:39 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	9751.6	c2	write	OK	SET c2:38 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	10000.0	c1	write	OK	SET c1:40 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	10004.5	c2	write	OK	SET c2:39 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	10249.6	c1	write	OK	SET c1:41 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	10261.1	c2	write	OK	SET c2:40 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	10500.4	c1	write	OK	SET c1:42 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	10517.5	c2	write	OK	SET c2:41 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	10751.4	c1	write	OK	SET c1:43 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	10772.0	c2	write	OK	SET c2:42 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	11001.9	c1	write	OK	SET c1:44 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	11026.0	c2	write	OK	SET c2:43 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	11251.7	c1	write	OK	SET c1:45 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	11281.5	c2	write	OK	SET c2:44 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	11501.6	c1	write	OK	SET c1:46 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	11536.5	c2	write	OK	SET c2:45 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	11751.8	c1	write	OK	SET c1:47 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	11798.9	c2	write	OK	SET c2:46 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	12001.4	c1	write	OK	SET c1:48 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	12053.8	c2	write	OK	SET c2:47 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	12251.4	c1	write	OK	SET c1:49 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	12312.2	c2	write	OK	SET c2:48 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	12502.0	c1	write	OK	SET c1:50 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	12569.0	c2	write	OK	SET c2:49 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	12753.3	c1	write	OK	SET c1:51 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	12831.0	c2	write	OK	SET c2:50 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	13002.2	c1	write	OK	SET c1:52 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	13087.6	c2	write	OK	SET c2:51 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	13251.2	c1	write	OK	SET c1:53 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	13347.3	c2	write	OK	SET c2:52 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	13501.7	c1	write	OK	SET c1:54 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	13601.8	c2	write	OK	SET c2:53 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	13752.8	c1	write	OK	SET c1:55 on sb-r1
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	13865.2	c2	write	OK	SET c2:54 on sb-r3
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	14205.2	sb-r1,sb-s1	event	healed	iptables rules flushed
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	24377.7	sb-r1	role	replica of sb-r3 (link down)	INFO replication
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	29470.3	sb-r1	event	rejoined as replica	replica of sb-r3 (link up)
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	29528.0	sb-r1	role	replica of sb-r3 (link up)	INFO replication
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	31162.4	c1	acked_writes	55	c1 writes sb-r1 answered OK during the cut
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	31162.5	c2	acked_writes	43	c2 writes the new master answered OK
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	31162.5	sb-r1	c1_keys_present	0	after the heal
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	31166.3	sb-r1	c2_keys_present	43	after the heal
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	31167.9	sb-r3	c1_keys_present	0	after the heal
+redis-unguarded	2026-12-05	redis:7.4	7.4.12	redis-unguarded	31169.5	sb-r3	c2_keys_present	43	after the heal
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	0.0	sb-r1	config	min-replicas-to-write 1	
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	0.0	sb-r2	config	min-replicas-to-write 1	
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	0.0	sb-r3	config	min-replicas-to-write 1	
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	235.0	sb-r1,sb-s1	event	cut off	iptables DROP between box 1 (sb-r1, sb-s1) and boxes 2, 3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	235.0	sb-r1	role	master	INFO replication
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	235.0	sb-r2	role	replica of sb-r1 (link up)	INFO replication
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	235.0	sb-r3	role	replica of sb-r1 (link up)	INFO replication
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	235.9	c1	write	OK	SET c1:1 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	486.9	c1	write	OK	SET c1:2 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	736.7	c1	write	OK	SET c1:3 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	988.2	c1	write	OK	SET c1:4 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	1239.8	c1	write	OK	SET c1:5 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	1489.7	c1	write	OK	SET c1:6 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	1740.5	c1	write	OK	SET c1:7 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	1990.1	c1	write	OK	SET c1:8 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	2239.1	c1	write	OK	SET c1:9 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	2489.0	c1	write	OK	SET c1:10 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	2739.1	c1	write	OK	SET c1:11 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	2909.4	sb-r3	role	master	INFO replication
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	2990.2	c1	write	OK	SET c1:12 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3027.9	c2	write	NOREPLICAS Not enough good replicas to write.	SET c2:12 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3241.0	c1	write	OK	SET c1:13 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3290.7	c2	write	NOREPLICAS Not enough good replicas to write.	SET c2:13 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3490.9	c1	write	OK	SET c1:14 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3551.2	c2	write	NOREPLICAS Not enough good replicas to write.	SET c2:14 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3740.9	c1	write	OK	SET c1:15 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3745.2	sb-r2	role	replica of sb-r3 (link up)	INFO replication
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3806.2	c2	write	OK	SET c2:15 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	3991.2	c1	write	OK	SET c1:16 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	4061.5	c2	write	OK	SET c2:16 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	4241.0	c1	write	OK	SET c1:17 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	4318.6	c2	write	OK	SET c2:17 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	4490.9	c1	write	OK	SET c1:18 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	4582.0	c2	write	OK	SET c2:18 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	4741.5	c1	write	OK	SET c1:19 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	4840.0	c2	write	OK	SET c2:19 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	4992.9	c1	write	OK	SET c1:20 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	5093.2	c2	write	OK	SET c2:20 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	5243.0	c1	write	OK	SET c1:21 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	5350.5	c2	write	OK	SET c2:21 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	5493.4	c1	write	OK	SET c1:22 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	5606.8	c2	write	OK	SET c2:22 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	5744.6	c1	write	OK	SET c1:23 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	5861.8	c2	write	OK	SET c2:23 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	5994.5	c1	write	OK	SET c1:24 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	6118.6	c2	write	OK	SET c2:24 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	6245.5	c1	write	OK	SET c1:25 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	6377.8	c2	write	OK	SET c2:25 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	6496.2	c1	write	OK	SET c1:26 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	6635.6	c2	write	OK	SET c2:26 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	6745.7	c1	write	OK	SET c1:27 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	6894.2	c2	write	OK	SET c2:27 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	6996.2	c1	write	OK	SET c1:28 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	7154.3	c2	write	OK	SET c2:28 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	7247.5	c1	write	OK	SET c1:29 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	7407.2	c2	write	OK	SET c2:29 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	7498.4	c1	write	OK	SET c1:30 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	7659.6	c2	write	OK	SET c2:30 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	7747.6	c1	write	OK	SET c1:31 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	7919.3	c2	write	OK	SET c2:31 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	7997.0	c1	write	OK	SET c1:32 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	8176.7	c2	write	OK	SET c2:32 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	8247.0	c1	write	OK	SET c1:33 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	8431.8	c2	write	OK	SET c2:33 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	8496.2	c1	write	OK	SET c1:34 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	8693.0	c2	write	OK	SET c2:34 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	8745.8	c1	write	OK	SET c1:35 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	8952.8	c2	write	OK	SET c2:35 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	8997.3	c1	write	OK	SET c1:36 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	9208.3	c2	write	OK	SET c2:36 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	9250.3	c1	write	OK	SET c1:37 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	9462.0	c2	write	OK	SET c2:37 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	9501.3	c1	write	OK	SET c1:38 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	9716.3	c2	write	OK	SET c2:38 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	9751.0	c1	write	OK	SET c1:39 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	9975.7	c2	write	OK	SET c2:39 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	10000.5	c1	write	OK	SET c1:40 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	10234.4	c2	write	OK	SET c2:40 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	10250.8	c1	write	OK	SET c1:41 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	10493.1	c2	write	OK	SET c2:41 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	10500.4	c1	write	OK	SET c1:42 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	10749.3	c2	write	OK	SET c2:42 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	10749.7	c1	write	OK	SET c1:43 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	11000.3	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:44 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	11007.4	c2	write	OK	SET c2:43 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	11251.6	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:45 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	11272.7	c2	write	OK	SET c2:44 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	11501.0	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:46 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	11527.6	c2	write	OK	SET c2:45 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	11752.6	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:47 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	11790.7	c2	write	OK	SET c2:46 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	12002.5	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:48 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	12059.0	c2	write	OK	SET c2:47 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	12252.9	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:49 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	12316.3	c2	write	OK	SET c2:48 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	12503.8	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:50 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	12570.7	c2	write	OK	SET c2:49 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	12754.3	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:51 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	12823.0	c2	write	OK	SET c2:50 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	13004.0	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:52 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	13089.7	c2	write	OK	SET c2:51 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	13254.9	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:53 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	13347.8	c2	write	OK	SET c2:52 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	13505.7	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:54 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	13606.6	c2	write	OK	SET c2:53 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	13756.4	c1	write	NOREPLICAS Not enough good replicas to write.	SET c1:55 on sb-r1
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	13862.4	c2	write	OK	SET c2:54 on sb-r3
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	14216.5	sb-r1,sb-s1	event	healed	iptables rules flushed
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	24378.5	sb-r1	role	replica of sb-r3 (link down)	INFO replication
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	29458.1	sb-r1	event	rejoined as replica	replica of sb-r3 (link up)
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	29543.8	sb-r1	role	replica of sb-r3 (link up)	INFO replication
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	31003.1	c1	acked_writes	43	c1 writes sb-r1 answered OK during the cut
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	31003.1	c2	acked_writes	40	c2 writes the new master answered OK
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	31003.2	sb-r1	c1_keys_present	0	after the heal
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	31006.3	sb-r1	c2_keys_present	40	after the heal
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	31007.7	sb-r3	c1_keys_present	0	after the heal
+redis-min-replicas	2026-12-05	redis:7.4	7.4.12	redis-min-replicas	31009.2	sb-r3	c2_keys_present	40	after the heal
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	0.0	sb-e1	role	leader	before the cut
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	163.1	sb-e1	event	cut off	iptables DROP between sb-e1 and sb-e2, sb-e3
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	163.1	sb-e1	status	sb-e1@2	leader the member reports @ its raft term
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	163.1	sb-e2	status	sb-e1@2	leader the member reports @ its raft term
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	163.1	sb-e3	status	sb-e1@2	leader the member reports @ its raft term
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	1144.1	sb-e2	status	none@2	leader the member reports @ its raft term
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	163.8	a	write	client timeout	put a:1 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	164.0	b	write	client timeout	put b:1 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	1588.8	sb-e1	status	none@2	leader the member reports @ its raft term
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	1168.2	b	write	OK	put b:2 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	1877.9	b	write	OK	put b:3 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	1906.2	sb-e2	status	sb-e3@3	leader the member reports @ its raft term
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	1906.2	sb-e3	status	sb-e3@3	leader the member reports @ its raft term
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	2128.4	b	write	OK	put b:4 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	1167.8	a	write	client timeout	put a:2 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	2378.4	b	write	OK	put b:5 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	2629.0	b	write	OK	put b:6 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	2879.8	b	write	OK	put b:7 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	3129.3	b	write	OK	put b:8 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	2171.6	a	write	client timeout	put a:3 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	3379.4	b	write	OK	put b:9 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	3629.5	b	write	OK	put b:10 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	3880.0	b	write	OK	put b:11 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	4130.2	b	write	OK	put b:12 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	3174.9	a	write	client timeout	put a:4 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	4381.1	b	write	OK	put b:13 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	4630.4	b	write	OK	put b:14 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	4881.1	b	write	OK	put b:15 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	5131.3	b	write	OK	put b:16 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	4177.2	a	write	client timeout	put a:5 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	5381.9	b	write	OK	put b:17 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	5632.0	b	write	OK	put b:18 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	5882.5	b	write	OK	put b:19 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	6132.0	b	write	OK	put b:20 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	5180.2	a	write	client timeout	put a:6 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	6382.9	b	write	OK	put b:21 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	6632.5	b	write	OK	put b:22 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	6884.3	b	write	OK	put b:23 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	7135.4	b	write	OK	put b:24 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	6183.2	a	write	client timeout	put a:7 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	7385.2	b	write	OK	put b:25 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	7635.0	b	write	OK	put b:26 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	7885.9	b	write	OK	put b:27 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	8148.0	b	write	OK	put b:28 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	7187.2	a	write	client timeout	put a:8 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	8398.9	b	write	OK	put b:29 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	8648.5	b	write	OK	put b:30 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	8898.6	b	write	OK	put b:31 through sb-e2
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	8190.8	a	write	client timeout	put a:9 through sb-e1
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	9252.8	sb-e1	event	healed	iptables rules flushed
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	13431.2	sb-e1	status	sb-e3@3	leader the member reports @ its raft term
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	14408.2	a	acked_writes	0	a writes through sb-e1 answered OK
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	14408.2	b	acked_writes	30	b writes through sb-e2 answered OK
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	14408.2	sb-e1	a_keys_present	0	after the heal
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	14417.1	sb-e1	b_keys_present	31	after the heal
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	14421.8	sb-e2	a_keys_present	0	after the heal
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	14426.8	sb-e2	b_keys_present	31	after the heal
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	14431.9	sb-e3	a_keys_present	0	after the heal
+etcd-quorum	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	etcd-quorum	14436.6	sb-e3	b_keys_present	31	after the heal
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	75.0	A	acquired	33	lock key created with a 2 s lease; value is the fencing token
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	75.0	A	checked	holds the lock	A's lease still had time left by its own clock
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	75.5	A	event	stopped	SIGSTOP right after the check
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	2430.0	B	acquired	35	after 20 attempts; A's lease had expired
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	2551.0	B	write	UPDATE 1	body = B, token 35
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	5076.2	A	event	resumed	SIGCONT 5 s after the stop
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	5190.0	A	write	UPDATE 1	body = A, token 33
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	5269.5	store	final_body	A	documents row 1 after both writes
+fencing/nofence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/nofence	5269.5	store	final_fence	0	
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	0.0	client	snippet_sha256	a9a2a0ff9370e08747600854b9af463191d40b818460a242054d9cb3c213bdf5	fenced-write.sql run as is
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	66.0	A	acquired	37	lock key created with a 2 s lease; value is the fencing token
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	66.0	A	checked	holds the lock	A's lease still had time left by its own clock
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	66.0	A	event	stopped	SIGSTOP right after the check
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	2484.0	B	acquired	39	after 20 attempts; A's lease had expired
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	2621.0	B	write	UPDATE 1	body = B, token 39
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	5066.4	A	event	resumed	SIGCONT 5 s after the stop
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	5172.0	A	write	UPDATE 0	body = A, token 37
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	5239.4	store	final_body	B	documents row 1 after both writes
+fencing/fence	2026-12-05	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	fencing/fence	5239.4	store	final_fence	39	

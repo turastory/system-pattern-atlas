@@ -1,0 +1,151 @@
+run_id	date	image	server_version	case	t_ms	node	metric	value	note
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	0.0	np-e2	role	leader	before the cut
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	0.0	np-e1,np-e3	role	follower	before the cut
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	205.9	np-e2	event	cut off	iptables DROP between np-e2 and np-e1, np-e3
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	206.0	np-e1	status	np-e2@2	leader the member reports @ its raft term
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	206.0	np-e2	status	np-e2@2	leader the member reports @ its raft term
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	206.0	np-e3	status	np-e2@2	leader the member reports @ its raft term
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1254.4	np-e1	status	np-e1@3	leader the member reports @ its raft term
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1254.4	np-e3	status	np-e1@3	leader the member reports @ its raft term
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	408.4	np-e1	invoke	put k=v2-majority	
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1410.9	np-e1	respond	client timeout	put k=v2-majority
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1411.0	np-e1	invoke	put k=v2-majority	
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1413.9	np-e1	respond	ok	put k=v2-majority
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1564.5	np-e2	status	none@2	leader the member reports @ its raft term
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1714.9	np-e2	invoke	get k serializable	
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1718.4	np-e2	respond	ok	get k serializable
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1718.4	np-e2	value	v1	get k serializable
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1718.7	np-e1	invoke	get k linearizable	
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1721.6	np-e1	respond	ok	get k linearizable
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1721.6	np-e1	value	v2-majority	get k linearizable
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1721.6	np-e2	invoke	get k linearizable	
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	4722.7	np-e2	respond	client timeout	get k linearizable
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	206.5	np-e2	invoke	put k=v2-minority	
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	7209.9	np-e2	respond	etcdserver: request timed out	put k=v2-minority
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	9135.0	np-e2	event	healed	iptables rules flushed
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	13346.0	np-e2	status	np-e1@2	leader the member reports @ its raft term
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	14341.0	np-e2	value	v2-majority	first serializable read on the old leader that returns the majority's value
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1145.0	np-e1	raft	became pre-candidate at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1145.0	np-e1	raft	lost leader np-e2 at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1146.0	np-e1	raft	became candidate at term 3	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1147.0	np-e1	raft	became leader at term 3	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1147.0	np-e1	raft	elected leader np-e1 at term 3	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1454.0	np-e2	raft	became follower at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1454.0	np-e2	raft	lost leader np-e2 at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	3253.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	5054.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	6854.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	8654.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	10454.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	12253.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	13264.0	np-e2	raft	became follower at term 3	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	13264.0	np-e2	raft	elected leader np-e1 at term 3	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1146.0	np-e3	raft	became follower at term 3	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1146.0	np-e3	raft	lost leader np-e2 at term 3	from the member's log
+etcd/full	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	full	1147.0	np-e3	raft	elected leader np-e1 at term 3	from the member's log
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	204.0	np-e3	event	cut off	iptables DROP between np-e3 and np-e1, np-e2
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	204.1	np-e3	invoke	put while cut off	
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	3205.5	np-e3	respond	client timeout	put while cut off
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	3447.9	np-e3	event	healed	
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	5476.9	np-e3	event	paused	docker pause
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	5476.9	np-e3	invoke	put while paused	
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	8477.6	np-e3	respond	client timeout	put while paused
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	8527.3	np-e3	event	unpaused	
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	9180.8	np-e3	event	killed	docker kill
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	9180.8	np-e3	invoke	put while killed	
+etcd/client-view	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	client-view	9181.7	np-e3	respond	ECONNREFUSED	put while killed
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	0.0	np-e1	role	leader	before the cut
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	144.6	np-e1,np-e2	event	link cut	iptables DROP between np-e1 and np-e2 only; np-e3 reaches both
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	144.7	np-e1	status	np-e1@2	leader the member reports @ its raft term
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	144.7	np-e2	status	np-e1@2	leader the member reports @ its raft term
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	144.7	np-e3	status	np-e1@2	leader the member reports @ its raft term
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	647.4	np-e3	invoke	put via np-e3	
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	652.8	np-e3	respond	ok	put via np-e3
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	1724.5	np-e2	status	none@2	leader the member reports @ its raft term
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	647.2	np-e2	invoke	put via np-e2	
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	7650.4	np-e2	respond	client timeout	put via np-e2
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	8246.3	np-e1,np-e2	event	healed	iptables rules flushed
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	8246.3	np-e2	status	np-e1@2	leader the member reports @ its raft term
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	1590.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	1590.0	np-e2	raft	lost leader np-e1 at term 2	from the member's log
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	3189.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	4790.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	6390.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	7990.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	8068.0	np-e2	raft	became follower at term 2	from the member's log
+etcd/partial	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial	8068.0	np-e2	raft	elected leader np-e1 at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	0.0	np-e1	role	leader	before the cut
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	54.5	np-e1,np-e2	event	one-way cut	np-e1 drops every packet from np-e2; packets from np-e1 still reach np-e2
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	54.5	np-e1	status	np-e1@2	leader the member reports @ its raft term
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	54.5	np-e2	status	np-e1@2	leader the member reports @ its raft term
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	54.5	np-e3	status	np-e1@2	leader the member reports @ its raft term
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	556.5	np-e3	invoke	put via np-e3	
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	558.2	np-e3	respond	ok	put via np-e3
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	1398.1	np-e2	status	none@2	leader the member reports @ its raft term
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	556.3	np-e2	invoke	put via np-e2	
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	7557.6	np-e2	respond	client timeout	put via np-e2
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	8205.4	np-e1,np-e2	event	healed	iptables rules flushed
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	13363.8	np-e2	status	np-e1@2	leader the member reports @ its raft term
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	1323.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	1323.0	np-e2	raft	lost leader np-e1 at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	2523.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	3724.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	4924.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	6123.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	7324.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	8523.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	9724.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	10924.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	12125.0	np-e2	raft	became pre-candidate at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	13233.0	np-e2	raft	became follower at term 2	from the member's log
+etcd/simplex	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	simplex	13233.0	np-e2	raft	elected leader np-e1 at term 2	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	0.0	np-e2	role	leader	before the cut
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	146.9	np-e2,np-e1	event	link cut	iptables DROP between np-e2 and np-e1 only; np-e3 reaches both
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	147.0	np-e1	status	np-e2@2	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	147.0	np-e2	status	np-e2@2	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	147.0	np-e3	status	np-e2@2	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	649.7	np-e3	invoke	put via np-e3	
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	671.3	np-e3	respond	ok	put via np-e3
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	1643.0	np-e1	status	none@2	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	649.4	np-e1	invoke	put via np-e1	
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	7652.6	np-e1	respond	client timeout	put via np-e1
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	8145.6	np-e2,np-e1	event	healed	iptables rules flushed
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13295.1	np-e2	status	none@2	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	15006.3	np-e3	status	none@2	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17156.3	np-e1	status	np-e3@15	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17156.3	np-e2	status	np-e3@15	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17156.3	np-e3	status	np-e3@15	leader the member reports @ its raft term
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	1559.0	np-e1	raft	became candidate at term 3	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	1559.0	np-e1	raft	lost leader np-e2 at term 3	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	2859.0	np-e1	raft	became candidate at term 4	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	4459.0	np-e1	raft	became candidate at term 5	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	5559.0	np-e1	raft	became candidate at term 6	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	7060.0	np-e1	raft	became candidate at term 7	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	8359.0	np-e1	raft	became candidate at term 8	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	10259.0	np-e1	raft	became candidate at term 9	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	11360.0	np-e1	raft	became candidate at term 10	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	12760.0	np-e1	raft	became candidate at term 11	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13759.0	np-e1	raft	became candidate at term 12	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	14959.0	np-e1	raft	became candidate at term 13	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	14961.0	np-e1	raft	became follower at term 13	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	15960.0	np-e1	raft	became candidate at term 14	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	15961.0	np-e1	raft	became follower at term 14	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17100.0	np-e1	raft	became follower at term 15	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17100.0	np-e1	raft	elected leader np-e3 at term 15	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13258.0	np-e2	raft	became follower at term 7	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13258.0	np-e2	raft	lost leader np-e2 at term 7	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13258.0	np-e2	raft	became follower at term 8	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13258.0	np-e2	raft	became follower at term 9	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13258.0	np-e2	raft	became follower at term 10	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13258.0	np-e2	raft	became follower at term 11	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	13761.0	np-e2	raft	became follower at term 12	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	14960.0	np-e2	raft	became follower at term 13	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	15961.0	np-e2	raft	became follower at term 14	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17100.0	np-e2	raft	became follower at term 15	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17100.0	np-e2	raft	elected leader np-e3 at term 15	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	14960.0	np-e3	raft	became follower at term 13	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	14960.0	np-e3	raft	lost leader np-e2 at term 13	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	15961.0	np-e3	raft	became follower at term 14	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17099.0	np-e3	raft	became candidate at term 15	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17100.0	np-e3	raft	became leader at term 15	from the member's log
+etcd/partial-noprevote	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	partial-noprevote	17100.0	np-e3	raft	elected leader np-e3 at term 15	from the member's log

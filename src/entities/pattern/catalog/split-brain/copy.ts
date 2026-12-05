@@ -1,0 +1,86 @@
+import type { BandKind, MarkId, SceneId } from "@/entities/pattern/catalog/split-brain/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the split-brain scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "스플릿 브레인 실행 기록",
+    header: {
+      split: "Redis 7.4 Sentinel, 마스터와 클라이언트 c1을 끊음",
+      merge: "Redis 7.4 Sentinel, 복구 뒤 옛 마스터가 복제본으로 합류",
+      minReplicas: "Redis 7.4, min-replicas-to-write 1",
+      quorum: "etcd 3.6.6, 리더 e1을 나머지 둘에서 끊음",
+      lease: "etcd 리스 2초 잠금, A를 SIGSTOP으로 5초 멈춤",
+      fence: "같은 실행에 펜싱 토큰 검사 추가 (PostgreSQL 17)",
+    } satisfies Record<SceneId, string>,
+    band: {
+      master: "마스터",
+      replica: "복제본",
+      leader: "리더",
+      lease: "리스",
+      noLeader: "리더 없음",
+      cut: "분리됨",
+      stopped: "멈춤",
+    } satisfies Record<BandKind, string>,
+    tick: { "client timeout": "타임아웃" } as Record<string, string>,
+    mark: {
+      c1Kept: ([acked, kept]: readonly string[]) => `c1 성공 ${acked}건, 남음 ${kept}건`,
+      c2Kept: ([acked, kept]: readonly string[]) => `c2 성공 ${acked}건, 남음 ${kept}건`,
+      aKept: ([acked, kept]: readonly string[]) => `a 성공 ${acked}건, 남음 ${kept}건`,
+      bKept: ([acked, kept]: readonly string[]) => `b 성공 ${acked}건, 남음 ${kept}건`,
+      final: ([body, fence]: readonly string[]) => `최종 본문 ${body}, fence ${fence}`,
+    } satisfies Record<MarkId, (values: readonly string[]) => string>,
+    heal: "복구",
+    lost: "c1 쓰기 버려짐",
+    span: (seconds: string) => `${seconds}초`,
+    outcome: {
+      split: "마스터 둘이 함께 쓰기를 받음",
+      merge: "옛 마스터의 쓰기가 사라짐",
+      minReplicas: "늦게 거절해도 그 전 쓰기는 사라짐",
+      quorum: "과반 쪽만 커밋, 잃은 쓰기 없음",
+      lease: "멈췄던 A가 B의 쓰기를 덮어씀",
+      fence: "옛 토큰의 쓰기를 저장소가 거절",
+    } satisfies Record<SceneId, string>,
+    thumb: { master: "마스터", two: "마스터 둘" },
+  },
+  en: {
+    title: "Split brain runs",
+    header: {
+      split: "Redis 7.4 Sentinel, master and client c1 cut off",
+      merge: "Redis 7.4 Sentinel, old master rejoins as a replica",
+      minReplicas: "Redis 7.4, min-replicas-to-write 1",
+      quorum: "etcd 3.6.6, leader e1 cut off from the other two",
+      lease: "etcd 2 s lease lock, A stopped by SIGSTOP for 5 s",
+      fence: "Same run with a fencing check (PostgreSQL 17)",
+    } satisfies Record<SceneId, string>,
+    band: {
+      master: "master",
+      replica: "replica",
+      leader: "leader",
+      lease: "lease",
+      noLeader: "no leader",
+      cut: "cut off",
+      stopped: "stopped",
+    } satisfies Record<BandKind, string>,
+    tick: { "client timeout": "timeout" } as Record<string, string>,
+    mark: {
+      c1Kept: ([acked, kept]: readonly string[]) => `c1 ok ${acked}, kept ${kept}`,
+      c2Kept: ([acked, kept]: readonly string[]) => `c2 ok ${acked}, kept ${kept}`,
+      aKept: ([acked, kept]: readonly string[]) => `a ok ${acked}, kept ${kept}`,
+      bKept: ([acked, kept]: readonly string[]) => `b ok ${acked}, kept ${kept}`,
+      final: ([body, fence]: readonly string[]) => `final body ${body}, fence ${fence}`,
+    } satisfies Record<MarkId, (values: readonly string[]) => string>,
+    heal: "healed",
+    lost: "c1 writes dropped",
+    span: (seconds: string) => `${seconds} s`,
+    outcome: {
+      split: "Two masters take writes",
+      merge: "The old master's writes are gone",
+      minReplicas: "Refused late; earlier writes still lost",
+      quorum: "Only the majority commits, nothing lost",
+      lease: "Stopped A overwrites B's write",
+      fence: "The store refuses the old token",
+    } satisfies Record<SceneId, string>,
+    thumb: { master: "master", two: "two masters" },
+  },
+} as const satisfies Record<Locale, unknown>;
