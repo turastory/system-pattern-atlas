@@ -1,0 +1,51 @@
+{
+  "whenToUse": [
+    "When a lock or lease lets only one client write at a time. Kleppmann explains that if a GC pause lasts longer than the lease, the client can write to shared storage without noticing it lost the lock. In the recorded etcd lock run, A, stopped for 5 s, overwrote B's write after its 2 s lease had ended.",
+    "When an old leader can still send requests after the leader changes. Raft gives every server a term that only grows and rejects requests that carry a stale term. The generation clock pattern recognises a deposed leader's requests the same way.",
+    "When an old instance of the same role can come back and write. Kafka's transactional producer bumps the epoch when a new instance starts with the same transactional.id, fencing off the old instance."
+  ],
+  "whenNotToUse": [
+    "When the protected store cannot compare tokens. In the recorded file store run the client checked the token itself, yet A, stopped right after its check, overwrote B's write and set the fence back from 11 to 10. The etcd docs say that to protect an external resource, the resource itself must provide version number validation.",
+    "When the lock only saves duplicate work. Kleppmann advises being clear first whether a lock is for efficiency or correctness, and recommends a single Redis instance for efficiency locks."
+  ],
+  "cases": [
+    {
+      "title": "Kafka transactional producer",
+      "scenario": "The epoch fences off old instances with the same transactional.id. When a producer restarts with the same transactional.id, the coordinator bumps its epoch and the zombie instance started before it cannot go on. Only one producer stays active per transactional.id.",
+      "sourceLabel": "Apache Kafka KIP-98: Exactly Once Delivery and Transactional Messaging",
+      "sourceUrl": "https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging"
+    },
+    {
+      "title": "Google Chubby sequencer",
+      "scenario": "A lock holder gets a sequencer and attaches it to requests. The sequencer holds the lock name, its mode and the lock generation number. The receiving server checks that the sequencer is still valid and rejects the request if not.",
+      "sourceLabel": "Burrows, The Chubby lock service (OSDI 2006)",
+      "sourceUrl": "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/"
+    },
+    {
+      "title": "Raft term",
+      "scenario": "Raft servers exchange a term that only grows. Each server stores its current term and sends it on every message. It rejects requests with a stale term, and a leader that finds its own term out of date reverts to follower at once.",
+      "sourceLabel": "Ongaro and Ousterhout, In Search of an Understandable Consensus Algorithm (2014)",
+      "sourceUrl": "https://raft.github.io/raft.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Split Brain",
+      "slug": "split-brain",
+      "reason": "The failure fencing tokens prevent. How an old holder that missed the end of its lease writes alongside the new one is covered there."
+    },
+    {
+      "name": "Optimistic Locking",
+      "slug": "optimistic-locking",
+      "reason": "Both have the store compare a number and refuse a stale write. Optimistic locking checks for the version it read, while fencing checks against the highest token seen."
+    },
+    {
+      "name": "Distributed Lock",
+      "reason": "Fencing tokens complement a distributed lock rather than replace it. The lock keeps clients from working at once, and the token stops writes at the store when the lock is wrong."
+    },
+    {
+      "name": "Lease",
+      "reason": "Tokens are usually issued with the lease. Lease expiry is judged by time, so filtering out a holder that missed its expiry is the token's job."
+    }
+  ]
+}

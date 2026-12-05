@@ -1,0 +1,14 @@
+{
+  "summary": "Require a set number of nodes, usually a majority, to answer before a read or write succeeds, so that any two such sets overlap.",
+  "description": "The fewest responses a read or write needs to succeed. With N replicas, when write acknowledgements W plus read responses R exceed N, a read meets at least one node that took the latest write. A majority quorum tolerates N - (N/2 + 1) failures, so growing to an even number of members adds no failure tolerance. A sloppy quorum keeps accepting writes during failures at the price of that overlap. A quorum alone does not make a system linearizable: reads must go through the quorum too, or through consensus.",
+  "aliases": [
+    "R+W>N",
+    "majority",
+    "majority quorum",
+    "W + R > N",
+    "QUORUM",
+    "sloppy quorum",
+    "hinted handoff",
+    "read quorum"
+  ]
+}

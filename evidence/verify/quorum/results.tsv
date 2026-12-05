@@ -1,0 +1,65 @@
+run_id	date	image	server_version	step	node	metric	value	note
+cassandra-snippet	2026-12-06	cassandra:5.0	5.0.9	0	qr-c1	cqlsh -f quorum.cql	written at QUORUM	SELECT after INSERT at QUORUM
+cassandra-snippet	2026-12-06	cassandra:5.0	5.0.9	0	file	snippet_sha256	ae1c683fdb0d68a9dd41ab4b3142effaffaf9e95ff5a3c228cf292243528331a	site/src/snippets/quorum/quorum.cql
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	0	all	config	replication_factor 3	3 nodes, keyspace atlas
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	1	qr-c1	write ONE	OK	nodes down 0
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	2	qr-c1	read ONE	ONE	nodes down 0
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	3	qr-c1	write QUORUM	OK	nodes down 0
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	4	qr-c1	read QUORUM	QUORUM	nodes down 0
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	5	qr-c1	write ALL	OK	nodes down 0
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	6	qr-c1	read ALL	ALL	nodes down 0
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	6	qr-c3	event	stopped	
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	7	qr-c1	write ONE	OK	nodes down 1
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	8	qr-c1	read ONE	ALL	nodes down 1
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	9	qr-c1	write QUORUM	OK	nodes down 1
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	10	qr-c1	read QUORUM	ALL	nodes down 1
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	11	qr-c1	write ALL	Unavailable (required 3, alive 2)	nodes down 1
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	12	qr-c1	read ALL	Unavailable (required 3, alive 2)	nodes down 1
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	12	qr-c2	event	stopped	
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	13	qr-c1	write ONE	OK	nodes down 2
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	14	qr-c1	read ONE	ALL	nodes down 2
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	15	qr-c1	write QUORUM	Unavailable (required 2, alive 1)	nodes down 2
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	16	qr-c1	read QUORUM	Unavailable (required 2, alive 1)	nodes down 2
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	17	qr-c1	write ALL	Unavailable (required 3, alive 1)	nodes down 2
+cassandra-levels	2026-12-06	cassandra:5.0	5.0.9	18	qr-c1	read ALL	Unavailable (required 3, alive 1)	nodes down 2
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	0	all	config	replication_factor 3	hinted handoff disabled on every node
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	1	qr-c1	write ALL	OK	x = v1
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	2	qr-c3	event	stopped	
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	3	qr-c1	write QUORUM	OK	x = v2
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	4	qr-c3	event	started	
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	5	qr-c1,qr-c2	event	stopped	
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	6	qr-c3	read ONE	v1	only qr-c3 up
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	7	qr-c3	read QUORUM	Unavailable (required 2, alive 1)	only qr-c3 up
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	8	qr-c1	event	started	
+cassandra-overlap	2026-12-06	cassandra:5.0	5.0.9	9	qr-c3	read QUORUM	v2	qr-c3 and qr-c1 up
+cassandra-any	2026-12-06	cassandra:5.0	5.0.9	0	all	config	replication_factor 1	key h5 is owned by qr-c3 only
+cassandra-any	2026-12-06	cassandra:5.0	5.0.9	1	qr-c3	event	stopped	
+cassandra-any	2026-12-06	cassandra:5.0	5.0.9	2	qr-c1	write ONE	Unavailable (required 1, alive 0)	
+cassandra-any	2026-12-06	cassandra:5.0	5.0.9	3	qr-c1	write ANY	OK	
+cassandra-any	2026-12-06	cassandra:5.0	5.0.9	4	qr-c1	read ONE	Unavailable (required 1, alive 0)	
+cassandra-any	2026-12-06	cassandra:5.0	5.0.9	5	qr-c3	event	started	
+cassandra-any	2026-12-06	cassandra:5.0	5.0.9	6	qr-c1	read ONE	any	29 s after docker start qr-c3
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	20	qr-e2	put	OK	before the split
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	21	all	event	split {1} | {2 3}	
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	22	qr-e2	put	OK	majority side
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	23	qr-e1	get serializable	v1	cut-off member
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	24	qr-e1	get linearizable	Error: context deadline exceeded	cut-off member
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	25	qr-e2	get linearizable	v2	majority side
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	0	all	config	members 3	quorum 2
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	1	qr-e1	put stopped 0	OK	
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	2	qr-e1	put stopped 1	OK	qr-e3 stopped
+etcd-3	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	3	qr-e1	put stopped 2	Error: context deadline exceeded	qr-e2 stopped
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	10	all	config	members 4	split {1 2} | {3 4}
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	11	qr-e1	put after split	Error: context deadline exceeded	
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	11	qr-e2	put after split	Error: context deadline exceeded	
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	11	qr-e3	put after split	Error: context deadline exceeded	
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	11	qr-e4	put after split	Error: context deadline exceeded	
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	0	all	config	members 4	quorum 3
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	1	qr-e1	put stopped 0	OK	
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	2	qr-e1	put stopped 1	OK	qr-e4 stopped
+etcd-4	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	3	qr-e1	put stopped 2	Error: context deadline exceeded	qr-e3 stopped
+etcd-5	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	0	all	config	members 5	quorum 3
+etcd-5	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	1	qr-e1	put stopped 0	OK	
+etcd-5	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	2	qr-e1	put stopped 1	OK	qr-e5 stopped
+etcd-5	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	3	qr-e1	put stopped 2	OK	qr-e4 stopped
+etcd-5	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	4	qr-e1	put stopped 3	Error: context deadline exceeded	qr-e3 stopped

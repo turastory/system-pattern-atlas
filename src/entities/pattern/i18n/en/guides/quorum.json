@@ -1,0 +1,56 @@
+{
+  "whenToUse": [
+    "When choosing consistency levels for a store that reads and writes several replicas. The Cassandra docs say that picking write and read levels whose replica sets overlap makes acknowledged writes visible to subsequent reads. In the recorded run, a value written at QUORUM and read at ONE came back old.",
+    "When sizing a consensus cluster. The etcd docs recommend an odd number of members and say a cluster should probably have no more than seven. In the recorded etcd runs four members tolerated one failure like three, and when split two and two neither side accepted writes.",
+    "When writes must be accepted while nodes are down. Dynamo uses a sloppy quorum and hinted handoff so that reads and writes do not fail because of temporary node or network failures. In the recorded Cassandra run a write at ANY succeeded while the only replica was stopped, but nothing could read it until the replica came back."
+  ],
+  "whenNotToUse": [
+    "When reads must be linearizable or you need compare-and-set. Writes committed by a majority can still be read stale if reads skip the quorum. In the recorded etcd run a serializable read on a cut-off member returned the old value. Cassandra offers compare-and-set separately, as Paxos-based lightweight transactions.",
+    "When nodes may send false answers. The Raft paper says practical consensus algorithms ensure safety under all non-Byzantine conditions and assume servers fail by stopping."
+  ],
+  "cases": [
+    {
+      "title": "Amazon Dynamo shopping cart",
+      "scenario": "The shopping cart service had to write and read at all times, even during failures. That held with failing disks, flapping network routes or destroyed data centres. Dynamo used a sloppy quorum with hinted handoff instead of a strict quorum, and the common (N, R, W) configuration of several instances was (3, 2, 2).",
+      "sourceLabel": "DeCandia et al., Dynamo: Amazon's Highly Available Key-value Store (SOSP 2007)",
+      "sourceUrl": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "title": "Elasticsearch voting configuration",
+      "scenario": "Elasticsearch keeps its voting configuration at an odd size. With an even number of master-eligible nodes, it leaves one of them out of the voting configuration. When the cluster splits into two equal halves, one half still holds a majority of the voting configuration and keeps operating.",
+      "sourceLabel": "Elastic Docs: Voting configurations",
+      "sourceUrl": "https://www.elastic.co/docs/deploy-manage/distributed-architecture/discovery-cluster-formation/modules-discovery-voting"
+    },
+    {
+      "title": "etcd cluster size",
+      "scenario": "etcd works while a majority of its members is up. Its docs tabulate the majority and failure tolerance for each cluster size. Four members tolerate as many failures as three, and six as many as five, so the docs recommend an odd number of members.",
+      "sourceLabel": "etcd v3.6 FAQ",
+      "sourceUrl": "https://etcd.io/docs/v3.6/faq/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Split Brain",
+      "slug": "split-brain",
+      "reason": "The failure a majority quorum prevents. Of two split groups only the one with a majority can decide, so both sides cannot commit writes at once."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "A stronger guarantee than a quorum. etcd reads are linearizable by default, and such requests go through Raft consensus."
+    },
+    {
+      "name": "Eventual Consistency",
+      "slug": "eventual-consistency",
+      "reason": "What a sloppy quorum or a W + R <= N setting gives. Dynamo was designed as an eventually consistent store in which all updates reach all replicas eventually."
+    },
+    {
+      "name": "Raft",
+      "reason": "A consensus algorithm that commits its log by majority quorum. A leader knows an entry from its current term is committed once it is stored on a majority of the servers."
+    },
+    {
+      "name": "Paxos",
+      "reason": "A value is chosen when a majority of acceptors accept the same proposal. Because any two majorities share an acceptor, only a single value can be chosen."
+    }
+  ]
+}

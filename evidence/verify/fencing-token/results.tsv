@@ -1,0 +1,60 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	70.0	all	config	mode plain	lease 2 s, A stopped 5 s after its check
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	128.0	A	acquired	2	lock key job/694da2471b737905, waited 4 ms
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	128.0	A	checked	ok	lease
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	129.0	A	event	stopped	SIGSTOP
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	2262.0	B	acquired	3	lock key job/694da2471b737909, waited 1872 ms
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	2262.0	B	checked	ok	lease
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	2625.0	B	write	UPDATE 1	token 3
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	5130.0	A	event	resumed	SIGCONT after 5 s
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	5237.0	A	write	UPDATE 1	token 2
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	5302.0	store	final_body	A	
+etcd-lock/plain	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	5302.0	store	final_fence	0	
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	60.0	all	config	mode fenced	lease 2 s, A stopped 5 s after its check
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	122.0	A	acquired	6	lock key job/694da2471b737912, waited 4 ms
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	122.0	A	checked	ok	lease
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	122.0	A	event	stopped	SIGSTOP
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	2420.0	B	acquired	7	lock key job/694da2471b737916, waited 2004 ms
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	2420.0	B	checked	ok	lease
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	2838.0	B	write	true	token 7
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	5123.0	A	event	resumed	SIGCONT after 5 s
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	5197.0	A	write	false	token 6
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	5266.0	store	final_body	B	
+etcd-lock/fenced	2026-12-06	quay.io/coreos/etcd:v3.6.6 + postgres:17.12	3.6.6; 17.12 (Debian 17.12-1.pgdg13+1)	5266.0	store	final_fence	7	
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	49.0	all	config	mode file	lease 2 s, A stopped 5 s after its check
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	113.0	A	acquired	10	lock key job/694da2471b73791f, waited 4 ms
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	162.0	A	checked	ok	stored fence 0
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	162.0	A	event	stopped	SIGSTOP
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	2572.0	B	acquired	11	lock key job/694da2471b737923, waited 2197 ms
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	2636.0	B	checked	ok	stored fence 0
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	2991.0	B	write	written	token 11
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	5163.0	A	event	resumed	SIGCONT after 5 s
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	5206.0	A	write	written	token 10
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	5307.0	store	final_body	A	
+etcd-lock/file	2026-12-06	quay.io/coreos/etcd:v3.6.6 + debian:trixie-slim	3.6.6; file	5307.0	store	final_fence	10	
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	22.0	all	config	mode txn	lease 2 s, A stopped 5 s after its check
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	79.0	A	acquired	15	lock key job/694da2471b73792d, waited 4 ms
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	79.0	A	checked	ok	lease
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	79.0	A	event	stopped	SIGSTOP
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	2207.0	B	acquired	16	lock key job/694da2471b737931, waited 1861 ms
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	2207.0	B	checked	ok	lease
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	2511.0	B	write	succeeded	token 16
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	5081.0	A	event	resumed	SIGCONT after 5 s
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	5086.0	A	write	failed	token 15
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	5108.0	store	final_body	B	
+etcd-lock/txn	2026-12-06	quay.io/coreos/etcd:v3.6.6	3.6.6	5108.0	store	final_fence	mod_revision 18	
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	53.0	all	config	acquire_lock lease 2 s	fencing-token.sql
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	103.0	A	acquire_lock	1	
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	155.0	B	acquire_lock	NULL	while A's lease runs
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2781.0	B	acquire_lock	3	after A's lease ended
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2856.0	B	fenced_write	t	token 3
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2918.0	A	fenced_write	f	token 1
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2973.0	store	final_body	B	
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2973.0	store	final_fence	3	
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3031.0	store	sequence_last_value	3	
+pg-sequence	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	file	snippet_sha256	0bf6b4215767bc26f61d239316560b3c1b7678e09e799256daaa3feff922c67b	site/src/snippets/fencing-token/fencing-token.sql
+zookeeper	2026-12-06	confluentinc/cp-zookeeper:7.5.0	3.6.4	651.0	all	config	ephemeral sequential znodes under /locks	one session per client
+zookeeper	2026-12-06	confluentinc/cp-zookeeper:7.5.0	3.6.4	1326.0	A	znode	/locks/lock-0000000000	ephemeral; the session closes after the command
+zookeeper	2026-12-06	confluentinc/cp-zookeeper:7.5.0	3.6.4	1326.0	A	czxid	5	0x5
+zookeeper	2026-12-06	confluentinc/cp-zookeeper:7.5.0	3.6.4	2004.0	B	znode	/locks/lock-0000000001	ephemeral; the session closes after the command
+zookeeper	2026-12-06	confluentinc/cp-zookeeper:7.5.0	3.6.4	2004.0	B	czxid	7	0x7

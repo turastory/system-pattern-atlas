@@ -1,0 +1,14 @@
+{
+  "summary": "Attach a number that grows with every lock or lease grant, so the store can refuse writes from an old holder.",
+  "description": "A pattern that attaches a number that grows each time a lock is granted, and makes the store refuse writes with a lower number than one it has seen. It stops the writes of an old holder that comes back without knowing its lease ended. The number can come from an etcd revision, a ZooKeeper zxid or a database sequence. The compare and the write must happen in one step inside the store. If the store cannot compare the number, a client that checks it instead still leaves a gap in between.",
+  "aliases": [
+    "fencing",
+    "epoch",
+    "generation clock",
+    "fence",
+    "generation number",
+    "sequencer",
+    "zxid",
+    "etcd revision"
+  ]
+}
