@@ -1,0 +1,59 @@
+{
+  "origin": "Use The Index, Luke! calls an index on several columns a concatenated index, also known as a multi-column, composite or combined index, and says the most important consideration when defining one is how to choose the column order. The MySQL manual explains that only a leftmost prefix of the index can be used to look up rows.",
+  "whenToUse": [
+    "When queries often combine equality conditions on several columns. A composite index is sorted by its first column, then by the next column within each value. MySQL can use an index on (col1, col2, col3) for conditions on (col1), (col1, col2) and (col1, col2, col3). In the recorded run (MySQL 8.4.13), customer_id alone read 5,000 index entries, adding status read 1,000, and adding the created_at range read 214, and every entry read was a row of the result.",
+    "When a query mixes equality and range conditions. Put the equality columns first and the range column last. The rule of thumb of Use The Index, Luke! is to index for equality first, then for ranges. In the recorded run the same query read 1,069 entries to keep 214 with an index on (customer_id, created_at, status), and read only 214 with (customer_id, status, created_at).",
+    "When ORDER BY with LIMIT reads only the first few rows. With the sort column right after the columns fixed by equalities, the index order is the sort order. The PostgreSQL docs explain that with an index matching the ORDER BY, the first n rows are retrieved without scanning the remainder. In the recorded run customer_id = 42 AND status = 2 ORDER BY created_at DESC LIMIT 10 read the index backwards with no sort step on both MySQL and PostgreSQL."
+  ],
+  "whenNotToUse": [
+    "When most queries have no condition on the leading column. Without one, no range can be bounded. The index isn't unusable: in the recorded run status = 2 AND created_at >= ..., reading only indexed columns, used a skip scan on MySQL 8.4.13 and an Index Only Scan over the whole index on PostgreSQL 17.12. SELECT * with the same condition read the whole table on MySQL and PostgreSQL 17.12. If such queries are common, add an index that leads with that column.",
+    "When counting on skip scan while the leading column has many distinct values. Skip scan searches the index again for each leading value. The PostgreSQL 18 docs say it is generally only taken when there are so few distinct values that most of the index can be skipped. In the recorded run with 50,000 customers, MySQL read all 1,000,000 index entries instead of skipping, and a skip scan forced with a hint made 100,001 searches. PostgreSQL 18.7 also read the whole index without skipping (Index Searches: 1).",
+    "When every query filters on a different mix of columns. An index has one column order. The PostgreSQL docs say multicolumn indexes should be used sparingly, and that indexes with more than three columns are unlikely to be helpful unless the usage of the table is extremely stylized."
+  ],
+  "cases": [
+    {
+      "title": "Use The Index, Luke!: date of birth range and subsidiary ID (book example)",
+      "scenario": "With the range column first, the equality condition only filters. For a query with a DATE_OF_BIRTH range and a SUBSIDIARY_ID equality, an index on (DATE_OF_BIRTH, SUBSIDIARY_ID) bounds the scan by the date range alone and goes through all five leaf nodes in the figure. With (SUBSIDIARY_ID, DATE_OF_BIRTH) both conditions are access predicates, and the scan ends in the second leaf node. Each condition matches 13 records on its own, so selectivity doesn't explain the difference.",
+      "sourceLabel": "Use The Index, Luke!: Greater, Less and BETWEEN",
+      "sourceUrl": "https://use-the-index-luke.com/sql/where-clause/searching-for-ranges/greater-less-between-tuning-sql-access-filter-predicates"
+    },
+    {
+      "title": "Percona: equality columns before range columns (2009)",
+      "scenario": "For WHERE a BETWEEN 10 AND 20 AND b = 5, an index on (b, a) is no worse than (a, b). With (a, b) the scan goes from (10, 5) to (20, 5) and processes rows where b isn't 5; with (b, a) it goes from (5, 10) to (5, 20) and touches only matching rows. The post added this second rule of thumb, equality columns before range columns whatever their selectivity, to the existing one of putting more selective columns first.",
+      "sourceLabel": "Percona Blog: A second rule of thumb for choosing column order in indexes",
+      "sourceUrl": "https://www.percona.com/blog/a_second_rule_of_thumb_for_choosing_column_order_in_indexes/"
+    },
+    {
+      "title": "MongoDB docs: the ESR guideline (docs example)",
+      "scenario": "MongoDB compound indexes also put equality fields first. If avoiding in-memory sorts is critical, sort fields go before range fields (ESR); if the range predicate is very selective, it goes before the sort fields (ERS). For a query with an equality on directors, a range on runtime and a sort on year, the docs recommend the index { directors: 1, year: 1, runtime: 1 }.",
+      "sourceLabel": "MongoDB Manual: The ESR (Equality, Sort, Range) Guideline",
+      "sourceUrl": "https://www.mongodb.com/docs/manual/tutorial/equality-sort-range-guideline/"
+    },
+    {
+      "title": "MySQL docs: skip scan without a first-column condition (docs example)",
+      "scenario": "A table with PRIMARY KEY (f1, f2) is read with WHERE f2 > 40 and no condition on f1. A range scan can't be used without a condition on the first index column, so the optimizer builds a range f1 = value AND f2 > 40 for each value of f1 and scans each one. The query must meet conditions such as referencing one table and only columns in the index, and EXPLAIN shows Using index for skip scan in Extra.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: Range Optimization (Skip Scan)",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Covering Index",
+      "slug": "covering-index",
+      "reason": "A composite index that also holds the selected columns skips the table. Filter columns go first and the selected columns after them. MySQL marks this Using index in EXPLAIN, and skip scan also requires a query that references only indexed columns."
+    },
+    {
+      "name": "B-Tree Index",
+      "slug": "b-tree-index",
+      "reason": "The column order rules come from the B-tree keeping its keys sorted. Of PostgreSQL's index types, only B-tree produces sorted output."
+    },
+    {
+      "name": "Keyset Pagination",
+      "reason": "It needs a composite index in the order of the sort key. It resumes after the last key seen, reading on in index order. Shopify noted that paginating by title needs an index on title and id."
+    },
+    {
+      "name": "Query Execution Plan",
+      "reason": "The key_len in MySQL's EXPLAIN shows how many parts of a composite key were used. Columns after a range can count toward key_len too: in the recorded run key_len was 10 both when 214 entries were read and when 3,214 were. Check what was read with EXPLAIN ANALYZE or Handler_read_next as well."
+    }
+  ]
+}

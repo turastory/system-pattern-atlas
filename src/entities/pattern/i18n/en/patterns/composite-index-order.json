@@ -1,0 +1,13 @@
+{
+  "summary": "A multi-column index narrows the search most when conditions start from its leading columns, so column order matters.",
+  "description": "A B-tree index on several columns is sorted by the first column, then by the next one within each value. Equality conditions on the leading columns plus a range condition on the next column set the range read; columns after the range don't bound it and filter entries inside it. Putting equality columns first and range and sort columns last reads fewer entries and lets ORDER BY skip the sort. Without a condition on the leading column, MySQL 8.0.13 and PostgreSQL 18 can still use the index with skip scan and PostgreSQL 17 by reading the whole index, but the gain disappears when the leading column has many distinct values.",
+  "aliases": [
+    "leftmost prefix",
+    "multi-column index",
+    "multicolumn index",
+    "concatenated index",
+    "skip scan",
+    "key_len",
+    "Using filesort"
+  ]
+}
