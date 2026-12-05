@@ -59,6 +59,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "리스",
+      slug: "lease",
       reason:
         "토큰은 보통 리스를 줄 때 함께 발급합니다. 리스 만료는 시간으로 판단하므로, 만료를 모르는 보유자를 걸러내는 일은 토큰이 맡습니다.",
     },

@@ -49,6 +49,7 @@ export const STORY: Record<
         term: "리스",
         gloss:
           "정한 시간 동안만 유효한 권한입니다. 갱신하지 않으면 만료되고 다른 노드가 넘겨받습니다.",
+        slug: "lease",
       },
       {
         term: "펜싱 토큰",
@@ -175,6 +176,7 @@ export const STORY: Record<
         term: "Lease",
         gloss:
           "A right that holds only for a set time. Unless renewed it expires and another node can take over.",
+        slug: "lease",
       },
       {
         term: "Fencing token",

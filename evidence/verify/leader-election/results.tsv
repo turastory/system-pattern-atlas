@@ -1,0 +1,328 @@
+run_id	date	image	server_version	case	t_ms	node	metric	value	note
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	-1520.0	c3	elected	rev 2	first leader
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	0.0	c3	event	killed	SIGKILL
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	-1517.0	c3	work	ok #1	
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	-1260.0	c3	work	ok #2	
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	-995.0	c3	work	ok #3	
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	-739.0	c3	work	ok #4	
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	-481.0	c3	work	ok #5	
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	-225.0	c3	work	ok #6	
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	8001.0	summary	handover_ms	none	no new leader within 8000 ms
+plain	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	plain	8042.0	etcd	key_le-plain	c3	value of the leader key at the end
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	0.0	etcd	lease_ttl	2	requested 2 s
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-1515.0	c1	elected	rev 9	first leader
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	0.0	c1	event	killed	SIGKILL
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-1511.0	c1	work	ok #1	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-1244.0	c1	work	ok #2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-980.0	c1	work	ok #3	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-849.0	c1	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-842.0	c3	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-842.0	c2	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-722.0	c1	work	ok #4	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-461.0	c1	work	ok #5	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-204.0	c1	work	ok #6	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-178.0	c1	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-172.0	c3	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	-172.0	c2	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	504.0	c3	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	504.0	c2	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	1173.0	c3	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	1173.0	c2	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	1831.0	c2	elected	rev 11	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	1850.0	c2	work	ok #1	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	1854.0	c2	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	1854.0	c3	keepalive	TTL 2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	2114.0	c2	work	ok #2	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	2371.0	c2	work	ok #3	
+kill/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/1	2432.0	summary	handover_ms	1831.0	c2 elected
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	0.0	etcd	lease_ttl	2	requested 2 s
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-1505.0	c1	elected	rev 23	first leader
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	0.0	c1	event	killed	SIGKILL
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-1503.0	c1	work	ok #1	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-1242.0	c1	work	ok #2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-981.0	c1	work	ok #3	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-844.0	c1	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-843.0	c3	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-837.0	c2	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-724.0	c1	work	ok #4	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-461.0	c1	work	ok #5	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-200.0	c1	work	ok #6	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-171.0	c3	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-171.0	c1	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	-163.0	c2	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	502.0	c3	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	511.0	c2	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	1171.0	c3	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	1182.0	c2	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	1845.0	c3	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	1853.0	c2	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	2287.0	c3	elected	rev 24	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	2293.0	c3	work	ok #1	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	2518.0	c3	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	2526.0	c2	keepalive	TTL 2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	2554.0	c3	work	ok #2	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	2816.0	c3	work	ok #3	
+kill/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/2	2905.0	summary	handover_ms	2287.0	c3 elected
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	0.0	etcd	lease_ttl	2	requested 2 s
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-1501.0	c1	elected	rev 38	first leader
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	0.0	c1	event	killed	SIGKILL
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-1498.0	c1	work	ok #1	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-1237.0	c1	work	ok #2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-984.0	c1	work	ok #3	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-838.0	c1	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-838.0	c2	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-827.0	c3	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-724.0	c1	work	ok #4	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-464.0	c1	work	ok #5	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-208.0	c1	work	ok #6	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-168.0	c2	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-168.0	c1	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	-155.0	c3	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	505.0	c2	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	529.0	c3	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	1175.0	c2	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	1197.0	c3	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	1847.0	c2	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	1870.0	c3	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	2228.0	c2	elected	rev 39	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	2236.0	c2	work	ok #1	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	2500.0	c2	work	ok #2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	2520.0	c2	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	2541.0	c3	keepalive	TTL 2	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	2756.0	c2	work	ok #3	
+kill/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl2/3	2849.0	summary	handover_ms	2228.0	c2 elected
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	0.0	etcd	lease_ttl	5	requested 5 s
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	-1507.0	c1	elected	rev 53	first leader
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	0.0	c1	event	killed	SIGKILL
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	-1505.0	c1	work	ok #1	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	-1245.0	c1	work	ok #2	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	-984.0	c1	work	ok #3	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	-727.0	c1	work	ok #4	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	-468.0	c1	work	ok #5	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	-208.0	c1	work	ok #6	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	165.0	c2	keepalive	TTL 5	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	167.0	c3	keepalive	TTL 5	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	1836.0	c2	keepalive	TTL 5	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	1836.0	c3	keepalive	TTL 5	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	3520.0	c3	keepalive	TTL 5	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	3521.0	c2	keepalive	TTL 5	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	3727.0	c2	elected	rev 54	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	3731.0	c2	work	ok #1	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	3986.0	c2	work	ok #2	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	4240.0	c2	work	ok #3	
+kill/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/1	4347.0	summary	handover_ms	3727.0	c2 elected
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	0.0	etcd	lease_ttl	5	requested 5 s
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	-1506.0	c1	elected	rev 68	first leader
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	0.0	c1	event	killed	SIGKILL
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	-1502.0	c1	work	ok #1	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	-1244.0	c1	work	ok #2	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	-985.0	c1	work	ok #3	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	-728.0	c1	work	ok #4	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	-469.0	c1	work	ok #5	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	-207.0	c1	work	ok #6	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	158.0	c3	keepalive	TTL 5	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	163.0	c2	keepalive	TTL 5	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	1829.0	c3	keepalive	TTL 5	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	1838.0	c2	keepalive	TTL 5	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	3499.0	c3	keepalive	TTL 5	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	3508.0	c2	keepalive	TTL 5	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	3778.0	c3	elected	rev 69	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	3785.0	c3	work	ok #1	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	4053.0	c3	work	ok #2	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	4310.0	c3	work	ok #3	
+kill/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/2	4380.0	summary	handover_ms	3778.0	c3 elected
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	0.0	etcd	lease_ttl	5	requested 5 s
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	-1512.0	c1	elected	rev 83	first leader
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	0.0	c1	event	killed	SIGKILL
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	-1503.0	c1	work	ok #1	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	-1236.0	c1	work	ok #2	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	-972.0	c1	work	ok #3	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	-718.0	c1	work	ok #4	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	-462.0	c1	work	ok #5	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	-206.0	c1	work	ok #6	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	156.0	c2	keepalive	TTL 5	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	163.0	c3	keepalive	TTL 5	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	1826.0	c2	keepalive	TTL 5	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	1832.0	c3	keepalive	TTL 5	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	3495.0	c2	keepalive	TTL 5	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	3501.0	c3	keepalive	TTL 5	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	3786.0	c2	elected	rev 84	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	3788.0	c2	work	ok #1	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	4041.0	c2	work	ok #2	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	4295.0	c2	work	ok #3	
+kill/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl5/3	4408.0	summary	handover_ms	3786.0	c2 elected
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	0.0	etcd	lease_ttl	10	requested 10 s
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	-1504.0	c1	elected	rev 98	first leader
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	0.0	c1	event	killed	SIGKILL
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	-1502.0	c1	work	ok #1	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	-1248.0	c1	work	ok #2	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	-993.0	c1	work	ok #3	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	-737.0	c1	work	ok #4	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	-479.0	c1	work	ok #5	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	-224.0	c1	work	ok #6	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	1837.0	c2	keepalive	TTL 10	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	1838.0	c3	keepalive	TTL 10	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	5175.0	c3	keepalive	TTL 10	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	5175.0	c2	keepalive	TTL 10	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	8513.0	c3	keepalive	TTL 10	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	8515.0	c2	keepalive	TTL 10	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	8724.0	c3	elected	rev 100	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	8728.0	c3	work	ok #1	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	8987.0	c3	work	ok #2	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	9243.0	c3	work	ok #3	
+kill/ttl10/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/1	9328.0	summary	handover_ms	8724.0	c3 elected
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	0.0	etcd	lease_ttl	10	requested 10 s
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	-1512.0	c1	elected	rev 113	first leader
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	0.0	c1	event	killed	SIGKILL
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	-1506.0	c1	work	ok #1	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	-1245.0	c1	work	ok #2	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	-983.0	c1	work	ok #3	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	-722.0	c1	work	ok #4	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	-466.0	c1	work	ok #5	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	-213.0	c1	work	ok #6	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	1821.0	c2	keepalive	TTL 10	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	1828.0	c3	keepalive	TTL 10	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	5165.0	c2	keepalive	TTL 10	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	5172.0	c3	keepalive	TTL 10	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	8509.0	c2	keepalive	TTL 10	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	8513.0	c3	keepalive	TTL 10	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	8789.0	c2	elected	rev 114	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	8799.0	c2	work	ok #1	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	9055.0	c2	work	ok #2	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	9309.0	c2	work	ok #3	
+kill/ttl10/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/2	9401.0	summary	handover_ms	8789.0	c2 elected
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	0.0	etcd	lease_ttl	10	requested 10 s
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	-1506.0	c1	elected	rev 128	first leader
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	0.0	c1	event	killed	SIGKILL
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	-1503.0	c1	work	ok #1	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	-1248.0	c1	work	ok #2	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	-989.0	c1	work	ok #3	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	-733.0	c1	work	ok #4	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	-475.0	c1	work	ok #5	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	-213.0	c1	work	ok #6	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	1829.0	c2	keepalive	TTL 10	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	1831.0	c3	keepalive	TTL 10	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	5166.0	c2	keepalive	TTL 10	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	5169.0	c3	keepalive	TTL 10	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	8507.0	c2	keepalive	TTL 10	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	8511.0	c3	keepalive	TTL 10	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	8758.0	c2	elected	rev 129	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	8770.0	c2	work	ok #1	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	9029.0	c2	work	ok #2	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	9290.0	c2	work	ok #3	
+kill/ttl10/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	kill/ttl10/3	9368.0	summary	handover_ms	8758.0	c2 elected
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	0.0	etcd	lease_ttl	5	requested 5 s
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	-1504.0	c1	elected	rev 143	first leader
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	0.0	c1	event	terminated	SIGTERM
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	-1501.0	c1	work	ok #1	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	-1246.0	c1	work	ok #2	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	-985.0	c1	work	ok #3	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	-723.0	c1	work	ok #4	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	-462.0	c1	work	ok #5	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	-201.0	c1	work	ok #6	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	5.0	c1	resigned	resigned	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	6.0	c2	elected	rev 144	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	12.0	c2	work	ok #1	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	159.0	c3	keepalive	TTL 5	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	159.0	c2	keepalive	TTL 5	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	267.0	c2	work	ok #2	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	523.0	c2	work	ok #3	
+resign	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	resign	621.0	summary	handover_ms	6.0	c2 elected
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	0.0	etcd	lease_ttl	3	requested 3 s
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-1518.0	c1	elected	rev 157	first leader
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	0.0	c1	event	stopped	SIGSTOP
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8001.0	c1	event	resumed	SIGCONT after 8 s
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-1515.0	c1	work	ok #1	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-1261.0	c1	work	ok #2	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-1007.0	c1	work	ok #3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-747.0	c1	work	ok #4	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-520.0	c1	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-514.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-504.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-486.0	c1	work	ok #5	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	-222.0	c1	work	ok #6	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	495.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	502.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	1498.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	1504.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	2510.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	2517.0	c2	elected	rev 158	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	2517.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	2525.0	c2	work	ok #1	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	2786.0	c2	work	ok #2	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	3046.0	c2	work	ok #3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	3303.0	c2	work	ok #4	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	3514.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	3523.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	3558.0	c2	work	ok #5	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	3812.0	c2	work	ok #6	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	4068.0	c2	work	ok #7	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	4323.0	c2	work	ok #8	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	4519.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	4527.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	4578.0	c2	work	ok #9	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	4833.0	c2	work	ok #10	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	5091.0	c2	work	ok #11	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	5346.0	c2	work	ok #12	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	5524.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	5532.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	5608.0	c2	work	ok #13	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	5866.0	c2	work	ok #14	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	6123.0	c2	work	ok #15	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	6378.0	c2	work	ok #16	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	6530.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	6541.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	6639.0	c2	work	ok #17	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	6902.0	c2	work	ok #18	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	7161.0	c2	work	ok #19	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	7417.0	c2	work	ok #20	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	7534.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	7545.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	7673.0	c2	work	ok #21	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	7928.0	c2	work	ok #22	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8010.0	c1	keepalive	lease gone	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8010.0	c1	step_down	lease gone	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8181.0	c2	work	ok #23	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8434.0	c2	work	ok #24	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8537.0	c2	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8549.0	c3	keepalive	TTL 3	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8697.0	c2	work	ok #25	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	8957.0	c2	work	ok #26	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	9213.0	c2	work	ok #27	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	9469.0	c2	work	ok #28	
+pause	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	pause	9502.0	summary	handover_ms	2517.0	c2 elected
+k8s-kill	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-kill	0.0	lease	spec	leaseDurationSeconds 15	leaseDurationSeconds as stored
+k8s-kill	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-kill	0.0	c2	event	killed	SIGKILL
+k8s-kill	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-kill	-972.0	lease	holder	c2	renewTime 02:37:32.090189; transitions 0
+k8s-kill	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-kill	16111.0	c3	started_leading		
+k8s-kill	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-kill	16129.0	c3	is_leader	true	elector.IsLeader(), polled every 50 ms
+k8s-kill	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-kill	16197.0	lease	holder	c3	renewTime 02:37:49.269688; transitions 1
+k8s-kill	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-kill	17632.0	summary	handover_ms	16111.0	c3 started leading
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	0.0	lease	spec	leaseDurationSeconds 15	leaseDurationSeconds as stored
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	0.0	c1	event	terminated	SIGTERM
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	-1786.0	lease	holder	c1	renewTime 02:37:54.998153; transitions 0
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	5.0	c1	stopped_leading		
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	40.0	c1	is_leader	false	elector.IsLeader(), polled every 50 ms
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	42.0	lease	holder		renewTime 02:37:56.870546; transitions 0
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	399.0	c2	started_leading		
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	405.0	c2	is_leader	true	elector.IsLeader(), polled every 50 ms
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	457.0	lease	holder	c2	renewTime 02:37:57.266150; transitions 1
+k8s-release	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-release	1920.0	summary	handover_ms	399.0	c2 started leading
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	0.0	lease	spec	leaseDurationSeconds 15	leaseDurationSeconds as stored
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	1.0	c1	event	stopped	SIGSTOP
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	20001.0	c1	event	resumed	SIGCONT after 20 s
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	-1785.0	lease	holder	c1	renewTime 02:38:02.963200; transitions 0
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	14220.0	c3	started_leading		
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	14220.0	c3	is_leader	true	elector.IsLeader(), polled every 50 ms
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	14235.0	lease	holder	c3	renewTime 02:38:19.070294; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	16298.0	lease	holder	c3	renewTime 02:38:21.073350; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	18379.0	lease	holder	c3	renewTime 02:38:23.078622; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	20052.0	c1	is_leader	false	elector.IsLeader(), polled every 50 ms
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	20269.0	lease	holder	c3	renewTime 02:38:25.098312; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	22313.0	lease	holder	c3	renewTime 02:38:27.119255; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	24397.0	lease	holder	c3	renewTime 02:38:29.127803; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	26461.0	lease	holder	c3	renewTime 02:38:31.130589; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	28495.0	lease	holder	c3	renewTime 02:38:33.138551; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	30004.0	c1	stopped_leading		
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	30355.0	lease	holder	c3	renewTime 02:38:35.141326; transitions 1
+k8s-pause	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-pause	31010.0	summary	handover_ms	14219.0	c3 started leading

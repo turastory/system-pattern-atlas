@@ -1,0 +1,63 @@
+{
+  "whenToUse": [
+    "When only one instance of the same code should do a piece of work. The Azure Architecture Center says to elect one leader when the instances are peers with no natural coordinator, to prevent conflicts and contention for shared resources. Kubernetes likewise lets only one kube-controller-manager and one kube-scheduler run when several are deployed.",
+    "When another instance must take over without a person when the leader dies. Attaching an expiring lease to the leader slot frees a dead leader's slot on its own. In the recorded etcd run, killing a leader holding a 5 s lease with SIGKILL let the next candidate lead 3.7 s later.",
+    "When you already run a coordination service such as etcd, ZooKeeper or the Kubernetes API. The Azure docs recommend an established implementation over a custom election algorithm and name etcd's election API, ZooKeeper with Curator, and Kubernetes Leases."
+  ],
+  "whenNotToUse": [
+    "When there is a natural leader or a dedicated process already. The Azure docs say a singleton process can coordinate instead, and be shut down and restarted when it fails.",
+    "When the instances only need coordinated access to a shared resource. The Azure docs say optimistic or pessimistic locking is the better solution then.",
+    "When leader election alone must funnel the writes to one place. The client-go docs state that the implementation does not guarantee that only one client is acting as a leader. In the recorded k3s run, the OnStoppedLeading of an old leader that was stopped and resumed ran 15.8 s after the new leader was chosen. The store has to refuse writes with a fencing check."
+  ],
+  "cases": [
+    {
+      "title": "Kubernetes control plane",
+      "scenario": "kube-controller-manager and kube-scheduler use Leases in HA setups so that only one instance runs. kube-controller-manager defaults to --leader-elect-lease-duration 15s, --leader-elect-renew-deadline 10s and --leader-elect-retry-period 2s. The docs describe the lease duration as effectively the maximum time a leader can be stopped before another candidate replaces it.",
+      "sourceLabel": "Kubernetes Docs: kube-controller-manager",
+      "sourceUrl": "https://kubernetes.io/docs/reference/command-line-tools-reference/kube-controller-manager/"
+    },
+    {
+      "title": "Primary election with Google Chubby",
+      "scenario": "All potential primaries open the same lock file and try to acquire the lock; the one that succeeds becomes the primary. It writes its identity into the file so that clients and replicas can find it. The paper recommends that the primary obtain a sequencer and pass it to the servers it talks to, which check that it is still the primary.",
+      "sourceLabel": "Burrows, The Chubby lock service (OSDI 2006)",
+      "sourceUrl": "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/"
+    },
+    {
+      "title": "Cloudflare, November 2, 2020",
+      "scenario": "A partially failed switch left an etcd cluster unable to settle on a leader, which made it read-only. The cluster management system that coordinated through etcd could not confirm its primary database was healthy and automatically promoted a synchronous replica. While replicas were rebuilt, one cluster's primary was overloaded, and the API and dashboard were affected for six hours and 33 minutes.",
+      "sourceLabel": "Cloudflare Blog: A Byzantine failure in the real world (2020)",
+      "sourceUrl": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/"
+    },
+    {
+      "title": "Azure sample: a blob lease as the leader lock",
+      "scenario": "An Azure Storage blob lease serves as the shared mutex. The first worker to acquire the lease becomes the leader and stays leader until it releases the lease or cannot renew it. If the lease expires instead of being released, another worker may wait up to one minute before it can acquire a new lease.",
+      "sourceLabel": "Azure Architecture Center: Leader Election pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/leader-election"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Lease",
+      "slug": "lease",
+      "reason": "The time-limited right attached to the leader slot. How to pick the TTL and the renewal interval, and when a leader whose renewals fail should step down, is covered there."
+    },
+    {
+      "name": "Fencing Token",
+      "slug": "fencing-token",
+      "reason": "An old leader can still send writes after the leader changed, so they need a number to filter them. The store checks the order of writes that leader election cannot settle."
+    },
+    {
+      "name": "Distributed Lock",
+      "reason": "Leader election is often built on acquiring a lock, so the two are easily confused. A lock is often held for one task, while a leader slot is often held for as long as the process lives."
+    },
+    {
+      "name": "Raft",
+      "reason": "Electing a leader inside a consensus algorithm. Raft guarantees at most one leader per term and picks election timeouts at random (for example 150 to 300 ms) so that split votes are rare. The methods here elect a leader on top of a coordination service that implements such an algorithm."
+    },
+    {
+      "name": "Split Brain",
+      "slug": "split-brain",
+      "reason": "When leader election goes wrong there are two leaders. How both sides of a split take writes and the data diverges is covered there."
+    }
+  ]
+}

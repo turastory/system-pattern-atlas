@@ -45,6 +45,7 @@
     },
     {
       "name": "Lease",
+      "slug": "lease",
       "reason": "Tokens are usually issued with the lease. Lease expiry is judged by time, so filtering out a holder that missed its expiry is the token's job."
     }
   ]

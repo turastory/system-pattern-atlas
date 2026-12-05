@@ -46,10 +46,12 @@
     },
     {
       "name": "Raft",
+      "slug": "raft",
       "reason": "A consensus algorithm that commits its log by majority quorum. A leader knows an entry from its current term is committed once it is stored on a majority of the servers."
     },
     {
       "name": "Paxos",
+      "slug": "paxos",
       "reason": "A value is chosen when a majority of acceptors accept the same proposal. Because any two majorities share an acceptor, only a single value can be chosen."
     }
   ]

@@ -1,0 +1,14 @@
+{
+  "summary": "A consensus algorithm in which proposers and acceptors use two phases of majority voting to agree on a single value.",
+  "description": "A consensus algorithm that ensures a single one among the proposed values is chosen. A proposer collects promises from a majority of acceptors with a numbered prepare request, then has them accept a value. When promises report proposals already accepted, the proposer must propose the value of the highest-numbered one again, so a chosen value never changes. Two proposers that keep raising their numbers can keep any value from being chosen, so one proposer is elected leader, and a sequence of commands runs as Multi-Paxos, where the leader runs phase 1 once.",
+  "aliases": [
+    "Multi-Paxos",
+    "Basic Paxos",
+    "single-decree Paxos",
+    "prepare/promise",
+    "accept",
+    "proposer",
+    "acceptor",
+    "lightweight transaction"
+  ]
+}

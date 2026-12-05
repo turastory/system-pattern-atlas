@@ -1,0 +1,13 @@
+# A Kubernetes Lease as the kubelet keeps it for its node in kube-node-lease (fields as read
+# from k3s v1.34.2 in research/verify/lease, node name and times replaced). The holder renews
+# by updating renewTime; others treat the Lease as expired once leaseDurationSeconds have passed
+# since the last renewal they saw.
+apiVersion: coordination.k8s.io/v1
+kind: Lease
+metadata:
+  name: worker-1
+  namespace: kube-node-lease
+spec:
+  holderIdentity: worker-1
+  leaseDurationSeconds: 40
+  renewTime: "2026-12-06T02:30:10.000000Z"

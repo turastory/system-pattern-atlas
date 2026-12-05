@@ -1,0 +1,232 @@
+run_id	date	image	server_version	case	t_ms	node	metric	value	note
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	0.0	rf-e2	role	leader	before the put
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	3.9	rf-e1	status	rf-e2@2 index=8 applied=8	before the put
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	4.0	rf-e2	status	rf-e2@2 index=8 applied=8	before the put
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	4.0	rf-e3	status	rf-e2@2 index=8 applied=8	before the put
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	4.0	rf-e2	invoke	put x=1	
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	7.8	rf-e2	respond	ok	put x=1
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	313.5	rf-e1	status	rf-e2@2 index=9 applied=9	after the put
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	313.6	rf-e2	status	rf-e2@2 index=9 applied=9	after the put
+etcd/steady	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	steady	313.6	rf-e3	status	rf-e2@2 index=9 applied=9	after the put
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	0.0	rf-e2	role	leader	before the cut
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	6.1	rf-e1	status	rf-e2@2 index=9 applied=9	before the cut
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	6.1	rf-e2	status	rf-e2@2 index=9 applied=9	before the cut
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	6.1	rf-e3	status	rf-e2@2 index=9 applied=9	before the cut
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	438.2	rf-e3	event	cut off	iptables DROP between rf-e3 and rf-e2, rf-e1
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	739.5	rf-e2	invoke	put x=2	
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	746.2	rf-e2	respond	ok	put x=2
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	1050.1	rf-e1	status	rf-e2@2 index=10 applied=10	rf-e3 cut off
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	1050.1	rf-e2	status	rf-e2@2 index=10 applied=10	rf-e3 cut off
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	1050.1	rf-e3	status	rf-e2@2 index=9 applied=9	rf-e3 cut off
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	2813.5	rf-e3	event	healed	iptables rules flushed
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	2838.9	rf-e3	caught up	index 10	first status at or past the leader's index after the heal
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	2840.3	rf-e1	status	rf-e2@2 index=10 applied=10	after the heal
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	2840.3	rf-e2	status	rf-e2@2 index=10 applied=10	after the heal
+etcd/commit	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	commit	2840.3	rf-e3	status	rf-e2@2 index=10 applied=10	after the heal
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	0.0	rf-e2	role	leader	before the cut
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	9.8	rf-e1	status	rf-e2@2 index=10 applied=10	before the cut
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	9.8	rf-e2	status	rf-e2@2 index=10 applied=10	before the cut
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	9.8	rf-e3	status	rf-e2@2 index=10 applied=10	before the cut
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	429.6	rf-e2	event	cut off	iptables DROP between rf-e2 and rf-e1, rf-e3
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	631.6	rf-e1	invoke	put x=majority	
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1634.3	rf-e1	respond	client timeout	put x=majority
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1634.4	rf-e1	invoke	put x=majority	
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1651.3	rf-e1	respond	ok	put x=majority
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	429.6	rf-e2	invoke	put x=minority	
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4431.0	rf-e2	respond	client timeout	put x=minority
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4452.5	rf-e1	status	rf-e3@3 index=12 applied=12	during the cut
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4452.5	rf-e2	status	none@2 index=10 applied=10	during the cut
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4452.5	rf-e3	status	rf-e3@3 index=12 applied=12	during the cut
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4653.3	rf-e2	event	healed	iptables rules flushed
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	5282.1	rf-e1	status	rf-e3@3 index=13 applied=13	after the heal
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	5282.2	rf-e2	status	rf-e3@3 index=13 applied=13	after the heal
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	5282.2	rf-e3	status	rf-e3@3 index=13 applied=13	after the heal
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	5282.2	rf-e2	invoke	get x serializable	
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	5294.5	rf-e2	respond	ok	get x serializable
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	5294.5	rf-e2	value	majority	get x serializable
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1207.0	rf-e1	log	is starting a new election at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1207.0	rf-e1	log	became pre-candidate at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1207.0	rf-e1	log	lost leader rf-e2 at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1208.0	rf-e1	log	received MsgPreVoteResp from rf-e1 at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1547.0	rf-e1	log	became follower at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1548.0	rf-e1	log	elected leader rf-e3 at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4679.0	rf-e1	log	[logterm: 3, index: 12, vote: rf-e3] rejected MsgPreVote from rf-e2 [logterm: 2, index: 11] at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1417.0	rf-e2	log	became follower at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1417.0	rf-e2	log	lost leader rf-e2 at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	2617.0	rf-e2	log	is starting a new election at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	2618.0	rf-e2	log	became pre-candidate at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	2618.0	rf-e2	log	received MsgPreVoteResp from rf-e2 at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	3817.0	rf-e2	log	is starting a new election at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	3817.0	rf-e2	log	became pre-candidate at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	3817.0	rf-e2	log	received MsgPreVoteResp from rf-e2 at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4679.0	rf-e2	log	[logterm: 2, index: 11, vote: rf-e2] rejected MsgPreVote from rf-e1 [logterm: 2, index: 10] at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4679.0	rf-e2	log	became follower at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4712.0	rf-e2	log	found conflict at index 11 [existing term: 2, conflicting term: 3]	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4712.0	rf-e2	log	elected leader rf-e3 at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4712.0	rf-e2	log	[logterm: 3, index: 11, vote: 0] rejected MsgPreVote from rf-e3 [logterm: 2, index: 10] at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4712.0	rf-e2	log	[logterm: 3, index: 11, vote: 0] rejected MsgVote from rf-e3 [logterm: 2, index: 10] at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1208.0	rf-e3	log	[logterm: 2, index: 10, vote: rf-e2] ignored MsgPreVote from rf-e1 [logterm: 2, index: 10] at term 2: lease is not expired	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1543.0	rf-e3	log	is starting a new election at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1544.0	rf-e3	log	became pre-candidate at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1544.0	rf-e3	log	lost leader rf-e2 at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1544.0	rf-e3	log	received MsgPreVoteResp from rf-e3 at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1545.0	rf-e3	log	received MsgPreVoteResp from rf-e1 at term 2	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1545.0	rf-e3	log	became candidate at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1546.0	rf-e3	log	received MsgVoteResp from rf-e3 at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1548.0	rf-e3	log	received MsgVoteResp from rf-e1 at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1548.0	rf-e3	log	became leader at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	1548.0	rf-e3	log	elected leader rf-e3 at term 3	from the member's log
+etcd/conflict	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	conflict	4712.0	rf-e3	log	[logterm: 3, index: 13, vote: rf-e3] rejected MsgPreVote from rf-e2 [logterm: 2, index: 11] at term 3	from the member's log
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	0.0	rf-e3	role	leader	before the cut
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	5.1	rf-e1	status	rf-e3@3 index=13 applied=13	before the cut
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	5.1	rf-e2	status	rf-e3@3 index=13 applied=13	before the cut
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	5.1	rf-e3	status	rf-e3@3 index=13 applied=13	before the cut
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	505.6	rf-e2	event	cut off	iptables DROP between rf-e2 and the other members
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	759.0	rf-e3	puts	1000 ok of 1000	through rf-e3 while rf-e2 was cut off (253.4 ms)
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	760.8	rf-e1	status	rf-e3@3 index=1013 applied=1013	rf-e2 cut off
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	760.8	rf-e2	status	rf-e3@3 index=13 applied=13	rf-e2 cut off
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	760.8	rf-e3	status	rf-e3@3 index=1013 applied=1013	rf-e2 cut off
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	929.3	rf-e2	event	healed	iptables rules flushed
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	1128.8	rf-e2	caught up	index 1013	199.5 ms after the heal
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	1132.6	rf-e1	status	rf-e3@3 index=1013 applied=1013	after the catch-up
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	1132.6	rf-e2	status	rf-e3@3 index=1013 applied=499	after the catch-up
+etcd/catchup	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	catchup	1132.6	rf-e3	status	rf-e3@3 index=1013 applied=1013	after the catch-up
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	0.0	rf-e3	role	leader	before the change
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	3.4	rf-e1	status	rf-e3@3 index=1013 applied=1013	before the change
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	3.4	rf-e2	status	rf-e3@3 index=1013 applied=1013	before the change
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	3.4	rf-e3	status	rf-e3@3 index=1013 applied=1013	before the change
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	88.9	rf-e3	member add --learner	ok	Member fa7e0ecd89c777f9 added as learner to cluster da71ace5ed89d3c7 ETCD_NAME="e4" ETCD_INITIAL_CLUSTER="e3=http://10.77.41.13:2380,e1=http://10.77.41.11:2380,
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	91.0	rf-e4	member	isLearner=true	member list right after the add
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	151.6	rf-e3	member promote	refused	etcdserver: can only promote a learner member which is in sync with leader
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	325.1	rf-e4	event	started	etcd --config-file etcd-learner.conf.yml
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	7348.5	rf-e4	status	rf-e3@3 index=1016 applied=1016	first status at or past the leader's index
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	7348.5	rf-e4	caught up	index 1014	7023.5 ms after docker run
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	7483.2	rf-e1,rf-e2	event	paused	docker pause
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	7483.2	rf-e3	invoke	put y=1	
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10483.9	rf-e3	respond	client timeout	put y=1
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10613.3	rf-e1,rf-e2	event	unpaused	docker unpause
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11507.0	rf-e1	member promote	ok	Member fa7e0ecd89c777f9 promoted in cluster da71ace5ed89d3c7
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11509.2	rf-e4	member	isLearner=false	member list after the promotion
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11515.2	rf-e1	status	rf-e1@4 index=1019 applied=1019	after the promotion
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11515.2	rf-e2	status	rf-e1@4 index=1019 applied=1019	after the promotion
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11515.2	rf-e3	status	rf-e1@4 index=1019 applied=1019	after the promotion
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11515.2	rf-e4	status	rf-e1@4 index=1019 applied=1019	after the promotion
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	124.0	rf-e1	log	added member	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10592.0	rf-e1	log	[logterm: 3, index: 1017, vote: rf-e3] ignored MsgPreVote from rf-e3 [logterm: 3, index: 1017] at term 3: lease is not expired	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10894.0	rf-e1	log	[logterm: 3, index: 1017, vote: rf-e3] ignored MsgPreVote from rf-e3 [logterm: 3, index: 1017] at term 3: lease is not expired	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11357.0	rf-e1	log	is starting a new election at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11357.0	rf-e1	log	became pre-candidate at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11357.0	rf-e1	log	lost leader rf-e3 at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11358.0	rf-e1	log	received MsgPreVoteResp from rf-e1 at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11358.0	rf-e1	log	received MsgPreVoteResp from rf-e3 at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11358.0	rf-e1	log	became candidate at term 4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11359.0	rf-e1	log	received MsgVoteResp from rf-e1 at term 4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11359.0	rf-e1	log	received MsgVoteResp from rf-e3 at term 4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11359.0	rf-e1	log	became leader at term 4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11359.0	rf-e1	log	elected leader rf-e1 at term 4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	123.0	rf-e2	log	added member	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10648.0	rf-e2	log	[logterm: 3, index: 1016, vote: 0] ignored MsgPreVote from rf-e3 [logterm: 3, index: 1017] at term 3: lease is not expired	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10893.0	rf-e2	log	[logterm: 3, index: 1017, vote: 0] ignored MsgPreVote from rf-e3 [logterm: 3, index: 1017] at term 3: lease is not expired	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11358.0	rf-e2	log	[logterm: 3, index: 1017, vote: 0] ignored MsgPreVote from rf-e1 [logterm: 3, index: 1017] at term 3: lease is not expired	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11359.0	rf-e2	log	[logterm: 3, index: 1017, vote: 0] ignored MsgVote from rf-e1 [logterm: 3, index: 1017] at term 3: lease is not expired	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11360.0	rf-e2	log	became follower at term 4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	123.0	rf-e3	log	added member	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	378.0	rf-e3	log	sending database snapshot snapshot-index=1015 remote-peer-id=rf-e4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	378.0	rf-e3	log	sent database snapshot to writer	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	379.0	rf-e3	log	sent database snapshot snapshot-index=1015 remote-peer-id=rf-e4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	8892.0	rf-e3	log	became follower at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	8892.0	rf-e3	log	lost leader rf-e3 at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	9892.0	rf-e3	log	is starting a new election at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	9892.0	rf-e3	log	became pre-candidate at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	9892.0	rf-e3	log	received MsgPreVoteResp from rf-e3 at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10893.0	rf-e3	log	is starting a new election at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10893.0	rf-e3	log	became pre-candidate at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	10893.0	rf-e3	log	received MsgPreVoteResp from rf-e3 at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11359.0	rf-e3	log	became follower at term 4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11360.0	rf-e3	log	elected leader rf-e1 at term 4	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	372.0	rf-e4	log	became follower at term 0	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	376.0	rf-e4	log	became follower at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	376.0	rf-e4	log	elected leader rf-e3 at term 3	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	378.0	rf-e4	log	receiving database snapshot	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	379.0	rf-e4	log	received and saved database snapshot	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	379.0	rf-e4	log	restored snapshot [index: 1015, term: 3]	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	381.0	rf-e4	log	applied snapshot	from the member's log
+etcd/learner	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	learner	11360.0	rf-e4	log	became follower at term 4	from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	0.0	rf-e2	trial	1	trial 1: leader before the cut
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	372.5	rf-e3	event	cut off	trial 1: iptables DROP between rf-e3 and the other members
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	422.9	rf-e2	puts	200 ok of 200	trial 1: through rf-e2 while rf-e3 was cut off
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	424.1	rf-e1	status	rf-e2@2 index=208 applied=208	trial 1: before the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	424.1	rf-e2	status	rf-e2@2 index=208 applied=208	trial 1: before the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	424.1	rf-e3	status	rf-e2@2 index=8 applied=8	trial 1: before the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	424.2	rf-e2	event	killed	trial 1: docker kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	749.8	rf-e3	event	healed	trial 1: iptables rules flushed right after docker kill returned
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	753.3	rf-e1	status	rf-e2@2 index=208 applied=208	trial 1: after the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	753.3	rf-e3	status	rf-e2@2 index=8 applied=8	trial 1: after the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1429.2	rf-e3	status	none@2 index=8 applied=8	trial 1: after the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1685.9	rf-e1	status	none@2 index=208 applied=208	trial 1: after the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1726.5	rf-e1	status	rf-e1@2 index=208 applied=208	trial 1: after the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1726.5	rf-e3	status	rf-e1@2 index=208 applied=208	trial 1: after the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1726.5	rf-e1	new leader	rf-e1	trial 1: 1302.3 ms after the kill
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1454.0	rf-e1	log	[logterm: 2, index: 208, vote: rf-e2] rejected MsgPreVote from rf-e3 [logterm: 2, index: 8] at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1726.0	rf-e1	log	is starting a new election at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1726.0	rf-e1	log	became pre-candidate at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1726.0	rf-e1	log	lost leader rf-e2 at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1726.0	rf-e1	log	received MsgPreVoteResp from rf-e1 at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1728.0	rf-e1	log	received MsgPreVoteResp from rf-e3 at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1728.0	rf-e1	log	became candidate at term 3	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1729.0	rf-e1	log	received MsgVoteResp from rf-e1 at term 3	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1736.0	rf-e1	log	received MsgVoteResp from rf-e3 at term 3	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1736.0	rf-e1	log	became leader at term 3	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1736.0	rf-e1	log	elected leader rf-e1 at term 3	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1454.0	rf-e3	log	is starting a new election at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1454.0	rf-e3	log	became pre-candidate at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1454.0	rf-e3	log	lost leader rf-e2 at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1454.0	rf-e3	log	received MsgPreVoteResp from rf-e3 at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1455.0	rf-e3	log	received MsgPreVoteResp rejection from rf-e1 at term 2	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1729.0	rf-e3	log	became follower at term 3	trial 1, from the member's log
+etcd/restriction	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	restriction	1737.0	rf-e3	log	elected leader rf-e1 at term 3	trial 1, from the member's log
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	0.0	rf-e3	trial	1	heartbeat-interval 50, election-timeout 500; leader rf-e3@2 index=8 applied=8
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	777.1	rf-e2	new leader	rf-e2@3	trial 1: 777.1 ms after docker kill of rf-e3
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	1143.0	rf-e1,rf-e2	elections	1	trial 1: "became candidate" lines in the survivors' logs
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	0.0	rf-e2	trial	2	heartbeat-interval 50, election-timeout 500; leader rf-e2@3 index=10 applied=10
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	865.1	rf-e1	new leader	rf-e1@4	trial 2: 865.1 ms after docker kill of rf-e2
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	1238.7	rf-e1,rf-e3	elections	1	trial 2: "became candidate" lines in the survivors' logs
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	0.0	rf-e1	trial	3	heartbeat-interval 50, election-timeout 500; leader rf-e1@4 index=12 applied=12
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	582.9	rf-e3	new leader	rf-e3@5	trial 3: 582.9 ms after docker kill of rf-e1
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	931.9	rf-e2,rf-e3	elections	1	trial 3: "became candidate" lines in the survivors' logs
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	0.0	rf-e3	trial	4	heartbeat-interval 50, election-timeout 500; leader rf-e3@5 index=14 applied=14
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	647.0	rf-e2	new leader	rf-e2@6	trial 4: 647.0 ms after docker kill of rf-e3
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	1043.6	rf-e1,rf-e2	elections	1	trial 4: "became candidate" lines in the survivors' logs
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	0.0	rf-e2	trial	5	heartbeat-interval 50, election-timeout 500; leader rf-e2@6 index=16 applied=16
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	852.3	rf-e3	new leader	rf-e3@7	trial 5: 852.3 ms after docker kill of rf-e2
+etcd/timing-500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-500	1259.8	rf-e1,rf-e3	elections	1	trial 5: "became candidate" lines in the survivors' logs
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	0.0	rf-e2	trial	1	heartbeat-interval 100, election-timeout 1000; leader rf-e2@2 index=8 applied=8
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1009.1	rf-e3	new leader	rf-e3@3	trial 1: 1009.1 ms after docker kill of rf-e2
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1392.7	rf-e1,rf-e3	elections	1	trial 1: "became candidate" lines in the survivors' logs
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	0.0	rf-e3	trial	2	heartbeat-interval 100, election-timeout 1000; leader rf-e3@3 index=10 applied=10
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1451.9	rf-e1	new leader	rf-e1@4	trial 2: 1451.9 ms after docker kill of rf-e3
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1841.3	rf-e1,rf-e2	elections	1	trial 2: "became candidate" lines in the survivors' logs
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	0.0	rf-e1	trial	3	heartbeat-interval 100, election-timeout 1000; leader rf-e1@4 index=12 applied=12
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1812.4	rf-e2	new leader	rf-e2@5	trial 3: 1812.4 ms after docker kill of rf-e1
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	2207.0	rf-e2,rf-e3	elections	1	trial 3: "became candidate" lines in the survivors' logs
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	0.0	rf-e2	trial	4	heartbeat-interval 100, election-timeout 1000; leader rf-e2@5 index=14 applied=14
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1210.1	rf-e1	new leader	rf-e1@6	trial 4: 1210.1 ms after docker kill of rf-e2
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1605.3	rf-e1,rf-e3	elections	1	trial 4: "became candidate" lines in the survivors' logs
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	0.0	rf-e1	trial	5	heartbeat-interval 100, election-timeout 1000; leader rf-e1@6 index=16 applied=16
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1323.2	rf-e3	new leader	rf-e3@7	trial 5: 1323.2 ms after docker kill of rf-e1
+etcd/timing-1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-1000	1731.9	rf-e2,rf-e3	elections	1	trial 5: "became candidate" lines in the survivors' logs
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	0.0	rf-e2	trial	1	heartbeat-interval 300, election-timeout 3000; leader rf-e2@2 index=8 applied=8
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	4393.2	rf-e1	new leader	rf-e1@3	trial 1: 4393.2 ms after docker kill of rf-e2
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	4761.0	rf-e1,rf-e3	elections	1	trial 1: "became candidate" lines in the survivors' logs
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	0.0	rf-e1	trial	2	heartbeat-interval 300, election-timeout 3000; leader rf-e1@3 index=10 applied=10
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	3928.1	rf-e3	new leader	rf-e3@4	trial 2: 3928.1 ms after docker kill of rf-e1
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	4275.5	rf-e2,rf-e3	elections	1	trial 2: "became candidate" lines in the survivors' logs
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	0.0	rf-e3	trial	3	heartbeat-interval 300, election-timeout 3000; leader rf-e3@4 index=12 applied=12
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	5619.5	rf-e2	new leader	rf-e2@5	trial 3: 5619.5 ms after docker kill of rf-e3
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	6018.5	rf-e1,rf-e2	elections	1	trial 3: "became candidate" lines in the survivors' logs
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	0.0	rf-e2	trial	4	heartbeat-interval 300, election-timeout 3000; leader rf-e2@5 index=14 applied=14
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	4109.3	rf-e3	new leader	rf-e3@6	trial 4: 4109.3 ms after docker kill of rf-e2
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	4459.8	rf-e1,rf-e3	elections	1	trial 4: "became candidate" lines in the survivors' logs
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	0.0	rf-e3	trial	5	heartbeat-interval 300, election-timeout 3000; leader rf-e3@6 index=16 applied=16
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	5410.9	rf-e1	new leader	rf-e1@7	trial 5: 5410.9 ms after docker kill of rf-e3
+etcd/timing-3000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	timing-3000	5775.7	rf-e1,rf-e2	elections	1	trial 5: "became candidate" lines in the survivors' logs

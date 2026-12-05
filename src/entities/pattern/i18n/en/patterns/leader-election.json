@@ -1,0 +1,15 @@
+{
+  "summary": "Pick one of several nodes as the leader and let it coordinate.",
+  "description": "A pattern in which one of several instances running the same code is chosen as the leader and does the coordinating work. The simplest way is to let whoever first creates a key in a coordination service lead. Attaching an expiring lease to that key frees the slot when the leader dies; the next candidate takes over once the lease runs out, and until then there is no leader. A leader that steps down on purpose can hand over at once. A leader that was stopped and comes back must check that it still leads, and its writes need a fencing check in the store.",
+  "aliases": [
+    "leader selection",
+    "primary election",
+    "master election",
+    "etcd election",
+    "Campaign",
+    "Resign",
+    "client-go leaderelection",
+    "Kubernetes Lease",
+    "leader-elect"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "summary": "Grant a right that holds only for a set time and expires unless renewed.",
+  "description": "A pattern that grants a right for a set time (TTL) and takes it back unless the holder renews it. A holder that disappears silently does not keep the right forever. The holder renews well within the TTL, so one or two late renewals do not cost it the lease. When renewals stop getting through it must give up before the server does, so it counts the deadline from when it sent the request and subtracts a margin for clock rate. A stopped process cannot run that check, so writes still need fencing.",
+  "aliases": [
+    "lease renewal",
+    "TTL lock",
+    "lease holder",
+    "keepalive",
+    "etcd lease",
+    "Kubernetes Lease",
+    "node lease",
+    "Chubby session lease"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "origin": "Lamport cast the algorithm as a parliament on an ancient Greek island, and Leo Guibas suggested the name Paxos for the island. The Part-Time Parliament, first submitted in 1990, appeared in 1998. Lamport recalls that readers got so distracted by the Greek parable that they did not understand the algorithm, and Paxos Made Simple (2001) restated it in plain English.",
+  "whenToUse": [
+    "When several nodes must agree on one value and some of them may stop. Paxos chooses a value once a majority of acceptors accepts the same proposal. In the recorded run a value was chosen with one of three acceptors stopped, and with two stopped phase 1 could not complete.",
+    "When a compare-and-set must stay safe across replicas. Cassandra runs IF NOT EXISTS and IF conditions with Paxos. In the recorded Cassandra 5.0.9 run only the first of two claims on the same name applied, and a trace of UPDATE ... IF showed the ballot promise, the accepted proposal and the commit in order.",
+    "When safety must hold even if leader election fails. Lamport explains that with no leader or several, progress can stop, but two different values are never chosen."
+  ],
+  "whenNotToUse": [
+    "When you would build a whole replicated log from scratch. Paxos Made Live reports significant gaps between the description of the algorithm and the needs of a real-world system. The Raft paper notes there is no widely agreed-upon algorithm for multi-Paxos.",
+    "When nodes may send false messages. Paxos Made Simple assumes the asynchronous, non-Byzantine model. Processes may stop and restart, and messages may be delayed or lost, but they are not corrupted.",
+    "When conditional writes are frequent and latency matters. The Cassandra docs say IF conditions incur a non-negligible performance cost because Paxos is used, so they should be used sparingly."
+  ],
+  "cases": [
+    {
+      "title": "Google Chubby",
+      "scenario": "Google built a fault-tolerant log on Paxos and ran Chubby's database on top of it. A long-lived master let it omit propose messages between instances, and master leases let it serve reads locally. Disk corruption, catching up lagging replicas and snapshots needed mechanisms that the description of the algorithm does not cover.",
+      "sourceLabel": "Chandra, Griesemer, Redstone, Paxos Made Live (PODC 2007)",
+      "sourceUrl": "https://static.googleusercontent.com/media/research.google.com/en//archive/paxos_made_live.pdf"
+    },
+    {
+      "title": "Google Spanner",
+      "scenario": "Each Spanner spanserver runs a single Paxos state machine on top of each tablet. The Paxos implementation supports long-lived leaders with time-based leader leases, 10 seconds by default. Writes must start Paxos at the leader, while reads can go to any replica that is sufficiently up to date.",
+      "sourceLabel": "Corbett et al., Spanner: Google's Globally-Distributed Database (OSDI 2012)",
+      "sourceUrl": "https://static.googleusercontent.com/media/research.google.com/en//archive/spanner-osdi2012.pdf"
+    },
+    {
+      "title": "Apache Cassandra lightweight transactions",
+      "scenario": "Cassandra runs conditional writes such as INSERT ... IF NOT EXISTS and UPDATE ... IF with Paxos. The docs warn that these conditions incur a non-negligible performance cost and should be used sparingly.",
+      "sourceLabel": "Apache Cassandra Documentation: Data Manipulation",
+      "sourceUrl": "https://cassandra.apache.org/doc/latest/cassandra/developing/cql/dml.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Raft",
+      "slug": "raft",
+      "reason": "An algorithm for the same majority consensus problem. Raft produces a result equivalent to (multi-)Paxos and was redesigned to be easier to understand, with leader election and log replication built into the algorithm."
+    },
+    {
+      "name": "Quorum",
+      "slug": "quorum",
+      "reason": "The property Paxos rests on. Any two majorities share an acceptor, so a new proposer always meets an acceptor that accepted the chosen value."
+    },
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "A protocol that decides whether a transaction commits. Gray and Lamport note that 2PC blocks if its coordinator fails, while Paxos Commit uses 2F+1 coordinators and makes progress if F+1 of them work."
+    },
+    {
+      "name": "Leader Election",
+      "slug": "leader-election",
+      "reason": "What guarantees progress in Multi-Paxos. Lamport says progress needs a single distinguished proposer, and electing it needs randomness or timeouts."
+    }
+  ]
+}

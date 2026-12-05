@@ -31,6 +31,7 @@ export const STORY: Record<
       {
         term: "리스",
         gloss: "정해진 시간 동안만 유효한 권한입니다. 만료 뒤에는 다른 노드가 받을 수 있습니다.",
+        slug: "lease",
       },
       {
         term: "단조 시계",
@@ -134,6 +135,7 @@ export const STORY: Record<
         term: "Lease",
         gloss:
           "A right that holds only for a set time. After it expires, another node may take it.",
+        slug: "lease",
       },
       {
         term: "Monotonic clock",

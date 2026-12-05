@@ -1,0 +1,62 @@
+image=cassandra:5.0
+snippet_sha256=06665dfc37e8236be3cecf937d8efbe96ae50ca4869a6315bb3b671828f85705 file=site/src/snippets/paxos/lwt.cql
+[cqlsh 6.2.0 | Cassandra 5.0.9 | CQL spec 3.4.7 | Native protocol v5]
+paxos_variant: #paxos_variant: v1
+== cqlsh -f lwt.cql
+
+ [applied]
+-----------
+      True
+
+ [applied] | name  | owner
+-----------+-------+----------
+     False | alice | client-1
+
+ [applied]
+-----------
+      True
+
+ [applied] | owner
+-----------+----------
+     False | client-2
+
+ name  | owner
+-------+----------
+ alice | client-2
+
+(1 rows)
+== traced: UPDATE ... IF owner = 'client-2'
+TRACING set to ON
+
+ [applied]
+-----------
+      True
+
+Tracing session: 95afdea0-f0d4-11f1-8efd-2d3da3cbeaab
+
+ activity                                                                                                                                                              | timestamp                  | source     | source_elapsed | client
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------+------------+----------------+-----------
+                                                                                                                                                    Execute CQL3 query | 2026-12-05 17:52:06.026000 | 172.17.0.2 |              0 | 127.0.0.1
+                                       Parsing UPDATE atlas.usernames SET owner = 'client-4' WHERE name = 'alice' IF owner = 'client-2'; [Native-Transport-Requests-8] | 2026-12-05 17:52:06.027000 | 172.17.0.2 |            989 | 127.0.0.1
+                                                                                                                     Preparing statement [Native-Transport-Requests-8] | 2026-12-05 17:52:06.027001 | 172.17.0.2 |           1219 | 127.0.0.1
+                                                                                          Preparing 95b02cc2-f0d4-11f1-0f54-b19918270e7e [Native-Transport-Requests-8] | 2026-12-05 17:52:06.028000 | 172.17.0.2 |           1492 | 127.0.0.1
+                                                                                               Promising ballot 95b02cc2-f0d4-11f1-0f54-b19918270e7e [MutationStage-5] | 2026-12-05 17:52:06.028001 | 172.17.0.2 |           1875 | 127.0.0.1
+                                                                                                                              Appending to commitlog [MutationStage-5] | 2026-12-05 17:52:06.028002 | 172.17.0.2 |           2122 | 127.0.0.1
+                                                                                                                            Adding to paxos memtable [MutationStage-5] | 2026-12-05 17:52:06.028003 | 172.17.0.2 |           2189 | 127.0.0.1
+                                                                                            Reading existing values for CAS precondition [Native-Transport-Requests-8] | 2026-12-05 17:52:06.029000 | 172.17.0.2 |           3013 | 127.0.0.1
+                                                                                                          Executing single-partition query on usernames [ReadStage-11] | 2026-12-05 17:52:06.029001 | 172.17.0.2 |           3189 | 127.0.0.1
+                                                                                                                           Acquiring sstable references [ReadStage-11] | 2026-12-05 17:52:06.029002 | 172.17.0.2 |           3231 | 127.0.0.1
+                                                                                                                              Merging memtable contents [ReadStage-11] | 2026-12-05 17:52:06.029003 | 172.17.0.2 |           3273 | 127.0.0.1
+                                                                                                                 Read 1 live rows and 0 tombstone cells [ReadStage-11] | 2026-12-05 17:52:06.030000 | 172.17.0.2 |           3410 | 127.0.0.1
+                                    CAS precondition is met; proposing client-requested updates for 95b02cc2-f0d4-11f1-0f54-b19918270e7e [Native-Transport-Requests-8] | 2026-12-05 17:52:06.030001 | 172.17.0.2 |           3677 | 127.0.0.1
+   Accepting proposal Accepted(140157859260280002:95b02cc2-f0d4-11f1-0f54-b19918270e7e, 1796493126028000:key=alice\n    Row: EMPTY | owner=client-4) [MutationStage-5] | 2026-12-05 17:52:06.030002 | 172.17.0.2 |           3928 | 127.0.0.1
+                                                                                                                              Appending to commitlog [MutationStage-5] | 2026-12-05 17:52:06.030003 | 172.17.0.2 |           4098 | 127.0.0.1
+                                                                                                                            Adding to paxos memtable [MutationStage-5] | 2026-12-05 17:52:06.030004 | 172.17.0.2 |           4157 | 127.0.0.1
+ Committing proposal Committed(140157859260280002:95b02cc2-f0d4-11f1-0f54-b19918270e7e, 1796493126028000:key=alice\n    Row: EMPTY | owner=client-4) [MutationStage-5] | 2026-12-05 17:52:06.031000 | 172.17.0.2 |           4452 | 127.0.0.1
+                                                                                                                              Appending to commitlog [MutationStage-5] | 2026-12-05 17:52:06.031001 | 172.17.0.2 |           4503 | 127.0.0.1
+                                                                                                                        Adding to usernames memtable [MutationStage-5] | 2026-12-05 17:52:06.031002 | 172.17.0.2 |           4646 | 127.0.0.1
+                                                                                                                              Appending to commitlog [MutationStage-5] | 2026-12-05 17:52:06.031003 | 172.17.0.2 |           4884 | 127.0.0.1
+                                                                                                                            Adding to paxos memtable [MutationStage-5] | 2026-12-05 17:52:06.031004 | 172.17.0.2 |           4950 | 127.0.0.1
+                                                                                                                CAS applied successfully [Native-Transport-Requests-8] | 2026-12-05 17:52:06.031005 | 172.17.0.2 |           5094 | 127.0.0.1
+                                                                                                                                                      Request complete | 2026-12-05 17:52:06.031160 | 172.17.0.2 |           5160 | 127.0.0.1
+

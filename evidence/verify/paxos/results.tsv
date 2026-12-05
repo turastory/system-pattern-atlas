@@ -1,0 +1,166 @@
+run_id	date	image	server_version	case	step	node	metric	value	note
+paxos/basic	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	basic	1	a1	prepare 1.1	promise, accepted none	P1
+paxos/basic	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	basic	1	a2	prepare 1.1	promise, accepted none	P1
+paxos/basic	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	basic	1	a3	prepare 1.1	promise, accepted none	P1
+paxos/basic	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	basic	1	P1	value	A	own value A; 3 promises
+paxos/basic	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	basic	2	a1	accept 1.1 A	accepted	P1
+paxos/basic	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	basic	2	a2	accept 1.1 A	accepted	P1
+paxos/basic	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	basic	2	a3	accept 1.1 A	accepted	P1
+paxos/basic	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	basic	3	learner	chosen	1.1=A	accepted by a1,a2,a3
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	1	a3	event	stop	docker stop px-a3
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	2	a1	prepare 1.1	promise, accepted none	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	2	a2	prepare 1.1	promise, accepted none	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	2	a3	prepare 1.1	no answer (connection refused)	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	2	P1	value	A	own value A; 2 promises
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	3	a1	accept 1.1 A	accepted	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	3	a2	accept 1.1 A	accepted	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	3	a3	accept 1.1 A	no answer (connection refused)	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	4	learner	chosen	1.1=A	accepted by a1,a2
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	5	a2	event	stop	docker stop px-a2
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	6	a1	prepare 2.1	promise, accepted none	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	6	a2	prepare 2.1	no answer (connection refused)	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	6	a3	prepare 2.1	no answer (connection refused)	P1
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	6	P1	phase 2	not started	1 promise of the 2 needed for instance 2
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	7	a2	event	start	docker start px-a2
+paxos/one-down	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	one-down	8	a3	event	start	docker start px-a3
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	1	a1	prepare 1.1	promise, accepted none	P1
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	1	a2	prepare 1.1	promise, accepted none	P1
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	1	a3	prepare 1.1	promise, accepted none	P1
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	1	P1	value	A	own value A; 3 promises
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	2	a1	accept 1.1 A	accepted	P1
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	2	a2	accept 1.1 A	accepted	P1
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	2	P1	event	stops	its accept request never reaches a3
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	3	learner	chosen	1.1=A	accepted by a1,a2
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	4	a2	prepare 1.2	promise, accepted #1 1.1=A	P2
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	4	a3	prepare 1.2	promise, accepted none	P2
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	4	P2	value	A	own value B; gave it up: true
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	5	a2	accept 1.2 A	accepted	P2
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	5	a3	accept 1.2 A	accepted	P2
+paxos/repropose	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	repropose	6	learner	chosen	1.2=A	accepted by a2,a3
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	1	a1	prepare 1.1	promise, accepted none	P1
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	1	a2	prepare 1.1	promise, accepted none	P1
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	1	a3	prepare 1.1	promise, accepted none	P1
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	1	P1	value	A	own value A; 3 promises
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	2	a1	accept 1.1 A	accepted	P1
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	2	a2	accept 1.1 A	accepted	P1
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	2	P1	event	stops	its accept request never reaches a3
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	3	learner	chosen	1.1=A	accepted by a1,a2
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	4	a2	prepare 1.2	promise, accepted #1 1.1=A	P2
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	4	a3	prepare 1.2	promise, accepted none	P2
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	4	P2	value	B	own value B; ignores what a2 reported
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	5	a2	accept 1.2 B	accepted	P2
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	5	a3	accept 1.2 B	accepted	P2
+paxos/broken	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	broken	6	learner	chosen	1.2=B	accepted by a2,a3
+paxos/restart	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	restart	1	a1	prepare 1.1	promise, accepted none	P1
+paxos/restart	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	restart	1	a2	prepare 1.1	promise, accepted none	P1
+paxos/restart	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	restart	1	a3	prepare 1.1	promise, accepted none	P1
+paxos/restart	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	restart	2	a1	prepare 1.2	promise, accepted none	P2
+paxos/restart	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	restart	3	a1	event	restart	docker restart px-a1
+paxos/restart	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	restart	4	a1	accept 1.1 A	refused, promised 1.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	1	a1	prepare 1.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	1	a2	prepare 1.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	1	a3	prepare 1.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	2	a1	prepare 2.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	2	a2	prepare 2.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	2	a3	prepare 2.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	3	a1	accept 1.1 A	refused, promised 2.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	3	a2	accept 1.1 A	refused, promised 2.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	3	a3	accept 1.1 A	refused, promised 2.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	4	a1	prepare 3.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	4	a2	prepare 3.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	4	a3	prepare 3.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	5	a1	accept 2.2 B	refused, promised 3.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	5	a2	accept 2.2 B	refused, promised 3.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	5	a3	accept 2.2 B	refused, promised 3.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	6	a1	prepare 4.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	6	a2	prepare 4.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	6	a3	prepare 4.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	7	a1	accept 3.1 A	refused, promised 4.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	7	a2	accept 3.1 A	refused, promised 4.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	7	a3	accept 3.1 A	refused, promised 4.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	8	a1	prepare 5.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	8	a2	prepare 5.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	8	a3	prepare 5.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	9	a1	accept 4.2 B	refused, promised 5.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	9	a2	accept 4.2 B	refused, promised 5.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	9	a3	accept 4.2 B	refused, promised 5.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	10	a1	prepare 6.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	10	a2	prepare 6.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	10	a3	prepare 6.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	11	a1	accept 5.1 A	refused, promised 6.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	11	a2	accept 5.1 A	refused, promised 6.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	11	a3	accept 5.1 A	refused, promised 6.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	12	a1	prepare 7.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	12	a2	prepare 7.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	12	a3	prepare 7.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	13	a1	accept 6.2 B	refused, promised 7.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	13	a2	accept 6.2 B	refused, promised 7.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	13	a3	accept 6.2 B	refused, promised 7.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	14	a1	prepare 8.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	14	a2	prepare 8.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	14	a3	prepare 8.2	promise, accepted none	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	15	a1	accept 7.1 A	refused, promised 8.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	15	a2	accept 7.1 A	refused, promised 8.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	15	a3	accept 7.1 A	refused, promised 8.2	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	16	a1	prepare 9.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	16	a2	prepare 9.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	16	a3	prepare 9.1	promise, accepted none	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	17	a1	accept 8.2 B	refused, promised 9.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	17	a2	accept 8.2 B	refused, promised 9.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	17	a3	accept 8.2 B	refused, promised 9.1	P2
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	18	learner	chosen	none	no ballot accepted by a majority
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	18	P2	event	stops	P1 is the only proposer from here
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	19	a1	accept 9.1 A	accepted	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	19	a2	accept 9.1 A	accepted	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	19	a3	accept 9.1 A	accepted	P1
+paxos/duel	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	duel	20	learner	chosen	9.1=A	accepted by a1,a2,a3
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	1	a1	prepare 1.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	1	a2	prepare 1.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	1	a3	prepare 1.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	2	a1	accept 1.1 v1	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	2	a2	accept 1.1 v1	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	2	a3	accept 1.1 v1	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	3	a1	prepare 2.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	3	a2	prepare 2.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	3	a3	prepare 2.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	4	a1	accept 2.1 v2	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	4	a2	accept 2.1 v2	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	4	a3	accept 2.1 v2	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	5	a1	prepare 3.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	5	a2	prepare 3.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	5	a3	prepare 3.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	6	a1	accept 3.1 v3	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	6	a2	accept 3.1 v3	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	6	a3	accept 3.1 v3	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	7	a1	prepare 4.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	7	a2	prepare 4.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	7	a3	prepare 4.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	8	a1	accept 4.1 v4	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	8	a2	accept 4.1 v4	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	8	a3	accept 4.1 v4	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	9	a1	prepare 5.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	9	a2	prepare 5.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	9	a3	prepare 5.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	10	a1	accept 5.1 v5	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	10	a2	accept 5.1 v5	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	10	a3	accept 5.1 v5	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	11	P1	requests	30	five values, both phases for each
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	12	a1	prepare 1.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	12	a2	prepare 1.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	12	a3	prepare 1.1	promise, accepted none	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	13	a1	accept 1.1 v1	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	13	a2	accept 1.1 v1	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	13	a3	accept 1.1 v1	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	14	a1	accept 1.1 v2	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	14	a2	accept 1.1 v2	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	14	a3	accept 1.1 v2	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	15	a1	accept 1.1 v3	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	15	a2	accept 1.1 v3	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	15	a3	accept 1.1 v3	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	16	a1	accept 1.1 v4	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	16	a2	accept 1.1 v4	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	16	a3	accept 1.1 v4	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	17	a1	accept 1.1 v5	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	17	a2	accept 1.1 v5	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	17	a3	accept 1.1 v5	accepted	P1
+paxos/multi	2026-12-05	debian:trixie-slim + cmd/acceptor	go1.26.0	multi	18	P1	requests	18	five values, phase 1 once for every instance from 1 on

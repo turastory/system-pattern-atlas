@@ -1,0 +1,15 @@
+{
+  "summary": "A consensus algorithm that reaches majority agreement through leader election and log replication.",
+  "description": "A consensus algorithm in which one leader takes every write, appends it to its log and replicates it to the followers, committing an entry once a majority stores it. When the leader's heartbeats stop, a follower raises the term and starts an election after a randomized election timeout. Followers' logs are overwritten to match the new leader's, and candidates with stale logs get no votes, which keeps committed entries safe. A new member first joins without a vote and catches up before it counts.",
+  "aliases": [
+    "raft consensus",
+    "term",
+    "election timeout",
+    "AppendEntries",
+    "RequestVote",
+    "commit index",
+    "Log Matching",
+    "joint consensus",
+    "learner"
+  ]
+}

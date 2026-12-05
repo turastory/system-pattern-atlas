@@ -1,0 +1,19 @@
+# A fourth member joining a 3-member etcd v3.6 cluster as a learner.
+# 1. On a running member: etcdctl member add e4 --learner --peer-urls=http://10.77.41.14:2380
+# 2. Start this member: etcd --config-file etcd-learner.conf.yml
+# 3. Once it has caught up with the leader: etcdctl member promote <member id>
+# A learner receives the log but does not vote and does not count toward the majority.
+# etcd refuses the promotion until the learner's log is in sync with the leader's.
+name: e4
+data-dir: /var/lib/etcd
+listen-peer-urls: http://0.0.0.0:2380
+listen-client-urls: http://0.0.0.0:2379
+initial-advertise-peer-urls: http://10.77.41.14:2380
+advertise-client-urls: http://10.77.41.14:2379
+initial-cluster: e1=http://10.77.41.11:2380,e2=http://10.77.41.12:2380,e3=http://10.77.41.13:2380,e4=http://10.77.41.14:2380
+initial-cluster-state: existing
+
+# A follower that hears no heartbeat for election-timeout starts an election. etcd's raft picks
+# each member's timeout at random between election-timeout and twice that value.
+heartbeat-interval: 100
+election-timeout: 1000

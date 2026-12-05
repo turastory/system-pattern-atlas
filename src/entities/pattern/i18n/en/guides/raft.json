@@ -1,0 +1,58 @@
+{
+  "origin": "Diego Ongaro and John Ousterhout of Stanford presented it at USENIX ATC 2014. They found Paxos hard both to understand and to build real systems on, and made understandability their first goal. They split the problem into leader election, log replication and safety, and reduced the state space. In a user study with 43 students at two universities, 33 answered questions about Raft better than questions about Paxos.",
+  "whenToUse": [
+    "When small state that must not be wrong is replicated across servers. Configuration, metadata and locks are examples. The leader takes every write and commits it once a majority stores it, so five members keep writing with two stopped. In the recorded etcd run a put committed in 6.7 ms with one follower cut off.",
+    "When the next leader must be chosen without a person when a leader dies. When heartbeats stop, a follower starts an election after a randomized election timeout. In the recorded runs, replacing the leader with election at 1000 ms took 1,009 to 1,812 ms from the kill.",
+    "When a proven implementation is available. etcd and CockroachDB run Raft, and the paper describes the whole algorithm in enough detail to implement it."
+  ],
+  "whenNotToUse": [
+    "When nodes may send false messages. Raft guarantees safety only under non-Byzantine conditions and assumes servers fail by stopping.",
+    "When writes must not pause while the leader is down. The Raft paper says the cluster is unavailable for roughly the election timeout when a leader crashes. In the recorded runs, election at 3000 ms took up to 5,620 ms to a new leader.",
+    "When members span regions with long round trips. The etcd docs ask for an election timeout of at least 10 times the round trip, so longer round trips mean slower leader changes. Every write also goes through the leader and waits for a majority round trip."
+  ],
+  "cases": [
+    {
+      "title": "etcd",
+      "scenario": "etcd replicates its key-value data with Raft. The leader handles every request that needs consensus, and after a power loss etcd replays the Raft log it persisted to disk. Heartbeat 100 ms and election 1000 ms are the defaults, and a new member can join as a learner and be promoted once it has caught up.",
+      "sourceLabel": "etcd Documentation: FAQ",
+      "sourceUrl": "https://etcd.io/docs/v3.6/faq/"
+    },
+    {
+      "title": "CockroachDB",
+      "scenario": "CockroachDB splits data into ranges, and the replicas of each range form one Raft group. A long-lived leader coordinates the group's writes, and when heartbeats stop the followers hold a new election after randomized election timeouts. Non-voting replicas that take no part in elections cut read latency in other regions.",
+      "sourceLabel": "CockroachDB Docs: Replication Layer",
+      "sourceUrl": "https://docs.cockroachlabs.com/docs/stable/architecture/replication-layer"
+    },
+    {
+      "title": "Apache Kafka KRaft",
+      "scenario": "Kafka moved its metadata quorum to a Raft protocol when it dropped ZooKeeper. KIP-595 is a Raft dialect that adds Raft leader election to Kafka's log replication, and uses offset/epoch instead of index/term. It rejected using an existing Raft library because log replication is at the core of Kafka and the project should own it.",
+      "sourceLabel": "KIP-595: A Raft Protocol for the Metadata Quorum",
+      "sourceUrl": "https://cwiki.apache.org/confluence/display/KAFKA/KIP-595%3A+A+Raft+Protocol+for+the+Metadata+Quorum"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Paxos",
+      "slug": "paxos",
+      "reason": "The earlier algorithm for the same majority consensus problem. The Raft paper says Raft produces a result equivalent to (multi-)Paxos and is as efficient, but that there is no widely agreed-upon algorithm for Multi-Paxos."
+    },
+    {
+      "name": "Quorum",
+      "slug": "quorum",
+      "reason": "The property Raft rests on. Commits and elections both need a majority, and any two majorities share a member, so a new leader always passes through the vote of a member that holds the committed entries."
+    },
+    {
+      "name": "Leader Election",
+      "slug": "leader-election",
+      "reason": "Unlike the election inside Raft, picking one of an application's instances. The Leader Election entry covers picking one with a key and a lease in a coordination service such as etcd."
+    },
+    {
+      "name": "Heartbeat",
+      "reason": "How Raft notices a failed leader. The leader sends empty AppendEntries as heartbeats, and a follower that receives none for the election timeout starts an election."
+    },
+    {
+      "name": "Byzantine Generals Problem",
+      "reason": "The failure Raft does not handle. The Raft paper assumes servers fail only by stopping and guarantees safety only under non-Byzantine conditions."
+    }
+  ]
+}

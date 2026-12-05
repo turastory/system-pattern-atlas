@@ -1,0 +1,120 @@
+run_id	date	image	server_version	case	t_ms	node	metric	value	note
+min-ttl	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	min-ttl	0.0	etcd	granted_ttl	2	requested 1 s
+min-ttl	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	min-ttl	0.0	etcd	granted_ttl	2	requested 2 s
+min-ttl	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	min-ttl	0.0	etcd	granted_ttl	3	requested 3 s
+min-ttl	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	min-ttl	0.0	etcd	granted_ttl	5	requested 5 s
+min-ttl	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	min-ttl	0.0	etcd	granted_ttl	10	requested 10 s
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	0.0	holder	granted	TTL 2	
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	671.7	etcd	ttl_left	1	before keepalive
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	675.1	holder	keepalive	TTL 2	
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	677.5	etcd	ttl_left	1	after keepalive
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	1350.0	etcd	ttl_left	1	before keepalive
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	1353.2	holder	keepalive	TTL 2	
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	1359.4	etcd	ttl_left	1	after keepalive
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	2034.3	etcd	ttl_left	1	before keepalive
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	2044.2	holder	keepalive	TTL 2	
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	2048.6	etcd	ttl_left	1	after keepalive
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	4207.4	etcd	key_deleted	exp-expiry/ttl2/1	
+expiry/ttl2/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/1	4207.4	summary	expired_after_ms	2163.2	last keepalive reply to key deletion, TTL 2 s
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	0.0	holder	granted	TTL 2	
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	672.8	etcd	ttl_left	1	before keepalive
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	676.8	holder	keepalive	TTL 2	
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	685.0	etcd	ttl_left	1	after keepalive
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	1354.9	etcd	ttl_left	1	before keepalive
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	1358.8	holder	keepalive	TTL 2	
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	1361.4	etcd	ttl_left	1	after keepalive
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	2030.5	etcd	ttl_left	1	before keepalive
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	2031.9	holder	keepalive	TTL 2	
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	2032.7	etcd	ttl_left	1	after keepalive
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	4413.1	etcd	key_deleted	exp-expiry/ttl2/2	
+expiry/ttl2/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/2	4413.1	summary	expired_after_ms	2381.3	last keepalive reply to key deletion, TTL 2 s
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	0.0	holder	granted	TTL 2	
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	668.0	etcd	ttl_left	1	before keepalive
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	669.9	holder	keepalive	TTL 2	
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	671.4	etcd	ttl_left	1	after keepalive
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	1339.0	etcd	ttl_left	1	before keepalive
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	1340.2	holder	keepalive	TTL 2	
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	1341.1	etcd	ttl_left	1	after keepalive
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	2013.7	etcd	ttl_left	1	before keepalive
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	2016.2	holder	keepalive	TTL 2	
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	2017.5	etcd	ttl_left	1	after keepalive
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	4398.5	etcd	key_deleted	exp-expiry/ttl2/3	
+expiry/ttl2/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl2/3	4398.5	summary	expired_after_ms	2382.3	last keepalive reply to key deletion, TTL 2 s
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	0.0	holder	granted	TTL 5	
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	1672.8	etcd	ttl_left	3	before keepalive
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	1676.2	holder	keepalive	TTL 5	
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	1682.5	etcd	ttl_left	4	after keepalive
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	3353.4	etcd	ttl_left	3	before keepalive
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	3357.0	holder	keepalive	TTL 5	
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	3360.6	etcd	ttl_left	4	after keepalive
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	5031.9	etcd	ttl_left	3	before keepalive
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	5034.0	holder	keepalive	TTL 5	
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	5036.2	etcd	ttl_left	4	after keepalive
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	10432.9	etcd	key_deleted	exp-expiry/ttl5/1	
+expiry/ttl5/1	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/1	10432.9	summary	expired_after_ms	5398.9	last keepalive reply to key deletion, TTL 5 s
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	0.0	holder	granted	TTL 5	
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	1672.7	etcd	ttl_left	3	before keepalive
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	1676.4	holder	keepalive	TTL 5	
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	1687.9	etcd	ttl_left	4	after keepalive
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	3361.7	etcd	ttl_left	3	before keepalive
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	3365.9	holder	keepalive	TTL 5	
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	3370.7	etcd	ttl_left	4	after keepalive
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	5043.0	etcd	ttl_left	3	before keepalive
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	5046.7	holder	keepalive	TTL 5	
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	5048.7	etcd	ttl_left	4	after keepalive
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	10408.3	etcd	key_deleted	exp-expiry/ttl5/2	
+expiry/ttl5/2	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/2	10408.3	summary	expired_after_ms	5361.6	last keepalive reply to key deletion, TTL 5 s
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	0.0	holder	granted	TTL 5	
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	1668.6	etcd	ttl_left	3	before keepalive
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	1670.2	holder	keepalive	TTL 5	
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	1672.1	etcd	ttl_left	4	after keepalive
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	3340.8	etcd	ttl_left	3	before keepalive
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	3342.6	holder	keepalive	TTL 5	
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	3344.2	etcd	ttl_left	4	after keepalive
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	5016.6	etcd	ttl_left	3	before keepalive
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	5021.5	holder	keepalive	TTL 5	
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	5024.6	etcd	ttl_left	4	after keepalive
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	10435.7	etcd	key_deleted	exp-expiry/ttl5/3	
+expiry/ttl5/3	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	expiry/ttl5/3	10435.7	summary	expired_after_ms	5414.2	last keepalive reply to key deletion, TTL 5 s
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	0.0	holder	granted	TTL 3	keepalive every 1000 ms
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	1003.2	holder	keepalive	TTL 3	sent at 999.5
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	2003.1	holder	keepalive	TTL 3	sent at 1999.9
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	3005.5	holder	keepalive	TTL 3	sent at 2999.3
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	4007.9	holder	keepalive	TTL 3	sent at 4000.8
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	4901.0	network	event	stall	proxy holds every byte both ways
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	6400.6	network	event	resume	held bytes delivered
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	6402.4	holder	keepalive	TTL 3	sent at 5000.5
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	6407.3	holder	keepalive	TTL 3	sent at 6404.0
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	7008.5	holder	keepalive	TTL 3	sent at 7001.1
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	8012.0	holder	keepalive	TTL 3	sent at 8001.0
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	9007.4	holder	keepalive	TTL 3	sent at 8999.7
+interval/1000	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/1000	9007.4	summary	outcome	kept	TTL 3 s, keepalive every 1000 ms, 1.5 s stall
+interval/2500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/2500	0.0	holder	granted	TTL 3	keepalive every 2500 ms
+interval/2500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/2500	2503.4	holder	keepalive	TTL 3	sent at 2500.0
+interval/2500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/2500	4900.6	network	event	stall	proxy holds every byte both ways
+interval/2500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/2500	6400.5	network	event	resume	held bytes delivered
+interval/2500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/2500	6402.5	holder	keepalive	lease gone	sent at 5000.5
+interval/2500	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	interval/2500	6402.5	summary	outcome	lost	TTL 3 s, keepalive every 2500 ms, 1.5 s stall
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	0.0	network	event	drop A's requests	replies already sent still arrive 1 s late
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	0.0	A	config	TTL 3 s, keepalive every 1 s, deadline from reply arrival	
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	3002.2	etcd	key_deleted	lock-recv	A's lease expired
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	3006.2	B	acquired	lock-recv	
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	3721.4	A	stopped	deadline passed	
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	-297.0	A	last_renewal_sent		the last keepalive etcd received
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	707.1	A	last_reply		its reply, 1 s late
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	3742.6	summary	overlap_ms	715.2	A still acting as holder after B got the lock
+stepdown/recv	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/recv	3742.6	summary	a_stop_before_expiry_ms	-719.2	positive: A stopped before etcd expired its lease
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	0.0	network	event	drop A's requests	replies already sent still arrive 1 s late
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	0.0	A	config	TTL 3 s, keepalive every 1 s, deadline from send time - 500 ms	
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	2209.6	A	stopped	deadline passed	
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	2862.1	etcd	key_deleted	lock-send	A's lease expired
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	2877.8	B	acquired	lock-send	
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	-296.2	A	last_renewal_sent		the last keepalive etcd received
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	714.5	A	last_reply		its reply, 1 s late
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	2900.5	summary	overlap_ms	0.0	A still acting as holder after B got the lock
+stepdown/send	2026-12-05	quay.io/coreos/etcd:v3.6.6	3.6.6	stepdown/send	2900.6	summary	a_stop_before_expiry_ms	652.6	positive: A stopped before etcd expired its lease
+k8s-node-lease	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-node-lease	95.4	3eb3698b6101	renewTime	2026-12-05T17:40:04.296192Z	leaseDurationSeconds 40
+k8s-node-lease	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-node-lease	9918.9	3eb3698b6101	renewTime	2026-12-05T17:40:14.393051Z	leaseDurationSeconds 40
+k8s-node-lease	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-node-lease	19777.1	3eb3698b6101	renewTime	2026-12-05T17:40:24.661165Z	leaseDurationSeconds 40
+k8s-node-lease	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-node-lease	29942.4	3eb3698b6101	renewTime	2026-12-05T17:40:34.719467Z	leaseDurationSeconds 40
+k8s-node-lease	2026-12-05	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	k8s-node-lease	40573.2	3eb3698b6101	renewTime	2026-12-05T17:40:45.094729Z	leaseDurationSeconds 40

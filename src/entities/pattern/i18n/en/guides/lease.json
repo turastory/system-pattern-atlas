@@ -1,0 +1,53 @@
+{
+  "origin": "Gray and Cheriton proposed leases in their 1989 SOSP paper as a way to keep distributed file caches consistent. Leases use physical clocks to handle host and communication failures, and the paper showed that short-term leases give near optimal efficiency.",
+  "whenToUse": [
+    "When the party holding a right can disappear silently. A lease is taken back on its own when renewals stop, so someone else can take over. In the recorded etcd run, the key on a 5 s lease was deleted 5.4 s after the last renewal.",
+    "When you need to know whether a node or process is alive. The etcd docs describe leases as a mechanism for detecting client liveness. Kubernetes keeps a Lease per node, and the kubelet's heartbeat is an update of its renewTime.",
+    "When granting a right that only one holder may have at a time, such as a leader slot or a lock. A Chubby master holds a master lease, a promise from the replicas not to elect a different master while it lasts. Patroni's leader lock also has a TTL."
+  ],
+  "whenNotToUse": [
+    "When a lease alone must also stop writes made while the holder was paused. The etcd docs say that owning a lease does not guarantee holding the lock on the resource. The store has to refuse a returning holder's writes with a fencing token.",
+    "When the clock rate difference between nodes cannot be bounded. Gray and Cheriton explain that leases depend on well-behaved clocks: a client clock that runs too slowly may keep using a lease the server regards as expired."
+  ],
+  "cases": [
+    {
+      "title": "Google Chubby session leases",
+      "scenario": "Every client session has a lease, extended by KeepAlive replies. The default extension is 12 s, and the client sends the next KeepAlive as soon as it gets a reply. The client keeps a local lease timeout that makes conservative assumptions about reply flight time and the master's clock rate; when it passes, the session is in jeopardy and the client waits a grace period of 45 s by default.",
+      "sourceLabel": "Burrows, The Chubby lock service (OSDI 2006)",
+      "sourceUrl": "https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/"
+    },
+    {
+      "title": "Kubernetes node heartbeats",
+      "scenario": "Every node has a Lease of the same name in the kube-node-lease namespace. The kubelet updates it every 10 s by default and on failure retries with exponential backoff starting at 200 ms and capped at 7 s. The default timeout for unreachable nodes is 40 s.",
+      "sourceLabel": "Kubernetes Docs: Node Status, Heartbeats",
+      "sourceUrl": "https://kubernetes.io/docs/reference/node/node-status/"
+    },
+    {
+      "title": "Patroni leader lock",
+      "scenario": "The PostgreSQL primary holds the leader lock in the DCS with a TTL. Defaults are ttl 30 s, loop_wait 10 s and retry_timeout 10 s, and loop_wait + 2 * retry_timeout <= ttl must hold. DCS or network issues shorter than retry_timeout do not make Patroni demote the leader.",
+      "sourceLabel": "Patroni Docs: Dynamic Configuration Settings",
+      "sourceUrl": "https://patroni.readthedocs.io/en/latest/dynamic_configuration.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Leader Election",
+      "slug": "leader-election",
+      "reason": "A leader usually holds a lease it must renew and gives up the slot when renewals stop. How long a replacement takes when the leader dies, and how the leader checks itself, is covered there."
+    },
+    {
+      "name": "Fencing Token",
+      "slug": "fencing-token",
+      "reason": "Filters out, by number, a holder that missed its lease expiry because of a GC pause or similar. The store stops the writes of a paused holder that a lease cannot."
+    },
+    {
+      "name": "Distributed Lock",
+      "reason": "Gives the lock an expiry so that it does not stay held forever after the holder dies. Attaching a lease to the lock is the usual way."
+    },
+    {
+      "name": "Clock Skew",
+      "slug": "clock-skew",
+      "reason": "Judging lease expiry on the wall clock goes wrong when the clock jumps. Measuring elapsed time on a monotonic clock is covered there."
+    }
+  ]
+}
