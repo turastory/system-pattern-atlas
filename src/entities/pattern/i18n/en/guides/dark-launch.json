@@ -1,0 +1,56 @@
+{
+  "origin": "In a 2020 article Martin Fowler describes dark launching as taking new or changed back-end behavior and calling it from existing users without them seeing it. The same article says the term's usage has been subject to semantic diffusion, and that people use dark launch to mean canary releases or other partial release strategies.",
+  "whenToUse": [
+    "When a new backend must show it can carry real traffic before going public. Fowler gives the purpose of dark launching as assessing the added load and performance impact before the announcement. In the recorded local run v2 received copies of all 150 real requests, and the median user response time was 24.9 ms, 2.2 ms above the 22.7 ms of v1 alone before the cutover.",
+    "When rewritten code must give the same answers as the old code. GitHub ran its old merge implementation and a libgit2 one side by side in production with Scientist and compared tens of millions of merge commits. In the recorded local run the copy comparison found v2's 5 price errors, and users got 0 wrong prices.",
+    "When copies should come from the proxy without changing application code. The nginx mirror module creates a background subrequest per original request and ignores its response. Envoy and Istio mirroring is fire and forget and does not wait for the response."
+  ],
+  "whenNotToUse": [
+    "When writes would have to be copied. The GitHub Scientist README says it is only safe for wrapping methods that aren't changing data. In the recorded local run, with nginx mirroring every method, 50 payment requests left 100 ledger rows.",
+    "When the result depends on the user's choice. Fowler says dark launching suits enhancements to existing interactions and recommends canary releases for features that depend on a user's choice. A user who never sees the result never makes that choice.",
+    "When the new path runs synchronously inside the user's request. Scientist's blocks run sequentially in random order. In the recorded local run, calling v2 after v1 in the same request gave a median response of 146.8 ms, against 24.9 ms for the asynchronous copy. An nginx developer has said that the next request on the same connection is not processed until all mirror subrequests finish, a known side-effect of how mirroring is implemented in nginx. In the recorded local run on one keep-alive connection, nginx answered only 11 requests in 3 s, while Envoy answered 120."
+  ],
+  "cases": [
+    {
+      "title": "GitHub merge rewrite (2015)",
+      "scenario": "Rewriting the merge code behind the Merge button on libgit2, GitHub ran the old and new paths together in production. The old path was the control and the new one the candidate, and users always received the result of the old code. It started at 1% of requests and widened; at 100% for 24 hours there were no mismatches or slow cases. As part of the process GitHub fixed 2 bugs in the original implementation and 3 performance issues in the new one.",
+      "sourceLabel": "GitHub Blog: Move Fast and Fix Things",
+      "sourceUrl": "https://blog.github.com/engineering/engineering-principles/move-fast/"
+    },
+    {
+      "title": "GitHub Scientist",
+      "scenario": "Wrap the original behavior in a use block and the new behavior in a try block; the run always returns what the use block returns. The blocks run sequentially in random order, values are compared with == by default, and exceptions in the try block are rescued and tracked.",
+      "sourceLabel": "github/scientist README",
+      "sourceUrl": "https://github.com/github/scientist"
+    },
+    {
+      "title": "Diffy",
+      "scenario": "Sends the same requests to a candidate instance running new code and to primary and secondary instances running the last known-good code. It compares how often primary and secondary disagree with how often primary and candidate disagree, and treats comparable rates as non-deterministic noise rather than a regression.",
+      "sourceLabel": "opendiffy/diffy README",
+      "sourceUrl": "https://github.com/opendiffy/diffy"
+    },
+    {
+      "title": "Istio traffic mirroring",
+      "scenario": "Routes all traffic to v1 while mirroring a copy to v2. Mirrored requests are fire and forget, so the responses are discarded, and their Host/Authority headers get -shadow appended. mirrorPercentage mirrors only a fraction.",
+      "sourceLabel": "Istio docs: Mirroring",
+      "sourceUrl": "https://istio.io/latest/docs/tasks/traffic-management/mirroring/"
+    },
+    {
+      "title": "Envoy request_mirror_policies",
+      "scenario": "Mirrors a route's requests to another cluster. Envoy does not wait for the shadow cluster to respond before returning the response from the primary cluster. Without runtime_fraction, all requests are mirrored.",
+      "sourceLabel": "Envoy docs: RouteAction.RequestMirrorPolicy",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/route/v3/route_components.proto"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Canary Release",
+      "reason": "Actually shows the new version's results to some users. It can check features that depend on a user's choice, but those users meet any problem."
+    },
+    {
+      "name": "Feature Flag",
+      "slug": "feature-flag",
+      "reason": "The switch that turns a new path on and off. It turns the copying on or down in a dark launch, and once checked, the same flag releases the feature to users."
+    }
+  ]
+}

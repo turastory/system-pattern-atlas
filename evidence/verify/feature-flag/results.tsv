@@ -1,0 +1,1044 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	eval=local poll_ms=250 percent=0 then 100 at 1500	
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1502.6	operator	action	percent=100	
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.2	client	request	8.64	status=200 user=user-0 variant=old eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.4	client	request	5.50	status=200 user=user-1 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	40.8	client	request	4.13	status=200 user=user-2 variant=old eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	60.4	client	request	3.70	status=200 user=user-3 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	80.4	client	request	4.62	status=200 user=user-4 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	100.4	client	request	5.62	status=200 user=user-5 variant=old eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	120.1	client	request	6.02	status=200 user=user-6 variant=old eval_us=10 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	140.5	client	request	5.02	status=200 user=user-7 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	161.0	client	request	3.69	status=200 user=user-8 variant=old eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	181.1	client	request	5.09	status=200 user=user-9 variant=old eval_us=102 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	200.6	client	request	3.16	status=200 user=user-10 variant=old eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	220.7	client	request	5.15	status=200 user=user-11 variant=old eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	241.1	client	request	6.81	status=200 user=user-12 variant=old eval_us=66 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	259.7	client	request	3.65	status=200 user=user-13 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	280.0	client	request	4.40	status=200 user=user-14 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	299.8	client	request	3.65	status=200 user=user-15 variant=old eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	320.8	client	request	4.78	status=200 user=user-16 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	341.0	client	request	4.16	status=200 user=user-17 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	360.4	client	request	3.58	status=200 user=user-18 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	380.4	client	request	5.40	status=200 user=user-19 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	401.1	client	request	8.17	status=200 user=user-20 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	419.9	client	request	4.56	status=200 user=user-21 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	441.0	client	request	3.42	status=200 user=user-22 variant=old eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	460.7	client	request	4.57	status=200 user=user-23 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	480.3	client	request	5.24	status=200 user=user-24 variant=old eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	500.8	client	request	4.09	status=200 user=user-25 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	520.2	client	request	5.31	status=200 user=user-26 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	540.1	client	request	3.06	status=200 user=user-27 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	560.5	client	request	6.77	status=200 user=user-28 variant=old eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	580.4	client	request	5.24	status=200 user=user-29 variant=old eval_us=10 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	600.2	client	request	4.40	status=200 user=user-30 variant=old eval_us=12 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	620.7	client	request	4.01	status=200 user=user-31 variant=old eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	640.7	client	request	4.66	status=200 user=user-32 variant=old eval_us=10 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	660.5	client	request	2.90	status=200 user=user-33 variant=old eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	680.5	client	request	2.20	status=200 user=user-34 variant=old eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	700.8	client	request	3.59	status=200 user=user-35 variant=old eval_us=10 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	720.5	client	request	2.85	status=200 user=user-36 variant=old eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	740.4	client	request	3.25	status=200 user=user-37 variant=old eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	760.8	client	request	3.95	status=200 user=user-38 variant=old eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	780.8	client	request	5.08	status=200 user=user-39 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	800.9	client	request	2.18	status=200 user=user-40 variant=old eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	820.2	client	request	2.42	status=200 user=user-41 variant=old eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	840.8	client	request	1.65	status=200 user=user-42 variant=old eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	859.7	client	request	1.68	status=200 user=user-43 variant=old eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	880.1	client	request	2.03	status=200 user=user-44 variant=old eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	900.5	client	request	2.23	status=200 user=user-45 variant=old eval_us=3 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	921.2	client	request	1.57	status=200 user=user-46 variant=old eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	940.2	client	request	1.81	status=200 user=user-47 variant=old eval_us=1 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	959.9	client	request	1.35	status=200 user=user-48 variant=old eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	980.5	client	request	2.21	status=200 user=user-49 variant=old eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1000.1	client	request	2.14	status=200 user=user-0 variant=old eval_us=3 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1020.5	client	request	1.85	status=200 user=user-1 variant=old eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1040.5	client	request	1.93	status=200 user=user-2 variant=old eval_us=3 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1059.9	client	request	1.45	status=200 user=user-3 variant=old eval_us=1 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1080.7	client	request	1.55	status=200 user=user-4 variant=old eval_us=0 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1100.1	client	request	1.39	status=200 user=user-5 variant=old eval_us=0 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1120.8	client	request	3.19	status=200 user=user-6 variant=old eval_us=1 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1140.3	client	request	1.68	status=200 user=user-7 variant=old eval_us=0 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1161.3	client	request	1.91	status=200 user=user-8 variant=old eval_us=1 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1180.4	client	request	1.83	status=200 user=user-9 variant=old eval_us=1 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1200.5	client	request	1.96	status=200 user=user-10 variant=old eval_us=1 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1220.3	client	request	2.28	status=200 user=user-11 variant=old eval_us=1 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1240.1	client	request	4.01	status=200 user=user-12 variant=old eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1260.0	client	request	4.11	status=200 user=user-13 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1280.4	client	request	3.56	status=200 user=user-14 variant=old eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1300.2	client	request	3.77	status=200 user=user-15 variant=old eval_us=10 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1321.2	client	request	4.05	status=200 user=user-16 variant=old eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1340.6	client	request	3.91	status=200 user=user-17 variant=old eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1359.5	client	request	3.77	status=200 user=user-18 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1380.5	client	request	4.70	status=200 user=user-19 variant=old eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1400.7	client	request	3.64	status=200 user=user-20 variant=old eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1421.2	client	request	3.68	status=200 user=user-21 variant=old eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1458.2	client	request	2.89	status=200 user=user-22 variant=old eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1459.4	client	request	1.89	status=200 user=user-23 variant=old eval_us=0 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1480.4	client	request	1.99	status=200 user=user-24 variant=old eval_us=3 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1500.8	client	request	1.93	status=200 user=user-25 variant=old eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1520.7	client	request	2.67	status=200 user=user-26 variant=old eval_us=3 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1540.5	client	request	2.11	status=200 user=user-27 variant=new eval_us=14 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1560.8	client	request	3.50	status=200 user=user-28 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1580.9	client	request	3.22	status=200 user=user-29 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1600.8	client	request	2.88	status=200 user=user-30 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1620.7	client	request	3.32	status=200 user=user-31 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1640.3	client	request	3.56	status=200 user=user-32 variant=new eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1661.1	client	request	2.82	status=200 user=user-33 variant=new eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1681.1	client	request	2.78	status=200 user=user-34 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1701.2	client	request	3.45	status=200 user=user-35 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1721.2	client	request	4.09	status=200 user=user-36 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1740.4	client	request	3.78	status=200 user=user-37 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1760.4	client	request	3.06	status=200 user=user-38 variant=new eval_us=15 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1779.9	client	request	2.91	status=200 user=user-39 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1801.2	client	request	6.19	status=200 user=user-40 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1820.7	client	request	3.55	status=200 user=user-41 variant=new eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1840.6	client	request	3.07	status=200 user=user-42 variant=new eval_us=43 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1860.9	client	request	3.42	status=200 user=user-43 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1880.6	client	request	4.97	status=200 user=user-44 variant=new eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1903.5	client	request	4.99	status=200 user=user-45 variant=new eval_us=3 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1920.6	client	request	1.98	status=200 user=user-46 variant=new eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1940.7	client	request	2.27	status=200 user=user-47 variant=new eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1961.0	client	request	1.90	status=200 user=user-48 variant=new eval_us=3 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1980.9	client	request	2.54	status=200 user=user-49 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2000.6	client	request	2.26	status=200 user=user-0 variant=new eval_us=44 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2021.0	client	request	4.63	status=200 user=user-1 variant=new eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2040.4	client	request	2.70	status=200 user=user-2 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2060.3	client	request	3.43	status=200 user=user-3 variant=new eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2080.7	client	request	3.65	status=200 user=user-4 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2100.7	client	request	3.98	status=200 user=user-5 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2120.5	client	request	3.54	status=200 user=user-6 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2140.3	client	request	3.36	status=200 user=user-7 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2160.9	client	request	3.84	status=200 user=user-8 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2180.8	client	request	3.85	status=200 user=user-9 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2200.4	client	request	2.50	status=200 user=user-10 variant=new eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2221.0	client	request	2.16	status=200 user=user-11 variant=new eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2240.3	client	request	2.08	status=200 user=user-12 variant=new eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2260.7	client	request	3.96	status=200 user=user-13 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2280.2	client	request	3.30	status=200 user=user-14 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2300.2	client	request	3.29	status=200 user=user-15 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2319.8	client	request	4.15	status=200 user=user-16 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2340.4	client	request	4.75	status=200 user=user-17 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2360.4	client	request	2.92	status=200 user=user-18 variant=new eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2379.8	client	request	4.52	status=200 user=user-19 variant=new eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2400.7	client	request	4.06	status=200 user=user-20 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2420.3	client	request	5.49	status=200 user=user-21 variant=new eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2441.0	client	request	2.27	status=200 user=user-22 variant=new eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2460.4	client	request	2.04	status=200 user=user-23 variant=new eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2480.5	client	request	2.69	status=200 user=user-24 variant=new eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2500.3	client	request	1.74	status=200 user=user-25 variant=new eval_us=25 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2521.1	client	request	1.95	status=200 user=user-26 variant=new eval_us=4 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2540.1	client	request	1.91	status=200 user=user-27 variant=new eval_us=5 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2560.2	client	request	2.47	status=200 user=user-28 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2580.7	client	request	2.98	status=200 user=user-29 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2600.8	client	request	2.92	status=200 user=user-30 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2621.1	client	request	3.42	status=200 user=user-31 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2640.8	client	request	4.22	status=200 user=user-32 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2660.4	client	request	3.36	status=200 user=user-33 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2680.6	client	request	2.84	status=200 user=user-34 variant=new eval_us=15 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2701.1	client	request	4.76	status=200 user=user-35 variant=new eval_us=65 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2719.8	client	request	4.54	status=200 user=user-36 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2740.6	client	request	4.04	status=200 user=user-37 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2760.7	client	request	4.12	status=200 user=user-38 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2781.1	client	request	3.67	status=200 user=user-39 variant=new eval_us=7 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2801.0	client	request	3.75	status=200 user=user-40 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2821.1	client	request	3.97	status=200 user=user-41 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2840.3	client	request	2.87	status=200 user=user-42 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2860.4	client	request	3.59	status=200 user=user-43 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2879.4	client	request	3.01	status=200 user=user-44 variant=new eval_us=20 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2900.7	client	request	4.40	status=200 user=user-45 variant=new eval_us=22 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2920.2	client	request	4.29	status=200 user=user-46 variant=new eval_us=8 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2940.8	client	request	16.43	status=200 user=user-47 variant=new eval_us=9 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2959.6	client	request	1.64	status=200 user=user-48 variant=new eval_us=2 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2980.4	client	request	2.77	status=200 user=user-49 variant=new eval_us=6 boot=84e5debe
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	requests	150	
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	p50_ms	3.50	
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	0	
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	boots	1	
+ff/release	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	file	snippet_sha256	783fd5b779271e5eae70ff1f7a94af915f0bcaf2356a49eaabb2619b0f459784	flags.flagd.json mounted as /etc/flagd/flags.json (flagd v0.19.0)
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	eval=local poll_ms=250 percent=100 fail=3/10 enabled=0 at 1500	
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1504.0	operator	action	enabled=0	
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.2	client	request	5.08	status=500 user=user-0 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	31.0	client	request	3.36	status=500 user=user-1 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	40.2	client	request	2.67	status=200 user=user-2 variant=new eval_us=5 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	60.3	client	request	5.30	status=200 user=user-3 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	79.6	client	request	4.41	status=200 user=user-4 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	100.1	client	request	3.28	status=200 user=user-5 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	120.9	client	request	4.29	status=200 user=user-6 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	140.8	client	request	6.41	status=200 user=user-7 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	160.5	client	request	3.94	status=200 user=user-8 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	180.9	client	request	6.56	status=500 user=user-9 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	200.9	client	request	4.23	status=500 user=user-10 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	220.5	client	request	6.63	status=500 user=user-11 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	240.4	client	request	4.21	status=200 user=user-12 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	259.5	client	request	4.26	status=200 user=user-13 variant=new eval_us=5 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	279.4	client	request	3.95	status=200 user=user-14 variant=new eval_us=5 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	300.7	client	request	3.77	status=200 user=user-15 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	320.2	client	request	3.34	status=200 user=user-16 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	340.7	client	request	7.02	status=200 user=user-17 variant=new eval_us=10 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	360.1	client	request	5.55	status=200 user=user-18 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	380.7	client	request	4.45	status=500 user=user-19 variant=new eval_us=35 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.3	client	request	2.77	status=500 user=user-20 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	420.2	client	request	2.48	status=500 user=user-21 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	440.7	client	request	2.47	status=200 user=user-22 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	460.3	client	request	3.31	status=200 user=user-23 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	480.8	client	request	3.52	status=200 user=user-24 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	500.2	client	request	3.26	status=200 user=user-25 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	520.1	client	request	3.37	status=200 user=user-26 variant=new eval_us=12 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	540.2	client	request	3.73	status=200 user=user-27 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	560.3	client	request	4.48	status=200 user=user-28 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	580.2	client	request	3.37	status=500 user=user-29 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	600.8	client	request	2.93	status=500 user=user-30 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	619.7	client	request	2.93	status=500 user=user-31 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	640.2	client	request	5.58	status=200 user=user-32 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	660.4	client	request	3.94	status=200 user=user-33 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	680.6	client	request	3.08	status=200 user=user-34 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	699.1	client	request	3.40	status=200 user=user-35 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	721.1	client	request	4.71	status=200 user=user-36 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	740.2	client	request	3.43	status=200 user=user-37 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	760.8	client	request	12.41	status=200 user=user-38 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	779.5	client	request	1.77	status=500 user=user-39 variant=new eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	800.5	client	request	2.97	status=500 user=user-40 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	822.2	client	request	3.87	status=500 user=user-41 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	840.6	client	request	3.49	status=200 user=user-42 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	860.5	client	request	4.68	status=200 user=user-43 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	880.2	client	request	3.62	status=200 user=user-44 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	900.7	client	request	3.34	status=200 user=user-45 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	920.4	client	request	3.59	status=200 user=user-46 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	939.4	client	request	2.87	status=200 user=user-47 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	961.5	client	request	5.49	status=200 user=user-48 variant=new eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	981.1	client	request	1.70	status=500 user=user-49 variant=new eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1000.8	client	request	1.61	status=500 user=user-0 variant=new eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1021.5	client	request	2.21	status=500 user=user-1 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1040.5	client	request	2.66	status=200 user=user-2 variant=new eval_us=5 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1061.5	client	request	3.79	status=200 user=user-3 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1081.8	client	request	3.51	status=200 user=user-4 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1101.7	client	request	3.09	status=200 user=user-5 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1121.1	client	request	3.92	status=200 user=user-6 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1141.2	client	request	3.97	status=200 user=user-7 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1161.2	client	request	4.82	status=200 user=user-8 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1180.8	client	request	3.22	status=500 user=user-9 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1201.0	client	request	3.04	status=500 user=user-10 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1221.2	client	request	4.54	status=500 user=user-11 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1240.4	client	request	4.70	status=200 user=user-12 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1261.5	client	request	3.01	status=200 user=user-13 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1281.0	client	request	2.88	status=200 user=user-14 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1301.0	client	request	3.57	status=200 user=user-15 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1321.8	client	request	3.28	status=200 user=user-16 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1341.0	client	request	8.79	status=200 user=user-17 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1360.9	client	request	6.81	status=200 user=user-18 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1384.1	client	request	2.70	status=500 user=user-19 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1400.8	client	request	1.56	status=500 user=user-20 variant=new eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1421.6	client	request	4.50	status=500 user=user-21 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1441.5	client	request	4.37	status=200 user=user-22 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1462.9	client	request	6.30	status=200 user=user-23 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1481.5	client	request	3.02	status=200 user=user-24 variant=new eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1501.6	client	request	2.64	status=200 user=user-25 variant=new eval_us=6 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1529.6	client	request	2.24	status=200 user=user-26 variant=new eval_us=5 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1540.5	client	request	1.34	status=200 user=user-27 variant=new eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1561.1	client	request	5.45	status=200 user=user-28 variant=new eval_us=7 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1581.8	client	request	3.31	status=500 user=user-29 variant=new eval_us=9 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1601.4	client	request	2.71	status=200 user=user-30 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1621.3	client	request	3.07	status=200 user=user-31 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1641.5	client	request	3.71	status=200 user=user-32 variant=old eval_us=4 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1661.3	client	request	2.70	status=200 user=user-33 variant=old eval_us=4 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1681.0	client	request	2.66	status=200 user=user-34 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1701.8	client	request	8.43	status=200 user=user-35 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1721.3	client	request	3.41	status=200 user=user-36 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1741.8	client	request	2.40	status=200 user=user-37 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1761.2	client	request	4.36	status=200 user=user-38 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1781.7	client	request	3.04	status=200 user=user-39 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1800.2	client	request	1.94	status=200 user=user-40 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1821.0	client	request	1.89	status=200 user=user-41 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1840.9	client	request	1.74	status=200 user=user-42 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1861.7	client	request	1.79	status=200 user=user-43 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1881.6	client	request	2.12	status=200 user=user-44 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1900.8	client	request	2.14	status=200 user=user-45 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1921.0	client	request	2.11	status=200 user=user-46 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1941.2	client	request	2.66	status=200 user=user-47 variant=old eval_us=4 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1961.0	client	request	5.12	status=200 user=user-48 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1981.5	client	request	2.92	status=200 user=user-49 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2001.8	client	request	3.20	status=200 user=user-0 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2021.3	client	request	2.86	status=200 user=user-1 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2040.3	client	request	3.95	status=200 user=user-2 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2060.9	client	request	5.93	status=200 user=user-3 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2085.8	client	request	4.97	status=200 user=user-4 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2100.1	client	request	2.16	status=200 user=user-5 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2121.1	client	request	2.42	status=200 user=user-6 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2141.8	client	request	3.34	status=200 user=user-7 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2161.2	client	request	2.56	status=200 user=user-8 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2181.0	client	request	5.27	status=200 user=user-9 variant=old eval_us=63 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2201.6	client	request	2.44	status=200 user=user-10 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2221.2	client	request	3.03	status=200 user=user-11 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2241.3	client	request	1.81	status=200 user=user-12 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2260.6	client	request	15.60	status=200 user=user-13 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2280.6	client	request	1.51	status=200 user=user-14 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2301.3	client	request	3.49	status=200 user=user-15 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2320.4	client	request	5.47	status=200 user=user-16 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2340.9	client	request	4.27	status=200 user=user-17 variant=old eval_us=5 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2361.1	client	request	6.29	status=200 user=user-18 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2381.7	client	request	5.09	status=200 user=user-19 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2401.0	client	request	6.75	status=200 user=user-20 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2420.3	client	request	2.40	status=200 user=user-21 variant=old eval_us=26 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2439.9	client	request	1.55	status=200 user=user-22 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2460.1	client	request	2.00	status=200 user=user-23 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2480.3	client	request	1.45	status=200 user=user-24 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2499.3	client	request	1.31	status=200 user=user-25 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2519.9	client	request	1.31	status=200 user=user-26 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2540.4	client	request	1.63	status=200 user=user-27 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2560.2	client	request	1.56	status=200 user=user-28 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2579.9	client	request	1.26	status=200 user=user-29 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2600.3	client	request	1.89	status=200 user=user-30 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2619.5	client	request	1.90	status=200 user=user-31 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2639.8	client	request	1.50	status=200 user=user-32 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2659.6	client	request	2.01	status=200 user=user-33 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2680.8	client	request	1.60	status=200 user=user-34 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2700.0	client	request	1.39	status=200 user=user-35 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2720.6	client	request	1.70	status=200 user=user-36 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2740.5	client	request	1.77	status=200 user=user-37 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2760.4	client	request	1.99	status=200 user=user-38 variant=old eval_us=0 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2780.6	client	request	2.09	status=200 user=user-39 variant=old eval_us=1 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2799.5	client	request	4.71	status=200 user=user-40 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2820.5	client	request	3.34	status=200 user=user-41 variant=old eval_us=4 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2840.2	client	request	5.14	status=200 user=user-42 variant=old eval_us=8 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2860.7	client	request	4.77	status=200 user=user-43 variant=old eval_us=2 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2880.9	client	request	3.80	status=200 user=user-44 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2902.7	client	request	4.34	status=200 user=user-45 variant=old eval_us=4 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2920.2	client	request	3.54	status=200 user=user-46 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2940.1	client	request	3.77	status=200 user=user-47 variant=old eval_us=4 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2960.0	client	request	6.55	status=200 user=user-48 variant=old eval_us=4 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2980.2	client	request	4.19	status=200 user=user-49 variant=old eval_us=3 boot=84e5debe
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	requests	150	
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	p50_ms	3.34	
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	24	
+ff/kill	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	boots	1	
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	eval=random percent=20 users=200 rounds=5	
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNoNo	user=user-0
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-1
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-2
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-3
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNoNo	user=user-4
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoNoo	user=user-5
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-6
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoN	user=user-7
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-8
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NooNo	user=user-9
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-10
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-11
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-12
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NooNo	user=user-13
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-14
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-15
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-16
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-17
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoNNo	user=user-18
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-19
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-20
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-21
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-22
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-23
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-24
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-25
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNoN	user=user-26
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-27
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-28
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-29
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-30
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-31
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-32
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNNN	user=user-33
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNoNo	user=user-34
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNoN	user=user-35
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-36
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-37
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-38
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNooo	user=user-39
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-40
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-41
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-42
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-43
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-44
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoNNo	user=user-45
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoNoo	user=user-46
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-47
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoNNo	user=user-48
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-49
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooN	user=user-50
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNoo	user=user-51
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNoNo	user=user-52
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-53
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoooN	user=user-54
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-55
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-56
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNNo	user=user-57
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoooN	user=user-58
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-59
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-60
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-61
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-62
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-63
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-64
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-65
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-66
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-67
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-68
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-69
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-70
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-71
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-72
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoNNN	user=user-73
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NooNo	user=user-74
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoN	user=user-75
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-76
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNN	user=user-77
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-78
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-79
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNN	user=user-80
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-81
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-82
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-83
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-84
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-85
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-86
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-87
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-88
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NooNo	user=user-89
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-90
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-91
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-92
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-93
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-94
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-95
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-96
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-97
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-98
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNoo	user=user-99
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-100
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNoN	user=user-101
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-102
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoooN	user=user-103
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoN	user=user-104
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-105
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-106
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-107
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-108
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-109
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-110
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-111
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-112
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-113
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-114
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-115
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-116
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNoNo	user=user-117
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-118
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-119
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-120
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoN	user=user-121
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-122
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNoo	user=user-123
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-124
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNN	user=user-125
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-126
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoN	user=user-127
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-128
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoN	user=user-129
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NooNo	user=user-130
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-131
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-132
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-133
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-134
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-135
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-136
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-137
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNoNo	user=user-138
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNN	user=user-139
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-140
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-141
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNooo	user=user-142
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-143
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-144
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-145
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-146
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-147
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-148
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-149
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-150
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-151
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-152
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-153
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-154
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-155
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-156
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNNN	user=user-157
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNoo	user=user-158
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-159
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-160
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-161
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-162
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-163
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-164
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-165
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-166
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-167
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNo	user=user-168
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-169
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNNN	user=user-170
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoo	user=user-171
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NooNo	user=user-172
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoNoo	user=user-173
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoNNN	user=user-174
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-175
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNNo	user=user-176
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-177
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-178
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-179
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-180
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-181
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-182
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooo	user=user-183
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-184
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oooNN	user=user-185
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NoooN	user=user-186
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-187
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-188
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooNoN	user=user-189
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	Noooo	user=user-190
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-191
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-192
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-193
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNNoo	user=user-194
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	oNooN	user=user-195
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-196
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NooNo	user=user-197
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooN	user=user-198
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-199
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	users_both	125	
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	new_share	0.1960	
+ff/random	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	boots	1	
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	eval=local percent=20 users=200 rounds=5 restart_before_round=3	
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-0
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-1
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-2
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-3
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-4
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-5
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-6
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-7
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-8
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-9
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-10
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-11
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-12
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-13
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-14
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-15
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-16
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-17
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-18
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-19
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-20
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-21
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-22
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-23
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-24
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-25
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-26
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-27
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-28
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-29
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-30
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-31
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-32
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-33
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-34
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-35
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-36
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-37
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-38
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-39
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-40
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-41
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-42
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-43
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-44
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-45
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-46
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-47
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-48
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-49
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-50
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-51
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-52
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-53
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-54
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-55
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-56
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-57
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-58
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-59
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-60
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-61
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-62
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-63
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-64
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-65
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-66
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-67
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-68
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-69
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-70
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-71
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-72
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-73
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-74
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-75
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-76
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-77
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-78
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-79
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-80
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-81
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-82
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-83
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-84
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-85
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-86
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-87
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-88
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-89
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-90
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-91
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-92
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-93
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-94
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-95
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-96
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-97
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-98
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-99
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-100
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-101
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-102
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-103
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-104
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-105
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-106
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-107
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-108
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-109
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-110
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-111
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-112
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-113
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-114
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-115
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-116
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-117
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-118
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-119
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-120
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-121
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-122
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-123
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-124
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-125
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-126
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-127
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-128
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-129
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-130
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-131
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-132
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-133
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-134
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-135
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-136
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-137
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-138
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-139
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-140
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-141
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-142
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-143
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-144
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-145
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-146
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-147
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-148
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-149
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-150
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-151
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-152
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-153
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-154
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-155
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-156
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-157
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-158
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-159
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-160
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-161
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-162
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-163
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-164
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-165
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-166
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-167
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-168
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-169
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-170
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-171
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-172
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-173
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-174
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-175
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-176
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-177
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-178
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-179
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-180
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-181
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-182
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-183
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-184
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-185
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-186
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-187
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-188
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	NNNNN	user=user-189
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-190
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-191
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-192
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-193
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-194
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-195
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-196
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-197
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-198
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	user	ooooo	user=user-199
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	users_both	0	
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	new_share	0.1650	
+ff/sticky	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	boots	2	
+ff/ramp	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	eval=local users=10000 percent=5,20,50	
+ff/ramp	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	share	502	percent=5 users=10000 lost_from_previous=0
+ff/ramp	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	share	1930	percent=20 users=10000 lost_from_previous=0
+ff/ramp	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	share	4972	percent=50 users=10000 lost_from_previous=0
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	eval=remote flag_service_delay_ms=15 percent=20 flag service killed at 1500	
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1718.3	operator	action	kill ff-flags	
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.3	client	request	24.11	status=200 user=user-0 variant=old eval_us=16677 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.8	client	request	24.63	status=200 user=user-1 variant=old eval_us=16973 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	41.4	client	request	21.70	status=200 user=user-2 variant=new eval_us=16489 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	60.2	client	request	19.93	status=200 user=user-3 variant=new eval_us=15965 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	80.5	client	request	21.95	status=200 user=user-4 variant=old eval_us=16709 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	100.2	client	request	21.80	status=200 user=user-5 variant=old eval_us=16949 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	120.2	client	request	22.11	status=200 user=user-6 variant=old eval_us=16815 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	140.2	client	request	21.80	status=200 user=user-7 variant=old eval_us=16355 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	160.3	client	request	21.07	status=200 user=user-8 variant=new eval_us=16374 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	179.7	client	request	22.26	status=200 user=user-9 variant=old eval_us=17082 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	200.4	client	request	20.84	status=200 user=user-10 variant=old eval_us=15926 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	219.9	client	request	20.63	status=200 user=user-11 variant=old eval_us=16518 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	240.8	client	request	22.92	status=200 user=user-12 variant=old eval_us=17385 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	260.6	client	request	21.22	status=200 user=user-13 variant=old eval_us=16834 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	280.2	client	request	21.22	status=200 user=user-14 variant=old eval_us=15836 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	300.2	client	request	19.24	status=200 user=user-15 variant=new eval_us=15763 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	319.6	client	request	20.50	status=200 user=user-16 variant=old eval_us=16744 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	340.5	client	request	19.79	status=200 user=user-17 variant=old eval_us=16291 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	360.5	client	request	19.03	status=200 user=user-18 variant=old eval_us=15918 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	379.8	client	request	20.54	status=200 user=user-19 variant=old eval_us=16895 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.6	client	request	20.10	status=200 user=user-20 variant=new eval_us=17051 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	419.7	client	request	20.37	status=200 user=user-21 variant=new eval_us=16788 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	440.2	client	request	19.24	status=200 user=user-22 variant=new eval_us=16208 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	459.6	client	request	18.80	status=200 user=user-23 variant=old eval_us=16198 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	479.6	client	request	19.76	status=200 user=user-24 variant=old eval_us=16619 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	499.4	client	request	19.29	status=200 user=user-25 variant=old eval_us=16464 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	519.9	client	request	18.32	status=200 user=user-26 variant=old eval_us=16033 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	539.4	client	request	24.86	status=200 user=user-27 variant=old eval_us=21827 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	562.0	client	request	19.49	status=200 user=user-28 variant=new eval_us=15796 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	580.6	client	request	21.32	status=200 user=user-29 variant=old eval_us=17553 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	600.9	client	request	20.96	status=200 user=user-30 variant=old eval_us=16569 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	620.1	client	request	20.87	status=200 user=user-31 variant=old eval_us=16208 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	639.6	client	request	19.84	status=200 user=user-32 variant=old eval_us=16228 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	659.7	client	request	23.81	status=200 user=user-33 variant=old eval_us=17084 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	679.9	client	request	22.16	status=200 user=user-34 variant=old eval_us=16288 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	699.9	client	request	21.42	status=200 user=user-35 variant=old eval_us=16455 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	720.0	client	request	19.95	status=200 user=user-36 variant=old eval_us=16466 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	740.2	client	request	22.09	status=200 user=user-37 variant=new eval_us=16393 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	760.9	client	request	26.16	status=200 user=user-38 variant=new eval_us=16094 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	779.9	client	request	21.79	status=200 user=user-39 variant=old eval_us=16671 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	799.8	client	request	20.65	status=200 user=user-40 variant=old eval_us=16919 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	820.7	client	request	20.64	status=200 user=user-41 variant=old eval_us=16626 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	840.0	client	request	22.93	status=200 user=user-42 variant=old eval_us=18244 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	860.1	client	request	25.94	status=200 user=user-43 variant=new eval_us=16822 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	879.9	client	request	29.70	status=200 user=user-44 variant=old eval_us=16380 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	899.9	client	request	19.90	status=200 user=user-45 variant=old eval_us=15734 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	919.9	client	request	17.81	status=200 user=user-46 variant=new eval_us=15899 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	940.0	client	request	18.18	status=200 user=user-47 variant=new eval_us=16120 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	959.4	client	request	17.86	status=200 user=user-48 variant=old eval_us=16099 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	979.6	client	request	18.30	status=200 user=user-49 variant=old eval_us=16479 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	999.2	client	request	18.36	status=200 user=user-0 variant=old eval_us=16426 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1019.9	client	request	17.83	status=200 user=user-1 variant=old eval_us=15884 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1040.0	client	request	18.29	status=200 user=user-2 variant=new eval_us=16418 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1059.5	client	request	18.75	status=200 user=user-3 variant=new eval_us=16330 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1079.6	client	request	20.38	status=200 user=user-4 variant=old eval_us=17170 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1100.2	client	request	19.38	status=200 user=user-5 variant=old eval_us=15687 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1120.0	client	request	20.46	status=200 user=user-6 variant=old eval_us=16851 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1139.2	client	request	20.58	status=200 user=user-7 variant=old eval_us=16792 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1160.1	client	request	28.11	status=200 user=user-8 variant=new eval_us=16725 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1180.8	client	request	20.51	status=200 user=user-9 variant=old eval_us=16387 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1200.0	client	request	19.81	status=200 user=user-10 variant=old eval_us=15907 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1220.1	client	request	18.39	status=200 user=user-11 variant=old eval_us=15608 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1239.8	client	request	20.50	status=200 user=user-12 variant=old eval_us=16863 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1260.7	client	request	20.80	status=200 user=user-13 variant=old eval_us=17037 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1281.7	client	request	43.10	status=200 user=user-14 variant=old eval_us=40134 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1319.9	client	request	21.73	status=200 user=user-15 variant=new eval_us=16013 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1322.7	client	request	18.99	status=200 user=user-16 variant=old eval_us=16019 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1340.9	client	request	17.95	status=200 user=user-17 variant=old eval_us=15845 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1359.0	client	request	21.99	status=200 user=user-18 variant=old eval_us=16648 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1379.7	client	request	55.49	status=200 user=user-19 variant=old eval_us=16626 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1400.6	client	request	54.16	status=200 user=user-20 variant=new eval_us=15989 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1435.5	client	request	19.45	status=200 user=user-21 variant=new eval_us=15738 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1439.7	client	request	18.95	status=200 user=user-22 variant=new eval_us=16838 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1459.9	client	request	18.45	status=200 user=user-23 variant=old eval_us=16129 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1479.6	client	request	18.39	status=200 user=user-24 variant=old eval_us=16191 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1504.2	client	request	18.65	status=200 user=user-25 variant=old eval_us=16014 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1520.5	client	request	18.92	status=200 user=user-26 variant=old eval_us=16053 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1539.5	client	request	22.48	status=200 user=user-27 variant=old eval_us=17601 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1560.9	client	request	3.87	status=200 user=user-28 variant=old eval_us=1072 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1580.0	client	request	2.41	status=200 user=user-29 variant=old eval_us=373 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1599.6	client	request	3.04	status=200 user=user-30 variant=old eval_us=1425 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1620.8	client	request	4.62	status=200 user=user-31 variant=old eval_us=3199 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1640.5	client	request	1.44	status=200 user=user-32 variant=old eval_us=283 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1660.1	client	request	1.71	status=200 user=user-33 variant=old eval_us=301 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1680.0	client	request	3.65	status=200 user=user-34 variant=old eval_us=1891 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1700.8	client	request	3.10	status=200 user=user-35 variant=old eval_us=1719 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1719.5	client	request	2.70	status=200 user=user-36 variant=old eval_us=1482 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1740.0	client	request	3.62	status=200 user=user-37 variant=old eval_us=2090 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1760.7	client	request	4.55	status=200 user=user-38 variant=old eval_us=1621 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1780.3	client	request	3.34	status=200 user=user-39 variant=old eval_us=1793 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1800.8	client	request	3.54	status=200 user=user-40 variant=old eval_us=2043 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1820.6	client	request	3.16	status=200 user=user-41 variant=old eval_us=1472 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1841.0	client	request	2.91	status=200 user=user-42 variant=old eval_us=1384 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1860.1	client	request	2.81	status=200 user=user-43 variant=old eval_us=1412 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1880.1	client	request	2.74	status=200 user=user-44 variant=old eval_us=1247 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1901.1	client	request	2.86	status=200 user=user-45 variant=old eval_us=1337 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1920.9	client	request	2.54	status=200 user=user-46 variant=old eval_us=1351 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1941.7	client	request	2.99	status=200 user=user-47 variant=old eval_us=1594 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1961.9	client	request	3.08	status=200 user=user-48 variant=old eval_us=1691 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1981.2	client	request	4.24	status=200 user=user-49 variant=old eval_us=2527 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2001.1	client	request	4.25	status=200 user=user-0 variant=old eval_us=2246 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2020.9	client	request	4.47	status=200 user=user-1 variant=old eval_us=2261 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2041.0	client	request	4.25	status=200 user=user-2 variant=old eval_us=2442 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2066.8	client	request	9.16	status=200 user=user-3 variant=old eval_us=3921 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2080.8	client	request	5.97	status=200 user=user-4 variant=old eval_us=3397 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2102.0	client	request	7.11	status=200 user=user-5 variant=old eval_us=3869 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2120.7	client	request	5.71	status=200 user=user-6 variant=old eval_us=2819 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2140.8	client	request	8.03	status=200 user=user-7 variant=old eval_us=4023 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2161.1	client	request	8.72	status=200 user=user-8 variant=old eval_us=4865 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2181.3	client	request	10.34	status=200 user=user-9 variant=old eval_us=6061 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2202.1	client	request	8.04	status=200 user=user-10 variant=old eval_us=3989 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2221.4	client	request	8.01	status=200 user=user-11 variant=old eval_us=4669 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2241.3	client	request	5.43	status=200 user=user-12 variant=old eval_us=2660 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2261.8	client	request	4.94	status=200 user=user-13 variant=old eval_us=2934 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2281.9	client	request	7.14	status=200 user=user-14 variant=old eval_us=3724 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2300.4	client	request	5.21	status=200 user=user-15 variant=old eval_us=2744 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2320.8	client	request	5.80	status=200 user=user-16 variant=old eval_us=3156 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2340.8	client	request	7.09	status=200 user=user-17 variant=old eval_us=3698 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2359.7	client	request	7.85	status=200 user=user-18 variant=old eval_us=4241 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2380.7	client	request	6.96	status=200 user=user-19 variant=old eval_us=3323 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2401.0	client	request	8.08	status=200 user=user-20 variant=old eval_us=4347 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2419.8	client	request	7.10	status=200 user=user-21 variant=old eval_us=4011 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2440.2	client	request	10.89	status=200 user=user-22 variant=old eval_us=5329 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2460.4	client	request	9.03	status=200 user=user-23 variant=old eval_us=5453 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2480.3	client	request	7.62	status=200 user=user-24 variant=old eval_us=3680 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2499.7	client	request	9.39	status=200 user=user-25 variant=old eval_us=4324 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2519.8	client	request	8.03	status=200 user=user-26 variant=old eval_us=3861 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2539.6	client	request	7.63	status=200 user=user-27 variant=old eval_us=4196 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2559.8	client	request	8.68	status=200 user=user-28 variant=old eval_us=4856 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2580.7	client	request	19.06	status=200 user=user-29 variant=old eval_us=12953 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2600.2	client	request	7.02	status=200 user=user-30 variant=old eval_us=3419 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2620.2	client	request	6.33	status=200 user=user-31 variant=old eval_us=3733 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2640.7	client	request	8.27	status=200 user=user-32 variant=old eval_us=4130 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2659.7	client	request	8.35	status=200 user=user-33 variant=old eval_us=4121 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2680.0	client	request	8.37	status=200 user=user-34 variant=old eval_us=4133 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2700.0	client	request	6.62	status=200 user=user-35 variant=old eval_us=3347 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2720.7	client	request	6.81	status=200 user=user-36 variant=old eval_us=3631 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2740.6	client	request	7.55	status=200 user=user-37 variant=old eval_us=4255 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2760.0	client	request	13.23	status=200 user=user-38 variant=old eval_us=4360 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2779.8	client	request	9.32	status=200 user=user-39 variant=old eval_us=5002 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2813.0	client	request	6.74	status=200 user=user-40 variant=old eval_us=3388 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2819.8	client	request	3.47	status=200 user=user-41 variant=old eval_us=2016 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2840.4	client	request	6.93	status=200 user=user-42 variant=old eval_us=4095 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2860.6	client	request	9.27	status=200 user=user-43 variant=old eval_us=4314 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2879.8	client	request	7.93	status=200 user=user-44 variant=old eval_us=3951 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2901.1	client	request	10.08	status=200 user=user-45 variant=old eval_us=5534 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2920.3	client	request	6.20	status=200 user=user-46 variant=old eval_us=3401 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2940.8	client	request	5.13	status=200 user=user-47 variant=old eval_us=2975 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2960.2	client	request	3.64	status=200 user=user-48 variant=old eval_us=1926 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2981.0	client	request	3.63	status=200 user=user-49 variant=old eval_us=2023 boot=4724b32b
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	requests	150	
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	p50_ms	18.18	
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	0	
+ff/remote	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	boots	1	
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	eval=local flag_service_delay_ms=15 percent=20 flag service killed at 1500	
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1715.4	operator	action	kill ff-flags	
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.1	client	request	4.87	status=200 user=user-0 variant=old eval_us=48 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.1	client	request	3.01	status=200 user=user-1 variant=old eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	40.4	client	request	4.14	status=200 user=user-2 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	60.1	client	request	4.43	status=200 user=user-3 variant=new eval_us=5 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	80.8	client	request	6.54	status=200 user=user-4 variant=old eval_us=54 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	100.2	client	request	2.67	status=200 user=user-5 variant=old eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	120.2	client	request	2.64	status=200 user=user-6 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	141.0	client	request	3.27	status=200 user=user-7 variant=old eval_us=10 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	160.4	client	request	2.22	status=200 user=user-8 variant=new eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	180.7	client	request	1.70	status=200 user=user-9 variant=old eval_us=5 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	200.5	client	request	1.89	status=200 user=user-10 variant=old eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	220.4	client	request	1.99	status=200 user=user-11 variant=old eval_us=3 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	240.5	client	request	2.34	status=200 user=user-12 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	261.0	client	request	3.58	status=200 user=user-13 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	280.8	client	request	2.60	status=200 user=user-14 variant=old eval_us=11 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	299.7	client	request	4.80	status=200 user=user-15 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	320.4	client	request	13.47	status=200 user=user-16 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	343.4	client	request	12.72	status=200 user=user-17 variant=old eval_us=5 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	359.2	client	request	1.67	status=200 user=user-18 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	381.1	client	request	1.95	status=200 user=user-19 variant=old eval_us=3 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.2	client	request	3.44	status=200 user=user-20 variant=new eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	420.2	client	request	2.59	status=200 user=user-21 variant=new eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	440.9	client	request	2.46	status=200 user=user-22 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	460.4	client	request	2.20	status=200 user=user-23 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	480.4	client	request	2.48	status=200 user=user-24 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	500.8	client	request	2.02	status=200 user=user-25 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	521.0	client	request	4.04	status=200 user=user-26 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	539.8	client	request	4.58	status=200 user=user-27 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	560.9	client	request	4.12	status=200 user=user-28 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	580.6	client	request	8.27	status=200 user=user-29 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	600.2	client	request	8.05	status=200 user=user-30 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	619.7	client	request	4.53	status=200 user=user-31 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	640.0	client	request	9.57	status=200 user=user-32 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	660.8	client	request	4.27	status=200 user=user-33 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	680.6	client	request	6.49	status=200 user=user-34 variant=old eval_us=10 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	699.8	client	request	8.67	status=200 user=user-35 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	720.1	client	request	3.59	status=200 user=user-36 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	741.0	client	request	2.87	status=200 user=user-37 variant=new eval_us=5 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	759.4	client	request	5.11	status=200 user=user-38 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	780.4	client	request	4.77	status=200 user=user-39 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	800.4	client	request	4.83	status=200 user=user-40 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	820.6	client	request	3.62	status=200 user=user-41 variant=old eval_us=10 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	839.5	client	request	3.17	status=200 user=user-42 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	861.0	client	request	3.35	status=200 user=user-43 variant=new eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	880.6	client	request	3.78	status=200 user=user-44 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	900.8	client	request	4.14	status=200 user=user-45 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	920.3	client	request	3.82	status=200 user=user-46 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	940.3	client	request	4.79	status=200 user=user-47 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	959.4	client	request	3.26	status=200 user=user-48 variant=old eval_us=16 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	980.8	client	request	2.85	status=200 user=user-49 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1000.6	client	request	4.04	status=200 user=user-0 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1020.8	client	request	2.89	status=200 user=user-1 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1040.4	client	request	3.56	status=200 user=user-2 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1060.2	client	request	3.97	status=200 user=user-3 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1079.8	client	request	3.11	status=200 user=user-4 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1100.2	client	request	5.49	status=200 user=user-5 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1121.0	client	request	3.93	status=200 user=user-6 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1140.1	client	request	3.37	status=200 user=user-7 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1169.1	client	request	5.88	status=200 user=user-8 variant=new eval_us=14 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1179.7	client	request	2.83	status=200 user=user-9 variant=old eval_us=5 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1203.1	client	request	2.44	status=200 user=user-10 variant=old eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1219.9	client	request	2.26	status=200 user=user-11 variant=old eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1239.7	client	request	1.94	status=200 user=user-12 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1260.8	client	request	2.27	status=200 user=user-13 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1280.3	client	request	4.01	status=200 user=user-14 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1300.5	client	request	4.07	status=200 user=user-15 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1319.9	client	request	4.20	status=200 user=user-16 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1339.7	client	request	4.57	status=200 user=user-17 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1360.6	client	request	3.15	status=200 user=user-18 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1381.1	client	request	3.69	status=200 user=user-19 variant=old eval_us=22 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1399.6	client	request	4.95	status=200 user=user-20 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1420.5	client	request	4.05	status=200 user=user-21 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1440.0	client	request	3.68	status=200 user=user-22 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1460.7	client	request	2.86	status=200 user=user-23 variant=old eval_us=10 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1482.3	client	request	5.28	status=200 user=user-24 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1510.7	client	request	3.61	status=200 user=user-25 variant=old eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1519.7	client	request	3.33	status=200 user=user-26 variant=old eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1539.3	client	request	3.10	status=200 user=user-27 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1560.6	client	request	3.43	status=200 user=user-28 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1580.3	client	request	1.84	status=200 user=user-29 variant=old eval_us=3 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1600.3	client	request	4.77	status=200 user=user-30 variant=old eval_us=3 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1620.1	client	request	1.27	status=200 user=user-31 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1640.5	client	request	1.48	status=200 user=user-32 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1660.2	client	request	1.39	status=200 user=user-33 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1680.7	client	request	1.24	status=200 user=user-34 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1700.9	client	request	1.22	status=200 user=user-35 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1719.7	client	request	1.19	status=200 user=user-36 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1740.0	client	request	3.93	status=200 user=user-37 variant=new eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1759.9	client	request	1.40	status=200 user=user-38 variant=new eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1780.4	client	request	1.17	status=200 user=user-39 variant=old eval_us=3 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1800.2	client	request	1.37	status=200 user=user-40 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1820.7	client	request	1.38	status=200 user=user-41 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1839.3	client	request	1.29	status=200 user=user-42 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1860.6	client	request	1.52	status=200 user=user-43 variant=new eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1880.3	client	request	1.35	status=200 user=user-44 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1900.6	client	request	1.47	status=200 user=user-45 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1919.6	client	request	1.76	status=200 user=user-46 variant=new eval_us=3 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1940.8	client	request	1.76	status=200 user=user-47 variant=new eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1969.2	client	request	1.58	status=200 user=user-48 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1979.3	client	request	1.95	status=200 user=user-49 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1999.9	client	request	1.16	status=200 user=user-0 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2020.4	client	request	1.16	status=200 user=user-1 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2040.8	client	request	1.32	status=200 user=user-2 variant=new eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2060.2	client	request	1.49	status=200 user=user-3 variant=new eval_us=3 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2080.8	client	request	1.24	status=200 user=user-4 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2100.2	client	request	2.42	status=200 user=user-5 variant=old eval_us=2 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2120.2	client	request	1.87	status=200 user=user-6 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2140.3	client	request	2.34	status=200 user=user-7 variant=old eval_us=1 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2161.1	client	request	8.03	status=200 user=user-8 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2179.7	client	request	3.54	status=200 user=user-9 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2200.7	client	request	4.06	status=200 user=user-10 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2221.1	client	request	4.35	status=200 user=user-11 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2240.8	client	request	3.81	status=200 user=user-12 variant=old eval_us=14 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2260.9	client	request	3.89	status=200 user=user-13 variant=old eval_us=10 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2280.8	client	request	4.55	status=200 user=user-14 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2300.8	client	request	3.99	status=200 user=user-15 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2321.1	client	request	4.07	status=200 user=user-16 variant=old eval_us=13 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2339.9	client	request	3.99	status=200 user=user-17 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2360.3	client	request	4.38	status=200 user=user-18 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2381.0	client	request	5.75	status=200 user=user-19 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2399.7	client	request	7.71	status=200 user=user-20 variant=new eval_us=19 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2420.6	client	request	1.92	status=200 user=user-21 variant=new eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2440.6	client	request	2.05	status=200 user=user-22 variant=new eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2460.8	client	request	2.53	status=200 user=user-23 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2480.4	client	request	5.60	status=200 user=user-24 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2500.1	client	request	6.56	status=200 user=user-25 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2521.0	client	request	4.93	status=200 user=user-26 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2540.5	client	request	51.81	status=200 user=user-27 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2586.7	client	request	6.55	status=200 user=user-28 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2587.7	client	request	6.02	status=200 user=user-29 variant=old eval_us=5 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2600.7	client	request	3.29	status=200 user=user-30 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2620.4	client	request	4.17	status=200 user=user-31 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2640.8	client	request	2.08	status=200 user=user-32 variant=old eval_us=3 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2661.1	client	request	4.07	status=200 user=user-33 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2679.7	client	request	5.32	status=200 user=user-34 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2718.5	client	request	4.24	status=200 user=user-35 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2719.6	client	request	3.12	status=200 user=user-36 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2740.9	client	request	1.61	status=200 user=user-37 variant=new eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2760.7	client	request	4.02	status=200 user=user-38 variant=new eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2781.0	client	request	3.32	status=200 user=user-39 variant=old eval_us=7 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2801.3	client	request	4.82	status=200 user=user-40 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2820.2	client	request	3.63	status=200 user=user-41 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2841.1	client	request	3.66	status=200 user=user-42 variant=old eval_us=9 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2860.9	client	request	3.49	status=200 user=user-43 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2880.5	client	request	2.53	status=200 user=user-44 variant=old eval_us=5 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2900.1	client	request	2.12	status=200 user=user-45 variant=old eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2920.3	client	request	2.02	status=200 user=user-46 variant=new eval_us=8 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2939.9	client	request	1.91	status=200 user=user-47 variant=new eval_us=4 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2960.9	client	request	2.24	status=200 user=user-48 variant=old eval_us=31 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2980.3	client	request	2.87	status=200 user=user-49 variant=old eval_us=6 boot=4724b32b
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	requests	150	
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	p50_ms	3.43	
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	0	
+ff/local	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	boots	1	
+ff/flagd	2026-12-06	ghcr.io/open-feature/flagd	v0.19.0	0.0	all	config	flagd OFREP checkout-v2 fractional on 20 off 80; 10000 keys; restart; again	
+ff/flagd	2026-12-06	ghcr.io/open-feature/flagd	v0.19.0	0.0	flagd	share	1999	flag=checkout-v2 keys=10000 variant=on
+ff/flagd	2026-12-06	ghcr.io/open-feature/flagd	v0.19.0	0.0	flagd	changed_after_restart	0	keys=10000
+ff/flagd	2026-12-06	ghcr.io/open-feature/flagd	v0.19.0	0.0	flagd	evaluate	true	flag=checkout-v2 key=qa-1 variant=on reason=TARGETING_MATCH
+ff/flagd	2026-12-06	ghcr.io/open-feature/flagd	v0.19.0	0.0	flagd	evaluate	false	flag=checkout-v2 key=(empty) variant=off reason=DEFAULT
+ff/flagd	2026-12-06	ghcr.io/open-feature/flagd	v0.19.0	0.0	flagd	evaluate	-	flag=recommendations key=user-1 variant=- reason=DISABLED

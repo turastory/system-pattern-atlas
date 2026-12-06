@@ -51,6 +51,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "피처 플래그",
+      slug: "feature-flag",
       reason:
         "사람이 기능을 직접 끄고 켜야 할 때. 킬 스위치로 무거운 부가 기능을 꺼서 핵심 기능만 남깁니다.",
     },

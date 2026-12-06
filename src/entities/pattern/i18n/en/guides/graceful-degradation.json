@@ -41,6 +41,7 @@
     },
     {
       "name": "Feature Flag",
+      "slug": "feature-flag",
       "reason": "When people need to turn a feature off and on by hand. A kill switch turns off a heavy optional feature and leaves the core."
     },
     {

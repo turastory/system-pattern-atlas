@@ -143,6 +143,7 @@ export const STORY: Record<
       {
         term: "킬 스위치",
         gloss: "부하가 클 때 운영자가 비핵심 기능을 끄는 장기 Ops 토글입니다.",
+        slug: "feature-flag",
       },
       {
         term: "서킷 브레이커",
@@ -227,6 +228,7 @@ export const STORY: Record<
         term: "Kill switch",
         gloss:
           "A long-lived Ops toggle operators use to turn off non-critical features under heavy load.",
+        slug: "feature-flag",
       },
       {
         term: "Circuit breaker",

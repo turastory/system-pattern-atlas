@@ -1,0 +1,11 @@
+{
+  "summary": "Ship the code, then turn the feature on and off with configuration.",
+  "description": "A pattern where new code is deployed and a runtime setting, the flag, decides whether it runs. A kill switch that turns the flag off stops a feature without a deployment, and a percentage rollout split by a hash of the user ID gives each user the same result every time and only adds users as the percentage rises. Server SDKs fetch the rules and evaluate them in process, so they keep running on the last rules when the flag service is down. A flag that has served its purpose stays behind as inventory to remove.",
+  "aliases": [
+    "feature toggle",
+    "kill switch",
+    "percentage rollout",
+    "feature flipper",
+    "release toggle"
+  ]
+}

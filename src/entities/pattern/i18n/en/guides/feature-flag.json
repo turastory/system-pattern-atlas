@@ -1,0 +1,65 @@
+{
+  "origin": "Pete Hodgson's article on martinfowler.com is titled Feature Toggles (aka Feature Flags). In 2009 Flickr called switches that restrict features to certain environments flags, and per-user switches that turn features on and off flippers.",
+  "whenToUse": [
+    "When unfinished features must merge into the main branch and ship. Hodgson describes release toggles as feature flags used to enable trunk-based development for teams practicing Continuous Delivery, and ties them to separating release from deployment. In 2009 Flickr checked everything into head with no branches and pushed head to production several times a day.",
+    "When a feature that broke must be turned off without a deployment. Hodgson calls long-lived toggles that let operators degrade non-vital functionality kill switches. In the recorded local run, about 0.1 s after the flag went off the old path answered instead of the failing new one, in the same service process.",
+    "When a new feature should open to some users first. LaunchDarkly hashes the context key, the flag key and a salt to split contexts into buckets, and raising the percentage only adds buckets. In the recorded local run, raising the percentage to 5, 20 and 50% over 10,000 users turned on 502, 1,930 and 4,972 of them, and no user already on dropped out."
+  ],
+  "whenNotToUse": [
+    "When flags that have served their purpose stay in the code. Hodgson says savvy teams view their feature toggles as inventory which comes with a carrying cost, and remove flags that are no longer needed. In 2012 Knight Capital repurposed a flag that formerly activated unused Power Peg code; one server missed the new code, ran the old code and lost Knight more than $460 million in about 45 minutes.",
+    "When there is no stable key to split users by. Without userId or sessionId, Unleash returns a random number and stickiness is not guaranteed. In the recorded local run, deciding at random per request at the set percentage made 125 of 200 users see both the old and the new feature over five requests.",
+    "When every request must ask a remote flag service. Evaluation becomes a network call, and when that service dies the code runs on its default. In the recorded local run the median remote evaluation took 16.4 ms, and killing the flag service sent every user on the new feature back to the old one. Unleash and LaunchDarkly server SDKs fetch the rules and evaluate in process."
+  ],
+  "cases": [
+    {
+      "title": "Knight Capital (2012)",
+      "scenario": "Code for a new NYSE program was meant to replace unused Power Peg code, and it repurposed the flag that formerly activated it. One of eight servers did not get the new code, and there the flag engaged Power Peg, which sent millions of orders in about 45 minutes. The loss exceeded $460 million.",
+      "sourceLabel": "SEC: Order against Knight Capital Americas LLC (Release No. 70694)",
+      "sourceUrl": "https://www.sec.gov/litigation/admin/2013/34-70694.pdf"
+    },
+    {
+      "title": "Google Cloud Service Control (2025)",
+      "scenario": "A new feature for additional quota policy checks went through a region by region rollout, but the code path that failed was never exercised during it. Policy data with blank fields arrived and a null pointer crashed the binary. The report says the change did not have appropriate error handling nor was it feature flag protected, and the rollout of the red button that turned off that path completed within 40 minutes of the start.",
+      "sourceLabel": "Google Cloud Service Health: incident report, 12 June 2025",
+      "sourceUrl": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"
+    },
+    {
+      "title": "Flickr (2009)",
+      "scenario": "Everything was checked into head with no branches, and head was pushed to production several times a day. Flags restricted features to certain environments on the same code base, and flippers let developers enable the features they were working on and turn individual features on and off for testing.",
+      "sourceLabel": "Flickr Code: Flipping Out",
+      "sourceUrl": "https://code.flickr.net/2009/12/02/flipping-out/"
+    },
+    {
+      "title": "LaunchDarkly percentage rollouts",
+      "scenario": "A hash of the context key and kind, the flag key and a flag-specific salt divides contexts into 100,000 buckets. A context keeps its variation as long as the percentages and its key don't change, and raising variation A from 50% to 70% adds buckets 50,001 to 70,000.",
+      "sourceLabel": "LaunchDarkly docs: Percentage rollouts",
+      "sourceUrl": "https://launchdarkly.com/docs/home/releases/percentage-rollouts"
+    },
+    {
+      "title": "Unleash stickiness",
+      "scenario": "The selected context field and the strategy's groupId are hashed together into a number between 0 and 100. By default it uses userId, then sessionId; with neither, it returns a random number and stickiness is not guaranteed.",
+      "sourceLabel": "Unleash docs: Stickiness",
+      "sourceUrl": "https://docs.getunleash.io/reference/stickiness"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Canary Release",
+      "reason": "Sends part of the traffic to a deployed version first, rather than to a feature. No flag goes into the code, but one change in that version cannot be turned off alone."
+    },
+    {
+      "name": "Rollback",
+      "reason": "Takes the whole deployment back to the previous version. It works for changes without a flag, but other changes in the same deployment go back too."
+    },
+    {
+      "name": "Dark Launch",
+      "slug": "dark-launch",
+      "reason": "Runs the new path on real requests without showing its results to users. The switch that sends traffic to the new path is often a feature flag."
+    },
+    {
+      "name": "Graceful Degradation",
+      "slug": "graceful-degradation",
+      "reason": "Sheds optional features under overload or a dependency failure to protect the core. A kill switch is the way a person turns it on."
+    }
+  ]
+}

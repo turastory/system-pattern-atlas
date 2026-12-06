@@ -1,0 +1,27 @@
+{
+  "$schema": "https://flagd.dev/schema/v0/flags.json",
+  "flags": {
+    "checkout-v2": {
+      "state": "ENABLED",
+      "variants": { "on": true, "off": false },
+      "defaultVariant": "off",
+      "targeting": {
+        "if": [
+          { "in": [{ "var": "targetingKey" }, ["qa-1", "qa-2"]] },
+          "on",
+          {
+            "fractional": [
+              ["on", 20],
+              ["off", 80]
+            ]
+          }
+        ]
+      }
+    },
+    "recommendations": {
+      "state": "DISABLED",
+      "variants": { "on": true, "off": false },
+      "defaultVariant": "on"
+    }
+  }
+}

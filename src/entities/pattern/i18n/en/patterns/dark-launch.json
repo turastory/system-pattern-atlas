@@ -1,0 +1,11 @@
+{
+  "summary": "Send real traffic down the new path too, without showing its results to users.",
+  "description": "A pattern where new code or a new backend runs on real user requests while users get only the existing path's answers. The application sends a copy of each request to the new path, or a proxy such as nginx mirror or Envoy request_mirror_policies copies it, and the two answers are compared to see differences and load before going public. The copy must not make users wait, fields that change on every call must be left out of the comparison, and writes with side effects such as payments are never copied.",
+  "aliases": [
+    "shadow traffic",
+    "traffic mirroring",
+    "traffic shadowing",
+    "request mirroring",
+    "dark launching"
+  ]
+}
