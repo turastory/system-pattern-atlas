@@ -1,0 +1,12 @@
+{
+  "summary": "On a cache miss, read the database and put the value in the cache.",
+  "description": "A pattern where the application reads the cache first and, on a miss, reads the database and puts the value in the cache. On a write it changes the database first and then deletes the cached key. The cache does not see database changes, so a TTL and invalidation limit stale values. A SET that arrives after the invalidation and misses piling onto an empty key are stopped by giving one request the right to fill, like the leases in Facebook's memcache.",
+  "aliases": [
+    "lazy loading",
+    "look-aside",
+    "look-aside cache",
+    "demand-filled cache",
+    "cache invalidation",
+    "stale set"
+  ]
+}

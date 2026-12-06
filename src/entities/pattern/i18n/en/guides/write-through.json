@@ -38,10 +38,12 @@
     },
     {
       "name": "Cache-Aside",
+      "slug": "cache-aside",
       "reason": "Writes go to the database only, and reads fill the cache. The AWS docs recommend lazy loading together with write-through to fill the empty cache of a new node."
     },
     {
       "name": "Read-Through Cache",
+      "slug": "read-through",
       "reason": "Pairs with a setup where the caching layer fills reads. Sending writes through the cache too keeps the cache and the database in step on one path."
     },
     {

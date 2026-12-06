@@ -1,0 +1,53 @@
+{
+  "origin": "The Oracle Coherence docs call it read-through caching when Coherence, asked for a key it does not hold, has the CacheStore load it from the data source, places it in the cache and returns it. The Ehcache docs describe a cache configured with a loader that knows how to read the source, which the cache calls on a miss.",
+  "whenToUse": [
+    "When you want the code that fills the cache in one place. The Ehcache docs say that delegating reads and writes of the source to the cache leaves the application code less cluttered. The application only calls get, and the code that fills misses lives in one loader.",
+    "When concurrent misses pile onto one hot key. In Caffeine's LoadingCache, a get for a key that is being loaded waits for that load and takes its result. In the recorded runs, 50 gets reading one cold key at once made 1 database query with coalescing on and 50 with it off.",
+    "When writes can go through the same cache layer. Amazon DAX fills read misses from DynamoDB, and writes through the DAX client go to DynamoDB and then update the item cache."
+  ],
+  "whenNotToUse": [
+    "When another path changes the source directly. The loader reads the source only on a miss. The DAX docs explain that if DynamoDB is changed without going through DAX, the two hold different values until the DAX item's TTL expires. In the recorded run, a cache with expireAfterWrite 2 s served the old value for 1.6 s after the database changed.",
+    "When the cache layer cannot hold the code that reads the source. The Microsoft docs say that with a cache that does not provide read-through, the application must maintain the data. Cache-aside is the pattern for that case.",
+    "When the database reads behind the cache must stay visible in the code. The Ehcache docs list a less directly visible code path as the disadvantage of delegating reads of the source to the cache."
+  ],
+  "cases": [
+    {
+      "title": "Amazon DynamoDB Accelerator (DAX)",
+      "scenario": "A cache in front of DynamoDB. On a GetItem miss DAX performs a GetItem against DynamoDB, stores the item in its item cache and returns it. The item stays subject to the TTL and LRU, and during that time DAX does not read it from DynamoDB again. Writes are write-through, and a change made directly in DynamoDB stays unseen in DAX until the TTL ends.",
+      "sourceLabel": "Amazon DynamoDB: DAX and DynamoDB consistency models",
+      "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.consistency.html"
+    },
+    {
+      "title": "groupcache",
+      "scenario": "A distributed caching and cache-filling library for Go. Only one load in one process of an entire replicated set fills the cache, and the value is handed to every caller. It has neither expiration times nor explicit evictions. dl.google.com and parts of Blogger use it in production.",
+      "sourceLabel": "golang/groupcache README",
+      "sourceUrl": "https://github.com/golang/groupcache"
+    },
+    {
+      "title": "Caffeine LoadingCache",
+      "scenario": "A cache with a CacheLoader in Caffeine, a JVM caching library. A get that misses calls the loader, and a get for a key being loaded waits for that result. Reading a key past refreshAfterWrite returns the old value and reloads it asynchronously. In Spring Boot a CacheLoader bean is associated with the CaffeineCacheManager.",
+      "sourceLabel": "Caffeine: LoadingCache",
+      "sourceUrl": "https://github.com/ben-manes/caffeine/blob/master/caffeine/src/main/java/com/github/benmanes/caffeine/cache/LoadingCache.java"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Cache-Aside",
+      "slug": "cache-aside",
+      "reason": "The difference is whether the application fills a miss itself or the cache layer loads it from the source. Where the cache knows nothing about the source, as with Facebook's memcache, the web server reads the database and fills it."
+    },
+    {
+      "name": "Write-Through Cache",
+      "slug": "write-through",
+      "reason": "Where the cache layer fills reads, writes can also go through the cache to keep cache and database in step. DAX uses both."
+    },
+    {
+      "name": "Request Coalescing",
+      "reason": "Folding concurrent loads of one key into one can be done in application code alone. Go's singleflight keeps one execution per key, and duplicate callers share its result."
+    },
+    {
+      "name": "Stale-While-Revalidate",
+      "reason": "Instead of reloading before expiry, it serves the expired value for a set time and refreshes behind it. In HTTP the stale-while-revalidate Cache-Control extension sets that time."
+    }
+  ]
+}

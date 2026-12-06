@@ -1,0 +1,12 @@
+{
+  "summary": "The application reads only the cache; on a miss the cache itself loads the value from the source.",
+  "description": "A pattern where the application asks only the cache, and on a miss the cache reads the source through its configured loader, stores the value and returns it. A Coherence CacheStore, a Caffeine CacheLoader and DAX work this way. Concurrent misses on one key can wait for the load in flight, so the source is read once. A change made to the source by another path stays unseen until expiry, which expiry settings and refresh-ahead shorten.",
+  "aliases": [
+    "read through",
+    "read-through caching",
+    "loading cache",
+    "LoadingCache",
+    "CacheLoader",
+    "refresh-ahead"
+  ]
+}

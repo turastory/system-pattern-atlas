@@ -1,0 +1,55 @@
+{
+  "origin": "The Microsoft Azure Architecture Center describes the pattern as the way an application emulates read-through on a cache that does not provide it. The AWS ElastiCache docs call the same strategy lazy loading. Facebook's 2013 memcache paper calls it a demand-filled look-aside cache.",
+  "whenToUse": [
+    "When the cache cannot read the source itself. The Microsoft docs recommend the pattern when a cache does not provide native read-through and write-through operations. A setup like Facebook's memcache, where web servers read the cache and the database separately and fill the cache, is this case.",
+    "When you cannot tell in advance which data will be read. The pattern caches only requested data. The AWS docs note that most data is never requested. In the recorded run, 600 reads of 200 keys left 137 keys in the cache, the same as the number of misses.",
+    "When the service must keep running after losing a cache node. The AWS docs explain that when a node is replaced by an empty one the application keeps working with increased latency, and each miss reads the database and refills the cache."
+  ],
+  "whenNotToUse": [
+    "When a read right after a write must see the new value. The Microsoft docs say that between a write and the next read a reader can miss or briefly see stale data. In the recorded runs, even with the database changed first and the key deleted after, 3 reads across 20 trials got the old price. With a reader's late SET forced on purpose, the old value stayed until that SET's 3 s TTL ended.",
+    "When most requests do not hit the cache. The Microsoft docs say the overhead of checking and loading the cache can then outweigh the benefit. The AWS docs describe each miss as three trips: the cache request, the database query and the cache write. In the recorded run miss p50 was 0.99 ms against hit p50 0.28 ms.",
+    "When the data is static and fits in the cache. The Microsoft docs advise priming the cache at startup and keeping the data from expiring.",
+    "When the data is sensitive or security related. The Microsoft docs say such data should always be read from the primary source, especially when several applications or users share the cache."
+  ],
+  "cases": [
+    {
+      "title": "Facebook memcache",
+      "scenario": "A look-aside cache: web servers read memcache first and, on a miss, read the database and fill the cache. A write issues SQL to the database and then sends a delete to memcache, which deletes rather than updates because deletes are idempotent. Stale sets and thundering herds were stopped with lease tokens, and the peak database query rate of susceptible keys fell from 17K/s to 1.3K/s.",
+      "sourceLabel": "Nishtala et al., Scaling Memcache at Facebook (NSDI 2013)",
+      "sourceUrl": "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala"
+    },
+    {
+      "title": "Uber CacheFront",
+      "scenario": "An integrated cache in the Docstore query engine that the post calls a cache aside strategy. It reads rows from Redis first, reads the rest from the storage engine and fills Redis asynchronously. Entries expire with a default 5-minute TTL, and Flux, which tails the MySQL binlog, invalidates them so the cache matches the database within seconds. It serves over 40M requests per second in production.",
+      "sourceLabel": "Uber Engineering: How Uber Serves over 40 Million Reads per Second (2024)",
+      "sourceUrl": "https://www.uber.com/blog/how-uber-serves-over-40-million-reads-per-second-using-an-integrated-cache/"
+    },
+    {
+      "title": "AWS ElastiCache lazy loading",
+      "scenario": "The lazy loading pseudocode in the AWS docs. When cache.get returns null it queries the database and stores the record with cache.set, using 300 seconds as the TTL example. The same docs say a TTL does not guarantee a value is not stale but keeps it from getting too stale.",
+      "sourceLabel": "Amazon ElastiCache: Caching strategies",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Read-Through Cache",
+      "slug": "read-through",
+      "reason": "The difference is whether the application fills a miss itself or the cache layer loads it from the source. The Ehcache docs say that when the cache owns reads from the source, the cache can solve the thundering-herd problem."
+    },
+    {
+      "name": "Read Replica",
+      "slug": "read-replica",
+      "reason": "Two ways to take read load off the leader: spread it over replicas or absorb it in a cache."
+    },
+    {
+      "name": "Write-Through Cache",
+      "slug": "write-through",
+      "reason": "Used alongside when stale values right after a write are a problem. The Microsoft docs explain that write-through updates the store and the cache in the same write, so readers see the new value right after it."
+    },
+    {
+      "name": "Cache Eviction Policy",
+      "reason": "A cache that is only ever filled relies on its eviction policy to decide which keys to drop at the memory limit."
+    }
+  ]
+}

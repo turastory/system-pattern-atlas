@@ -1,0 +1,309 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.1	all	config	600 reads, 200 keys, Zipf(1), TTL 60000 ms	one reader, cold cache
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	36.3	app	hit_ratio	0.44	reads 1-50, hits 22
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	67.0	app	hit_ratio	0.56	reads 51-100, hits 28
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	94.1	app	hit_ratio	0.58	reads 101-150, hits 29
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	114.7	app	hit_ratio	0.74	reads 151-200, hits 37
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	139.0	app	hit_ratio	0.72	reads 201-250, hits 36
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	159.8	app	hit_ratio	0.82	reads 251-300, hits 41
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	178.2	app	hit_ratio	0.88	reads 301-350, hits 44
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	196.3	app	hit_ratio	0.90	reads 351-400, hits 45
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	216.0	app	hit_ratio	0.88	reads 401-450, hits 44
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	232.7	app	hit_ratio	0.92	reads 451-500, hits 46
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	251.9	app	hit_ratio	0.88	reads 501-550, hits 44
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	268.3	app	hit_ratio	0.94	reads 551-600, hits 47
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	268.4	app	hits	463	
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	268.4	app	misses	137	
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	268.5	app	hit_p50_ms	0.28	
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	268.6	app	hit_p95_ms	0.33	
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	268.6	app	miss_p50_ms	0.99	
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	268.6	app	miss_p95_ms	1.23	
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	269.3	postgres	db_calls	137	pg_stat_statements calls of the product query
+ca/fill	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	269.6	redis	keys	137	DBSIZE
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.0	all	config	TTL 2000 ms, W updates the database only	R reads every 100 ms
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.9	R	read	1007	miss
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	101.9	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	202.1	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	303.0	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	401.7	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	504.7	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	506.5	W	update	1107	UPDATE products, no cache call
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	601.3	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	704.6	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	802.1	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	901.8	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1002.5	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1102.5	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1202.3	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1301.3	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1402.9	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1503.6	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1603.9	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1703.0	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1802.6	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1900.9	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2001.9	R	read	1007	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2103.7	R	read	1107	miss
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2202.7	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2304.1	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2404.7	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2503.3	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2604.9	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2703.0	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2802.9	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2903.1	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3003.9	R	read	1107	hit
+ca/ttl	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3004.1	R	stale_ms	1597	from the UPDATE reply to the first read of 1107
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.0	all	config	TTL 3000 ms, W deletes then updates	W waits for R's read before its UPDATE (forced order)
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.7	R	read	1007	miss
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	206.4	W	del	1	DEL product:7
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	306.4	R	read	1007	miss
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	307.7	redis	pttl	2998	after R's SET
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	506.0	W	update	1107	UPDATE products
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	603.8	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	801.9	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1004.9	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1202.2	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1400.9	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1609.2	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1805.6	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2006.5	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2206.7	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2405.1	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2603.5	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2801.1	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3000.7	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3207.0	R2	read	1007	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3409.3	R2	read	1107	miss
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3604.8	R2	read	1107	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3805.8	R2	read	1107	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	4001.3	R2	read	1107	hit
+ca/delete-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	4001.4	R2	stale_ms	2903	from the UPDATE reply to the first read of 1107
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.0	all	config	20 trials: UPDATE then DEL, R reads in a tight loop	TTL 60000 ms
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	9.5	W	gap_ms	0.54	trial 1: reads in gap 1, old 1
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	22.1	W	gap_ms	0.32	trial 2: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	35.1	W	gap_ms	0.26	trial 3: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	47.8	W	gap_ms	0.28	trial 4: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	59.1	W	gap_ms	0.29	trial 5: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	71.0	W	gap_ms	0.26	trial 6: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	82.9	W	gap_ms	0.22	trial 7: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	94.3	W	gap_ms	0.21	trial 8: reads in gap 0, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	105.9	W	gap_ms	0.21	trial 9: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	117.0	W	gap_ms	0.26	trial 10: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	127.9	W	gap_ms	0.18	trial 11: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	138.7	W	gap_ms	0.19	trial 12: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	149.8	W	gap_ms	0.19	trial 13: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	160.7	W	gap_ms	0.24	trial 14: reads in gap 1, old 1
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	171.8	W	gap_ms	0.20	trial 15: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	182.8	W	gap_ms	0.18	trial 16: reads in gap 0, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	193.8	W	gap_ms	0.20	trial 17: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	204.8	W	gap_ms	0.22	trial 18: reads in gap 1, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	215.8	W	gap_ms	0.18	trial 19: reads in gap 0, old 0
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	226.8	W	gap_ms	0.20	trial 20: reads in gap 1, old 1
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	231.9	W	gap_p50_ms	0.22	median of the 20 trials
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	231.9	W	gap_max_ms	0.54	longest of the 20 trials
+ca/write-first	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	231.9	R	old_reads	3	reads that started in a gap and returned the old price, all trials
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.0	all	config	TTL 3000 ms, W updates then deletes	R's load is held until W's DEL returned (forced order)
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	101.2	R	miss	nil	GET product:7
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	102.8	R	select	1007	SELECT before W's UPDATE
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	407.5	W	update	1107	UPDATE products
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	409.1	W	del	0	DEL product:7 (nothing cached yet)
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	706.0	R	set	1007	SET product:7 PX 3000
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	708.1	redis	pttl	2998	after R's SET
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	803.0	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1001.3	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1202.1	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1402.0	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1604.3	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1802.8	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2005.7	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2205.4	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2401.2	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2601.4	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2802.4	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3002.3	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3202.8	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3402.5	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3604.4	R2	read	1007	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3808.7	R2	read	1107	miss
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	4004.3	R2	read	1107	hit
+ca/stale-set	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	4004.4	R2	stale_ms	3401	from the UPDATE reply to the first read of 1107
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.0	all	config	50 readers, one cold key, readAside	each reader has its own database connection
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.1	R01	load	3.2	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.1	R01	done	4.4	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.2	R03	load	3.3	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R03	done	4.4	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.2	R06	load	3.3	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R06	done	4.4	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.3	R07	load	3.3	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R07	done	4.4	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.9	R50	load	4.1	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R50	done	4.5	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.2	R04	load	4.1	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R04	done	4.5	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R43	load	4.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R43	done	4.9	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.2	R02	load	4.8	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.1	R02	done	5.4	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R40	load	5.4	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R40	done	5.7	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.8	R45	load	5.4	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R45	done	5.7	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R38	load	6.4	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R38	done	6.8	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R13	load	6.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R13	done	6.9	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.8	R49	load	6.8	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R49	done	7.2	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R24	load	6.9	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R24	done	7.3	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R18	load	7.3	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R18	done	7.6	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R26	load	7.4	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R26	done	7.7	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R32	load	7.4	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R32	done	8.2	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R17	load	7.4	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R17	done	8.2	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R37	load	8.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R37	done	9.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.3	R08	load	9.5	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R08	done	10.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R34	load	9.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R34	done	10.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.8	R46	load	9.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R46	done	10.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.8	R47	load	9.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R47	done	10.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.2	R05	load	10.5	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R05	done	11.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R22	load	10.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R22	done	11.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R30	load	10.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R30	done	11.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R39	load	10.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R39	done	11.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R21	load	10.9	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R21	done	11.3	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R19	load	11.1	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R19	done	11.4	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R23	load	11.1	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R23	done	11.4	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R14	load	11.2	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R14	done	11.7	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R29	load	11.5	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R29	done	11.9	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.3	R11	load	11.8	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R11	done	12.6	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R33	load	12.2	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R33	done	12.6	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.8	R44	load	12.4	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R44	done	13.7	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R36	load	12.5	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R36	done	13.7	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R35	load	12.5	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R35	done	13.7	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.3	R09	load	13.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R09	done	14.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.3	R10	load	13.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R10	done	14.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R15	load	13.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R15	done	14.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R25	load	13.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R25	done	14.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R42	load	13.6	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R42	done	14.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.8	R48	load	13.7	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R48	done	14.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.3	R12	load	13.7	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R12	done	14.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R28	load	13.8	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R28	done	14.3	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R27	load	14.1	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R27	done	14.8	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R20	load	14.4	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R20	done	14.8	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.4	R16	load	14.5	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R16	done	15.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.6	R41	load	14.5	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R41	done	15.0	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1.5	R31	load	14.7	database query, t_ms is its start
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R31	done	15.1	miss
+ca/cold	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	22.4	postgres	db_calls	50	pg_stat_statements calls of the product query
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.0	all	config	50 readers, one cold key, readWithLease	lease 2000 ms, retry every 10 ms, at most 200 retries
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3.5	R01	load	5.2	database query, t_ms is its start
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.1	R01	done	5.7	loaded, stored 1
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.1	R02	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.1	R03	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R04	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R05	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R06	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R07	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R08	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R09	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R10	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R11	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R12	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R13	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.2	R14	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R15	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R16	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R17	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R18	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R19	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R20	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R21	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R22	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R23	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R24	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R25	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R26	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.3	R27	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R28	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R29	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R30	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R31	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R32	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R33	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R34	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R35	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R36	done	15.5	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R37	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R38	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R39	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R40	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R41	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R42	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R43	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.4	R44	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R45	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R46	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R47	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R48	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R49	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.5	R50	done	15.7	hit after 1 waits
+ca/cold-lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	27.6	postgres	db_calls	1	pg_stat_statements calls of the product query
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.0	all	config	TTL 3000 ms, lease 2000 ms, retry every 50 ms	R1's load is held until W's DEL returned (forced order)
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	105.8	R1	lease	OK	SET lease:product:7 NX PX 2000 after a miss
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	110.7	R1	select	1007	SELECT before W's UPDATE
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	249.9	R2	start	get	R2 reads product:7 while R1 holds the lease
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	403.6	W	update	1107	UPDATE products
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	404.3	W	del	1	DEL product:7 lease:product:7
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	418.6	R2	lease	OK	SET lease:product:7 NX PX 2000 after a miss
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	419.5	R2	select	1107	SELECT after W's UPDATE
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	420.3	R2	result	1107	waits 3, stored 1
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	704.0	R1	set	0	lease-set.lua with R1's token
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	802.1	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1002.3	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1201.9	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1403.5	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1602.8	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	1803.5	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2002.4	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2203.0	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2404.1	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2600.4	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	2807.8	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3008.2	R3	read	1107	hit
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	3008.3	R	stale_ms	16	from the UPDATE reply to the first read of 1107
+ca/lease	2026-12-06	redis:7.4 + postgres:17.12	7.4.12; 17.12	0.0	file	snippet_sha256	901273f7c48c9cc333b4ce6e667d1da58f7677c9a647ad6b071278f10f2390fd	site/src/snippets/cache-aside/lease-set.lua

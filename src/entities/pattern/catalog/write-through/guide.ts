@@ -50,11 +50,13 @@ export const guide: PatternGuide = {
     },
     {
       name: "캐시 어사이드",
+      slug: "cache-aside",
       reason:
         "쓰기는 DB에만 하고 캐시는 읽을 때 채웁니다. AWS 문서는 새 노드의 빈 캐시를 메우도록 지연 로딩을 라이트 스루와 함께 쓰라고 권합니다.",
     },
     {
       name: "리드 스루",
+      slug: "read-through",
       reason:
         "읽기를 캐시 계층이 채우는 구성과 짝을 이룹니다. 쓰기도 캐시를 거치게 하면 캐시와 DB를 같은 경로로 맞출 수 있습니다.",
     },

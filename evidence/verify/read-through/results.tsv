@@ -1,0 +1,254 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.1	all	config	600 gets, 200 keys, Zipf(1), expireAfterWrite 60000 ms	one reader, cold cache in process
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	14.0	app	hit_ratio	0.44	gets 1-50, hits 22
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	22.5	app	hit_ratio	0.56	gets 51-100, hits 28
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	29.4	app	hit_ratio	0.58	gets 101-150, hits 29
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	33.6	app	hit_ratio	0.74	gets 151-200, hits 37
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	38.6	app	hit_ratio	0.72	gets 201-250, hits 36
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	41.5	app	hit_ratio	0.82	gets 251-300, hits 41
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	43.3	app	hit_ratio	0.88	gets 301-350, hits 44
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	44.9	app	hit_ratio	0.90	gets 351-400, hits 45
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	46.8	app	hit_ratio	0.88	gets 401-450, hits 44
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	48.3	app	hit_ratio	0.92	gets 451-500, hits 46
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	50.7	app	hit_ratio	0.88	gets 501-550, hits 44
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	51.9	app	hit_ratio	0.94	gets 551-600, hits 47
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	51.9	app	hits	463	
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	51.9	app	misses	137	
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	52.1	app	hit_p50_ms	0.000	
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	52.1	app	hit_p95_ms	0.001	
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	52.1	app	miss_p50_ms	0.36	
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	52.1	app	miss_p95_ms	0.51	
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	52.1	cache	loads	137	loader calls
+rt/load	2026-12-06	postgres:17.12	17.12; node v24.21.0	52.9	postgres	db_calls	137	pg_stat_statements calls of the product query
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.0	all	config	50 concurrent gets of one cold key, coalesce off	one database connection per load
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	1.9	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R10	done	1.9	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	loader	load	2.1	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R05	done	2.1	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	loader	load	2.4	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.1	R02	done	2.4	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	loader	load	2.4	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R08	done	2.4	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	loader	load	2.5	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R09	done	2.5	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	loader	load	2.5	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R04	done	2.5	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	loader	load	3.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R07	done	3.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	loader	load	3.2	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R03	done	3.2	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	3.4	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R48	done	3.4	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	loader	load	3.6	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R06	done	3.7	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	3.9	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R38	done	3.9	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.1	loader	load	4.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.0	R01	done	4.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	4.4	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R37	done	4.4	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	4.7	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	R13	done	4.7	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	4.8	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R29	done	4.8	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	5.3	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R31	done	5.3	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	5.4	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R22	done	5.4	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	6.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R24	done	6.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	6.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R28	done	6.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	6.2	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R41	done	6.2	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	6.6	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	R14	done	6.6	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	7.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	R11	done	7.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	7.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R39	done	7.1	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	7.7	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R45	done	7.7	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	7.9	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	R18	done	7.9	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	8.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R40	done	8.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	8.7	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	R16	done	8.7	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	8.7	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R44	done	8.7	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	8.8	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R23	done	8.8	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	9.1	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R30	done	9.1	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	9.7	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R20	done	9.7	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	10.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R19	done	10.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	10.4	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R35	done	10.4	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	10.5	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	R17	done	10.5	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	10.5	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R26	done	10.5	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	10.6	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R47	done	10.6	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	10.9	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R25	done	10.9	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	11.2	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R32	done	11.2	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	12.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R21	done	12.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	12.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R33	done	12.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	12.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R46	done	12.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	12.0	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R50	done	12.0	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	12.2	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R49	done	12.2	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	12.3	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R36	done	12.3	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	loader	load	12.4	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.4	R27	done	12.4	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	12.4	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R42	done	12.4	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	loader	load	12.5	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.5	R34	done	12.5	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	12.6	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	R15	done	12.6	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	loader	load	12.6	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.3	R12	done	12.6	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	loader	load	12.7	database query, t_ms is its start
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.6	R43	done	12.7	miss
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	13.3	cache	loads	50	loader calls
+rt/no-coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	20.1	postgres	db_calls	50	pg_stat_statements calls of the product query
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.0	all	config	50 concurrent gets of one cold key, coalesce on	one database connection per load
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.1	loader	load	1.5	database query, t_ms is its start
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.1	R01	done	1.6	miss
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R02	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R03	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R04	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R05	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R06	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R07	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R08	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R09	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R10	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R11	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R12	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R13	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R14	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R15	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R16	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R17	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R18	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R19	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R20	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R21	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R22	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R23	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R24	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R25	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R26	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R27	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R28	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R29	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R30	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R31	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R32	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R33	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R34	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R35	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R36	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R37	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R38	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R39	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R40	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R41	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R42	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R43	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R44	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R45	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R46	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R47	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R48	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R49	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.2	R50	done	1.6	joined
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	2.2	cache	loads	1	loader calls
+rt/coalesce	2026-12-06	postgres:17.12	17.12; node v24.21.0	13.2	postgres	db_calls	1	pg_stat_statements calls of the product query
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.1	all	config	expireAfterWrite 2000 ms	W updates the database directly at 500 ms, R gets every 100 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2.5	loader	load	1007	loader query
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1.3	R	get	1007	miss, 1.24 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	100.6	R	get	1007	hit, 0.02 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	202.0	R	get	1007	hit, 0.12 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	300.5	R	get	1007	hit, 0.06 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	400.4	R	get	1007	hit, 0.06 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	500.3	R	get	1007	hit, 0.02 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	502.2	W	update	1107	UPDATE products, not through the cache
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	608.4	R	get	1007	hit, 0.03 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	699.8	R	get	1007	hit, 0.02 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	801.3	R	get	1007	hit, 0.28 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	900.0	R	get	1007	hit, 0.09 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1000.4	R	get	1007	hit, 0.06 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1100.5	R	get	1007	hit, 0.16 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1199.9	R	get	1007	hit, 0.03 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1301.1	R	get	1007	hit, 0.03 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1401.1	R	get	1007	hit, 0.05 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1500.8	R	get	1007	hit, 0.09 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1601.4	R	get	1007	hit, 0.06 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1700.1	R	get	1007	hit, 0.01 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1800.3	R	get	1007	hit, 0.03 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1900.3	R	get	1007	hit, 0.02 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	1999.5	R	get	1007	hit, 0.06 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2103.6	loader	load	1107	loader query
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2099.9	R	get	1107	miss, 3.76 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2212.5	R	get	1107	hit, 0.01 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2300.2	R	get	1107	hit, 0.03 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2400.6	R	get	1107	hit, 0.02 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2500.9	R	get	1107	hit, 0.01 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2601.1	R	get	1107	hit, 0.02 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2700.3	R	get	1107	hit, 0.04 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2800.3	R	get	1107	hit, 0.04 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	2899.8	R	get	1107	hit, 0.02 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	3001.7	R	get	1107	hit, 0.02 ms
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	3053.3	R	stale_ms	1598	from the UPDATE reply to the first get of 1107
+rt/bypass	2026-12-06	postgres:17.12	17.12; node v24.21.0	3053.3	cache	loads	2	loader calls
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	0.1	all	config	expireAfterWrite 3000 ms, refreshAfterWrite 1000 ms	W updates the database directly at 500 ms, R gets every 100 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	4.7	loader	load	1007	loader query
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1.3	R	get	1007	miss, 3.39 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	100.8	R	get	1007	hit, 0.01 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	202.8	R	get	1007	hit, 0.05 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	300.6	R	get	1007	hit, 0.05 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	401.1	R	get	1007	hit, 0.04 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	500.5	R	get	1007	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	502.8	W	update	1107	UPDATE products, not through the cache
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	601.0	R	get	1007	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	700.2	R	get	1007	hit, 0.03 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	799.5	R	get	1007	hit, 0.04 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	900.2	R	get	1007	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1000.4	R	get	1007	hit, 0.05 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1100.4	R	get	1007	refresh, 0.77 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1105.0	loader	load	1107	loader query
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1200.4	R	get	1107	hit, 0.26 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1300.9	R	get	1107	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1401.1	R	get	1107	hit, 0.06 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1500.4	R	get	1107	hit, 0.04 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1600.6	R	get	1107	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1700.8	R	get	1107	hit, 0.01 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1800.0	R	get	1107	hit, 0.01 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	1900.1	R	get	1107	hit, 0.01 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2000.4	R	get	1107	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2100.3	R	get	1107	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2200.6	R	get	1107	refresh, 0.63 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2205.0	loader	load	1107	loader query
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2300.2	R	get	1107	hit, 0.01 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2400.4	R	get	1107	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2500.7	R	get	1107	hit, 0.03 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2600.9	R	get	1107	hit, 0.02 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2701.1	R	get	1107	hit, 0.01 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2800.2	R	get	1107	hit, 0.01 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	2898.8	R	get	1107	hit, 0.05 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	3000.4	R	get	1107	hit, 0.03 ms
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	3051.9	R	stale_ms	698	from the UPDATE reply to the first get of 1107
+rt/refresh	2026-12-06	postgres:17.12	17.12; node v24.21.0	3051.9	cache	loads	3	loader calls

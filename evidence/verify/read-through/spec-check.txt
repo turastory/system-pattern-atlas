@@ -1,0 +1,7 @@
+date=2026-12-06
+image=eclipse-temurin:21-jdk
+caffeine=3.3.1
+spec=maximumSize=10000,expireAfterWrite=60s,refreshAfterWrite=30s
+parsed=maximumSize=10000,expireAfterWrite=60s,refreshAfterWrite=30s
+loading_cache_loads=1
+plain_cache=refreshAfterWrite requires a LoadingCache
