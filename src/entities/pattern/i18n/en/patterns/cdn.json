@@ -1,0 +1,5 @@
+{
+  "summary": "Caches content on edge servers close to users, so requests are served without going back to the origin.",
+  "description": "A network of edge locations near users that cache copies of responses, so most requests are answered nearby instead of at a distant origin. Whether a response is cached and for how long is set by the origin's Cache-Control (s-maxage, max-age, private, no-store) and Vary, and which requests share a copy by the cache key. The share of requests answered at the edge is the cache hit ratio; each edge fills its own copy, so CDNs add a shield or tiered cache in front of the origin. Changed content reaches users through invalidation or versioned file names.",
+  "aliases": ["CDN", "edge cache", "PoP", "edge location", "origin shield", "tiered cache"]
+}

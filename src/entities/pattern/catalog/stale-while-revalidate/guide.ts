@@ -55,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "콘텐츠 전송 네트워크",
+      slug: "cdn",
       reason:
         "엣지 캐시가 Cache-Control의 stale-while-revalidate를 읽어 원본 갱신을 사용자 요청 밖으로 뺍니다. Fastly는 기간 안의 요청에 옛 객체를 바로 주고 뒤에서 다시 받아 옵니다.",
     },

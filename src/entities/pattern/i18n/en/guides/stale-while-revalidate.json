@@ -44,6 +44,7 @@
     },
     {
       "name": "Content Delivery Network",
+      "slug": "cdn",
       "reason": "Edge caches read stale-while-revalidate from Cache-Control and move the origin refresh out of user requests. Fastly serves the stale object at once within that time and fetches again in the background."
     }
   ]

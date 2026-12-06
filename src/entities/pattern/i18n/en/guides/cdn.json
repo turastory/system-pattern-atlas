@@ -1,0 +1,64 @@
+{
+  "whenToUse": [
+    "When users are far from the origin. CloudFront's DNS routes a request to the nearest POP in terms of latency, which answers from its cache when it can. In the recorded local run, with a proxy adding 150 ms per request in front of the origin, requests sent straight to the origin had a median TTFB of 205 ms, and hits at an edge with 10 ms added had 16 ms.",
+    "When many users fetch the same objects. Breslau et al. reported that web proxy requests follow a Zipf-like distribution with an exponent from 0.64 to 0.83. In the recorded local run, 400 requests drawn from a more skewed Zipf distribution (s = 1) gave the top 10 objects 219 requests, and one edge had an 80% hit ratio.",
+    "When a sudden rush must be kept off the origin. CloudFront Origin Shield consolidates requests for an object not in its cache, resulting in as few as one origin request. In the recorded local run, 30 concurrent requests for a new object over three edges made 3 origin requests without the shield and 1 through it."
+  ],
+  "whenNotToUse": [
+    "When responses differ per user. RFC 9111 forbids shared caches from storing a private response, and Cloudflare does not cache responses with private, no-store or Set-Cookie. In the recorded local run, all 6 requests for a private response went to the origin. Putting cookies or headers in the cache key splits the copies by value.",
+    "When a change must reach everyone at once. An edge serves its stored copy until it expires. In the recorded local run, both edges kept serving the old app.js after the deploy until it was invalidated. CloudFront notes that after an invalidation, users may keep seeing the old version from local or corporate caches until it expires.",
+    "When there are many objects, each rarely requested. The first request for an object goes to the origin at every edge. In the recorded local run, 28 of the 82 objects requested were requested only once, so all came from the origin, and sending requests to three edges in turn cut the hit ratio to 62%. CloudFront notes Origin Shield may not fit infrequently requested content."
+  ],
+  "cases": [
+    {
+      "title": "Amazon CloudFront",
+      "scenario": "DNS routes a request to the nearest POP in terms of latency. A POP without the object asks a regional edge cache, a larger cache that all POPs in a region share. With Origin Shield on, origin requests from every caching layer go through one Region, for additional charges.",
+      "sourceLabel": "Amazon CloudFront: How CloudFront delivers content",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+    },
+    {
+      "title": "Cloudflare",
+      "scenario": "An anycast IP address distributes traffic across its network. By default it does not cache HTML or JSON and decides what to cache by file extension. With Tiered Cache, lower-tier data centers ask an upper tier, and only the upper tier asks the origin.",
+      "sourceLabel": "Cloudflare docs: Tiered Cache",
+      "sourceUrl": "https://developers.cloudflare.com/cache/how-to/tiered-cache/"
+    },
+    {
+      "title": "Fastly",
+      "scenario": "Shielding funnels requests through one designated shield POP before the origin. That reduces origin requests and raises the chance of a cache HIT. Purges work per URL, per surrogate key or for a whole service; a soft purge marks an object stale instead of removing it.",
+      "sourceLabel": "Fastly docs: Shielding",
+      "sourceUrl": "https://www.fastly.com/documentation/guides/concepts/shielding/"
+    },
+    {
+      "title": "Akamai Tiered Distribution",
+      "scenario": "Servers close to the origin are designated as parents that cache content. Other servers on the platform fetch from them, so fewer requests need an answer from the origin itself.",
+      "sourceLabel": "Akamai TechDocs: Tiered Distribution",
+      "sourceUrl": "https://techdocs.akamai.com/property-mgr/docs/tiered-distribution"
+    },
+    {
+      "title": "Netflix Open Connect",
+      "scenario": "The CDN Netflix runs itself. It embeds Open Connect Appliances in the networks of over a thousand ISPs and interconnects at data center facilities, localizing traffic and minimizing what goes over transit.",
+      "sourceLabel": "Netflix Open Connect",
+      "sourceUrl": "https://openconnect.netflix.com/en/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Stale-While-Revalidate",
+      "slug": "stale-while-revalidate",
+      "reason": "Used together, the edge answers at once even at expiry. CloudFront says adding stale-while-revalidate and stale-if-error to max-age can further improve the hit ratio."
+    },
+    {
+      "name": "Request Coalescing",
+      "slug": "request-coalescing",
+      "reason": "It cuts concurrent misses for one object at one edge to a single origin request. In the recorded local run, nginx proxy_cache_lock made one origin request per edge, but with three edges that was still 3."
+    },
+    {
+      "name": "Reverse Proxy",
+      "reason": "A single proxy in front of the origin can cache responses too. It cuts origin load, but if the proxy sits at one place near the origin, users are about as far from it as from the origin. Cloudflare's example has a Paris user served by a local reverse proxy in Paris; placing caches near users like that is what a CDN's edge does."
+    },
+    {
+      "name": "DNS Resolution",
+      "reason": "A user's first step toward a CDN is a DNS lookup. CloudFront's DNS picks the nearest POP in terms of latency, and Cloudflare answers DNS with an anycast IP address that distributes traffic across its network."
+    }
+  ]
+}
