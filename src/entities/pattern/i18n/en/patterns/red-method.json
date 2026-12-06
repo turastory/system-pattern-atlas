@@ -1,0 +1,5 @@
+{
+  "summary": "Watches every request-driven service by its request rate, errors and duration.",
+  "description": "A method that watches three things for every service that takes requests. Rate is requests per second, Errors the requests that fail, and Duration the distribution of how long they take. Tom Wilkie created it in 2015 as a monitoring philosophy for microservices. All three count what users experience directly, so they suit symptom alerts and SLAs. Broken down by route, they point straight at the route that fails or slows. RED does not watch how full a resource is, so a growing queue or a full pool needs the USE Method or saturation metrics.",
+  "aliases": ["rate errors duration", "RED", "request rate", "error ratio", "Tom Wilkie"]
+}

@@ -1,0 +1,55 @@
+{
+  "origin": "Brendan Gregg developed it to teach others how to solve common performance issues quickly, and published it in ACM Queue in 2012 as Thinking Methodically about Performance.",
+  "whenToUse": [
+    "When narrowing down a performance bottleneck quickly. Gregg says the strength of USE is its speed and visibility. By considering all resources you are unlikely to overlook issues.",
+    "When a container with a CPU limit is slow at a low average. Read the share of throttled periods and cpu.pressure next to utilization. In the recorded local run, a container at 64.5% utilization was throttled in 39.7% of periods, with cpu.pressure some at 21.0%.",
+    "When infrastructure resources go on dashboards in one frame. The Grafana docs say USE is best for hardware resources such as CPU, memory and network devices. node_exporter's node-mixin ships USE Method / Node and USE Method / Cluster dashboards."
+  ],
+  "whenNotToUse": [
+    "When watching the latency and failures users see. Gregg says USE finds only certain types of issues, bottlenecks and errors. The Grafana docs say to alert on symptoms rather than causes, so alerting is done on RED dashboards.",
+    "When only average utilization is watched. Gregg notes that a utilization of 70% can hide short bursts of 100%. In the recorded local run, of two loads averaging 57.5% and 64.5%, only one was throttled, and its 40 ms of computing took a median 92.9 ms.",
+    "When one container is judged by machine-wide metrics. /proc/pressure counts the waiting of the whole machine. The node-mixin draws its CPU saturation panel as load1 per CPU, with a TODO comment asking whether that panel is useful. Gregg's Linux checklist leaves load average out of the CPU metrics because Linux load averages include tasks in the uninterruptible state, usually I/O. A container is read from its own cgroup's cpu.stat and cpu.pressure."
+  ],
+  "cases": [
+    {
+      "title": "Brendan Gregg: Linux performance checklist",
+      "scenario": "A table gives the commands and values for each resource and question. CPU saturation is vmstat's r above the CPU count, sar -q's runq-sz, or the run delay in a process's /proc/PID/schedstat. Memory saturation is read from swapping, page scanning and the OOM killer's log, and file descriptor errors from system calls that returned EMFILE.",
+      "sourceLabel": "Brendan Gregg: USE Method: Linux Performance Checklist",
+      "sourceUrl": "https://www.brendangregg.com/USEmethod/use-linux.html"
+    },
+    {
+      "title": "node_exporter node-mixin: USE Method dashboards",
+      "scenario": "Grafana dashboards draw node and cluster resources by USE. CPU, memory, network and disk IO each get a utilisation and a saturation panel. Saturation is load1 per CPU for CPU, major page faults for memory, receive and transmit drops for network, and weighted IO time for disk.",
+      "sourceLabel": "GitHub: prometheus/node_exporter docs/node-mixin/dashboards/use.libsonnet",
+      "sourceUrl": "https://github.com/prometheus/node_exporter/blob/master/docs/node-mixin/dashboards/use.libsonnet"
+    },
+    {
+      "title": "cAdvisor and Kubernetes: CPU throttling and OOM metrics",
+      "scenario": "The Kubernetes docs say CPU limits are enforced by CPU throttling and memory limits by OOM kills. cAdvisor exposes per container the elapsed enforcement periods container_cpu_cfs_periods_total, the throttled periods container_cpu_cfs_throttled_periods_total, the time throttled, and the OOM events container_oom_events_total.",
+      "sourceLabel": "cAdvisor: Prometheus container metrics",
+      "sourceUrl": "https://github.com/google/cadvisor/blob/master/docs/storage/prometheus.md"
+    },
+    {
+      "title": "systemd-oomd: watching memory saturation with PSI",
+      "scenario": "It polls the pressure of the system and of cgroups through cgroup v2 and PSI, and when the configured limits are exceeded it selects a cgroup to terminate. The docs highly recommend enabling swap for it to work well.",
+      "sourceLabel": "systemd: systemd-oomd.service(8)",
+      "sourceUrl": "https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "RED Method",
+      "slug": "red-method",
+      "reason": "It looks at the same system from the requests' side. Tom Wilkie found that USE applies to hardware, network and disks rather than services, and created RED for microservices."
+    },
+    {
+      "name": "Four Golden Signals",
+      "reason": "They watch saturation next to request metrics. The Google SRE book says many systems degrade before they reach 100% utilization, so a utilization target is essential."
+    },
+    {
+      "name": "Connection Pool Exhaustion",
+      "slug": "connection-pool-exhaustion",
+      "reason": "It is a pool's saturation turned into errors. In the recorded local run, a pool offered 125% of what it can serve had 252 acquire timeouts in 20 s."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "origin": "Tom Wilkie created it at Weaveworks as a monitoring philosophy for microservices (the Grafana blog dates it to 2015) and wrote it up on the Weaveworks blog in 2017. He says the name started as a play on Brendan Gregg's USE Method and the content comes from what he learned as a Google SRE, the Four Golden Signals.",
+  "whenToUse": [
+    "When watching a service that takes requests and answers right away. The Prometheus docs name the number of performed queries, errors and latency as the key metrics of an online-serving system. The Grafana docs say RED is most applicable to services, especially a microservices environment.",
+    "When alerting on symptoms. The Grafana docs say the best practice is to alert on symptoms rather than causes, so alerting should be done on RED dashboards. In the recorded local run, the service process never used more than 6.1% of a CPU while the search route failed 5% of its requests.",
+    "When many services should look the same on one screen. Tom Wilkie says that consistency across services lets you scale your operational team. A route label also points at the route in trouble. In the recorded local run, search's 5xx share was 5.2% and the share over all routes 1.6%."
+  ],
+  "whenNotToUse": [
+    "When watching work that has no requests, such as batch jobs. The Prometheus docs say the key metric of a batch job is the last time it succeeded. For offline processing they track, for each stage, the items coming in, those in progress, the last time something was processed and the items sent out.",
+    "When a resource filling up must be seen early. RED does not watch saturation. In the recorded local run, 134 jobs piled up in the queue behind checkout while checkout's p99 was 21 ms with no errors. The Google SRE book makes saturation its fourth signal.",
+    "When only numbers summed over all routes are watched. One route's trouble is buried under the other routes' healthy requests. In the recorded local run, the p99 over all routes was 59 ms while cart's p99 was 350 ms.",
+    "When the latency of successes and failures is one distribution. The Google SRE book says to distinguish the latency of successful requests from that of failed ones. Failures that end fast can make latency look lower than it is."
+  ],
+  "cases": [
+    {
+      "title": "Grafana: dashboard best practices",
+      "scenario": "The method depends on what is watched. RED (requests per second, requests failing, the distribution of their duration) is for services, especially microservices, and USE for hardware resources such as CPU, memory and network devices. Alerts belong on symptoms, so alerting is done on RED dashboards.",
+      "sourceLabel": "Grafana Docs: Grafana dashboard best practices",
+      "sourceUrl": "https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/"
+    },
+    {
+      "title": "OpenTelemetry HTTP metrics semantic conventions",
+      "scenario": "Server request duration is recorded as the histogram http.server.request.duration, in seconds. http.route must be low-cardinality, with static path segments and placeholders for dynamic ones, and the response status code and error.type are attributes. The recommended bucket boundaries run from 5 ms to 10 s.",
+      "sourceLabel": "OpenTelemetry: Semantic conventions for HTTP metrics",
+      "sourceUrl": "https://opentelemetry.io/docs/specs/semconv/http/http-metrics/"
+    },
+    {
+      "title": "Linkerd proxy metrics",
+      "scenario": "The proxy exposes metrics for every request. They are request_total for requests received, response_total split into success and failure by a classification label, and the histogram response_latency_ms of time to first byte. Success and failure follow the gRPC status code if one is present, and the HTTP status code otherwise.",
+      "sourceLabel": "Linkerd Docs: Proxy Metrics",
+      "sourceUrl": "https://linkerd.io/2/reference/proxy-metrics/"
+    },
+    {
+      "title": "Google SRE: the four golden signals",
+      "scenario": "If you can only measure four metrics of a user-facing system, they are latency, traffic, errors and saturation. The latency of successful and failed requests is kept apart. Saturation emphasizes the most constrained resources, and since many systems degrade before they reach 100% utilization, a utilization target is set.",
+      "sourceLabel": "Google SRE Book: Monitoring Distributed Systems",
+      "sourceUrl": "https://sre.google/sre-book/monitoring-distributed-systems/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "USE Method",
+      "slug": "use-method",
+      "reason": "It looks at the same system from the resources' side. Tom Wilkie calls USE and RED two different views on the same system and recommends using both. The Grafana docs say USE reports on the causes of issues."
+    },
+    {
+      "name": "Four Golden Signals",
+      "reason": "They add saturation to RED. The Google SRE book says that if you can only measure four metrics of a user-facing system, they should be latency, traffic, errors and saturation."
+    },
+    {
+      "name": "Percentiles vs Averages",
+      "slug": "percentiles",
+      "reason": "Duration is read as percentiles rather than averages. In the recorded local run, cart's average duration was 22.9 ms while its p99 was 350 ms."
+    }
+  ]
+}

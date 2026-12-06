@@ -1,0 +1,40 @@
+# RED per route as recording rules, plus two alerts on the symptoms users see.
+# http_requests_total{route, code} is a counter and http_request_duration_seconds{route} a classic
+# histogram (red.go). Every rule keeps the route label: summed over all routes, one failing route
+# is diluted by the healthy ones.
+groups:
+  - name: red
+    rules:
+      # Rate: requests per second.
+      - record: route:http_requests:rate5m
+        expr: sum by (job, route) (rate(http_requests_total[5m]))
+      # Errors: share of requests answered 5xx. A route with no 5xx series yet reads 0 instead of
+      # dropping out of the result.
+      - record: route:http_request_errors:ratio_rate5m
+        expr: |
+          (
+            sum by (job, route) (rate(http_requests_total{code=~"5.."}[5m]))
+            or
+            sum by (job, route) (rate(http_requests_total[5m])) * 0
+          )
+          /
+          sum by (job, route) (rate(http_requests_total[5m]))
+      # Duration: 50th and 99th percentile from the summed buckets.
+      - record: route:http_request_duration_seconds:p50_5m
+        expr: histogram_quantile(0.50, sum by (job, route, le) (rate(http_request_duration_seconds_bucket[5m])))
+      - record: route:http_request_duration_seconds:p99_5m
+        expr: histogram_quantile(0.99, sum by (job, route, le) (rate(http_request_duration_seconds_bucket[5m])))
+      - alert: RouteErrorRatioHigh
+        expr: route:http_request_errors:ratio_rate5m > 0.02
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $labels.route }} answers more than 2% of requests with 5xx"
+      - alert: RouteLatencyHigh
+        expr: route:http_request_duration_seconds:p99_5m > 0.3
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $labels.route }} p99 is over 300 ms"

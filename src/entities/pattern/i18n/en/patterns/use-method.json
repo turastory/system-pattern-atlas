@@ -1,0 +1,13 @@
+{
+  "summary": "Checks utilization, saturation and errors for every resource.",
+  "description": "A method that checks three things for every resource, such as CPUs, memory, disks and network. Utilization is the share of time the resource was busy, saturation the extra work it can't service and has queued, and errors the count of error events. Brendan Gregg developed it to solve performance issues quickly and published it in ACM Queue in 2012. Utilization is a time average that hides short bursts of 100%, so it is read with saturation metrics such as queue lengths, cgroup CPU throttling and Linux PSI. The same questions apply to software resources such as connection pools and thread pools. It finds bottlenecks and errors; the latency and failures users see are watched with the RED Method.",
+  "aliases": [
+    "utilization saturation errors",
+    "USE",
+    "Brendan Gregg",
+    "PSI",
+    "pressure stall information",
+    "CPU throttling",
+    "nr_throttled"
+  ]
+}

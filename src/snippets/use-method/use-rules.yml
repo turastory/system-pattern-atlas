@@ -1,0 +1,37 @@
+# USE per container and per node as recording rules, from the metrics cAdvisor (in the kubelet)
+# and node_exporter expose. One row per resource: utilization, saturation, errors.
+#   CPU utilization: CPU seconds used per second over the quota (container_spec_cpu_quota /
+#     container_spec_cpu_period CPUs). An average over 5m hides bursts shorter than that.
+#   CPU saturation: share of CFS periods in which the quota ran out (the kernel's nr_throttled /
+#     nr_periods in cpu.stat), and the node's PSI: seconds per second some task waited for CPU.
+#   Memory: working set over the limit, and OOM events.
+groups:
+  - name: use
+    rules:
+      - record: container:cpu_utilisation:ratio_rate5m
+        expr: |
+          sum by (namespace, pod, container) (rate(container_cpu_usage_seconds_total{container!=""}[5m]))
+          /
+          sum by (namespace, pod, container) (container_spec_cpu_quota{container!=""} / container_spec_cpu_period{container!=""})
+      - record: container:cpu_cfs_throttled_periods:ratio_rate5m
+        expr: |
+          sum by (namespace, pod, container) (rate(container_cpu_cfs_throttled_periods_total{container!=""}[5m]))
+          /
+          sum by (namespace, pod, container) (rate(container_cpu_cfs_periods_total{container!=""}[5m]))
+      - record: instance:node_pressure_cpu_waiting:rate5m
+        expr: rate(node_pressure_cpu_waiting_seconds_total[5m])
+      - record: container:memory_utilisation:ratio
+        expr: |
+          sum by (namespace, pod, container) (container_memory_working_set_bytes{container!=""})
+          /
+          sum by (namespace, pod, container) (container_spec_memory_limit_bytes{container!=""} > 0)
+      - record: container:oom_events:increase5m
+        expr: sum by (namespace, pod, container) (increase(container_oom_events_total{container!=""}[5m]))
+      # Saturation without high utilization: the quota runs out in short bursts.
+      - alert: ContainerCPUThrottled
+        expr: container:cpu_cfs_throttled_periods:ratio_rate5m > 0.25
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "{{ $labels.pod }}/{{ $labels.container }} ran out of CPU quota in {{ $value | humanizePercentage }} of periods"

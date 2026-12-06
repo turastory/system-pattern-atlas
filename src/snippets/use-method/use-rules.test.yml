@@ -1,0 +1,70 @@
+# promtool test rules use-rules.test.yml
+rule_files:
+  - use-rules.yml
+evaluation_interval: 1m
+tests:
+  # A container limited to 1 CPU (quota 100000 per period 100000 us) used 38.4 CPU-seconds a
+  # minute: 64% of its quota. In the same minute 600 CFS periods passed and 240 ran out of quota:
+  # 40% of periods throttled. Utilization alone looks moderate; throttling is the saturation.
+  - interval: 1m
+    input_series:
+      - series: 'container_cpu_usage_seconds_total{namespace="shop", pod="api-0", container="api"}'
+        values: "0+38.4x20"
+      - series: 'container_spec_cpu_quota{namespace="shop", pod="api-0", container="api"}'
+        values: "100000x20"
+      - series: 'container_spec_cpu_period{namespace="shop", pod="api-0", container="api"}'
+        values: "100000x20"
+      - series: 'container_cpu_cfs_periods_total{namespace="shop", pod="api-0", container="api"}'
+        values: "0+600x20"
+      - series: 'container_cpu_cfs_throttled_periods_total{namespace="shop", pod="api-0", container="api"}'
+        values: "0+240x20"
+      - series: 'container_memory_working_set_bytes{namespace="shop", pod="api-0", container="api"}'
+        values: "33554432x20"
+      - series: 'container_spec_memory_limit_bytes{namespace="shop", pod="api-0", container="api"}'
+        values: "67108864x20"
+      - series: 'container_oom_events_total{namespace="shop", pod="api-0", container="api"}'
+        values: "0x10 1x10"
+    promql_expr_test:
+      # rate() extrapolates to the ends of the window, which leaves float rounding in the last digits.
+      - expr: round(container:cpu_utilisation:ratio_rate5m, 0.0001)
+        eval_time: 10m
+        exp_samples:
+          - labels: '{namespace="shop", pod="api-0", container="api"}'
+            value: 0.64
+      - expr: round(container:cpu_cfs_throttled_periods:ratio_rate5m, 0.0001)
+        eval_time: 10m
+        exp_samples:
+          - labels: '{namespace="shop", pod="api-0", container="api"}'
+            value: 0.4
+      - expr: container:memory_utilisation:ratio
+        eval_time: 10m
+        exp_samples:
+          - labels: 'container:memory_utilisation:ratio{namespace="shop", pod="api-0", container="api"}'
+            value: 0.5
+      - expr: container:oom_events:increase5m > 0
+        eval_time: 12m
+        exp_samples:
+          - labels: 'container:oom_events:increase5m{namespace="shop", pod="api-0", container="api"}'
+            value: 1
+    alert_rule_test:
+      - alertname: ContainerCPUThrottled
+        eval_time: 20m
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              namespace: shop
+              pod: api-0
+              container: api
+            exp_annotations:
+              summary: "api-0/api ran out of CPU quota in 40% of periods"
+  # node_exporter's PSI counter: some task waited for CPU 30 seconds of every minute.
+  - interval: 1m
+    input_series:
+      - series: 'node_pressure_cpu_waiting_seconds_total{instance="node-1"}'
+        values: "0+30x10"
+    promql_expr_test:
+      - expr: round(instance:node_pressure_cpu_waiting:rate5m, 0.0001)
+        eval_time: 10m
+        exp_samples:
+          - labels: '{instance="node-1"}'
+            value: 0.5
