@@ -91,6 +91,13 @@ func ReadWithLease(ctx context.Context, c Cache, key string, load Load, o LeaseO
 		if err != nil {
 			return LeaseResult{}, err
 		}
+		if leased {
+			// The previous holder may have stored the value and released its lease between
+			// this reader's miss and its SET NX: check again before querying the database.
+			if v, ok, err := c.Get(ctx, key); err != nil || ok {
+				return LeaseResult{Value: v, Hit: ok, Waits: waits}, err
+			}
+		}
 		if leased || waits >= o.MaxRetries {
 			v, err := load(ctx, key)
 			if err != nil {

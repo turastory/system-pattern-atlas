@@ -106,6 +106,12 @@ export async function readWithLease(
     if (cached !== null) return { value: cached, hit: true, waits, loaded: false, stored: false };
     const token = (options.token ?? randomToken)();
     const leased = await cache.setNxPx(leaseKey(key), token, options.leaseMs);
+    if (leased) {
+      // The previous holder may have stored the value and released its lease between this
+      // reader's miss and its SET NX: check again before querying the database.
+      const filled = await cache.get(key);
+      if (filled !== null) return { value: filled, hit: true, waits, loaded: false, stored: false };
+    }
     if (leased || waits >= options.maxRetries) {
       const value = await load(key);
       const stored = leased
