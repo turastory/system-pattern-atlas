@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "지표 유형",
+      slug: "metric-types",
       reason:
         "백분위수를 계산할 재료를 정합니다. 여러 인스턴스의 백분위수는 히스토그램을 모아 계산해야 하고, 인스턴스별 값을 평균 낼 수 없습니다.",
     },

@@ -1,0 +1,5 @@
+{
+  "summary": "Collects metrics as counters that only increase, gauges that go up and down, and histograms or summaries that count observations.",
+  "description": "The kinds of metric, by what the value does. A counter is a cumulative value that only goes up, read with rate() as a per-second increase that survives the process restarting at zero. A gauge exposes the current value, which goes up and down, and only the value at each scrape is kept. Values whose distribution matters, such as latency, go into a summary, which computes quantiles inside each instance, or a histogram, which counts observations in buckets. Summary quantiles cannot be combined across instances, so quantiles across instances come from adding histogram buckets, and the bucket boundaries set their accuracy.",
+  "aliases": ["counter", "gauge", "histogram", "summary", "native histogram"]
+}

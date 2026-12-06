@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "Before adding a label to a metric. The series count can grow to the product of each label's number of values. The Prometheus docs advise that the vast majority of metrics have no labels and that cardinality stay below 10. In the recorded local run, raising the user_id values from 10 to 100,000 took the head series from 628 to 100,618.",
+    "When Prometheus memory or query time suddenly grows. The prometheus_tsdb_head_series metric shows the series count. Cloudflare divides go_memstats_alloc_bytes by prometheus_tsdb_head_series to estimate the memory one series needs. In the recorded local run that came to about 2.6 KB at 100,000 user ids, and the query went from 0.10 ms at the base to 107 ms.",
+    "When labelling a histogram. A classic histogram makes as many series per label combination as it has buckets. In the recorded local run a default-bucket histogram over 10,000 user ids was 140,084 series, a native histogram 10,006."
+  ],
+  "whenNotToUse": [
+    "When using user IDs, email addresses or raw paths that carry ids as label values. The Prometheus docs say not to use labels for dimensions with high cardinality or other unbounded sets of values. In the recorded local run 10,000 raw paths left 10,618 series in the head, and route templates 618.",
+    "When counting on sample_limit alone to protect memory. Over the limit the whole scrape fails, and every metric of that target is lost. In the recorded local run the app over a limit of 5000 had none of its series stored, yet prometheus_tsdb_head_series read 5,603, above the base 618. The series of the 5,000 samples taken before the limit was hit had already been created in the head.",
+    "When trying to follow individual users through metrics. The Prometheus docs say a metric that could exceed a cardinality of 100 calls for fewer dimensions or for moving the analysis to a general-purpose processing system. The OpenTelemetry docs explain that the memory cost of metrics scales with attribute combinations, while that of logs scales with request volume."
+  ],
+  "cases": [
+    {
+      "title": "Cloudflare",
+      "scenario": "916 Prometheus instances hold about 4.9 billion series. Every scrape gets default limits: up to 64 labels per series, label names and values up to 128 and 512 characters, and sample_limit 200. A change that raises a limit merges only after CI checks that every Prometheus server has spare capacity. Patches cap the total series in the TSDB and make sample_limit skip only the new series beyond the limit.",
+      "sourceLabel": "Cloudflare Blog: How Cloudflare runs Prometheus at scale (2023)",
+      "sourceUrl": "https://blog.cloudflare.com/how-cloudflare-runs-prometheus-at-scale/"
+    },
+    {
+      "title": "OpenTelemetry metrics SDK",
+      "scenario": "Each metric stream tracks up to 2,000 attribute combinations by default. Measurements for further combinations are not dropped but folded into one data point marked otel.metric.overflow=true, so the overall total stays correct. The folded measurements lose all their attributes, so queries filtering by an attribute undercount.",
+      "sourceLabel": "OpenTelemetry Docs: Metrics, Cardinality limits",
+      "sourceUrl": "https://opentelemetry.io/docs/concepts/signals/metrics/"
+    },
+    {
+      "title": "Datadog custom metrics",
+      "scenario": "Each unique combination of a metric name and tag values is one custom metric. The tag values include the host tag. request.Latency with two endpoint values and two status values counts as four custom metrics.",
+      "sourceLabel": "Datadog Docs: Custom Metrics",
+      "sourceUrl": "https://docs.datadoghq.com/metrics/custom_metrics/"
+    },
+    {
+      "title": "Amazon CloudWatch",
+      "scenario": "A dimension is a name/value pair that is part of a metric's identity. A metric can have up to 30. CloudWatch treats each unique combination of dimensions as a separate metric, even with the same metric name, and statistics can be retrieved only for the combinations that were published.",
+      "sourceLabel": "Amazon CloudWatch User Guide: Concepts",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch_concepts.html"
+    },
+    {
+      "title": "Prometheus node_exporter (docs example)",
+      "scenario": "node_exporter exposes metrics for every mounted filesystem. With 10,000 nodes, node_filesystem_avail alone is roughly 100,000 series, which Prometheus handles fine. Adding quota per user for 10,000 users would reach a double-digit number of millions, which the docs call too much for Prometheus.",
+      "sourceLabel": "Prometheus Docs: Instrumentation, Do not overuse labels",
+      "sourceUrl": "https://prometheus.io/docs/practices/instrumentation/#do-not-overuse-labels"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Metric Types",
+      "slug": "metric-types",
+      "reason": "Histograms create a series per bucket, multiplying the impact of label combinations. In the recorded local run a default-bucket classic histogram was 14 series per label combination, a native histogram 1."
+    },
+    {
+      "name": "Structured Logging",
+      "reason": "Unique values such as user IDs belong in log fields, not metric labels. The OpenTelemetry docs note that attributes such as user IDs or raw URL paths can grow metric memory without bound."
+    }
+  ]
+}

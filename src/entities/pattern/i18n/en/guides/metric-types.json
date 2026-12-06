@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When counting events that accumulate, such as requests or errors. Expose a counter and read it with rate(), which adjusts for the counter reset a process restart causes. In the recorded local run, an app that restarted at 30 s served 3,898 requests and the reset-adjusted counter samples counted 3,881.",
+    "When showing the current state. Values that go up and down, such as requests in progress or memory in use, are gauges. The Prometheus docs say never to take a rate() of a gauge. What is stored is the value at each scrape, so in the recorded local run a gauge scraped every 5 s saw only 2 of 9 bursts arriving every 7 s.",
+    "When you need a latency quantile across several instances. Sum the histogram buckets by le, then take histogram_quantile(). In the recorded local run, the summed 10 ms-bucket histogram of three instances gave a p99 of 545.7 ms against the true 546.3 ms. The Prometheus docs recommend native histograms when you can use them."
+  ],
+  "whenNotToUse": [
+    "When exposing a value that can decrease as a counter. The Prometheus docs say that if the value can go down, it is a gauge. rate() treats any drop as a counter reset, so on a decreasing value the increase comes out wrong.",
+    "When averaging several instances' summary quantiles. The Prometheus docs say summary quantiles cannot be aggregated and averaging them yields statistically nonsensical values. In the recorded local run, the average of three instances' p99s was 360.2 ms and the true p99 of all requests 546.3 ms.",
+    "When using the default buckets without checking the range of the values. The client_golang docs say the default buckets are tailored to the response time of a network service and that you will most likely need buckets customized to your use case. In the recorded local run, latencies around 300 ms had a true p99 of 323.9 ms, and the default buckets gave 497.5 ms."
+  ],
+  "cases": [
+    {
+      "title": "Prometheus Go client (client_golang)",
+      "scenario": "Counters, gauges, histograms and summaries are separate types. The default histogram buckets, DefBuckets, are 11 bounds from 5 ms to 10 s. A NativeHistogramBucketFactor above 1 makes a native histogram, and with no buckets given it then has no classic buckets. Summaries compute quantiles over the last 10 minutes of observations by default.",
+      "sourceLabel": "pkg.go.dev: client_golang prometheus package",
+      "sourceUrl": "https://pkg.go.dev/github.com/prometheus/client_golang/prometheus"
+    },
+    {
+      "title": "OpenTelemetry metrics data model",
+      "scenario": "There are four basic kinds of metric point. They are Sums, Gauges, Histograms and Exponential Histograms. A monotonic Sum becomes a counter in the timeseries model, a non-monotonic one a gauge. The model covers both cumulative values counted from a start time, as Prometheus uses, and delta values since the last report, as StatsD uses.",
+      "sourceLabel": "OpenTelemetry: Metrics Data Model",
+      "sourceUrl": "https://opentelemetry.io/docs/specs/otel/metrics/data-model/"
+    },
+    {
+      "title": "Datadog: HISTOGRAM and DISTRIBUTION",
+      "scenario": "A HISTOGRAM is aggregated on the Agent. The Agent aggregates the values of each time interval and sends separate metrics such as the average, median and 95th percentile. A DISTRIBUTION sends all the raw data, and the distribution and percentiles across the whole infrastructure are computed on the server side.",
+      "sourceLabel": "Datadog Docs: Metric Types",
+      "sourceUrl": "https://docs.datadoghq.com/metrics/types/"
+    },
+    {
+      "title": "Micrometer: percentile histograms",
+      "scenario": "Percentiles are computed in the app or shipped as buckets. With publishPercentiles the app sends percentiles it computed, and with publishPercentileHistogram it ships buckets for the monitoring system to compute them from. The docs say percentiles computed in the app cannot be aggregated across tags, and that Prometheus computes them from the buckets with histogram_quantile.",
+      "sourceLabel": "Micrometer Docs: Histograms and Percentiles",
+      "sourceUrl": "https://docs.micrometer.io/micrometer/reference/concepts/histogram-quantiles.html"
+    },
+    {
+      "title": "Google SRE: counting latency in buckets",
+      "scenario": "A mean latency hides a slow tail. The Google SRE book suggests collecting request counts bucketed by latency, such as 0 to 10 ms, 10 to 30 ms and 30 to 100 ms, rather than actual latencies, and says boundaries growing roughly exponentially, by factors of about 3, make the distribution easy to see.",
+      "sourceLabel": "Google SRE Book: Monitoring Distributed Systems",
+      "sourceUrl": "https://sre.google/sre-book/monitoring-distributed-systems/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Metric Cardinality",
+      "slug": "cardinality",
+      "reason": "The metric type decides how many series one label combination becomes. In the recorded local run a classic histogram with the default buckets was 14 series per label combination, a native histogram 1."
+    },
+    {
+      "name": "Percentiles vs Averages",
+      "slug": "percentiles",
+      "reason": "Latency is read as percentiles rather than averages. Percentiles across instances come from summed histograms. The Prometheus docs call the average of summary quantiles statistically nonsensical."
+    },
+    {
+      "name": "Logs, Metrics, Traces",
+      "reason": "Metrics are one of the telemetry signals. They collect numbers as counters, gauges and histograms. OpenTelemetry's metric instruments are Counter, UpDownCounter, Gauge and Histogram."
+    }
+  ]
+}

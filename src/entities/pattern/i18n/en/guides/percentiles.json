@@ -54,6 +54,7 @@
     },
     {
       "name": "Metric Types",
+      "slug": "metric-types",
       "reason": "Decides what percentiles are computed from. Percentiles across instances must be computed from aggregated histograms, not by averaging per-instance values."
     },
     {

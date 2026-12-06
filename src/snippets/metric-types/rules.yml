@@ -1,0 +1,21 @@
+# Recording and alerting rules over the three metrics middleware.go updates.
+# demo_requests_total is a counter: read it with rate(), which adjusts for resets when a
+# process restarts. demo_request_duration_seconds is a classic histogram: sum the buckets of
+# every instance by le first, then take the quantile. Precomputed summary quantiles
+# (quantile="0.99") cannot be averaged across instances, so there is no rule for them here.
+groups:
+  - name: demo-requests
+    rules:
+      - record: job:demo_requests:rate5m
+        expr: sum by (job) (rate(demo_requests_total[5m]))
+      - record: job:demo_request_duration_seconds:p90_5m
+        expr: histogram_quantile(0.90, sum by (job, le) (rate(demo_request_duration_seconds_bucket[5m])))
+      - record: job:demo_request_duration_seconds:p99_5m
+        expr: histogram_quantile(0.99, sum by (job, le) (rate(demo_request_duration_seconds_bucket[5m])))
+      - alert: DemoRequestsSlow
+        expr: job:demo_request_duration_seconds:p99_5m > 0.4
+        for: 5m
+        labels:
+          severity: ticket
+        annotations:
+          summary: 99th percentile request duration across all instances is over 400 ms

@@ -1,0 +1,5 @@
+{
+  "summary": "Every label value combination is a separate time series, so labels such as user IDs make the series count explode.",
+  "description": "The number of label value combinations of a metric. Prometheus stores a separate time series for every combination of metric name and label values, so the series count can grow to the product of each label's number of values. Unbounded values such as user IDs or paths that carry an id grow the server's memory, scrape time and query time together, and a classic histogram multiplies them again by its buckets. Bound label values with route templates, keep unique values in logs, and catch accidents with scrape limits such as sample_limit.",
+  "aliases": ["high cardinality", "label explosion", "cardinality explosion", "sample_limit"]
+}

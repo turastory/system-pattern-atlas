@@ -1,0 +1,19 @@
+# Scrape limits that keep one target's label explosion out of storage.
+# Each limit fails the whole scrape when crossed: the target goes up == 0 and none of its
+# samples, not even the well-behaved ones, are stored for that scrape. The head still creates
+# a series for each sample appended before the sample limit was hit.
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: app
+    static_configs:
+      - targets: ["app:8080"]
+    # More samples than this in one scrape (after metric_relabel_configs) fail the scrape.
+    sample_limit: 5000
+    # More labels than this on any one sample fail the scrape.
+    label_limit: 30
+    # Longer label names or values (in bytes) fail the scrape.
+    label_name_length_limit: 128
+    label_value_length_limit: 512
+    # Store native histograms as one series per label set instead of one per bucket.
+    scrape_native_histograms: true

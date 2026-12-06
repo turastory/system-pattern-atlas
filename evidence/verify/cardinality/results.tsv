@@ -1,0 +1,233 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+ca/promtool	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	promtool	promtool_check_config	Checking prometheus.yml SUCCESS: prometheus.yml is valid prometheus config file syntax	promtool check config prometheus.yml
+ca/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	host	cores	14	
+ca/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	host	docker_vm	4 cpus 8308355072 bytes	
+ca/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	go_version	go1.26.11	
+ca/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	client_golang	v1.25.0	
+ca/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_s	30	seconds of scraping before the measurements
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	6	label sets touched at start
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	1931	GET /metrics, text format
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	15	sample lines in the text format
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	618	prometheus_tsdb_head_series
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	20	count({job="app"}), including up and scrape_* series
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	6	series of http_requests_total
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	0	series of http_request_duration_seconds*
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	15	scrape_samples_scraped of the last scrape
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0019	average over the run
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	78639104	Prometheus resident memory
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	13730272	Prometheus Go heap in use
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	11227136	the app's own resident memory, as last scraped
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	0.10	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/base	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30134	
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	16	label sets touched at start
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	2652	GET /metrics, text format
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	25	sample lines in the text format
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	628	prometheus_tsdb_head_series
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	30	count({job="app"}), including up and scrape_* series
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	16	series of http_requests_total
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	0	series of http_request_duration_seconds*
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	25	scrape_samples_scraped of the last scrape
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0022	average over the run
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	77201408	Prometheus resident memory
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	16377304	Prometheus Go heap in use
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	11014144	the app's own resident memory, as last scraped
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	0.12	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/user-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30137	
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	1006	label sets touched at start
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	73812	GET /metrics, text format
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	1015	sample lines in the text format
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	1618	prometheus_tsdb_head_series
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	1020	count({job="app"}), including up and scrape_* series
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	1006	series of http_requests_total
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	0	series of http_request_duration_seconds*
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	1015	scrape_samples_scraped of the last scrape
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0070	average over the run
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	78643200	Prometheus resident memory
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	16414888	Prometheus Go heap in use
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	13692928	the app's own resident memory, as last scraped
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	1.81	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/user-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30143	
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	10006	label sets touched at start
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	720950	GET /metrics, text format
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	10015	sample lines in the text format
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	10618	prometheus_tsdb_head_series
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	10020	count({job="app"}), including up and scrape_* series
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	10006	series of http_requests_total
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	0	series of http_request_duration_seconds*
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	10015	scrape_samples_scraped of the last scrape
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0394	average over the run
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	109576192	Prometheus resident memory
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	32579832	Prometheus Go heap in use
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	32194560	the app's own resident memory, as last scraped
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	9.39	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/user-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30162	
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	100006	label sets touched at start
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	7290814	GET /metrics, text format
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	100015	sample lines in the text format
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	100618	prometheus_tsdb_head_series
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	100020	count({job="app"}), including up and scrape_* series
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	100006	series of http_requests_total
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	0	series of http_request_duration_seconds*
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	100015	scrape_samples_scraped of the last scrape
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.4142	average over the run
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	336592896	Prometheus resident memory
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	257059536	Prometheus Go heap in use
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	187981824	the app's own resident memory, as last scraped
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	107.19	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/user-100000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	31037	
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	16	label sets touched at start
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	24299	GET /metrics, text format
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	249	sample lines in the text format
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	852	prometheus_tsdb_head_series
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	254	count({job="app"}), including up and scrape_* series
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	16	series of http_requests_total
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	224	series of http_request_duration_seconds*
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	249	scrape_samples_scraped of the last scrape
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0021	average over the run
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	76808192	Prometheus resident memory
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	13976736	Prometheus Go heap in use
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	11669504	the app's own resident memory, as last scraped
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	0.05	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_p99_ms	0.30	median evalTotalTime of 5, histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="app"}[20s])))
+ca/classic-10	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30063	
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	1006	label sets touched at start
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	1447001	GET /metrics, text format
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	15099	sample lines in the text format
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	15702	prometheus_tsdb_head_series
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	15104	count({job="app"}), including up and scrape_* series
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	1006	series of http_requests_total
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	14084	series of http_request_duration_seconds*
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	15099	scrape_samples_scraped of the last scrape
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0364	average over the run
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	119013376	Prometheus resident memory
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	37693168	Prometheus Go heap in use
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	19517440	the app's own resident memory, as last scraped
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	0.94	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_p99_ms	11.26	median evalTotalTime of 5, histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="app"}[20s])))
+ca/classic-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30288	
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	10006	label sets touched at start
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	14423511	GET /metrics, text format
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	150099	sample lines in the text format
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	150702	prometheus_tsdb_head_series
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	150104	count({job="app"}), including up and scrape_* series
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	10006	series of http_requests_total
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	140084	series of http_request_duration_seconds*
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	150099	scrape_samples_scraped of the last scrape
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.2134	average over the run
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	434241536	Prometheus resident memory
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	297295768	Prometheus Go heap in use
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	64516096	the app's own resident memory, as last scraped
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	8.84	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_p99_ms	138.88	median evalTotalTime of 5, histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job="app"}[20s])))
+ca/classic-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	31344	
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	1006	label sets touched at start
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	364072	GET /metrics, text format
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	4033	sample lines in the text format
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	2624	prometheus_tsdb_head_series
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	2026	count({job="app"}), including up and scrape_* series
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	1006	series of http_requests_total
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	1006	series of http_request_duration_seconds*
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	2021	scrape_samples_scraped of the last scrape
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0357	average over the run
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	92274688	Prometheus resident memory
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	18147224	Prometheus Go heap in use
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	27398144	the app's own resident memory, as last scraped
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	1.53	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_p99_ms	6.06	median evalTotalTime of 5, histogram_quantile(0.99, sum(rate(http_request_duration_seconds{job="app"}[20s])))
+ca/native-1000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30190	
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	10006	label sets touched at start
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	3628538	GET /metrics, text format
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	40033	sample lines in the text format
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	20624	prometheus_tsdb_head_series
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	20026	count({job="app"}), including up and scrape_* series
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	10006	series of http_requests_total
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	10006	series of http_request_duration_seconds*
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	20021	scrape_samples_scraped of the last scrape
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.1132	average over the run
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	148635648	Prometheus resident memory
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	60951480	Prometheus Go heap in use
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	90181632	the app's own resident memory, as last scraped
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	9.09	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_p99_ms	20.42	median evalTotalTime of 5, histogram_quantile(0.99, sum(rate(http_request_duration_seconds{job="app"}[20s])))
+ca/native-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30518	
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	10006	label sets touched at start
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	560861	GET /metrics, text format
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	10015	sample lines in the text format
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	10618	prometheus_tsdb_head_series
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	10020	count({job="app"}), including up and scrape_* series
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	10006	series of http_requests_total
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	0	series of http_request_duration_seconds*
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	10015	scrape_samples_scraped of the last scrape
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0474	average over the run
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	102760448	Prometheus resident memory
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	41589464	Prometheus Go heap in use
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	28733440	the app's own resident memory, as last scraped
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	12.93	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/raw-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30242	
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	0	0 means no limit
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	10006	label sets touched at start
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	1852	GET /metrics, text format
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	15	sample lines in the text format
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	1	
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	618	prometheus_tsdb_head_series
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	20	count({job="app"}), including up and scrape_* series
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	6	series of http_requests_total
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	0	series of http_request_duration_seconds*
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	15	scrape_samples_scraped of the last scrape
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0027	average over the run
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	77594624	Prometheus resident memory
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	12347416	Prometheus Go heap in use
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	0	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	13111296	the app's own resident memory, as last scraped
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	0.06	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/template-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30122	
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	config	sample_limit	5000	
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	label_sets	10006	label sets touched at start
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_bytes	720950	GET /metrics, text format
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	exposition_lines	10015	sample lines in the text format
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	up	0	
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	head_series	5603	prometheus_tsdb_head_series
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	app_series	5	count({job="app"}), including up and scrape_* series
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	requests_series	0	series of http_requests_total
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	duration_series	0	series of http_request_duration_seconds*
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_scraped	10015	scrape_samples_scraped of the last scrape
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrape_duration_s	0.0480	average over the run
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_rss_bytes	97386496	Prometheus resident memory
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prom_heap_alloc_bytes	30092336	Prometheus Go heap in use
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exceeded_sample_limit	15	prometheus_target_scrapes_exceeded_sample_limit_total
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	app_rss_bytes	none	the app's own resident memory, as last scraped
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	query_requests_ms	0.34	median evalTotalTime of 5, sum by (route, status) (rate(http_requests_total{job="app"}[20s]))
+ca/limit-10000	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	measured_after_ms	30121	

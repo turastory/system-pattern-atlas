@@ -36,6 +36,7 @@ export const STORY: Record<
         term: "히스토그램 집계",
         gloss:
           "인스턴스마다 지연 구간(버킷)별 요청 수를 세어 두고, 그 수를 먼저 더한 뒤 분위수를 구하는 방법입니다.",
+        slug: "metric-types",
       },
       {
         term: "표본 수",
@@ -139,6 +140,7 @@ export const STORY: Record<
         term: "Aggregating histograms",
         gloss:
           "Counting requests per latency bucket on every instance, adding the counts first, and only then computing the quantile.",
+        slug: "metric-types",
       },
       {
         term: "Sample count",

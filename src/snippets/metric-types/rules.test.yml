@@ -1,0 +1,57 @@
+# promtool test rules rules.test.yml
+rule_files:
+  - rules.yml
+evaluation_interval: 1m
+tests:
+  # Instance a restarts just after the 5-minute scrape and its counter starts again from 0, so
+  # the next scrape reads 60. It served 60 requests a minute throughout, and rate() still says 1
+  # per second. Requests served between the last scrape and a crash are never seen.
+  - interval: 1m
+    input_series:
+      - series: 'demo_requests_total{job="demo", instance="a"}'
+        values: "0+60x5 60+60x4"
+    promql_expr_test:
+      - expr: job:demo_requests:rate5m
+        eval_time: 8m
+        exp_samples:
+          - labels: 'job:demo_requests:rate5m{job="demo"}'
+            value: 1
+      - expr: resets(demo_requests_total[10m])
+        eval_time: 10m
+        exp_samples:
+          - labels: '{job="demo", instance="a"}'
+            value: 1
+  # Two instances: a answers 100 requests a minute, 96 of them within 250 ms; b answers 20, all
+  # between 250 and 500 ms. Summed by le there are 96, 120 and 120 a minute in the buckets, so
+  # the 0.9-quantile (rank 108) is interpolated inside (0.25, 0.5]:
+  # 0.25 + 0.25 * (108 - 96) / (120 - 96) = 0.375. The 0.99-quantile lands near the top of the
+  # same bucket, over the 400 ms alert threshold.
+  - interval: 1m
+    input_series:
+      - series: 'demo_request_duration_seconds_bucket{job="demo", instance="a", le="0.25"}'
+        values: "0+96x10"
+      - series: 'demo_request_duration_seconds_bucket{job="demo", instance="a", le="0.5"}'
+        values: "0+100x10"
+      - series: 'demo_request_duration_seconds_bucket{job="demo", instance="a", le="+Inf"}'
+        values: "0+100x10"
+      - series: 'demo_request_duration_seconds_bucket{job="demo", instance="b", le="0.25"}'
+        values: "0+0x10"
+      - series: 'demo_request_duration_seconds_bucket{job="demo", instance="b", le="0.5"}'
+        values: "0+20x10"
+      - series: 'demo_request_duration_seconds_bucket{job="demo", instance="b", le="+Inf"}'
+        values: "0+20x10"
+    promql_expr_test:
+      - expr: job:demo_request_duration_seconds:p90_5m
+        eval_time: 10m
+        exp_samples:
+          - labels: 'job:demo_request_duration_seconds:p90_5m{job="demo"}'
+            value: 0.375
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: DemoRequestsSlow
+        exp_alerts:
+          - exp_labels:
+              job: demo
+              severity: ticket
+            exp_annotations:
+              summary: 99th percentile request duration across all instances is over 400 ms
