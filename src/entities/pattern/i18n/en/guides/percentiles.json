@@ -1,0 +1,64 @@
+{
+  "whenToUse": [
+    "When defining latency indicators or SLOs. The Google SRE book treats most metrics as distributions rather than averages and uses percentiles for indicators. User studies have shown that people typically prefer a slightly slower system to one with high variance in response time, so some SRE teams focus only on high percentile values.",
+    "When most requests are fast and a few are slow. The mean then lands above the typical request and far below the slow ones. In the recorded local run, with the server paused for 2 of 40 s, the mean was 28.27 ms, p50 2.41 ms and p99 806.61 ms.",
+    "When combining latency from several instances into one number. Add the histogram bucket counts first, then compute the quantile. The Prometheus docs mark averaging a summary's quantiles as bad and sum by (le) followed by histogram_quantile as good. In the recorded run the average of four p99s showed a real p99 of 503.06 ms as 208.46 ms, and one of 15.97 ms as 209.46 ms.",
+    "When one request waits on several backends together. The Google SRE book notes that the 99th percentile of one backend can easily become the median response of your frontend. In the recorded run, calling 100 backends made 66.7% of user requests slower than the backend p99."
+  ],
+  "whenNotToUse": [
+    "When reading a high percentile over few samples. A nearest-rank p99 differs from the maximum only from 100 samples on, and p99.9 needs 1,000. In the recorded run, p99 over windows of 100 requests ranged from 2.66 ms to 59.09 ms.",
+    "When precomputed quantiles must be combined later. A Prometheus summary exports only the quantiles and sliding window picked at instrumentation time; other quantiles and windows cannot be calculated later, and summaries are not aggregatable. Use a histogram instead.",
+    "When the load generator waits for each response before sending the next request. It sends fewer requests during slow periods, so high percentiles come out lower than reality. In the wrk2 README example, a 1.4 s disruption gave a corrected 99th percentile of 1.27 s and an uncorrected one of 6.04 ms."
+  ],
+  "cases": [
+    {
+      "title": "Amazon: SLAs at the 99.9th percentile",
+      "scenario": "An SLA stated in terms of mean or median does not address customers at the high end of the distribution, so SLAs are expressed and measured at the 99.9th percentile. Choosing 99.9% over an even higher percentile came from a cost-benefit analysis that showed a significant increase in cost to improve performance that much. In the December 2006 peak season, Dynamo's 99.9th-percentile read and write latencies were an order of magnitude higher than the averages.",
+      "sourceLabel": "DeCandia et al.: Dynamo, Amazon's Highly Available Key-value Store (SOSP 2007)",
+      "sourceUrl": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "title": "Google SRE: the slow 5% an average does not show",
+      "scenario": "In the system of Figure 4-1 a typical request is served in about 50 ms, but 5% of requests are 20 times slower. Monitoring and alerting based only on the average latency would show no change in behavior over the course of the day. The same figure plots the 50th, 85th, 95th and 99th percentile latencies.",
+      "sourceLabel": "Google SRE book, ch. 4 Service Level Objectives",
+      "sourceUrl": "https://sre.google/sre-book/service-level-objectives/"
+    },
+    {
+      "title": "Prometheus: histograms and summaries",
+      "scenario": "A histogram exports bucket counts, the server estimates quantiles with histogram_quantile, and instances can be added together while the bucket boundaries match. The error is limited by the width of the bucket the quantile is located in. With request durations almost all close to 220 ms, the bucket estimate was 295 ms; after the distribution moved to 320 ms, the 95th percentile was estimated at 443 ms.",
+      "sourceLabel": "Prometheus docs: Histograms and summaries",
+      "sourceUrl": "https://prometheus.io/docs/practices/histograms/"
+    },
+    {
+      "title": "Elasticsearch: percentiles aggregation as an approximation",
+      "scenario": "The percentiles aggregation approximates percentiles with the TDigest algorithm and returns the 1st, 5th, 25th, 50th, 75th, 95th and 99th percentiles by default. The default compression is 100, and extreme percentiles such as the 99th are more accurate than less extreme ones. HDR Histogram is an alternative implementation for latency measurements.",
+      "sourceLabel": "Elastic Docs: Percentiles aggregation",
+      "sourceUrl": "https://www.elastic.co/docs/reference/aggregations/search-aggregations-metrics-percentile-aggregation"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Tail Latency Amplification",
+      "slug": "tail-latency-amplification",
+      "reason": "The failure percentiles reveal. When one request waits on many servers, one server's rare p99 becomes common latency for user requests."
+    },
+    {
+      "name": "Coordinated Omission",
+      "slug": "coordinated-omission",
+      "reason": "An error on the measuring side. When a load tool skips requests during slow periods, measured high percentiles come out lower than reality."
+    },
+    {
+      "name": "Hedged Requests",
+      "slug": "hedged-requests",
+      "reason": "A remedy driven by a percentile. The Tail at Scale sends the second request only after the first has been outstanding for more than the 95th-percentile expected latency, limiting the additional load to about 5%."
+    },
+    {
+      "name": "Metric Types",
+      "reason": "Decides what percentiles are computed from. Percentiles across instances must be computed from aggregated histograms, not by averaging per-instance values."
+    },
+    {
+      "name": "SLI and SLO",
+      "reason": "Uses percentiles as targets. The SLO examples in the Google SRE book set latency targets as percentiles, such as 99% of Get RPC calls completing in less than 100 ms."
+    }
+  ]
+}

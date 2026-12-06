@@ -63,6 +63,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "백분위수와 평균",
+      slug: "percentiles",
       reason:
         "꼬리 지연을 드러내는 측정입니다. 평균은 꼬리와 그 변화를 가리므로, p99 같은 높은 백분위수를 봐야 이 장애가 일찍 보입니다.",
     },

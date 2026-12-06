@@ -1,0 +1,13 @@
+# p99 latency of a service that runs on several instances, from a classic histogram.
+# http_server_request_duration_seconds: OpenTelemetry HTTP server duration as Prometheus stores
+# it, one series per instance and bucket boundary (le).
+groups:
+  - name: latency-percentiles
+    rules:
+      # Each instance's own p99, for finding the slow instance.
+      - record: instance:http_server_request_duration_seconds:p99_5m
+        expr: histogram_quantile(0.99, sum by (job, instance, le) (rate(http_server_request_duration_seconds_bucket[5m])))
+      # The service's p99: add the bucket counts of every instance first, then take the
+      # quantile. Averaging the per-instance p99 above gives a number that is not a percentile.
+      - record: job:http_server_request_duration_seconds:p99_5m
+        expr: histogram_quantile(0.99, sum by (job, le) (rate(http_server_request_duration_seconds_bucket[5m])))

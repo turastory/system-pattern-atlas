@@ -58,6 +58,7 @@ export const STORY: Record<
         term: "백분위 지연",
         gloss:
           "지연을 작은 순서로 늘어놓았을 때 그 비율 지점의 값입니다. p99는 요청 100건 중 99건이 그 안에 끝나는 값입니다.",
+        slug: "percentiles",
       },
       {
         term: "지연 기반 격리",
@@ -176,6 +177,7 @@ export const STORY: Record<
         term: "Percentile latency",
         gloss:
           "The latency below which a given share of requests finish. p99 is the value 99 of 100 requests stay under.",
+        slug: "percentiles",
       },
       {
         term: "Latency-induced probation",

@@ -1,0 +1,5 @@
+{
+  "summary": "Averages hide the slow few, so latency is read as percentiles.",
+  "description": "When most requests are fast and a few are much slower, the average latency shows neither the typical request nor the slow ones. Percentiles line latencies up and read the values at 50%, 99% and 99.9%, which show the typical case and a plausible worst case together. Percentiles cannot be averaged, so the value for several instances comes from adding their histogram bucket counts first, and higher percentiles need more samples. When one request waits on many backends, a backend's p99 easily becomes the users' median.",
+  "aliases": ["p99", "p50", "p99.9", "tail latency", "percentile", "median", "histogram_quantile"]
+}

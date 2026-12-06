@@ -1,0 +1,57 @@
+{
+  "origin": "The term was coined by Gil Tene of Azul Systems. He modified wrk into wrk2, which produces a constant throughput load and measures latency from the time a request should have been sent, and its README explains the problem in detail. wrk2 uses HdrHistogram, which he also created. His QCon San Francisco 2015 talk How NOT to Measure Latency also covers latency measurement pitfalls.",
+  "whenToUse": [
+    "When measuring high percentile latency with a load test. A tool that waits for each response before sending sends fewer requests during slow periods and leaves their latency out. In the recorded local run, two 1 s pauses measured with a closed loop gave p99 9.88 ms, and with an open loop 812.44 ms.",
+    "When a benchmark runs a fixed number of threads sending synchronous requests. The ScyllaDB blog treats YCSB results run without a throughput target as closed-model results and recommends setting a target and requesting latency correction. YCSB's measurement.interval defaults to op; intended measures from the intended start time.",
+    "When the whole service can pause for a moment, as in a GC pause or a held lock. The pause is short and rare, so a closed loop's records keep only one sample per loop. In the wrk2 README example a single 1.4 s disruption gave a corrected 99th percentile of 1.27 s and an uncorrected one of 6.04 ms, 200 times apart."
+  ],
+  "whenNotToUse": [
+    "When correcting afterwards a load whose request spacing is irregular. HdrHistogram's correction takes an expected interval and fills in values as if a request had been sent at every interval. When the real spacing varies, the filled-in values are only as right as that assumption.",
+    "When the data was already corrected at recording time. The HdrHistogram docs say the at-recording recordValueWithExpectedInterval and the post-recording copyCorrectedForCoordinatedOmission are mutually exclusive, and only one should be used on a given data set.",
+    "When the load generator cannot keep its schedule. An open loop has to hold every request that piles up during a pause, and k6's constant-arrival-rate continues to start iterations at the given rate only as long as VUs are available. In the recorded k6 run the test-wide VU count peaked at 447, while the closed scenario ran on 4 VUs."
+  ],
+  "cases": [
+    {
+      "title": "wrk2: a 1.4 s disruption and a 200x gap",
+      "scenario": "The Apache process was paused with ^Z for 1.4 s while the same load was measured. The 99th percentile measured from when each request should have been sent was 1.27 s; the traditional measurement gave 6.04 ms. Even in a run without a pause, the 99th percentile showed a ~2x ratio between the two.",
+      "sourceLabel": "giltene/wrk2 README",
+      "sourceUrl": "https://github.com/giltene/wrk2"
+    },
+    {
+      "title": "YCSB: measuring from the intended start",
+      "scenario": "The notes say the original YCSB controlled load by response time, did not account for missing time, and measured from the beginning of the request rather than its intended beginning. The patch brought in HdrHistogram and added measurement.interval=intended, which measures from the intended start when -target sets a schedule, and both, which records the two. The default is op.",
+      "sourceLabel": "YCSB core/CHANGES.md",
+      "sourceUrl": "https://github.com/brianfrankcooper/YCSB/blob/master/core/CHANGES.md"
+    },
+    {
+      "title": "k6: closed and open models",
+      "scenario": "In a closed model the execution time of each iteration dictates the number of iterations executed, and when the target slows down the arrival rate of new iterations tapers off. The k6 docs note that some testing literature calls this problem coordinated omission. The constant-arrival-rate and ramping-arrival-rate executors are the open model, starting iterations independently of system response.",
+      "sourceLabel": "Grafana k6 docs: Open and closed models",
+      "sourceUrl": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/"
+    },
+    {
+      "title": "HdrHistogram: recording with an expected interval",
+      "scenario": "The example takes a system sampled every 10 ms that answers in 1 ms for 100 seconds, then pauses for 100 seconds and records a single 100 second sample. Recorded as is, ~99.99% of results show at 1 ms or below. Recorded with recordValueWithExpectedInterval, only ~50% do.",
+      "sourceLabel": "HdrHistogram README",
+      "sourceUrl": "https://github.com/HdrHistogram/HdrHistogram"
+    },
+    {
+      "title": "ScyllaDB: avoiding coordinated omission in benchmark setups",
+      "scenario": "The post describes the measuring system coordinating with the system being measured in a way that avoids measuring outliers, and adds that it also misses sending requests. Latency is corrected as the gap between the intended and actual send time plus the service time. It gives YCSB with a throughput target and measurement.interval=both, and cassandra-stress at a fixed rate, as examples.",
+      "sourceLabel": "ScyllaDB blog: On Coordinated Omission (2021)",
+      "sourceUrl": "https://www.scylladb.com/2021/04/22/on-coordinated-omission/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Percentiles vs Averages",
+      "slug": "percentiles",
+      "reason": "The measure coordinated omission distorts. When load tools skip requests during slow periods, measured high percentiles come out lower than reality."
+    },
+    {
+      "name": "Tail Latency Amplification",
+      "slug": "tail-latency-amplification",
+      "reason": "A failure that high percentiles reveal. One backend's rare slow response becomes common latency for fan-out requests, so a backend's high percentiles have to be measured correctly to judge the amplification."
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+date	2026-12-06
+go_image	golang:1.26
+go_version	go1.26.11
+prom_image	prom/prometheus:v3.8.0
+promtool_check	SUCCESS: 2 rules found
+promtool_test	SUCCESS
+summary	scenario	count	mean_ms	p50_ms	p90_ms	p99_ms	p999_ms	max_ms	over_50ms
+summary	open-intended	20000	28.27	2.41	6.60	806.61	983.25	1004.43	956
+summary	open-send	20000	27.39	1.78	3.81	806.22	982.44	1003.88	956
+instance	scenario	instance	share	stalled	count	p99_ms
+instance	busy	0	40	true	3200	805.72
+instance	busy	1	30	false	2400	10.02
+instance	busy	2	20	false	1600	8.88
+instance	busy	3	10	false	800	9.22
+merge	scenario	count	avg_of_p99_ms	merged_p99_ms	bucket_p99_ms
+merge	busy	8000	208.46	503.06	512.35
+instance	quiet	0	40	false	3200	13.53
+instance	quiet	1	30	false	2400	11.24
+instance	quiet	2	20	false	1600	13.13
+instance	quiet	3	10	true	800	799.91
+merge	quiet	8000	209.46	15.97	20.92
+summary	samples-all	30000	3.70	2.49	6.19	25.96	42.98	60.11	14
+window	size	windows	q	min_ms	median_ms	max_ms	max_share
+window	100	300	0.99	2.66	18.15	59.09	0.00
+window	100	300	0.999	2.68	26.03	60.11	1.00
+window	1000	30	0.99	16.93	23.26	52.22	0.00
+window	1000	30	0.999	27.38	30.64	59.09	0.00
+window	10000	3	0.99	23.45	24.30	30.08	0.00
+window	10000	3	0.999	32.84	32.84	52.22	0.00
+backend	calls	p50_ms	p99_ms
+backend	5000	1.77	21.02
+fanout	n	requests	p50_ms	p99_ms	over_backend_p99	formula
+fanout	1	1000	1.68	16.46	0.0070	0.0100
+fanout	5	1000	2.01	29.73	0.0500	0.0490
+fanout	20	1000	2.66	30.83	0.2090	0.1821
+fanout	100	1000	25.34	42.57	0.6670	0.6340

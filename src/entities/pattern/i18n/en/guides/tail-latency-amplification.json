@@ -50,6 +50,7 @@
     },
     {
       "name": "Percentiles vs Averages",
+      "slug": "percentiles",
       "reason": "The measurement that reveals the tail. Averages obscure the tail and changes in it, so a high percentile such as p99 shows this failure early."
     },
     {

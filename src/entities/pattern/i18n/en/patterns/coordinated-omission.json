@@ -1,0 +1,13 @@
+{
+  "summary": "A load generator waits on slow responses and sends fewer requests, so the latency of slow periods is left out of measurements.",
+  "description": "A load generator that sends the next request only after the previous response stops when the service stops. The requests it should have sent during the pause are never sent, so the measurement keeps one slow record per loop and high percentile latencies come out far lower than reality. Sending on a fixed schedule and measuring latency from the time each request should have been sent avoids the omission. Results already recorded can be corrected by filling in the missing samples at the expected interval.",
+  "aliases": [
+    "CO",
+    "closed loop",
+    "open loop",
+    "closed model",
+    "open model",
+    "wrk2",
+    "HdrHistogram"
+  ]
+}

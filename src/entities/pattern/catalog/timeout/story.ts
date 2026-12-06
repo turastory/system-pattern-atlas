@@ -135,6 +135,7 @@ export const STORY: Record<
         term: "지연 백분위",
         gloss:
           "응답 시간을 줄 세운 순위 값입니다. p99.9는 응답 1000개 중 999개가 이 시간 안에 끝난다는 뜻입니다.",
+        slug: "percentiles",
       },
       {
         term: "connect_timeout",
@@ -231,6 +232,7 @@ export const STORY: Record<
         term: "Latency percentile",
         gloss:
           "A rank in the sorted reply times. The p99.9 is the time 999 of 1000 replies finish within.",
+        slug: "percentiles",
       },
       {
         term: "connect_timeout",
