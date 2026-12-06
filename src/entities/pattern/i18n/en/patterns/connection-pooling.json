@@ -1,0 +1,14 @@
+{
+  "summary": "Keep the connections you open and reuse them.",
+  "description": "A pattern that keeps opened database connections in a pool and lends them to the next request, instead of opening and closing one per request. PostgreSQL starts a backend process and runs authentication for every connection, so reusing connections pays that cost only on the first request. In exchange, the pools together must stay under the server's max_connections, and requests wait for a connection when the pool is too small. PgBouncer's transaction pooling lends a server connection only for a transaction to serve more clients, but session state no longer follows the client.",
+  "aliases": [
+    "pool",
+    "connection pool",
+    "database connection pool",
+    "pg.Pool",
+    "PgBouncer",
+    "transaction pooling",
+    "SetMaxOpenConns",
+    "max_connections"
+  ]
+}

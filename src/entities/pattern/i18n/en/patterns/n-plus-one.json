@@ -1,0 +1,14 @@
+{
+  "summary": "One query for the list, then one more query per item.",
+  "description": "An antipattern that loads a list with one query, then sends one more query per item for its associated data. It often comes from an ORM's lazy loading reading an association inside a loop, where the code looks like reading a property. Each query is fast, but round trips pile up with the number of items, so it slows down with the page size and the distance to the database. Loading the association with a JOIN (eager loading) or asking for every key it needs in one IN query (preloading) takes the query count off the number of items.",
+  "aliases": [
+    "N+1 problem",
+    "N+1 selects",
+    "lazy loading",
+    "lazy load",
+    "eager loading",
+    "includes",
+    "select_related",
+    "prefetch_related"
+  ]
+}

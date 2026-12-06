@@ -1,0 +1,776 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	request	11.34	connect_ms=8.13 tcp_ms=0.14 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.4	client	request	5.70	connect_ms=3.91 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.1	client	request	4.10	connect_ms=2.66 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.2	client	request	4.65	connect_ms=3.20 tcp_ms=0.18 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.8	client	request	4.40	connect_ms=2.74 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.2	client	request	5.75	connect_ms=3.77 tcp_ms=0.16 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	36.0	client	request	6.18	connect_ms=3.80 tcp_ms=0.32 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	42.2	client	request	4.68	connect_ms=2.90 tcp_ms=0.21 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	46.9	client	request	4.71	connect_ms=3.22 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.6	client	request	5.35	connect_ms=3.25 tcp_ms=0.12 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	57.0	client	request	4.40	connect_ms=3.04 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	61.4	client	request	4.47	connect_ms=2.73 tcp_ms=0.18 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.8	client	request	5.80	connect_ms=3.20 tcp_ms=0.16 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	71.6	client	request	5.73	connect_ms=4.00 tcp_ms=0.19 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	77.4	client	request	4.44	connect_ms=2.78 tcp_ms=0.15 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.8	client	request	4.51	connect_ms=2.89 tcp_ms=0.15 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	86.3	client	request	4.56	connect_ms=2.88 tcp_ms=0.14 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	90.9	client	request	4.37	connect_ms=2.87 tcp_ms=0.18 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.3	client	request	4.37	connect_ms=2.73 tcp_ms=0.14 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.6	client	request	4.43	connect_ms=2.82 tcp_ms=0.14 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	104.1	client	request	4.59	connect_ms=2.85 tcp_ms=0.15 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	108.7	client	request	4.33	connect_ms=2.81 tcp_ms=0.18 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	113.0	client	request	4.73	connect_ms=3.04 tcp_ms=0.13 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	117.7	client	request	5.00	connect_ms=3.23 tcp_ms=0.19 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	122.7	client	request	4.92	connect_ms=3.17 tcp_ms=0.26 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	127.7	client	request	4.71	connect_ms=3.09 tcp_ms=0.16 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	132.4	client	request	4.64	connect_ms=2.99 tcp_ms=0.14 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	137.0	client	request	4.97	connect_ms=3.17 tcp_ms=0.16 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	142.0	client	request	4.72	connect_ms=3.00 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	146.7	client	request	4.58	connect_ms=2.95 tcp_ms=0.15 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	151.3	client	request	5.14	connect_ms=3.25 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	156.5	client	request	5.28	connect_ms=3.34 tcp_ms=0.20 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	161.7	client	request	5.22	connect_ms=3.44 tcp_ms=0.19 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	167.0	client	request	4.93	connect_ms=3.13 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	171.9	client	request	5.32	connect_ms=3.42 tcp_ms=0.16 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	177.2	client	request	5.44	connect_ms=3.48 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	182.7	client	request	5.60	connect_ms=3.19 tcp_ms=0.15 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	188.3	client	request	5.35	connect_ms=3.42 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	193.6	client	request	4.90	connect_ms=3.10 tcp_ms=0.17 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	198.6	client	request	4.75	connect_ms=2.96 tcp_ms=0.15 scram_iterations=4096
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	968.6	client	elapsed_ms	968.6	requests=200 sequential
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	requests_per_s	206	
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connections_opened	200	
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connect_p50_ms	2.88	
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	query_p50_ms	0.43	
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	file	snippet_sha256	938cf0ba8edb8fe8f4484e59b9b80c052207db24b95854425c434475688a8044	pgbouncer.ini PgBouncer was started with
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	bouncer	version	PgBouncer 1.26.1	pgbouncer --version, PGDG apt in postgres:17.12
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	settings	max_connections=100 password_encryption=scram-sha-256 reserved_connections=0 scram_iterations=4096 superuser_reserved_connections=3	pg_settings
+cp/connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	hba	local all all  trust; host all all 127.0.0.1 trust; host all all ::1 trust; local replication all  trust; host replication all 127.0.0.1 trust; host replication all ::1 trust; host all all all scram-sha-256	pg_hba_file_rules
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	request	10.73	connect_ms=8.89 opened
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.7	client	request	0.90	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.6	client	request	0.80	acquire_ms=0.01 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.4	client	request	0.49	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.9	client	request	0.75	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.7	client	request	0.57	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.3	client	request	0.61	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.9	client	request	0.90	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.8	client	request	1.00	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.8	client	request	0.87	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.7	client	request	0.85	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.5	client	request	0.99	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.5	client	request	0.93	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.4	client	request	0.75	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.2	client	request	0.61	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.8	client	request	0.81	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.6	client	request	0.67	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.3	client	request	0.78	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.1	client	request	1.05	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.1	client	request	0.74	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.9	client	request	1.00	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.9	client	request	0.72	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.6	client	request	0.63	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.2	client	request	0.49	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.7	client	request	0.47	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.2	client	request	0.55	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.7	client	request	0.42	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.2	client	request	0.48	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.6	client	request	0.52	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.2	client	request	0.56	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.7	client	request	0.51	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.2	client	request	0.39	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.6	client	request	0.40	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.0	client	request	0.39	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.4	client	request	0.37	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.8	client	request	0.56	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.4	client	request	0.37	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.7	client	request	0.36	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.1	client	request	0.36	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.4	client	request	0.39	acquire_ms=0.00 reused
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.3	client	elapsed_ms	91.3	requests=200 sequential
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	requests_per_s	2190	
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connections_opened	1	
+cp/pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	query_p50_ms	0.35	
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	2.84	SELECT 1 through the 1 ms each-way proxy
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	request	14.11	connect_ms=10.73 tcp_ms=0.26 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.2	client	request	17.74	connect_ms=12.43 tcp_ms=0.26 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.9	client	request	19.13	connect_ms=14.22 tcp_ms=0.24 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.1	client	request	20.82	connect_ms=16.73 tcp_ms=0.22 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	71.9	client	request	19.67	connect_ms=15.94 tcp_ms=0.34 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.6	client	request	35.71	connect_ms=32.04 tcp_ms=0.32 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	127.3	client	request	16.05	connect_ms=11.89 tcp_ms=0.27 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	143.4	client	request	26.08	connect_ms=16.81 tcp_ms=0.59 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	169.6	client	request	31.50	connect_ms=24.00 tcp_ms=3.10 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	201.1	client	request	33.54	connect_ms=25.07 tcp_ms=0.31 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	234.7	client	request	21.34	connect_ms=17.72 tcp_ms=0.61 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	256.0	client	request	26.33	connect_ms=21.78 tcp_ms=0.40 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	282.4	client	request	25.84	connect_ms=20.56 tcp_ms=0.29 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	308.2	client	request	23.72	connect_ms=18.99 tcp_ms=0.63 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	332.0	client	request	28.02	connect_ms=23.87 tcp_ms=0.34 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	360.0	client	request	22.85	connect_ms=17.84 tcp_ms=0.33 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	382.9	client	request	21.97	connect_ms=17.01 tcp_ms=0.59 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	404.9	client	request	35.47	connect_ms=26.97 tcp_ms=1.15 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	440.4	client	request	29.39	connect_ms=24.51 tcp_ms=0.40 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	469.8	client	request	20.68	connect_ms=16.53 tcp_ms=0.30 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	490.4	client	request	18.29	connect_ms=14.31 tcp_ms=0.20 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	508.7	client	request	18.07	connect_ms=14.27 tcp_ms=0.21 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	526.8	client	request	24.14	connect_ms=19.17 tcp_ms=0.16 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	551.0	client	request	19.55	connect_ms=15.81 tcp_ms=0.27 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	570.5	client	request	19.04	connect_ms=15.54 tcp_ms=0.36 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	589.6	client	request	17.02	connect_ms=11.89 tcp_ms=0.25 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	606.6	client	request	26.77	connect_ms=22.26 tcp_ms=0.74 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	633.4	client	request	18.64	connect_ms=14.73 tcp_ms=0.37 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	652.1	client	request	18.86	connect_ms=15.08 tcp_ms=0.28 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	670.9	client	request	19.22	connect_ms=15.32 tcp_ms=0.28 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	690.2	client	request	21.14	connect_ms=17.19 tcp_ms=0.26 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	711.3	client	request	25.60	connect_ms=21.47 tcp_ms=0.22 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	736.9	client	request	34.98	connect_ms=31.64 tcp_ms=0.27 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	771.9	client	request	23.52	connect_ms=19.20 tcp_ms=0.29 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	795.4	client	request	20.04	connect_ms=16.37 tcp_ms=0.57 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	815.5	client	request	18.24	connect_ms=14.50 tcp_ms=0.19 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	833.7	client	request	22.79	connect_ms=14.27 tcp_ms=0.33 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	856.5	client	request	18.06	connect_ms=14.64 tcp_ms=0.21 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	874.6	client	request	14.54	connect_ms=11.32 tcp_ms=0.23 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	889.1	client	request	16.89	connect_ms=13.58 tcp_ms=0.21 scram_iterations=4096
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4381.4	client	elapsed_ms	4381.4	requests=200 sequential
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	requests_per_s	46	
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connections_opened	200	
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connect_p50_ms	16.02	
+cp/rtt-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	query_p50_ms	3.86	
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.74	SELECT 1 through the 1 ms each-way proxy
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	request	23.66	connect_ms=18.15 opened
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.7	client	request	3.94	acquire_ms=0.01 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.6	client	request	4.11	acquire_ms=0.01 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.8	client	request	4.04	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.8	client	request	3.53	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.3	client	request	3.65	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.0	client	request	3.92	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	46.9	client	request	4.21	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.1	client	request	3.61	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	54.8	client	request	3.71	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.5	client	request	4.95	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.4	client	request	4.76	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	68.2	client	request	3.78	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.0	client	request	3.44	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	75.4	client	request	4.07	acquire_ms=0.01 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	79.5	client	request	4.72	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.2	client	request	3.92	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	88.1	client	request	4.42	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	92.5	client	request	3.52	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	96.1	client	request	5.20	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	101.3	client	request	3.55	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	104.8	client	request	3.56	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	108.4	client	request	4.03	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	112.4	client	request	7.26	acquire_ms=0.01 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	119.7	client	request	3.38	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	123.1	client	request	3.73	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	126.8	client	request	3.73	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	130.5	client	request	5.71	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	136.2	client	request	5.10	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	141.3	client	request	3.97	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	145.3	client	request	6.37	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	151.7	client	request	3.89	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	155.6	client	request	4.02	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	159.6	client	request	3.59	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	163.2	client	request	3.46	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	166.6	client	request	4.82	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	171.5	client	request	3.61	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	175.1	client	request	2.77	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	177.8	client	request	3.53	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	181.4	client	request	3.52	acquire_ms=0.00 reused
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	962.1	client	elapsed_ms	962.1	requests=200 sequential
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	requests_per_s	208	
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connections_opened	1	
+cp/rtt-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	query_p50_ms	3.87	
+cp/burst-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/burst-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1397.2	client	elapsed_ms	1397.2	requests=2000 workers=50
+cp/burst-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	requests_per_s	1431	
+cp/burst-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	34.21	
+cp/burst-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	56.60	
+cp/burst-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+cp/burst-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connections_opened	2000	
+cp/burst-connect	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	backends_max	33	pg_stat_activity, role app, sampled every 10 ms
+cp/burst-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/burst-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.7	client	elapsed_ms	95.7	requests=2000 workers=50
+cp/burst-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	requests_per_s	20890	
+cp/burst-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	2.12	
+cp/burst-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	10.07	
+cp/burst-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+cp/burst-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connections_opened	10	
+cp/burst-pool	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	backends_max	10	pg_stat_activity, role app, sampled every 10 ms
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	settings	max_connections=100 superuser_reserved_connections=3 reserved_connections=0	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.2	app1	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	66.4	app2	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	102.8	app3	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	139.8	app4	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	174.4	app5	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	205.6	app6	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	237.6	app7	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	270.5	app8	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	309.8	app9	pool_open	10/10	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	346.7	app10	pool_open	6/10	refused=4 sqlstate=53300 message=remaining connection slots are reserved for roles with the SUPERUSER attribute
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	380.7	app11	pool_open	0/10	refused=10 sqlstate=53300 message=remaining connection slots are reserved for roles with the SUPERUSER attribute
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	414.6	app12	pool_open	0/10	refused=10 sqlstate=53300 message=remaining connection slots are reserved for roles with the SUPERUSER attribute
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	435.8	pg	backends	96	pg_stat_activity, role app
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	opened	96	wanted=120
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	refused	24	
+cp/instances	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	superuser_connect	ok	a superuser still connects into the reserved slots
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.4	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	42.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	62.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.8	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	106.2	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	126.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	146.6	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	167.9	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	189.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	211.2	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	232.3	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	253.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	273.4	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	294.0	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	314.9	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	335.6	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	357.3	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	377.9	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	399.2	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	419.6	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	442.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	464.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	487.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	508.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	532.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	556.4	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	579.5	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	600.4	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	620.3	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	642.2	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	662.1	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	683.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	704.1	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	727.8	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	751.4	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	773.3	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	793.2	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	813.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	835.0	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	856.7	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	878.4	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	899.7	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	920.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	940.4	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	961.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	981.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1002.6	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1023.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1045.2	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1064.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1085.4	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1105.8	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1127.2	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1151.1	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1174.0	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1197.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1225.2	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1246.7	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1267.8	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1287.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1309.8	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1332.2	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1353.3	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1374.0	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1395.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1418.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1439.6	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1462.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1485.3	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1505.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1528.4	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1548.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1568.9	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1589.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1610.1	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1630.4	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1651.8	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1672.0	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1692.4	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1714.6	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1737.3	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1758.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1780.2	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1824.0	pool	sample	5/1	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1845.4	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1865.3	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1886.2	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1909.1	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1934.0	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1957.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1979.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2000.4	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2021.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2044.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2067.2	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2087.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2111.2	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2132.0	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2152.9	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2173.5	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2194.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2214.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2236.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2259.0	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2280.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2302.4	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2324.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2345.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2366.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2390.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2410.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2432.3	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2454.0	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2476.2	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2497.3	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2517.4	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2538.9	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2559.6	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2580.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2602.9	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2625.3	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2645.0	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2667.2	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2690.8	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2712.3	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2732.3	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2754.2	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2774.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2793.9	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2815.0	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2835.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2857.1	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2878.8	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2900.4	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2920.9	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2943.0	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2964.6	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2986.7	pool	sample	3/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3009.5	pool	sample	2/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3031.5	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3054.9	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3077.9	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3100.4	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3123.4	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3145.8	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3168.1	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3190.0	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3212.1	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3233.8	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3262.9	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3285.6	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3313.0	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3334.5	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3358.0	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3381.7	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3404.5	client	requests	450	rate_per_s=150 duration_ms=3000 max=5 acquireTimeoutMillis=200
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	hold_mean_ms	22.82	acquire to release, SELECT pg_sleep(0.02)
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	offered_connections	3.42	rate x hold_mean (Little's law, L = lambda W)
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pool	in_use_mean	3.46	pool stats sampled about every 5 ms (sleep 5), 500 to 3000 ms
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	wait_p50_ms	0.00	
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	wait_p99_ms	2.69	
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	latency_p50_ms	22.06	
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	timeouts	0	of 450
+cp/little-150	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	completed_per_s	150	
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.7	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.7	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	60.9	pool	sample	5/1	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.8	pool	sample	5/1	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	102.7	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	125.0	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	147.1	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	167.5	pool	sample	4/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	188.5	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	210.6	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	238.1	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	260.6	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	282.2	pool	sample	5/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	304.0	pool	sample	5/3	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	326.3	pool	sample	5/3	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	348.9	pool	sample	5/3	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	370.5	pool	sample	5/3	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	391.5	pool	sample	5/3	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	411.6	pool	sample	5/2	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	433.3	pool	sample	5/2	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	455.5	pool	sample	5/2	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	478.3	pool	sample	5/2	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	499.6	pool	sample	5/2	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	522.8	pool	sample	5/2	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	544.8	pool	sample	5/4	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	566.2	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	588.3	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	611.0	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	632.3	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	655.2	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	678.6	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	701.8	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	724.2	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	746.3	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	768.3	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	792.2	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	813.8	pool	sample	5/9	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	834.9	pool	sample	5/10	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	856.9	pool	sample	5/10	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	878.8	pool	sample	5/10	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	899.9	pool	sample	5/10	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	921.6	pool	sample	5/9	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	944.9	pool	sample	5/9	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	967.0	pool	sample	5/9	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	991.9	pool	sample	5/10	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1012.7	pool	sample	5/9	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1034.0	pool	sample	5/9	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1055.5	pool	sample	5/9	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1077.0	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1097.9	pool	sample	5/13	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1118.4	pool	sample	5/13	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1139.1	pool	sample	5/12	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1159.4	pool	sample	5/12	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1182.9	pool	sample	5/12	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1203.4	pool	sample	5/11	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1225.6	pool	sample	5/11	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1247.0	pool	sample	5/11	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1268.3	pool	sample	5/11	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1290.7	pool	sample	5/11	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1312.1	pool	sample	5/10	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1333.4	pool	sample	5/10	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1355.8	pool	sample	5/15	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1378.2	pool	sample	5/15	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1399.0	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1420.7	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1443.9	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1465.4	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1488.0	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1509.5	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1534.0	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1557.2	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1578.5	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1599.2	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1620.3	pool	sample	5/18	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1642.4	pool	sample	5/18	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1666.2	pool	sample	5/18	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1692.4	pool	sample	5/19	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1714.5	pool	sample	5/19	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1736.6	pool	sample	5/19	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1757.3	pool	sample	5/18	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1778.8	pool	sample	5/18	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1800.0	pool	sample	5/18	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1820.8	pool	sample	5/17	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1843.9	pool	sample	5/17	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1865.9	pool	sample	5/17	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1886.5	pool	sample	5/17	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1907.2	pool	sample	5/16	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1935.2	pool	sample	5/21	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1958.0	pool	sample	5/22	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1980.0	pool	sample	5/22	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2000.8	pool	sample	5/22	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2022.3	pool	sample	5/21	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2045.6	pool	sample	5/22	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2066.7	pool	sample	5/21	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2088.9	pool	sample	5/21	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2109.7	pool	sample	5/21	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2132.1	pool	sample	5/21	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2152.1	pool	sample	5/20	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2173.2	pool	sample	5/20	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2195.4	pool	sample	5/25	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2217.1	pool	sample	5/24	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2237.6	pool	sample	5/24	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2261.5	pool	sample	5/24	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2284.5	pool	sample	5/24	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2305.7	pool	sample	5/24	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2326.1	pool	sample	5/23	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2346.8	pool	sample	5/23	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2367.3	pool	sample	5/26	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2389.8	pool	sample	5/27	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2409.1	pool	sample	5/27	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2431.2	pool	sample	5/26	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2455.6	pool	sample	5/27	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2477.7	pool	sample	5/27	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2497.7	pool	sample	5/26	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2519.1	pool	sample	5/26	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2539.2	pool	sample	5/25	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2562.2	pool	sample	5/25	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2584.1	pool	sample	5/25	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2604.7	pool	sample	5/30	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2626.7	pool	sample	5/30	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2650.2	pool	sample	5/30	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2672.9	pool	sample	5/29	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2695.1	pool	sample	5/30	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2715.3	pool	sample	5/29	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2738.7	pool	sample	5/29	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2760.0	pool	sample	5/29	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2781.9	pool	sample	5/29	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2805.1	pool	sample	5/29	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2826.5	pool	sample	5/28	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2849.5	pool	sample	5/28	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2872.6	pool	sample	5/29	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2893.5	pool	sample	5/28	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2914.5	pool	sample	5/28	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2937.2	pool	sample	5/28	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2958.4	pool	sample	5/27	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2980.7	pool	sample	5/27	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3005.1	pool	sample	5/26	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3028.4	pool	sample	5/21	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3049.7	pool	sample	5/16	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3072.4	pool	sample	5/11	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3094.4	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3117.3	pool	sample	5/1	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3140.4	pool	sample	1/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3163.6	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3186.3	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3209.0	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3231.7	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3253.3	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3277.8	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3301.6	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3334.5	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3357.4	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3380.4	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3401.0	client	requests	660	rate_per_s=220 duration_ms=3000 max=5 acquireTimeoutMillis=200
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	hold_mean_ms	23.58	acquire to release, SELECT pg_sleep(0.02)
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	offered_connections	5.19	rate x hold_mean (Little's law, L = lambda W)
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pool	in_use_mean	5.00	pool stats sampled about every 5 ms (sleep 5), 500 to 3000 ms
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	wait_p50_ms	70.03	
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	wait_p99_ms	139.67	
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	latency_p50_ms	93.61	
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	timeouts	0	of 660
+cp/little-220	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	completed_per_s	220	
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.4	pool	sample	5/2	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	42.0	pool	sample	5/3	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	62.5	pool	sample	5/4	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	83.6	pool	sample	5/6	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	105.2	pool	sample	5/7	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	126.6	pool	sample	5/9	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	146.8	pool	sample	5/10	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	167.8	pool	sample	5/11	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	189.5	pool	sample	5/13	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	209.3	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	231.9	pool	sample	5/20	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	258.0	pool	sample	5/23	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	279.7	pool	sample	5/25	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	300.7	pool	sample	5/26	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	326.2	pool	sample	5/29	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	346.6	pool	sample	5/30	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	368.2	pool	sample	5/31	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	388.6	pool	sample	5/32	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	409.9	pool	sample	5/34	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	430.6	pool	sample	5/35	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	452.3	pool	sample	5/36	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	472.5	pool	sample	5/37	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	495.3	pool	sample	5/39	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	516.4	pool	sample	5/41	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	538.2	pool	sample	5/42	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	558.6	pool	sample	5/45	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	582.1	pool	sample	5/50	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	603.5	pool	sample	5/52	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	626.6	pool	sample	5/54	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	648.9	pool	sample	5/55	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	671.4	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	691.8	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	713.8	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	734.9	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	756.1	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	777.2	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	797.7	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	819.2	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	839.3	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	860.2	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	881.9	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	903.1	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	923.6	pool	sample	5/61	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	943.5	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	963.9	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	985.1	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1005.9	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1025.6	pool	sample	5/55	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1047.6	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1068.7	pool	sample	5/55	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1089.2	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1109.2	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1129.3	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1148.9	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1168.6	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1189.1	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1208.9	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1228.5	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1249.5	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1270.5	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1292.1	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1313.2	pool	sample	5/61	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1334.3	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1355.4	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1376.9	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1398.0	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1419.9	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1440.4	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1462.4	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1483.4	pool	sample	5/61	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1504.7	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1525.8	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1549.1	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1569.9	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1591.0	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1611.3	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1631.1	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1652.1	pool	sample	5/55	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1673.8	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1695.1	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1716.4	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1737.6	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1759.8	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1779.9	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1799.8	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1820.6	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1841.0	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1862.7	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1883.7	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1904.8	pool	sample	5/55	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1926.3	pool	sample	5/61	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1946.9	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1968.1	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1990.1	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2010.7	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2031.7	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2052.4	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2073.2	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2093.3	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2113.6	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2135.1	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2158.9	pool	sample	5/61	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2178.7	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2201.7	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2222.5	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2243.7	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2265.7	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2288.5	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2308.9	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2328.6	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2350.5	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2372.2	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2392.6	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2413.4	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2435.0	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2456.5	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2477.3	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2498.8	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2519.4	pool	sample	5/55	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2542.6	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2564.4	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2586.6	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2606.9	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2629.6	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2651.0	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2672.0	pool	sample	5/56	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2693.9	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2715.3	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2735.7	pool	sample	5/61	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2756.9	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2776.9	pool	sample	5/59	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2799.3	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2820.6	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2840.5	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2860.7	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2883.4	pool	sample	5/57	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2904.0	pool	sample	5/61	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2926.3	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2950.8	pool	sample	5/60	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2972.4	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2994.2	pool	sample	5/58	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3013.9	pool	sample	5/52	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3036.6	pool	sample	5/44	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3059.2	pool	sample	5/37	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3081.2	pool	sample	5/35	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3103.2	pool	sample	5/28	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3123.5	pool	sample	5/21	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3144.7	pool	sample	5/14	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3167.2	pool	sample	5/7	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3190.0	pool	sample	5/1	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3213.3	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3234.4	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3256.7	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3283.3	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3307.7	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3330.7	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3353.7	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3376.6	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3399.4	pool	sample	0/0	in_use/waiting, every 4th sample
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3405.1	client	requests	900	rate_per_s=300 duration_ms=3000 max=5 acquireTimeoutMillis=200
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	hold_mean_ms	23.50	acquire to release, SELECT pg_sleep(0.02)
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	offered_connections	7.05	rate x hold_mean (Little's law, L = lambda W)
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pool	in_use_mean	5.00	pool stats sampled about every 5 ms (sleep 5), 500 to 3000 ms
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	wait_p50_ms	189.76	
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	wait_p99_ms	200.06	
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	latency_p50_ms	213.21	
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	timeouts	220	of 900
+cp/little-300	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	completed_per_s	227	
+cp/direct-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+cp/direct-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.9	pg	backends	96	pg_stat_activity, role app, while holding
+cp/direct-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connected	96	of 200
+cp/direct-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	refused	104	sqlstate=53300,ECONNRESET message=remaining connection slots are reserved for roles with the SUPERUSER attribute
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	through PgBouncer	
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.3	pg	backends_sample	0	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	160.4	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	220.5	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	280.2	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	337.0	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	396.3	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	461.8	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	535.5	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	594.2	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	651.4	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	709.4	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	767.1	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	824.5	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	882.1	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	940.4	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1002.4	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1066.3	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1126.6	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1194.5	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1255.3	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1328.2	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1394.0	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1478.0	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1589.5	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1659.7	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1730.5	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1810.3	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1877.1	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1938.2	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1998.8	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2062.5	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2128.4	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2186.7	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2247.6	pg	backends_sample	10	pg_stat_activity, role app
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2307.1	client	elapsed_ms	2307.1	clients=200 transactions_each=10
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	clients_connected	200	of 200
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	transactions_done	2000	of 2000
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	connect_p50_ms	143.48	to PgBouncer, SCRAM-SHA-256
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	tx_p50_ms	211.00	SELECT pg_sleep(0.01) through PgBouncer
+cp/bouncer-200	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	backends_max	10	pg_stat_activity, role app, sampled every 10 ms
+cp/bouncer-set	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	through PgBouncer	
+cp/bouncer-set	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.7	clientA	set	app.tenant=a	server_pid=2861
+cp/bouncer-set	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.7	clientB	reads	app.tenant=a	server_pid=2861 through PgBouncer
+cp/bouncer-set	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.0	clientC	reads	app.tenant=(empty)	own direct connection
+cp/conf-recheck	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	file	snippet_sha256	42c40510c3c94a5a437e6449cbcb17d27c4cbb107c76cfe76a8be4485eddb381	pgbouncer.ini after a comment-only edit (query_wait_timeout wording); directives unchanged
+cp/conf-recheck	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	bouncer	version	PgBouncer 1.26.1	pgbouncer --version, PGDG apt in postgres:17.12
+cp/conf-recheck	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	bouncer	running	yes	pgbouncer started with this file and a placeholder userlist; pgrep after 2s

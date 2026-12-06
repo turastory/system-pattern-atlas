@@ -1,0 +1,532 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.40	direct
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.9	client	elapsed_ms	4.91	posts=10 distinct_authors=10
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	11	
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	20	rows received, all queries
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	1460	bytes of server messages received, all queries
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	0.48	rows=10
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.5	pg	query	0.92	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.9	pg	query	1.37	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.4	pg	query	1.86	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.9	pg	query	2.32	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.3	pg	query	2.75	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.8	pg	query	3.16	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.2	pg	query	3.64	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.6	pg	query	4.06	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.1	pg	query	4.49	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.5	pg	query	4.91	rows=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	file	snippet_sha256	3a7fc38a69f963050411ff8cba981c6639821fea0cc869200ba039f0cd0c44a8	n-plus-one.sql run with psql -v ON_ERROR_STOP=1
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	snippet_output	CREATE EXTENSION CREATE TABLE CREATE TABLE CREATE INDEX INSERT 0 3 INSERT 0 6 t 6|1|post 6 5|3|post 5 4|2|post 4 1|author 1 3|author 3 2|author 2 6|post 6|author 1 5|post 5|author 3 4|post 4|author 2 6|1|post 6 5|3|post 5 4|2|post 4 1|author 1 2|author 2 3|author 3 3|SELECT id, name FROM authors WHERE id = $1 1|SELECT id, name FROM authors WHERE id IN ($1, $2, $3)	psql -At output, lines joined
+np/lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	settings	compute_query_id=auto pg_stat_statements.track=top shared_preload_libraries=pg_stat_statements	pg_settings
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.36	direct
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	36.6	client	elapsed_ms	36.57	posts=100 distinct_authors=99
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	101	
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	200	rows received, all queries
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	13686	bytes of server messages received, all queries
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	0.52	rows=100
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.6	pg	query	1.05	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.1	pg	query	1.47	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.5	pg	query	1.87	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.9	pg	query	2.26	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.3	pg	query	2.60	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.6	pg	query	2.96	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.0	pg	query	3.31	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.3	pg	query	3.67	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.7	pg	query	4.01	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.0	pg	query	4.45	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.5	pg	query	4.81	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.8	pg	query	5.16	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.2	pg	query	5.54	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.5	pg	query	5.91	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.9	pg	query	6.26	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.3	pg	query	6.60	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.6	pg	query	6.97	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.0	pg	query	7.31	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.3	pg	query	7.68	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.7	pg	query	8.03	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.0	pg	query	8.41	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.4	pg	query	8.76	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.8	pg	query	9.11	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.1	pg	query	9.44	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.4	pg	query	9.76	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.8	pg	query	10.14	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.1	pg	query	10.48	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.5	pg	query	10.83	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.8	pg	query	11.21	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.2	pg	query	11.56	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.6	pg	query	11.90	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.9	pg	query	12.24	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.2	pg	query	12.59	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.6	pg	query	12.97	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.0	pg	query	13.37	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.4	pg	query	13.78	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.8	pg	query	14.12	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.1	pg	query	14.46	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.5	pg	query	14.80	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.8	pg	query	15.12	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.1	pg	query	15.46	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.5	pg	query	15.84	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.8	pg	query	16.23	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.2	pg	query	16.59	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.6	pg	query	16.94	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.9	pg	query	17.27	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.3	pg	query	17.62	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.6	pg	query	17.94	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.9	pg	query	18.29	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.3	pg	query	18.60	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.6	pg	query	18.92	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.9	pg	query	19.26	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.3	pg	query	19.59	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.6	pg	query	19.93	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.9	pg	query	20.26	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.3	pg	query	20.63	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.6	pg	query	20.97	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.0	pg	query	21.29	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.3	pg	query	21.68	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.7	pg	query	22.04	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.0	pg	query	22.38	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.4	pg	query	22.78	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.8	pg	query	23.19	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.2	pg	query	23.54	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.5	pg	query	23.90	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.9	pg	query	24.22	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.2	pg	query	24.63	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.7	pg	query	25.10	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.1	pg	query	25.51	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.5	pg	query	25.87	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.9	pg	query	26.23	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.2	pg	query	26.56	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.6	pg	query	26.91	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.9	pg	query	27.30	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.3	pg	query	27.67	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.7	pg	query	28.03	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.0	pg	query	28.36	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.4	pg	query	28.74	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.7	pg	query	29.07	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.1	pg	query	29.43	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.4	pg	query	29.80	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.8	pg	query	30.16	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.2	pg	query	30.54	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.5	pg	query	30.94	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.9	pg	query	31.33	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.3	pg	query	31.69	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.7	pg	query	32.03	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.0	pg	query	32.36	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.4	pg	query	32.68	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.7	pg	query	33.03	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.0	pg	query	33.37	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.4	pg	query	33.73	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.7	pg	query	34.08	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.1	pg	query	34.44	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.4	pg	query	34.80	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.8	pg	query	35.15	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.2	pg	query	35.50	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.5	pg	query	35.83	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.8	pg	query	36.21	rows=1
+np/lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	36.2	pg	query	36.57	rows=1
+np/join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+np/join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.38	direct
+np/join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.9	client	elapsed_ms	0.86	posts=100 distinct_authors=99
+np/join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	1	
+np/join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	100	rows received, all queries
+np/join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	5222	bytes of server messages received, all queries
+np/join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	0.75	rows=100
+np/preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+np/preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.37	direct
+np/preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.3	client	elapsed_ms	1.27	posts=100 distinct_authors=99
+np/preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	2	
+np/preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	199	rows received, all queries
+np/preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	6630	bytes of server messages received, all queries
+np/preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	0.55	rows=100
+np/preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.6	pg	query	1.23	rows=99
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.40	through the 1 ms each-way proxy
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.8	client	elapsed_ms	58.81	posts=10 distinct_authors=10
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	11	
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	20	rows received, all queries
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	1460	bytes of server messages received, all queries
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	6.43	rows=10
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.5	pg	query	11.12	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.1	pg	query	16.65	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.7	pg	query	24.61	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.6	pg	query	29.46	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.5	pg	query	33.88	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.9	pg	query	38.78	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	38.8	pg	query	44.55	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.6	pg	query	48.51	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	48.6	pg	query	54.60	rows=1
+np/rtt-lazy-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	54.7	pg	query	58.76	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.71	through the 1 ms each-way proxy
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	449.7	client	elapsed_ms	449.73	posts=100 distinct_authors=99
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	101	
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	200	rows received, all queries
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	13686	bytes of server messages received, all queries
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	4.34	rows=100
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.2	pg	query	10.71	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.8	pg	query	15.57	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.6	pg	query	19.75	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.8	pg	query	23.96	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.0	pg	query	28.28	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.3	pg	query	32.55	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.6	pg	query	36.24	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	36.2	pg	query	39.79	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.8	pg	query	43.98	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.0	pg	query	48.21	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	48.2	pg	query	51.97	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.0	pg	query	55.52	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.5	pg	query	59.60	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.6	pg	query	63.89	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.9	pg	query	67.31	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	67.3	pg	query	71.18	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	71.2	pg	query	74.93	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.9	pg	query	78.93	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.9	pg	query	82.81	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	82.8	pg	query	86.68	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	86.7	pg	query	90.17	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	90.2	pg	query	95.28	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.3	pg	query	100.02	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	100.0	pg	query	103.67	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	103.7	pg	query	107.17	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	107.2	pg	query	113.40	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	113.4	pg	query	117.52	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	117.5	pg	query	121.09	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	121.1	pg	query	125.93	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	125.9	pg	query	130.04	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	130.0	pg	query	134.92	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	135.1	pg	query	139.01	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	139.1	pg	query	145.84	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	145.9	pg	query	150.30	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	150.4	pg	query	154.27	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	154.3	pg	query	161.41	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	161.4	pg	query	166.92	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	167.0	pg	query	171.60	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	171.6	pg	query	180.12	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	180.2	pg	query	194.64	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	194.7	pg	query	201.11	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	201.1	pg	query	205.86	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	205.9	pg	query	210.60	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	210.6	pg	query	215.73	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	215.7	pg	query	219.86	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	219.9	pg	query	224.10	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	224.1	pg	query	227.41	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	227.4	pg	query	231.82	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	231.8	pg	query	235.79	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	235.8	pg	query	239.60	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	239.6	pg	query	243.78	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	243.8	pg	query	247.67	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	247.7	pg	query	252.79	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	252.8	pg	query	257.24	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	257.3	pg	query	260.51	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	260.5	pg	query	264.08	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	264.1	pg	query	267.25	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	267.3	pg	query	270.74	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	270.7	pg	query	273.10	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	273.1	pg	query	277.99	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	278.0	pg	query	280.87	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	280.9	pg	query	284.16	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	284.2	pg	query	287.72	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	287.7	pg	query	292.64	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	292.6	pg	query	296.44	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	296.4	pg	query	302.06	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	302.1	pg	query	313.17	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	313.2	pg	query	320.46	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	320.5	pg	query	324.88	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	324.9	pg	query	331.67	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	331.7	pg	query	338.90	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	338.9	pg	query	343.35	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	343.4	pg	query	347.35	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	347.4	pg	query	351.56	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	351.6	pg	query	355.63	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	355.6	pg	query	361.70	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	361.7	pg	query	365.68	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	365.7	pg	query	369.29	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	369.3	pg	query	373.02	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	373.0	pg	query	377.07	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	377.1	pg	query	381.45	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	381.5	pg	query	385.38	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	385.4	pg	query	388.96	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	389.0	pg	query	393.23	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	393.2	pg	query	397.91	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	397.9	pg	query	401.41	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	401.4	pg	query	404.70	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	404.7	pg	query	407.94	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	407.9	pg	query	411.95	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	412.0	pg	query	415.44	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	415.4	pg	query	418.66	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	418.7	pg	query	421.98	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	422.0	pg	query	425.31	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	425.3	pg	query	428.79	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	428.8	pg	query	432.00	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	432.0	pg	query	435.24	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	435.2	pg	query	438.49	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	438.5	pg	query	442.17	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	442.2	pg	query	446.23	rows=1
+np/rtt-lazy-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	446.2	pg	query	449.72	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.65	through the 1 ms each-way proxy
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2252.9	client	elapsed_ms	2252.87	posts=500 distinct_authors=408
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	501	
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	1000	rows received, all queries
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	67948	bytes of server messages received, all queries
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	3.54	rows=500
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.9	pg	query	7.12	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.1	pg	query	10.20	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.2	pg	query	13.32	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.3	pg	query	16.55	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.6	pg	query	19.91	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.9	pg	query	24.33	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.4	pg	query	27.33	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.4	pg	query	31.11	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.2	pg	query	36.14	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	36.2	pg	query	40.10	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	40.1	pg	query	43.62	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.7	pg	query	47.34	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.4	pg	query	52.88	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.9	pg	query	56.38	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	56.4	pg	query	60.82	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	60.9	pg	query	70.88	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	70.9	pg	query	77.82	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	77.9	pg	query	82.00	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	82.0	pg	query	85.65	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.7	pg	query	89.30	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	89.3	pg	query	92.99	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.0	pg	query	96.91	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	96.9	pg	query	100.84	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	100.9	pg	query	105.12	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	105.2	pg	query	109.11	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	109.1	pg	query	111.69	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	111.7	pg	query	115.37	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	115.4	pg	query	120.18	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	120.2	pg	query	124.15	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	124.2	pg	query	128.29	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	128.3	pg	query	134.37	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	134.4	pg	query	138.46	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	138.5	pg	query	142.31	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	142.3	pg	query	145.90	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	145.9	pg	query	149.72	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	149.7	pg	query	155.41	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	155.5	pg	query	160.46	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	160.5	pg	query	164.16	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	164.2	pg	query	167.97	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	168.0	pg	query	171.70	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	171.7	pg	query	177.60	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	177.6	pg	query	181.24	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	181.3	pg	query	184.61	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	184.6	pg	query	188.05	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	188.1	pg	query	191.81	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	191.8	pg	query	195.80	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	195.8	pg	query	200.30	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	200.3	pg	query	204.15	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	204.2	pg	query	206.69	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	206.7	pg	query	210.35	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	210.4	pg	query	213.79	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	213.8	pg	query	218.85	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	218.9	pg	query	222.65	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	222.7	pg	query	226.17	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	226.2	pg	query	230.39	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	230.4	pg	query	236.50	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	236.5	pg	query	241.32	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	241.4	pg	query	245.37	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	245.4	pg	query	250.72	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	250.8	pg	query	255.06	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	255.1	pg	query	259.41	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	259.4	pg	query	263.18	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	263.2	pg	query	269.31	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	269.4	pg	query	273.37	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	273.6	pg	query	277.83	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	277.9	pg	query	283.15	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	283.2	pg	query	287.92	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	288.0	pg	query	294.96	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	295.3	pg	query	303.25	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	303.3	pg	query	307.53	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	307.5	pg	query	311.19	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	311.2	pg	query	315.12	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	315.1	pg	query	317.30	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	317.3	pg	query	321.17	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	321.2	pg	query	324.69	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	324.7	pg	query	328.44	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	328.5	pg	query	333.13	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	333.2	pg	query	338.46	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	338.5	pg	query	342.94	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	343.0	pg	query	346.91	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	346.9	pg	query	349.29	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	349.3	pg	query	352.57	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	352.6	pg	query	356.62	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	356.6	pg	query	360.08	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	360.1	pg	query	363.94	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	364.0	pg	query	367.67	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	367.7	pg	query	371.43	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	371.5	pg	query	375.14	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	375.2	pg	query	378.59	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	378.6	pg	query	382.34	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	382.4	pg	query	386.59	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	386.6	pg	query	390.65	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	390.7	pg	query	394.05	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	394.1	pg	query	396.31	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	396.3	pg	query	402.11	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	402.1	pg	query	405.06	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	405.1	pg	query	407.83	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	407.9	pg	query	411.23	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	411.3	pg	query	414.56	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	414.6	pg	query	420.49	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	420.5	pg	query	425.02	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	425.1	pg	query	428.58	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	428.6	pg	query	432.59	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	433.5	pg	query	437.88	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	437.9	pg	query	444.29	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	444.4	pg	query	450.35	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	450.4	pg	query	457.75	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	457.8	pg	query	462.92	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	463.0	pg	query	470.82	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	470.9	pg	query	475.25	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	475.3	pg	query	481.17	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	481.2	pg	query	485.12	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	485.2	pg	query	491.24	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	491.3	pg	query	494.81	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	494.8	pg	query	498.82	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	498.8	pg	query	502.41	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	502.5	pg	query	506.57	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	506.6	pg	query	509.90	rows=1
+np/rtt-lazy-500	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	509.9	pg	query	513.24	rows=1
+np/rtt-join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+np/rtt-join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.45	through the 1 ms each-way proxy
+np/rtt-join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.5	client	elapsed_ms	4.53	posts=100 distinct_authors=99
+np/rtt-join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	1	
+np/rtt-join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	100	rows received, all queries
+np/rtt-join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	5222	bytes of server messages received, all queries
+np/rtt-join-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	4.40	rows=100
+np/rtt-preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+np/rtt-preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.75	through the 1 ms each-way proxy
+np/rtt-preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.1	client	elapsed_ms	9.13	posts=100 distinct_authors=99
+np/rtt-preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	2	
+np/rtt-preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	199	rows received, all queries
+np/rtt-preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	6630	bytes of server messages received, all queries
+np/rtt-preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	4.41	rows=100
+np/rtt-preload-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.6	pg	query	9.01	rows=99
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.70	direct
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.5	client	elapsed_ms	32.54	posts=100 distinct_authors=99
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	101	
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	200	rows received, all queries
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	13686	bytes of server messages received, all queries
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	0.52	rows=100
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.6	pg	query	1.07	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.1	pg	query	1.46	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.5	pg	query	1.80	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.8	pg	query	2.14	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.1	pg	query	2.50	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.5	pg	query	2.83	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.8	pg	query	3.17	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.2	pg	query	3.47	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.5	pg	query	3.81	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.8	pg	query	4.11	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.1	pg	query	4.44	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.4	pg	query	4.75	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.8	pg	query	5.07	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.1	pg	query	5.40	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.4	pg	query	5.72	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.7	pg	query	6.04	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.0	pg	query	6.32	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.3	pg	query	6.64	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.6	pg	query	6.94	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.9	pg	query	7.25	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.3	pg	query	7.57	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.6	pg	query	7.87	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.9	pg	query	8.18	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.2	pg	query	8.46	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.5	pg	query	8.75	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.8	pg	query	9.09	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.1	pg	query	9.40	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.4	pg	query	9.71	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.7	pg	query	10.02	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.0	pg	query	10.31	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.3	pg	query	10.64	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.6	pg	query	10.94	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.9	pg	query	11.23	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.2	pg	query	11.54	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.5	pg	query	11.85	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.9	pg	query	12.16	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.2	pg	query	12.48	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.5	pg	query	12.80	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.8	pg	query	13.13	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.1	pg	query	13.48	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.5	pg	query	13.80	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.8	pg	query	14.15	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.1	pg	query	14.56	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.6	pg	query	14.89	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.9	pg	query	15.22	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.2	pg	query	15.56	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.6	pg	query	15.87	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.9	pg	query	16.18	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.2	pg	query	16.52	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.5	pg	query	16.84	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.8	pg	query	17.17	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.2	pg	query	17.50	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.5	pg	query	17.82	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.8	pg	query	18.16	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.2	pg	query	18.53	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.5	pg	query	18.86	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.9	pg	query	19.18	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.2	pg	query	19.49	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.5	pg	query	19.80	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.8	pg	query	20.12	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.1	pg	query	20.45	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.4	pg	query	20.77	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.8	pg	query	21.07	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.1	pg	query	21.37	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.4	pg	query	21.68	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.7	pg	query	21.98	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.0	pg	query	22.30	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.3	pg	query	22.74	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.7	pg	query	23.05	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.1	pg	query	23.35	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.4	pg	query	23.67	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.7	pg	query	23.98	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.0	pg	query	24.45	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.5	pg	query	24.77	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.8	pg	query	25.06	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.1	pg	query	25.36	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.4	pg	query	25.66	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.7	pg	query	25.97	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.0	pg	query	26.27	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.3	pg	query	26.57	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.6	pg	query	26.88	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.9	pg	query	27.19	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.2	pg	query	27.48	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.5	pg	query	27.79	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.8	pg	query	28.09	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.1	pg	query	28.38	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.4	pg	query	28.69	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.7	pg	query	28.98	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.0	pg	query	29.26	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.3	pg	query	29.54	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.5	pg	query	29.82	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.8	pg	query	30.12	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.1	pg	query	30.42	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.4	pg	query	30.80	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.8	pg	query	31.08	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.1	pg	query	31.35	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.4	pg	query	31.62	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.6	pg	query	31.95	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.0	pg	query	32.25	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.3	pg	query	32.53	rows=1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	pg_stat_statements	100	rows=100 mean_exec_ms=0.003 query=SELECT id, name FROM authors WHERE id = $1
+np/stat	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	pg_stat_statements	1	rows=100 mean_exec_ms=0.034 query=SELECT id, author_id, title FROM posts ORDER BY id DESC LIMIT $1
+np/many-join	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+np/many-join	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.37	direct
+np/many-join	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.7	client	elapsed_ms	7.69	posts=2000 authors=20 with bio
+np/many-join	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	1	
+np/many-join	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	2000	rows received, all queries
+np/many-join	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	1303887	bytes of server messages received, all queries
+np/many-join	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	7.69	rows=2000
+np/many-preload	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+np/many-preload	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.35	direct
+np/many-preload	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.6	client	elapsed_ms	2.59	posts=2000 authors=20 with bio
+np/many-preload	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	2	
+np/many-preload	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows	2020	rows received, all queries
+np/many-preload	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	bytes	83445	bytes of server messages received, all queries
+np/many-preload	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	query	0.60	rows=20
+np/many-preload	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.6	pg	query	2.59	rows=2000

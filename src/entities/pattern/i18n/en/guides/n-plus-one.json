@@ -1,0 +1,53 @@
+{
+  "whenToUse": [
+    "When a loop that renders a list reads an associated object. An ORM's lazy loading sends a query the moment an association is first read. In the Rails guide's example, printing 10 books with each author's last name executes 11 queries. In the recorded local run, loading 100 posts and their authors this way took 101 queries and 37 ms.",
+    "When responses slow down with the page size or the round trip to the database. Each query may be fast, but round trips pile up with the number of items. In the recorded local run, with the round trip raised to about 3.5 ms, 10 posts took 59 ms, 100 took 450 ms and 500 took 2.3 s.",
+    "When a query of the same shape shows up many times for one request. pg_stat_statements groups queries that differ only in constants into one entry and counts executions in calls. In the recorded local run, the query looking up an author by id showed calls 100, with a mean execution time of 0.003 ms on the server."
+  ],
+  "whenNotToUse": [
+    "When the items are few, stay few, and the round trip is short. In the recorded local run, at a round trip of about 0.4 ms, 10 posts took 11 queries and 4.9 ms. Sentry's N+1 detector also flags repeated queries only when there are usually more than five and they take more than 50 ms in total.",
+    "When the next query depends on the previous one's result. The keys to gather are not known in advance, so one IN query cannot cover them. The libpq docs say that even with pipelining the client then has to add a synchronization point and wait a full round trip.",
+    "When a has-many relationship is loaded in two queries. The query count does not grow with the number of items, so this is not N+1. One JOIN would repeat the parent's columns on every child row, which is why Django's select_related works only for foreign key and one-to-one relationships. In the recorded local run, 20 authors with their 2000 posts came to 1.30 MB as one JOIN and 83 KB as two queries."
+  ],
+  "cases": [
+    {
+      "title": "Rails Active Record",
+      "scenario": "Looping over Book.limit(10) and printing each author's last name executes 1 query for the books and 10 for the authors, 11 in total. includes tries to load associations with the most performant queries, preload uses one query per association, and eager_load one LEFT OUTER JOIN. With strict_loading on, a record that tries to lazily load an association raises ActiveRecord::StrictLoadingViolationError.",
+      "sourceLabel": "Rails Guides: Active Record Query Interface",
+      "sourceUrl": "https://guides.rubyonrails.org/active_record_querying.html"
+    },
+    {
+      "title": "Django QuerySet",
+      "scenario": "select_related follows foreign keys with an SQL JOIN and gets the related objects in the same query. To avoid the much larger result of joining across a many relationship, it is limited to foreign key and one-to-one relationships. prefetch_related does a separate lookup per relationship and joins in Python, so it also prefetches many-to-many and reverse foreign keys.",
+      "sourceLabel": "Django docs: QuerySet API reference",
+      "sourceUrl": "https://docs.djangoproject.com/en/5.2/ref/models/querysets/"
+    },
+    {
+      "title": "GitLab QueryRecorder",
+      "scenario": "Catches N+1 queries in tests. It counts the SQL queries ActiveRecord executes and fails the test when they exceed the expected count.",
+      "sourceLabel": "GitLab Docs: QueryRecorder",
+      "sourceUrl": "https://docs.gitlab.com/development/database/query_recorder/"
+    },
+    {
+      "title": "Sentry N+1 query detection",
+      "scenario": "Raises an N+1 issue when a trace has sequential, non-overlapping database spans with similar descriptions. The repeating spans must take more than 50 ms in total, usually number more than five, and follow at least one other database span. The example fix joins the authors ahead of time with Django's select_related.",
+      "sourceLabel": "Sentry Docs: N+1 Queries",
+      "sourceUrl": "https://docs.sentry.io/product/issues/issue-details/performance-issues/n-one-queries/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Batching",
+      "slug": "batching",
+      "reason": "Gathers the per-item lookups into one IN query. Where resolvers call load separately, as in GraphQL, DataLoader gathers the loads of one frame of execution into one call of a batch function."
+    },
+    {
+      "name": "Chatty I/O",
+      "reason": "N+1 is chatty I/O in database queries. The Azure Architecture Center says an ORM can mask the problem by fetching child records one at a time, calls this the N+1 problem, and recommends packaging requests into larger, fewer ones."
+    },
+    {
+      "name": "Law of Leaky Abstractions",
+      "reason": "Even when an ORM hides queries, performance details such as the query count leak through. Lazy loading looks like reading a property in code but costs a round trip."
+    }
+  ]
+}

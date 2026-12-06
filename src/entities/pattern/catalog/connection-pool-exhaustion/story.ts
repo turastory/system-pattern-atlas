@@ -65,6 +65,7 @@ export const STORY: Record<
       {
         term: "커넥션 풀",
         gloss: "DB 커넥션을 미리 열어 두고 요청이 빌려 쓴 뒤 돌려주게 합니다.",
+        slug: "connection-pooling",
       },
       {
         term: "리틀의 법칙",
@@ -172,6 +173,7 @@ export const STORY: Record<
       {
         term: "Connection pool",
         gloss: "Keeps database connections open so requests borrow one and give it back.",
+        slug: "connection-pooling",
       },
       {
         term: "Little's law",

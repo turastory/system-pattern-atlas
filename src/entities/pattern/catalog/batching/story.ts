@@ -109,7 +109,7 @@ export const STORY: Record<
         title: "한 실행 프레임의 조회 모으기",
         scene: "nPlusOne",
         body: [
-          "목록을 그린 뒤 항목마다 쿼리를 하나씩 더 보내는 N+1 쿼리는 왕복이 항목 수만큼 듭니다. **DataLoader**는 한 실행 프레임 안의 개별 load를 모아 배치 함수 한 번으로 보냅니다. 배치 함수는 키 배열과 같은 길이, 같은 순서의 값 배열을 돌려줘야 합니다.",
+          "목록을 그린 뒤 항목마다 쿼리를 하나씩 더 보내는 [N+1 쿼리](n-plus-one)는 왕복이 항목 수만큼 듭니다. **DataLoader**는 한 실행 프레임 안의 개별 load를 모아 배치 함수 한 번으로 보냅니다. 배치 함수는 키 배열과 같은 길이, 같은 순서의 값 배열을 돌려줘야 합니다.",
           "이 장면부터는 같은 프록시를 거쳐 연결 하나로 id를 조회했습니다(측정한 왕복 p50 2.9에서 4.1ms). 한 루프에서 load 100개를 부르자, 조회마다 쿼리를 보내면 쿼리 100개가 한 연결에 줄을 서 417ms가 걸렸습니다. 이 페이지의 __Batcher__를 거치자 IN 조건 쿼리 1개로 6.6ms가 걸렸습니다.",
         ],
         note: {
@@ -220,7 +220,7 @@ export const STORY: Record<
         title: "Gather the loads of one frame",
         scene: "nPlusOne",
         body: [
-          "An N+1 query, one more query per item after loading a list, costs as many round trips as there are items. **DataLoader** coalesces the individual loads within a single frame of execution into one call of a batch function. The batch function must return an array of values the same length and in the same order as the keys.",
+          "An [N+1 query](n-plus-one), one more query per item after loading a list, costs as many round trips as there are items. **DataLoader** coalesces the individual loads within a single frame of execution into one call of a batch function. The batch function must return an array of values the same length and in the same order as the keys.",
           "From this scene on, reads by id went through the same proxy over one connection (measured round trip p50 2.9 to 4.1 ms). A loop calling load 100 times took 417 ms with a query per load, 100 queries queued on one connection. Through this page's __Batcher__ it was one IN query in 6.6 ms.",
         ],
         note: {
