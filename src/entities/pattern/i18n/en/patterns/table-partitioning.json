@@ -1,0 +1,13 @@
+{
+  "summary": "Splits one large table within a database into partitions by key range or hash, so queries read only the partitions they need.",
+  "description": "Splits a large table inside one database server into several partition tables by ranges, value lists or hashes of the partition key. In PostgreSQL's declarative partitioning the parent table has no storage, and each inserted row goes to the partition that matches its key. When the WHERE clause narrows the partition key, partition pruning reads only the partitions needed, and old data leaves by detaching a partition instead of DELETE. Queries without the key read every partition, and primary keys and unique constraints must include the partition key.",
+  "aliases": [
+    "range partitioning",
+    "hash partitioning",
+    "list partitioning",
+    "partition pruning",
+    "declarative partitioning",
+    "DETACH PARTITION",
+    "pg_partman"
+  ]
+}

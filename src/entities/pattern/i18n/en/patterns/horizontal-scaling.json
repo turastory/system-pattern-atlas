@@ -1,0 +1,12 @@
+{
+  "summary": "Distinguishes scaling out by adding instances to share load from scaling up by giving one instance more resources.",
+  "description": "Vertical scaling (scale up) gives one instance more capacity such as CPU and memory; horizontal scaling (scale out) runs more copies of the same instance and lets a load balancer spread requests over them. Vertical scaling needs no code changes, but machine sizes end somewhere and redeploying often means a pause. With horizontal scaling existing instances keep serving while new ones are added, but a database or lock that every instance shares caps throughput at its limit, and state such as sessions kept in an instance's memory breaks when the next request reaches another instance.",
+  "aliases": [
+    "scale out",
+    "scale up",
+    "horizontal scaling",
+    "vertical scaling",
+    "stateless service",
+    "Universal Scalability Law"
+  ]
+}

@@ -58,6 +58,7 @@
     },
     {
       "name": "Table Partitioning",
+      "slug": "table-partitioning",
       "reason": "EXPLAIN shows whether only the needed partitions are read. In PostgreSQL, partitions removed at initialization are counted in Subplans Removed in EXPLAIN, and execution-time pruning shows in loops and (never executed) in EXPLAIN ANALYZE."
     }
   ]

@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "When old data is removed by period. The PostgreSQL docs advise designing partitions so data removed at once sits in one partition. Detaching or dropping a partition is far faster than a bulk DELETE and avoids its VACUUM overhead. In the recorded local run, removing January's 254,795 rows took 91 ms of DELETE plus 62 ms of VACUUM, while DETACH and DROP of the partition took 5 ms together.",
+    "When most queries narrow the partition key to a range. The PostgreSQL docs say performance can improve dramatically when the heavily accessed rows are in one or a few partitions. GitLab also notes that date range partitioning works well only when most queries access a certain date range.",
+    "When the table and its indexes outgrow the server's memory. The PostgreSQL docs' rule of thumb is a table larger than the database server's physical memory. In the recorded local run, the created_at index was 67.4 MB on one table and 5.8 MB on the March partition."
+  ],
+  "whenNotToUse": [
+    "When the main queries have no condition on the partition key. With nothing to prune, every partition's index is read. In the recorded local run, a device_id lookup read the indexes of 12 partitions, 36 blocks, against 5 blocks on one table.",
+    "When the table fits in memory and an index is enough. The PostgreSQL docs say partitioning pays off only when a table would otherwise be very large. In the recorded local run, with every block read already in memory, count(*) of March took 9.31 ms with one table's created_at index and 11.19 ms on the March partition, so the partitioned side was slower.",
+    "When the write or storage limit of one database server is the bottleneck. All partitions live on the same server. When single tables grew to several terabytes and RDS's IOPS limit drew near, Figma could not split below one table and sharded horizontally across databases.",
+    "When ids must be unique across the table without the partition key. In both PostgreSQL and MySQL a unique constraint must include every partition key column. In the recorded local run, PRIMARY KEY (id, created_at) accepted the same id once in March and once in April."
+  ],
+  "cases": [
+    {
+      "title": "GitLab: date range partitioning of audit_events",
+      "scenario": "audit_events was the first table partitioned in the application database. Its primary key includes the partition key, PRIMARY KEY (id, created_at), and the partition manager detaches partitions older than retain_for and drops them after a grace period (one week by default).",
+      "sourceLabel": "GitLab Docs: Date range partitioning",
+      "sourceUrl": "https://docs.gitlab.com/development/database/partitioning/date_range/"
+    },
+    {
+      "title": "Aha!: a billions-row audits table in monthly partitions",
+      "scenario": "The audits table, nearly half of the database, was split into one month per partition by ranges of its time-sortable id. The existing table was attached with ATTACH PARTITION after a NOT VALID CHECK constraint was validated, without copying rows. Partitions older than 12 months are archived to S3, detached and dropped, replacing DELETEs of tens of millions of rows a month.",
+      "sourceLabel": "Aha! Engineering: Partitioning a large table in PostgreSQL with Rails (2025)",
+      "sourceUrl": "https://www.aha.io/engineering/articles/partitioning-a-large-table-in-postgresql-with-rails"
+    },
+    {
+      "title": "pg_partman: partitions made ahead and retention",
+      "scenario": "An open-source extension that manages time-based partitions on top of PostgreSQL's built-in declarative partitioning. With premake at its default of 4 it creates partitions ahead of the current one, and partitions past retention are only detached by default, not dropped. It also creates a DEFAULT partition for rows outside the child ranges.",
+      "sourceLabel": "pg_partman: documentation (GitHub)",
+      "sourceUrl": "https://github.com/pgpartman/pg_partman/blob/development/doc/pg_partman.md"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Sharding",
+      "slug": "sharding",
+      "reason": "The difference is splitting across several database servers or only splitting a table inside one database. Sharding fits when writes and storage outgrow one server; partitioning fits when queries and deletes within one server need less work."
+    },
+    {
+      "name": "Query Execution Plan",
+      "slug": "query-execution-plan",
+      "reason": "EXPLAIN shows whether partition pruning works. The partitions left in the plan, Subplans Removed and never executed tell how many partitions are read."
+    },
+    {
+      "name": "B-Tree Index",
+      "slug": "b-tree-index",
+      "reason": "To speed up narrow range queries alone, an index comes first. In the recorded local run, one table's created_at index read fewer blocks than a full read of the March partition."
+    },
+    {
+      "name": "MVCC",
+      "slug": "mvcc",
+      "reason": "It is why a DELETE in PostgreSQL leaves dead tuples. Dropping a whole partition leaves no row versions to clean up one by one."
+    }
+  ]
+}

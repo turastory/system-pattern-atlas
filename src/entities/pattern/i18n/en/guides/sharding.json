@@ -63,6 +63,7 @@
     },
     {
       "name": "Table Partitioning",
+      "slug": "table-partitioning",
       "reason": "Splits a table inside one database. It reads only the partitions it needs without extra servers or routing, so check it first when one server is enough."
     }
   ]

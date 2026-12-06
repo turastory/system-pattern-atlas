@@ -79,6 +79,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "테이블 파티셔닝",
+      slug: "table-partitioning",
       reason:
         "한 DB 안에서 테이블만 나눕니다. 여러 DB 서버와 라우팅 없이 필요한 파티션만 읽으므로, 서버 한 대로 충분하면 먼저 검토합니다.",
     },

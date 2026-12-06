@@ -1,0 +1,92 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+hs/env	2026-12-06	debian:trixie-slim	go1.26.11	0.0	host	cores	14	host logical cores
+hs/env	2026-12-06	debian:trixie-slim	go1.26.11	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+hs/env	2026-12-06	debian:trixie-slim	go1.26.11	0.0	host	params	rounds=100000 c=16 warm=2s d=8s reps=3	Burn rounds per /work; load workers
+hs/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_t	nginx: the configuration file /etc/nginx/nginx.conf syntax is ok nginx: configuration file /etc/nginx/nginx.conf test is successful	nginx -t on snippets/horizontal-scaling/nginx.conf
+hs/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	file	nginx_conf_sha256	a52e33a069b467143b59a069fff722e9784a6089d233787e157fcffce79fbea2	
+hs/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_version	nginx version: nginx/1.30.8	
+hs/vertical-1cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	193.1	median of 3; one instance on 1 vCPU
+hs/vertical-1cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	192.6,193.1,193.4	every run, ascending
+hs/vertical-1cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	83.1	c=16 closed loop, measured 8s after 2s
+hs/vertical-1cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	92.0	
+hs/vertical-1cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/vertical-1cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	1545	answers per instance, largest first
+hs/vertical-2cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	376.8	median of 3; one instance on 2 vCPU
+hs/vertical-2cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	373.5,376.8,377.1	every run, ascending
+hs/vertical-2cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	42.2	c=16 closed loop, measured 8s after 2s
+hs/vertical-2cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	58.8	
+hs/vertical-2cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/vertical-2cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	3014	answers per instance, largest first
+hs/vertical-3cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	564.9	median of 3; one instance on 3 vCPU
+hs/vertical-3cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	562.0,564.9,566.4	every run, ascending
+hs/vertical-3cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	27.0	c=16 closed loop, measured 8s after 2s
+hs/vertical-3cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	42.1	
+hs/vertical-3cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/vertical-3cpu	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	4519	answers per instance, largest first
+hs/scale-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	190.1	median of 3; 1 instances, one vCPU each
+hs/scale-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	189.3,190.1,190.4	every run, ascending
+hs/scale-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	85.4	c=16 closed loop, measured 8s after 2s
+hs/scale-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	93.8	
+hs/scale-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/scale-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	1521	answers per instance, largest first
+hs/scale-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	381.8	median of 3; 2 instances, one vCPU each
+hs/scale-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	381.3,381.8,381.9	every run, ascending
+hs/scale-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	41.7	c=16 closed loop, measured 8s after 2s
+hs/scale-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	51.6	
+hs/scale-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/scale-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	1527,1527	answers per instance, largest first
+hs/scale-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	565.1	median of 3; 3 instances, one vCPU each
+hs/scale-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	560.6,565.1,566.1	every run, ascending
+hs/scale-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	26.2	c=16 closed loop, measured 8s after 2s
+hs/scale-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	57.6	
+hs/scale-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/scale-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	1511,1509,1501	answers per instance, largest first
+hs/fit-scale	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	alpha	0.0000	usl.ts fitUsl, contention
+hs/fit-scale	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	beta	0.00120	usl.ts fitUsl, coherency
+hs/fit-scale	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	peak_instances	28.9	sqrt((1 - alpha) / beta)
+hs/fit-scale	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	relative_measured	1.00,2.01,2.97	throughput / one instance at 1,2,3
+hs/fit-scale	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	relative_model	1.00,2.00,2.98	C(N) of the fit at 1,2,3
+hs/shared-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	175.3	median of 3; 1 instances, one vCPU each, one hs-pg query per request
+hs/shared-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	174.8,175.3,176.3	every run, ascending
+hs/shared-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	90.9	c=16 closed loop, measured 8s after 2s
+hs/shared-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	98.7	
+hs/shared-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/shared-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	1402	answers per instance, largest first
+hs/shared-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	236.5	median of 3; 2 instances, one vCPU each, one hs-pg query per request
+hs/shared-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	234.6,236.5,237.8	every run, ascending
+hs/shared-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	66.1	c=16 closed loop, measured 8s after 2s
+hs/shared-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	86.6	
+hs/shared-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/shared-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	949,943	answers per instance, largest first
+hs/shared-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps	239.5	median of 3; 3 instances, one vCPU each, one hs-pg query per request
+hs/shared-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	rps_runs	238.4,239.5,242.1	every run, ascending
+hs/shared-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_ms	64.3	c=16 closed loop, measured 8s after 2s
+hs/shared-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p95_ms	92.6	
+hs/shared-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+hs/shared-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	by_instance	640,638,638	answers per instance, largest first
+hs/fit-shared	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	alpha	0.2509	usl.ts fitUsl, contention
+hs/fit-shared	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	beta	0.11557	usl.ts fitUsl, coherency
+hs/fit-shared	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	peak_instances	2.5	sqrt((1 - alpha) / beta)
+hs/fit-shared	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	relative_measured	1.00,1.35,1.37	throughput / one instance at 1,2,3
+hs/fit-shared	2026-12-06	debian:trixie-slim	go1.26.11	0.0	fit	relative_model	1.00,1.35,1.37	C(N) of the fit at 1,2,3
+hs/session-memory-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok	2000	200 clients x 10 /me; sessions in memory, 1 instances, round robin
+hs/session-memory-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	unauthorized	0	
+hs/session-memory-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_by_instance	2000	largest first
+hs/session-memory-1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	fail_by_instance		largest first
+hs/session-memory-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok	995	200 clients x 10 /me; sessions in memory, 2 instances, round robin
+hs/session-memory-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	unauthorized	1005	
+hs/session-memory-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_by_instance	520,475	largest first
+hs/session-memory-2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	fail_by_instance	530,475	largest first
+hs/session-memory-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok	673	200 clients x 10 /me; sessions in memory, 3 instances, round robin
+hs/session-memory-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	unauthorized	1327	
+hs/session-memory-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_by_instance	245,224,204	largest first
+hs/session-memory-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	fail_by_instance	468,446,413	largest first
+hs/session-iphash-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok	2000	200 clients x 10 /me; sessions in memory, 3 instances, ip_hash added to nginx.conf
+hs/session-iphash-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	unauthorized	0	
+hs/session-iphash-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_by_instance	2000	largest first
+hs/session-iphash-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	fail_by_instance		largest first
+hs/session-pg-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok	2000	200 clients x 10 /me; sessions in hs-pg, 3 instances, round robin
+hs/session-pg-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	unauthorized	0	
+hs/session-pg-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_by_instance	684,660,656	largest first
+hs/session-pg-3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	fail_by_instance		largest first
+hs/pg	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	server_version	17.12 (Debian 17.12-1.pgdg13+1)	the shared dependency

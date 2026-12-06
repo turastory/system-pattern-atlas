@@ -1,0 +1,64 @@
+{
+  "whenToUse": [
+    "When requests are independent and instances hold no state. Azure advises avoiding dependencies on a specific instance and designing services to be stateless where possible. In the recorded local run, a CPU-only service went from 190.1 to 565.1 requests per second as instances went from one to three.",
+    "When load rises and falls over time. Azure says vertical scaling often means a pause while redeploying, so it is less commonly automated, while horizontal scaling adds and removes instances as existing ones keep serving. Kubernetes' Horizontal Pod Autoscaler recalculates the pod count from metrics every 15 seconds by default.",
+    "When the service must survive the loss of one instance. Azure says scaling out across availability zones adds resiliency to zone outages as well as throughput."
+  ],
+  "whenNotToUse": [
+    "When a database every instance shares is the bottleneck. Azure says that if the backend database is the bottleneck, adding web servers won't help. In the recorded local run, with one PostgreSQL query added per request, one, two and three instances handled 175.3, 236.5 and 239.5 requests per second.",
+    "When state such as sessions lives in instance memory. A round-robin load balancer can send the next request to an instance without that state. In the recorded local run, three instances with sessions in memory answered 1,327 of 2,000 /me calls with 401. Until the state moves out, vertical scaling is the safe choice.",
+    "When one machine is enough and bigger machines are still available. Vertical scaling needs no code change. In 2016 Stack Overflow ran 9 primary web servers but wrote that a single web server could run the whole Q&A network. In the recorded local run, one instance on 3 vCPUs handled 564.9 requests per second, close to three one-vCPU instances."
+  ],
+  "cases": [
+    {
+      "title": "Figma: from the largest instance to horizontal sharding",
+      "scenario": "In 2020 Postgres ran on AWS's largest physical instance. By 2022 it had grown to caching, read replicas and a dozen vertically partitioned databases, and when some tables grew too large for one database the team moved to horizontal sharding. The database stack has grown almost 100x since 2020.",
+      "sourceLabel": "Figma: How Figma's databases team lived to tell the scale (2024)",
+      "sourceUrl": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/"
+    },
+    {
+      "title": "Stack Overflow: a few large servers",
+      "scenario": "In 2016 it ran 11 IIS web servers (9 primary) and 4 SQL Servers, and the load balancer took 209,420,973 HTTP requests on February 9, 2016. The SQL Servers have 384 GB and 768 GB of RAM. It wrote that the entire Q&A network could run on a single web server.",
+      "sourceLabel": "Nick Craver: Stack Overflow: The Architecture - 2016 Edition",
+      "sourceUrl": "https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/"
+    },
+    {
+      "title": "Kubernetes: Horizontal Pod Autoscaler",
+      "scenario": "Deploying more Pods in response to load is horizontal scaling; giving running Pods more CPU and memory is vertical scaling. The HPA sets the pod count with desiredReplicas = ceil(currentReplicas × currentMetricValue / desiredMetricValue).",
+      "sourceLabel": "Kubernetes Docs: Horizontal Pod Autoscaling",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/"
+    },
+    {
+      "title": "The Twelve-Factor App: stateless processes",
+      "scenario": "Processes are stateless and share-nothing; memory and the filesystem serve only as a brief, single-transaction cache. Session state goes to a datastore with time-expiration such as Memcached or Redis, and sticky sessions are never relied on.",
+      "sourceLabel": "The Twelve-Factor App: VI. Processes",
+      "sourceUrl": "https://12factor.net/processes"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Sharding",
+      "slug": "sharding",
+      "reason": "Scaling a stateful database horizontally means splitting its data into shards. Adding only app instances leaves one database as the shared bottleneck."
+    },
+    {
+      "name": "Read Replica",
+      "slug": "read-replica",
+      "reason": "Spreads only the database's reads over several servers. When the bottleneck is database reads, consider it before sharding."
+    },
+    {
+      "name": "Health Check",
+      "slug": "health-check",
+      "reason": "As instances come and go, the load balancer must send only to ready ones. Azure advises initializing new instances before routing traffic to them, and nginx passively takes a failed server out for a while by default."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "A spike can pass before new instances are ready. Azure advises throttling incoming work while capacity is limited."
+    },
+    {
+      "name": "Universal Scalability Law",
+      "reason": "Estimates where throughput bends from contention and coherency costs as instances are added. In the recorded local run, the series with the shared database was estimated to peak at 2.5 instances. That comes from fitting three measured points, so it is a rough estimate, not a measurement."
+    }
+  ]
+}

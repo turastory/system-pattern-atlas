@@ -71,6 +71,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "테이블 파티셔닝",
+      slug: "table-partitioning",
       reason:
         "EXPLAIN으로 필요한 파티션만 읽는지 확인합니다. PostgreSQL에서 초기화 단계에 제외된 파티션 수는 EXPLAIN의 Subplans Removed로, 실행 중 제외는 EXPLAIN ANALYZE의 loops와 (never executed)로 봅니다.",
     },
