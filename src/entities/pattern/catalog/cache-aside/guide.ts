@@ -62,6 +62,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "캐시 축출 정책",
+      slug: "cache-eviction",
       reason: "채우기만 하는 캐시는 메모리 한도에서 어떤 키를 버릴지 축출 정책에 기댑니다.",
     },
   ],

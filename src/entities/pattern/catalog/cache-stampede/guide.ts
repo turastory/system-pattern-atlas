@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "만료 값 먼저 응답",
+      slug: "stale-while-revalidate",
       reason:
         "만료된 값을 바로 주고 뒤에서 한 번만 갱신합니다. 만료 순간에도 요청이 기다리지 않습니다. 빈 캐시에는 쓸 수 없습니다.",
     },

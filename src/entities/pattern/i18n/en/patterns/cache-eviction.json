@@ -1,0 +1,14 @@
+{
+  "summary": "The rule that picks which keys to delete when a cache reaches its memory limit.",
+  "description": "The rule that picks which keys to delete when a cache reaches its memory limit. Past maxmemory, Redis evicts keys by maxmemory-policy; the default, noeviction, refuses writes instead. LRU evicts the key unused the longest and fits when a few keys take most reads, but loses the hot keys when many keys read only once pass through. LFU counts reads and keeps the hot keys through such a scan, at the cost of remembering past frequency for a while.",
+  "aliases": [
+    "LRU",
+    "LFU",
+    "maxmemory-policy",
+    "eviction policy",
+    "cache replacement policy",
+    "allkeys-lru",
+    "allkeys-lfu",
+    "volatile-ttl"
+  ]
+}

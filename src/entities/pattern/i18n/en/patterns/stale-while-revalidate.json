@@ -1,0 +1,12 @@
+{
+  "summary": "Return the expired value first and refresh it in the background.",
+  "description": "A pattern where, for a set time after a cached copy expires, the cache still answers with the stale response at once and asks the origin again only once, in the background. It is set with stale-while-revalidate, the RFC 5861 Cache-Control extension that nginx, CDNs and browsers read. It cuts the wait at expiry and the requests that pile onto the origin; in exchange stale responses go out within the window, and past the window or on an empty cache requests wait for the origin again. Its companion stale-if-error answers with the stale response while the origin fails.",
+  "aliases": [
+    "SWR",
+    "stale-while-revalidate",
+    "stale-if-error",
+    "serve stale",
+    "proxy_cache_background_update",
+    "background refresh"
+  ]
+}

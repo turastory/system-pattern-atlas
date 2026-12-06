@@ -71,6 +71,7 @@ export const STORY: Record<
       {
         term: "만료 값 먼저 응답",
         gloss: "만료된 값을 바로 주고 뒤에서 한 번만 갱신합니다.",
+        slug: "stale-while-revalidate",
       },
       {
         term: "XFetch",
@@ -183,6 +184,7 @@ export const STORY: Record<
       {
         term: "Serve stale",
         gloss: "Serves the expired value at once while one update runs in the background.",
+        slug: "stale-while-revalidate",
       },
       {
         term: "XFetch",

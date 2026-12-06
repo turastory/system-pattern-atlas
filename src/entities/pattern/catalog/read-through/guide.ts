@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "만료 값 먼저 응답",
+      slug: "stale-while-revalidate",
       reason:
         "만료 전에 미리 다시 읽는 대신, 만료된 값을 정한 시간 동안 먼저 주고 뒤에서 새로 고칩니다. HTTP에서는 Cache-Control의 stale-while-revalidate로 그 시간을 정합니다.",
     },

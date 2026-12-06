@@ -1,0 +1,52 @@
+{
+  "origin": "LRU (least recently used) and LFU (least frequently used) come from page replacement and cache policies. The ARC paper sums them up: LRU captures recency, LFU frequency.",
+  "whenToUse": [
+    "When a cache gets a memory limit. When a command that adds data arrives and usage is over maxmemory, Redis evicts keys by maxmemory-policy until it is back under the limit. On 64-bit systems maxmemory defaults to 0, no limit, and the Redis 7.4 default policy is noeviction, which refuses writes instead of evicting.",
+    "When a few keys take most reads. The Redis docs recommend allkeys-lru here and call it a good default when there is no reason to prefer another policy. In the recorded local runs, 100,000 Zipf reads had an app-counted hit ratio of 74.5% under allkeys-lru, 78.2% under allkeys-lfu and 73.0% under allkeys-random.",
+    "When batch jobs or crawlers read many keys once each. Under LRU such a scan pushes the hot keys out. In the recorded local runs, after a scan reading 20,000 keys once each, 4 of the top 100 keys were still cached under allkeys-lru and 100 under allkeys-lfu.",
+    "When the app can mark the keys to drop first with a TTL. The Redis docs suggest volatile-ttl here. Volatile-ttl evicts, among keys with a TTL, the one with the shortest remaining TTL."
+  ],
+  "whenNotToUse": [
+    "When source data and cache share one instance. The Redis docs explain that cache entries are copies of persistently stored data, so evicting them is usually safe. Mixed with keys that must not go, policies like volatile-lru and volatile-random can work, but the docs suggest running two separate instances if possible.",
+    "When a volatile policy runs but most keys have no TTL. The Redis docs say the volatile policies behave like noeviction if no keys have an expiry. In the recorded local run, volatile-lru with no TTLs evicted no key and refused 19,710 SETs, exactly as noeviction did.",
+    "When hot keys change often and only frequency counts. The ARC paper points out that LFU pays almost no attention to recent history, so keys no longer used keep high counts. Redis softens this by lowering idle counters every lfu-decay-time minutes (default 1)."
+  ],
+  "cases": [
+    {
+      "title": "Redis maxmemory-policy",
+      "scenario": "At maxmemory, Redis evicts keys by policy. LRU, LFU and volatile-ttl are all approximated from random samples, maxmemory-samples (default 5) at a time. LFU keeps an 8-bit probabilistic counter per key and starts new keys at 5.",
+      "sourceLabel": "Redis docs: Key eviction",
+      "sourceUrl": "https://redis.io/docs/latest/develop/reference/eviction/"
+    },
+    {
+      "title": "Amazon ElastiCache",
+      "scenario": "The default parameter group sets maxmemory-policy to volatile-lru, which evicts only keys with a TTL. The docs note that with noeviction writes fail with an OOM error when the node is full, and recommend allkeys-lru.",
+      "sourceLabel": "Amazon ElastiCache User Guide: Engine specific parameters",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ParameterGroups.Engine.html"
+    },
+    {
+      "title": "Memcached segmented LRU",
+      "scenario": "Since Memcached 1.5.0 the LRU is split into HOT, WARM and COLD. Only items read at least twice enter WARM, and eviction happens at the tail of COLD. WARM acts as a buffer for scanning workloads, like web crawlers reading old posts.",
+      "sourceLabel": "Memcached blog: Replacing the cache replacement algorithm in memcached",
+      "sourceUrl": "https://memcached.org/blog/modern-lru/"
+    },
+    {
+      "title": "Caffeine (Java)",
+      "scenario": "Uses the Window TinyLfu policy. New entries go to a small LRU window, and only the entries TinyLfu accepts, judged by a frequency sketch of past use, move to a large Segmented LRU. The docs say LRU may have a poor hit rate in cases like full scans.",
+      "sourceLabel": "Caffeine wiki: Efficiency",
+      "sourceUrl": "https://github.com/ben-manes/caffeine/wiki/Efficiency"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Cache-Aside",
+      "slug": "cache-aside",
+      "reason": "Caches only requested data, so less unread data takes up memory. A cache that only fills relies on its eviction policy to decide which keys to drop at the memory limit."
+    },
+    {
+      "name": "Write-Through Cache",
+      "slug": "write-through",
+      "reason": "Puts every write in the cache, so data that is never read takes up memory too. The AWS docs recommend adding a TTL to minimize the wasted space."
+    }
+  ]
+}

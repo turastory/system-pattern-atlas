@@ -42,6 +42,7 @@
     },
     {
       "name": "Stale-While-Revalidate",
+      "slug": "stale-while-revalidate",
       "reason": "Serve the expired value at once and refresh it once in the background. Requests don't wait even at expiry. It can't help a cold cache."
     },
     {

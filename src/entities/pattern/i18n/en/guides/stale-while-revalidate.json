@@ -1,0 +1,49 @@
+{
+  "origin": "The name comes from stale-while-revalidate, the Cache-Control extension defined in RFC 5861 (2010). The RFC says it lets a cache return a stale response immediately while it revalidates in the background, thereby hiding latency. Vercel's React data-fetching library SWR takes its name from it too.",
+  "whenToUse": [
+    "When a slow origin should not make requests wait at expiry. RFC 5861 lets a cache serve the expired response for the given seconds and revalidate without blocking. In the recorded local run, of 33 requests sent every 250 ms, 8 waited 0.8 s with max-age alone; with stale-while-revalidate added, only the 4 during the first fill did.",
+    "When requests pile onto a popular response the moment it expires. With 20 requests sent at once after expiry, all 20 went to the origin under max-age alone. Under stale-while-revalidate all 20 got the stale response within 30 ms, and only one background refresh reached the origin.",
+    "When a response a few seconds old is acceptable. Within the window, stale responses go out. In web.dev's example, with max-age=1, stale-while-revalidate=59, requests between 1 and 60 seconds get the cached stale value while a fresh one is fetched in the background."
+  ],
+  "whenNotToUse": [
+    "When a read right after a write must see the new value. Requests within the window get the stale response until the refresh finishes. In the recorded local run, the request that triggered a refresh and every request in the next 0.8 s got the version from before it.",
+    "When requests are so rare that the next one misses the window. Past the window the stale response is not used and the request waits for the origin. In the recorded local run, a request 8 s later, past max-age 2 s and the 4 s window, waited 809 ms.",
+    "When even the first request to an empty cache must be fast. With no stale copy there is nothing to serve. In the recorded local run, the 4 requests before the first answer all waited for the origin. Sending a new item to the origin only once is the job of request coalescing such as nginx proxy_cache_lock."
+  ],
+  "cases": [
+    {
+      "title": "nginx proxy_cache",
+      "scenario": "Since 1.11.10 nginx reads stale-while-revalidate and stale-if-error from the origin's response. With proxy_cache_background_update on, it returns the stale response while a background subrequest updates the item. The updating parameter of proxy_cache_use_stale allows stale responses for items being updated without a number of seconds, and takes priority over the response header.",
+      "sourceLabel": "nginx docs: ngx_http_proxy_module",
+      "sourceUrl": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+    },
+    {
+      "title": "Fastly",
+      "scenario": "During the stale-while-revalidate time from Cache-Control or Surrogate-Control, Fastly delivers the stale object at once to the leader and all follower requests, and the leader revalidates in the background. Once every stale period, stale-if-error included, has passed, the object is no longer served or used as a fallback.",
+      "sourceLabel": "Fastly docs: Lifetime and revalidation",
+      "sourceUrl": "https://www.fastly.com/documentation/guides/concepts/cache/stale/"
+    },
+    {
+      "title": "Chrome and Firefox browser caches",
+      "scenario": "Chrome 75 and Firefox 68 support stale-while-revalidate together with max-age. Browsers that don't support it silently ignore the value.",
+      "sourceLabel": "web.dev: Keeping things fresh with stale-while-revalidate",
+      "sourceUrl": "https://web.dev/articles/stale-while-revalidate"
+    },
+    {
+      "title": "SWR (Vercel)",
+      "scenario": "A React data-fetching library. Its name is derived from stale-while-revalidate, popularized by RFC 5861; it shows cached data first, then fetches again in the background and updates the view.",
+      "sourceLabel": "vercel/swr README",
+      "sourceUrl": "https://github.com/vercel/swr"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Request Coalescing",
+      "reason": "Merges concurrent misses on one key into one origin request. It works on an empty cache too, but the other requests wait for that answer. nginx proxy_cache_lock applies only to new elements: in the recorded local run, 20 requests for an expired element all went to the origin even with the lock on."
+    },
+    {
+      "name": "Content Delivery Network",
+      "reason": "Edge caches read stale-while-revalidate from Cache-Control and move the origin refresh out of user requests. Fastly serves the stale object at once within that time and fetches again in the background."
+    }
+  ]
+}

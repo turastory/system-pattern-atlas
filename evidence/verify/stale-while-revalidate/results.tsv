@@ -1,0 +1,420 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/plain/item requests=33	
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	1.5	client	request	809.8	status=200 cache=MISS body=v1
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	250.0	client	request	808.4	status=200 cache=MISS body=v2
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	500.4	client	request	807.6	status=200 cache=MISS body=v3
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	750.3	client	request	808.6	status=200 cache=MISS body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	1000.2	client	request	9.5	status=200 cache=HIT body=v1
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	1249.8	client	request	2.6	status=200 cache=HIT body=v2
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	1500.3	client	request	3.3	status=200 cache=HIT body=v3
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	1749.3	client	request	2.2	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	2000.8	client	request	9.0	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	2250.0	client	request	1.8	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	2500.0	client	request	4.0	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	2750.6	client	request	8.4	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	3000.2	client	request	4.6	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	3250.1	client	request	8.2	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	3500.0	client	request	10.6	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	3749.8	client	request	5.2	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	4000.3	client	request	3.6	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	4250.0	client	request	6.8	status=200 cache=HIT body=v4
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	4500.0	client	request	808.5	status=200 cache=EXPIRED body=v5
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	4749.4	client	request	806.5	status=200 cache=EXPIRED body=v6
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	5000.0	client	request	808.6	status=200 cache=EXPIRED body=v7
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	5250.7	client	request	806.1	status=200 cache=EXPIRED body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	5500.8	client	request	5.5	status=200 cache=HIT body=v5
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	5750.4	client	request	8.0	status=200 cache=HIT body=v6
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	5999.0	client	request	3.3	status=200 cache=HIT body=v7
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	6250.1	client	request	5.4	status=200 cache=HIT body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	6500.8	client	request	8.7	status=200 cache=HIT body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	6751.1	client	request	11.4	status=200 cache=HIT body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	6999.9	client	request	1.3	status=200 cache=HIT body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	7250.5	client	request	8.5	status=200 cache=HIT body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	7499.9	client	request	4.3	status=200 cache=HIT body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	7750.6	client	request	8.2	status=200 cache=HIT body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	7999.2	client	request	3.7	status=200 cache=HIT body=v8
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	6.0	origin	request	/plain/item	ok
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	258.6	origin	request	/plain/item	ok
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	506.7	origin	request	/plain/item	ok
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	759.5	origin	request	/plain/item	ok
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	4505.3	origin	request	/plain/item	ok
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	4755.0	origin	request	/plain/item	ok
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	5007.9	origin	request	/plain/item	ok
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	5255.9	origin	request	/plain/item	ok
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	9515.9	client	summary	max 809.8 ms	requests=33 slow_ge_500ms=8 errors=0
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	9515.9	origin	summary	requests 8	failed=0
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	0.0	file	snippet_sha256	f0d6e6e9b676dda786fae3a1aa4fe734b304197f3f884ccfe834bc29629e5ce6	nginx.conf mounted as /etc/nginx/nginx.conf
+sw/plain	2026-12-06	nginx:stable-alpine	1.30.7	0.0	nginx	config_test	nginx: configuration file /etc/nginx/nginx.conf test is successful	nginx -t
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/plain/item requests=21	
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	1.4	client	request	813.3	status=200 cache=MISS body=v9
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4200.7	client	request	822.6	status=200 cache=EXPIRED body=v17
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4201.3	client	request	818.2	status=200 cache=EXPIRED body=v14
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4201.6	client	request	825.6	status=200 cache=EXPIRED body=v16
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4201.9	client	request	815.6	status=200 cache=EXPIRED body=v11
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4202.1	client	request	813.9	status=200 cache=EXPIRED body=v12
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4202.3	client	request	816.5	status=200 cache=EXPIRED body=v13
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4202.5	client	request	816.7	status=200 cache=EXPIRED body=v10
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4202.7	client	request	824.7	status=200 cache=EXPIRED body=v15
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4203.0	client	request	827.1	status=200 cache=EXPIRED body=v19
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4203.3	client	request	826.4	status=200 cache=EXPIRED body=v22
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4203.4	client	request	826.5	status=200 cache=EXPIRED body=v24
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4203.6	client	request	825.9	status=200 cache=EXPIRED body=v27
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4203.8	client	request	826.6	status=200 cache=EXPIRED body=v20
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4203.9	client	request	826.6	status=200 cache=EXPIRED body=v21
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4204.1	client	request	826.1	status=200 cache=EXPIRED body=v23
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4204.2	client	request	826.1	status=200 cache=EXPIRED body=v25
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4204.3	client	request	826.3	status=200 cache=EXPIRED body=v28
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4204.4	client	request	825.5	status=200 cache=EXPIRED body=v29
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4204.5	client	request	823.4	status=200 cache=EXPIRED body=v18
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4204.6	client	request	825.9	status=200 cache=EXPIRED body=v26
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	7.2	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4211.5	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4211.6	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4211.7	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4211.7	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4213.4	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4213.5	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4213.6	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4213.6	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4216.4	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4222.8	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4222.9	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4222.9	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4222.9	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4222.9	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4222.9	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4223.0	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4223.0	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4223.0	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4223.3	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	4223.3	origin	request	/plain/item	ok
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	6545.8	client	summary	max 827.1 ms	requests=21 slow_ge_500ms=21 errors=0
+sw/burst	2026-12-06	nginx:stable-alpine	1.30.7	6545.8	origin	summary	requests 21	failed=0
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/lock/item requests=21	
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	0.3	client	request	808.8	status=200 cache=MISS body=v30
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4201.2	client	request	824.8	status=200 cache=EXPIRED body=v33
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4202.0	client	request	840.6	status=200 cache=EXPIRED body=v47
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4202.3	client	request	846.3	status=200 cache=EXPIRED body=v44
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4202.7	client	request	829.1	status=200 cache=EXPIRED body=v32
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4202.9	client	request	827.7	status=200 cache=EXPIRED body=v31
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4203.2	client	request	833.1	status=200 cache=EXPIRED body=v38
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4203.4	client	request	836.4	status=200 cache=EXPIRED body=v43
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4203.7	client	request	830.2	status=200 cache=EXPIRED body=v40
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4204.0	client	request	843.0	status=200 cache=EXPIRED body=v48
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4204.4	client	request	820.2	status=200 cache=EXPIRED body=v49
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4204.6	client	request	837.5	status=200 cache=EXPIRED body=v46
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4204.8	client	request	819.5	status=200 cache=EXPIRED body=v50
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4205.0	client	request	843.3	status=200 cache=EXPIRED body=v39
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4205.1	client	request	844.2	status=200 cache=EXPIRED body=v41
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4205.3	client	request	832.8	status=200 cache=EXPIRED body=v42
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4205.4	client	request	843.5	status=200 cache=EXPIRED body=v37
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4205.6	client	request	827.4	status=200 cache=EXPIRED body=v36
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4205.7	client	request	835.5	status=200 cache=EXPIRED body=v45
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4205.8	client	request	841.3	status=200 cache=EXPIRED body=v34
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4205.9	client	request	827.1	status=200 cache=EXPIRED body=v35
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.8	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4212.6	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.3	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.3	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.6	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.6	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.6	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.6	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.6	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.6	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	origin	request	/plain/item	ok
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	6559.5	client	summary	max 846.3 ms	requests=21 slow_ge_500ms=21 errors=0
+sw/burst-lock	2026-12-06	nginx:stable-alpine	1.30.7	6559.5	origin	summary	requests 21	failed=0
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/lock/item requests=20	
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	1.5	client	request	1016.9	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	2.7	client	request	813.1	status=200 cache=MISS body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	2.9	client	request	1016.2	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.0	client	request	1018.6	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.1	client	request	1018.8	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.2	client	request	1019.6	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.3	client	request	1020.2	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.4	client	request	1022.3	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.5	client	request	1022.6	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.7	client	request	1022.8	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.8	client	request	1019.9	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.9	client	request	1022.7	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.0	client	request	1022.7	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.1	client	request	1022.6	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.1	client	request	1022.6	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.2	client	request	1022.7	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.3	client	request	1022.7	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.4	client	request	1022.7	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.5	client	request	1022.6	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.6	client	request	1022.7	status=200 cache=HIT body=v51
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	12.4	origin	request	/plain/item	ok
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	2539.8	client	summary	max 1022.8 ms	requests=20 slow_ge_500ms=20 errors=0
+sw/cold-lock	2026-12-06	nginx:stable-alpine	1.30.7	2539.8	origin	summary	requests 1	failed=0
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/swr/item requests=33	
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	1.5	client	request	806.1	status=200 cache=MISS body=v52
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	251.4	client	request	808.0	status=200 cache=MISS body=v53
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	499.9	client	request	807.0	status=200 cache=MISS body=v54
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	750.5	client	request	808.8	status=200 cache=MISS body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	1000.1	client	request	3.2	status=200 cache=HIT body=v52
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	1251.0	client	request	6.4	status=200 cache=HIT body=v53
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	1499.2	client	request	2.0	status=200 cache=HIT body=v54
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	1750.8	client	request	5.7	status=200 cache=HIT body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	2000.9	client	request	5.2	status=200 cache=HIT body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	2250.4	client	request	1.6	status=200 cache=HIT body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	2501.2	client	request	11.7	status=200 cache=HIT body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	2750.3	client	request	18.7	status=200 cache=HIT body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	3000.2	client	request	2.8	status=200 cache=HIT body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	3250.3	client	request	3.3	status=200 cache=HIT body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	3500.6	client	request	33.9	status=200 cache=HIT body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	3750.7	client	request	3.1	status=200 cache=STALE body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	3999.9	client	request	3.3	status=200 cache=UPDATING body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	4249.6	client	request	1.4	status=200 cache=UPDATING body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	4500.2	client	request	2.7	status=200 cache=UPDATING body=v55
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	4749.4	client	request	5.5	status=200 cache=HIT body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	4999.5	client	request	3.0	status=200 cache=HIT body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	5251.0	client	request	5.9	status=200 cache=HIT body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	5500.5	client	request	6.0	status=200 cache=HIT body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	5750.8	client	request	4.0	status=200 cache=HIT body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	5999.5	client	request	4.9	status=200 cache=HIT body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	6250.9	client	request	5.6	status=200 cache=HIT body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	6500.8	client	request	4.5	status=200 cache=HIT body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	6750.5	client	request	3.1	status=200 cache=STALE body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	7000.7	client	request	4.4	status=200 cache=UPDATING body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	7250.4	client	request	5.7	status=200 cache=UPDATING body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	7499.3	client	request	1.5	status=200 cache=UPDATING body=v56
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	7750.1	client	request	4.5	status=200 cache=HIT body=v57
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	7999.9	client	request	3.3	status=200 cache=HIT body=v57
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	9.5	origin	request	/swr/item	ok
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	261.9	origin	request	/swr/item	ok
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	509.7	origin	request	/swr/item	ok
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	759.9	origin	request	/swr/item	ok
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	3759.0	origin	request	/swr/item	ok
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	6758.6	origin	request	/swr/item	ok
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	9521.0	client	summary	max 808.8 ms	requests=33 slow_ge_500ms=4 errors=0
+sw/swr	2026-12-06	nginx:stable-alpine	1.30.7	9521.0	origin	summary	requests 6	failed=0
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/swr/item requests=21	
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	1.4	client	request	806.8	status=200 cache=MISS body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4200.6	client	request	27.9	status=200 cache=STALE body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4201.5	client	request	27.2	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4202.9	client	request	25.9	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4204.1	client	request	24.8	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4205.4	client	request	23.6	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4206.7	client	request	22.6	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4207.7	client	request	21.8	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4209.1	client	request	20.7	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4210.4	client	request	19.6	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4211.9	client	request	18.2	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4212.8	client	request	17.3	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4213.7	client	request	16.6	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4214.6	client	request	15.7	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4215.4	client	request	15.0	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4215.7	client	request	14.7	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4217.2	client	request	16.6	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4218.0	client	request	12.5	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4218.5	client	request	12.1	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4218.9	client	request	15.0	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4219.7	client	request	14.2	status=200 cache=UPDATING body=v58
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	7.7	origin	request	/swr/item	ok
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	4225.7	origin	request	/swr/item	ok
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	5752.6	client	summary	max 806.8 ms	requests=21 slow_ge_500ms=1 errors=0
+sw/swr-burst	2026-12-06	nginx:stable-alpine	1.30.7	5752.7	origin	summary	requests 2	failed=0
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/swr/item requests=33	
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	1.5	client	request	810.5	status=200 cache=MISS body=v60
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	250.0	client	request	808.9	status=200 cache=MISS body=v61
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	499.1	client	request	808.7	status=200 cache=MISS body=v62
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	750.0	client	request	810.4	status=200 cache=MISS body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	1000.4	client	request	4.1	status=200 cache=HIT body=v60
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	1250.1	client	request	1.2	status=200 cache=HIT body=v61
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	1500.0	client	request	4.6	status=200 cache=HIT body=v62
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	1750.6	client	request	6.0	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	1999.8	client	request	6.8	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	2249.8	client	request	4.1	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	2499.3	client	request	1.2	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	2749.6	client	request	1.2	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	3000.0	client	request	3.8	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	3248.9	client	request	2.4	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	3500.4	client	request	1.9	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	3750.5	client	request	6.4	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	4000.0	client	request	4.2	status=200 cache=HIT body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	4250.3	client	request	6.8	status=200 cache=STALE body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	4500.3	client	request	559.4	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	4750.2	client	request	2.5	status=200 cache=UPDATING body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	4999.9	client	request	4.1	status=200 cache=UPDATING body=v63
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	5249.2	client	request	5.0	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	5500.4	client	request	6.5	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	5749.7	client	request	6.3	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	6000.2	client	request	3.3	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	6250.0	client	request	8.5	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	6499.9	client	request	2.8	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	6750.5	client	request	4.0	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	6999.7	client	request	7.2	status=200 cache=HIT body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	7250.1	client	request	3.6	status=200 cache=STALE body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	7500.0	client	request	561.5	status=200 cache=HIT body=v65
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	7749.7	client	request	1.3	status=200 cache=UPDATING body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	8000.2	client	request	3.3	status=200 cache=UPDATING body=v64
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	9.2	origin	request	/swr/item	ok
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	256.8	origin	request	/swr/item	ok
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	509.4	origin	request	/swr/item	ok
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	760.4	origin	request	/swr/item	ok
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	4259.3	origin	request	/swr/item	ok
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	7256.0	origin	request	/swr/item	ok
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	9569.6	client	summary	max 810.5 ms	requests=33 slow_ge_500ms=6 errors=0
+sw/swr-keepalive	2026-12-06	nginx:stable-alpine	1.30.7	9569.6	origin	summary	requests 6	failed=0
+sw/past-window	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/swr/item requests=3	
+sw/past-window	2026-12-06	nginx:stable-alpine	1.30.7	1.4	client	request	808.7	status=200 cache=MISS body=v66
+sw/past-window	2026-12-06	nginx:stable-alpine	1.30.7	8000.4	client	request	809.1	status=200 cache=EXPIRED body=v67
+sw/past-window	2026-12-06	nginx:stable-alpine	1.30.7	9000.4	client	request	7.3	status=200 cache=HIT body=v67
+sw/past-window	2026-12-06	nginx:stable-alpine	1.30.7	9.2	origin	request	/swr/item	ok
+sw/past-window	2026-12-06	nginx:stable-alpine	1.30.7	8010.9	origin	request	/swr/item	ok
+sw/past-window	2026-12-06	nginx:stable-alpine	1.30.7	10526.2	client	summary	max 809.1 ms	requests=3 slow_ge_500ms=2 errors=0
+sw/past-window	2026-12-06	nginx:stable-alpine	1.30.7	10526.3	origin	summary	requests 2	failed=0
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/plain/item requests=25	origin fails from 1000 ms
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	1007.7	origin	event	fail close	the origin drops each connection without an answer
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	1.5	client	request	807.6	status=200 cache=MISS body=v68
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	250.9	client	request	806.8	status=200 cache=MISS body=v69
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	501.4	client	request	815.5	status=200 cache=MISS body=v70
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	750.1	client	request	808.5	status=200 cache=MISS body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	1000.3	client	request	6.4	status=200 cache=HIT body=v68
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	1250.5	client	request	7.1	status=200 cache=HIT body=v69
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	1500.3	client	request	4.0	status=200 cache=HIT body=v70
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	1750.8	client	request	4.9	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	2000.6	client	request	6.2	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	2249.3	client	request	5.9	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	2499.7	client	request	5.6	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	2749.9	client	request	5.6	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	3000.5	client	request	2.5	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	3250.2	client	request	1.4	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	3500.8	client	request	2.5	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	3750.6	client	request	5.7	status=200 cache=HIT body=v71
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4000.7	client	request	3213.0	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4251.1	client	request	2412.1	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4500.6	client	request	2407.9	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4750.2	client	request	2412.4	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5000.6	client	request	1611.0	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5250.0	client	request	1608.8	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5500.2	client	request	1610.1	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5750.1	client	request	809.5	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	6000.5	client	request	806.2	status=502 cache=EXPIRED body=error
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	8.8	origin	request	/plain/item	ok
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	256.8	origin	request	/plain/item	ok
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	514.2	origin	request	/plain/item	ok
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	757.8	origin	request	/plain/item	ok
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4008.6	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4259.8	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4506.7	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4757.7	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	4810.6	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5008.5	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5060.9	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5257.5	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5308.7	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5507.4	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5559.2	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5612.0	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5757.6	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5810.4	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	5863.5	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	6008.5	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	6059.2	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	6109.9	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	6308.7	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	6362.8	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	6414.3	origin	request	/plain/item	failed
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	8722.2	client	summary	max 3213.0 ms	requests=25 slow_ge_500ms=13 errors=9
+sw/error-plain	2026-12-06	nginx:stable-alpine	1.30.7	8722.2	origin	summary	requests 25	failed=21
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/sie/item requests=25	origin fails from 1000 ms
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	1003.5	origin	event	fail close	the origin drops each connection without an answer
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	1.5	client	request	814.7	status=200 cache=MISS body=v72
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	250.9	client	request	808.7	status=200 cache=MISS body=v73
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	499.7	client	request	807.5	status=200 cache=MISS body=v74
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	750.8	client	request	808.2	status=200 cache=MISS body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	1000.7	client	request	3.1	status=200 cache=HIT body=v72
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	1251.1	client	request	8.1	status=200 cache=HIT body=v73
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	1500.6	client	request	2.5	status=200 cache=HIT body=v74
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	1750.2	client	request	2.8	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	2000.2	client	request	4.6	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	2251.2	client	request	5.8	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	2499.9	client	request	3.1	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	2750.2	client	request	6.0	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	3000.3	client	request	5.1	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	3250.7	client	request	6.2	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	3500.0	client	request	2.3	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	3750.6	client	request	6.3	status=200 cache=HIT body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4000.6	client	request	1608.8	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4249.8	client	request	1606.8	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4500.8	client	request	1606.3	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4750.5	client	request	1607.7	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5000.1	client	request	805.8	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5250.7	client	request	806.8	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5500.8	client	request	807.4	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5750.7	client	request	807.1	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	6001.0	client	request	808.2	status=200 cache=STALE body=v75
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	7.6	origin	request	/sie/item	ok
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	259.0	origin	request	/sie/item	ok
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	505.8	origin	request	/sie/item	ok
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	758.9	origin	request	/sie/item	ok
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4007.4	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4255.4	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4505.6	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4756.7	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	4809.2	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5004.5	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5055.8	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5257.2	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5306.8	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5508.9	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5558.7	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	5758.4	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	6008.5	origin	request	/sie/item	failed
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	8322.8	client	summary	max 1608.8 ms	requests=25 slow_ge_500ms=13 errors=0
+sw/stale-if-error	2026-12-06	nginx:stable-alpine	1.30.7	8322.8	origin	summary	requests 17	failed=13
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/sie/item requests=25	origin fails from 1000 ms
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	1005.0	origin	event	fail 500	Load returns an error, the handler answers 500 no-store
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	0.3	client	request	814.3	status=200 cache=MISS body=v76
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	249.8	client	request	811.0	status=200 cache=MISS body=v77
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	500.7	client	request	812.6	status=200 cache=MISS body=v78
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	750.3	client	request	808.7	status=200 cache=MISS body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	1000.1	client	request	3.9	status=200 cache=HIT body=v76
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	1249.5	client	request	3.1	status=200 cache=HIT body=v77
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	1499.9	client	request	5.3	status=200 cache=HIT body=v78
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	1749.6	client	request	2.1	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	2000.1	client	request	11.0	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	2249.6	client	request	4.8	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	2500.1	client	request	4.7	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	2750.1	client	request	4.5	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	2999.7	client	request	4.1	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	3250.1	client	request	7.2	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	3499.8	client	request	4.7	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	3749.8	client	request	3.4	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	3999.4	client	request	1.5	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	4250.0	client	request	3.6	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	4499.7	client	request	3.7	status=200 cache=HIT body=v79
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	4749.6	client	request	805.3	status=500 cache=EXPIRED body=error
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5000.2	client	request	805.1	status=500 cache=EXPIRED body=error
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5250.0	client	request	806.1	status=500 cache=EXPIRED body=error
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5500.3	client	request	852.0	status=500 cache=EXPIRED body=error
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5750.3	client	request	805.2	status=500 cache=EXPIRED body=error
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5999.7	client	request	812.7	status=500 cache=EXPIRED body=error
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	7.7	origin	request	/sie/item	ok
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	256.9	origin	request	/sie/item	ok
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	513.1	origin	request	/sie/item	ok
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	758.0	origin	request	/sie/item	ok
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	4755.9	origin	request	/sie/item	failed
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5005.8	origin	request	/sie/item	failed
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5255.7	origin	request	/sie/item	failed
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5506.9	origin	request	/sie/item	failed
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	5755.8	origin	request	/sie/item	failed
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	6012.0	origin	request	/sie/item	failed
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	8338.8	client	summary	max 852.0 ms	requests=25 slow_ge_500ms=10 errors=6
+sw/sie-500	2026-12-06	nginx:stable-alpine	1.30.7	8338.8	origin	summary	requests 10	failed=6
+sw/conf-recheck	2026-12-06	nginx:stable-alpine	1.30.8	0.0	file	snippet_sha256	2dcc3595d9c2f04e56802e1d2eace1644d4d8ad41456af91af48b614a479f952	lock comment corrected after the runs; directives unchanged; mounted as /etc/nginx/nginx.conf
+sw/conf-recheck	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	config_test	nginx: configuration file /etc/nginx/nginx.conf test is successful	nginx -t, --add-host sw-origin:127.0.0.1

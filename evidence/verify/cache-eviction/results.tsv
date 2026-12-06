@@ -1,0 +1,240 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory 5242880	CONFIG GET
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-policy noeviction	CONFIG GET
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-samples 5	CONFIG GET
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-log-factor 10	CONFIG GET
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-decay-time 1	CONFIG GET
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	0.0	all	workload	keys=20000 s=1 seed=7 value=1000B window=5000 batch=20	noeviction
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	191.4	app	window	0.6116	reads=5000 hits=3058 evicted=0 dbsize=1936 refused=0
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	342.5	app	window	0.7358	reads=10000 hits=3679 evicted=0 dbsize=3256 refused=0
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	489.8	app	window	0.7860	reads=15000 hits=3930 evicted=0 dbsize=3743 refused=583
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	638.7	app	window	0.7840	reads=20000 hits=3920 evicted=0 dbsize=3743 refused=1663
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	783.8	app	window	0.7806	reads=25000 hits=3903 evicted=0 dbsize=3743 refused=2760
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	933.0	app	window	0.7718	reads=30000 hits=3859 evicted=0 dbsize=3743 refused=3901
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	1078.2	app	window	0.7772	reads=35000 hits=3886 evicted=0 dbsize=3743 refused=5015
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	1219.9	app	window	0.7828	reads=40000 hits=3914 evicted=0 dbsize=3743 refused=6101
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	1370.4	app	window	0.7740	reads=45000 hits=3870 evicted=0 dbsize=3743 refused=7231
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	1513.5	app	window	0.7644	reads=50000 hits=3822 evicted=0 dbsize=3743 refused=8409
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	1666.1	app	window	0.7782	reads=55000 hits=3891 evicted=0 dbsize=3743 refused=9518
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	1812.2	app	window	0.7662	reads=60000 hits=3831 evicted=0 dbsize=3743 refused=10687
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	1963.9	app	window	0.7714	reads=65000 hits=3857 evicted=0 dbsize=3743 refused=11830
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	2114.0	app	window	0.7680	reads=70000 hits=3840 evicted=0 dbsize=3743 refused=12990
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	2272.8	app	window	0.7800	reads=75000 hits=3900 evicted=0 dbsize=3743 refused=14090
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	2440.5	app	window	0.7850	reads=80000 hits=3925 evicted=0 dbsize=3743 refused=15165
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	2601.7	app	window	0.7610	reads=85000 hits=3805 evicted=0 dbsize=3743 refused=16360
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	2746.7	app	window	0.7788	reads=90000 hits=3894 evicted=0 dbsize=3743 refused=17466
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	2893.8	app	window	0.7772	reads=95000 hits=3886 evicted=0 dbsize=3743 refused=18580
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	3042.3	app	window	0.7740	reads=100000 hits=3870 evicted=0 dbsize=3743 refused=19710
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	3042.9	app	summary	0.7654	zipf reads=100000 hits=76540
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	3043.2	redis	stats	evicted_keys 0	keyspace_hits=76540 keyspace_misses=23460 refused_sets=19710
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	3043.7	redis	memory	used_memory 5244800	maxmemory 5242880 dbsize 3743
+ce/noeviction	2026-12-06	redis:7.4	7.4.12	0.0	file	snippet_sha256	144dbbea0ffcba74996e6c18e8c7200c61267eb885ba75ad8a1fe671d8e95a3e	redis.conf passed to redis-server
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory 5242880	CONFIG GET
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-policy allkeys-lru	CONFIG GET
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-samples 5	CONFIG GET
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-log-factor 10	CONFIG GET
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-decay-time 1	CONFIG GET
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	0.0	all	workload	keys=20000 s=1 seed=7 value=1000B window=5000 batch=20	allkeys-lru
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	162.1	app	window	0.6116	reads=5000 hits=3058 evicted=0 dbsize=1936 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	304.8	app	window	0.7358	reads=10000 hits=3679 evicted=0 dbsize=3256 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	457.6	app	window	0.7814	reads=15000 hits=3907 evicted=606 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	670.4	app	window	0.7766	reads=20000 hits=3883 evicted=1723 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	856.6	app	window	0.7676	reads=25000 hits=3838 evicted=2885 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	1006.1	app	window	0.7584	reads=30000 hits=3792 evicted=4091 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	1177.1	app	window	0.7474	reads=35000 hits=3737 evicted=5353 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	1327.5	app	window	0.7424	reads=40000 hits=3712 evicted=6639 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	1473.2	app	window	0.7460	reads=45000 hits=3730 evicted=7909 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	1626.7	app	window	0.7596	reads=50000 hits=3798 evicted=9111 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	1778.7	app	window	0.7636	reads=55000 hits=3818 evicted=10309 dbsize=3726 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	1959.7	app	window	0.7410	reads=60000 hits=3705 evicted=11588 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	2209.6	app	window	0.7406	reads=65000 hits=3703 evicted=12879 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	2418.6	app	window	0.7352	reads=70000 hits=3676 evicted=14200 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	2635.5	app	window	0.7620	reads=75000 hits=3810 evicted=15404 dbsize=3727 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	2818.2	app	window	0.7688	reads=80000 hits=3844 evicted=16545 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	2997.5	app	window	0.7420	reads=85000 hits=3710 evicted=17834 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	3158.1	app	window	0.7408	reads=90000 hits=3704 evicted=19130 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	3338.7	app	window	0.7360	reads=95000 hits=3680 evicted=20448 dbsize=3742 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	3494.2	app	window	0.7364	reads=100000 hits=3682 evicted=21781 dbsize=3725 refused=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	3495.1	app	summary	0.7447	zipf reads=100000 hits=74466
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	3495.5	redis	stats	evicted_keys 21781	keyspace_hits=74466 keyspace_misses=25534 refused_sets=0
+ce/allkeys-lru	2026-12-06	redis:7.4	7.4.12	3496.1	redis	memory	used_memory 5225328	maxmemory 5242880 dbsize 3725
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory 5242880	CONFIG GET
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-policy allkeys-lfu	CONFIG GET
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-samples 5	CONFIG GET
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-log-factor 10	CONFIG GET
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-decay-time 1	CONFIG GET
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	0.0	all	workload	keys=20000 s=1 seed=7 value=1000B window=5000 batch=20	allkeys-lfu
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	160.0	app	window	0.6116	reads=5000 hits=3058 evicted=0 dbsize=1936 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	305.7	app	window	0.7358	reads=10000 hits=3679 evicted=0 dbsize=3256 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	449.7	app	window	0.7848	reads=15000 hits=3924 evicted=589 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	589.7	app	window	0.7834	reads=20000 hits=3917 evicted=1680 dbsize=3734 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	736.5	app	window	0.7830	reads=25000 hits=3915 evicted=2756 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	903.0	app	window	0.7880	reads=30000 hits=3940 evicted=3816 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	1055.7	app	window	0.7958	reads=35000 hits=3979 evicted=4837 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	1198.3	app	window	0.7952	reads=40000 hits=3976 evicted=5866 dbsize=3737 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	1347.6	app	window	0.7910	reads=45000 hits=3955 evicted=6906 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	1497.0	app	window	0.7904	reads=50000 hits=3952 evicted=7957 dbsize=3739 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	1642.2	app	window	0.7974	reads=55000 hits=3987 evicted=8983 dbsize=3726 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	1778.3	app	window	0.7964	reads=60000 hits=3982 evicted=10002 dbsize=3725 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	1927.4	app	window	0.7990	reads=65000 hits=3995 evicted=10990 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2076.6	app	window	0.7898	reads=70000 hits=3949 evicted=12041 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2219.8	app	window	0.8070	reads=75000 hits=4035 evicted=13022 dbsize=3726 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2359.6	app	window	0.8046	reads=80000 hits=4023 evicted=13983 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2505.1	app	window	0.7904	reads=85000 hits=3952 evicted=15031 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2647.5	app	window	0.7980	reads=90000 hits=3990 evicted=16041 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2790.7	app	window	0.8004	reads=95000 hits=4002 evicted=17039 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2947.6	app	window	0.7904	reads=100000 hits=3952 evicted=18087 dbsize=3742 refused=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2948.4	app	summary	0.7816	zipf reads=100000 hits=78162
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2948.7	redis	stats	evicted_keys 18087	keyspace_hits=78162 keyspace_misses=21838 refused_sets=0
+ce/allkeys-lfu	2026-12-06	redis:7.4	7.4.12	2949.3	redis	memory	used_memory 5243688	maxmemory 5242880 dbsize 3742
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory 5242880	CONFIG GET
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-policy allkeys-random	CONFIG GET
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-samples 5	CONFIG GET
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-log-factor 10	CONFIG GET
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-decay-time 1	CONFIG GET
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	0.0	all	workload	keys=20000 s=1 seed=7 value=1000B window=5000 batch=20	allkeys-random
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	165.4	app	window	0.6116	reads=5000 hits=3058 evicted=0 dbsize=1936 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	314.6	app	window	0.7358	reads=10000 hits=3679 evicted=0 dbsize=3256 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	462.8	app	window	0.7742	reads=15000 hits=3871 evicted=641 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	606.9	app	window	0.7566	reads=20000 hits=3783 evicted=1858 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	744.9	app	window	0.7418	reads=25000 hits=3709 evicted=3147 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	907.6	app	window	0.7346	reads=30000 hits=3673 evicted=4472 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	1043.7	app	window	0.7348	reads=35000 hits=3674 evicted=5797 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	1185.5	app	window	0.7322	reads=40000 hits=3661 evicted=7146 dbsize=3731 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	1333.4	app	window	0.7352	reads=45000 hits=3676 evicted=8456 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	1481.8	app	window	0.7332	reads=50000 hits=3666 evicted=9789 dbsize=3740 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	1623.6	app	window	0.7426	reads=55000 hits=3713 evicted=11090 dbsize=3726 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	1760.1	app	window	0.7280	reads=60000 hits=3640 evicted=12432 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	1903.6	app	window	0.7332	reads=65000 hits=3666 evicted=13760 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2049.7	app	window	0.7250	reads=70000 hits=3625 evicted=15134 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2194.1	app	window	0.7364	reads=75000 hits=3682 evicted=16462 dbsize=3727 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2341.1	app	window	0.7472	reads=80000 hits=3736 evicted=17713 dbsize=3740 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2487.2	app	window	0.7168	reads=85000 hits=3584 evicted=19123 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2629.7	app	window	0.7302	reads=90000 hits=3651 evicted=20470 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2772.0	app	window	0.7244	reads=95000 hits=3622 evicted=21846 dbsize=3742 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2923.7	app	window	0.7244	reads=100000 hits=3622 evicted=23227 dbsize=3737 refused=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2924.5	app	summary	0.7299	zipf reads=100000 hits=72991
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2925.3	redis	stats	evicted_keys 23227	keyspace_hits=72991 keyspace_misses=27009 refused_sets=0
+ce/allkeys-random	2026-12-06	redis:7.4	7.4.12	2925.9	redis	memory	used_memory 5238296	maxmemory 5242880 dbsize 3737
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory 5242880	CONFIG GET
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-policy volatile-ttl	CONFIG GET
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-samples 5	CONFIG GET
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-log-factor 10	CONFIG GET
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-decay-time 1	CONFIG GET
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	0.0	all	workload	keys=20000 s=1 seed=7 value=1000B window=5000 batch=20	volatile-ttl
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	178.9	app	window	0.6116	reads=5000 hits=3058 evicted=0 dbsize=1936 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	350.1	app	window	0.7358	reads=10000 hits=3679 evicted=0 dbsize=3256 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	494.1	app	window	0.7708	reads=15000 hits=3854 evicted=768 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	640.3	app	window	0.7470	reads=20000 hits=3735 evicted=2032 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	783.4	app	window	0.7328	reads=25000 hits=3664 evicted=3362 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	933.0	app	window	0.7378	reads=30000 hits=3689 evicted=4673 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	1078.1	app	window	0.7338	reads=35000 hits=3669 evicted=6003 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	1228.8	app	window	0.7418	reads=40000 hits=3709 evicted=7293 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	1378.1	app	window	0.7324	reads=45000 hits=3662 evicted=8630 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	1522.4	app	window	0.7298	reads=50000 hits=3649 evicted=9979 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	1670.4	app	window	0.7342	reads=55000 hits=3671 evicted=11323 dbsize=3615 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	1821.4	app	window	0.7252	reads=60000 hits=3626 evicted=12679 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	1963.8	app	window	0.7336	reads=65000 hits=3668 evicted=14008 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	2108.3	app	window	0.7252	reads=70000 hits=3626 evicted=15378 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	2246.9	app	window	0.7356	reads=75000 hits=3678 evicted=16696 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	2393.9	app	window	0.7258	reads=80000 hits=3629 evicted=18066 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	2539.8	app	window	0.7138	reads=85000 hits=3569 evicted=19496 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	2687.3	app	window	0.7244	reads=90000 hits=3622 evicted=20872 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	2878.8	app	window	0.7314	reads=95000 hits=3657 evicted=22211 dbsize=3631 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	3055.4	app	window	0.7176	reads=100000 hits=3588 evicted=23624 dbsize=3629 refused=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	3056.2	app	summary	0.7270	zipf reads=100000 hits=72702
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	3056.5	redis	stats	evicted_keys 23624	keyspace_hits=72702 keyspace_misses=27298 refused_sets=0
+ce/volatile-ttl	2026-12-06	redis:7.4	7.4.12	3057.0	redis	memory	used_memory 5241576	maxmemory 5242880 dbsize 3629
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory 5242880	CONFIG GET
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-policy volatile-lru	CONFIG GET
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-samples 5	CONFIG GET
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-log-factor 10	CONFIG GET
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-decay-time 1	CONFIG GET
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	0.0	all	workload	keys=20000 s=1 seed=7 value=1000B window=5000 batch=20	volatile-lru
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	162.3	app	window	0.6116	reads=5000 hits=3058 evicted=0 dbsize=1936 refused=0
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	312.1	app	window	0.7358	reads=10000 hits=3679 evicted=0 dbsize=3256 refused=0
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	458.7	app	window	0.7860	reads=15000 hits=3930 evicted=0 dbsize=3743 refused=583
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	607.2	app	window	0.7840	reads=20000 hits=3920 evicted=0 dbsize=3743 refused=1663
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	761.7	app	window	0.7806	reads=25000 hits=3903 evicted=0 dbsize=3743 refused=2760
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	912.8	app	window	0.7718	reads=30000 hits=3859 evicted=0 dbsize=3743 refused=3901
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	1061.5	app	window	0.7772	reads=35000 hits=3886 evicted=0 dbsize=3743 refused=5015
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	1208.0	app	window	0.7828	reads=40000 hits=3914 evicted=0 dbsize=3743 refused=6101
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	1361.3	app	window	0.7740	reads=45000 hits=3870 evicted=0 dbsize=3743 refused=7231
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	1545.5	app	window	0.7644	reads=50000 hits=3822 evicted=0 dbsize=3743 refused=8409
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	1688.4	app	window	0.7782	reads=55000 hits=3891 evicted=0 dbsize=3743 refused=9518
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	1835.2	app	window	0.7662	reads=60000 hits=3831 evicted=0 dbsize=3743 refused=10687
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	1989.6	app	window	0.7714	reads=65000 hits=3857 evicted=0 dbsize=3743 refused=11830
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	2153.0	app	window	0.7680	reads=70000 hits=3840 evicted=0 dbsize=3743 refused=12990
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	2321.1	app	window	0.7800	reads=75000 hits=3900 evicted=0 dbsize=3743 refused=14090
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	2472.3	app	window	0.7850	reads=80000 hits=3925 evicted=0 dbsize=3743 refused=15165
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	2635.5	app	window	0.7610	reads=85000 hits=3805 evicted=0 dbsize=3743 refused=16360
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	2838.4	app	window	0.7788	reads=90000 hits=3894 evicted=0 dbsize=3743 refused=17466
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	3040.2	app	window	0.7772	reads=95000 hits=3886 evicted=0 dbsize=3743 refused=18580
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	3185.2	app	window	0.7740	reads=100000 hits=3870 evicted=0 dbsize=3743 refused=19710
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	3186.1	app	summary	0.7654	zipf reads=100000 hits=76540
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	3186.4	redis	stats	evicted_keys 0	keyspace_hits=76540 keyspace_misses=23460 refused_sets=19710
+ce/volatile-lru-nottl	2026-12-06	redis:7.4	7.4.12	3187.1	redis	memory	used_memory 5244800	maxmemory 5242880 dbsize 3743
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory 5242880	CONFIG GET
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-policy allkeys-lru	CONFIG GET
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-samples 5	CONFIG GET
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-log-factor 10	CONFIG GET
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-decay-time 1	CONFIG GET
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	0.0	all	workload	keys=20000 s=1 seed=7 value=1000B window=5000 batch=20	allkeys-lru
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	165.6	app	window	0.6116	reads=5000 hits=3058 evicted=0 dbsize=1936 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	305.3	app	window	0.7358	reads=10000 hits=3679 evicted=0 dbsize=3256 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	449.8	app	window	0.7820	reads=15000 hits=3910 evicted=603 dbsize=3742 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	592.6	app	window	0.7790	reads=20000 hits=3895 evicted=1708 dbsize=3742 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	737.2	app	window	0.7714	reads=25000 hits=3857 evicted=2851 dbsize=3742 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	879.6	app	window	0.7520	reads=30000 hits=3760 evicted=4094 dbsize=3739 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	1022.6	app	window	0.7464	reads=35000 hits=3732 evicted=5358 dbsize=3742 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	1176.0	app	window	0.7444	reads=40000 hits=3722 evicted=6634 dbsize=3742 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	1314.8	app	window	0.7412	reads=45000 hits=3706 evicted=7928 dbsize=3742 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	1455.2	app	window	0.7422	reads=50000 hits=3711 evicted=9218 dbsize=3740 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	1592.9	app	window	0.7698	reads=55000 hits=3849 evicted=10380 dbsize=3729 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	1740.5	app	window	0.7492	reads=60000 hits=3746 evicted=11620 dbsize=3742 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	1741.2	redis	hot_cached	96	of item:0..item:99, before the scan
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	2353.0	app	scan	20000	hits=0 evicted=20000 scan_keys_cached=3564
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	2353.6	redis	hot_cached	4	of item:0..item:99, after the scan
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	2496.1	app	window	0.6056	reads=65000 hits=3028 evicted=33631 dbsize=3697 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	2642.0	app	window	0.6970	reads=70000 hits=3485 evicted=35144 dbsize=3697 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	2790.6	app	window	0.7304	reads=75000 hits=3652 evicted=36490 dbsize=3697 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	2938.9	app	window	0.7322	reads=80000 hits=3661 evicted=37826 dbsize=3697 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	3097.8	app	window	0.7104	reads=85000 hits=3552 evicted=39272 dbsize=3697 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	3300.5	app	window	0.7270	reads=90000 hits=3635 evicted=40652 dbsize=3681 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	3453.3	app	window	0.7352	reads=95000 hits=3676 evicted=41958 dbsize=3697 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	3619.4	app	window	0.7428	reads=100000 hits=3714 evicted=43261 dbsize=3680 refused=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	3620.1	app	summary	0.7303	zipf reads=100000 hits=73028
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	3620.4	redis	stats	evicted_keys 43261	keyspace_hits=73128 keyspace_misses=47072 refused_sets=0
+ce/scan-lru	2026-12-06	redis:7.4	7.4.12	3620.9	redis	memory	used_memory 5226072	maxmemory 5242880 dbsize 3680
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory 5242880	CONFIG GET
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-policy allkeys-lfu	CONFIG GET
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	maxmemory-samples 5	CONFIG GET
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-log-factor 10	CONFIG GET
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	0.0	redis	config	lfu-decay-time 1	CONFIG GET
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	0.0	all	workload	keys=20000 s=1 seed=7 value=1000B window=5000 batch=20	allkeys-lfu
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	182.5	app	window	0.6116	reads=5000 hits=3058 evicted=0 dbsize=1936 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	337.3	app	window	0.7358	reads=10000 hits=3679 evicted=0 dbsize=3256 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	494.1	app	window	0.7842	reads=15000 hits=3921 evicted=591 dbsize=3743 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	642.9	app	window	0.7846	reads=20000 hits=3923 evicted=1677 dbsize=3734 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	784.3	app	window	0.7840	reads=25000 hits=3920 evicted=2748 dbsize=3743 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	927.0	app	window	0.7918	reads=30000 hits=3959 evicted=3794 dbsize=3738 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	1071.9	app	window	0.7934	reads=35000 hits=3967 evicted=4822 dbsize=3743 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	1216.6	app	window	0.7934	reads=40000 hits=3967 evicted=5869 dbsize=3729 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	1362.0	app	window	0.7856	reads=45000 hits=3928 evicted=6927 dbsize=3743 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	1502.9	app	window	0.7898	reads=50000 hits=3949 evicted=7983 dbsize=3738 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	1652.9	app	window	0.7962	reads=55000 hits=3981 evicted=9011 dbsize=3729 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	1794.6	app	window	0.7956	reads=60000 hits=3978 evicted=10037 dbsize=3725 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	1795.3	redis	hot_cached	100	of item:0..item:99, before the scan
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	2392.8	app	scan	20000	hits=0 evicted=20000 scan_keys_cached=1018
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	2393.4	redis	hot_cached	100	of item:0..item:99, after the scan
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	2531.2	app	window	0.7824	reads=65000 hits=3912 evicted=31153 dbsize=3697 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	2668.4	app	window	0.7840	reads=70000 hits=3920 evicted=32233 dbsize=3697 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	2814.4	app	window	0.8036	reads=75000 hits=4018 evicted=33233 dbsize=3679 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	2956.6	app	window	0.8010	reads=80000 hits=4005 evicted=34210 dbsize=3697 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	3098.1	app	window	0.7886	reads=85000 hits=3943 evicted=35266 dbsize=3697 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	3245.4	app	window	0.8016	reads=90000 hits=4008 evicted=36258 dbsize=3697 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	3386.9	app	window	0.7984	reads=95000 hits=3992 evicted=37266 dbsize=3697 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	3526.3	app	window	0.7950	reads=100000 hits=3975 evicted=38297 dbsize=3691 refused=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	3527.0	app	summary	0.7800	zipf reads=100000 hits=78003
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	3527.3	redis	stats	evicted_keys 38297	keyspace_hits=78203 keyspace_misses=41997 refused_sets=0
+ce/scan-lfu	2026-12-06	redis:7.4	7.4.12	3527.8	redis	memory	used_memory 5237952	maxmemory 5242880 dbsize 3691

@@ -49,6 +49,7 @@
     },
     {
       "name": "Cache Eviction Policy",
+      "slug": "cache-eviction",
       "reason": "A cache that is only ever filled relies on its eviction policy to decide which keys to drop at the memory limit."
     }
   ]

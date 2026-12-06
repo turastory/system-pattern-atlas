@@ -47,6 +47,7 @@
     },
     {
       "name": "Stale-While-Revalidate",
+      "slug": "stale-while-revalidate",
       "reason": "Instead of reloading before expiry, it serves the expired value for a set time and refreshes behind it. In HTTP the stale-while-revalidate Cache-Control extension sets that time."
     }
   ]
