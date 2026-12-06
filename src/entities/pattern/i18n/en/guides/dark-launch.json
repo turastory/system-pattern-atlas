@@ -45,6 +45,7 @@
   "alternatives": [
     {
       "name": "Canary Release",
+      "slug": "canary-release",
       "reason": "Actually shows the new version's results to some users. It can check features that depend on a user's choice, but those users meet any problem."
     },
     {

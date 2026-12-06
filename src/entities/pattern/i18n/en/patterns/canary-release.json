@@ -1,0 +1,5 @@
+{
+  "summary": "Sends only part of the traffic to the new version and widens it as the metrics allow.",
+  "description": "A deployment that sends the new version to a small share of users or traffic first, widens the share while metrics such as error rate and latency stay within limits, and rolls back when they don't. To keep each user on one version, the split hashes a key such as the user id. The decision rests on the requests the canary served, so a small share exposes fewer users but decides more slowly and is more easily swayed by chance. Both versions run together, so the database schema has to support both.",
+  "aliases": ["canary", "canary deployment", "canarying", "canary analysis", "progressive delivery"]
+}

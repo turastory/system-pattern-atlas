@@ -1,0 +1,58 @@
+{
+  "origin": "Martin Fowler writes that the name came from Daniel Terhorst-North and Jez Humble. The two environments are named after colours. In release 1.30, Spinnaker marked its Kubernetes Red/Black rollout strategy, Netflix-specific phrasing, as deprecated and added a functionally equivalent Blue/Green strategy.",
+  "whenToUse": [
+    "When requests must not fail even while deploying. In the recorded local run, replacing the app in place failed 11 of 2,000 requests with 502, while switching between two running environments with an nginx reload failed none. The in-place failure window lasts as long as the new version takes to start, and this run's app was a Go binary that starts at once.",
+    "When a problem must be undone at once. The old environment is still there, so only the router has to switch back. AWS explains that the impact is limited to the window between detecting the issue and shifting traffic back. In the recorded local run, blue answered from requests sent 14.8 ms after going back.",
+    "When the new version should be checked in production first. Argo Rollouts sends test requests to the new version through a preview Service and moves traffic only when the analysis before promotion (prePromotionAnalysis) succeeds."
+  ],
+  "whenNotToUse": [
+    "When the two versions cannot read the same database schema. Both versions read the same database around the switch. In the recorded local run, when green's migration renamed a column, blue, still live, failed 200 of 201 requests, and after going back to blue it failed 296 of 299.",
+    "When there are no resources for two production environments. Both environments run during the switch. AWS writes that the cost and effort of provisioning additional resources made this approach uncommon in traditional data centers.",
+    "When only some users should get the new version first. Blue-green moves traffic all at once, so a problem only the new version has reaches every user at the switch. To move a share at a time, use a canary release."
+  ],
+  "cases": [
+    {
+      "title": "Argo Rollouts",
+      "scenario": "The active Service sends regular traffic to the old version, and the preview Service sends test traffic to the new ReplicaSet. On promotion the active Service points at the new version, and the old ReplicaSet stays for scaleDownDelaySeconds (30 by default) to give nodes time to broadcast the IP table changes.",
+      "sourceLabel": "Argo Rollouts: BlueGreen Deployment Strategy",
+      "sourceUrl": "https://argo-rollouts.readthedocs.io/en/stable/features/bluegreen/"
+    },
+    {
+      "title": "AWS CodeDeploy",
+      "scenario": "An EC2 blue/green deployment deploys to a replacement environment and can reroute traffic all at once, half at a time or one instance at a time. On Amazon ECS you pick all at once, a canary that shifts 10 percent first, or a linear configuration that shifts 10 percent at each interval.",
+      "sourceLabel": "AWS CodeDeploy: Working with deployment configurations",
+      "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+    },
+    {
+      "title": "Cloud Foundry",
+      "scenario": "Mapping the original URL route to the new app (Green) makes the router balance traffic between Blue and Green. Unmapping the route from Blue then sends all traffic to Green. The docs advise configuring a single database for backward and forward compatibility.",
+      "sourceLabel": "Cloud Foundry Docs: Using blue-green deployment to reduce downtime and risk",
+      "sourceUrl": "https://docs.cloudfoundry.org/devguide/deploy-apps/blue-green.html"
+    },
+    {
+      "title": "Amazon Route 53",
+      "scenario": "Updating a DNS alias record to the green environment moves traffic, or weights move a share first. The AWS whitepaper notes that DNS TTLs and clients that cache DNS aggressively can keep some sessions on the previous environment, so how quickly a rollback completes needs thought.",
+      "sourceLabel": "AWS Whitepaper: Blue/Green Deployments on AWS, Update DNS routing with Amazon Route 53",
+      "sourceUrl": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/update-dns-routing-with-amazon-route-53.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Canary Release",
+      "slug": "canary-release",
+      "reason": "Both release a new version safely, but blue-green moves traffic at once while a canary moves it in growing shares. AWS calls sending a very small fraction of production traffic to green before the full shift canary analysis."
+    },
+    {
+      "name": "Rolling Update",
+      "reason": "Blue-green starts a second environment and switches; a rolling update replaces instances in place, one after another. Kubernetes replaces Pods incrementally, waiting for new Pods to start before removing old ones."
+    },
+    {
+      "name": "Expand and Contract",
+      "reason": "When blue and green share a database, both versions need a schema they can read around the switch. In the recorded local run, a migration that added and copied a column caused no failures through the switch and the switch back."
+    },
+    {
+      "name": "Rollback",
+      "reason": "The old environment stays as it is, so moving traffic back completes the rollback. Once the old environment is gone, it has to be deployed again."
+    }
+  ]
+}

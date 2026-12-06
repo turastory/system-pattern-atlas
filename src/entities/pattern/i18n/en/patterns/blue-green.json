@@ -1,0 +1,5 @@
+{
+  "summary": "Starts the new version in a separate environment, then moves all traffic to it at once.",
+  "description": "A deployment that keeps two production environments, blue and green, as identical as possible, with only one taking traffic. The new version goes to the idle one, is checked there, and a router or load balancer switch moves every request at once. Keeping the old environment lets a rollback be just switching the router back. Requests still running on the old environment at the switch must finish by draining, and with a switch through DNS, clients that cache DNS records can keep some sessions on the old environment. Both environments share the database, so the schema has to change in ways both versions can read.",
+  "aliases": ["blue/green", "blue-green", "red/black", "zero-downtime deployment"]
+}

@@ -1,0 +1,88 @@
+import type { SceneId } from "@/entities/pattern/catalog/blue-green/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the blue-green scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "블루-그린 배포 로컬 실행 기록",
+    header: {
+      inplace: "환경 하나, 200 req/s, blue를 멈추고 같은 IP에 green",
+      switch: "200 req/s, 4초에 nginx를 green으로 reload",
+      inflight: "3초 걸리는 요청 20개가 도는 중에 blue가 내려감",
+      alias: "새 연결만 3초부터 green 주소로, blue는 8초에 드레인",
+      rollback: "200 req/s, 2초에 green, 5초에 다시 blue",
+      schema: "/user 100 req/s, 2초 마이그레이션, 4초 green, 7초 blue",
+    } satisfies Record<SceneId, string>,
+    rows: {
+      inplace: "제자리 교체",
+      switch: "요청마다 새 연결",
+      switchKeep: "킵얼라이브 연결",
+      kill: "blue 즉시 종료",
+      drain: "blue 드레이닝",
+      newconn: "요청마다 새 연결",
+      keepalive: "킵얼라이브 연결",
+      rollback: "전환 뒤 되돌리기",
+      rename: "열 이름 바꾸기",
+      expand: "열 추가 후 복사",
+    },
+    marker: {
+      replace: "교체",
+      switch: "전환",
+      stop: "blue 종료",
+      addr: "주소 변경",
+      drain: "드레인",
+      back: "되돌림",
+      migration: "마이그레이션",
+    },
+    failed: (n: string) => `실패 ${n}건`,
+    p99: (before: string, around: string) => `p99 ${before}ms, 전환 중 ${around}ms`,
+    longOutcome: (ok: number, failed: number) => `성공 ${ok}, 실패 ${failed}`,
+    blueShare: (percent: string) => `전환 뒤 blue ${percent}%`,
+    firstBlue: (ms: string) => `되돌린 뒤 ${ms}ms에 blue`,
+    phases: (blueErr: number, greenErr: number, backErr: number) =>
+      `실패 ${blueErr} / ${greenErr} / ${backErr}`,
+    legend: { blue: "blue", green: "green", failed: "실패" },
+    seconds: (s: number) => `${s}초`,
+  },
+  en: {
+    title: "Blue-green deployment local runs",
+    header: {
+      inplace: "200 req/s on one app: blue stops, green takes its IP",
+      switch: "200 req/s, nginx reloaded with green at 4 s",
+      inflight: "Blue goes away while 20 requests of 3 s run",
+      alias: "New connections to green at 3 s, blue drains at 8 s",
+      rollback: "200 req/s, green at 2 s, back to blue at 5 s",
+      schema: "/user 100 req/s: migrate 2 s, green 4 s, blue 7 s",
+    } satisfies Record<SceneId, string>,
+    rows: {
+      inplace: "replaced in place",
+      switch: "new connection per request",
+      switchKeep: "keep-alive connections",
+      kill: "blue exits at once",
+      drain: "blue drains",
+      newconn: "new connection per request",
+      keepalive: "keep-alive connections",
+      rollback: "switch, then back",
+      rename: "column renamed",
+      expand: "column added and copied",
+    },
+    marker: {
+      replace: "replace",
+      switch: "switch",
+      stop: "blue stops",
+      addr: "new address",
+      drain: "drain",
+      back: "back",
+      migration: "migration",
+    },
+    failed: (n: string) => `${n} failed`,
+    p99: (before: string, around: string) => `p99 ${before}/${around} ms`,
+    longOutcome: (ok: number, failed: number) => `${ok} ok, ${failed} failed`,
+    blueShare: (percent: string) => `blue ${percent}% after switch`,
+    firstBlue: (ms: string) => `blue ${ms} ms after going back`,
+    phases: (blueErr: number, greenErr: number, backErr: number) =>
+      `failed ${blueErr} / ${greenErr} / ${backErr}`,
+    legend: { blue: "blue", green: "green", failed: "failed" },
+    seconds: (s: number) => `${s} s`,
+  },
+} as const satisfies Record<Locale, unknown>;

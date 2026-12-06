@@ -47,6 +47,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "카나리 배포",
+      slug: "canary-release",
       reason:
         "설정 변경도 일부에만 먼저 적용합니다. 잘못된 값이 전체로 퍼지기 전에 멈춥니다. Google SRE 워크북은 카나리 오류율이 대조군과 크게 다르면 배포를 멈추고 되돌리라고 권합니다.",
     },

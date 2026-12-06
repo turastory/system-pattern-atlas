@@ -1,0 +1,337 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+cr/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_t	nginx: the configuration file /conf/nginx.conf syntax is ok nginx: configuration file /conf/nginx.conf test is successful	nginx -t on snippets/canary-release/nginx.conf
+cr/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_t_rollback	nginx: the configuration file /conf/rollback.conf syntax is ok nginx: configuration file /conf/rollback.conf test is successful	nginx -t on withCanaryShare(conf, 0)
+cr/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_t_zero	2026/12/06 04:55:41 [emerg] 49#49: invalid percent value "0%" in /conf/zero.conf:27 nginx: [emerg] invalid percent value "0%" in /conf/zero.conf:27 nginx: configuration file /conf/zero.conf test failed	nginx -t with 0% on the canary line
+cr/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	file	nginx_conf_sha256	d90a4850b0599af32ea95106a08523070dc1e7cd86f395708a52cde842384307	
+cr/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_version	nginx version: nginx/1.30.8	
+cr/env	2026-12-06	debian:trixie-slim	go1.26.11	0.0	host	cores	14	host logical cores
+cr/env	2026-12-06	debian:trixie-slim	go1.26.11	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+cr/env	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	params	rate=400 users=5000 eval=2s min=50 max_err=0.03 stable_err=0.01 bad_err=0.05	load and controller defaults
+cr/parity	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	u6,u8,u66,u89,u90,u140,u143,u150,u159,u179,u187,u207,u258,u287,u351,u369,u383,u395,u428,u452,u456,u459,u498,u531,u555,u560,u601,u626,u644,u668,u675,u696,u701,u705,u788,u819,u856,u907,u955,u1029,u1054,u1060,u1063,u1073,u1085,u1089,u1150,u1152,u1161,u1207,u1217,u1225,u1239,u1255,u1263,u1264,u1274,u1313,u1317,u1350,u1389,u1413,u1430,u1470,u1497,u1509,u1538,u1540,u1596,u1643,u1666,u1684,u1714,u1726,u1736,u1740,u1752,u1756,u1787,u1800,u1822,u1836,u1857,u1873,u1889,u1898,u1926,u1928,u1953	user ids of u1..u2000 nginx sent to the canary with 5%
+cr/parity	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_count	89	
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1601	100% on the bad version; 400 req/s from 5,000 users
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	2002.1	controller	rollback_ms	2002.1	first Rollback: error rate 6.00% > 3.00%
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2002:rollback:800/48	at_ms:verdict:canary requests/errors judged
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	801	requests the canary answered, sent before the rollback
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	48	failed answers among them
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	754	distinct users who reached the canary before the rollback
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	48	distinct users who got a canary error
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	43	canary answers to requests sent after the rollback decision
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0106	
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	400,400,44,0,0	canary answers per second by send time
+cr/full	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	23,25,3,0,0	per second
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	6401	bad version on 1% of users; repetition 1
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	14001.0	controller	rollback_ms	14001.0	first Rollback: error rate 5.45% > 3.00%
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:6/1,4000:wait:9/1,6001:wait:24/2,8001:wait:33/2,10001:wait:38/3,12001:wait:45/3,14001:rollback:55/3	at_ms:verdict:canary requests/errors judged
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	55	requests the canary answered, sent before the rollback
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	3	failed answers among them
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	32	distinct users who reached the canary before the rollback
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	3	distinct users who got a canary error
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0076	
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	3,3,1,2,9,6,7,2,1,4,5,2,6,4,0,0,0	canary answers per second by send time
+cr/detect-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,1,0,0,1,0,0,0,0,1,0,0,0,0,0,0,0	per second
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	6401	bad version on 1% of users; repetition 2
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	14001.1	controller	rollback_ms	14001.1	first Rollback: error rate 4.00% > 3.00%
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:6/0,4000:wait:15/1,6002:wait:20/1,8004:wait:24/1,10002:wait:40/1,12001:wait:46/1,14001:rollback:50/2	at_ms:verdict:canary requests/errors judged
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	50	requests the canary answered, sent before the rollback
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	2	failed answers among them
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	33	distinct users who reached the canary before the rollback
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	2	distinct users who got a canary error
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0117	
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	2,4,6,3,2,3,3,1,9,7,3,3,1,3,0,0,0	canary answers per second by send time
+cr/detect-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0	per second
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	5601	bad version on 1% of users; repetition 3
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	12000.9	controller	rollback_ms	12000.9	first Rollback: error rate 5.17% > 3.00%
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:wait:6/1,4000:wait:19/2,6001:wait:27/2,8000:wait:38/2,10001:wait:45/2,12001:rollback:58/3	at_ms:verdict:canary requests/errors judged
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	58	requests the canary answered, sent before the rollback
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	3	failed answers among them
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	37	distinct users who reached the canary before the rollback
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	2	distinct users who got a canary error
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0119	
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	3,3,7,6,4,4,9,2,3,4,7,6,0,0,0	canary answers per second by send time
+cr/detect-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	1,0,0,1,0,0,0,0,0,0,0,1,0,0,0	per second
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	5601	bad version on 1% of users; repetition 4
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	12000.4	controller	rollback_ms	12000.4	first Rollback: error rate 3.70% > 3.00%
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:12/0,4001:wait:24/1,6014:wait:31/1,8000:wait:36/2,10001:wait:41/2,12000:rollback:54/2	at_ms:verdict:canary requests/errors judged
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	54	requests the canary answered, sent before the rollback
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	2	failed answers among them
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	33	distinct users who reached the canary before the rollback
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	2	distinct users who got a canary error
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	1	canary answers to requests sent after the rollback decision
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0110	
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	5,7,5,7,2,5,2,3,3,2,7,6,1,0,0	canary answers per second by send time
+cr/detect-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,1,0,0,0,1,0,0,0,0,0,0,0,0	per second
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	6401	bad version on 1% of users; repetition 5
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	14000.1	controller	rollback_ms	14000.1	first Rollback: error rate 6.56% > 3.00%
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:11/0,4000:wait:19/1,6001:wait:27/1,8000:wait:34/2,10000:wait:44/3,12001:wait:49/3,14000:rollback:61/4	at_ms:verdict:canary requests/errors judged
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	61	requests the canary answered, sent before the rollback
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	4	failed answers among them
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	35	distinct users who reached the canary before the rollback
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	4	distinct users who got a canary error
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	2	canary answers to requests sent after the rollback decision
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0092	
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	8,3,2,6,5,3,4,3,5,5,2,3,7,5,2,0,0	canary answers per second by send time
+cr/detect-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,0,1,0,0,1,0,1,0,0,0,0,1,0,0,0	per second
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2401	bad version on 5% of users; repetition 1
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	4001.3	controller	rollback_ms	4001.3	first Rollback: error rate 5.00% > 3.00%
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:42/3,4001:rollback:80/4	at_ms:verdict:canary requests/errors judged
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	80	requests the canary answered, sent before the rollback
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	4	failed answers among them
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	72	distinct users who reached the canary before the rollback
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	4	distinct users who got a canary error
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	1	canary answers to requests sent after the rollback decision
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0073	
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	20,22,20,18,1,0,0	canary answers per second by send time
+cr/detect-5-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	1,2,1,0,0,0,0	per second
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	7201	bad version on 5% of users; repetition 2
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	16001.3	controller	rollback_ms	16001.3	first Rollback: error rate 3.62% > 3.00%
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:34/1,4001:keep:71/2,6000:keep:111/2,8001:keep:143/3,10001:keep:193/4,12001:keep:224/6,14001:keep:270/8,16001:rollback:304/11	at_ms:verdict:canary requests/errors judged
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	304	requests the canary answered, sent before the rollback
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	11	failed answers among them
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	178	distinct users who reached the canary before the rollback
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	11	distinct users who got a canary error
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	2	canary answers to requests sent after the rollback decision
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0097	
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	18,16,16,21,20,20,19,13,20,30,15,16,18,28,19,15,2,0	canary answers per second by send time
+cr/detect-5-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	1,0,1,0,0,0,1,0,0,1,1,1,1,1,1,2,0,0	per second
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2401	bad version on 5% of users; repetition 3
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	4000.7	controller	rollback_ms	4000.7	first Rollback: error rate 5.56% > 3.00%
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2002:wait:41/3,4001:rollback:90/5	at_ms:verdict:canary requests/errors judged
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	90	requests the canary answered, sent before the rollback
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	5	failed answers among them
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	70	distinct users who reached the canary before the rollback
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	5	distinct users who got a canary error
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	1	canary answers to requests sent after the rollback decision
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0100	
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	18,23,21,28,1,0,0	canary answers per second by send time
+cr/detect-5-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,3,0,2,0,0,0	per second
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2401	bad version on 5% of users; repetition 4
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	4001.0	controller	rollback_ms	4001.0	first Rollback: error rate 8.86% > 3.00%
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:wait:38/4,4001:rollback:79/7	at_ms:verdict:canary requests/errors judged
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	79	requests the canary answered, sent before the rollback
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	7	failed answers among them
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	71	distinct users who reached the canary before the rollback
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	7	distinct users who got a canary error
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	2	canary answers to requests sent after the rollback decision
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0129	
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	17,21,27,14,2,0,0	canary answers per second by send time
+cr/detect-5-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	2,2,1,2,0,0,0	per second
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	11201	bad version on 5% of users; repetition 5
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	26000.7	controller	rollback_ms	26000.7	first Rollback: error rate 3.43% > 3.00%
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:wait:43/1,4001:keep:77/1,6000:keep:113/1,8001:keep:153/3,10000:keep:196/4,12001:keep:222/5,14002:keep:259/5,16001:keep:304/7,18000:keep:338/7,20001:keep:370/7,22001:keep:407/10,24001:keep:447/13,26001:rollback:495/17	at_ms:verdict:canary requests/errors judged
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	495	requests the canary answered, sent before the rollback
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	17	failed answers among them
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	203	distinct users who reached the canary before the rollback
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	15	distinct users who got a canary error
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	2	canary answers to requests sent after the rollback decision
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0115	
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	22,21,20,14,18,18,17,23,25,18,12,14,14,23,20,25,17,17,17,15,20,17,18,22,28,20,2,0,0	canary answers per second by send time
+cr/detect-5-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,1,0,0,0,0,0,2,1,0,0,1,0,0,1,1,0,0,0,0,3,0,2,1,1,3,0,0,0	per second
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1601	bad version on 25% of users; repetition 1
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	2001.3	controller	rollback_ms	2001.3	first Rollback: error rate 7.14% > 3.00%
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:rollback:210/15	at_ms:verdict:canary requests/errors judged
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	210	requests the canary answered, sent before the rollback
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	15	failed answers among them
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	194	distinct users who reached the canary before the rollback
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	15	distinct users who got a canary error
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	7	canary answers to requests sent after the rollback decision
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0101	
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	106,104,7,0,0	canary answers per second by send time
+cr/detect-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	10,5,1,0,0	per second
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1601	bad version on 25% of users; repetition 2
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	2000.6	controller	rollback_ms	2000.6	first Rollback: error rate 4.23% > 3.00%
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:rollback:189/8	at_ms:verdict:canary requests/errors judged
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	190	requests the canary answered, sent before the rollback
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	8	failed answers among them
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	176	distinct users who reached the canary before the rollback
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	8	distinct users who got a canary error
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	13	canary answers to requests sent after the rollback decision
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0143	
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	92,98,13,0,0	canary answers per second by send time
+cr/detect-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	3,5,2,0,0	per second
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1601	bad version on 25% of users; repetition 3
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	2000.2	controller	rollback_ms	2000.2	first Rollback: error rate 7.18% > 3.00%
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:rollback:209/15	at_ms:verdict:canary requests/errors judged
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	209	requests the canary answered, sent before the rollback
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	15	failed answers among them
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	195	distinct users who reached the canary before the rollback
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	15	distinct users who got a canary error
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	14	canary answers to requests sent after the rollback decision
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0087	
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	102,107,14,0,0	canary answers per second by send time
+cr/detect-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	8,7,0,0,0	per second
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1601	bad version on 25% of users; repetition 4
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	2000.9	controller	rollback_ms	2000.9	first Rollback: error rate 5.47% > 3.00%
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:rollback:201/11	at_ms:verdict:canary requests/errors judged
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	201	requests the canary answered, sent before the rollback
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	11	failed answers among them
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	182	distinct users who reached the canary before the rollback
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	11	distinct users who got a canary error
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	13	canary answers to requests sent after the rollback decision
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0065	
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	100,101,13,0,0	canary answers per second by send time
+cr/detect-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	5,6,2,0,0	per second
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1601	bad version on 25% of users; repetition 5
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	2000.3	controller	rollback_ms	2000.3	first Rollback: error rate 3.17% > 3.00%
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:rollback:189/6	at_ms:verdict:canary requests/errors judged
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	189	requests the canary answered, sent before the rollback
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	6	failed answers among them
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	182	distinct users who reached the canary before the rollback
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	6	distinct users who got a canary error
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	11	canary answers to requests sent after the rollback decision
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0107	
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	97,92,11,0,0	canary answers per second by send time
+cr/detect-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	3,3,1,0,0	per second
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	7204	canary as good as stable on 1% of users, 40 s; repetition 1
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	16008.6	controller	rollback_ms	16008.6	first Rollback: error rate 3.51% > 3.00%
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:11/0,4001:wait:17/0,6001:wait:20/0,8000:wait:25/0,10001:wait:34/0,12003:wait:41/1,14001:keep:52/1,16009:rollback:57/2	at_ms:verdict:canary requests/errors judged
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	57	requests the canary answered, sent before the rollback
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	2	failed answers among them
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	35	distinct users who reached the canary before the rollback
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	2	distinct users who got a canary error
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0136	
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	5,6,1,5,1,2,3,2,2,7,4,3,4,7,4,1,0,0,0	canary answers per second by send time
+cr/healthy-1-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,0,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0,0	per second
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	16000	canary as good as stable on 1% of users, 40 s; repetition 2
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:wait:8/0,4001:wait:13/0,6001:wait:22/0,8001:wait:32/0,10001:wait:38/0,12001:wait:41/0,14000:wait:47/1,16001:keep:56/1,18001:keep:64/1,20001:keep:71/1,22000:keep:83/1,24001:keep:90/1,26001:keep:94/1,28000:keep:101/2,30001:keep:108/2,32000:keep:118/2,34001:keep:122/2,36000:keep:127/2,38012:keep:134/2	at_ms:verdict:canary requests/errors judged
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	142	requests the canary answered, sent before the rollback
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	2	failed answers among them
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	44	distinct users who reached the canary before the rollback
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	2	distinct users who got a canary error
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0100	
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	5,3,1,4,4,5,4,6,2,4,2,1,4,2,3,6,5,3,3,4,7,5,4,3,1,3,5,2,4,3,7,3,2,2,1,4,3,4,6,2	canary answers per second by send time
+cr/healthy-1-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0	per second
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	16000	canary as good as stable on 1% of users, 40 s; repetition 3
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:15/0,4000:wait:24/0,6001:wait:30/0,8001:wait:36/0,10002:keep:50/0,12000:keep:55/0,14001:keep:60/0,16001:keep:65/0,18001:keep:71/0,20000:keep:73/0,22000:keep:78/0,24001:keep:83/0,26001:keep:92/0,28001:keep:102/0,30000:keep:108/0,32001:keep:118/0,34000:keep:132/0,36001:keep:145/0,38001:keep:161/0	at_ms:verdict:canary requests/errors judged
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	174	requests the canary answered, sent before the rollback
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	0	failed answers among them
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	47	distinct users who reached the canary before the rollback
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	0	distinct users who got a canary error
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0094	
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	10,5,3,6,4,2,2,4,7,7,1,4,2,3,2,3,3,3,1,1,1,4,4,1,3,6,6,4,1,5,2,8,6,8,9,4,9,7,7,6	canary answers per second by send time
+cr/healthy-1-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per second
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	7201	canary as good as stable on 1% of users, 40 s; repetition 4
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	16000.8	controller	rollback_ms	16000.8	first Rollback: error rate 3.70% > 3.00%
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2002:wait:6/1,4001:wait:15/1,6001:wait:23/1,8001:wait:29/2,10001:wait:35/2,12001:wait:40/2,14002:wait:47/2,16001:rollback:54/2	at_ms:verdict:canary requests/errors judged
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	54	requests the canary answered, sent before the rollback
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	2	failed answers among them
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	30	distinct users who reached the canary before the rollback
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	2	distinct users who got a canary error
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0106	
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	6,0,5,4,5,3,1,5,1,5,3,2,2,5,5,2,0,0,0	canary answers per second by send time
+cr/healthy-1-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0	per second
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	16000	canary as good as stable on 1% of users, 40 s; repetition 5
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:wait:6/0,4001:wait:12/0,6002:wait:19/0,8000:wait:30/0,10001:wait:39/0,12001:wait:45/1,14001:keep:58/1,16000:keep:68/1,18001:keep:76/1,20000:keep:83/1,22001:keep:87/1,24001:keep:98/1,26001:keep:103/1,28001:keep:110/1,30001:keep:118/1,32000:keep:125/1,34001:keep:139/1,36000:keep:146/1,38000:keep:154/1	at_ms:verdict:canary requests/errors judged
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	161	requests the canary answered, sent before the rollback
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	1	failed answers among them
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	46	distinct users who reached the canary before the rollback
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	1	distinct users who got a canary error
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0105	
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	3,3,1,5,4,3,6,5,4,5,3,3,3,10,8,2,4,4,4,3,2,2,6,5,1,4,5,2,3,5,5,2,11,3,4,3,4,4,2,5	canary answers per second by send time
+cr/healthy-1-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per second
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	16000	canary as good as stable on 25% of users, 40 s; repetition 1
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:keep:192/0,4000:keep:402/3,6001:keep:608/5,8001:keep:818/8,10001:keep:1029/11,12001:keep:1213/12,14001:keep:1419/13,16000:keep:1638/13,18000:keep:1852/14,20001:keep:2051/16,22001:keep:2267/18,24001:keep:2467/18,26000:keep:2668/19,28001:keep:2864/21,30001:keep:3055/23,32001:keep:3256/25,34000:keep:3458/32,36000:keep:3662/35,38000:keep:3864/36	at_ms:verdict:canary requests/errors judged
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	4079	requests the canary answered, sent before the rollback
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	37	failed answers among them
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	1213	distinct users who reached the canary before the rollback
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	37	distinct users who got a canary error
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0122	
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	100,92,113,97,109,97,104,106,116,95,93,91,108,98,104,116,102,112,110,88,101,116,98,101,97,105,103,92,104,87,107,95,103,98,103,101,95,107,98,117	canary answers per second by send time
+cr/healthy-25-r1	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,3,0,1,1,1,2,1,2,0,1,1,0,0,0,0,1,1,1,1,1,0,0,0,1,1,1,2,0,1,1,4,3,1,2,1,0,0,1	per second
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	16000	canary as good as stable on 25% of users, 40 s; repetition 2
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:keep:205/3,4000:keep:401/7,6000:keep:614/9,8000:keep:800/12,10001:keep:1014/13,12001:keep:1205/15,14000:keep:1413/16,16001:keep:1643/20,18001:keep:1863/22,20001:keep:2043/26,22001:keep:2254/30,24000:keep:2471/33,26001:keep:2667/35,28004:keep:2886/37,30000:keep:3093/39,32001:keep:3291/41,34000:keep:3508/43,36001:keep:3722/44,38001:keep:3932/47	at_ms:verdict:canary requests/errors judged
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	4132	requests the canary answered, sent before the rollback
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	48	failed answers among them
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	1226	distinct users who reached the canary before the rollback
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	48	distinct users who got a canary error
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0096	
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	109,96,111,85,115,98,99,87,107,107,89,102,99,109,112,118,113,107,89,91,101,110,98,119,95,101,110,109,100,107,99,99,111,106,111,103,104,107,104,95	canary answers per second by send time
+cr/healthy-25-r2	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	2,1,4,0,2,0,3,0,0,1,1,1,1,0,3,1,0,2,1,3,3,1,2,1,0,2,0,2,1,1,1,1,2,0,1,0,1,2,0,1	per second
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	16000	canary as good as stable on 25% of users, 40 s; repetition 3
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:keep:218/0,4001:keep:409/5,6001:keep:631/5,8002:keep:821/9,10001:keep:1044/12,12001:keep:1229/13,14002:keep:1429/15,16001:keep:1618/17,18001:keep:1809/20,20001:keep:2011/21,22001:keep:2226/23,24001:keep:2434/24,26001:keep:2658/25,28001:keep:2872/26,30001:keep:3064/30,32010:keep:3234/33,34001:keep:3441/37,36001:keep:3669/39,38001:keep:3867/40	at_ms:verdict:canary requests/errors judged
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	4085	requests the canary answered, sent before the rollback
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	42	failed answers among them
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	1230	distinct users who reached the canary before the rollback
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	40	distinct users who got a canary error
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0112	
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	107,111,83,109,126,95,89,101,110,113,90,96,96,103,92,97,96,95,106,96,101,114,106,102,113,111,113,101,96,96,77,94,98,108,123,105,91,108,103,114	canary answers per second by send time
+cr/healthy-25-r3	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,4,1,0,0,0,4,1,2,1,0,1,1,2,0,1,2,0,1,2,0,1,0,0,1,0,1,1,3,2,1,2,2,1,1,1,0,2,0	per second
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	16000	canary as good as stable on 25% of users, 40 s; repetition 4
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:keep:207/3,4001:keep:406/4,6000:keep:587/6,8001:keep:801/8,10001:keep:1014/11,12001:keep:1232/12,14001:keep:1437/12,16001:keep:1632/15,18000:keep:1843/17,20001:keep:2063/20,22001:keep:2272/22,24000:keep:2465/25,26000:keep:2686/28,28001:keep:2878/30,30001:keep:3055/30,32001:keep:3248/33,34001:keep:3462/34,36001:keep:3647/35,38001:keep:3852/37	at_ms:verdict:canary requests/errors judged
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	4058	requests the canary answered, sent before the rollback
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	41	failed answers among them
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	1212	distinct users who reached the canary before the rollback
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	39	distinct users who got a canary error
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0106	
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	99,108,96,103,90,91,113,101,110,103,116,102,110,95,98,98,110,100,97,123,100,109,96,97,114,107,104,88,102,75,104,89,117,97,92,93,102,103,101,105	canary answers per second by send time
+cr/healthy-25-r4	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	2,1,1,0,1,1,1,1,3,0,1,0,0,0,1,2,1,1,2,1,2,0,0,3,0,3,2,0,0,0,2,1,1,0,0,1,2,0,2,2	per second
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	16000	canary as good as stable on 25% of users, 40 s; repetition 5
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2002:keep:196/4,4001:keep:401/9,6000:keep:598/11,8001:keep:795/11,10001:keep:1013/12,12001:keep:1219/12,14001:keep:1423/12,16001:keep:1644/15,18001:keep:1864/18,20001:keep:2064/21,22001:keep:2269/21,24000:keep:2464/22,26000:keep:2687/22,28001:keep:2911/24,30001:keep:3117/29,32001:keep:3316/31,34001:keep:3511/33,36001:keep:3716/36,38000:keep:3917/39	at_ms:verdict:canary requests/errors judged
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	4122	requests the canary answered, sent before the rollback
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	40	failed answers among them
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	1237	distinct users who reached the canary before the rollback
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	40	distinct users who got a canary error
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0100	
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	95,101,106,99,93,104,97,100,111,107,112,94,105,100,110,111,108,111,100,101,99,106,95,100,109,113,114,110,98,108,102,97,87,108,101,105,102,99,115,89	canary answers per second by send time
+cr/healthy-25-r5	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,4,4,1,1,1,0,0,1,0,0,0,0,0,3,0,2,1,2,1,0,0,0,1,0,0,1,1,2,3,2,0,1,1,1,2,2,1,0,1	per second
+cr/sticky-user	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	8000	5% to the bad version keyed on X-User-Id; 500 users, 20 s, no rollback
+cr/sticky-user	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	users	500	users who sent at least one request
+cr/sticky-user	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	384	
+cr/sticky-user	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	users_on_canary	23	users who reached the canary at least once
+cr/sticky-user	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	users_on_both	0	users who saw both versions
+cr/sticky-user	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	users_with_canary_error	16	users who got at least one canary error
+cr/sticky-user	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests_per_user_p50	16	
+cr/sticky-request	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	8000	5% to the bad version keyed on $request_id; 500 users, 20 s, no rollback
+cr/sticky-request	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	users	500	users who sent at least one request
+cr/sticky-request	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	401	
+cr/sticky-request	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	users_on_canary	282	users who reached the canary at least once
+cr/sticky-request	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	users_on_both	282	users who saw both versions
+cr/sticky-request	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	users_with_canary_error	14	users who got at least one canary error
+cr/sticky-request	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests_per_user_p50	16	
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	12000	5% canary 150 ms slower, 1% errors; error-rate rule only
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	rollback_ms	none	no rollback
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2001:wait:40/1,4000:keep:75/1,6001:keep:118/1,8001:keep:158/2,10001:keep:207/2,12001:keep:242/2,14000:keep:280/3,16000:keep:319/3,18001:keep:361/3,20000:keep:386/3,22001:keep:416/4,24001:keep:465/4,26001:keep:497/4,28000:keep:536/4	at_ms:verdict:canary requests/errors judged
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	566	requests the canary answered, sent before the rollback
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	4	failed answers among them
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	211	distinct users who reached the canary before the rollback
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	4	distinct users who got a canary error
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	0	canary answers to requests sent after the rollback decision
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0108	
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	25,17,20,19,23,15,19,25,25,21,15,20,18,24,20,18,21,18,17,8,14,16,24,23,18,19,22,15,8,19	canary answers per second by send time
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,1,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0	per second
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_p99_ms	161.7	latency of the canary answers before the rollback
+cr/latency-err	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_p99_ms	7.6	
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2401	5% canary 150 ms slower, 1% errors; error-rate and p99 100 ms rule
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	4000.5	controller	rollback_ms	4000.5	first Rollback: p99 156.315319ms > 100ms
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	controller	checks	2000:wait:31/0,4001:rollback:66/0	at_ms:verdict:canary requests/errors judged
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_requests	70	requests the canary answered, sent before the rollback
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_errors	0	failed answers among them
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_users	63	distinct users who reached the canary before the rollback
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_error_users	0	distinct users who got a canary error
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_after_rollback	4	canary answers to requests sent after the rollback decision
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_error_rate	0.0103	
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary	16,19,17,18,4,0,0	canary answers per second by send time
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_canary_errors	0,0,0,0,0,0,0	per second
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	canary_p99_ms	160.9	latency of the canary answers before the rollback
+cr/latency-p99	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stable_p99_ms	6.3	

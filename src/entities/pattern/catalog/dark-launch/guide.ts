@@ -57,6 +57,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "카나리 배포",
+      slug: "canary-release",
       reason:
         "새 버전의 결과를 일부 사용자에게 실제로 보여줍니다. 사용자의 선택에 달린 기능도 확인할 수 있지만, 문제가 있으면 그 사용자들이 겪습니다.",
     },

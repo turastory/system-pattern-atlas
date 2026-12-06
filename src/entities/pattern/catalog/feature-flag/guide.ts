@@ -56,6 +56,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "카나리 배포",
+      slug: "canary-release",
       reason:
         "기능이 아니라 배포한 버전 단위로 일부 트래픽에 먼저 보냅니다. 플래그를 코드에 넣지 않아도 되지만, 한 버전에 든 변경을 따로 끌 수는 없습니다.",
     },

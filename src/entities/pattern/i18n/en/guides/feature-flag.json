@@ -45,6 +45,7 @@
   "alternatives": [
     {
       "name": "Canary Release",
+      "slug": "canary-release",
       "reason": "Sends part of the traffic to a deployed version first, rather than to a feature. No flag goes into the code, but one change in that version cannot be turned off alone."
     },
     {

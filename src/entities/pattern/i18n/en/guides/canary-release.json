@@ -1,0 +1,71 @@
+{
+  "origin": "Coal miners took canaries underground to warn them of toxic gas before it harmed them. Danilo Sato, writing on Martin Fowler's site, explains that the name canary release comes from this. The few users who get the new version first play the part of the canary.",
+  "whenToUse": [
+    "When problems in a new version should be caught on a few users first. In the recorded local run, the existing version returned 1% errors and the new one 5%, checked every 2 s. Sent to everyone, the new version reached 754 users by the first check at 2.0 s; sent to 5% of users, it reached 72 before the rollback at 4.0 s.",
+    "When deployments are too frequent for a person to watch the metrics each time. Argo Rollouts aborts the rollout when the analysis fails and sets the canary weight back to zero. Kayenta compares the metrics of the canary and a baseline with statistical tests and returns a score.",
+    "When configuration changes are as risky as binaries. The Google SRE workbook writes that in Google's experience a majority of incidents are triggered by binary or configuration pushes. After a WAF rule pushed globally at once took its service down for 27 minutes in 2019, Cloudflare decided to roll out rules in stages like its other software."
+  ],
+  "whenNotToUse": [
+    "When traffic is so low that the canary serves only a few requests. The Google SRE workbook says ending a canary after just a handful of queries gives no useful signal. In the recorded local run, a 1% canary took 12 to 14 seconds to collect the 50 requests the check needs, and a new version with the same 1% errors as the old one was rolled back in two of five runs.",
+    "When the old and new versions cannot run side by side. During a canary both versions use the same database and services. Sato writes that database changes need attention in canary releases too, and that parallel change lets the database support both versions.",
+    "When the goal is to measure differences in user behaviour. Sato writes that canaries catch regressions within minutes or hours, while A/B tests take days to reach statistical significance, and that the two concerns are better not conflated."
+  ],
+  "cases": [
+    {
+      "title": "Google",
+      "scenario": "A change is deployed to part of a service for a limited time and evaluated. Metrics are broken down for the canary and the control, starting with HTTP return codes and response latency. It advises running only one canary at a time, and each passed stage moves to a larger canary population.",
+      "sourceLabel": "Google SRE Workbook: Canarying Releases",
+      "sourceUrl": "https://sre.google/workbook/canarying-releases/"
+    },
+    {
+      "title": "Netflix and Google: Kayenta",
+      "scenario": "A small subset of production traffic, for example 1%, goes to the canary and to a newly deployed baseline with the same code and configuration as production. Typically three instances are created for each, and per-metric statistical tests combine into a score from 0 to 100. Spinnaker's judge uses the Mann-Whitney U test to tell whether the canary is significantly higher or lower than the baseline.",
+      "sourceLabel": "Google Cloud Blog: Introducing Kayenta (2018)",
+      "sourceUrl": "https://cloud.google.com/blog/products/gcp/introducing-kayenta-an-open-automated-canary-analysis-tool-from-google-and-netflix"
+    },
+    {
+      "title": "Argo Rollouts",
+      "scenario": "setWeight steps set the share of traffic for the canary and pause steps how long to wait. Without a traffic router the share is approximated by replica counts (10% of 10 replicas is one new pod). When the background analysis fails, the rollout is aborted.",
+      "sourceLabel": "Argo Rollouts: Canary Deployment Strategy",
+      "sourceUrl": "https://argo-rollouts.readthedocs.io/en/stable/features/canary/"
+    },
+    {
+      "title": "AWS CodeDeploy",
+      "scenario": "Amazon ECS and Lambda deployments have canary configurations. CodeDeployDefault.ECSCanary10Percent5Minutes shifts 10 percent of traffic first and the remaining 90 percent five minutes later. Linear configurations shift 10 percent at each interval.",
+      "sourceLabel": "AWS CodeDeploy: Working with deployment configurations",
+      "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+    },
+    {
+      "title": "Cloudflare",
+      "scenario": "Software goes out globally only after DOG (employees only), PIG (a small set of non-paying customers) and Canary (three PoPs with paying and non-paying traffic). In July 2019 a WAF rule skipped these stages and went global in seconds; afterwards rules too were to be rolled out in stages the same way.",
+      "sourceLabel": "Cloudflare Blog: Details of the Cloudflare outage on July 2, 2019",
+      "sourceUrl": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Blue-Green Deployment",
+      "slug": "blue-green",
+      "reason": "Both release a new version safely, but blue-green moves traffic at once while a canary moves it in growing shares. AWS calls sending a very small fraction of production traffic to blue-green's green environment first canary analysis."
+    },
+    {
+      "name": "Rolling Update",
+      "reason": "Both are gradual, but a rolling update controls how fast instances are replaced, while a canary sets the share of exposure after checking metrics. A Kubernetes rolling update waits for new Pods to start before removing old ones."
+    },
+    {
+      "name": "Feature Flag",
+      "slug": "feature-flag",
+      "reason": "Both release to some first, but a canary splits by deployed version and a feature flag by feature. Sato cites Facebook's first canary, a version with all feature flags turned on released to employees first."
+    },
+    {
+      "name": "Dark Launch",
+      "slug": "dark-launch",
+      "reason": "A canary shows new results to some users; a dark launch calls the new behaviour from real user requests without users being able to tell."
+    },
+    {
+      "name": "Bad Configuration Push",
+      "slug": "bad-config-push",
+      "reason": "Applying a configuration change to a few first stops a bad value before it spreads everywhere. The Google SRE workbook names binary and configuration pushes as where most incidents start."
+    }
+  ]
+}

@@ -39,6 +39,7 @@
   "alternatives": [
     {
       "name": "Canary Release",
+      "slug": "canary-release",
       "reason": "Applies a config change to a few places first. It stops a wrong value before it spreads everywhere. The Google SRE workbook advises pausing and rolling back when the canary's error rate differs widely from the control's."
     },
     {

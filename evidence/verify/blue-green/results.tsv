@@ -1,0 +1,116 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+bg/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_t	nginx: the configuration file /conf/blue.conf syntax is ok nginx: configuration file /conf/blue.conf test is successful	nginx -t on snippets/blue-green/nginx.conf
+bg/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_t_green	nginx: the configuration file /conf/green.conf syntax is ok nginx: configuration file /conf/green.conf test is successful	nginx -t on switchTo(conf, green)
+bg/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	file	nginx_conf_sha256	5ba1a695c4d64fd7ed69f4e683a126d6f4d31c63f5bd1341d00021cb9131d146	
+bg/nginx-check	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	nginx_version	nginx version: nginx/1.30.8	
+bg/env	2026-12-06	debian:trixie-slim	go1.26.11	0.0	host	cores	14	host logical cores
+bg/env	2026-12-06	debian:trixie-slim	go1.26.11	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2000	200 req/s for 10 s; docker stop blue then docker run green on the same IP, about 3 to 4 s in
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	11	status other than 200, transport errors counted as 0
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	error_codes	502	
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	3890.6	load	first_error_sent_ms	3890.6	
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	4110.4	load	last_error_sent_ms	4110.4	
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	3925.2	load	first_green_sent_ms	3925.2	
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	gap_ms	34.6	first failed request to first green answer, by send time
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	0.0	runner	stop_and_run_ms	263	docker stop, rm and run measured on the host
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_ok	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,43,46,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50	per 250 ms by send time
+bg/inplace	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 250 ms by send time
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2000	200 req/s for 10 s, a new connection per request; /work?ms=5
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	status other than 200, transport errors counted as 0
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	4001.0	lb	switch_ms	4001.0	load sent SIGHUP to the nginx master
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	blue_after_switch	8	answers from blue to requests sent after the SIGHUP
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	last_blue_sent_ms	4110.8	send time of the last request blue answered
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	first_green_sent_ms	4015.1	send time of the first request green answered
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_before_ms	7.2	
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p99_before_ms	17.8	
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p99_switch_ms	20.6	requests sent from 100 ms before to 500 ms after the switch
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	max_switch_ms	22.6	
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p99_after_ms	17.9	from 500 ms after the switch
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_blue	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 250 ms by send time
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_green	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,42,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50	per 250 ms by send time
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 250 ms by send time
+bg/switch	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_p99_ms	8.2,9.1,26.7,14.8,13.6,19.2,8.9,24,13.1,9.8,13.7,11.7,17.8,17.6,9.8,22.6,12.2,7.7,7.1,13.9,20.1,17.9,8.5,12.4,9.8,8.5,8.3,15.4,15.3,20.1,10.3,12.8,31.4,16.6,18.7,14.8,9.5,8.5,7,7.8	per 250 ms by send time
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2000	200 req/s for 10 s, keep-alive connections; /work?ms=5
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	status other than 200, transport errors counted as 0
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	4000.1	lb	switch_ms	4000.1	load sent SIGHUP to the nginx master
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	blue_after_switch	21	answers from blue to requests sent after the SIGHUP
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	last_blue_sent_ms	4100.6	send time of the last request blue answered
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	first_green_sent_ms	4105.8	send time of the first request green answered
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p50_before_ms	6.2	
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p99_before_ms	11.5	
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p99_switch_ms	8.5	requests sent from 100 ms before to 500 ms after the switch
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	max_switch_ms	22.1	
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	p99_after_ms	12.5	from 500 ms after the switch
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_blue	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,21,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 250 ms by send time
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_green	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,29,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50	per 250 ms by send time
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 250 ms by send time
+bg/switch-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_p99_ms	8.4,14.4,7.9,13.1,16.4,11.9,12.6,7.5,6.6,7.4,13.8,7.9,19.9,8.5,7.3,8.3,22.1,8,7.5,13.4,14.3,7.2,17.3,11.9,12.5,6.9,8.7,14.6,6.7,9.9,6.9,15.3,9.7,7.1,18.3,9.9,9.8,8.1,16.8,9.1	per 250 ms by send time
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1600	200 req/s for 8 s; switch to green at 2 s, back to blue at 5 s
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	switch_ms	2001.2	
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	back_ms	5001.0	SIGHUP with blue.conf
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	green_after_back	5	answers from green to requests sent after the switch back
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	first_blue_after_back_ms	14.8	from the SIGHUP to the send time of the first request blue answered
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_blue	50,50,50,50,50,50,50,50,4,0,0,0,0,0,0,0,0,0,0,0,45,50,50,50,50,50,50,50,50,50,50,50	per 250 ms
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_green	0,0,0,0,0,0,0,0,46,50,50,50,50,50,50,50,50,50,50,50,5,0,0,0,0,0,0,0,0,0,0,0	per 250 ms
+bg/rollback	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 250 ms
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_requests	20	20 requests of 3 s sent at 2.5 s; switch at 3 s; blue told to kill at 3.5 s
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_ok	0	
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_failed	20	
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_codes	502,502,502,502,502,502,502,502,502,502,502,502,502,502,502,502,502,502,502,502	status per long request, 0 = transport error
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_versions	blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue	X-Version, else X-Live
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_latency_ms	1017,1014,1014,1014,1016,1016,1017,1017,1017,1017,1014,1016,1017,1014,1014,1014,1016,1017,1013,1017	
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	switch_ms	3001.0	
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stop_ms	3501.8	GET /admin/stop?mode=kill on blue
+bg/inflight-kill	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	steady_errors	0	100 req/s of /work?ms=5 during the case
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_requests	20	20 requests of 3 s sent at 2.5 s; switch at 3 s; blue told to drain at 3.5 s
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_ok	20	
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_failed	0	
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_codes	200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200	status per long request, 0 = transport error
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_versions	blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue,blue	X-Version, else X-Live
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	long_latency_ms	3009,3010,3004,3007,3007,3009,3011,3004,3007,3009,3009,3009,3008,3008,3008,3009,3009,3009,3010,3011	
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	lb	switch_ms	3000.5	
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	stop_ms	3500.0	GET /admin/stop?mode=drain on blue
+bg/inflight-drain	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	steady_errors	0	100 req/s of /work?ms=5 during the case
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2400	200 req/s for 12 s straight to the app, keep-alive; new connections dial green from 3 s; blue drains at 8 s
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	addr_ms	3000.4	
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	blue_after_switch	744	answers from blue to requests sent after new connections moved to green
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	blue_share_mid	0.716	share of answers from blue, 3.5 s to 8 s
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	last_blue_sent_ms	7996.1	
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_blue	100,100,100,100,100,100,100,100,100,100,100,100,26,18,50,50,0,0,0,0,0,0,0,0	per 500 ms
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_green	0,0,0,0,0,0,0,0,0,0,0,0,74,82,50,50,100,100,100,100,100,100,100,100	per 500 ms
+bg/alias-keepalive	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	2400	200 req/s for 12 s straight to the app, a new connection per request; new connections dial green from 3 s; blue drains at 8 s
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	errors	0	
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	addr_ms	3002.1	
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	blue_after_switch	0	answers from blue to requests sent after new connections moved to green
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	blue_share_mid	0.000	share of answers from blue, 3.5 s to 8 s
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	last_blue_sent_ms	3001.8	
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_blue	100,100,100,100,100,100,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_green	0,0,0,0,0,0,99,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100	per 500 ms
+bg/alias-newconn	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms
+bg/cost	2026-12-06	debian:trixie-slim	go1.26.11	0.0	blue	mem	4.25MiB	docker stats after 3 s of 200 req/s; blue is live
+bg/cost	2026-12-06	debian:trixie-slim	go1.26.11	0.0	green	mem	8.914MiB	green idle, waiting for the switch
+bg/cost	2026-12-06	debian:trixie-slim	go1.26.11	0.0	host	containers	2	one app container per environment in these runs; production environments are whole fleets
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1000	100 req/s of /user for 10 s; migration at 2 s, switch to green at 4 s, back to blue at 7 s; ALTER TABLE users RENAME COLUMN name TO full_name
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	step_errors		
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_err_before_migration	200,0	blue live, before the migration
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_err_blue_after_migration	1,200	blue live, after the migration
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_err_green	296,4	green live
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_err_back_on_blue	3,296	back on blue (the rollback)
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	first_error	blue 500	version and status of the first failed answer
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_ok	50,50,50,50,1,0,0,0,45,50,50,50,50,50,4,0,0,0,0,0	per 500 ms
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_errors	0,0,0,0,49,50,50,50,5,0,0,0,0,0,46,50,50,50,50,50	per 500 ms
+bg/schema-rename	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_green	0,0,0,0,0,0,0,0,45,50,50,50,50,50,4,0,0,0,0,0	per 500 ms, answers carrying X-Version green
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	requests	1000	100 req/s of /user for 10 s; migration at 2 s, switch to green at 4 s, back to blue at 7 s; ALTER TABLE users ADD COLUMN full_name text; UPDATE users SET full_name = name
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	step_errors		
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_err_before_migration	201,0	blue live, before the migration
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_err_blue_after_migration	199,0	blue live, after the migration
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_err_green	300,0	green live
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	ok_err_back_on_blue	300,0	back on blue (the rollback)
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	first_error		version and status of the first failed answer
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_ok	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50	per 500 ms
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms
+bg/schema-expand	2026-12-06	debian:trixie-slim	go1.26.11	0.0	load	bucket_green	0,0,0,0,0,0,0,0,48,50,50,50,50,50,3,0,0,0,0,0	per 500 ms, answers carrying X-Version green
+bg/pg	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	server_version	17.12 (Debian 17.12-1.pgdg13+1)	the database both environments share
