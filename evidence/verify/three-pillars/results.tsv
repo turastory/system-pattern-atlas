@@ -1,0 +1,62 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+tp/promtool	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	promtool	promtool_version	promtool, version 3.8.0 (branch: HEAD, revision: e44ed351cdf0181f9fde56ba096f4d949f9e295d)	
+tp/promtool	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	promtool	promtool_check	SUCCESS: prometheus.yml is valid prometheus config file syntax	promtool check config prometheus.yml
+tp/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	host	cores	14	
+tp/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+tp/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	go_version	go1.26.11	
+tp/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	client_golang	v1.25.0	
+tp/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	app	otel	v1.48.0	go.opentelemetry.io/otel, sdk and stdouttrace
+tp/env	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prometheus_build_info	3.8.0	--enable-feature=exemplar-storage
+tp/client	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	summary	slow_on_ms=30001 slow_off_ms=60001 start_unix_ms=1796546043354 requests=1800 wall_ms=89963	bin/app load
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	p99_seconds	10:0.037,15:0.025,20:0.025,25:0.03,30:0.032,35:0.234,40:0.461,45:0.479,50:0.485,55:0.487,60:0.489,65:0.486,70:0.479,75:0.462,80:0.437,85:0.043,90:0.032,95:0.036,100:0.039	s from load start:value; histogram_quantile(0.99, rate over 30s)
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	inventory	p99_seconds	10:0.025,15:0.025,20:0.025,25:0.025,30:0.025,35:0.223,40:0.462,45:0.479,50:0.485,55:0.487,60:0.488,65:0.486,70:0.48,75:0.467,80:0.45,85:0.343,90:0.025,95:0.025,100:0.025	s from load start:value
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	error_ratio	0:0,5:0,10:0,15:0,20:0,25:0,30:0,35:0,40:0.034,45:0.055,50:0.079,55:0.092,60:0.112,65:0.086,70:0.062,75:0.034,80:0.018,85:0,90:0,95:0,100:0	s from load start:value; 5xx share, rate over 30s
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	p99_at_30_60_90	0.032,0.489,0.032	each over the 30 s before
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	error_ratio_at_30_60_90	0,0.112,0	
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	inventory	p99_at_30_60_90	0.025,0.488,0.025	
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	label_sets	inventory /stock 200,inventory /stock 499,shop /order 200,shop /order 504	every (job, route, code) of http_server_requests_total
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	series	inventory:24,shop:24	http_server_* series per job
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	samples_per_scrape	inventory:24,shop:24	
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	scrapes_100s	inventory:20,shop:20	scrapes of each target over the 100 s from load start
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exemplars_shop	71	exemplars stored for the shop histogram over the whole run
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exemplars_incident	40	shop exemplars while slow was on
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	slowest_exemplar	ae771bfb73ac83287cc5e3ae77c52a56 0.407 le=0.5 code=504	trace_id, seconds, bucket, status
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	exemplars_incident_5xx	6	
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	metrics	exposition_bytes	shop:2677,inventory:2680	one OpenMetrics scrape at the end, exemplars included
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	metrics	exposition_lines_with_exemplar	shop:6	
+tp/metrics	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	exposition_example	http_server_request_duration_seconds_bucket{code="200",route="/order",le="0.5"} 1732 # {trace_id="1ddac3315aa6bb3622a5f236f3dad5aa"} 0.366144127 1.7965461036731138e+09	
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	lines	1800	
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	inventory	lines	1800	
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	error_lines	68	
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	error_texts	504 inventory: context deadline exceeded after 400ms	
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	error_warehouses	w3	
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	example_error	{"time":"2026-12-06T08:34:33.907004697Z","level":"ERROR","msg":"request","service":"shop","route":"/order","status":504,"duration_ms":400.543,"inventory_ms":400.491,"user_id":"u0302","sku":151,"warehouse":"w3","error":"inventory: context deadline exceeded after 400ms","trace_id":"ff2a1e2ca57243e7b109cdd3ad17935d","span_id":"23893ac35cdbdb1c"}	
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	by_warehouse_before	w0:144:0:25.005,w1:154:0:24.342,w2:139:0:27.576,w3:163:0:25.163	warehouse:requests:5xx:p99 ms (logs.ts groupBy on the shop's lines)
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	shop	by_warehouse_incident	w0:149:0:25.375,w1:130:0:25.515,w2:161:0:29.914,w3:158:68:402.776	warehouse:requests:5xx:p99 ms (logs.ts groupBy on the shop's lines)
+tp/logs	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	inventory	warn_texts	client closed request: context canceled	
+tp/traces	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	spans	count	7200	traces: 1800
+tp/traces	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	spans	per_trace	4	
+tp/traces	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	spans	example_raw_bytes	770	one span as stdouttrace JSON
+tp/traces	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	span_0	shop GET /order 406.961 0.031 error	service, span, duration ms, self ms, status
+tp/traces	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	span_1	shop GET inventory /stock 406.93 0.343 error	service, span, duration ms, self ms, status
+tp/traces	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	span_2	inventory GET /stock 406.587 0.016 error	service, span, duration ms, self ms, status
+tp/traces	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	span_3	inventory db.query 406.571 406.571 error	service, span, duration ms, self ms, status
+tp/link	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	trace_id	ae771bfb73ac83287cc5e3ae77c52a56	from /api/v1/query_exemplars
+tp/link	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	log_lines	2	
+tp/link	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	log_shop	{"time":"2026-12-06T08:34:53.063404648Z","level":"ERROR","msg":"request","service":"shop","route":"/order","status":504,"duration_ms":406.968,"inventory_ms":406.92,"user_id":"u0475","sku":107,"warehouse":"w3","error":"inventory: context deadline exceeded after 400ms","trace_id":"ae771bfb73ac83287cc5e3ae77c52a56","span_id":"8c94773198d4be03"}	
+tp/link	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	log_inventory	{"time":"2026-12-06T08:34:53.063250398Z","level":"WARN","msg":"request","service":"inventory","route":"/stock","status":499,"duration_ms":406.593,"db_ms":406.577,"sku":107,"warehouse":"w3","error":"client closed request: context canceled","trace_id":"ae771bfb73ac83287cc5e3ae77c52a56","span_id":"fb8b3ac119cb0984"}	
+tp/link	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	exemplar	spans	4	
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	requests	1800	
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	logs	bytes	shop:511481,inventory:474558	slog JSON lines
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	logs	lines	3600	
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	traces	bytes	shop:2873949,inventory:2870134	stdouttrace JSON, every trace kept
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	traces	spans	7200	
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	metrics	scraped_bytes_estimate	107140	end-of-run exposition size times scrapes over 100 s; independent of request count
+tp/volume	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	metrics	samples	960	samples per scrape times scrapes, both targets
+tp/client	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	p99_ms_before	28.792	nearest rank over 601 requests sent in the window
+tp/client	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	errors_before	0	
+tp/client	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	p99_ms_incident	406.441	nearest rank over 600 requests sent in the window
+tp/client	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	errors_incident	68	
+tp/client	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	p99_ms_after	31.663	nearest rank over 599 requests sent in the window
+tp/client	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	errors_after	0	
+tp/client	2026-12-06	prom/prometheus:v3.8.0	3.8.0	0.0	load	slow_window_ms	30001,60001	ms from load start

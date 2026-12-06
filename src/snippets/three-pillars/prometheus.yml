@@ -1,0 +1,20 @@
+# Prometheus 3.8: scrape the shop and the inventory service every 5 s, and keep the exemplars they
+# attach to histogram buckets. Exemplars are kept only when Prometheus starts with
+# --enable-feature=exemplar-storage; the buffer below is shared by all series, oldest out first.
+# Exemplars travel in the OpenMetrics text format (or protobuf), so OpenMetrics is asked for first.
+# promtool check config accepted this file, and the recorded run on this page used it.
+global:
+  scrape_interval: 5s
+  scrape_protocols: [OpenMetricsText1.0.0, PrometheusText0.0.4]
+
+storage:
+  exemplars:
+    max_exemplars: 100000
+
+scrape_configs:
+  - job_name: shop
+    static_configs:
+      - targets: ["tp-shop:8080"]
+  - job_name: inventory
+    static_configs:
+      - targets: ["tp-inventory:8081"]

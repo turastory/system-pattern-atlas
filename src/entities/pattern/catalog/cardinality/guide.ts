@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "구조화 로깅",
+      slug: "structured-logging",
       reason:
         "사용자 ID 같은 고유 값은 지표 라벨이 아니라 로그 필드로 남깁니다. OpenTelemetry 문서는 사용자 ID나 원래 URL 경로 같은 속성이 지표에서는 메모리를 한없이 늘릴 수 있다고 적습니다.",
     },

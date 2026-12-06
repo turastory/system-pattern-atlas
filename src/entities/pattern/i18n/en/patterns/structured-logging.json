@@ -1,0 +1,12 @@
+{
+  "summary": "Emits log records as fields with a defined schema, so machines can search, filter, and aggregate them reliably.",
+  "description": "Logging named fields instead of sentences for people. With one JSON object per line, as Go's log/slog JSONHandler writes, jq or a log pipeline can filter exactly on fields such as route, status and user_id. Searching sentences with grep misses lines written in another format and matches text inside user input. Log injection, where input with a newline writes a false line, is stopped by encoding values inside fields. When every service logs the same request_id, lines join up across services. The price is more bytes per line, and keeping every code path on the same field names.",
+  "aliases": [
+    "structured logs",
+    "JSON logging",
+    "log/slog",
+    "logfmt",
+    "canonical log line",
+    "request_id"
+  ]
+}

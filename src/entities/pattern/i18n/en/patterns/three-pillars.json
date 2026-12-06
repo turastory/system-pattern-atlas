@@ -1,0 +1,12 @@
+{
+  "summary": "Logs, metrics, and traces, the three basic telemetry signals, each answering a different question about system behavior.",
+  "description": "The three signals most often used to observe a system. Metrics combine many measurements into numbers per time window, so they are cheap to watch all the time and show that something is wrong. Logs record single events and answer which requests failed with which error. Traces record one request's path through services as a tree of spans and show where the time went. With the same trace_id in all three, a metric's exemplar leads to the trace and its log lines. Critics point out that the three pillars only split data types and are not observability in themselves.",
+  "aliases": [
+    "three pillars",
+    "three pillars of observability",
+    "telemetry signals",
+    "exemplar",
+    "trace_id",
+    "wide events"
+  ]
+}

@@ -1,0 +1,106 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+sl/env	2026-12-06	golang:1.26	go1.26.11	0.0	host	cores	14	
+sl/env	2026-12-06	golang:1.26	go1.26.11	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+sl/env	2026-12-06	golang:1.26	go1.26.11	0.0	host	grep	grep (BSD grep, GNU compatible) 2.6.0-FreeBSD	grep and jq ran on the host (macOS)
+sl/env	2026-12-06	golang:1.26	go1.26.11	0.0	host	jq	jq-1.8.1	
+sl/env	2026-12-06	golang:1.26	go1.26.11	0.0	go	go_version	go1.26.11	golang:1.26 container, --cpus 2
+sl/env	2026-12-06	golang:1.26	go1.26.11	0.0	gen	summary	events=60000 last_minute_from=2026-12-06T10:09:00Z truth_users=49 timeouts_last_minute=24	app gen
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	printf.log	bytes	4418587	log.Printf
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	printf.log	lines	60001	60000 events
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	printf.log	bytes_per_event	73.6	log.Printf
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	text.log	bytes	7381945	slog TextHandler
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	text.log	lines	60000	60000 events
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	text.log	bytes_per_event	123.0	slog TextHandler
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	json.log	bytes	9272362	slog JSONHandler
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	json.log	lines	60000	60000 events
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	json.log	bytes_per_event	154.5	slog JSONHandler
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	printf.log	sample_1	2026-12-06T10:00:00.012Z GET /search?q=socks from u0678 returned 200 in 53ms	
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	text.log	sample_1	time=2026-12-06T10:00:00.012Z level=INFO msg=request method=GET route=/search q=socks user_id=u0678 status=200 duration_ms=53	
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	json.log	sample_1	{"time":"2026-12-06T10:00:00.012Z","level":"INFO","msg":"request","method":"GET","route":"/search","q":"socks","user_id":"u0678","status":200,"duration_ms":53}	
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	printf.log	sample_2	2026-12-06T10:00:00.022Z GET /search?q=gift card from u0256 returned 200 in 37ms	
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	text.log	sample_2	time=2026-12-06T10:00:00.022Z level=INFO msg=request method=GET route=/search q="gift card" user_id=u0256 status=200 duration_ms=37	
+sl/size	2026-12-06	golang:1.26	go1.26.11	0.0	json.log	sample_2	{"time":"2026-12-06T10:00:00.022Z","level":"INFO","msg":"request","method":"GET","route":"/search","q":"gift card","user_id":"u0256","status":200,"duration_ms":37}	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	truth	users	49	users with a 5xx on /checkout from 10:09:00 UTC, from the generator
+sl/query	2026-12-06	host	jq-1.8.1	0.0	truth	list	u0009,u0016,u0026,u0090,u0103,u0112,u0130,u0137,u0153,u0167,u0170,u0175,u0179,u0198,u0224,u0226,u0249,u0250,u0264,u0284,u0285,u0288,u0295,u0307,u0309,u0314,u0328,u0345,u0379,u0386,u0387,u0391,u0410,u0415,u0490,u0547,u0548,u0558,u0572,u0576,u0661,u0664,u0665,u0691,u0697,u0702,u0756,u0757,u0770	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-naive	command	grep -F '2026-12-06T10:09:' printf.log | grep -F '/checkout' | grep -F 'returned 5' | grep -oE 'from u[0-9]+ returned 5' | cut -d' ' -f2 | sort -u	printf.log
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-naive	found	29	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-naive	misses	22	u0009,u0016,u0090,u0103,u0153,u0170,u0179,u0198,u0224,u0226,u0249,u0288,u0386,u0391,u0490,u0548,u0558,u0664,u0665,u0756,u0757,u0770
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-naive	false_matches	2	u0666,u0901
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-naive	median_ms	59.2	five runs, host wall time including the shell pipeline
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-anchored	command	grep -E '^2026-12-06T10:09:[0-9.]+Z POST /checkout from u[0-9]+ returned 5[0-9]{2} ' printf.log | cut -d' ' -f5 | sort -u	printf.log
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-anchored	found	28	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-anchored	misses	22	u0009,u0016,u0090,u0103,u0153,u0170,u0179,u0198,u0224,u0226,u0249,u0288,u0386,u0391,u0490,u0548,u0558,u0664,u0665,u0756,u0757,u0770
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-anchored	false_matches	1	u0666
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-anchored	median_ms	45.3	five runs, host wall time including the shell pipeline
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-text	command	grep -F 'time=2026-12-06T10:09:' text.log | grep -F 'route=/checkout' | grep -E 'status=5[0-9]{2}' | grep -oE 'user_id=u[0-9]+' | cut -d= -f2 | sort -u	text.log
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-text	found	51	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-text	misses	0	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-text	false_matches	2	u0135,u0777
+sl/query	2026-12-06	host	jq-1.8.1	0.0	grep-text	median_ms	83.7	five runs, host wall time including the shell pipeline
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq	command	jq -r 'select(.time >= "2026-12-06T10:09:00" and .route == "/checkout" and .status >= 500) | .user_id' json.log | sort -u	json.log
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq	found	49	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq	misses	0	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq	false_matches	0	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq	median_ms	143	five runs, host wall time including the shell pipeline
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq-drift	command	jq -r 'select(.time >= "2026-12-06T10:09:00" and .route == "/checkout" and .status >= 500) | .user_id' json-drift.log | sort -u	json-drift.log
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq-drift	found	27	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq-drift	misses	22	u0009,u0016,u0090,u0103,u0153,u0170,u0179,u0198,u0224,u0226,u0249,u0288,u0386,u0391,u0490,u0548,u0558,u0664,u0665,u0756,u0757,u0770
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq-drift	false_matches	0	
+sl/query	2026-12-06	host	jq-1.8.1	0.0	jq-drift	median_ms	147.8	five runs, host wall time including the shell pipeline
+sl/query	2026-12-06	host	jq-1.8.1	0.0	logs.ts	found	49	usersMatching on json.log
+sl/query	2026-12-06	host	jq-1.8.1	0.0	logs.ts	invalid_lines	0	json.log lines that are not a JSON object
+sl/query	2026-12-06	host	jq-1.8.1	0.0	logs.ts	drift_missing_user_id	46	json-drift.log lines without user_id
+sl/query	2026-12-06	host	jq-1.8.1	0.0	logs.ts	drift_found_with_their_keys	23	users only the timeout path's userId, path and code keys name
+sl/query	2026-12-06	host	jq-1.8.1	0.0	timeout	lines_last_minute	24	printf lines of the timeout path from 10:09:00
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	printf.log	access	2026-12-06T10:09:01.552Z POST /checkout from u0295 returned 503 in 24ms	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	json.log	access	{"time":"2026-12-06T10:09:01.552Z","level":"ERROR","msg":"request","method":"POST","route":"/checkout","user_id":"u0295","status":503,"duration_ms":24}	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	json-drift.log	access	{"time":"2026-12-06T10:09:01.552Z","level":"ERROR","msg":"request","method":"POST","route":"/checkout","user_id":"u0295","status":503,"duration_ms":24}	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	printf.log	timeout	2026-12-06T10:09:02.767Z checkout timed out for u0170 after 2000ms, sent 504	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	json.log	timeout	{"time":"2026-12-06T10:09:02.767Z","level":"ERROR","msg":"checkout timed out","method":"POST","route":"/checkout","user_id":"u0170","status":504,"duration_ms":2000}	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	json-drift.log	timeout	{"time":"2026-12-06T10:09:02.767Z","level":"ERROR","msg":"checkout timed out","path":"/checkout","userId":"u0170","code":504,"elapsed":2000}	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	printf.log	tricky	2026-12-06T10:09:10.001Z GET /search?q=POST /checkout from u0901 returned 500 from u0713 returned 200 in 64ms	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	json.log	tricky	{"time":"2026-12-06T10:09:10.001Z","level":"INFO","msg":"request","method":"GET","route":"/search","q":"POST /checkout from u0901 returned 500","user_id":"u0713","status":200,"duration_ms":64}	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	json-drift.log	tricky	{"time":"2026-12-06T10:09:10.001Z","level":"INFO","msg":"request","method":"GET","route":"/search","q":"POST /checkout from u0901 returned 500","user_id":"u0713","status":200,"duration_ms":64}	
+sl/lines	2026-12-06	host	jq-1.8.1	0.0	text.log	kv	time=2026-12-06T10:09:40.001Z level=INFO msg=request method=GET route=/search q="route=/checkout status=503 user_id=u0777" user_id=u0135 status=200 duration_ms=33	
+sl/inject	2026-12-06	host	jq-1.8.1	0.0	printf.log	forged_line	57002:2026-12-06T10:09:41.500Z POST /checkout from u0666 returned 503 in 9ms from u0494 returned 200 in 27ms	a line that starts inside a search query
+sl/inject	2026-12-06	host	jq-1.8.1	0.0	printf.log	query_line	57001:2026-12-06T10:09:30.000Z GET /search?q=x	
+sl/inject	2026-12-06	host	jq-1.8.1	0.0	json.log	query_line	{"time":"2026-12-06T10:09:30Z","level":"INFO","msg":"request","method":"GET","route":"/search","q":"x\n2026-12-06T10:09:41.500Z POST /checkout from u0666 returned 503 in 9ms","user_id":"u0494","status":200,"duration_ms":27}	
+sl/inject	2026-12-06	host	jq-1.8.1	0.0	json.log	lines_with_u0666_503	0	jq: u0666 never got a 5xx
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkPrintf	ns_per_op	204.3	median of 5: 193.7,204.3,204.3,213.8,215.3
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkPrintf	bytes_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkPrintf	allocs_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogText	ns_per_op	792.5	median of 5: 782.6,790.2,850.9,792.5,912.5
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogText	bytes_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogText	allocs_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSON	ns_per_op	729.7	median of 5: 812.3,729.7,798.0,709.0,719.9
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSON	bytes_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSON	allocs_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSONLogAttrs	ns_per_op	718.6	median of 5: 718.6,693.9,704.4,839.3,767.2
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSONLogAttrs	bytes_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSONLogAttrs	allocs_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSONDisabled	ns_per_op	5.54	median of 5: 5.788,5.540,5.487,5.630,5.519
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSONDisabled	bytes_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	BenchmarkSlogJSONDisabled	allocs_per_op	0	
+sl/bench	2026-12-06	golang:1.26	go1.26.11	0.0	go	setup	go test -bench . -benchmem -cpu 1 -count 5	a writer that drops the bytes (not io.Discard, which log.Logger skips)
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	load	summary	requests=400 concurrency=20 wall_ms=393 codes=map[200:382 502:18]	app join
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	gateway	lines	400	
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	orders	lines	400	
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	gateway	lines_5xx	18	
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	request_id	matches_per_5xx	1	orders lines with the same request_id
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	request_id	orders_errors	503 stock lock timeout	
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	request_id	example_gateway	{"time":"2026-12-06T08:38:50.279612112Z","level":"ERROR","msg":"request","request_id":"feff8fb4a33551519ef9e7dcd2e70031","method":"POST","route":"/checkout","status":502,"duration_ms":11.266,"user_id":"u0022","upstream_status":503}	
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	request_id	example_orders	{"time":"2026-12-06T08:38:50.279436737Z","level":"ERROR","msg":"request","request_id":"feff8fb4a33551519ef9e7dcd2e70031","method":"POST","route":"/reserve","status":503,"duration_ms":11.035,"user_id":"u0022","error":"stock lock timeout"}	
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	time	candidates_5xx	26,53,38,30,44,37,38,28,41,38,50,46,38,47,56,30,31,23	orders lines whose request overlaps each failed gateway request
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	time	candidates_5xx_median	38	
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	time	candidates_5xx_min_max	23,56	
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	time	candidates_all_median	37.5	over all 400 gateway lines
+sl/join	2026-12-06	golang:1.26	go1.26.11	0.0	time	unique_5xx	0	failed gateway lines with exactly one candidate
+sl/join	2026-12-06	host	jq-1.8.1	0.0	jq	command	jq -c --arg id feff8fb4a33551519ef9e7dcd2e70031 'select(.request_id == $id)' gateway.json.log orders.json.log	
+sl/join	2026-12-06	host	jq-1.8.1	0.0	jq	output_lines	2	
+sl/vector	2026-12-06	timberio/vector:0.63.0-debian	0.63.0	0.0	vector	version	vector 0.63.0 (aarch64-unknown-linux-gnu 62db166 2026-11-30 17:46:15.711340771)	
+sl/vector	2026-12-06	timberio/vector:0.63.0-debian	0.63.0	0.0	vector	validate	Validated	vector validate --no-environment vector.yaml
+sl/vector	2026-12-06	timberio/vector:0.63.0-debian	0.63.0	0.0	vector	snippet_sha256	ec494e79580e0365f6b363a78feab439ed1ef29b84e90f46bbc14c7ee8e343b2	
+sl/vector	2026-12-06	timberio/vector:0.63.0-debian	0.63.0	0.0	vector	lines_out	86	every /checkout 5xx in the ten minutes; input had one extra line that is not JSON
+sl/vector	2026-12-06	timberio/vector:0.63.0-debian	0.63.0	0.0	vector	last_minute_users	49	usersMatching on Vector's output from 10:09:00
+sl/vector	2026-12-06	timberio/vector:0.63.0-debian	0.63.0	0.0	vector	misses	0	
+sl/vector	2026-12-06	timberio/vector:0.63.0-debian	0.63.0	0.0	vector	false_matches	0	

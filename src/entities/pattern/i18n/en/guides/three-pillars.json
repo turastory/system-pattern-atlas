@@ -1,0 +1,64 @@
+{
+  "origin": "OpenTelemetry defines signals as system outputs that describe the underlying activity, and supports traces, metrics, logs and baggage; events and profiles are under development or at the proposal stage. Calling logs, metrics and traces the three pillars of observability is common, but Charity Majors criticizes the three as just data types.",
+  "whenToUse": [
+    "Metrics, when watching all the time and cheaply whether something is wrong. OpenTelemetry explains that metrics provide statistical information in aggregate, combining many measurements. In the recorded local run, 960 metric samples over 1,800 requests were enough to show the p99 and the 5xx ratio rising.",
+    "Logs, when finding which requests failed and why. In the recorded local run all 68 of the shop's 5xx lines held the same error text and warehouse w3. The metrics' labels were route and code only.",
+    "Traces, when seeing where the time went as a request crossed services. OpenTelemetry describes traces as the path of a request through an application. In the recorded local run, 406.6 ms of a 407.0 ms request was in inventory's db.query span."
+  ],
+  "whenNotToUse": [
+    "When collecting the three signals is taken to mean the system is observable. Charity Majors writes that metrics, logs and traces are just data types, which has nothing to do with observability, and names as the test whether you can understand any internal state of the system by asking questions from the outside.",
+    "When metric labels are meant to split by user or SKU. The Prometheus docs note that every unique combination of label pairs is a new time series and advise against labels with unbounded values such as user IDs. Such questions are answered by fields in logs or traces.",
+    "When every request's trace is to be kept as is. In the recorded local run the spans of 1,800 requests took 5.74 MB, about six times the 986.0 KB of logs. The Dapper paper says the first production version at Google sampled on average one trace for every 1024 candidates."
+  ],
+  "cases": [
+    {
+      "title": "Google Dapper",
+      "scenario": "Google's distributed tracing system. It models traces as trees, spans and annotations. Its first production version used a uniform sampling probability, averaging one sampled trace for every 1024 candidates, and the paper says a sample of one out of thousands of requests provides sufficient information for many common uses.",
+      "sourceLabel": "Google Research: Dapper, a Large-Scale Distributed Systems Tracing Infrastructure (2010)",
+      "sourceUrl": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/"
+    },
+    {
+      "title": "Grafana",
+      "scenario": "Uses exemplars to link metrics and traces. Grafana defines an exemplar as a specific trace representative of a measurement taken in a given time interval and shows each as a highlighted star on graphs; only the Prometheus data source supports them.",
+      "sourceLabel": "Grafana docs: Introduction to exemplars",
+      "sourceUrl": "https://grafana.com/docs/grafana/latest/fundamentals/exemplars/"
+    },
+    {
+      "title": "Honeycomb",
+      "scenario": "Built on wide structured events instead of three pillars. Charity Majors calls the three-pillars generation of tooling Observability 1.0, and describes tools like Honeycomb as built on arbitrarily-wide structured log events, a single source of truth. She writes that 1.0 can only ever give you aggregates and random exemplars.",
+      "sourceLabel": "charity.wtf: Is It Time To Version Observability? (2024)",
+      "sourceUrl": "https://charity.wtf/2024/08/07/is-it-time-to-version-observability-signs-point-to-yes/"
+    },
+    {
+      "title": "OpenTelemetry",
+      "scenario": "Covers traces, metrics and logs in one project. It includes TraceId and SpanId in log records to correlate logs and traces of the same execution context, and says it automatically correlates existing logs with any active trace and span.",
+      "sourceLabel": "OpenTelemetry docs: Logs",
+      "sourceUrl": "https://opentelemetry.io/docs/concepts/signals/logs/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Structured Logging",
+      "slug": "structured-logging",
+      "reason": "What makes the logs pillar searchable and aggregatable. The trace_id has to be a field too for logs to join traces."
+    },
+    {
+      "name": "Metric Types",
+      "slug": "metric-types",
+      "reason": "The metrics pillar is collected as counters, gauges and histograms. This run's p99 came from a histogram and its 5xx ratio from a counter."
+    },
+    {
+      "name": "Metric Cardinality",
+      "slug": "cardinality",
+      "reason": "Decides which dimensions a metric can carry as labels. The Prometheus docs advise against values such as user IDs."
+    },
+    {
+      "name": "Distributed Tracing",
+      "reason": "How the traces pillar is built. OpenTelemetry calls context propagation the core concept that enables distributed tracing."
+    },
+    {
+      "name": "Four Golden Signals",
+      "reason": "Decides what to watch with metrics. The Google SRE book names latency, traffic, errors and saturation as the four golden signals of monitoring."
+    }
+  ]
+}

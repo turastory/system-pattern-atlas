@@ -54,6 +54,7 @@
     },
     {
       "name": "Logs, Metrics, Traces",
+      "slug": "three-pillars",
       "reason": "Metrics are one of the telemetry signals. They collect numbers as counters, gauges and histograms. OpenTelemetry's metric instruments are Counter, UpDownCounter, Gauge and Histogram."
     }
   ]

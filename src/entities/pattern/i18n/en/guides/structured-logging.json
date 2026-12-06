@@ -1,0 +1,54 @@
+{
+  "whenToUse": [
+    "When tools read the logs more than people do. The Go blog explains that structured logs use key-value pairs so they can be parsed, filtered, searched and analyzed quickly and reliably. In the recorded local run, a grep over printf sentences missed 22 of the 49 right users and named 2 wrongly; the same events logged as slog JSON and filtered with jq gave exactly the 49.",
+    "When user input ends up in the log. OWASP explains that unstructured text logs are susceptible to entry injection through CR or LF characters, and recommends structured formats such as JSON. In the recorded local run, one search query with a newline wrote a 5xx line in the real format into the printf log, while slog JSON kept the same value inside a field as \\n.",
+    "When one request crosses several services. Logging the same request_id as a field joins the lines across services exactly. In the recorded local run, each of 18 failed gateway requests found its one orders line by request_id; by time alone there were 23 to 56 candidates."
+  ],
+  "whenNotToUse": [
+    "When output that people read directly matters more. Stripe describes the key=value convention as a compromise between machine and human readability. In the recorded local run the size per event was 73.6 bytes with printf, 123.0 with slog text and 154.5 with slog JSON.",
+    "When the field names can't be agreed on. A filter skips lines with other key names without any error. In the recorded local run, with only the timeout path writing userId instead of user_id, the same jq missed 22 of 49 users. OpenTelemetry explains that what makes a log structured is the presence of a stable schema.",
+    "When code that runs very often logs on every pass. In the recorded local run one slog JSON call with five fields took 729.7 ns on this machine. The slog docs note that the arguments to a log call are always evaluated, even if the log event is discarded, and name the LogValuer interface to avoid unnecessary work in disabled log calls."
+  ],
+  "cases": [
+    {
+      "title": "Stripe",
+      "scenario": "Emits one canonical log line at the end of each request. The line is one per request per service and collects its key telemetry in key=value form; Stripe says this makes queries and aggregations faster to write, and faster to run.",
+      "sourceLabel": "Stripe blog: Fast and flexible observability with canonical log lines (2019)",
+      "sourceUrl": "https://stripe.com/blog/canonical-log-lines"
+    },
+    {
+      "title": "Kubernetes",
+      "scenario": "Kubernetes 1.19 added structured logging methods to klog. Kubernetes logs had traditionally been unstructured strings, which made automated parsing and querying hard; InfoS and ErrorS log a message apart from its keys and values. With the --logging-format=json flag, alpha in 1.19, the output is JSON.",
+      "sourceLabel": "Kubernetes blog: Introducing Structured Logs (2020)",
+      "sourceUrl": "https://kubernetes.io/blog/2020/09/04/kubernetes-1-19-introducing-structured-logs/"
+    },
+    {
+      "title": "Google Cloud Logging",
+      "scenario": "A structured entry stores its payload as a JSON object in the jsonPayload field. An unstructured entry stores a string in textPayload. Special JSON fields such as logging.googleapis.com/trace and logging.googleapis.com/spanId link logs with traces.",
+      "sourceLabel": "Google Cloud Logging docs: Structured logging",
+      "sourceUrl": "https://cloud.google.com/logging/docs/structured-logging"
+    },
+    {
+      "title": "Uber zap",
+      "scenario": "A fast, structured, leveled logging library for Go. Its own benchmarks report 656 ns with zap and 2479 ns with slog LogAttrs to log a message and 10 fields, with the note to take benchmarks with a grain of salt.",
+      "sourceLabel": "GitHub: uber-go/zap",
+      "sourceUrl": "https://github.com/uber-go/zap"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Logs, Metrics, Traces",
+      "slug": "three-pillars",
+      "reason": "Structured logging is what makes the logs among the three signals searchable and aggregatable. OpenTelemetry includes TraceId and SpanId in log records so logs and traces of the same execution context join directly."
+    },
+    {
+      "name": "Metric Cardinality",
+      "slug": "cardinality",
+      "reason": "High-cardinality values such as user IDs belong in log fields, not metric labels. In this run user_id took 800 values; in a log it is just one field."
+    },
+    {
+      "name": "Distributed Tracing",
+      "reason": "A request_id joins lines to lines; a trace joins calls between services as parents and children. OpenTelemetry notes that each span looks like a structured log."
+    }
+  ]
+}

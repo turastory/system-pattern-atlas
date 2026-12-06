@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "로그, 지표, 트레이스",
+      slug: "three-pillars",
       reason:
         "지표는 관측 신호의 하나입니다. 카운터, 게이지, 히스토그램으로 숫자를 모읍니다. OpenTelemetry는 지표 계측기로 Counter, UpDownCounter, Gauge, Histogram을 둡니다.",
     },

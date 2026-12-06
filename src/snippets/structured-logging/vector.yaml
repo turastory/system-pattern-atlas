@@ -1,0 +1,33 @@
+# Vector 0.63: read JSON log lines from files, keep the 5xx answers of /checkout and write them to
+# one file. The filter compares fields, so text inside a field (a search query that reads like a
+# log line) can't match. `vector validate` accepted this file, and the recorded run on this page
+# ran it over the slog JSON log.
+data_dir: /var/lib/vector
+
+sources:
+  app_logs:
+    type: file
+    include: ["/var/log/app/*.json.log"]
+    read_from: beginning
+
+transforms:
+  parsed:
+    type: remap
+    inputs: [app_logs]
+    # A line that isn't JSON is dropped instead of passed on unparsed.
+    drop_on_error: true
+    source: |
+      . = parse_json!(string!(.message))
+
+  checkout_5xx:
+    type: filter
+    inputs: [parsed]
+    condition: '.route == "/checkout" && (to_int(.status) ?? 0) >= 500'
+
+sinks:
+  checkout_errors:
+    type: file
+    inputs: [checkout_5xx]
+    path: /var/log/out/checkout-5xx.json
+    encoding:
+      codec: json

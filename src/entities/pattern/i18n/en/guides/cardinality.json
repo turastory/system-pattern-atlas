@@ -49,6 +49,7 @@
     },
     {
       "name": "Structured Logging",
+      "slug": "structured-logging",
       "reason": "Unique values such as user IDs belong in log fields, not metric labels. The OpenTelemetry docs note that attributes such as user IDs or raw URL paths can grow metric memory without bound."
     }
   ]
