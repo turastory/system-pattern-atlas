@@ -1,0 +1,41 @@
+date	2026-12-06
+go_image	golang:1.26
+go_version	go1.26.11
+otel_go	v1.48.0
+collector_image	otel/opentelemetry-collector-contrib:0.166.0
+jaeger_image	jaegertracing/jaeger:2.23.0
+validate	VALID
+load	label	requests	ok	slow	error	seconds
+load	propagated	2000	1885	95	20	20.5
+kept	label	requests	error_requests	slow_requests	spans	bytes	request_traces	complete	partial	orphan_spans	payments_rooted	kept_error	kept_slow
+kept	propagated	2000	20	95	16193	4657008	2000	2000	0	0	0	20	95
+service	label	service	spans	p50_ms	p99_ms
+service	propagated	gateway	2000	12.55	340.35
+service	propagated	orders	2000	9.27	337.67
+service	propagated	payments	2000	4.69	333.89
+selftime	label	slow_traces	top_span	top_count	median_share	median_root_ms	median_ok_root_ms
+selftime	propagated	95	payments fraud.check	95	0.959	307.50	12.47
+shape	label	spans_per_trace	traces
+shape	propagated	8	1905
+shape	propagated	9	95
+links	label	batches	links	resolved	mean_links
+links	propagated	98	1944	1944	19.8
+load	broken	2000	1885	95	20	20.5
+kept	broken	2000	20	95	16193	4589115	4000	2000	2000	0	2000	20	95
+service	broken	gateway	2000	12.55	343.98
+service	broken	orders	2000	9.28	338.18
+service	broken	payments	2000	4.73	334.36
+selftime	broken	95	orders GET /payments	95	0.976	308.61	12.46
+shape	broken	2	1905
+shape	broken	3	95
+shape	broken	6	2000
+links	broken	98	1945	1945	19.8
+bench	case	iterations	ns_per_span	bytes_per_span	allocs_per_span
+bench	noop	23907884	48	64	2
+bench	sdk-not-sampled	4213238	286	352	4
+bench	sdk-batch-discard	993124	1052	1344	6
+bench	sdk-simple-discard	1330810	932	1360	7
+bench	sdk-simple-otlp-http	15882	72635	10966	130
+jaeger	scenario	trace_id	spans	services
+jaeger	propagated	c513178674ac15278d6c377e5d619441	9	gateway orders payments
+jaeger	broken	4e708e8518b653e4c501af14edba6167	6	gateway orders

@@ -1,0 +1,15 @@
+{
+  "summary": "Follow the path and timing of one request across many services.",
+  "description": "When one request passes through several services, per-service metrics show which services are slow but not where that request's time went. Distributed tracing records the units of work of each request as spans and joins them into a tree with trace IDs and parent span IDs, showing the path and its timing. Between services the context travels in a header such as W3C traceparent, and a single hop that drops it breaks the trace. Work across a queue is tied with span links, and the cost of recording usually means running tracing together with sampling.",
+  "aliases": [
+    "trace",
+    "span",
+    "context propagation",
+    "traceparent",
+    "W3C Trace Context",
+    "OpenTelemetry",
+    "Jaeger",
+    "Dapper",
+    "span link"
+  ]
+}

@@ -1,0 +1,65 @@
+# HELP otelcol_process_memory_rss Total physical memory (resident set size) [Alpha]
+# TYPE otelcol_process_memory_rss gauge
+otelcol_process_memory_rss 2.34610688e+08
+# HELP otelcol_processor_tail_sampling_count_traces_sampled Count of traces that were sampled or not per sampling policy [Development]
+# TYPE otelcol_processor_tail_sampling_count_traces_sampled counter
+otelcol_processor_tail_sampling_count_traces_sampled{decision="not_sampled",policy="baseline",sampled="false"} 3969
+otelcol_processor_tail_sampling_count_traces_sampled{decision="not_sampled",policy="errors",sampled="false"} 3960
+otelcol_processor_tail_sampling_count_traces_sampled{decision="not_sampled",policy="slow",sampled="false"} 3917
+otelcol_processor_tail_sampling_count_traces_sampled{decision="sampled",policy="baseline",sampled="true"} 31
+otelcol_processor_tail_sampling_count_traces_sampled{decision="sampled",policy="errors",sampled="true"} 40
+otelcol_processor_tail_sampling_count_traces_sampled{decision="sampled",policy="slow",sampled="true"} 83
+# HELP otelcol_processor_tail_sampling_global_count_traces_sampled Global count of traces that were sampled or not by at least one policy [Development]
+# TYPE otelcol_processor_tail_sampling_global_count_traces_sampled counter
+otelcol_processor_tail_sampling_global_count_traces_sampled{decision="not_sampled",sampled="false"} 3847
+otelcol_processor_tail_sampling_global_count_traces_sampled{decision="sampled",sampled="true"} 153
+# HELP otelcol_processor_tail_sampling_new_trace_id_received Counts the arrival of new traces [Development]
+# TYPE otelcol_processor_tail_sampling_new_trace_id_received counter
+otelcol_processor_tail_sampling_new_trace_id_received 4000
+# HELP otelcol_processor_tail_sampling_sampling_decision_timer_latency Latency (in milliseconds) of each run of the sampling decision timer [Development]
+# TYPE otelcol_processor_tail_sampling_sampling_decision_timer_latency histogram
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="1"} 55
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="2"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="5"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="10"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="25"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="50"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="75"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="100"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="150"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="200"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="300"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="400"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="500"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="750"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="1000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="2000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="3000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="4000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="5000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="10000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="20000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="30000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="50000"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_bucket{le="+Inf"} 57
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_sum 11
+otelcol_processor_tail_sampling_sampling_decision_timer_latency_count 57
+# HELP otelcol_processor_tail_sampling_sampling_policy_evaluation_error Count of sampling policy evaluation errors [Development]
+# TYPE otelcol_processor_tail_sampling_sampling_policy_evaluation_error counter
+otelcol_processor_tail_sampling_sampling_policy_evaluation_error 0
+# HELP otelcol_processor_tail_sampling_sampling_policy_execution_count Total number of executions of a specific sampling policy [Development]
+# TYPE otelcol_processor_tail_sampling_sampling_policy_execution_count counter
+otelcol_processor_tail_sampling_sampling_policy_execution_count{policy="baseline"} 4000
+otelcol_processor_tail_sampling_sampling_policy_execution_count{policy="errors"} 4000
+otelcol_processor_tail_sampling_sampling_policy_execution_count{policy="slow"} 4000
+# HELP otelcol_processor_tail_sampling_sampling_policy_execution_time_sum Total time spent (in microseconds) executing a specific sampling policy [Development]
+# TYPE otelcol_processor_tail_sampling_sampling_policy_execution_time_sum counter
+otelcol_processor_tail_sampling_sampling_policy_execution_time_sum{policy="baseline"} 987
+otelcol_processor_tail_sampling_sampling_policy_execution_time_sum{policy="errors"} 7187
+otelcol_processor_tail_sampling_sampling_policy_execution_time_sum{policy="slow"} 1775
+# HELP otelcol_processor_tail_sampling_sampling_trace_dropped_too_early Count of traces that needed to be dropped before the configured wait time [Development]
+# TYPE otelcol_processor_tail_sampling_sampling_trace_dropped_too_early counter
+otelcol_processor_tail_sampling_sampling_trace_dropped_too_early 0
+# HELP otelcol_processor_tail_sampling_sampling_traces_on_memory Tracks the number of traces current on memory [Development]
+# TYPE otelcol_processor_tail_sampling_sampling_traces_on_memory gauge
+otelcol_processor_tail_sampling_sampling_traces_on_memory 4000

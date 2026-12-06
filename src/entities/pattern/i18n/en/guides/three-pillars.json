@@ -54,6 +54,7 @@
     },
     {
       "name": "Distributed Tracing",
+      "slug": "distributed-tracing",
       "reason": "How the traces pillar is built. OpenTelemetry calls context propagation the core concept that enables distributed tracing."
     },
     {

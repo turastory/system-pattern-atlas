@@ -1,0 +1,45 @@
+# OpenTelemetry Collector (contrib 0.166.0): tail sampling.
+# Every span of a trace must reach this collector instance; in front of several instances, put
+# a layer of collectors with the loadbalancing exporter (routing_key: traceID).
+# Checked with `otelcol-contrib validate`; the recorded run used these policies.
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  tail_sampling:
+    # Spans wait this long after a trace's first span before the policies run.
+    decision_wait: 10s
+    # Traces held in memory; when full, the oldest are dropped before a decision.
+    num_traces: 50000
+    expected_new_traces_per_sec: 200
+    policies:
+      # A trace is kept when any policy says sample.
+      - name: errors
+        type: status_code
+        status_code:
+          status_codes: [ERROR]
+      - name: slow
+        type: latency
+        latency:
+          threshold_ms: 200
+      - name: baseline
+        type: probabilistic
+        probabilistic:
+          sampling_percentage: 1
+  batch: {}
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [tail_sampling, batch]
+      exporters: [otlp/jaeger]

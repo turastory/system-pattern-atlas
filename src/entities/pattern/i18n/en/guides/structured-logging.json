@@ -48,6 +48,7 @@
     },
     {
       "name": "Distributed Tracing",
+      "slug": "distributed-tracing",
       "reason": "A request_id joins lines to lines; a trace joins calls between services as parents and children. OpenTelemetry notes that each span looks like a structured log."
     }
   ]

@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "분산 트레이싱",
+      slug: "distributed-tracing",
       reason:
         "request_id는 줄을 잇고, 트레이스는 호출을 잇습니다. 트레이스는 서비스 사이의 호출을 부모와 자식 관계로 묶습니다. OpenTelemetry는 스팬 하나가 구조화 로그처럼 생겼다고 설명합니다.",
     },

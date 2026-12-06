@@ -1,0 +1,27 @@
+date	2026-12-06
+go_image	golang:1.26
+go_version	go1.26.11
+otel_go	v1.48.0
+collector_image	otel/opentelemetry-collector-contrib:0.166.0
+validate	VALID
+load	label	requests	ok	slow	error	seconds
+load	keepall	4000	3877	83	40	22.4
+memory	label	peak_rss_mib	peak_heap_mib
+memory	keepall	209.7	44.9
+kept	label	requests	error_requests	slow_requests	spans	bytes	request_traces	complete	partial	orphan_spans	payments_rooted	kept_error	kept_slow
+kept	keepall	4000	40	83	28083	7857341	4000	4000	0	0	0	40	83
+load	head10	4000	3877	83	40	22.4
+memory	head10	200.3	37.7
+kept	head10	4000	40	83	2911	831484	414	414	0	0	0	4	13
+load	head1	4000	3877	83	40	22.4
+memory	head1	198.7	37.7
+kept	head1	4000	40	83	220	69940	31	31	0	0	0	0	3
+load	mixed	4000	3877	83	40	22.4
+memory	mixed	209.3	44.4
+kept	mixed	4000	40	83	20823	5881733	4000	370	3630	3630	0	40	83
+load	tail5	4000	3877	83	40	22.4
+memory	tail5	220.9	54.0
+kept	tail5	4000	40	83	1217	421970	162	162	0	0	0	40	83
+load	tail30	4000	3877	83	40	22.5
+memory	tail30	221.4	57.6
+kept	tail30	4000	40	83	1154	400127	153	153	0	0	0	40	83

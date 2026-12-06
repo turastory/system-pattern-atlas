@@ -1,0 +1,50 @@
+{
+  "whenToUse": [
+    "When you generate 1,000 or more traces per second. The OpenTelemetry docs suggest considering sampling then. In the Dapper paper's web search cluster, tracing every request raised average latency by 16.3%, and at rates below 1/16 the difference was within the experimental error.",
+    "When traces of errors and slow requests must be kept. Head sampling alone cannot ensure that all traces with an error are sampled, so tail sampling is used. In the recorded local run, head sampling at 1% kept none of 40 errors, while tail sampling kept all 40 errors and all 83 slow requests with 4.3% of the spans.",
+    "When you don't want a separate sampling setting in every service. Pick the ratio at the root and let downstream services follow the parent's decision with ParentBased. In the recorded run, children that ignored the parent turned 3,630 of 4,000 requests into partial traces, and with ParentBased everywhere there were none."
+  ],
+  "whenNotToUse": [
+    "When you generate tens of traces per second or fewer. The OpenTelemetry docs say sampling might not be appropriate for that little data. The Dapper paper also says services with dozens of requests per second can afford to trace every request.",
+    "When the spans of a trace cannot all reach one Collector. tail_sampling decides correctly only when the same instance receives all spans of a trace. With several instances, a layer with the loadbalancing exporter that routes by trace ID has to sit in front.",
+    "When counting total requests from the number of sampled traces. Without the ratio you cannot tell how many requests each kept trace stands for. The Dapper paper says its adaptive sampling scheme, then being deployed, records the probability actually used along with each trace so analysis tools can account for trace frequencies accurately."
+  ],
+  "cases": [
+    {
+      "title": "Google Dapper: 1/1024 sampling and a second round during collection",
+      "scenario": "To keep application overhead low, the first version sampled one trace for every 1,024 candidates in all processes. The write rate to the repository was cut once more during collection by hashing the trace ID, and because the decision depends on the trace ID, whole traces are kept or discarded rather than individual spans. The production clusters still generated more than 1 terabyte of sampled trace data per day.",
+      "sourceLabel": "Sigelman et al.: Dapper, a Large-Scale Distributed Systems Tracing Infrastructure (2010)",
+      "sourceUrl": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/"
+    },
+    {
+      "title": "Jaeger: remote sampling and adaptive sampling",
+      "scenario": "Remote sampling, where SDKs retrieve the sampling strategy from the Jaeger backend, is a form of head sampling. Without configuration, Jaeger returns a default probabilistic policy of 0.1% for all services. Adaptive sampling recalculates probabilities for each service and endpoint combination so the collected volume matches target_samples_per_second.",
+      "sourceLabel": "Jaeger docs (v2.23): Sampling",
+      "sourceUrl": "https://www.jaegertracing.io/docs/latest/architecture/sampling/"
+    },
+    {
+      "title": "Uber: sampling strategies for daily seasonality",
+      "scenario": "Business traffic showed strong daily seasonality, so a fixed rate could be too low off-peak and too high at peak. Jaeger clients fetch their sampling strategy from the backend, which moves the decision away from service developers; the strategies were sample everything, probabilistic and rate limiting.",
+      "sourceLabel": "Uber Engineering: Evolving Distributed Tracing at Uber Engineering (2017)",
+      "sourceUrl": "https://www.uber.com/blog/distributed-tracing/"
+    },
+    {
+      "title": "OpenTelemetry Collector: the tail_sampling processor",
+      "scenario": "It picks traces with policies such as status_code, latency and probabilistic, and by default collects spans for a decision_wait of 30 s and keeps 50,000 traces in memory. All spans of a trace must reach the same instance, so for scale it recommends two layers: one with the loadbalancing exporter and one with tail sampling.",
+      "sourceLabel": "OpenTelemetry Collector contrib: Tail Sampling Processor README",
+      "sourceUrl": "https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/processor/tailsamplingprocessor/README.md"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Distributed Tracing",
+      "slug": "distributed-tracing",
+      "reason": "What sampling cuts the cost of. Tracing is run on the assumption of sampling because keeping every request costs too much, and the decision travels between services in the trace context's sampled flag."
+    },
+    {
+      "name": "Structured Logging",
+      "slug": "structured-logging",
+      "reason": "Log records carry TraceId, SpanId and the W3C trace flag. From a log you can find the request's trace and see whether that trace was sampled."
+    }
+  ]
+}

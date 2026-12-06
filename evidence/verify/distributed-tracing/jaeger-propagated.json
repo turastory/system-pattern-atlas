@@ -1,0 +1,214 @@
+{
+  "data": [
+    {
+      "traceID": "c513178674ac15278d6c377e5d619441",
+      "spans": [
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "18a435bceef9a45c",
+          "flags": 1,
+          "operationName": "card.authorize",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "c513178674ac15278d6c377e5d619441",
+              "spanID": "8764533601ad0950"
+            }
+          ],
+          "startTime": 1796545705516545,
+          "duration": 4433,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "span.kind", "type": "string", "value": "internal" }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "29ed420dc7c272a1",
+          "flags": 1,
+          "operationName": "inventory.reserve",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "c513178674ac15278d6c377e5d619441",
+              "spanID": "4f06754ee8808968"
+            }
+          ],
+          "startTime": 1796545705510228,
+          "duration": 4984,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "span.kind", "type": "string", "value": "internal" }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "f88504c709b6bff3",
+          "flags": 1,
+          "operationName": "GET /orders",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "c513178674ac15278d6c377e5d619441",
+              "spanID": "7b416898359e2067"
+            }
+          ],
+          "startTime": 1796545705510034,
+          "duration": 331933,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "span.kind", "type": "string", "value": "client" }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "7b416898359e2067",
+          "flags": 1,
+          "operationName": "gateway GET /checkout",
+          "references": [],
+          "startTime": 1796545705508102,
+          "duration": 333874,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "http.status_code", "type": "int64", "value": 200 },
+            { "key": "span.kind", "type": "string", "value": "server" }
+          ],
+          "logs": [],
+          "processID": "p3",
+          "warnings": null
+        },
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "8572a5cd930aa0a2",
+          "flags": 1,
+          "operationName": "fraud.check",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "c513178674ac15278d6c377e5d619441",
+              "spanID": "8764533601ad0950"
+            }
+          ],
+          "startTime": 1796545705520987,
+          "duration": 320133,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "span.kind", "type": "string", "value": "internal" }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "8764533601ad0950",
+          "flags": 1,
+          "operationName": "payments GET /payments",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "c513178674ac15278d6c377e5d619441",
+              "spanID": "14de8999a88d45b2"
+            }
+          ],
+          "startTime": 1796545705516540,
+          "duration": 324602,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "http.status_code", "type": "int64", "value": 200 },
+            { "key": "span.kind", "type": "string", "value": "server" }
+          ],
+          "logs": [],
+          "processID": "p1",
+          "warnings": null
+        },
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "14de8999a88d45b2",
+          "flags": 1,
+          "operationName": "GET /payments",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "c513178674ac15278d6c377e5d619441",
+              "spanID": "4f06754ee8808968"
+            }
+          ],
+          "startTime": 1796545705515234,
+          "duration": 326127,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "span.kind", "type": "string", "value": "client" }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "7e408b8ce8abab73",
+          "flags": 1,
+          "operationName": "receipt publish",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "c513178674ac15278d6c377e5d619441",
+              "spanID": "4f06754ee8808968"
+            }
+          ],
+          "startTime": 1796545705841370,
+          "duration": 5,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "span.kind", "type": "string", "value": "producer" }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        },
+        {
+          "traceID": "c513178674ac15278d6c377e5d619441",
+          "spanID": "4f06754ee8808968",
+          "flags": 1,
+          "operationName": "orders GET /orders",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "c513178674ac15278d6c377e5d619441",
+              "spanID": "f88504c709b6bff3"
+            }
+          ],
+          "startTime": 1796545705510225,
+          "duration": 331387,
+          "tags": [
+            { "key": "otel.scope.name", "type": "string", "value": "tracelab" },
+            { "key": "http.status_code", "type": "int64", "value": 200 },
+            { "key": "span.kind", "type": "string", "value": "server" }
+          ],
+          "logs": [],
+          "processID": "p2",
+          "warnings": null
+        }
+      ],
+      "processes": {
+        "p1": { "serviceName": "payments", "tags": [] },
+        "p2": { "serviceName": "orders", "tags": [] },
+        "p3": { "serviceName": "gateway", "tags": [] }
+      },
+      "warnings": null
+    }
+  ],
+  "total": 0,
+  "limit": 0,
+  "offset": 0,
+  "errors": null
+}

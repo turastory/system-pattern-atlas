@@ -1,0 +1,13 @@
+{
+  "summary": "Keep only some traces to cut cost, deciding at the start or the end.",
+  "description": "Recording and storing every trace makes the cost grow with traffic, so tracing usually keeps only some traces. Head sampling picks a ratio by trace ID when the root span starts; it is cheap but misses rare errors and slow requests. Downstream services have to follow the parent's decision, or partial traces appear. Tail sampling lets the Collector gather a trace's spans and pick by error or latency policies, so rare traces are kept, but the spans have to be held in memory and every span of a trace has to reach one instance.",
+  "aliases": [
+    "head sampling",
+    "tail sampling",
+    "ParentBased",
+    "TraceIDRatioBased",
+    "tail_sampling",
+    "decision_wait",
+    "adaptive sampling"
+  ]
+}

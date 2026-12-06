@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When one request passes through several services. Per-service metrics show which services are slow but not where the request's time went. In the recorded local run the server latency p99 of all three services was 333.89 to 340.35 ms, while the traces showed payments' fraud.check taking the time in all 95 slow requests.",
+    "When asynchronous work across a queue has to be tied to its request. An OpenTelemetry span link associates one span with several other spans as a causal relationship. In the recorded run, all 1,944 links on 98 batch consumer spans pointed at collected producer spans.",
+    "When services in different languages or tools must join one trace. W3C Trace Context standardizes the format of the traceparent header and the rules a receiver follows, and OpenTelemetry's default propagator uses it."
+  ],
+  "whenNotToUse": [
+    "When a hop on the path cannot pass the context on. The trace breaks there and the services behind it start new traces. In the recorded run, one service (orders) dropping traceparent split 2,000 requests into 4,000 traces. Dapper could not trace programs that use uninstrumented communication libraries such as raw TCP sockets either.",
+    "When the slowness comes from waiting behind other requests. The Dapper paper says tracing is effective at finding which part of a system is slow but not always sufficient for finding root causes, for example when a request is slow because other requests were queued ahead of it. Applications have to record facts such as queue sizes themselves.",
+    "When every span would be exported right away. In the recorded run, exporting each span synchronously over OTLP/HTTP cost 72,635 ns per span, against 932 to 1,052 ns when handing it to an exporter that discards it. The OpenTelemetry Go SDK does not recommend the SimpleSpanProcessor for production and recommends the BatchSpanProcessor."
+  ],
+  "cases": [
+    {
+      "title": "Google Dapper: instrumented common libraries and 1/1024 sampling",
+      "scenario": "Google put the instrumentation in common threading, control flow and RPC libraries, so traces follow requests without application developers being aware of it. A trace is a tree of spans sharing a trace ID, and each span records a span ID and a parent ID. The first production version sampled one trace for every 1,024 candidates in all processes.",
+      "sourceLabel": "Sigelman et al.: Dapper, a Large-Scale Distributed Systems Tracing Infrastructure (2010)",
+      "sourceUrl": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/"
+    },
+    {
+      "title": "Uber Jaeger: tracing across 2,000 microservices",
+      "scenario": "As microservices grew from about 500 in fall 2015 to over 2,000 in early 2017, the interactions between services became invisible. Uber built its own Jaeger client libraries for a consistent instrumentation API across languages, and put context propagation into its RPC framework TChannel. It writes that the heterogeneous technology landscape made deploying tracing much more difficult than at Google or Twitter.",
+      "sourceLabel": "Uber Engineering: Evolving Distributed Tracing at Uber Engineering (2017)",
+      "sourceUrl": "https://www.uber.com/blog/distributed-tracing/"
+    },
+    {
+      "title": "Facebook Canopy: over a billion traces a day",
+      "scenario": "Canopy records causally related performance data across the end-to-end execution path of requests, and processes traces in near real time to derive user-specified features. At the time of the paper it recorded and processed over 1 billion traces per day.",
+      "sourceLabel": "Kaldor et al.: Canopy, An End-to-End Performance Tracing And Analysis System (SOSP 2017)",
+      "sourceUrl": "https://research.facebook.com/publications/canopy-end-to-end-performance-tracing-at-scale/"
+    },
+    {
+      "title": "W3C Trace Context: one header joins the trace",
+      "scenario": "The traceparent header carries version, trace-id (16 bytes), parent-id (8 bytes) and trace-flags, whose least significant bit is sampled. A receiver must send the header on in its outgoing requests and typically changes only parent-id. When it cannot parse the header, it starts a new trace.",
+      "sourceLabel": "W3C Recommendation: Trace Context (Level 1, 2021)",
+      "sourceUrl": "https://www.w3.org/TR/trace-context/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Trace Sampling",
+      "slug": "trace-sampling",
+      "reason": "The companion that makes tracing affordable to run. Recording and storing every request costs too much, so only some traces are kept, decided at the start or the end of the trace."
+    },
+    {
+      "name": "Percentiles vs Averages",
+      "slug": "percentiles",
+      "reason": "How per-service latency metrics are read. The p99 tells which service is slow; the trace tells which span the request's time went to."
+    },
+    {
+      "name": "Structured Logging",
+      "slug": "structured-logging",
+      "reason": "Put the trace ID in logs and you can move between traces and logs to find a cause. OpenTelemetry log records have TraceId and SpanId fields and correlate logs with the active span automatically."
+    },
+    {
+      "name": "Logs, Metrics, Traces",
+      "slug": "three-pillars",
+      "reason": "Traces are one of the signals OpenTelemetry handles, together with metrics and logs. Signals are used together to observe the same system from different angles."
+    }
+  ]
+}

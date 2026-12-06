@@ -70,6 +70,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "분산 트레이싱",
+      slug: "distributed-tracing",
       reason:
         "트레이스 기둥을 만드는 방법입니다. OpenTelemetry는 컨텍스트 전파가 분산 트레이싱을 가능하게 하는 핵심 개념이라고 설명합니다.",
     },

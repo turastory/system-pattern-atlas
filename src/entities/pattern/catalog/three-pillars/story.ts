@@ -33,6 +33,7 @@ export const STORY: Record<
       {
         term: "트레이스",
         gloss: "요청 하나가 서비스들을 지나는 경로를 스팬의 트리로 남긴 기록입니다.",
+        slug: "distributed-tracing",
       },
       {
         term: "exemplar",
@@ -121,6 +122,7 @@ export const STORY: Record<
       {
         term: "Traces",
         gloss: "The path of one request through services, recorded as a tree of spans.",
+        slug: "distributed-tracing",
       },
       {
         term: "Exemplar",
