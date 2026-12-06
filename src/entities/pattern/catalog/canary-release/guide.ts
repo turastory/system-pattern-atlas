@@ -64,6 +64,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "롤링 업데이트",
+      slug: "rolling-update",
       reason:
         "둘 다 점진적이지만 롤링은 인스턴스를 차례로 바꾸는 속도를, 카나리는 지표를 확인한 뒤 노출 비율을 조절합니다. Kubernetes 롤링 업데이트는 새 파드가 뜨기를 기다린 뒤 옛 파드를 지웁니다.",
     },

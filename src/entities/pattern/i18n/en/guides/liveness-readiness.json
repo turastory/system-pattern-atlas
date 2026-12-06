@@ -52,6 +52,7 @@
     },
     {
       "name": "Rolling Update",
+      "slug": "rolling-update",
       "reason": "Use it alongside. A Deployment counts a new Pod as available once it is ready, and scales down old Pods by that count."
     }
   ]

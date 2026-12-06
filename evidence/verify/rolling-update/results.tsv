@@ -1,0 +1,277 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+ru/env	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	host	cores	14	host logical cores
+ru/env	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+ru/env	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	node	sysctl	1 1024 65000 1	tcp_tw_reuse, ip_local_port_range and nf_conntrack_tcp_timeout_time_wait in the node network namespace (run.sh)
+ru/env	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	file	deployment_yaml_sha256	3f5fe9f9ad4be06620b1e97ed8b778b39b885bfba899ec87c115637c1825eab1	snippets/rolling-update/deployment.yaml
+ru/env	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	node	cni0_mac	3 12:82:76:ed:14:3e	addr_assign_type 3 means set by the user: the bridge keeps this MAC when ports join
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.2	load	rollout_ms	3000.2	kubectl apply of the v2 Deployment, 90.8 ms; 325 req/s for 20 s, strategy Recreate, no preStop
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	7210.0	watch	rollout_done_ms	7210.0	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	4209.8	
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	4	Pods not terminating, any state, during the rollout
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	4	
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	0	ready Pods that are not terminating, during the rollout
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4	Pods of any state at the end of each 500 ms, terminating included
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	6501	325 req/s for 20 s, strategy Recreate, no preStop
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	1517	status other than 200 or a transport error
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	503:183,refused:1049,timeout:285	HTTP status or transport error (refused, reset, timeout)
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	1333	of 1369 requests sent during the rollout
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	126.1	
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	82.1	
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	3111.0	
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	8529.5	
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	163,162,163,162,163,162,36,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,0,0,79,49,108,161,163,162,163,162,163,162,163,162,163,162,162,163,163,162,163,162,163,162,163,161,164,162	answered 200 by v2, per 500 ms
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,127,162,163,162,163,162,163,162,84,113,55,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,76,162,45,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	90.9,98.4,137.2,148.5,102.2,99.2,82.1,0,0,0,0,0,0,0,539.6,543.2,542.1,535.5,473.7,377.9,298.7,274.9,206.8,127,126.1,120.1,108.6,83,91.6,137,115.7,112.2,116.6,95.7,121.4,109.1,174.8,190.5,120.3,114	p99 of 200 answers per 500 ms
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/recreate	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	6,5,3,3	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.6	load	rollout_ms	3000.6	kubectl apply of the v2 Deployment, 106.6 ms; 325 req/s for 20 s, maxSurge 0, maxUnavailable 1
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	15198.3	watch	rollout_done_ms	15198.3	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	12197.7	
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	4	Pods not terminating, any state, during the rollout
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	6	
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	3	ready Pods that are not terminating, during the rollout
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	bounds	maxPods=4 minAvailable=3	rolloutBounds(4, {"maxSurge":0,"maxUnavailable":1}) from snippets/rolling-update/rolling.ts
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,4,4,4,4	Pods of any state at the end of each 500 ms, terminating included
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	6501	325 req/s for 20 s, maxSurge 0, maxUnavailable 1
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	75	status other than 200 or a transport error
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	503:75	HTTP status or transport error (refused, reset, timeout)
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	74	of 3965 requests sent during the rollout
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	81.5	
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	537.4	
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	10293.0	
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	15397.3	
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	163,162,163,162,162,163,163,162,163,162,163,162,137,112,111,105,109,98,83,57,52,46,55,48,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,26,50,52,57,54,64,80,105,102,114,98,108,129,162,163,158,148,143,160,162,163,162,163,162,163,162,163,162	answered 200 by v2, per 500 ms
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,2,10,6,7,0,0,4,15,19,3,0,0,0,0,0,0,0,0,0	failed per 500 ms
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	86.2,73.9,76.4,88.2,70.6,74.1,178,263.3,267.6,342.5,447.9,535.8,532.1,447.6,293.6,331.8,370.6,407.7,473.9,536.7,539.9,539,542.2,540.8,538.8,504.3,509.3,533.5,539,540.5,540.1,487,470.7,407.9,313.3,218.1,119.4,141.4,93.2,81.1	p99 of 200 answers per 500 ms
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/s0u1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	0,0,0,0	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.8	load	rollout_ms	3000.8	kubectl apply of the v2 Deployment, 104.4 ms; 325 req/s for 20 s, maxSurge 1, maxUnavailable 0
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	15222.9	watch	rollout_done_ms	15222.9	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	12222.1	
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	5	Pods not terminating, any state, during the rollout
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	7	
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	4	ready Pods that are not terminating, during the rollout
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	bounds	maxPods=5 minAvailable=4	rolloutBounds(4, {"maxSurge":1,"maxUnavailable":0}) from snippets/rolling-update/rolling.ts
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,5,5,5,5	Pods of any state at the end of each 500 ms, terminating included
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	6501	325 req/s for 20 s, maxSurge 1, maxUnavailable 0
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	2	status other than 200 or a transport error
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	timeout:2	HTTP status or transport error (refused, reset, timeout)
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	0	of 3973 requests sent during the rollout
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	115.6	
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	110.7	
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	19994.8	
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	19998.0	
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	163,162,163,162,163,162,163,162,163,162,162,163,143,126,130,116,130,117,112,98,84,81,80,85,66,33,39,46,44,36,28,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,20,36,33,45,34,45,51,64,79,81,83,77,97,129,124,116,119,126,135,162,163,162,163,162,163,162,163,160	answered 200 by v2, per 500 ms
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2	failed per 500 ms
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	120.1,117.6,110.5,114.9,79.6,80.5,135.2,91.9,121.6,117.6,86.2,101.7,108.1,61.2,70.7,92.2,104.7,112.3,117.7,66.3,87.3,98.5,90.6,82.8,86.7,90.7,79.5,86.9,120.2,76.6,101.1,128.1,105,99.1,96.1,108.6,137.4,143.8,135.3,127.1	p99 of 200 answers per 500 ms
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/s1u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	0,0,0,0	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.3	load	rollout_ms	3000.3	kubectl apply of the v2 Deployment, 103.2 ms; 325 req/s for 20 s, maxSurge 2, maxUnavailable 0
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	9227.7	watch	rollout_done_ms	9227.7	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	6227.4	
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	6	Pods not terminating, any state, during the rollout
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	8	
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	4	ready Pods that are not terminating, during the rollout
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	bounds	maxPods=6 minAvailable=4	rolloutBounds(4, {"maxSurge":2,"maxUnavailable":0}) from snippets/rolling-update/rolling.ts
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,4,4,4,4,4,4,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,6,6,6,6,6,6,8,8,8,8,8,8,8,8,8,8,8,8,6,6,6,6,6,6,4,4,4,4,4,4,4,4,4,4	Pods of any state at the end of each 500 ms, terminating included
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	6501	325 req/s for 20 s, maxSurge 2, maxUnavailable 0
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	141	status other than 200 or a transport error
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	timeout:141	HTTP status or transport error (refused, reset, timeout)
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	30	of 2024 requests sent during the rollout
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	84.3	
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	106.4	
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	2526.7	
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	18936.1	
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	163,162,163,162,163,122,133,162,163,162,163,162,126,98,95,83,83,80,73,65,35,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,37,64,68,79,80,82,90,97,128,162,163,162,163,162,163,162,163,162,163,162,163,162,163,162,127,127,163,162	answered 200 by v2, per 500 ms
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,40,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36,35,0,0	failed per 500 ms
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,40,30,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36,35,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	70.2,78.7,91,84.3,88,76.1,78.4,72.5,74.2,104.9,107.7,111.6,132.8,74.4,86,84.2,91.4,96.2,86.2,72.9,76.5,96.9,90.9,111.4,81,108.1,106.5,95.2,99.3,96.6,102.5,84.1,105.4,124.6,94.8,101,68.5,67.4,132.6,133	p99 of 200 answers per 500 ms
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/s2u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	0,0,0,0	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.7	load	rollout_ms	3000.7	kubectl apply of the v2 Deployment, 103.1 ms; 325 req/s for 20 s, maxSurge 100%, maxUnavailable 0
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	6317.6	watch	rollout_done_ms	6317.6	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	3316.9	
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	8	Pods not terminating, any state, during the rollout
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	8	
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	4	ready Pods that are not terminating, during the rollout
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	bounds	maxPods=8 minAvailable=4	rolloutBounds(4, {"maxSurge":"100%","maxUnavailable":0}) from snippets/rolling-update/rolling.ts
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,4,4,4,4,4,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4	Pods of any state at the end of each 500 ms, terminating included
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	6501	325 req/s for 20 s, maxSurge 100%, maxUnavailable 0
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	0	status other than 200 or a transport error
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds		HTTP status or transport error (refused, reset, timeout)
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	0	of 1078 requests sent during the rollout
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	137.3	
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	122.3	
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms		
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms		
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	163,162,163,162,163,162,162,163,163,162,163,162,131,102,63,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,32,55,105,162,163,162,163,162,163,162,163,162,163,162,163,162,163,162,163,162,161,164,163,162,163,162,163,162	answered 200 by v2, per 500 ms
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	166.4,91.7,84.3,93.5,99.8,121.1,88.1,81.2,90.8,87.4,92.9,138.3,109.6,112.7,95.2,133.3,135.9,138.6,79.4,116.1,100.1,111.3,133.9,111.7,103.6,82.2,117.6,110,106.2,108.7,127.3,167,108.5,109.7,138.9,86.8,144.9,133.7,93.8,122.3	p99 of 200 answers per 500 ms
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/s100u0	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	0,0,0,0	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3001.0	load	rollout_ms	3001.0	kubectl apply of the v2 Deployment, 101.9 ms; 325 req/s for 20 s, maxSurge 25%, maxUnavailable 25%
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	9318.9	watch	rollout_done_ms	9318.9	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	6317.9	
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	5	Pods not terminating, any state, during the rollout
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	8	
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	3	ready Pods that are not terminating, during the rollout
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	bounds	maxPods=5 minAvailable=3	rolloutBounds(4, {"maxSurge":"25%","maxUnavailable":"25%"}) from snippets/rolling-update/rolling.ts
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,3,3,3,3,3,3,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,6,6,6,6,6,6,8,8,8,8,8,7,7,7,7,7,7,7,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4	Pods of any state at the end of each 500 ms, terminating included
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	6501	325 req/s for 20 s, maxSurge 25%, maxUnavailable 25%
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	12	status other than 200 or a transport error
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	503:12	HTTP status or transport error (refused, reset, timeout)
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	11	of 2054 requests sent during the rollout
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	138.6	
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	530.8	
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	8683.5	
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	9369.9	
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	163,162,163,162,163,162,163,162,163,162,163,159,157,124,98,57,55,53,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,9,38,65,105,108,107,115,162,163,162,163,162,163,162,163,162,163,162,163,162,163,162,163,162,163,162,163,162	answered 200 by v2, per 500 ms
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	82.9,87.6,156.5,121.4,79.1,109.1,135.2,228.1,232.6,299.4,371,459.7,525.1,459.5,371.7,433.1,516.9,539.1,540.1,249.6,192.1,116,104.3,123.5,77.9,68.4,81.1,119.5,111.8,97.7,73.1,78.2,158.9,182.1,118.3,83.5,107.2,115.9,179.5,225.6	p99 of 200 answers per 500 ms
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/default	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	0,0,0,0	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3001.0	load	rollout_ms	3001.0	kubectl apply of the v2 Deployment, 101.6 ms; 325 req/s for 20 s, maxSurge 1, maxUnavailable 0, no readiness probe
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	7210.8	watch	rollout_done_ms	7210.8	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	4209.8	
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	5	Pods not terminating, any state, during the rollout
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	8	
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	4	ready Pods that are not terminating, during the rollout
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	bounds	maxPods=5 minAvailable=4	rolloutBounds(4, {"maxSurge":1,"maxUnavailable":0}) from snippets/rolling-update/rolling.ts
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,4,4,3,3,2,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,1,1,2,2,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,5,5,6,6,7,7,8,8,8,8,8,8,8,8,7,7,6,6,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4	Pods of any state at the end of each 500 ms, terminating included
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	6501	325 req/s for 20 s, maxSurge 1, maxUnavailable 0, no readiness probe
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	423	status other than 200 or a transport error
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	503:423	HTTP status or transport error (refused, reset, timeout)
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	272	of 1369 requests sent during the rollout
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	112.1	
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	109.4	
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	4219.2	
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	8628.7	
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	163,162,163,162,163,162,163,162,143,126,107,93,75,37,22,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,32,32,74,78,115,119,147,165,162,163,162,163,162,163,162,163,161,164,111,214,162,163,162,163,162,163,162,163,161	answered 200 by v2, per 500 ms
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,20,36,56,37,56,51,63,47,44,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	79,114.4,90.9,119.6,91.6,96,127.6,88.7,75.4,60.4,63.1,73.1,94.7,89.1,95.6,90.2,145.5,119.5,148.9,84.5,74.8,94.3,134.7,106.6,83.8,162.7,119.2,144,120.6,328.1,300.2,182.9,153.4,100.9,82,97.8,101.1,107.9,96.3,90.3	p99 of 200 answers per 500 ms
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/noready	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	0,0,0,0	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.9	load	rollout_ms	3000.9	kubectl apply of the v2 Deployment, 104.7 ms; 200 req/s of POST /work?ms=300 for 20 s; app exits at SIGTERM; no preStop
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	15127.3	watch	rollout_done_ms	15127.3	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	12126.4	
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	5	Pods not terminating, any state, during the rollout
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	6	
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	4	ready Pods that are not terminating, during the rollout
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,5,5,5,5,5,5,6,6,5,5,5,5,6,6,5,5,5,5,6,6,5,5,5,5,5,5,4,4,4,4,4,4,4,4	Pods of any state at the end of each 500 ms, terminating included
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	4000	200 req/s of POST /work?ms=300 for 20 s; app exits at SIGTERM; no preStop
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	204	status other than 200 or a transport error
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	reset:50,refused:11,timeout:143	HTTP status or transport error (refused, reset, timeout)
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	170	of 2426 requests sent during the rollout
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	320.3	
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	306.9	
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	5796.4	
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	16130.8	
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	100,100,100,100,100,100,100,100,100,100,100,95,64,62,69,76,79,67,41,34,42,47,51,35,18,26,26,22,25,13,0,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,13,20,26,24,21,26,39,41,54,53,49,54,59,60,70,78,75,81,84,82,95,100,100,100,99,101,100,100	answered 200 by v2, per 500 ms
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,5,23,18,5,0,0,7,20,25,4,0,0,11,23,14,4,0,0,6,16,18,5,0,0,0,0,0,0,0	failed per 500 ms
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,15,18,5,0,0,0,12,25,4,0,0,0,14,14,4,0,0,0,9,18,5,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	312.9,327.8,302.9,321,316.3,315.9,302.9,304.6,301.8,305.4,307,307.6,305.3,302.2,302,305.6,310.2,315,307.9,301.7,303.3,307.5,306.9,308.7,309.1,301.7,302,305.7,311.1,306.7,302.1,302.8,303.9,306.2,309,310.6,312.3,309.9,307.2,307.4	p99 of 200 answers per 500 ms
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/term-exit	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	19,12,8,11	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.4	load	rollout_ms	3000.4	kubectl apply of the v2 Deployment, 109.5 ms; 200 req/s of POST /work?ms=300 for 20 s; app drains at SIGTERM; no preStop
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	15160.3	watch	rollout_done_ms	15160.3	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	12159.9	
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	5	Pods not terminating, any state, during the rollout
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	6	
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	4	ready Pods that are not terminating, during the rollout
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,5,5,5,5,5,5,6,6,5,5,5,5,6,6,5,5,5,5,6,6,5,5,5,5,5,5,4,4,4,4,4,4,4,4	Pods of any state at the end of each 500 ms, terminating included
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	4000	200 req/s of POST /work?ms=300 for 20 s; app drains at SIGTERM; no preStop
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	220	status other than 200 or a transport error
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	timeout:135,refused:85	HTTP status or transport error (refused, reset, timeout)
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	160	of 2432 requests sent during the rollout
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	308.6	
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	305.8	
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	2270.1	
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	19970.1	
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	100,100,100,100,97,95,100,100,100,99,96,100,68,62,72,64,65,77,49,43,50,52,53,54,30,21,20,23,23,24,9,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,20,20,19,33,30,21,34,31,40,48,47,46,55,52,69,77,77,76,78,75,96,100,100,98,96,97,100,99	answered 200 by v2, per 500 ms
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,3,5,0,0,0,1,4,0,12,18,9,3,5,2,17,26,10,0,0,0,15,27,11,0,0,0,13,25,4,0,0,2,4,3,0,1	failed per 500 ms
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,3,5,0,0,0,1,4,0,0,14,9,3,5,2,0,13,10,0,0,0,2,12,11,0,0,0,3,24,4,0,0,2,4,3,0,1	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	308.6,303.9,303.8,306.4,309.9,305.9,301.9,305.3,302.6,308.6,320.4,307.5,303.7,302,301.7,303.3,306.1,309.8,303.7,302.2,304.2,301.8,301.9,303.4,304.9,304.4,303.3,305.4,308.5,305,310.5,302.9,302.3,305.9,314.7,311.3,306.1,316.1,307.2,306.6	p99 of 200 answers per 500 ms
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/term-drain	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	15,15,15,14	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3001.2	load	rollout_ms	3001.2	kubectl apply of the v2 Deployment, 101.5 ms; 200 req/s of POST /work?ms=300 for 20 s; preStop sleep 5 s, then drain
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	15259.2	watch	rollout_done_ms	15259.2	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	12258.0	
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	5	Pods not terminating, any state, during the rollout
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	7	
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	4	ready Pods that are not terminating, during the rollout
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,5,5,5,5	Pods of any state at the end of each 500 ms, terminating included
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	4000	200 req/s of POST /work?ms=300 for 20 s; preStop sleep 5 s, then drain
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	30	status other than 200 or a transport error
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	timeout:30	HTTP status or transport error (refused, reset, timeout)
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_during_rollout	30	of 2452 requests sent during the rollout
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_before_ms	310.9	
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	p99_rollout_ms	306.8	
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	3430.9	
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	11115.9	
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	100,100,100,100,100,100,99,92,99,100,100,100,93,80,78,80,81,80,58,55,56,37,51,48,43,21,20,31,20,27,20,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,6,11,20,20,19,20,39,43,44,62,47,52,57,79,80,69,80,73,80,100,100,100,100,100,100,100,100,100	answered 200 by v2, per 500 ms
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,1,8,1,0,0,0,1,9,2,0,0,0,3,2,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,1,8,1,0,0,0,1,9,2,0,0,0,3,2,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_p99_ms	306.7,305.4,303.8,320.6,312.1,309.3,302.1,305.3,305.1,307.7,311.6,307.9,306,307.6,304.6,307.6,305.7,306.7,303.9,310.7,307.1,307.3,308.3,303.5,302.7,303.3,302.3,307,303.7,304.1,302.3,312.6,315.4,302.9,302.5,304.5,305,305,308,322.6	p99 of 200 answers per 500 ms
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterms	4	SIGTERM events logged by v1 Pods
+ru/term-prestop	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	0,0,0,0	requests running or waiting in each v1 Pod when SIGTERM arrived
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3001.2	load	rollout_ms	3001.2	kubectl apply of the v2 Deployment, 133.3 ms; 100 pairs/s for 20 s: GET /token, then GET /use?token=, each on a new connection
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	15273.3	watch	rollout_done_ms	15273.3	4 v2 Pods ready and no v1 Pod left that is not terminating
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	rollout_took_ms	12272.1	
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods	5	Pods not terminating, any state, during the rollout
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	max_pods_with_terminating	7	
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	min_ready	4	ready Pods that are not terminating, during the rollout
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v1	4,4,4,4,4,4,4,4,4,4,4,4,3,3,3,3,3,3,2,2,2,2,2,2,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0	ready v1 Pods at the end of each 500 ms
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_ready_v2	0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,2,2,2,2,2,2,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4	ready v2 Pods at the end of each 500 ms
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	bucket_pods	4,4,4,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7,7,7,6,6,6,6,6,6,5,5,5,5	Pods of any state at the end of each 500 ms, terminating included
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	pairs	2000	100 pairs/s for 20 s: GET /token, then GET /use?token=, each on a new connection
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	pairs_failed	196	GET /use answered other than 200
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	pairs_failed_v2_to_v1	196	token from v2, rejected by v1 with 400
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	pairs_mixed	401	token and use answered by different versions
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	mixed_window_ms	9060.2	first pair touching v2 to last pair touching v1, by send time
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	50,50,50,50,50,50,50,50,50,50,50,50,42,40,40,37,40,36,31,31,27,23,25,26,20,10,16,17,14,12,14,0,0,0,0,0,0,0,0,0	pairs that succeeded with a token from v1, per 500 ms
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	0,0,0,0,0,0,0,0,0,0,0,0,2,0,3,5,1,4,5,9,10,13,13,11,18,30,22,24,24,27,32,50,50,50,50,50,50,50,50,50	pairs that succeeded with a token from v2, per 500 ms
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,6,10,7,8,9,10,14,10,13,14,12,13,12,10,12,9,12,11,4,0,0,0,0,0,0,0,0,0	failed pairs per 500 ms
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	pairs_failed_transport	0	failed pairs where either call got no HTTP answer (refused, reset, timeout)
+ru/mixed	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_transport	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed pairs where either call got no HTTP answer, per 500 ms
+ru/control	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	6501	325 req/s for 20 s to web (v1, 4 Pods, no rollout); a Deployment that is not behind the Service scales to 1 at 3 s, 2 at 9 s, 0 at 15 s
+ru/control	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	30	status other than 200 or a transport error
+ru/control	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	timeout:30	HTTP status or transport error (refused, reset, timeout)
+ru/control	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	1,5,0,0,0,0,0,2,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+ru/control	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	1,5,0,0,0,0,0,2,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,2,4,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms
+ru/control	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	steps_ms	3000.5,9000.7,15000.4	scale steps

@@ -50,6 +50,7 @@
     },
     {
       "name": "Rolling Update",
+      "slug": "rolling-update",
       "reason": "Both are gradual, but a rolling update controls how fast instances are replaced, while a canary sets the share of exposure after checking metrics. A Kubernetes rolling update waits for new Pods to start before removing old ones."
     },
     {

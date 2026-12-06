@@ -58,6 +58,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "롤링 업데이트",
+      slug: "rolling-update",
       reason:
         "블루-그린은 환경을 하나 더 띄워 전환하고, 롤링 업데이트는 같은 자리에서 인스턴스를 차례로 바꿉니다. Kubernetes는 새 파드가 뜨기를 기다린 뒤 옛 파드를 지우며 파드를 조금씩 교체합니다.",
     },
@@ -68,6 +69,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "롤백",
+      slug: "rollback",
       reason:
         "옛 환경을 그대로 남겨 두므로 트래픽만 되돌리면 롤백이 끝납니다. 옛 환경을 내린 뒤에는 다시 배포해야 합니다.",
     },

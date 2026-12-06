@@ -1,0 +1,5 @@
+{
+  "summary": "When a release goes wrong, goes back to the previous version before fixing it.",
+  "description": "Going back to the previous version when a new release goes wrong, to stop the damage before the cause is fixed. The previous version can be deployed again, traffic can move to an old environment that is still running, or the bad feature's flag can be turned off, and how soon each stops the damage differs widely. Going back needs the previous artifact to still exist, and the previous version has to read the data and schema the new version wrote. When it cannot, only rolling forward with a fixed new version is left.",
+  "aliases": ["roll back", "revert", "rollout undo", "rollback", "roll forward"]
+}

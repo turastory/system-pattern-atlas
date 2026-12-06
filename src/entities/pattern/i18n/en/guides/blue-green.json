@@ -44,6 +44,7 @@
     },
     {
       "name": "Rolling Update",
+      "slug": "rolling-update",
       "reason": "Blue-green starts a second environment and switches; a rolling update replaces instances in place, one after another. Kubernetes replaces Pods incrementally, waiting for new Pods to start before removing old ones."
     },
     {
@@ -52,6 +53,7 @@
     },
     {
       "name": "Rollback",
+      "slug": "rollback",
       "reason": "The old environment stays as it is, so moving traffic back completes the rollback. Once the old environment is gone, it has to be deployed again."
     }
   ]

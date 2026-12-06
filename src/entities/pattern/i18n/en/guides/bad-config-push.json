@@ -49,6 +49,7 @@
     },
     {
       "name": "Rollback",
+      "slug": "rollback",
       "reason": "Returns to the previous config before the cause is found. AWS AppConfig rolls a deployment back automatically if a CloudWatch alarm goes off during the deployment or its bake time."
     }
   ]

@@ -50,6 +50,7 @@
     },
     {
       "name": "Rollback",
+      "slug": "rollback",
       "reason": "Takes the whole deployment back to the previous version. It works for changes without a flag, but other changes in the same deployment go back too."
     },
     {

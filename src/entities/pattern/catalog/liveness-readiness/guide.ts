@@ -64,6 +64,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "롤링 업데이트",
+      slug: "rolling-update",
       reason:
         "함께 씁니다. Deployment는 새 파드가 Ready가 되어야 사용 가능한 파드로 세고, 그 수를 보며 옛 파드를 줄입니다.",
     },

@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "When a new release caused an outage and the cause is not known yet. Google SRE finds that about 70% of outages come from changes to a live system, and names rolling a change back safely when problems arise as a best practice. Without a rollback, a fixed version has to be built and deployed during the outage, and user impact grows meanwhile.",
+    "When the previous version is still running or the bad feature is behind a flag. In the recorded local run, undoing a v2 that failed 30% of requests stopped the failures after 7.5 s with rollout undo, 0.1 s by moving the Service back to v1, and 0.9 s by turning the flag off.",
+    "When the previous artifact is still kept. The same rollout undo on a node without the v1 image left the new Pods in ImagePullBackOff, and failures went on for 32.7 s after the undo. The image rebuilt from source was back at 16.7 s, but the first v1 Pod was ready only at 29.7 s; the cause of the 13 s gap was not checked. The Kubernetes docs say the delay between pull attempts in ImagePullBackOff grows up to 300 s."
+  ],
+  "whenNotToUse": [
+    "When the new version already wrote data the previous version cannot read. In the recorded local run, v1 could not read on_hold orders that v2 stored, and 25 reads failed after going back to v1. Going back to v1.5, which reads on_hold, left 4, all in the half second after the switch. AWS deploys a version that only reads the new format everywhere first: a two-phase deployment.",
+    "When undoing depends on a down migration. A column the up section dropped comes back from the down section only as an empty column, and if the old constraint rejects values the new version wrote, the whole down section fails. Then only rolling forward with a fixed new version is left.",
+    "When what must be undone is runtime configuration rather than a deployment. In Cloudflare's 2019 outage the WAF rollback plan needed the complete build to run twice and took too long; recovery came from a global terminate that turned the WAF off worldwide. Prepare a kill switch for such cases first."
+  ],
+  "cases": [
+    {
+      "title": "Kubernetes Deployment",
+      "scenario": "kubectl rollout undo takes a Deployment back to the Pod template of the previous revision, and records that as a new revision too. revisionHistoryLimit (default 10) sets how many old ReplicaSets remain to go back to, and with 0 no rollback is possible. A Deployment whose progress stalls only reports the ProgressDeadlineExceeded condition and leaves going back to higher-level tools.",
+      "sourceLabel": "Kubernetes Docs: Deployments",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    },
+    {
+      "title": "Cloudflare outage of July 2, 2019",
+      "scenario": "A WAF rule with one regular expression drove the CPUs serving HTTP traffic to nearly 100% on servers worldwide. The rollback plan needed the complete WAF build to run twice and took too long. At 14:02 a global terminate that turned the WAF off worldwide was proposed; it ran at 14:07, and traffic and CPU were back at 14:09.",
+      "sourceLabel": "Cloudflare Blog: Details of the Cloudflare outage on July 2, 2019",
+      "sourceUrl": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+    },
+    {
+      "title": "Google Cloud outage of June 12, 2025",
+      "scenario": "Service Control's new code path had a red-button to turn it off, but it was not protected by a feature flag. The red-button was ready about 25 minutes after the start, and its rollout finished within 40 minutes, when recovery began. Google said it would protect changes to critical binaries with feature flags that default to off.",
+      "sourceLabel": "Google Cloud Service Health: Incident ow5i3PPK96RduMcb1SsW",
+      "sourceUrl": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"
+    },
+    {
+      "title": "AWS CodeDeploy",
+      "scenario": "A rollback redeploys a previously deployed revision as a new deployment, with a new deployment ID. It can redeploy the last known good revision automatically when a deployment fails or a monitoring threshold you specify is met.",
+      "sourceLabel": "AWS CodeDeploy: Redeploy and roll back a deployment",
+      "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployments-rollback-and-redeploy.html"
+    },
+    {
+      "title": "HashiCorp Nomad",
+      "scenario": "With auto_revert in the update block, a failed deployment takes the job back to the last stable version. The job of a deployment whose allocations were all marked healthy becomes the stable version.",
+      "sourceLabel": "Nomad Docs: update block",
+      "sourceUrl": "https://developer.hashicorp.com/nomad/docs/job-specification/update"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Feature Flag",
+      "slug": "feature-flag",
+      "reason": "With a new feature behind a flag, it can be stopped by turning the flag off without undoing the deployment. In the recorded local run, turning the flag off took 0.9 s and rollout undo 7.5 s."
+    },
+    {
+      "name": "Blue-Green Deployment",
+      "slug": "blue-green",
+      "reason": "The old environment keeps running through the switch, so a rollback is moving traffic back. In exchange, both environments' resources are needed during the switch."
+    },
+    {
+      "name": "Canary Release",
+      "slug": "canary-release",
+      "reason": "The new version goes to a share of traffic first and is judged by metrics, so fewer requests are hit when it has to go back. It does not replace a rollback; it finds the need for one earlier."
+    },
+    {
+      "name": "Expand and Contract",
+      "reason": "Widen the schema first so old and new versions both read it, and put off removing changes until no rollback can be needed. Then the app can go back without a down migration."
+    }
+  ]
+}

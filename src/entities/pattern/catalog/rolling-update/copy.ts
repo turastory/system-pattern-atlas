@@ -1,0 +1,68 @@
+import type { SceneId } from "@/entities/pattern/catalog/rolling-update/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the rolling-update scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "롤링 업데이트 로컬 실행 기록",
+    header: {
+      recreate: "파드 4개, 325 req/s, 3초에 v2 배포 (Recreate)",
+      unavailable: "325 req/s, 파드 하나 약 100 req/s, maxSurge 0",
+      surge: "325 req/s, maxUnavailable 0, maxSurge 1 / 2 / 100%",
+      readiness: "warm-up 2초인 v2, maxSurge 1, maxUnavailable 0",
+      shutdown: "300ms 걸리는 POST 200 req/s, preStop과 SIGTERM 처리",
+      mixed: "초당 100번 /token을 받고 그 토큰으로 /use 호출",
+    } satisfies Record<SceneId, string>,
+    rows: {
+      recreate: "Recreate",
+      s0u1: "maxSurge 0, maxUnavailable 1",
+      s1u0: "maxSurge 1",
+      s2u0: "maxSurge 2",
+      s100u0: "maxSurge 100%",
+      noready: "레디니스 프로브 없음",
+      ready: "레디니스 프로브 있음",
+      exit: "SIGTERM에 바로 종료",
+      drain: "SIGTERM에 드레인",
+      prestop: "preStop 5초 뒤 드레인",
+      mixed: "v2 토큰을 v1이 받으면 400",
+    },
+    marker: { rollout: "v2 배포" },
+    failed: (n: string) => `실패 ${n}건`,
+    timeouts: (n: string) => `(+시간 초과 ${n})`,
+    took: (s: string) => `${s}초`,
+    maxPods: (n: number) => `최대 ${n}개`,
+    p99: (ms: string) => `p99 ${ms}ms`,
+    strip: "준비된 파드",
+  },
+  en: {
+    title: "Rolling update local runs",
+    header: {
+      recreate: "4 Pods, 325 req/s, v2 applied at 3 s (Recreate)",
+      unavailable: "325 req/s, about 100 req/s per Pod, maxSurge 0",
+      surge: "325 req/s, maxUnavailable 0, maxSurge 1 / 2 / 100%",
+      readiness: "v2 warms up for 2 s, maxSurge 1, maxUnavailable 0",
+      shutdown: "200 POST/s of 300 ms; preStop and SIGTERM handling",
+      mixed: "100/s: get a /token, then call /use with it",
+    } satisfies Record<SceneId, string>,
+    rows: {
+      recreate: "Recreate",
+      s0u1: "maxSurge 0, maxUnavailable 1",
+      s1u0: "maxSurge 1",
+      s2u0: "maxSurge 2",
+      s100u0: "maxSurge 100%",
+      noready: "no readiness probe",
+      ready: "readiness probe",
+      exit: "exits at SIGTERM",
+      drain: "drains at SIGTERM",
+      prestop: "preStop 5 s, then drain",
+      mixed: "v1 answers a v2 token with 400",
+    },
+    marker: { rollout: "v2 applied" },
+    failed: (n: string) => `${n} failed`,
+    timeouts: (n: string) => `(+${n} timed out)`,
+    took: (s: string) => `${s} s`,
+    maxPods: (n: number) => `max ${n} Pods`,
+    p99: (ms: string) => `p99 ${ms} ms`,
+    strip: "ready Pods",
+  },
+} as const satisfies Record<Locale, unknown>;

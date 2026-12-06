@@ -62,6 +62,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "롤백",
+      slug: "rollback",
       reason:
         "문제가 된 배포 전체를 직전 버전으로 되돌립니다. 플래그가 없는 변경에도 쓸 수 있지만 같은 배포에 든 다른 변경도 함께 되돌아갑니다.",
     },

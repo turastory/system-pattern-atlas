@@ -1,0 +1,54 @@
+{
+  "whenToUse": [
+    "When deploying without downtime but without running a second production environment. The Kubernetes tutorial explains that a rolling update replaces Pods with new ones a few at a time and updates without downtime. In the recorded local run, maxSurge 1 and maxUnavailable 0 peaked at 5 Pods, and nothing failed but 2 timeouts. A control run without a deployment also had 30 timeouts, with the cause not found, so timeouts are counted apart.",
+    "When the new and old versions may take requests together for a while. During the update both versions share the requests behind the same Service. AWS writes that when testing rollback safety it deliberately deploys to half the fleet first to check that both versions run together.",
+    "When the replacement speed and the spare capacity should be set as numbers. Kubernetes sets the extra Pods with maxSurge and the Pods allowed out with maxUnavailable. Amazon ECS does the same with minimumHealthyPercent and maximumPercent, and Nomad with max_parallel."
+  ],
+  "whenNotToUse": [
+    "When the two versions cannot read each other's data or API. In the recorded local run, a v1 Pod rejected a token issued by v2 with 400, and 196 of 2,000 pairs that got a token and used it failed that way. First move to a format both versions can read, with expand and contract.",
+    "When a bad new version must be undone everywhere at once. A rolling update exposes the new version only as far as it has replaced Pods, but undoing it replaces Pods again at the same pace. To undo by moving traffic alone, keep the old environment with Blue-Green Deployment.",
+    "When Pods have no readiness probe or shutdown handling. In the recorded local run, without the readiness probe v2 Pods still warming up answered 423 requests with 503. An app that exits at SIGTERM reset and refused connections at every replacement."
+  ],
+  "cases": [
+    {
+      "title": "Kubernetes Deployment",
+      "scenario": "A Deployment's default strategy is RollingUpdate, and maxSurge and maxUnavailable default to 25%. A percentage becomes a Pod count by rounding up for maxSurge and down for maxUnavailable, and both cannot be 0. In the docs' example, a Deployment of 4 replicas keeps between 3 and 5 Pods during the update.",
+      "sourceLabel": "Kubernetes Docs: Deployments",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"
+    },
+    {
+      "title": "Amazon ECS",
+      "scenario": "In a rolling update deployment, minimumHealthyPercent is the lower limit of tasks that must be running and maximumPercent the upper limit. With 4 desired tasks and minimumHealthyPercent 50, it can stop 2 old tasks before starting 2 new ones.",
+      "sourceLabel": "Amazon ECS Developer Guide: Deploy Amazon ECS services by replacing tasks",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html"
+    },
+    {
+      "title": "HashiCorp Nomad",
+      "scenario": "max_parallel in the update block (default 1) sets how many allocations change at once. A new allocation must pass its health checks and stay healthy for min_healthy_time (default 10s) before the next one changes, and with auto_revert a failed deployment goes back to the last stable version.",
+      "sourceLabel": "Nomad Docs: update block",
+      "sourceUrl": "https://developer.hashicorp.com/nomad/docs/job-specification/update"
+    },
+    {
+      "title": "AWS CodeDeploy",
+      "scenario": "For an in-place deployment to EC2 instances, the default configuration CodeDeployDefault.OneAtATime deploys the new revision to one instance at a time. HalfAtATime deploys to half at a time, and the minimum healthy hosts of the configuration sets how many instances must stay available during the deployment.",
+      "sourceLabel": "AWS CodeDeploy: Working with deployment configurations",
+      "sourceUrl": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Blue-Green Deployment",
+      "slug": "blue-green",
+      "reason": "Blue-green starts one more environment and switches to it; a rolling update replaces instances one after another in place. Blue-green costs twice the resources but can roll back at once by moving traffic back."
+    },
+    {
+      "name": "Canary Release",
+      "slug": "canary-release",
+      "reason": "Both are gradual, but a rolling update sets the replacement speed while a canary sets the exposure after checking metrics. A rolling update moves to the next Pod once a Pod is ready and does not look at the error rate."
+    },
+    {
+      "name": "Expand and Contract",
+      "reason": "During a rolling update old and new versions share the same database and API, so both need a format they can read. Release the version that reads the new format everywhere first, then start writing it."
+    }
+  ]
+}

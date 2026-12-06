@@ -1,0 +1,11 @@
+{
+  "summary": "Replaces instances with the new version a few at a time.",
+  "description": "A deployment that replaces instances with the new version a few at a time, in place. It is the default strategy of a Kubernetes Deployment: maxSurge sets how many Pods may run above replicas, and maxUnavailable how many may be missing at once. A new Pod takes traffic only after it passes its readiness probe, and an old Pod has to finish the requests that still arrive while it is being removed from the Service. Old and new versions take requests together during the update, so each has to read the other's data and API.",
+  "aliases": [
+    "rolling deployment",
+    "rolling upgrade",
+    "rolling update",
+    "maxSurge",
+    "maxUnavailable"
+  ]
+}

@@ -59,6 +59,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "롤백",
+      slug: "rollback",
       reason:
         "원인을 찾기 전에 직전 설정으로 되돌립니다. AWS AppConfig는 배포 중이나 베이크 타임에 CloudWatch 경보가 울리면 배포를 자동으로 되돌립니다.",
     },

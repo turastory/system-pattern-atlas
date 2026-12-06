@@ -43,6 +43,7 @@ export const STORY: Record<
       {
         term: "롤백",
         gloss: "문제가 생긴 새 버전 대신 직전 버전으로 되돌리는 일입니다.",
+        slug: "rollback",
       },
       {
         term: "확장 후 축소",
@@ -152,6 +153,7 @@ export const STORY: Record<
       {
         term: "Rollback",
         gloss: "Going back to the previous version instead of a new version that has a problem.",
+        slug: "rollback",
       },
       {
         term: "Expand and Contract",

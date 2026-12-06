@@ -1,0 +1,124 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+rb/env	2026-12-06	debian:trixie-slim	v1.34.2+k3s1	0.0	host	cores	14	host logical cores
+rb/env	2026-12-06	debian:trixie-slim	v1.34.2+k3s1	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+rb/env	2026-12-06	debian:trixie-slim	v1.34.2+k3s1	0.0	node	sysctl	1 1024 65000 1	tcp_tw_reuse, ip_local_port_range and nf_conntrack_tcp_timeout_time_wait in the node network namespace (run.sh)
+rb/env	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	server_version	17.12 (Debian 17.12-1.pgdg13+1)	
+rb/env	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	file	migration_sql_sha256	4ea9961502ff3f81ef10bfe0c82c85bdd273c0587d57c55e7e12cfda127a0773	snippets/rollback/migration.sql
+rb/env	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	node	cni0_mac	3 c2:d7:d2:03:bb:0a	addr_assign_type 3 means set by the user: the bridge keeps this MAC when ports join
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	k8s	history	REVISION CHANGE-CAUSE 1 <none> 2 <none>	kubectl rollout history before the undo
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	5000	200 req/s for 25 s; kubectl rollout undo at 3 s (v2 to v1, maxSurge 1, maxUnavailable 0, warm-up 1 s)
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.5	load	decision_ms	3000.5	kubectl rollout undo deploy/shop (took 95 ms) deployment.apps/shop rolled back
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_rate_before	0.298	share of failed requests before the decision
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_after_decision	281	of 4400 requests sent after the decision
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	10485.5	load	last_error_ms	10485.5	send time of the last failed request
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	recovered_after_ms	7485.0	decision to the last failed request; empty when errors ran to the end of the load
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_in_last_second	0	failed requests sent in the last second of the load
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	500:460	HTTP status or transport error (refused, reset, timeout)
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	recovered_after_http_ms	7485.0	decision to the last request answered with an HTTP error status (transport errors left out)
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	http_errors_in_last_second	0	requests answered with an HTTP error status in the last second
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	0,0,0,0,0,0,0,0,0,20,27,24,24,43,45,54,45,68,73,75,79,96,100,100,100,100,100,100,100,100,100,87,113,100,100,100,100,100,100,100,100,100,100,100,100,98,102,100,100,100	answered 200 by v1, per 500 ms by send time
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	68,70,70,72,68,73,69,69,68,59,50,52,55,40,37,32,39,21,20,16,15,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v2, per 500 ms by send time
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	32,30,30,28,32,27,31,31,32,21,23,24,21,17,18,14,16,11,7,9,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	last_v2_terminating_ms	13662.1	when the last v2 Pod started terminating
+rb/undo-kept	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	choose_undo	{"undo":"redeploy-previous","reason":"as slow as a deploy, but no build"}	snippets/rollback/rollback.ts for this case
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	node	image_rm	left: docker.io/library/rb-app:v1.5 docker.io/library/rb-app:v2 docker.io/library/rb-app:v2.1	the v1 image removed from the node before the undo; rb-app images left on the node
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	18000	200 req/s for 90 s; v1 image removed from the node; kubectl rollout undo at 3 s; v1 rebuilt from source from about 8 s, then imported
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3001.3	load	decision_ms	3001.3	kubectl rollout undo deploy/shop (took 95.7 ms) deployment.apps/shop rolled back
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_rate_before	0.298	share of failed requests before the decision
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_after_decision	1797	of 17400 requests sent after the decision
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	35705.5	load	last_error_ms	35705.5	send time of the last failed request
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	recovered_after_ms	32704.2	decision to the last failed request; empty when errors ran to the end of the load
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_in_last_second	0	failed requests sent in the last second of the load
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	500:1976	HTTP status or transport error (refused, reset, timeout)
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	recovered_after_http_ms	32704.2	decision to the last request answered with an HTTP error status (transport errors left out)
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	http_errors_in_last_second	0	requests answered with an HTTP error status in the last second
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,16,20,23,32,30,44,52,39,55,71,80,66,84,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,99,101,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100	answered 200 by v1, per 500 ms by send time
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	68,70,71,69,71,72,66,71,72,69,70,71,68,70,70,70,73,68,69,72,69,70,69,70,72,68,72,70,70,67,72,72,67,73,67,70,71,69,70,70,73,65,74,69,69,72,71,69,68,70,72,69,70,69,72,68,71,71,68,59,56,53,48,52,38,33,42,34,20,14,22,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v2, per 500 ms by send time
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	32,30,29,31,29,28,34,29,28,31,30,29,32,30,30,30,27,32,31,28,31,30,31,30,28,32,28,30,30,33,28,28,33,27,33,30,28,32,30,30,27,35,26,31,31,28,29,31,32,30,28,31,30,31,28,32,29,29,32,25,24,24,20,18,18,15,19,11,9,6,12,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	host	rebuild_ms	8577	rebuild-v1.sh: go build with an empty build cache, docker build, docker save and ctr import
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	8042.4	node	rebuild_start_ms	8042.4	
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	16660.8	node	import_done_ms	16660.8	
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	v1_states	none,waiting/ContainerCreating,waiting/ErrImagePull,waiting/ImagePullBackOff,running	container states the new v1 Pods went through after the undo
+rb/undo-gone	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	29749.7	watch	first_v1_ready_ms	29749.7	
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	3000	200 req/s for 15 s; v1 and v2 both running (4 Pods each); Service selector from version v2 to v1 at 3 s
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.9	load	decision_ms	3000.9	kubectl patch svc shop -p '{"spec":{"selector":{"app":"shop","version":"v1"}}}' (took 97.1 ms) service/shop patched
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_rate_before	0.302	share of failed requests before the decision
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_after_decision	7	of 2400 requests sent after the decision
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3065.4	load	last_error_ms	3065.4	send time of the last failed request
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	recovered_after_ms	64.5	decision to the last failed request; empty when errors ran to the end of the load
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_in_last_second	0	failed requests sent in the last second of the load
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	500:188	HTTP status or transport error (refused, reset, timeout)
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	recovered_after_http_ms	64.5	decision to the last request answered with an HTTP error status (transport errors left out)
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	http_errors_in_last_second	0	requests answered with an HTTP error status in the last second
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	0,0,0,0,0,0,78,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100	answered 200 by v1, per 500 ms by send time
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	68,68,74,69,67,73,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v2, per 500 ms by send time
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	32,32,26,31,33,27,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+rb/switch	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	3000	200 req/s for 15 s; v2 on 4 Pods; flag new-checkout turned off in the file at 3 s; the app polls it every 1 s
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.5	load	decision_ms	3000.5	echo '{"new-checkout": false}' > /var/lib/rb/flags.json (took 1 ms)
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_rate_before	0.303	share of failed requests before the decision
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_after_decision	57	of 2400 requests sent after the decision
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3945.7	load	last_error_ms	3945.7	send time of the last failed request
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	recovered_after_ms	945.2	decision to the last failed request; empty when errors ran to the end of the load
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors_in_last_second	0	failed requests sent in the last second of the load
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	500:239	HTTP status or transport error (refused, reset, timeout)
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	recovered_after_http_ms	945.2	decision to the last request answered with an HTTP error status (transport errors left out)
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	http_errors_in_last_second	0	requests answered with an HTTP error status in the last second
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v1	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by v1, per 500 ms by send time
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_v2	71,67,70,72,68,70,71,72,100,100,100,100,100,100,100,100,98,102,100,100,100,100,100,100,100,100,100,100,100,100	answered 200 by v2, per 500 ms by send time
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	29,33,30,28,32,30,29,28,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+rb/flag	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2400	100 POST /orders and 100 GET /orders/read per second for 12 s; Service on v1, v2 at 2 s, back to v1 at 5 s, v2.1 at 9 s
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	steps_ms	2000.9,5000.7,9001.0	v2, back, v2.1
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_reads_old	200,0	GET /orders/read in the old phase
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_writes_old	200,0	POST /orders in the old phase
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_reads_v2	206,94	GET /orders/read in the v2 phase
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_writes_v2	219,81	POST /orders in the v2 phase
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_reads_back	376,25	GET /orders/read in the back phase
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_writes_back	397,3	POST /orders in the back phase
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_reads_v21	299,0	GET /orders/read in the v21 phase
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_writes_v21	300,0	POST /orders in the v21 phase
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	pg	statuses	on_hold:101,paid:1115,shipped:100	rows by status after the run
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_ok	100,100,100,100,73,71,68,73,70,70,87,98,96,97,98,99,99,98,100,100,100,100,100,100	200 answers per 500 ms by send time
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,27,29,32,27,30,30,13,2,4,3,2,1,1,2,0,0,0,0,0,0	failed per 500 ms
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_read_errors	0,0,0,0,11,17,16,19,15,16,10,2,4,3,2,1,1,2,0,0,0,0,0,0	failed GET /orders/read per 500 ms
+rb/data-v1	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	choose_undo	{"undo":"roll-forward","reason":"the previous version cannot read on_hold"}	snippets/rollback/rollback.ts for this case
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2400	100 POST /orders and 100 GET /orders/read per second for 12 s; Service on v1.5, v2 at 2 s, back to v1.5 at 5 s, v2.1 at 9 s
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	steps_ms	2000.5,5000.1,9001.6	v2, back, v2.1
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_reads_old	200,0	GET /orders/read in the old phase
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_writes_old	200,0	POST /orders in the old phase
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_reads_v2	206,94	GET /orders/read in the v2 phase
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_writes_v2	219,81	POST /orders in the v2 phase
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_reads_back	397,4	GET /orders/read in the back phase
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_writes_back	398,2	POST /orders in the back phase
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_reads_v21	299,0	GET /orders/read in the v21 phase
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_writes_v21	300,0	POST /orders in the v21 phase
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	pg	statuses	on_hold:100,paid:1117,shipped:100	rows by status after the run
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_ok	100,100,100,100,75,70,70,70,70,70,94,100,100,100,100,100,100,100,100,100,100,100,100,100	200 answers per 500 ms by send time
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,25,30,30,30,30,30,6,0,0,0,0,0,0,0,0,0,0,0,0,0	failed per 500 ms
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_read_errors	0,0,0,0,12,18,17,17,13,17,4,0,0,0,0,0,0,0,0,0,0,0,0,0	failed GET /orders/read per 500 ms
+rb/data-prepare	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	choose_undo	{"undo":"switch-traffic","reason":"only the route changes"}	snippets/rollback/rollback.ts for this case
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2400	100 POST /orders and 100 GET /orders/read per second for 12 s
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	2000.8	load	step_up_and_v2	ok service/shop patched	at 2000.8 ms, took 93.1 ms
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	5000.7	load	step_back_to_v1	service/shop patched	at 5000.7 ms, took 83.5 ms
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	7000.2	load	step_down	error: ERROR: check constraint "orders_status_check" of relation "orders" is violated by some row (SQLSTATE 23514) err=exit status 1	at 7000.2 ms, took 18 ms
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	9001.0	load	step_v21	service/shop patched	at 9001.0 ms, took 101.2 ms
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_v1	400,0	all requests in the v1 phase
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_v2	409,191	all requests in the v2 phase
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_back	12,388	all requests in the back phase
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_after_down	0,400	all requests in the after_down phase
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	ok_err_v21	578,22	all requests in the v21 phase
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	pg	columns	id,status	after the run
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	pg	statuses	on_hold:98,paid:803	after the run
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_ok	97,103,100,100,60,69,70,70,71,69,12,0,0,0,0,0,0,0,78,100,100,100,100,100	200 answers per 500 ms
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,40,31,30,30,29,31,88,100,100,100,100,100,100,100,22,0,0,0,0,0	failed per 500 ms
+rb/migration	2026-12-06	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts per 500 ms (also counted in bucket_errors)
+rb/sql-check	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	up	exit=0	psql --single-transaction -v ON_ERROR_STOP=1 on the up section
+rb/sql-check	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	down_clean	exit=0	down section with no on_hold row
+rb/sql-check	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	legacy_total_null_after_down	200/200	rows whose legacy_total came back empty
+rb/sql-check	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	down_after_on_hold	exit=3 ERROR: check constraint "orders_status_check" of relation "orders" is violated by some row	down section after one on_hold row was stored
+rb/sql-check	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	columns_after_failed_down	id,status	the failed down section was rolled back as a whole
