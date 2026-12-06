@@ -1,0 +1,1582 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.57	direct
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	431.7	client	progress	500	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	774.9	client	progress	1000	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1048.7	client	progress	1500	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1710.3	client	progress	2000	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2092.9	client	progress	2500	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2562.3	client	progress	3000	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2908.5	client	progress	3500	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3451.0	client	progress	4000	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3990.6	client	progress	4500	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4821.1	client	progress	5000	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4821.1	client	elapsed_ms	4821.1	rows_sent=5000
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	5000	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	5000	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	5000	pg_stat_wal delta, whole server
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	840020	pg_stat_wal delta, whole server
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	5000	SELECT count(*) after the case
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	file	snippet_sha256	bfdbc6cab9e45f0d0688e61713cc3b1f6b9321c05b35619f3ec015fe125ecc2a	load.sql run with psql -v ON_ERROR_STOP=1
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	snippet_output	CREATE TABLE INSERT 0 3 BEGIN INSERT 0 1 INSERT 0 1 COMMIT psql:<stdin>:27: NOTICE:  skipping row due to data type incompatibility at line 2 for column "id": "x" psql:<stdin>:27: NOTICE:  1 row was skipped due to data type incompatibility COPY 2 7	psql -At output, lines joined
+bt/row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	settings	commit_delay=0 fsync=on synchronous_commit=on wal_level=replica	pg_settings
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.70	direct
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	330.2	client	progress	500	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	571.0	client	progress	1000	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	860.1	client	progress	1500	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1164.6	client	progress	2000	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1437.0	client	progress	2500	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1755.3	client	progress	3000	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1982.9	client	progress	3500	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2298.6	client	progress	4000	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2638.0	client	progress	4500	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2879.9	client	progress	5000	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2881.1	client	elapsed_ms	2881.1	rows_sent=5000
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	5002	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	1	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	16	pg_stat_wal delta, whole server
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	690681	pg_stat_wal delta, whole server
+bt/row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	5000	SELECT count(*) after the case
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.62	direct
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.2	client	progress	500	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.3	client	progress	1000	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.0	client	progress	1500	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.3	client	progress	2000	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.1	client	progress	2500	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	87.8	client	progress	3000	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	103.8	client	progress	3500	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	110.4	client	progress	4000	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	115.4	client	progress	4500	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	120.6	client	progress	5000	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	120.6	client	elapsed_ms	120.6	rows_sent=5000
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	50	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	50	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	50	pg_stat_wal delta, whole server
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	683850	pg_stat_wal delta, whole server
+bt/multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	5000	SELECT count(*) after the case
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	1.09	direct
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.3	client	progress	5000	
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.3	client	elapsed_ms	19.3	rows_sent=5000
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	1	
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	1	
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	tag=COPY 5000
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	1	pg_stat_wal delta, whole server
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	444138	pg_stat_wal delta, whole server
+bt/copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	5000	SELECT count(*) after the case
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	5.03	through the 1 ms each-way proxy
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2539.5	client	progress	500	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4861.8	client	progress	1000	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7345.5	client	progress	1500	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9778.7	client	progress	2000	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12309.1	client	progress	2500	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14709.4	client	progress	3000	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17220.3	client	progress	3500	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19671.0	client	progress	4000	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22147.8	client	progress	4500	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24496.8	client	progress	5000	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24496.8	client	elapsed_ms	24496.8	rows_sent=5000
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	5000	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	5000	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	5002	pg_stat_wal delta, whole server
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	1049506	pg_stat_wal delta, whole server
+bt/rtt-row-autocommit	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	5000	SELECT count(*) after the case
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	4.32	through the 1 ms each-way proxy
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2379.9	client	progress	500	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4546.4	client	progress	1000	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6809.5	client	progress	1500	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9113.3	client	progress	2000	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11130.3	client	progress	2500	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13156.0	client	progress	3000	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15210.2	client	progress	3500	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17214.9	client	progress	4000	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19231.8	client	progress	4500	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21207.6	client	progress	5000	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21212.4	client	elapsed_ms	21212.4	rows_sent=5000
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	5002	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	1	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	98	pg_stat_wal delta, whole server
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	1141894	pg_stat_wal delta, whole server
+bt/rtt-row-tx	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	5000	SELECT count(*) after the case
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.56	through the 1 ms each-way proxy
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.5	client	progress	500	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.6	client	progress	1000	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	106.1	client	progress	1500	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	130.2	client	progress	2000	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	153.2	client	progress	2500	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	174.2	client	progress	3000	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	198.0	client	progress	3500	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	222.2	client	progress	4000	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	247.7	client	progress	4500	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	273.1	client	progress	5000	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	273.1	client	elapsed_ms	273.1	rows_sent=5000
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	50	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	50	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	50	pg_stat_wal delta, whole server
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	671720	pg_stat_wal delta, whole server
+bt/rtt-multi-100	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	5000	SELECT count(*) after the case
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.62	through the 1 ms each-way proxy
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.2	client	progress	5000	
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.2	client	elapsed_ms	37.2	rows_sent=5000
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	1	
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	1	
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	tag=COPY 5000
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	1	pg_stat_wal delta, whole server
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	446930	pg_stat_wal delta, whole server
+bt/rtt-copy	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	5000	SELECT count(*) after the case
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.49	direct
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.5	client	progress	500	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.9	client	progress	1000	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.8	client	progress	1500	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.5	client	progress	2000	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	48.6	client	progress	2500	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	53.4	client	progress	3000	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.6	client	progress	3500	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.5	client	progress	4000	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	68.5	client	progress	4500	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.8	client	progress	5000	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.8	client	elapsed_ms	76.8	rows_sent=5000
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	50	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	49	
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	1	statement 40: invalid input syntax for type integer: "x"
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	49	pg_stat_wal delta, whole server
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	666294	pg_stat_wal delta, whole server
+bt/multi-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	4900	SELECT count(*) after the case
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.42	direct
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.8	client	progress	5000	
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.8	client	elapsed_ms	29.8	rows_sent=5000
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	1	
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	0	
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	1	error=invalid input syntax for type integer: "x"
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	2	pg_stat_wal delta, whole server
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	270597	pg_stat_wal delta, whole server
+bt/copy-error	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	0	SELECT count(*) after the case
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	direct	
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	0.56	direct
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.7	client	progress	5000	
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.7	client	elapsed_ms	23.7	rows_sent=5000
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	statements	1	
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	commits	1	
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	errors	0	tag=COPY 4999 | notice=1 row was skipped due to data type incompatibility
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_sync	1	pg_stat_wal delta, whole server
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	wal_bytes	446852	pg_stat_wal delta, whole server
+bt/copy-ignore	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows	4999	SELECT count(*) after the case
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.59	through the 1 ms each-way proxy
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	request	4.48	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	12.38	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	17.93	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	21.42	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	24.95	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	31.16	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	49.20	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	52.92	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	56.00	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	59.25	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	62.45	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	65.57	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	68.71	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	71.89	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	77.70	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	81.39	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	85.09	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	88.58	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	92.16	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	95.62	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	98.42	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	101.84	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	105.18	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	109.91	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	113.41	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	117.15	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	120.85	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	124.56	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	128.05	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	131.82	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	135.17	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	138.91	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	142.59	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	147.31	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	151.66	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	155.51	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	161.33	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	166.37	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	172.17	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	179.37	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	183.30	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	187.25	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	191.30	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	195.79	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	201.33	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	207.15	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	216.94	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	223.31	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	230.41	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	234.42	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	244.98	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	249.93	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	254.51	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	259.32	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	264.77	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	268.61	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	272.51	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	276.13	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	280.71	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	284.68	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	288.57	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	292.25	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	294.67	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	298.30	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	302.31	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	306.29	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	309.81	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	313.45	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	317.09	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	321.55	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	325.27	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	329.59	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	332.36	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	336.62	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	340.00	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	343.29	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	347.15	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	349.32	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	352.56	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	356.03	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	359.32	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	362.67	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	366.18	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	368.34	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	371.32	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	374.51	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	377.66	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	380.86	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	384.13	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	387.22	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	389.17	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	392.14	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	395.47	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	398.49	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	401.57	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	404.59	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	407.59	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	410.65	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	413.65	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	client	request	416.46	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	4.50	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	12.48	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	18.03	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	21.53	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	25.06	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	31.28	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	49.32	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	53.04	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	56.12	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	59.37	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	62.58	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	65.70	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	68.84	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	72.02	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	77.83	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	81.52	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	85.23	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	88.72	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	92.29	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	95.76	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	98.56	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	101.98	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	105.32	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	110.05	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	113.55	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	117.30	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	120.99	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	124.71	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	pg	query	128.19	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	131.96	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	135.32	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	139.06	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	142.74	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	147.46	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	151.81	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	155.66	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	161.49	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	166.52	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	172.33	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	179.53	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	183.46	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	187.42	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	191.47	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	195.95	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	201.50	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	207.32	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	217.11	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	223.48	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	230.58	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	234.59	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	245.15	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	250.11	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	254.68	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	259.50	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	264.95	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	268.79	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	272.69	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	276.31	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	280.89	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	284.87	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	288.76	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	292.43	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	294.86	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	298.49	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	302.50	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	306.48	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	310.00	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	313.64	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	317.28	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	321.75	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	325.47	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	329.78	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	332.56	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	336.82	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	340.20	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	343.50	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	347.35	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	349.53	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	352.77	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	356.24	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	359.53	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	362.88	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	366.39	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	368.55	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	371.54	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	374.73	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	377.88	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	381.08	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	384.35	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	387.44	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	389.39	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	392.37	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	395.69	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	398.71	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	401.80	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	404.82	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	407.82	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	410.88	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	413.89	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	416.69	size=1
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	416.7	client	elapsed_ms	416.7	requests=100 gap_ms=0
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	100	no batcher
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	234.42	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	413.65	
+bt/n1-single	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	mean_batch	1.0	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	4.05	through the 1 ms each-way proxy
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	request	6.51	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.47	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.46	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.46	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.46	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.46	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.46	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.46	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.46	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.46	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.45	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	client	request	6.43	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	pg	query	6.39	size=100
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.6	client	elapsed_ms	6.6	requests=100 gap_ms=0
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	1	maxWaitMs=0 maxBatchSize=none
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	6.44	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	6.47	
+bt/n1-batch	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	mean_batch	100.0	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	2.87	through the 1 ms each-way proxy
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.3	client	request	3.30	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.4	client	request	6.06	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.4	client	request	8.79	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.6	client	request	10.38	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.4	client	request	12.37	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.6	client	request	14.02	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.8	client	request	15.65	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.8	client	request	18.56	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.4	client	request	19.94	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.5	client	request	21.63	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.0	client	request	24.05	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.1	client	request	25.73	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.4	client	request	27.31	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.9	client	request	28.59	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.0	client	request	31.36	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.2	client	request	32.99	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.7	client	request	34.27	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.0	client	request	35.82	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.0	client	request	40.15	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.5	client	request	42.59	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.8	client	request	44.80	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.9	client	request	48.09	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.4	client	request	50.03	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.7	client	request	53.04	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.1	client	request	56.21	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.3	client	request	58.66	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.6	client	request	60.80	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.0	client	request	62.87	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.2	client	request	65.13	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.5	client	request	67.34	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.9	client	request	68.98	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.1	client	request	71.35	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.3	client	request	73.67	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.9	client	request	75.42	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.0	client	request	78.76	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.2	client	request	80.82	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.8	client	request	83.01	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.8	client	request	85.34	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.0	client	request	87.98	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	38.6	client	request	90.43	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.9	client	request	92.72	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.9	client	request	96.44	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	41.4	client	request	100.45	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	42.7	client	request	103.70	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.1	client	request	107.33	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.2	client	request	110.66	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.5	client	request	115.17	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.9	client	request	118.47	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.1	client	request	121.28	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	48.3	client	request	124.19	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.9	client	request	126.87	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.9	client	request	131.74	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.1	client	request	134.29	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.7	client	request	139.54	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	54.0	client	request	141.89	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	54.0	client	request	145.22	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.1	client	request	148.03	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.9	client	request	154.66	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	57.1	client	request	158.63	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.3	client	request	161.64	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.5	client	request	167.78	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.8	client	request	172.28	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	61.0	client	request	175.62	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	62.3	client	request	184.34	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.3	client	request	187.58	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	64.5	client	request	190.18	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.8	client	request	193.04	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.8	client	request	197.34	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	67.9	client	request	199.28	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	67.9	client	request	202.98	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.1	client	request	204.96	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	70.1	client	request	208.59	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	71.3	client	request	211.43	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.6	client	request	214.12	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	73.7	client	request	217.72	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.5	client	request	221.24	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	75.6	client	request	223.89	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.9	client	request	225.13	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.9	client	request	228.74	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.0	client	request	231.83	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	79.2	client	request	238.70	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.5	client	request	246.77	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.7	client	request	250.45	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	82.9	client	request	253.58	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	82.9	client	request	260.18	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.2	client	request	267.67	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.2	client	request	275.40	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	86.3	client	request	279.08	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	87.6	client	request	281.47	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	88.8	client	request	284.86	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	88.8	client	request	289.27	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	90.1	client	request	292.43	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.0	client	request	295.16	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	92.2	client	request	301.62	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.8	client	request	304.80	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.9	client	request	308.51	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.7	client	request	312.13	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.8	client	request	316.67	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.0	client	request	319.23	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.8	client	request	322.48	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.0	client	request	329.57	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.4	pg	query	4.63	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.4	pg	query	7.44	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.4	pg	query	10.18	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.6	pg	query	12.99	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.4	pg	query	15.77	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.6	pg	query	18.58	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.8	pg	query	21.45	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.8	pg	query	24.40	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.4	pg	query	27.28	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.5	pg	query	30.15	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.0	pg	query	33.00	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.1	pg	query	35.85	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.4	pg	query	38.67	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.9	pg	query	41.52	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.0	pg	query	44.31	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.2	pg	query	47.17	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.7	pg	query	49.96	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.0	pg	query	52.77	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.0	pg	query	57.13	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.5	pg	query	61.09	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.8	pg	query	64.59	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.9	pg	query	67.97	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.4	pg	query	71.40	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.7	pg	query	75.69	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.1	pg	query	79.32	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.3	pg	query	82.95	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.6	pg	query	86.41	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.0	pg	query	88.90	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.2	pg	query	92.33	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.5	pg	query	95.80	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.9	pg	query	97.87	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.1	pg	query	101.41	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.3	pg	query	105.00	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.9	pg	query	108.32	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.0	pg	query	111.72	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.2	pg	query	115.02	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.8	pg	query	118.78	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.8	pg	query	121.18	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.0	pg	query	125.01	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	38.6	pg	query	129.03	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.9	pg	query	132.58	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.9	pg	query	136.33	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	41.4	pg	query	141.87	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	42.7	pg	query	146.42	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.1	pg	query	150.41	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.2	pg	query	154.90	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.5	pg	query	160.68	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.9	pg	query	164.38	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.1	pg	query	168.38	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	48.3	pg	query	172.53	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.9	pg	query	176.74	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.9	pg	query	181.64	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.1	pg	query	185.43	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.7	pg	query	192.25	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	54.0	pg	query	195.84	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	54.0	pg	query	199.20	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.1	pg	query	203.17	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.9	pg	query	210.56	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	57.1	pg	query	215.69	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.3	pg	query	219.95	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.5	pg	query	227.28	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.8	pg	query	232.11	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	61.0	pg	query	236.62	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	62.3	pg	query	246.63	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.3	pg	query	250.91	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	64.5	pg	query	254.67	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.8	pg	query	258.81	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.8	pg	query	263.16	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	67.9	pg	query	267.15	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	67.9	pg	query	270.88	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.1	pg	query	274.10	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	70.1	pg	query	278.72	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	71.3	pg	query	282.74	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.6	pg	query	286.69	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	73.7	pg	query	291.47	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.5	pg	query	295.70	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	75.6	pg	query	299.51	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.9	pg	query	301.97	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.9	pg	query	305.59	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.0	pg	query	309.85	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	79.2	pg	query	317.92	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.5	pg	query	327.26	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.7	pg	query	332.11	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	82.9	pg	query	336.44	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	82.9	pg	query	343.07	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.2	pg	query	351.81	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.2	pg	query	360.54	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	86.3	pg	query	365.40	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	87.6	pg	query	369.05	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	88.8	pg	query	373.64	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	88.8	pg	query	378.09	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	90.1	pg	query	382.49	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.0	pg	query	386.17	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	92.2	pg	query	393.81	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.8	pg	query	398.61	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.9	pg	query	402.37	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.7	pg	query	407.84	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.8	pg	query	412.49	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.0	pg	query	416.23	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.8	pg	query	420.30	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.0	pg	query	428.61	size=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4267.2	client	elapsed_ms	4267.2	requests=1000 gap_ms=1
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	1000	no batcher
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	1510.46	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	3215.02	
+bt/window-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	mean_batch	1.0	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.48	through the 1 ms each-way proxy
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.9	client	request	5.33	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.1	client	request	9.28	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.2	client	request	13.21	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.2	client	request	16.82	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.4	client	request	19.33	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.7	client	request	21.89	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.7	client	request	25.46	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.8	client	request	27.93	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.0	client	request	30.69	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.4	client	request	34.76	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.7	client	request	38.04	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.7	client	request	41.46	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.3	client	request	43.35	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.6	client	request	48.55	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.8	client	request	51.89	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.9	client	request	56.01	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.3	client	request	59.52	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.5	client	request	62.23	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.7	client	request	66.72	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.7	client	request	70.74	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.9	client	request	76.17	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.2	client	request	82.08	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.3	client	request	91.59	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.6	client	request	97.40	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.8	client	request	105.24	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.0	client	request	109.65	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.2	client	request	111.69	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.5	client	request	115.45	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.7	client	request	118.02	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.8	client	request	122.30	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.9	client	request	125.04	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.1	client	request	127.79	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.3	client	request	130.38	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.5	client	request	133.21	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.6	client	request	134.66	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.7	client	request	138.55	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.0	client	request	141.28	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	36.2	client	request	143.84	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.5	client	request	146.30	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.7	client	request	149.82	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	38.9	client	request	152.93	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	40.1	client	request	157.36	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	41.3	client	request	162.00	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	41.9	client	request	166.74	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.1	client	request	170.37	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.4	client	request	175.34	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.6	client	request	180.72	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	46.5	client	request	184.54	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.6	client	request	187.79	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.7	client	request	191.75	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	48.9	client	request	196.19	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.9	client	request	200.57	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.1	client	request	204.06	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.4	client	request	210.24	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	53.4	client	request	214.69	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	54.5	client	request	217.67	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.8	client	request	221.57	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.9	client	request	226.75	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	57.0	client	request	229.66	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.2	client	request	234.86	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.4	client	request	238.73	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.9	client	request	241.94	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	61.0	client	request	244.88	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	62.4	client	request	252.19	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.6	client	request	255.34	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	64.5	client	request	259.12	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.6	client	request	262.08	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.7	client	request	265.43	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	66.9	client	request	267.60	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	68.1	client	request	269.66	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.7	client	request	271.83	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.8	client	request	275.38	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	71.1	client	request	277.16	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.2	client	request	279.13	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	73.4	client	request	281.03	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.6	client	request	284.04	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.7	client	request	287.31	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.0	client	request	289.10	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	77.2	client	request	290.90	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.7	client	request	292.18	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.7	client	request	295.42	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.7	client	request	296.60	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.7	client	request	299.75	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.9	client	request	301.60	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	82.8	client	request	303.82	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.1	client	request	306.69	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.7	client	request	308.78	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.8	client	request	312.04	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	87.0	client	request	314.10	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	88.3	client	request	315.91	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.6	client	request	316.70	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.7	client	request	319.83	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.7	client	request	322.89	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.8	client	request	323.87	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.8	client	request	325.66	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.9	client	request	328.65	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	94.9	client	request	330.75	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	96.3	client	request	332.43	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.5	client	request	334.33	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	98.6	client	request	335.13	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.8	client	request	337.04	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.8	client	request	340.25	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.1	pg	query	7.12	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.1	pg	query	11.40	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.2	pg	query	15.36	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.2	pg	query	18.99	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.5	pg	query	22.76	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.7	pg	query	26.54	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.7	pg	query	30.15	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.8	pg	query	33.72	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.0	pg	query	37.64	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.5	pg	query	43.19	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.7	pg	query	47.73	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.7	pg	query	51.18	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.3	pg	query	54.62	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.6	pg	query	61.17	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.8	pg	query	65.72	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.9	pg	query	69.86	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.3	pg	query	74.77	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.6	pg	query	78.78	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.7	pg	query	84.41	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.7	pg	query	88.45	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.9	pg	query	95.05	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.2	pg	query	102.26	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.3	pg	query	112.86	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.6	pg	query	120.01	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.8	pg	query	128.01	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.0	pg	query	133.63	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.2	pg	query	136.87	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.5	pg	query	141.90	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.7	pg	query	145.74	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.8	pg	query	150.07	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.9	pg	query	153.94	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.1	pg	query	157.86	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.3	pg	query	161.72	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.5	pg	query	165.66	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.6	pg	query	168.29	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.7	pg	query	172.28	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.0	pg	query	176.24	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	36.2	pg	query	180.04	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.5	pg	query	183.79	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.7	pg	query	187.53	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	38.9	pg	query	191.83	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	40.1	pg	query	197.48	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	41.3	pg	query	203.29	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	41.9	pg	query	208.61	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.1	pg	query	213.42	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.4	pg	query	219.74	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.6	pg	query	226.32	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	46.5	pg	query	230.99	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.6	pg	query	235.42	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.7	pg	query	239.49	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	48.9	pg	query	245.12	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.9	pg	query	250.49	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.1	pg	query	255.14	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.4	pg	query	262.61	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	53.4	pg	query	268.07	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	54.5	pg	query	272.20	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.8	pg	query	277.40	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.9	pg	query	282.61	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	57.0	pg	query	286.70	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.2	pg	query	293.06	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.4	pg	query	298.11	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.9	pg	query	301.82	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	61.0	pg	query	305.91	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	62.4	pg	query	314.55	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.6	pg	query	318.88	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	64.5	pg	query	323.58	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.6	pg	query	327.68	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.7	pg	query	331.15	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	66.9	pg	query	334.49	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	68.1	pg	query	337.74	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.7	pg	query	341.56	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.8	pg	query	345.14	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	71.1	pg	query	348.22	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.2	pg	query	351.36	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	73.4	pg	query	354.42	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.6	pg	query	358.59	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.7	pg	query	361.99	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.0	pg	query	365.06	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	77.2	pg	query	368.05	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.7	pg	query	370.88	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.7	pg	query	374.14	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.7	pg	query	377.28	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.7	pg	query	380.48	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.9	pg	query	383.51	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	82.9	pg	query	386.65	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.1	pg	query	390.77	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.7	pg	query	394.45	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.8	pg	query	397.83	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	87.0	pg	query	401.10	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	88.3	pg	query	404.16	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.6	pg	query	408.28	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.7	pg	query	411.51	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.7	pg	query	414.59	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.8	pg	query	417.64	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.8	pg	query	419.49	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.9	pg	query	422.53	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	94.9	pg	query	425.67	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	96.3	pg	query	428.69	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.5	pg	query	431.80	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	98.6	pg	query	433.77	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.8	pg	query	436.83	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.8	pg	query	440.05	size=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4273.5	client	elapsed_ms	4273.5	requests=1000 gap_ms=1
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	1000	maxWaitMs=0 maxBatchSize=100
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	1741.91	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	3249.55	
+bt/window-0	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	mean_batch	1.0	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.35	through the 1 ms each-way proxy
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.6	client	request	6.04	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.6	client	request	5.97	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.6	client	request	5.96	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.8	client	request	4.77	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.0	client	request	8.74	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.3	client	request	7.48	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.5	client	request	6.28	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6.2	client	request	9.47	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.4	client	request	8.31	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.8	client	request	6.90	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.8	client	request	10.91	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.0	client	request	9.74	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.6	client	request	8.14	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.8	client	request	11.99	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.9	client	request	10.82	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.1	client	request	9.64	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.6	client	request	12.06	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.7	client	request	11.92	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.9	client	request	10.74	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.1	client	request	13.61	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.6	client	request	12.07	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.7	client	request	11.93	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	20.9	client	request	14.55	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.1	client	request	13.36	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.6	client	request	11.84	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.8	client	request	17.17	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.9	client	request	16.00	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.1	client	request	14.84	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.5	client	request	17.72	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.8	client	request	16.43	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.8	client	request	16.41	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.0	client	request	19.19	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.6	client	request	17.62	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.7	client	request	17.50	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.9	client	request	22.74	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.1	client	request	21.58	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.4	client	request	20.27	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	36.7	client	request	22.80	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.8	client	request	21.63	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.8	client	request	21.63	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.0	client	request	20.47	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	40.8	client	request	23.50	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	40.8	client	request	23.47	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	42.1	client	request	22.17	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.3	client	request	21.01	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.0	client	request	24.55	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.1	client	request	23.40	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	46.4	client	request	22.11	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.6	client	request	26.13	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.9	client	request	25.80	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.1	client	request	24.64	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	50.3	client	request	27.66	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.5	client	request	26.50	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.7	client	request	25.36	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.7	client	request	29.31	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	53.8	client	request	28.15	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.5	client	request	26.50	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	56.8	client	request	27.98	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	56.8	client	request	27.97	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.0	client	request	26.82	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.4	client	request	25.41	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	60.7	client	request	29.66	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	60.7	client	request	29.63	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	61.8	client	request	28.48	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.0	client	request	31.25	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	64.2	client	request	30.08	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.5	client	request	28.78	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	66.6	client	request	31.09	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	67.3	client	request	30.45	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	68.4	client	request	29.29	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.7	client	request	32.15	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.7	client	request	32.14	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	70.8	client	request	31.00	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.0	client	request	29.84	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	73.6	client	request	31.96	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	73.7	client	request	31.83	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.9	client	request	30.67	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.0	client	request	33.13	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.7	client	request	32.35	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	77.9	client	request	31.20	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	79.2	client	request	33.17	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.4	client	request	32.01	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.7	client	request	31.63	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.9	client	request	34.68	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	83.2	client	request	33.42	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.3	client	request	32.26	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.7	client	request	35.41	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	86.0	client	request	34.13	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	87.0	client	request	33.08	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	88.2	client	request	35.11	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	89.0	client	request	34.23	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	90.2	client	request	33.08	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.7	client	request	34.70	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.8	client	request	34.69	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	92.9	client	request	33.54	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	94.1	client	request	32.31	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	95.4	client	request	34.78	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	96.5	client	request	33.72	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.6	client	request	32.57	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.7	client	request	36.71	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	98.9	client	request	35.55	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.9	pg	query	7.47	size=4
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.5	pg	query	11.72	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.8	pg	query	15.66	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.6	pg	query	19.73	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.1	pg	query	23.74	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	16.9	pg	query	27.61	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.8	pg	query	31.67	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.7	pg	query	35.48	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	26.1	pg	query	40.91	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.8	pg	query	45.22	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.7	pg	query	49.18	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.4	pg	query	55.62	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.0	pg	query	59.47	size=4
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.3	pg	query	64.27	size=4
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	46.4	pg	query	68.51	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.1	pg	query	73.72	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.7	pg	query	78.01	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.5	pg	query	81.99	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.4	pg	query	84.77	size=4
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	61.8	pg	query	90.31	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.5	pg	query	94.23	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	68.4	pg	query	97.71	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.0	pg	query	101.83	size=4
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	74.9	pg	query	105.56	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	77.9	pg	query	109.08	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.7	pg	query	112.36	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.3	pg	query	116.57	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	87.0	pg	query	120.08	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	90.2	pg	query	123.27	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	94.1	pg	query	126.44	size=4
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.6	pg	query	130.17	size=3
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1356.1	client	elapsed_ms	1356.1	requests=1000 gap_ms=1
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	316	maxWaitMs=2 maxBatchSize=100
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	201.64	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	354.07	
+bt/window-2	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	mean_batch	3.2	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.93	through the 1 ms each-way proxy
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.2	client	request	16.45	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.3	client	request	16.32	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.4	client	request	16.31	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2.4	client	request	16.29	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.6	client	request	15.10	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3.6	client	request	15.08	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4.7	client	request	13.93	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5.9	client	request	12.76	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7.1	client	request	11.59	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8.3	client	request	10.42	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.5	client	request	9.22	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9.5	client	request	9.16	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10.8	client	request	7.92	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11.9	client	request	6.75	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	13.4	client	request	14.12	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.7	client	request	12.87	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	14.7	client	request	12.86	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	15.9	client	request	11.67	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	17.1	client	request	10.48	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.3	client	request	9.24	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	18.7	client	request	8.85	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.9	client	request	7.69	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	21.0	client	request	6.52	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	22.2	client	request	5.36	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	23.4	client	request	4.19	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.5	client	request	3.03	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.6	client	request	15.28	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	25.8	client	request	14.06	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.0	client	request	12.87	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	27.4	client	request	12.41	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	28.7	client	request	11.15	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	29.9	client	request	9.98	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	31.0	client	request	8.82	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	32.2	client	request	7.65	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	33.4	client	request	6.48	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.6	client	request	5.31	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.6	client	request	5.30	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	35.9	client	request	14.48	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	37.1	client	request	13.28	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	38.3	client	request	12.11	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	38.6	client	request	11.85	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.7	client	request	10.69	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	41.0	client	request	9.37	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	42.2	client	request	8.20	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	43.4	client	request	7.03	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.5	client	request	5.87	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	44.6	client	request	5.86	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.7	client	request	4.71	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	47.0	client	request	16.29	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	48.2	client	request	15.10	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	49.1	client	request	14.21	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	50.2	client	request	13.03	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.6	client	request	11.69	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	51.6	client	request	11.69	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	52.7	client	request	10.52	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	53.9	client	request	9.35	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	55.1	client	request	8.19	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	56.3	client	request	7.00	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	57.4	client	request	5.82	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	57.6	client	request	15.11	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	58.8	client	request	13.90	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.9	client	request	12.72	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	61.1	client	request	11.56	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	62.0	client	request	10.70	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	63.1	client	request	9.53	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	64.4	client	request	8.23	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	64.5	client	request	8.20	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	65.6	client	request	7.03	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	66.8	client	request	5.85	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	68.0	client	request	4.69	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	69.3	client	request	13.90	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	70.4	client	request	12.72	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	70.4	client	request	12.72	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.5	client	request	10.68	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	72.5	client	request	10.64	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	73.8	client	request	9.32	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	75.0	client	request	8.16	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	76.2	client	request	7.01	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	77.3	client	request	5.84	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.5	client	request	4.67	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.5	client	request	4.67	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	79.8	client	request	15.24	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.0	client	request	14.07	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	81.8	client	request	13.23	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	83.0	client	request	12.07	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	84.3	client	request	10.72	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.5	client	request	9.57	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	85.5	client	request	9.57	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	86.7	client	request	8.40	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	87.8	client	request	7.25	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	89.0	client	request	6.08	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	90.1	client	request	4.92	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.5	client	request	14.03	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.6	client	request	14.00	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	92.7	client	request	12.85	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	93.8	client	request	11.78	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	94.9	client	request	10.63	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	96.2	client	request	9.35	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	97.4	client	request	8.20	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	98.5	client	request	7.03	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	98.5	client	request	7.03	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.7	client	request	5.86	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.1	pg	query	18.49	size=14
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	24.5	pg	query	27.52	size=12
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	34.6	pg	query	39.84	size=11
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	45.7	pg	query	50.39	size=11
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	57.5	pg	query	63.25	size=11
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	68.0	pg	query	72.64	size=11
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.5	pg	query	83.14	size=11
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	90.2	pg	query	95.04	size=11
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1009.6	client	elapsed_ms	1009.6	requests=1000 gap_ms=1
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	87	maxWaitMs=10 maxBatchSize=100
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	10.83	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	23.57	
+bt/window-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	mean_batch	11.5	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.70	through the 1 ms each-way proxy
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.3	client	request	4.97	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.3	client	request	4.57	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	40.0	client	request	4.22	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.2	client	request	4.25	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.6	client	request	4.15	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.8	client	request	4.68	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	119.6	client	request	8.83	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	139.5	client	request	3.34	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	160.8	client	request	4.87	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	180.2	client	request	3.69	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	200.7	client	request	2.47	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	220.4	client	request	3.47	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	240.7	client	request	3.26	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	260.1	client	request	3.09	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	279.5	client	request	3.09	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	300.7	client	request	1.46	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	320.5	client	request	4.79	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	340.4	client	request	5.14	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	360.8	client	request	2.40	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	380.3	client	request	3.96	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	401.6	client	request	2.63	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	420.4	client	request	3.35	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	440.9	client	request	3.48	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	459.7	client	request	3.46	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	480.2	client	request	3.62	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	500.9	client	request	3.83	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	520.9	client	request	4.19	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	539.6	client	request	4.12	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	560.8	client	request	4.70	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	580.5	client	request	7.63	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	601.9	client	request	5.09	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	621.2	client	request	9.07	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	640.9	client	request	6.23	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	660.3	client	request	5.59	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	681.2	client	request	5.21	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	700.8	client	request	5.17	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	720.9	client	request	4.36	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	740.5	client	request	5.94	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	770.9	client	request	4.65	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	780.1	client	request	6.33	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	801.7	client	request	5.54	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	820.5	client	request	6.67	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	840.4	client	request	7.13	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	860.8	client	request	4.38	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	880.3	client	request	4.99	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	900.4	client	request	4.12	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	920.6	client	request	5.96	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	940.6	client	request	4.05	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	959.7	client	request	5.26	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	981.3	client	request	11.69	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1003.9	client	request	10.81	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1020.5	client	request	16.32	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1040.3	client	request	4.79	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1060.2	client	request	4.30	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1080.6	client	request	4.19	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1100.9	client	request	2.89	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1120.9	client	request	4.38	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1140.4	client	request	4.51	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1161.0	client	request	4.20	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1180.4	client	request	5.00	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1200.5	client	request	4.79	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1220.4	client	request	4.66	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1241.1	client	request	5.29	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1259.7	client	request	4.48	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1280.2	client	request	6.44	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1300.9	client	request	4.06	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1321.1	client	request	3.73	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1340.5	client	request	4.74	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1359.4	client	request	4.86	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1380.3	client	request	4.44	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1400.8	client	request	3.16	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1421.1	client	request	15.16	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1439.8	client	request	5.85	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1460.9	client	request	5.63	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1480.8	client	request	5.85	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1501.7	client	request	5.35	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1520.0	client	request	19.11	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1539.2	client	request	4.06	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1560.6	client	request	3.77	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1580.6	client	request	6.12	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1600.2	client	request	5.10	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1620.5	client	request	6.03	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1640.7	client	request	4.54	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1660.5	client	request	5.59	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1681.4	client	request	8.62	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1702.1	client	request	4.88	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1721.1	client	request	5.79	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1741.3	client	request	5.51	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1760.7	client	request	4.73	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1780.5	client	request	5.31	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1800.9	client	request	5.44	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1820.5	client	request	5.38	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1841.3	client	request	5.13	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1860.6	client	request	4.66	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1880.4	client	request	8.09	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1901.2	client	request	4.68	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1920.6	client	request	5.20	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1941.2	client	request	4.70	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1961.0	client	request	5.73	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1980.9	client	request	4.91	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.3	pg	query	5.21	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.3	pg	query	23.90	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	40.0	pg	query	44.18	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.2	pg	query	63.46	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	78.6	pg	query	82.78	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	99.8	pg	query	104.50	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	119.6	pg	query	128.42	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	139.5	pg	query	142.80	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	160.8	pg	query	165.69	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	180.2	pg	query	183.87	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	200.7	pg	query	203.19	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	220.4	pg	query	223.82	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	240.7	pg	query	244.00	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	260.1	pg	query	263.22	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	279.5	pg	query	282.63	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	300.8	pg	query	302.20	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	320.5	pg	query	325.25	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	340.4	pg	query	345.49	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	360.8	pg	query	363.17	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	380.3	pg	query	384.25	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	401.6	pg	query	404.22	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	420.4	pg	query	423.70	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	440.9	pg	query	444.36	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	459.7	pg	query	463.13	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	480.2	pg	query	483.83	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	500.9	pg	query	504.77	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	520.9	pg	query	525.11	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	539.6	pg	query	543.70	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	560.8	pg	query	565.45	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	580.5	pg	query	588.17	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	601.9	pg	query	606.99	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	621.2	pg	query	630.26	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	641.0	pg	query	647.18	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	660.3	pg	query	665.84	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	681.2	pg	query	686.42	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	700.8	pg	query	705.96	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	720.9	pg	query	725.26	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	740.5	pg	query	746.40	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	770.9	pg	query	775.53	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	780.1	pg	query	786.41	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	801.8	pg	query	807.28	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	820.5	pg	query	827.13	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	840.4	pg	query	847.51	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	860.8	pg	query	865.19	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	880.3	pg	query	885.28	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	900.4	pg	query	904.48	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	920.6	pg	query	926.60	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	940.6	pg	query	944.64	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	959.7	pg	query	964.98	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	981.3	pg	query	993.00	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1003.9	pg	query	1014.74	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1020.5	pg	query	1036.84	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1040.3	pg	query	1045.12	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1060.2	pg	query	1064.53	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1080.6	pg	query	1084.80	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1100.9	pg	query	1103.78	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1120.9	pg	query	1125.26	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1140.4	pg	query	1144.90	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1161.0	pg	query	1165.23	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1180.4	pg	query	1185.35	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1200.5	pg	query	1205.24	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1220.4	pg	query	1225.01	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1241.1	pg	query	1246.44	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1259.7	pg	query	1264.20	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1280.2	pg	query	1286.68	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1300.9	pg	query	1304.98	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1321.1	pg	query	1324.80	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1340.5	pg	query	1345.27	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1359.4	pg	query	1364.26	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1380.3	pg	query	1384.76	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1400.8	pg	query	1404.00	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1421.1	pg	query	1436.30	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1439.8	pg	query	1445.68	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1460.9	pg	query	1466.55	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1480.8	pg	query	1486.65	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1501.7	pg	query	1507.05	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1520.0	pg	query	1539.15	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1539.2	pg	query	1543.26	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1560.6	pg	query	1564.33	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1580.6	pg	query	1586.75	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1600.2	pg	query	1605.33	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1620.5	pg	query	1626.53	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1640.7	pg	query	1645.25	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1660.5	pg	query	1666.04	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1681.4	pg	query	1689.96	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1702.1	pg	query	1706.98	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1721.1	pg	query	1726.88	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1741.3	pg	query	1746.79	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1760.7	pg	query	1765.41	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1780.5	pg	query	1785.78	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1800.9	pg	query	1806.33	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1820.5	pg	query	1825.86	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1841.3	pg	query	1846.43	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1860.6	pg	query	1865.26	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1880.4	pg	query	1888.48	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1901.2	pg	query	1905.86	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1920.6	pg	query	1925.81	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1941.2	pg	query	1945.87	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1961.0	pg	query	1966.71	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1980.9	pg	query	1985.80	size=1
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1985.8	client	elapsed_ms	1985.8	requests=100 gap_ms=20
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	100	no batcher
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	4.79	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	16.32	
+bt/sparse-off	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	mean_batch	1.0	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	all	config	proxy_delay_ms=1 each way	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rtt_p50_ms	3.48	through the 1 ms each-way proxy
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1.4	client	request	16.51	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	19.1	client	request	15.33	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	39.6	client	request	17.31	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	59.2	client	request	15.30	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	80.2	client	request	22.87	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	100.2	client	request	19.76	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	119.8	client	request	17.15	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	139.3	client	request	17.06	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	159.6	client	request	19.07	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	178.7	client	request	17.75	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	200.0	client	request	17.54	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	219.9	client	request	16.95	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	239.1	client	request	13.79	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	259.8	client	request	17.63	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	279.0	client	request	16.41	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	299.9	client	request	19.08	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	319.0	client	request	18.69	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	338.9	client	request	17.53	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	359.9	client	request	15.96	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	379.4	client	request	16.41	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	399.4	client	request	16.83	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	419.7	client	request	16.23	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	439.4	client	request	15.42	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	459.3	client	request	15.44	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	479.3	client	request	14.80	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	499.8	client	request	18.82	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	518.6	client	request	15.99	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	538.8	client	request	15.53	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	560.0	client	request	15.97	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	579.3	client	request	15.88	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	599.8	client	request	17.01	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	619.1	client	request	17.71	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	639.1	client	request	15.92	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	659.5	client	request	14.71	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	680.0	client	request	16.26	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	699.7	client	request	18.17	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	719.0	client	request	15.00	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	739.7	client	request	16.03	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	759.2	client	request	16.96	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	779.3	client	request	16.75	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	799.5	client	request	19.17	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	818.7	client	request	18.96	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	838.8	client	request	16.99	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	859.3	client	request	16.53	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	881.3	client	request	24.99	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	902.0	client	request	15.79	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	919.0	client	request	14.81	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	939.5	client	request	17.03	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	960.0	client	request	14.76	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	979.5	client	request	15.05	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1000.3	client	request	19.39	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1019.2	client	request	17.34	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1038.8	client	request	16.51	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1059.9	client	request	20.26	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1078.8	client	request	16.61	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1100.1	client	request	14.68	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1119.6	client	request	17.22	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1139.3	client	request	17.38	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1159.0	client	request	17.06	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1182.4	client	request	17.26	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1199.4	client	request	20.72	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1219.8	client	request	21.27	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1239.2	client	request	17.57	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1259.4	client	request	18.50	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1279.1	client	request	16.47	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1299.0	client	request	16.23	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1320.3	client	request	20.74	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1338.9	client	request	17.84	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1359.7	client	request	17.33	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1379.3	client	request	14.84	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1399.9	client	request	17.84	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1418.9	client	request	16.99	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1439.5	client	request	16.47	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1459.3	client	request	15.42	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1479.4	client	request	18.61	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1499.2	client	request	16.46	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1518.9	client	request	13.88	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1539.6	client	request	17.36	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1559.3	client	request	16.66	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1580.7	client	request	18.65	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1599.1	client	request	19.29	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1619.6	client	request	16.15	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1639.2	client	request	16.36	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1660.2	client	request	14.96	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1680.0	client	request	17.47	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1699.8	client	request	17.12	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1719.3	client	request	16.96	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1739.8	client	request	15.98	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1759.2	client	request	17.60	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1782.5	client	request	20.09	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1801.0	client	request	20.47	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1820.0	client	request	16.50	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1840.0	client	request	13.88	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1859.5	client	request	15.50	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1879.6	client	request	15.85	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1900.0	client	request	18.74	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1918.6	client	request	20.04	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1938.7	client	request	22.21	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1961.0	client	request	16.65	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1978.8	client	request	15.87	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	12.8	pg	query	17.73	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	30.2	pg	query	34.42	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	50.8	pg	query	56.92	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	70.4	pg	query	74.53	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	91.5	pg	query	102.92	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	110.8	pg	query	119.94	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	132.3	pg	query	136.85	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	150.5	pg	query	156.27	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	170.9	pg	query	178.62	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	190.1	pg	query	196.38	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	211.2	pg	query	217.46	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	231.0	pg	query	236.77	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	249.3	pg	query	252.88	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	270.9	pg	query	277.44	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	290.4	pg	query	295.39	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	311.0	pg	query	318.90	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	331.7	pg	query	337.63	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	349.7	pg	query	356.35	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	371.0	pg	query	375.79	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	390.2	pg	query	395.81	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	410.7	pg	query	416.20	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	430.9	pg	query	435.95	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	450.5	pg	query	454.79	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	470.4	pg	query	474.77	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	490.4	pg	query	494.11	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	510.8	pg	query	518.60	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	529.7	pg	query	534.59	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	549.8	pg	query	554.29	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	571.1	pg	query	575.92	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	590.4	pg	query	595.16	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	610.9	pg	query	616.77	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	629.4	pg	query	636.76	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	650.2	pg	query	655.00	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	670.6	pg	query	674.25	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	691.1	pg	query	696.21	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	710.8	pg	query	717.85	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	730.1	pg	query	734.02	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	750.8	pg	query	755.72	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	770.2	pg	query	776.12	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	790.4	pg	query	796.04	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	810.5	pg	query	818.63	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	832.5	pg	query	837.61	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	850.1	pg	query	855.75	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	870.2	pg	query	875.75	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	893.3	pg	query	906.25	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	913.1	pg	query	917.72	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	930.1	pg	query	933.73	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	950.7	pg	query	956.49	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	971.2	pg	query	974.76	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	988.9	pg	query	994.51	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1011.4	pg	query	1019.61	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1030.9	pg	query	1036.54	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1049.7	pg	query	1055.27	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1072.1	pg	query	1080.16	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1089.8	pg	query	1095.39	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1110.6	pg	query	1114.76	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1130.8	pg	query	1136.67	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1150.3	pg	query	1156.60	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1169.9	pg	query	1176.05	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1194.2	pg	query	1199.64	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1210.1	pg	query	1220.09	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1232.7	pg	query	1240.96	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1250.3	pg	query	1256.72	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1270.8	pg	query	1277.83	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1290.1	pg	query	1295.54	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1309.8	pg	query	1315.25	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1331.4	pg	query	1340.92	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1350.2	pg	query	1356.73	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1371.4	pg	query	1377.00	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1390.0	pg	query	1394.12	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1410.2	pg	query	1417.69	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1430.8	pg	query	1435.90	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1450.6	pg	query	1455.91	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1469.5	pg	query	1474.72	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1491.6	pg	query	1497.95	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1510.3	pg	query	1515.59	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1529.4	pg	query	1532.72	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1550.7	pg	query	1556.92	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1570.2	pg	query	1575.96	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1591.9	pg	query	1599.38	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1610.5	pg	query	1618.35	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1631.6	pg	query	1635.73	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1650.4	pg	query	1655.52	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1670.8	pg	query	1675.09	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1691.5	pg	query	1697.46	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1710.8	pg	query	1716.93	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1731.2	pg	query	1736.24	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1750.1	pg	query	1755.71	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1770.4	pg	query	1776.78	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1793.7	pg	query	1802.58	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1811.7	pg	query	1821.46	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1831.6	pg	query	1836.53	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1850.3	pg	query	1853.86	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1870.5	pg	query	1875.04	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1890.7	pg	query	1895.44	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1911.1	pg	query	1918.73	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1933.7	pg	query	1938.63	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1949.8	pg	query	1960.85	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1972.3	pg	query	1977.60	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1989.9	pg	query	1994.66	size=1
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1994.7	client	elapsed_ms	1994.7	requests=100 gap_ms=20
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	queries	100	maxWaitMs=10 maxBatchSize=100
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p50_ms	16.96	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p99_ms	22.87	
+bt/sparse-10	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	mean_batch	1.0	

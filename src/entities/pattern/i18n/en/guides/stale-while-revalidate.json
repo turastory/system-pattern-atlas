@@ -39,6 +39,7 @@
   "alternatives": [
     {
       "name": "Request Coalescing",
+      "slug": "request-coalescing",
       "reason": "Merges concurrent misses on one key into one origin request. It works on an empty cache too, but the other requests wait for that answer. nginx proxy_cache_lock applies only to new elements: in the recorded local run, 20 requests for an expired element all went to the origin even with the lock on."
     },
     {

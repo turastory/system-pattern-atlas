@@ -1,0 +1,50 @@
+{
+  "whenToUse": [
+    "When many rows go in at once. The PostgreSQL docs say to commit once at the end of many INSERTs and, where possible, to load with one COPY. In the recorded local run, 5000 rows took 4.8 s with an INSERT per row, 121 ms with INSERTs of 100 rows and 19 ms with COPY.",
+    "When every item of a list needs the same lookup. DataLoader coalesces the individual loads within a single frame of execution into one call of a batch function. In the recorded local run, 100 loads from one loop over one connection took 417 ms with a query per load and 6.6 ms gathered into one IN query.",
+    "When the round trip to the database or another service is long. The libpq docs say 100 statements sent one by one to a server 300 ms away take 30 s in network latency alone, and as little as 0.3 s with pipelining. In the recorded local run, with a proxy lengthening the round trip (measured p50 3.6 to 5.0 ms), an INSERT per row took 24.5 s and INSERTs of 100 rows 273 ms."
+  ],
+  "whenNotToUse": [
+    "When requests are rare and latency matters. A batch window makes the first request wait even when there is nothing to gather. In the recorded local run, loads arriving every 20 ms had a p50 of 4.8 ms without batching and 17 ms with maxWaitMs 10.",
+    "When each row must succeed or fail on its own. A statement or a COPY fails as a whole. In the recorded local run, one bad row cost a whole 100-row statement, and a COPY left 0 rows. PostgreSQL 17's ON_ERROR ignore skips only input conversion errors, in COPY FROM with text or csv format.",
+    "When the next request depends on the previous one's result. If a result is needed to build the next request, there is nothing to gather. The libpq docs say that even with pipelining the client then has to add a synchronization point and wait a full round trip."
+  ],
+  "cases": [
+    {
+      "title": "PostgreSQL bulk loading",
+      "scenario": "The docs say to turn off autocommit and commit once at the end of many INSERTs, and better still to load with one COPY. COPY is less flexible than INSERT but has far less overhead for large loads, and is almost always faster than INSERT even with PREPARE and one transaction.",
+      "sourceLabel": "PostgreSQL 17 docs: Populating a Database",
+      "sourceUrl": "https://www.postgresql.org/docs/17/populate.html"
+    },
+    {
+      "title": "DataLoader (GraphQL)",
+      "scenario": "In a GraphQL server it gathers the individual loads resolvers make during one frame of execution and sends them in one call of the batch function. A key loaded once is cached and not asked for again, and maxBatchSize (Infinity by default) limits the batch size.",
+      "sourceLabel": "graphql/dataloader README",
+      "sourceUrl": "https://github.com/graphql/dataloader"
+    },
+    {
+      "title": "Kafka producer",
+      "scenario": "Groups records that arrive between request transmissions into one batch per partition. A batch goes out as soon as batch.size (16384 bytes by default) is reached, otherwise after linger.ms. The linger.ms default changed from 0 to 5 ms in Kafka 4.0.",
+      "sourceLabel": "Apache Kafka 4.1 docs: Producer configs",
+      "sourceUrl": "https://kafka.apache.org/41/configuration/producer-configs/"
+    },
+    {
+      "title": "Oracle Coherence write-behind",
+      "scenario": "Changes written to the cache are written to the data source later, by a different thread. CacheStore.storeAll can combine writes to multiple cache entries into a single database transaction, which the docs call write-combining.",
+      "sourceLabel": "Oracle Coherence 14.1.1: Caching Data Sources",
+      "sourceUrl": "https://docs.oracle.com/en/middleware/standalone/coherence/14.1.1.2206/develop-applications/caching-data-sources.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Request Coalescing",
+      "slug": "request-coalescing",
+      "reason": "Instead of gathering requests for different keys, it merges concurrent requests for the same key. The origin is called once and the rest wait for that result. DataLoader does both, asking for a key repeated in one batch only once."
+    },
+    {
+      "name": "Write-Behind Cache",
+      "slug": "write-behind",
+      "reason": "Writes go to the cache first and reach the database later, in groups. The writer does not wait for the database; in exchange, changes not yet written exist only in the cache."
+    }
+  ]
+}

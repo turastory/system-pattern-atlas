@@ -48,6 +48,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "요청 합치기",
+      slug: "request-coalescing",
       reason:
         "같은 키의 동시 미스를 하나로 합칩니다. 원본에는 한 번만 가고 나머지는 그 결과를 받습니다. nginx proxy_cache_lock, Go singleflight, Varnish의 대기 목록이 이 방식입니다.",
     },

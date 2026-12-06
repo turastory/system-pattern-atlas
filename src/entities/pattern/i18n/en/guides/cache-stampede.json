@@ -38,6 +38,7 @@
   "alternatives": [
     {
       "name": "Request Coalescing",
+      "slug": "request-coalescing",
       "reason": "Merge concurrent misses for the same key into one. The origin sees one request and the rest get its result. The nginx proxy_cache_lock directive, Go singleflight and the Varnish waiting list work this way."
     },
     {

@@ -57,6 +57,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "배칭",
+      slug: "batching",
       reason:
         "여러 쓰기를 한 문장이나 한 트랜잭션으로 묶는 기법입니다. 라이트 비하인드의 플러시가 이것을 씁니다.",
     },

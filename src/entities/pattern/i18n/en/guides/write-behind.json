@@ -44,6 +44,7 @@
     },
     {
       "name": "Batching",
+      "slug": "batching",
       "reason": "Groups several writes into one statement or transaction. The write-behind flush uses it."
     },
     {

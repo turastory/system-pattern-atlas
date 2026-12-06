@@ -49,6 +49,7 @@
     },
     {
       "name": "Request Coalescing",
+      "slug": "request-coalescing",
       "reason": "Merge concurrent requests for the same resource into one. However many requests wake up, the origin sees one. The form used in front of a cache is covered under cache stampede."
     },
     {

@@ -56,6 +56,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "요청 합치기",
+      slug: "request-coalescing",
       reason:
         "같은 키의 동시 로드를 하나로 묶는 일만 애플리케이션 코드에서 할 수 있습니다. Go의 singleflight는 키마다 실행을 하나로 두고, 중복 호출자는 그 결과를 함께 받습니다.",
     },

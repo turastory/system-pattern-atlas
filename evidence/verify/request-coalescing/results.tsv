@@ -1,0 +1,478 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	/item requests=50 first_ms=200 fail=none instances=1	
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.3	client	request	219.7	status=200 role=own cache=- instance=0 body=v1
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.5	client	request	219.8	status=200 role=own cache=- instance=0 body=v2
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.6	client	request	219.9	status=200 role=own cache=- instance=0 body=v6
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.7	client	request	219.9	status=200 role=own cache=- instance=0 body=v4
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.8	client	request	220.0	status=200 role=own cache=- instance=0 body=v5
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.9	client	request	220.0	status=200 role=own cache=- instance=0 body=v3
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.0	client	request	238.2	status=200 role=own cache=- instance=0 body=v26
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.1	client	request	238.4	status=200 role=own cache=- instance=0 body=v18
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.3	client	request	238.4	status=200 role=own cache=- instance=0 body=v17
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.3	client	request	245.4	status=200 role=own cache=- instance=0 body=v36
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.4	client	request	245.4	status=200 role=own cache=- instance=0 body=v50
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.5	client	request	238.3	status=200 role=own cache=- instance=0 body=v13
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.6	client	request	245.4	status=200 role=own cache=- instance=0 body=v37
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.7	client	request	242.7	status=200 role=own cache=- instance=0 body=v29
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.8	client	request	242.7	status=200 role=own cache=- instance=0 body=v42
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.9	client	request	238.1	status=200 role=own cache=- instance=0 body=v15
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.9	client	request	238.1	status=200 role=own cache=- instance=0 body=v20
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.0	client	request	242.6	status=200 role=own cache=- instance=0 body=v10
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.0	client	request	238.1	status=200 role=own cache=- instance=0 body=v47
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.1	client	request	238.1	status=200 role=own cache=- instance=0 body=v16
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.1	client	request	242.5	status=200 role=own cache=- instance=0 body=v40
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.2	client	request	245.0	status=200 role=own cache=- instance=0 body=v27
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.2	client	request	245.1	status=200 role=own cache=- instance=0 body=v25
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.3	client	request	242.8	status=200 role=own cache=- instance=0 body=v41
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.3	client	request	226.6	status=200 role=own cache=- instance=0 body=v8
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.4	client	request	245.2	status=200 role=own cache=- instance=0 body=v35
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.4	client	request	242.7	status=200 role=own cache=- instance=0 body=v44
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.5	client	request	242.8	status=200 role=own cache=- instance=0 body=v43
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.6	client	request	242.8	status=200 role=own cache=- instance=0 body=v12
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.6	client	request	237.7	status=200 role=own cache=- instance=0 body=v48
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.7	client	request	245.0	status=200 role=own cache=- instance=0 body=v45
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.7	client	request	237.6	status=200 role=own cache=- instance=0 body=v32
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.8	client	request	237.6	status=200 role=own cache=- instance=0 body=v19
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.8	client	request	242.6	status=200 role=own cache=- instance=0 body=v46
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.9	client	request	242.6	status=200 role=own cache=- instance=0 body=v11
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.9	client	request	237.5	status=200 role=own cache=- instance=0 body=v21
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.3	client	request	237.2	status=200 role=own cache=- instance=0 body=v14
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.4	client	request	237.4	status=200 role=own cache=- instance=0 body=v23
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.5	client	request	237.4	status=200 role=own cache=- instance=0 body=v38
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.6	client	request	237.4	status=200 role=own cache=- instance=0 body=v33
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.6	client	request	225.6	status=200 role=own cache=- instance=0 body=v7
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.7	client	request	244.2	status=200 role=own cache=- instance=0 body=v49
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.7	client	request	241.8	status=200 role=own cache=- instance=0 body=v31
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.8	client	request	241.8	status=200 role=own cache=- instance=0 body=v9
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.8	client	request	241.9	status=200 role=own cache=- instance=0 body=v24
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.9	client	request	241.9	status=200 role=own cache=- instance=0 body=v30
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.9	client	request	241.9	status=200 role=own cache=- instance=0 body=v22
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.0	client	request	237.2	status=200 role=own cache=- instance=0 body=v34
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.0	client	request	242.6	status=200 role=own cache=- instance=0 body=v39
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.1	client	request	243.8	status=200 role=own cache=- instance=0 body=v28
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.5	origin	call	220.6	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	18.4	origin	call	220.6	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.5	origin	call	220.7	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.5	origin	call	220.8	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.5	origin	call	220.8	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.5	origin	call	220.8	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	30.5	origin	call	231.3	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	30.5	origin	call	231.4	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.9	origin	call	237.0	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.9	origin	call	237.0	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.0	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	37.0	origin	call	237.1	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.2	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.2	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.3	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.3	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.3	origin	call	237.4	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	35.9	origin	call	237.5	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.0	origin	call	237.5	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.2	origin	call	237.5	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.0	origin	call	237.6	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.2	origin	call	237.6	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.6	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.7	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.2	origin	call	237.7	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.7	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.5	origin	call	237.7	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.7	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.1	origin	call	237.8	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.4	origin	call	237.8	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.2	origin	call	237.8	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.4	origin	call	237.9	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.4	origin	call	238.3	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.4	origin	call	238.4	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.4	origin	call	238.4	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	37.1	origin	call	238.5	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.5	origin	call	238.5	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	37.1	origin	call	238.6	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.2	origin	call	238.8	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.2	origin	call	238.9	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.2	origin	call	238.9	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.6	origin	call	239.0	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.5	origin	call	239.0	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.5	origin	call	239.0	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.6	origin	call	239.1	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.6	origin	call	239.2	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.6	origin	call	239.2	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.2	origin	call	239.2	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.3	origin	call	239.3	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	36.9	origin	call	239.3	status=200
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	origin	calls	50	
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	max_latency_ms	245.4	
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	0	
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	file	snippet_sha256	1f200ba66d0980b2d369f01a3e06ef6583b8a98381ce22e48369b66658fe4120	nginx.conf mounted as /etc/nginx/nginx.conf
+rc/none	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	nginx	config_test	nginx: configuration file /etc/nginx/nginx.conf test is successful	nginx -t on nginx 1.30.7
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	/item requests=50 first_ms=200 fail=none instances=1	
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.4	client	request	212.6	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.7	client	request	212.5	status=200 role=leader cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.9	client	request	212.4	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.0	client	request	212.3	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.2	client	request	212.2	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.3	client	request	212.1	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.4	client	request	212.0	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.6	client	request	212.0	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.8	client	request	211.8	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.9	client	request	211.7	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.0	client	request	211.6	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.1	client	request	211.6	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.2	client	request	211.5	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.3	client	request	211.4	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.4	client	request	211.4	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.4	client	request	211.3	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.5	client	request	211.3	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.5	client	request	211.3	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.6	client	request	211.2	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.7	client	request	211.2	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.7	client	request	211.1	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.8	client	request	211.1	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.8	client	request	211.1	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.9	client	request	211.0	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.0	client	request	211.0	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.0	client	request	210.9	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.1	client	request	210.9	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.2	client	request	210.9	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.2	client	request	210.8	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.3	client	request	210.8	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.3	client	request	210.8	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.4	client	request	210.7	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.4	client	request	210.7	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.5	client	request	210.7	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.9	client	request	210.3	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.1	client	request	210.1	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.3	client	request	210.0	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.4	client	request	209.8	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.5	client	request	209.7	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.6	client	request	209.7	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.7	client	request	209.7	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.7	client	request	209.6	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.8	client	request	209.6	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.8	client	request	209.5	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.9	client	request	209.5	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.0	client	request	209.4	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.1	client	request	209.3	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.2	client	request	209.3	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.3	client	request	209.2	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.3	client	request	209.2	status=200 role=joined cache=- instance=0 body=v1
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	13.7	origin	call	214.1	status=200
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	origin	calls	1	
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	max_latency_ms	212.6	
+rc/coalesce	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	0	
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	/item requests=39 first_ms=3000 fail=none instances=1	
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.4	client	request	3007.6	status=200 role=leader cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.7	client	request	3009.0	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.9	client	request	3009.2	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.0	client	request	3009.3	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.2	client	request	3009.4	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.3	client	request	3009.4	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.4	client	request	3009.4	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.5	client	request	3009.5	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.7	client	request	3009.5	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.8	client	request	3009.5	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	100.2	client	request	2912.2	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	199.7	client	request	2812.8	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	300.3	client	request	2712.3	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	399.4	client	request	2613.3	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	499.8	client	request	2512.9	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	600.4	client	request	2412.8	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	699.7	client	request	2313.6	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	800.1	client	request	2213.3	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	899.7	client	request	2113.7	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1000.0	client	request	2013.5	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1100.3	client	request	1913.3	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1199.2	client	request	1814.5	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1300.6	client	request	1713.3	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1400.3	client	request	1613.7	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1499.8	client	request	1514.2	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1599.6	client	request	1414.5	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1699.5	client	request	1314.6	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1800.1	client	request	1214.3	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1899.8	client	request	1114.7	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2000.4	client	request	1014.2	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2100.2	client	request	914.5	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2199.8	client	request	814.9	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2300.1	client	request	714.7	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2400.1	client	request	614.7	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2499.7	client	request	515.3	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2600.6	client	request	414.5	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2699.5	client	request	315.6	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2800.1	client	request	215.1	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2899.4	client	request	115.9	status=200 role=joined cache=- instance=0 body=v1
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	8.2	origin	call	3008.8	status=200
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	origin	calls	1	
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	max_latency_ms	3009.5	
+rc/slow-leader	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	0	
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	/item requests=39 first_ms=3000 fail=none instances=1	
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.4	client	request	3009.5	status=200 role=leader cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.7	client	request	3009.4	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.8	client	request	3009.3	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.0	client	request	3009.2	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.1	client	request	3009.1	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.2	client	request	3009.1	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.4	client	request	3009.1	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.5	client	request	3008.9	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.7	client	request	3008.9	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.8	client	request	3008.8	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	100.1	client	request	2911.8	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	200.5	client	request	2811.4	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	299.6	client	request	2712.4	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.1	client	request	2612.0	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	500.2	client	request	2512.0	status=200 role=joined cache=- instance=0 body=v1
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	600.8	client	request	211.6	status=200 role=leader cache=- instance=0 body=v2
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	700.6	client	request	112.0	status=200 role=joined cache=- instance=0 body=v2
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	800.9	client	request	216.6	status=200 role=leader cache=- instance=0 body=v3
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	899.4	client	request	116.8	status=200 role=joined cache=- instance=0 body=v3
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1000.7	client	request	16.1	status=200 role=joined cache=- instance=0 body=v3
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1099.9	client	request	206.6	status=200 role=leader cache=- instance=0 body=v4
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1200.6	client	request	106.9	status=200 role=joined cache=- instance=0 body=v4
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1300.2	client	request	12.2	status=200 role=joined cache=- instance=0 body=v4
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1401.4	client	request	209.5	status=200 role=leader cache=- instance=0 body=v5
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1501.0	client	request	110.3	status=200 role=joined cache=- instance=0 body=v5
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1599.7	client	request	11.6	status=200 role=joined cache=- instance=0 body=v5
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1700.4	client	request	205.8	status=200 role=leader cache=- instance=0 body=v6
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1800.7	client	request	105.6	status=200 role=joined cache=- instance=0 body=v6
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1899.4	client	request	7.0	status=200 role=joined cache=- instance=0 body=v6
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2000.9	client	request	205.8	status=200 role=leader cache=- instance=0 body=v7
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2100.3	client	request	106.4	status=200 role=joined cache=- instance=0 body=v7
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2199.4	client	request	7.5	status=200 role=joined cache=- instance=0 body=v7
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2300.3	client	request	207.0	status=200 role=leader cache=- instance=0 body=v8
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2400.7	client	request	106.7	status=200 role=joined cache=- instance=0 body=v8
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2500.7	client	request	6.8	status=200 role=joined cache=- instance=0 body=v8
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2600.4	client	request	206.6	status=200 role=leader cache=- instance=0 body=v9
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2700.2	client	request	106.9	status=200 role=joined cache=- instance=0 body=v9
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2800.2	client	request	7.1	status=200 role=joined cache=- instance=0 body=v9
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2910.7	client	request	211.5	status=200 role=leader cache=- instance=0 body=v10
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	608.9	origin	call	809.1	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	815.8	origin	call	1017.1	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1107.6	origin	call	1308.1	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1409.7	origin	call	1610.6	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1707.7	origin	call	1908.5	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2008.7	origin	call	2209.3	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2308.5	origin	call	2508.9	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2608.5	origin	call	2808.8	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	8.1	origin	call	3008.3	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2922.0	origin	call	3123.0	status=200
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	origin	calls	10	
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	max_latency_ms	3009.5	
+rc/max-age	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	0	
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	/item requests=60 first_ms=200 fail=first instances=1	
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.4	client	request	209.4	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.7	client	request	209.3	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.8	client	request	209.3	status=502 role=leader cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.9	client	request	209.2	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.1	client	request	209.2	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.2	client	request	209.1	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.3	client	request	209.3	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.4	client	request	209.2	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.6	client	request	209.0	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.8	client	request	208.9	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.0	client	request	208.8	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.1	client	request	208.7	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.2	client	request	208.6	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.3	client	request	208.5	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.3	client	request	208.5	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.4	client	request	208.4	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.5	client	request	208.4	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.5	client	request	208.4	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.6	client	request	208.3	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.6	client	request	208.3	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.7	client	request	208.3	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.8	client	request	208.2	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.8	client	request	208.2	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.9	client	request	208.2	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.0	client	request	208.0	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.2	client	request	207.9	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.3	client	request	207.8	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.3	client	request	207.8	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.4	client	request	207.7	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.5	client	request	207.7	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.6	client	request	207.6	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.6	client	request	207.6	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.7	client	request	207.5	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.8	client	request	207.5	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.2	client	request	207.1	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.3	client	request	207.0	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.4	client	request	206.9	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.5	client	request	206.9	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.5	client	request	206.8	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.6	client	request	206.8	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.7	client	request	206.8	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.7	client	request	206.7	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.8	client	request	206.7	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.8	client	request	206.7	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.9	client	request	206.6	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.9	client	request	206.6	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.0	client	request	206.5	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.1	client	request	206.5	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.1	client	request	206.5	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	6.2	client	request	206.4	status=502 role=joined cache=- instance=0 body=-
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	399.8	client	request	204.5	status=200 role=leader cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.1	client	request	204.4	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.2	client	request	204.3	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.3	client	request	204.3	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.6	client	request	204.1	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.8	client	request	204.0	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	400.9	client	request	203.9	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	401.0	client	request	204.6	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	401.1	client	request	203.7	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	401.2	client	request	203.6	status=200 role=joined cache=- instance=0 body=v2
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	9.3	origin	call	210.3	status=500
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	404.5	origin	call	605.8	status=200
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	origin	calls	2	
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	max_latency_ms	209.4	
+rc/error	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	50	
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	all	config	/item requests=48 first_ms=200 fail=none instances=4	
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.3	client	request	223.0	status=200 role=leader cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.5	client	request	249.9	status=200 role=leader cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.6	client	request	223.0	status=200 role=leader cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.8	client	request	222.9	status=200 role=leader cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	1.9	client	request	222.9	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.0	client	request	249.5	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.1	client	request	222.9	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.3	client	request	222.8	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.4	client	request	222.4	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.5	client	request	249.0	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.6	client	request	222.5	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.7	client	request	222.5	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.8	client	request	222.5	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	2.9	client	request	248.7	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.0	client	request	222.4	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.1	client	request	222.3	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.2	client	request	222.2	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.2	client	request	248.4	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.3	client	request	222.3	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.3	client	request	222.3	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.4	client	request	222.1	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.4	client	request	248.2	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.5	client	request	222.1	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.6	client	request	222.6	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.6	client	request	222.0	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.7	client	request	248.0	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.7	client	request	222.5	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.8	client	request	222.5	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.9	client	request	222.3	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	3.9	client	request	247.8	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.0	client	request	222.4	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.0	client	request	222.3	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.1	client	request	222.2	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.2	client	request	247.6	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.2	client	request	222.2	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.7	client	request	221.8	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.8	client	request	221.6	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.8	client	request	247.0	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	4.9	client	request	221.7	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.0	client	request	221.7	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.0	client	request	221.5	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.1	client	request	246.8	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.1	client	request	221.6	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.2	client	request	221.6	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.2	client	request	221.4	status=200 role=joined cache=- instance=0 body=v3
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.3	client	request	246.6	status=200 role=joined cache=- instance=1 body=v4
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.3	client	request	221.5	status=200 role=joined cache=- instance=2 body=v1
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	5.4	client	request	221.4	status=200 role=joined cache=- instance=3 body=v2
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	20.6	origin	call	221.8	status=200
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	22.5	origin	call	223.3	status=200
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	22.5	origin	call	223.3	status=200
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	51.3	origin	call	252.7	status=200
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	origin	calls	4	
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	max_latency_ms	249.9	
+rc/instances	2026-12-06	debian:trixie-slim+go1.26.0	go1.26.0	0.0	client	errors	0	
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/item requests=48 first_ms=200 fail=none instances=4	
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	1.3	client	request	217.2	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	1.5	client	request	524.7	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	1.6	client	request	528.4	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	1.8	client	request	524.5	status=200 role=leader cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	2.0	client	request	216.7	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	2.2	client	request	524.4	status=200 role=leader cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	2.4	client	request	527.8	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	2.6	client	request	524.2	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	2.8	client	request	215.9	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	2.9	client	request	524.0	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.0	client	request	528.2	status=200 role=leader cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.1	client	request	523.9	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.2	client	request	215.6	status=200 role=leader cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.3	client	request	523.8	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.3	client	request	526.9	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.4	client	request	523.9	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.5	client	request	215.4	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.5	client	request	523.7	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.6	client	request	526.8	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.6	client	request	524.0	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.7	client	request	215.2	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.8	client	request	523.6	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.8	client	request	527.6	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.9	client	request	524.0	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	3.9	client	request	215.1	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.0	client	request	523.8	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.0	client	request	526.4	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.1	client	request	523.9	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.1	client	request	214.9	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.2	client	request	523.8	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.2	client	request	526.5	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.3	client	request	526.4	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.4	client	request	214.7	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.4	client	request	523.7	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.5	client	request	526.3	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.8	client	request	523.5	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	4.9	client	request	214.2	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.0	client	request	523.2	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.1	client	request	525.8	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.2	client	request	523.4	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.2	client	request	214.0	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.3	client	request	523.1	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.3	client	request	525.7	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.3	client	request	523.9	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.4	client	request	213.8	status=200 role=joined cache=- instance=0 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.5	client	request	523.2	status=200 role=joined cache=- instance=1 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.5	client	request	525.7	status=200 role=joined cache=- instance=2 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	5.6	client	request	524.4	status=200 role=joined cache=- instance=3 body=v1
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	19.1	origin	call	219.5	status=200
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	0.0	origin	calls	1	
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	0.0	client	max_latency_ms	528.4	
+rc/nginx-lock	2026-12-06	nginx:stable-alpine	1.30.7	0.0	client	errors	0	
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	0.0	all	config	/short/data requests=20 first_ms=3000 fail=none instances=1	
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1.3	client	request	1215.3	status=200 role=- cache=MISS instance=0 body=v5
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1.4	client	request	1215.8	status=200 role=- cache=MISS instance=0 body=v4
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1.6	client	request	1215.9	status=200 role=- cache=MISS instance=0 body=v2
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1.7	client	request	3014.0	status=200 role=- cache=MISS instance=0 body=v1
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1.8	client	request	1215.9	status=200 role=- cache=MISS instance=0 body=v12
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1.9	client	request	1216.8	status=200 role=- cache=MISS instance=0 body=v11
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.0	client	request	1215.9	status=200 role=- cache=MISS instance=0 body=v10
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.2	client	request	1216.6	status=200 role=- cache=MISS instance=0 body=v9
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.4	client	request	1216.9	status=200 role=- cache=MISS instance=0 body=v8
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.5	client	request	1216.5	status=200 role=- cache=MISS instance=0 body=v13
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.5	client	request	1215.5	status=200 role=- cache=MISS instance=0 body=v7
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.6	client	request	1215.6	status=200 role=- cache=MISS instance=0 body=v16
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.7	client	request	1216.3	status=200 role=- cache=MISS instance=0 body=v15
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.8	client	request	1216.5	status=200 role=- cache=MISS instance=0 body=v17
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.9	client	request	1216.3	status=200 role=- cache=MISS instance=0 body=v14
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	2.9	client	request	1215.5	status=200 role=- cache=MISS instance=0 body=v18
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	3.0	client	request	1215.5	status=200 role=- cache=MISS instance=0 body=v19
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	3.1	client	request	1220.5	status=200 role=- cache=MISS instance=0 body=v3
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	3.1	client	request	1215.5	status=200 role=- cache=MISS instance=0 body=v6
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	3.2	client	request	1215.5	status=200 role=- cache=MISS instance=0 body=v20
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.3	origin	call	1214.1	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.0	origin	call	1214.1	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.3	origin	call	1214.2	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.0	origin	call	1214.3	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.4	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.5	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1012.8	origin	call	1214.5	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.0	origin	call	1214.6	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.1	origin	call	1214.6	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.6	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.6	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.7	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.1	origin	call	1214.7	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.7	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.7	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.7	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.1	origin	call	1214.7	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.2	origin	call	1214.8	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	1013.0	origin	call	1214.9	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	8.9	origin	call	3010.9	status=200
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	0.0	origin	calls	20	
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	0.0	client	max_latency_ms	3014.0	
+rc/lock-timeout	2026-12-06	nginx:stable-alpine	1.30.7	0.0	client	errors	0	

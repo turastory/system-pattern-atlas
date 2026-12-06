@@ -39,6 +39,7 @@ export const STORY: Record<
       {
         term: "요청 합치기",
         gloss: "같은 키를 동시에 요청하면 원본 읽기를 한 번만 하고 결과를 나눠 받는 방식입니다.",
+        slug: "request-coalescing",
       },
       {
         term: "expireAfterWrite",
@@ -135,6 +136,7 @@ export const STORY: Record<
       {
         term: "Request coalescing",
         gloss: "Concurrent requests for the same key share one read of the source and its result.",
+        slug: "request-coalescing",
       },
       {
         term: "expireAfterWrite",

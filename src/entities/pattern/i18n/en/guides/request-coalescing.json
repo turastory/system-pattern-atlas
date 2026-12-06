@@ -1,0 +1,56 @@
+{
+  "origin": "Go's golang.org/x/sync/singleflight calls it duplicate function call suppression. The Amazon CloudFront and Fastly docs call merging simultaneous requests for one object into a single origin request request collapsing. The Varnish docs say Varnish sends one request to the backend for a page several clients request and places the others on hold, and that some products call this request coalescing.",
+  "whenToUse": [
+    "When concurrent requests for the same key hit a slow origin. singleflight keeps one execution in flight per key, and a duplicate caller waits for the original to complete and receives the same results. In the recorded local run, 50 requests for one key made 50 origin calls without coalescing and 1 with this page's Group.",
+    "When the origin must be protected the moment a cache entry is missing. If more requests with the same cache key arrive before CloudFront receives the response to the first, it pauses instead of forwarding them and sends the first response to all of them. With proxy_cache_lock on, nginx lets one request at a time populate a new cache element.",
+    "When many users read the same data at the same time. Discord's data services query the database once when multiple users request the same row at the same time. Consistent hash-based routing by channel ID sends requests for the same channel to the same instance, which makes coalescing more effective."
+  ],
+  "whenNotToUse": [
+    "When origin latency has a long tail. Joined requests wait until the leader's call finishes. In the recorded local run, with the first origin call taking 3 s, the origin served one call, yet 30 of 39 requests waited over 1 s.",
+    "When errors are frequent and each request should retry on its own. Joined requests get the leader's error too. In the recorded local run, a first origin call answering 500 gave all 50 concurrent requests a 502.",
+    "When requests with the same key must still get different responses. Coalescing gives one result per key. CloudFront collapses only requests that share a cache key, and forwards every request whose cache key differs because of headers or cookies."
+  ],
+  "cases": [
+    {
+      "title": "nginx proxy_cache_lock",
+      "scenario": "When on, one request at a time populates a new cache element from the origin, and other requests for that element wait for the response to appear in the cache or for the lock to be released. After proxy_cache_lock_timeout (5 s by default) the request is passed to the origin but its response is not cached; if the populating request has not completed within proxy_cache_lock_age (5 s by default), one more request may go through.",
+      "sourceLabel": "nginx docs: ngx_http_proxy_module",
+      "sourceUrl": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html"
+    },
+    {
+      "title": "Amazon CloudFront",
+      "scenario": "A request for an object missing or expired at the edge goes to the origin at once; if more requests with the same cache key arrive before the first response, CloudFront pauses them and sends the first response to all. In logs the first request is a Miss and the collapsed ones are Hits. The managed policy CachingDisabled turns it off along with caching.",
+      "sourceLabel": "Amazon CloudFront: Request and response behavior for custom origins",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html"
+    },
+    {
+      "title": "Fastly",
+      "scenario": "Combines multiple requests for the same object into a single request to origin. If that fetch times out, errors or produces an uncacheable response, queued requests go to the origin one after another. For uncacheable responses the docs recommend hit-for-pass so this does not repeat.",
+      "sourceLabel": "Fastly docs: Request collapsing",
+      "sourceUrl": "https://www.fastly.com/documentation/guides/concepts/edge-state/cache/request-collapsing/"
+    },
+    {
+      "title": "Discord data services",
+      "scenario": "Rust services that sit between the API and the ScyllaDB clusters. When multiple users request the same row at the same time, they query the database once. Consistent hash-based routing by channel ID sends all requests for the same channel to the same instance.",
+      "sourceLabel": "Discord: How Discord Stores Trillions of Messages",
+      "sourceUrl": "https://discord.com/blog/how-discord-stores-trillions-of-messages"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Stale-While-Revalidate",
+      "slug": "stale-while-revalidate",
+      "reason": "For an expired entry it serves the stale value at once and asks the origin once in the background. It removes the wait too, but has nothing to serve on an empty cache. In the nginx docs, proxy_cache_lock applies to requests populating a new cache element."
+    },
+    {
+      "name": "Read-Through Cache",
+      "slug": "read-through",
+      "reason": "The cache layer fills misses itself and merges loads of the same key. In Caffeine's LoadingCache, a get for a key that is being loaded waits for that result."
+    },
+    {
+      "name": "Batching",
+      "slug": "batching",
+      "reason": "Instead of merging requests for the same key, it gathers requests for different keys and sends them at once. DataLoader does both: a key repeated in one batch is asked for once."
+    }
+  ]
+}

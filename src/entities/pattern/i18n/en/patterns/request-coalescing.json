@@ -1,0 +1,11 @@
+{
+  "summary": "Merge concurrent requests for the same key and ask the origin once.",
+  "description": "A pattern where, when requests for the same key arrive together, only the first calls the origin and the rest wait for that call in flight and receive the same result. Go's singleflight, nginx proxy_cache_lock and the request collapsing of CloudFront and Fastly work this way. It cuts the requests that pile onto the origin when a cache entry is missing; in exchange joined requests share the first call's latency and errors, and coalescing inside one process does not merge requests that reach other instances.",
+  "aliases": [
+    "singleflight",
+    "request collapsing",
+    "proxy_cache_lock",
+    "duplicate call suppression",
+    "request deduplication"
+  ]
+}

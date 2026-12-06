@@ -62,6 +62,7 @@ export const STORY: Record<
       {
         term: "요청 합치기",
         gloss: "같은 키의 동시 미스를 하나로 합쳐 원본에는 한 번만 보냅니다.",
+        slug: "request-coalescing",
       },
       {
         term: "proxy_cache_lock_timeout",
@@ -175,6 +176,7 @@ export const STORY: Record<
       {
         term: "Request coalescing",
         gloss: "Merges concurrent misses on the same key so the origin is asked only once.",
+        slug: "request-coalescing",
       },
       {
         term: "proxy_cache_lock_timeout",

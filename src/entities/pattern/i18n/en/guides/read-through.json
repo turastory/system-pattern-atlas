@@ -43,6 +43,7 @@
     },
     {
       "name": "Request Coalescing",
+      "slug": "request-coalescing",
       "reason": "Folding concurrent loads of one key into one can be done in application code alone. Go's singleflight keeps one execution per key, and duplicate callers share its result."
     },
     {

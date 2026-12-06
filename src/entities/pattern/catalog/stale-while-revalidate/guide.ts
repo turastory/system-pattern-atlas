@@ -49,6 +49,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "요청 합치기",
+      slug: "request-coalescing",
       reason:
         "같은 키의 동시 미스를 원본 요청 하나로 합칩니다. 빈 캐시에도 쓸 수 있지만 나머지 요청은 그 응답을 기다립니다. nginx proxy_cache_lock은 새 항목에만 적용돼, 기록한 로컬 실행에서 만료된 항목의 요청 20개는 잠금이 있어도 모두 원본으로 갔습니다.",
     },

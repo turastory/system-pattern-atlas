@@ -62,6 +62,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "요청 합치기",
+      slug: "request-coalescing",
       reason:
         "같은 자원을 향한 동시 요청을 하나로 합칩니다. 깨어난 요청이 많아도 원본에는 한 번만 갑니다. 캐시 앞에서 쓰는 형태는 캐시 스탬피드에서 다룹니다.",
     },

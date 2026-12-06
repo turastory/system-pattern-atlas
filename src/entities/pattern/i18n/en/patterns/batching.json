@@ -1,0 +1,12 @@
+{
+  "summary": "Gather small requests and handle them at once to cut round trips.",
+  "description": "A pattern that gathers many small requests and sends them as one. Row-by-row INSERTs become a multi-row INSERT or a PostgreSQL COPY, and a lookup per item becomes one IN query, as DataLoader does. It cuts round trips and commits; in exchange, gathering requests that arrive separately means waiting for a batch window, and a batch succeeds or fails as a whole.",
+  "aliases": [
+    "DataLoader",
+    "bulk insert",
+    "multi-row INSERT",
+    "COPY",
+    "linger.ms",
+    "batch processing"
+  ]
+}
