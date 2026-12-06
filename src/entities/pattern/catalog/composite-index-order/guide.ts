@@ -64,11 +64,13 @@ export const guide: PatternGuide = {
     },
     {
       name: "키셋 페이지네이션",
+      slug: "keyset-pagination",
       reason:
         "정렬 키와 같은 순서의 복합 인덱스가 필요합니다. 마지막으로 본 키 다음부터 인덱스 순서대로 이어 읽기 때문입니다. Shopify는 title로 정렬해 이어 읽으려면 title과 id에 인덱스가 있어야 한다고 적었습니다.",
     },
     {
       name: "실행 계획",
+      slug: "query-execution-plan",
       reason:
         "MySQL EXPLAIN의 key_len은 쓴 키 부분을 보여 줍니다. 복합 키의 몇 번째 컬럼까지 썼는지 알 수 있습니다. 범위 뒤 컬럼도 key_len에 들어갈 수 있어, 실행 기록에서 key_len이 같은 10이어도 읽은 항목은 214개와 3,214개로 달랐습니다. EXPLAIN ANALYZE나 Handler_read_next로 읽은 양을 함께 봅니다.",
     },

@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When a large list is paged deep. OFFSET still reads and throws away the skipped rows on the server. In the recorded local run, the last page of 1,000,000 rows read 1,000,000 rows in 202 ms with OFFSET and 20 rows in 0.013 ms with keyset.",
+    "When rows are inserted or deleted while people page through the list. OFFSET counts positions again on every request, so rows move back or up. Slack wrote that under high write volume the page window can skip or return duplicate results. In the recorded local run, five new rows after page 1 duplicated five rows on OFFSET's page 2, and none with keyset.",
+    "When the screen scrolls infinitely or the API only offers a next page. Keyset cannot jump to an arbitrary page, but a screen that only reads the next page never shows that limit. GitLab's docs say infinite scroll can use keyset pagination without affecting the user experience, since there are no page numbers."
+  ],
+  "whenNotToUse": [
+    "When users must jump straight to a page number. Keyset needs the last key of the previous page to read the next one. Use The Index, Luke! and Slack both say arbitrary pages cannot be fetched.",
+    "When the sort order changes often and each order cannot get its own index. GitLab's docs say the query needs an index covering every ORDER BY column, and Shopify wrote that without one it could be slower than page numbers. In the recorded local run, the keyset page after 500,000 rows on a table without the index read the whole table in 62 ms.",
+    "When the list is small and only the first pages are read. OFFSET's cost grows with the rows it skips. In the recorded local run, the page after 1,000 rows read 1,020 rows in 0.16 ms with OFFSET. GitLab's docs also call offset the easiest way to paginate."
+  ],
+  "cases": [
+    {
+      "title": "Slack Web API: next_cursor",
+      "scenario": "List APIs are paged with a cursor instead of OFFSET. Slack moved to cursors because LIMIT/OFFSET doesn't scale well for large datasets and can skip or duplicate results under high write volume. The cursor is based on a unique, sequential column, and next_cursor in responses is an opaque base64-encoded string, so each endpoint can change what is inside. In exchange, clients can't jump to a specific page.",
+      "sourceLabel": "Slack Engineering: Evolving API Pagination at Slack",
+      "sourceUrl": "https://slack.engineering/evolving-api-pagination-at-slack/"
+    },
+    {
+      "title": "Shopify: relative cursor pagination",
+      "scenario": "The product list API moved from page numbers to relative cursors. On a test shop with 14 million products, offset 100,000 took 2,221.60 ms and remembering the last id took 5.24 ms, while offsets of 1,000,000 and above consistently timed out. Sorting by title stores the id too, since title alone can skip records, with an index on title and id.",
+      "sourceLabel": "Shopify Engineering: Pagination with Relative Cursors",
+      "sourceUrl": "https://shopify.engineering/pagination-relative-cursors"
+    },
+    {
+      "title": "Stripe API: starting_after",
+      "scenario": "List APIs take an object ID as the cursor. The starting_after parameter with the ID of the last object on a page returns the objects after it in reverse chronological order, and ending_before returns the previous page. The limit ranges from 1 to 100, and has_more says whether another page exists.",
+      "sourceLabel": "Stripe API Reference: Pagination",
+      "sourceUrl": "https://docs.stripe.com/api/pagination"
+    },
+    {
+      "title": "GitLab: keyset pagination guidelines",
+      "scenario": "Lists over large tables are paged with keyset pagination. In GitLab's docs example, the page at OFFSET 999980 read 1,000,000 rows to return 20 in 5.5 seconds, while the first page took about 2.1 ms. When the order columns are not distinct, the library adds the primary key id, and because the second-page query that uses the cursor might perform poorly, it is checked along with the first.",
+      "sourceLabel": "GitLab Docs: Pagination guidelines",
+      "sourceUrl": "https://docs.gitlab.com/development/database/pagination_guidelines/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "B-Tree Index",
+      "slug": "b-tree-index",
+      "reason": "Of PostgreSQL's indexes only B-tree produces sorted output. With an index matching ORDER BY, the first n rows of LIMIT n come out without reading the rest."
+    },
+    {
+      "name": "Composite Index Column Order",
+      "slug": "composite-index-order",
+      "reason": "A composite index in the sort order backs the keyset query. ORDER BY created_at DESC, id DESC matches an index on (created_at, id). In the recorded local run, the row value comparison became that index's Index Cond and only 20 rows were read."
+    },
+    {
+      "name": "Query Execution Plan",
+      "slug": "query-execution-plan",
+      "reason": "The rows OFFSET throws away show up in EXPLAIN ANALYZE. The actual rows include the skipped ones. GitLab's docs say the second-page query that uses the cursor might perform poorly, so verify the performance of both the first and the second page."
+    },
+    {
+      "name": "Time-Ordered ID",
+      "slug": "time-ordered-id",
+      "reason": "An id that grows in creation order is a cursor on its own. Being unique and growing with creation, it serves as both the newest-first sort key and the tiebreaker. Slack's example builds the cursor on an auto-incremented primary key id alone, and Shopify calls sorting by id and remembering the last one the easiest way."
+    }
+  ]
+}

@@ -59,6 +59,7 @@
     },
     {
       "name": "Query Execution Plan",
+      "slug": "query-execution-plan",
       "reason": "EXPLAIN shows Using index (MySQL) or an Index Only Scan with its Heap Fetches (PostgreSQL), which confirms whether the index covers the query."
     }
   ]

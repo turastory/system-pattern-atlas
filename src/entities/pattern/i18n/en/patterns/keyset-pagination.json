@@ -1,0 +1,14 @@
+{
+  "summary": "Fetches the next page with a WHERE condition on the last seen key, instead of OFFSET, which scans and discards skipped rows.",
+  "description": "Pagination that puts the last row of the previous page into the WHERE clause and reads on from the next row, as in WHERE (created_at, id) < (last created_at, last id) ORDER BY created_at DESC, id DESC LIMIT n. OFFSET still reads and throws away the skipped rows, so deep pages get slower, and rows changing between pages cause duplicates or gaps. Keyset finds the place after the cursor in an index in the sort order and reads one page. In exchange it needs a tiebreaker such as id to make the order unique, and it cannot jump to an arbitrary page.",
+  "aliases": [
+    "seek method",
+    "cursor pagination",
+    "cursor-based pagination",
+    "no offset",
+    "cursor paging",
+    "starting_after",
+    "next_cursor",
+    "row value comparison"
+  ]
+}

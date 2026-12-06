@@ -74,6 +74,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "실행 계획",
+      slug: "query-execution-plan",
       reason:
         "EXPLAIN의 Using index(MySQL)나 Index Only Scan과 Heap Fetches(PostgreSQL)로 커버링 여부를 확인합니다.",
     },

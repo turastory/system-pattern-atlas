@@ -1,0 +1,64 @@
+{
+  "whenToUse": [
+    "When you need to find the node of a slow query that throws rows away. EXPLAIN ANALYZE shows each node's actual rows and time next to the estimates, and rows dropped by a filter appear as Rows Removed by Filter. In the recorded local run, a lookup with no index had three processes discard 333,300 rows each on average and took 14 ms to return 100 rows.",
+    "When you need to check that a new index is really used. The PostgreSQL docs examine index usage with EXPLAIN and say to always run ANALYZE first. In the recorded local run, creating the index turned the same lookup into a Bitmap Heap Scan and cut 17,242 buffers to 103.",
+    "When a query that was fast yesterday is suddenly slow. A node whose estimated and actual rows differ widely is the lead that statistics no longer match the data. In the recorded local run, stale statistics produced a Nested Loop estimated at 1 row with 100,000 actual, and after ANALYZE a Hash Join took 18 ms instead of 50 ms."
+  ],
+  "whenNotToUse": [
+    "When each query is fast but runs many times. A plan shows the cost of one execution only. How many times a query of the same shape ran is counted by calls in pg_stat_statements.",
+    "When running EXPLAIN ANALYZE on a write query against a production database as is. EXPLAIN ANALYZE really runs the query, so its side effects happen as usual. The PostgreSQL docs suggest wrapping it in BEGIN and ROLLBACK. In the recorded local run, the DELETE inside a transaction removed one customer's 100 orders, which came back after ROLLBACK.",
+    "When judging the production plan from a small development dataset. The PostgreSQL docs say to experiment with real data and that very small test data sets are especially fatal. In the recorded local run, the same query shape went to an Index Scan or a Seq Scan depending only on the status value."
+  ],
+  "cases": [
+    {
+      "title": "GitLab: plans on Database Lab",
+      "scenario": "Plans are read on a clone of the production database. GitLab team members run EXPLAIN (ANALYZE, BUFFERS) on Database Lab Engine, which gives them their own clone of production. GitLab's docs say it guarantees a plan structurally identical to production, while differences in cache state and I/O speed may change timings. Plans are compared by the buffers they used (read and hit), not by timing alone. Statements that modify data run in a transaction that rolls back.",
+      "sourceLabel": "GitLab Docs: Understanding EXPLAIN plans",
+      "sourceUrl": "https://docs.gitlab.com/development/database/understanding_explain_plans/"
+    },
+    {
+      "title": "PostgreSQL auto_explain (docs example)",
+      "scenario": "Plans of slow statements arrive in the log without running EXPLAIN by hand. Statements that run at least auto_explain.log_min_duration have their plans logged. With log_analyze on, per-node timing occurs for every statement, logged or not, which can have an extremely negative impact; turning off log_timing reduces that cost.",
+      "sourceLabel": "PostgreSQL 17 Docs: auto_explain",
+      "sourceUrl": "https://www.postgresql.org/docs/17/auto-explain.html"
+    },
+    {
+      "title": "PostgreSQL docs: examining index usage (docs example)",
+      "scenario": "The plan narrows down why an index goes unused. Run ANALYZE to collect statistics, then read EXPLAIN ANALYZE. For testing, turning off enable_seqscan and enable_nestloop forces another plan; if a sequential scan remains, there is a more fundamental reason, such as a condition that does not match the index.",
+      "sourceLabel": "PostgreSQL 17 Docs: Examining Index Usage",
+      "sourceUrl": "https://www.postgresql.org/docs/17/indexes-examine.html"
+    },
+    {
+      "title": "MySQL 8.4 EXPLAIN ANALYZE (docs example)",
+      "scenario": "The statement runs and each iterator shows the optimizer's expectations next to the execution. Output lists estimated cost and rows, time to the first row, time spent, rows returned and loops. It always uses the TREE format and works with SELECT, multi-table UPDATE and DELETE, and TABLE statements.",
+      "sourceLabel": "MySQL 8.4 Reference Manual: EXPLAIN Statement",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.4/en/explain.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Covering Index",
+      "slug": "covering-index",
+      "reason": "EXPLAIN shows whether an index covers the query. MySQL marks it with Using index in Extra, and PostgreSQL with an Index Only Scan and its Heap Fetches. In the recorded local run, the Index Only Scan on a vacuumed table showed Heap Fetches 0 and 4 buffers."
+    },
+    {
+      "name": "Composite Index Column Order",
+      "slug": "composite-index-order",
+      "reason": "MySQL's key_len in EXPLAIN shows how many parts of a composite key were used. It is the length of the key the optimizer decided to use. The rows actually read are checked with EXPLAIN ANALYZE as well."
+    },
+    {
+      "name": "N+1 Query",
+      "slug": "n-plus-one",
+      "reason": "A problem one plan does not show. Each query is fast and runs many times, so it is found with calls in pg_stat_statements."
+    },
+    {
+      "name": "Keyset Pagination",
+      "slug": "keyset-pagination",
+      "reason": "The rows OFFSET throws away show up in EXPLAIN ANALYZE. The actual rows include the skipped ones. In the recorded local run, the Index Scan for OFFSET 500,000 read 500,020 rows, and the keyset query for the same page read 20."
+    },
+    {
+      "name": "Table Partitioning",
+      "reason": "EXPLAIN shows whether only the needed partitions are read. In PostgreSQL, partitions removed at initialization are counted in Subplans Removed in EXPLAIN, and execution-time pruning shows in loops and (never executed) in EXPLAIN ANALYZE."
+    }
+  ]
+}

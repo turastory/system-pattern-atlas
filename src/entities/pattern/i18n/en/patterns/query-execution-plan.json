@@ -1,0 +1,14 @@
+{
+  "summary": "Shows the plan the optimizer chose, including indexes, join order, and estimated row counts, to diagnose slow queries.",
+  "description": "The tree of nodes that shows how the optimizer decided to run a query. Each node carries how it reads (Seq Scan, Index Scan and so on) or joins, with an estimated cost and an estimated row count. EXPLAIN shows the plan only; EXPLAIN ANALYZE actually runs the query and adds each node's actual rows, executions (loops) and time. In PostgreSQL, row estimates are computed from statistics that ANALYZE collects, so a node whose estimate is far from reality is the lead to a bad plan. PostgreSQL and MySQL both support EXPLAIN and EXPLAIN ANALYZE, with different output formats and fields.",
+  "aliases": [
+    "EXPLAIN",
+    "EXPLAIN ANALYZE",
+    "query plan",
+    "execution plan",
+    "query plan tree",
+    "auto_explain",
+    "Seq Scan",
+    "Rows Removed by Filter"
+  ]
+}

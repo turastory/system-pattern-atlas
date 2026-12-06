@@ -33,6 +33,7 @@
   "alternatives": [
     {
       "name": "Keyset Pagination",
+      "slug": "keyset-pagination",
       "reason": "Finds the position after the last key seen straight from the index and reads on. It needs a B-tree index on the sort key. It doesn't read and discard earlier rows the way OFFSET does."
     },
     {

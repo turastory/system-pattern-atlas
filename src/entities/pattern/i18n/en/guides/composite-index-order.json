@@ -49,10 +49,12 @@
     },
     {
       "name": "Keyset Pagination",
+      "slug": "keyset-pagination",
       "reason": "It needs a composite index in the order of the sort key. It resumes after the last key seen, reading on in index order. Shopify noted that paginating by title needs an index on title and id."
     },
     {
       "name": "Query Execution Plan",
+      "slug": "query-execution-plan",
       "reason": "The key_len in MySQL's EXPLAIN shows how many parts of a composite key were used. Columns after a range can count toward key_len too: in the recorded run key_len was 10 both when 214 entries were read and when 3,214 were. Check what was read with EXPLAIN ANALYZE or Handler_read_next as well."
     }
   ]

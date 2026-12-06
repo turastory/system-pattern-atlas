@@ -43,6 +43,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "키셋 페이지네이션",
+      slug: "keyset-pagination",
       reason:
         "마지막 키 다음 위치를 인덱스에서 바로 찾아 이어 읽습니다. 정렬 키에 B-tree 인덱스가 있어야 합니다. OFFSET처럼 앞의 행을 읽고 버리지 않습니다.",
     },
