@@ -73,6 +73,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "확장 후 축소",
+      slug: "expand-contract",
       reason:
         "옛 버전과 새 버전이 함께 읽는 스키마로 먼저 넓히고, 지우는 변경은 되돌릴 일이 없어진 뒤로 미룹니다. 그러면 down 마이그레이션 없이 앱만 되돌릴 수 있습니다.",
     },

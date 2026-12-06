@@ -49,7 +49,8 @@
       "reason": "The approach gh-ost uses. It reads the binlog and applies changes to the shadow table, so it needs no triggers."
     },
     {
-      "name": "Schema migration",
+      "name": "Schema Migration",
+      "slug": "schema-migration",
       "reason": "The process that ships online DDL. GitHub changes schemas several times a day and applies the changes with an online schema migration tool to minimize user-facing impact."
     },
     {

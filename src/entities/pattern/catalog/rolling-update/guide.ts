@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "확장 후 축소",
+      slug: "expand-contract",
       reason:
         "롤링 중에는 옛 버전과 새 버전이 같은 DB와 API를 함께 쓰므로 양쪽 모두 읽을 수 있는 형식이 필요합니다. 새 형식을 읽는 버전을 먼저 모두 내보낸 뒤에 새 형식으로 쓰기 시작합니다.",
     },

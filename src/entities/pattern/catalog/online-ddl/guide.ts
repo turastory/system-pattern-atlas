@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "스키마 마이그레이션",
+      slug: "schema-migration",
       reason:
         "온라인 DDL을 배포하는 절차입니다. GitHub은 하루에 여러 번 스키마를 바꾸고, 사용자 영향을 줄이려고 온라인 스키마 변경 도구로 적용합니다.",
     },

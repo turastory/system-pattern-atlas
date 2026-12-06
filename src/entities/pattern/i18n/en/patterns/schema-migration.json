@@ -1,0 +1,12 @@
+{
+  "summary": "Keeps schema changes as numbered, versioned scripts and applies them in order.",
+  "description": "Database schema changes kept as numbered scripts under version control and applied once each, in order, in every environment. The runner records applied versions and checksums in a ledger table, applies only the remaining files on the next run, and refuses files that changed after they were applied. PostgreSQL can roll DDL back in a transaction, while MySQL commits DDL implicitly. On a busy table a table rewrite or a lock wait can stall requests, so DDL goes out with tools such as lock_timeout and CONCURRENTLY.",
+  "aliases": [
+    "versioned migration",
+    "database migration",
+    "Flyway",
+    "Liquibase",
+    "schema_migrations",
+    "golang-migrate"
+  ]
+}

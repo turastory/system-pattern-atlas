@@ -49,6 +49,7 @@ export const STORY: Record<
         term: "확장 후 축소",
         gloss:
           "옛 버전과 새 버전이 함께 쓸 수 있게 스키마를 먼저 넓히고, 옛 버전이 사라진 뒤에 줄이는 변경 방식입니다.",
+        slug: "expand-contract",
       },
     ],
     chapters: [
@@ -159,6 +160,7 @@ export const STORY: Record<
         term: "Expand and Contract",
         gloss:
           "A way to change a schema so old and new versions can both use it: widen it first, narrow it after the old version is gone.",
+        slug: "expand-contract",
       },
     ],
     chapters: [

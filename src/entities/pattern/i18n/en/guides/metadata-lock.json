@@ -49,6 +49,7 @@
     },
     {
       "name": "Schema Migration",
+      "slug": "schema-migration",
       "reason": "Put the safeguard in the tool that runs DDL. Give only the migration session a short lock wait and retry."
     }
   ]

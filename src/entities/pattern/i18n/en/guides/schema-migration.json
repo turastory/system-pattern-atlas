@@ -1,0 +1,63 @@
+{
+  "origin": "Pramod Sadalage and Martin Fowler, in Evolutionary Database Design (first written in 2003 and rewritten in 2016), set out keeping database changes as numbered migration scripts under version control and tracking the applied ones in a changelog table.",
+  "whenToUse": [
+    "When several environments must get their schema changes in the same order. Sadalage and Fowler keep every database change as a script under version control, with a sequence number that keeps the order. Flyway likewise applies versioned migrations to each target database in order exactly once.",
+    "When you need to know how far each database has changed. Migration frameworks record the applied versions in a changelog table and update it on every run. Rails decides which migrations to run from the version column of its schema_migrations table.",
+    "When applied files must not change later. Flyway's validate reports an error when an applied file's checksum differs from the recorded one. In the recorded local run, after the applied V1 was edited from varchar(200) to varchar(320), migrate.ts refused to run with checksum mismatch V1."
+  ],
+  "whenNotToUse": [
+    "When a DDL that rewrites the table would go out as is. In PostgreSQL, adding a column with a volatile default and changing a column's type rewrite the whole table and its indexes. In the recorded local run, ALTER COLUMN TYPE bigint took 1,295 ms, and 237 requests took over 100 ms meanwhile. strong_migrations advises adding a column without its volatile default and changing the default afterwards.",
+    "When DDL runs on a table with long transactions and no cap on the lock wait. Every query on that table lines up behind the waiting ALTER. GoCardless lost its API for about 15 seconds this way. In the recorded local run, an ADD COLUMN behind a transaction open for 3 seconds waited 2,503 ms, and the slowest request took 2,500 ms.",
+    "When a column the old app version still uses is dropped or renamed. One migration cannot suit both versions running during a deploy. GitLab defers dropping a column the existing version uses to a post-deployment migration that runs after the new version is deployed.",
+    "When one file holds several DDL statements on a database without transactional DDL. MySQL 8.4 implicitly commits the current transaction on DDL, so a failure halfway leaves the earlier DDL in place. In the recorded local run, MySQL's ledger had no V3 but the plan column stayed, and the fixed V3 failed with Duplicate column name."
+  ],
+  "cases": [
+    {
+      "title": "Flyway: versioned migrations and the schema history table",
+      "scenario": "Each file has a version, a description and a checksum, and is applied to the target database in order, once. The schema history table records checksums and whether each migration succeeded, and validate reports an error when an applied file changed. By default each migration is wrapped in one transaction and rolled back on failure where possible.",
+      "sourceLabel": "Redgate Flyway docs: Versioned migrations",
+      "sourceUrl": "https://documentation.red-gate.com/fd/versioned-migrations-273973333.html"
+    },
+    {
+      "title": "Rails: schema_migrations and DDL transactions",
+      "scenario": "The version of each migration run goes into the schema_migrations table, and Rails decides from it which migrations to run. On databases that support DDL transactions each migration is wrapped in a transaction; on others a failure leaves the succeeded parts to be undone manually.",
+      "sourceLabel": "Rails Guides: Active Record Migrations",
+      "sourceUrl": "https://guides.rubyonrails.org/active_record_migrations.html"
+    },
+    {
+      "title": "golang-migrate: a dirty mark on a failed version",
+      "scenario": "A dirty flag is set before a migration runs. When it fails the dirty state stays, no further migration runs on top of it, and a person has to fix the error and force the expected version.",
+      "sourceLabel": "golang-migrate: FAQ (GitHub)",
+      "sourceUrl": "https://github.com/golang-migrate/migrate/blob/master/FAQ.md"
+    },
+    {
+      "title": "GitLab: post-deployment migrations that run after the deploy",
+      "scenario": "During the deploy SKIP_POST_DEPLOYMENT_MIGRATIONS skips some migrations, and db:migrate runs again once the new version is deployed. Changes such as removing a column the existing version still uses while it runs go in this step.",
+      "sourceLabel": "GitLab Docs: Post deployment migrations",
+      "sourceUrl": "https://docs.gitlab.com/development/database/post_deployment_migrations/"
+    },
+    {
+      "title": "GoCardless: an API stopped by a lock wait",
+      "scenario": "A migration adding foreign keys waited for an AccessExclusive lock on a busy table behind a long-running read. Ordinary queries queued behind it and the API was down for about 15 seconds, while the ALTER itself took a few hundred milliseconds. The post recommends a lock_timeout in migrations as long as the app can tolerate.",
+      "sourceLabel": "GoCardless Blog: Zero-downtime Postgres migrations, the hard parts",
+      "sourceUrl": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Expand and Contract",
+      "slug": "expand-contract",
+      "reason": "Splits a change that breaks the old app into several migrations. The new structure is added, data moves, and the old structure is removed last, so both versions running during a deploy keep working."
+    },
+    {
+      "name": "Online DDL",
+      "slug": "online-ddl",
+      "reason": "Ways to apply a migration's DDL without locking the table for long. Migrations on large tables are applied with online DDL tools to reduce locking."
+    },
+    {
+      "name": "Metadata Lock",
+      "slug": "metadata-lock",
+      "reason": "In MySQL, a DDL waiting for an open transaction and blocking the queries behind it. It covers on MySQL the same problem as this page's PostgreSQL lock queue."
+    }
+  ]
+}

@@ -59,6 +59,7 @@
     },
     {
       "name": "Expand and Contract",
+      "slug": "expand-contract",
       "reason": "Widen the schema first so old and new versions both read it, and put off removing changes until no rollback can be needed. Then the app can go back without a down migration."
     }
   ]

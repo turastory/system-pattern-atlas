@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "스키마 마이그레이션",
+      slug: "schema-migration",
       reason:
         "DDL을 실행하는 도구에 대책을 넣습니다. 마이그레이션 세션에만 짧은 잠금 대기 시간을 두고 재시도합니다.",
     },

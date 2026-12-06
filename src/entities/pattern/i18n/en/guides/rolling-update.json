@@ -48,6 +48,7 @@
     },
     {
       "name": "Expand and Contract",
+      "slug": "expand-contract",
       "reason": "During a rolling update old and new versions share the same database and API, so both need a format they can read. Release the version that reads the new format everywhere first, then start writing it."
     }
   ]

@@ -1,0 +1,12 @@
+{
+  "summary": "Adds the new structure first, moves over, and removes the old one last, so both versions keep running during a deploy.",
+  "description": "A pattern that splits a backward-incompatible change into three phases, expand, migrate and contract, so the old and new versions running together during a deploy both keep working. To rename a column, add the new column, write to both and backfill existing rows, move reads to the new column, and drop the old one once nothing uses it. Between phases the app can roll back to the previous version, but one change becomes several migrations and several app deploys.",
+  "aliases": [
+    "parallel change",
+    "expand/contract migration",
+    "expand and contract",
+    "zero-downtime column rename",
+    "dual write column",
+    "backfill"
+  ]
+}

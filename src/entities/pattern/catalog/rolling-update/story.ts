@@ -123,7 +123,7 @@ export const STORY: Record<
         scene: "mixed",
         body: [
           "v2는 새 형식의 토큰을 발급하고, v1은 그 토큰을 읽지 못해 400으로 거절합니다. 초당 100번 토큰을 받고 바로 그 토큰으로 다른 요청을 보냈습니다. 요청마다 새 연결이라 두 요청이 다른 파드로 갈 수 있습니다.",
-          "**버전 혼재** 구간은 9.1초였고, 2,000쌍 중 196쌍이 v2의 토큰을 v1이 받아 400으로 실패했습니다. AWS는 분산 시스템에서 쓰는 쪽과 읽는 쪽이 다른 버전일 수 있어 데이터를 읽지 못할 수 있다고 적습니다. 그래서 새 형식을 읽는 준비 단계를 모든 서버에 먼저 배포하고, 그 뒤에 새 형식으로 쓰는 2단계 배포를 씁니다. 스키마라면 먼저 넓히고 옛 버전이 사라진 뒤 줄이는 확장 후 축소가 같은 방법입니다. 한 번에 모두 바꿔 버전이 섞이지 않게 하려면 [블루-그린 배포](blue-green)를 씁니다.",
+          "**버전 혼재** 구간은 9.1초였고, 2,000쌍 중 196쌍이 v2의 토큰을 v1이 받아 400으로 실패했습니다. AWS는 분산 시스템에서 쓰는 쪽과 읽는 쪽이 다른 버전일 수 있어 데이터를 읽지 못할 수 있다고 적습니다. 그래서 새 형식을 읽는 준비 단계를 모든 서버에 먼저 배포하고, 그 뒤에 새 형식으로 쓰는 2단계 배포를 씁니다. 스키마라면 먼저 넓히고 옛 버전이 사라진 뒤 줄이는 [확장 후 축소](expand-contract)가 같은 방법입니다. 한 번에 모두 바꿔 버전이 섞이지 않게 하려면 [블루-그린 배포](blue-green)를 씁니다.",
         ],
       },
     ],
@@ -232,7 +232,7 @@ export const STORY: Record<
         scene: "mixed",
         body: [
           "v2 issues tokens in a new format, and v1 cannot read them and answers 400. 100 times a second, a client got a token and used it in another request at once. Each request opened a new connection, so the two could reach different Pods.",
-          "The **version mix** lasted 9.1 s, and 196 of 2,000 pairs failed with a 400 because v1 got a v2 token. AWS writes that in a distributed system the writer and the reader can run different versions and fail to read the data. So they deploy a prepare phase that reads the new format to every server first, and only then start writing it: a two-phase deployment. For a schema, expand and contract does the same: widen first, narrow after the old version is gone. To switch everything at once so versions never mix, use [Blue-Green Deployment](blue-green).",
+          "The **version mix** lasted 9.1 s, and 196 of 2,000 pairs failed with a 400 because v1 got a v2 token. AWS writes that in a distributed system the writer and the reader can run different versions and fail to read the data. So they deploy a prepare phase that reads the new format to every server first, and only then start writing it: a two-phase deployment. For a schema, [expand and contract](expand-contract) does the same: widen first, narrow after the old version is gone. To switch everything at once so versions never mix, use [Blue-Green Deployment](blue-green).",
         ],
       },
     ],

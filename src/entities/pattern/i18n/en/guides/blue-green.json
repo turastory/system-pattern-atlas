@@ -49,6 +49,7 @@
     },
     {
       "name": "Expand and Contract",
+      "slug": "expand-contract",
       "reason": "When blue and green share a database, both versions need a schema they can read around the switch. In the recorded local run, a migration that added and copied a column caused no failures through the switch and the switch back."
     },
     {

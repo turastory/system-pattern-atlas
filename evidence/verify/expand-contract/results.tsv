@@ -1,0 +1,135 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1999.9	migration	rename	ALTER TABLE users RENAME COLUMN name TO full_name	took 2 ms
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2999.6	deploy	slot0	v4	
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3999.3	deploy	slot1	v4	
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4999.9	deploy	slot2	v4	
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5999.6	deploy	slot3	v4	
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	phase_before	400,0	requests,errors from 0 to 2000 ms; v1 400/0
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2000.0	apps	phase_rolling	800,500	requests,errors from 2000 to 6000 ms; v1 500/500 v4 300/0
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2000.0	apps	errors_rolling	v1 update: column "name" of relation "users" does not exist | v1 read: column "name" does not exist | v1 insert: column "name" of relation "users" does not exist	
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6000.0	apps	phase_after	400,0	requests,errors from 6000 to 8000 ms; v4 400/0
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	bucket_requests	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50	requests due in each 250 ms
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	bucket_errors	0,0,0,0,0,0,0,0,50,50,50,50,37,38,37,38,24,26,24,26,12,13,12,13,0,0,0,0,0,0,0,0	failed requests due in each 250 ms
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	requests	1600	
+ec/one-step	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	errors	500	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	timeline	phase	v1	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	999.0	timeline	phase	expand	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	999.4	migration	expand	ALTER TABLE users ADD COLUMN full_name text	took 2 ms
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1002.0	migration	expand	ALTER TABLE users ALTER COLUMN name DROP NOT NULL	took 2 ms
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1504.8	deploy	slot0	v2	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2005.2	deploy	slot1	v2	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2504.9	deploy	slot2	v2	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3005.0	deploy	slot3	v2	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3504.5	timeline	phase	backfill	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3504.8	pg	before_backfill	99963,0	rows with full_name empty, rows with full_name different from name
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3679.3	migration	backfill	11,99958,166	batches, rows updated, ms; batches of 10,000 ids
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3679.4	pg	after_backfill	0,0	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3686.9	timeline	phase	migrate	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4186.6	deploy	slot0	v3	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4687.1	deploy	slot1	v3	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5186.7	deploy	slot2	v3	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	5687.0	deploy	slot3	v3	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6187.4	timeline	phase	rollback	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6187.7	deploy	all	v2	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7188.6	deploy	all	v3	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7689.3	timeline	phase	contract	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8189.7	deploy	slot0	v4	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	8690.1	deploy	slot1	v4	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9190.6	deploy	slot2	v4	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	9691.1	deploy	slot3	v4	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10192.3	pg	before_drop	0,113	v4 no longer writes name, so rows it updated differ
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	10207.1	migration	contract	ALTER TABLE users DROP COLUMN name	took 1 ms
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	11217.9	pg	full_name_empty_end	0	users without full_name after DROP COLUMN name
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.2	apps	phase_v1	199,0	requests,errors from 0 to 999 ms; v1 199/0
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	999.0	apps	phase_expand	501,0	requests,errors from 999 to 3505 ms; v1 251/0 v2 250/0
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3504.5	apps	phase_backfill	37,0	requests,errors from 3505 to 3687 ms; v2 37/0
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3686.9	apps	phase_migrate	500,0	requests,errors from 3687 to 6187 ms; v2 250/0 v3 250/0
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	6187.4	apps	phase_rollback	300,0	requests,errors from 6187 to 7689 ms; v2 200/0 v3 100/0
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	7689.3	apps	phase_contract	704,0	requests,errors from 7689 to 11210 ms; v3 250/0 v4 454/0
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	bucket_requests	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,42	requests due in each 250 ms
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests due in each 250 ms
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	requests	2242	
+ec/phases	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	errors	0	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	timeline	phase	v1	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	999.3	timeline	phase	expand	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	999.6	migration	expand	ALTER TABLE users ADD COLUMN full_name text	took 1 ms
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1001.2	migration	expand	ALTER TABLE users ALTER COLUMN name DROP NOT NULL	took 1 ms
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1501.4	deploy	slot0	v2	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2002.4	timeline	phase	backfill	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2002.8	pg	before_backfill	100024,0	rows with full_name empty, rows with full_name different from name
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2201.3	migration	backfill	11,100022,180	batches, rows updated, ms; batches of 10,000 ids
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2201.5	pg	after_backfill	5,4	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2709.6	deploy	slot1	v2	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3210.8	deploy	slot2	v2	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3711.4	deploy	slot3	v2	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	4711.9	pg	after_rollout	22,49	after every slot runs v2
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.1	apps	phase_v1	199,0	requests,errors from 0 to 999 ms; v1 199/0
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	999.3	apps	phase_expand	201,0	requests,errors from 999 to 2002 ms; v1 176/0 v2 25/0
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2002.4	apps	phase_backfill	544,0	requests,errors from 2002 to 4726 ms; v1 181/0 v2 363/0
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	bucket_requests	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,45	requests due in each 250 ms
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests due in each 250 ms
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	requests	945	
+ec/early-backfill	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	errors	0	
+ec/backfill-env	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	replicas	1	streaming replicas attached to the primary
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.1	backfill	batches	1000	
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.1	backfill	rows_updated	999664	
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.1	backfill	total_ms	2546	
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.1	backfill	max_batch_ms	71.7	longest batch, the longest any of its row locks was held
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.1	backfill	median_batch_ms	2.1	
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.1	pg	wal_bytes	344176744	WAL written during the backfill
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	updates	711	v2 updates of random users
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	errors	0	
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	over_100ms	0	updates slower than 100 ms
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	max_ms	70	
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	p99_ms	34.8	
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	max_lag_bytes	1354160	pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn), sampled every 50 ms
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	max_replay_lag_ms	10	pg_stat_replication.replay_lag
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	3049.9	replica	caught_up_after_ms	507	from the end of the backfill until replay_lsn reached the primary (traffic stopped 500 ms after the end)
+ec/backfill-1000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	lag_series	1:0,204:0,408:0,612:356416,814:341368,1020:346184,1223:341368,1427:345240,1628:332488,1833:0,2036:256048,2251:591920,2455:314104,2658:0,2863:319128,3067:0,3271:576,3480:0	t ms:lag bytes, every 4th sample
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	502.6	backfill	batches	100	
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	502.6	backfill	rows_updated	999747	
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	502.6	backfill	total_ms	1598	
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	502.6	backfill	max_batch_ms	28.6	longest batch, the longest any of its row locks was held
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	502.6	backfill	median_batch_ms	15.3	
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	502.6	pg	wal_bytes	353885056	WAL written during the backfill
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	updates	522	v2 updates of random users
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	errors	0	
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	over_100ms	0	updates slower than 100 ms
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	max_ms	32	
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	p99_ms	13.5	
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	max_lag_bytes	5033912	pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn), sampled every 50 ms
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	max_replay_lag_ms	21	pg_stat_replication.replay_lag
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2107.4	replica	caught_up_after_ms	503	from the end of the backfill until replay_lsn reached the primary (traffic stopped 500 ms after the end)
+ec/backfill-10000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	lag_series	1:0,204:0,412:11824,618:3659024,820:1787080,1029:1568432,1235:0,1442:1002568,1647:1075360,1851:0,2059:1172944,2264:0,2471:0	t ms:lag bytes, every 4th sample
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.6	backfill	batches	10	
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.6	backfill	rows_updated	999740	
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.6	backfill	total_ms	1570	
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.6	backfill	max_batch_ms	222.9	longest batch, the longest any of its row locks was held
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.6	backfill	median_batch_ms	145.7	
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	501.6	pg	wal_bytes	353395368	WAL written during the backfill
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	updates	516	v2 updates of random users
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	errors	0	
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	over_100ms	2	updates slower than 100 ms
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	max_ms	115	
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	p99_ms	79.9	
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	max_lag_bytes	6222256	pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn), sampled every 50 ms
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	max_replay_lag_ms	28	pg_stat_replication.replay_lag
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	2077.8	replica	caught_up_after_ms	503	from the end of the backfill until replay_lsn reached the primary (traffic stopped 500 ms after the end)
+ec/backfill-100000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	lag_series	1:0,212:0,417:0,625:1297968,830:1543336,1035:5096248,1237:4888544,1443:1330216,1648:1155768,1856:2751768,2062:3963792,2265:0,2468:0	t ms:lag bytes, every 4th sample
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	500.8	backfill	batches	1	
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	500.8	backfill	rows_updated	999783	
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	500.8	backfill	total_ms	1489	
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	500.8	backfill	max_batch_ms	1485.3	longest batch, the longest any of its row locks was held
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	500.8	backfill	median_batch_ms	1485.3	
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	500.8	pg	wal_bytes	348727088	WAL written during the backfill
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	updates	499	v2 updates of random users
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	errors	0	
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	over_100ms	166	updates slower than 100 ms
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	max_ms	1396	
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	apps	p99_ms	1133.3	
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	max_lag_bytes	45129416	pg_wal_lsn_diff(pg_current_wal_lsn(), replay_lsn), sampled every 50 ms
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	max_replay_lag_ms	146	pg_stat_replication.replay_lag
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	1993.3	replica	caught_up_after_ms	503	from the end of the backfill until replay_lsn reached the primary (traffic stopped 500 ms after the end)
+ec/backfill-1000000	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	replica	lag_series	1:0,203:0,416:11800,618:5447896,823:3345136,1031:4298496,1234:0,1439:36901272,1648:29581312,1857:42542680,2063:0,2267:0,2474:0	t ms:lag bytes, every 4th sample
+ec/snippet	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	file	snippet_sha256	c19b23a1dd865ef2ad37e939ae0e96e3dad598d8df9741513b6f592833523f0a	rename-column.sql run with psql -v ON_ERROR_STOP=1
+ec/snippet	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	snippet_output	CREATE TABLE INSERT 0 25000 SET ALTER TABLE ALTER TABLE DO 0 ALTER TABLE ALTER TABLE ALTER TABLE ALTER TABLE ALTER TABLE id NO, email NO, full_name NO	psql -At output with stderr, lines joined

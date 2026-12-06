@@ -1,0 +1,60 @@
+{
+  "origin": "Danilo Sato described on Martin Fowler's site in 2014 the pattern that splits a backward-incompatible change into three phases, expand, migrate and contract, under the name parallel change, noting that it is also known as expand and contract. He writes that most database refactorings follow it and that the migrate phase is the transition period between the old and the new schema.",
+  "whenToUse": [
+    "When old and new versions use the same database during a deploy. A Kubernetes rolling update waits for new Pods to start before removing old ones, so both versions run together meanwhile. In the recorded local run, rolling out after a RENAME COLUMN failed all 500 v1 requests, while the run split into expand and contract failed 0 of 2,242.",
+    "When a way back to the old version must stay open. If the version that moved its reads keeps writing the old column too, rolling back to the version before still reads current values. In the recorded local run, a one-second rollback from v3 to v2 and back failed no request.",
+    "When a large data set moves to a new structure without stopping the service. Stripe wrote hundreds of millions of Subscriptions objects to both stores and backfilled, then moved reads only after confirming in production that both paths returned the same results."
+  ],
+  "whenNotToUse": [
+    "When every usage can change at once. Sato says the migrate phase can be short when you control all the usages. If old and new versions never run together, there is less reason to split the deploys by phase.",
+    "When the backfill runs while the old version still writes. Rows the old version changes or inserts after the backfill passed them do not reach the new column. In one recorded local run, a backfill with three v1 slots left ended with 22 empty and 49 differing rows after the rollout in that run. Sadalage and Fowler note that triggers are handy for renaming a column.",
+    "When a large table is backfilled with one UPDATE. One statement keeps every changed row locked until it commits. In the recorded local run (1,000,000 rows), one UPDATE took 1,489 ms and 166 of v2's updates took over 100 ms; with batches of 10,000 there were 0."
+  ],
+  "cases": [
+    {
+      "title": "Stripe: moving hundreds of millions of subscription objects",
+      "scenario": "Stripe wrote to both the old and the new store and backfilled, moved reads to the new store, wrote only to the new store, then removed the code and data that depended on the old model. The backfill listed the IDs to copy by scanning database snapshots in Hadoop, and ran again after copying to catch what was missed. Reads moved once GitHub's Scientist showed both paths returning the same results.",
+      "sourceLabel": "Stripe Blog: Online migrations at scale (2017)",
+      "sourceUrl": "https://stripe.com/blog/online-migrations"
+    },
+    {
+      "title": "GitLab: rename_column_concurrently",
+      "scenario": "Renaming a column the standard way requires downtime, so rename_column_concurrently keeps the two columns in sync and the old column is ignored. A post-deployment migration cleans up with cleanup_concurrent_column_rename, and the ignore rule goes in the next release. Large tables are spread over several milestones with batched background migrations.",
+      "sourceLabel": "GitLab Docs: Avoiding downtime in migrations",
+      "sourceUrl": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/"
+    },
+    {
+      "title": "GitLab: dropping a column over three releases",
+      "scenario": "Release M ignores the column with ignore_column, a post-deployment migration in M+1 drops it, and M+2 removes the ignore rule. Dropping a column can't be rolled back easily, so ignoring and dropping never happen in the same release.",
+      "sourceLabel": "GitLab Docs: Avoiding downtime in migrations",
+      "sourceUrl": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/"
+    },
+    {
+      "title": "strong_migrations: six steps for renaming a column",
+      "scenario": "The gem stops Rails migrations from renaming a column in use and lays out the order: create a new column, write to both, backfill, move reads, stop writing to the old column, drop it. It says to backfill in batches, with throttling, outside a transaction.",
+      "sourceLabel": "strong_migrations (GitHub)",
+      "sourceUrl": "https://github.com/ankane/strong_migrations"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Schema Migration",
+      "slug": "schema-migration",
+      "reason": "Each schema change of expand, migrate and contract goes out as its own migration. The expand is applied before the app deploy and the contract after the old version is gone."
+    },
+    {
+      "name": "Blue-Green Deployment",
+      "slug": "blue-green",
+      "reason": "When blue and green share a database, the schema must be readable by both versions before and after the switch and on a rollback. Expand and contract gives that schema."
+    },
+    {
+      "name": "Online DDL",
+      "slug": "online-ddl",
+      "reason": "Applies the DDL of each phased add or drop column step without locking the table for long. It goes together with expand and contract when that DDL itself is long on a large table."
+    },
+    {
+      "name": "Strangler Fig",
+      "reason": "Both migrate by running old and new side by side, but expand and contract works per schema or interface and strangler fig per system."
+    }
+  ]
+}

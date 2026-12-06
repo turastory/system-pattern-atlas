@@ -122,7 +122,7 @@ export const STORY: Record<
         body: [
           "v2의 마이그레이션은 dbmate 형식으로 up과 down 구역을 두고, 각 구역은 한 트랜잭션으로 실행됩니다. up은 상태 CHECK 제약에 on_hold를 더하고 legacy_total 열을 지웁니다. v1은 legacy_total을 읽고 씁니다.",
           "2초에 up을 실행하고 v2로 바꿨습니다. 2초에서 5초 사이의 실패는 대부분 v2의 결함 때문입니다. 5초에 v1으로 되돌리자 legacy_total 열이 없어 요청 400건 중 388건이 실패했습니다. 7초에 down 구역을 실행했지만, v2가 저장한 on_hold 주문 때문에 옛 CHECK 제약을 다시 더하는 문장이 실패했고 구역 전체가 되돌려졌습니다. 그 뒤 2초 동안 요청 400건이 모두 실패했습니다. 깨끗한 표에서 down이 성공한 경우에도 legacy_total은 200행 모두 비어 있는 열로 돌아왔습니다. up이 지운 값은 down으로 돌아오지 않습니다.",
-          "9초에 legacy_total 없이 동작하고 on_hold를 읽는 v2.1을 내보내는 **롤포워드**를 하자, 바꾸는 순간의 22건 뒤로 실패가 멈췄습니다. 지우는 마이그레이션은 앱을 되돌릴 일이 없어진 뒤로 미루는 것이 안전합니다. 먼저 넓히고 나중에 줄이는 이 방법을 확장 후 축소라고 합니다.",
+          "9초에 legacy_total 없이 동작하고 on_hold를 읽는 v2.1을 내보내는 **롤포워드**를 하자, 바꾸는 순간의 22건 뒤로 실패가 멈췄습니다. 지우는 마이그레이션은 앱을 되돌릴 일이 없어진 뒤로 미루는 것이 안전합니다. 먼저 넓히고 나중에 줄이는 이 방법을 [확장 후 축소](expand-contract)라고 합니다.",
         ],
       },
     ],
@@ -232,7 +232,7 @@ export const STORY: Record<
         body: [
           "v2's migration uses dbmate's format with an up and a down section, each run in one transaction. The up section adds on_hold to the status CHECK constraint and drops the legacy_total column. v1 reads and writes legacy_total.",
           "At 2 s the up section ran and traffic moved to v2; the failures from 2 s to 5 s are mostly v2's defect. Going back to v1 at 5 s failed 388 of 400 requests, because legacy_total was gone. The down section ran at 7 s, but the statement that adds the old CHECK constraint back failed on the on_hold orders v2 had stored, and the whole section was rolled back. All 400 requests in the next 2 s failed. Even where down succeeded on a clean table, legacy_total came back empty in all 200 rows: values the up section dropped do not come back with down.",
-          "At 9 s, a **roll forward** to v2.1, which works without legacy_total and reads on_hold, stopped failures after 22 at the moment of the switch. A migration that removes something is safest after the app can no longer need to go back. Widening first and narrowing later is called expand and contract.",
+          "At 9 s, a **roll forward** to v2.1, which works without legacy_total and reads on_hold, stopped failures after 22 at the moment of the switch. A migration that removes something is safest after the app can no longer need to go back. Widening first and narrowing later is called [expand and contract](expand-contract).",
         ],
       },
     ],

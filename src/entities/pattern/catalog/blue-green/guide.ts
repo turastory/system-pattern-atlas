@@ -64,6 +64,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "확장 후 축소",
+      slug: "expand-contract",
       reason:
         "블루와 그린이 DB를 함께 쓰면 전환 전후 두 버전이 모두 읽을 수 있는 스키마가 필요합니다. 기록한 로컬 실행에서 열을 더하고 복사하는 마이그레이션은 전환과 되돌리기 내내 실패가 0건이었습니다.",
     },
