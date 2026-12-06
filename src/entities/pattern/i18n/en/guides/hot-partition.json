@@ -43,6 +43,7 @@
     },
     {
       "name": "Sharding",
+      "slug": "sharding",
       "reason": "The ground hot partitions grow on. A skewed shard key distribution or a popular key concentrates load on one shard."
     },
     {

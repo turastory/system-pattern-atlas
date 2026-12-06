@@ -1,0 +1,75 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+ch/modulo-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_keys	79701	of 100000
+ch/modulo-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_fraction	0.7970	ideal 1/5 = 0.2000
+ch/ring-v1-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	load_before	22017,26210,3584,48189	node-0,node-1,node-2,node-3
+ch/ring-v1-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_keys	29535	of 100000
+ch/ring-v1-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_fraction	0.2954	ideal 1/5 = 0.2000
+ch/ring-v1-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_from	0,0,0,29535	keys node-4 took from node-0,node-1,node-2,node-3
+ch/ring-v10-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	load_before	28339,24636,21226,25799	node-0,node-1,node-2,node-3
+ch/ring-v10-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_keys	16975	of 100000
+ch/ring-v10-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_fraction	0.1698	ideal 1/5 = 0.2000
+ch/ring-v10-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_from	437,8250,8288,0	keys node-4 took from node-0,node-1,node-2,node-3
+ch/ring-v100-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	load_before	25351,26144,22409,26096	node-0,node-1,node-2,node-3
+ch/ring-v100-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_keys	23838	of 100000
+ch/ring-v100-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_fraction	0.2384	ideal 1/5 = 0.2000
+ch/ring-v100-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_from	6274,8176,3758,5630	keys node-4 took from node-0,node-1,node-2,node-3
+ch/ring-v1000-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	load_before	24378,25561,25055,25006	node-0,node-1,node-2,node-3
+ch/ring-v1000-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_keys	20381	of 100000
+ch/ring-v1000-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_fraction	0.2038	ideal 1/5 = 0.2000
+ch/ring-v1000-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_from	5125,5718,5345,4193	keys node-4 took from node-0,node-1,node-2,node-3
+ch/jump-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_keys	19942	of 100000
+ch/jump-4to5	2026-12-06	node (host)	v24.21.0	0.0	model	moved_fraction	0.1994	ideal 1/5 = 0.2000
+ch/ring-v1-remove	2026-12-06	node (host)	v24.21.0	0.0	model	removed_keys	26210	keys node-1 held
+ch/ring-v1-remove	2026-12-06	node (host)	v24.21.0	0.0	model	moved_to	0,26210,0,0	where they went: node-0,node-2,node-3,node-4
+ch/ring-v1-remove	2026-12-06	node (host)	v24.21.0	0.0	model	load_after	22017,29794,18654,29535	node-0,node-2,node-3,node-4
+ch/ring-v1-remove	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	1.192	4 nodes left
+ch/ring-v100-remove	2026-12-06	node (host)	v24.21.0	0.0	model	removed_keys	17968	keys node-1 held
+ch/ring-v100-remove	2026-12-06	node (host)	v24.21.0	0.0	model	moved_to	3854,7651,1652,4811	where they went: node-0,node-2,node-3,node-4
+ch/ring-v100-remove	2026-12-06	node (host)	v24.21.0	0.0	model	load_after	22931,26302,22118,28649	node-0,node-2,node-3,node-4
+ch/ring-v100-remove	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	1.146	4 nodes left
+ch/spread-v1	2026-12-06	node (host)	v24.21.0	0.0	model	load	16755,373,3584,1931,29535,22690,6495,3147,5262,10228	node-0,node-1,node-2,node-3,node-4,node-5,node-6,node-7,node-8,node-9
+ch/spread-v1	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	2.954	mean 10000
+ch/spread-v1	2026-12-06	node (host)	v24.21.0	0.0	model	min_over_mean	0.037	mean 10000
+ch/spread-v1	2026-12-06	node (host)	v24.21.0	0.0	model	ring_points	10	points held in the table
+ch/spread-v10	2026-12-06	node (host)	v24.21.0	0.0	model	load	11208,5382,7400,8031,9924,11619,10827,7328,14181,14100	node-0,node-1,node-2,node-3,node-4,node-5,node-6,node-7,node-8,node-9
+ch/spread-v10	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	1.418	mean 10000
+ch/spread-v10	2026-12-06	node (host)	v24.21.0	0.0	model	min_over_mean	0.538	mean 10000
+ch/spread-v10	2026-12-06	node (host)	v24.21.0	0.0	model	ring_points	100	points held in the table
+ch/spread-v100	2026-12-06	node (host)	v24.21.0	0.0	model	load	10497,10309,9612,9882,11811,9873,10177,10690,7302,9847	node-0,node-1,node-2,node-3,node-4,node-5,node-6,node-7,node-8,node-9
+ch/spread-v100	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	1.181	mean 10000
+ch/spread-v100	2026-12-06	node (host)	v24.21.0	0.0	model	min_over_mean	0.730	mean 10000
+ch/spread-v100	2026-12-06	node (host)	v24.21.0	0.0	model	ring_points	1000	points held in the table
+ch/spread-v1000	2026-12-06	node (host)	v24.21.0	0.0	model	load	9543,9799,10123,10121,10111,10151,9613,10002,10066,10471	node-0,node-1,node-2,node-3,node-4,node-5,node-6,node-7,node-8,node-9
+ch/spread-v1000	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	1.047	mean 10000
+ch/spread-v1000	2026-12-06	node (host)	v24.21.0	0.0	model	min_over_mean	0.954	mean 10000
+ch/spread-v1000	2026-12-06	node (host)	v24.21.0	0.0	model	ring_points	10000	points held in the table
+ch/spread-jump	2026-12-06	node (host)	v24.21.0	0.0	model	load	9964,9992,10019,9995,10017,10076,9943,9993,10108,9893	node-0,node-1,node-2,node-3,node-4,node-5,node-6,node-7,node-8,node-9
+ch/spread-jump	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	1.011	mean 10000
+ch/spread-jump	2026-12-06	node (host)	v24.21.0	0.0	model	min_over_mean	0.989	mean 10000
+ch/spread-jump	2026-12-06	node (host)	v24.21.0	0.0	model	ring_points	0	no table
+ch/bounded-plain	2026-12-06	node (host)	v24.21.0	0.0	model	load	1031,1174,2096,1647,569,711,866,604,532,770	node-0,node-1,node-2,node-3,node-4,node-5,node-6,node-7,node-8,node-9
+ch/bounded-plain	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	2.096	mean 1000
+ch/bounded-plain	2026-12-06	node (host)	v24.21.0	0.0	model	top_key_requests	1353	requests for page-0
+ch/bounded-plain	2026-12-06	node (host)	v24.21.0	0.0	model	top_key_node	node-2	node that holds page-0
+ch/bounded-1.25	2026-12-06	node (host)	v24.21.0	0.0	model	load	1113,1246,1250,1250,721,1250,941,853,558,818	node-0,node-1,node-2,node-3,node-4,node-5,node-6,node-7,node-8,node-9
+ch/bounded-1.25	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	1.250	mean 1000
+ch/bounded-1.25	2026-12-06	node (host)	v24.21.0	0.0	model	displaced	1340	requests sent past their first node
+ch/bounded-1.25	2026-12-06	node (host)	v24.21.0	0.0	model	capacity	1250	ceil(1.25 x 1000) at the end
+ch/bounded-1.5	2026-12-06	node (host)	v24.21.0	0.0	model	load	1065,1224,1500,1499,608,1149,908,710,544,793	node-0,node-1,node-2,node-3,node-4,node-5,node-6,node-7,node-8,node-9
+ch/bounded-1.5	2026-12-06	node (host)	v24.21.0	0.0	model	max_over_mean	1.500	mean 1000
+ch/bounded-1.5	2026-12-06	node (host)	v24.21.0	0.0	model	displaced	765	requests sent past their first node
+ch/bounded-1.5	2026-12-06	node (host)	v24.21.0	0.0	model	capacity	1500	ceil(1.5 x 1000) at the end
+ch/nginx-hash-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	repeat_same	true	the same key twice on four servers
+ch/nginx-hash-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	load_before	2501,2499,2499,2501	cache-1,cache-2,cache-3,cache-4
+ch/nginx-hash-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	load_after	1967,2015,1996,2010,2012	cache-1,cache-2,cache-3,cache-4,cache-5
+ch/nginx-hash-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	moved_keys	7995	of 10000
+ch/nginx-hash-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	moved_fraction	0.7995	ideal 1/5 = 0.2000
+ch/nginx-hash-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	moved_to_new	2012	moved keys that went to cache-5
+ch/nginx-consistent-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	repeat_same	true	the same key twice on four servers
+ch/nginx-consistent-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	load_before	2730,2163,2859,2248	cache-1,cache-2,cache-3,cache-4
+ch/nginx-consistent-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	load_after	1998,1728,2341,1918,2015	cache-1,cache-2,cache-3,cache-4,cache-5
+ch/nginx-consistent-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	moved_keys	2015	of 10000
+ch/nginx-consistent-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	moved_fraction	0.2015	ideal 1/5 = 0.2000
+ch/nginx-consistent-4to5	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	moved_to_new	2015	moved keys that went to cache-5
+ch/snippet	2026-12-06	nginx:stable-alpine	1.30.8	0.0	nginx	nginx_t	nginx: the configuration file /etc/nginx/ch/nginx.conf syntax is ok nginx: configuration file /etc/nginx/ch/nginx.conf test is successful	nginx -t on the snippet (stderr)
+ch/snippet	2026-12-06	nginx:stable-alpine	1.30.8	0.0	file	snippet_sha256	6d08b0a11590a259b27ec0bacdf902161b2ebd61bd25ca88050c542fe2281cc7	nginx.conf loaded by ch-nginx

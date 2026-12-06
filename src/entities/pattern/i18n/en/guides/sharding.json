@@ -1,0 +1,69 @@
+{
+  "whenToUse": [
+    "When writes and data outgrow one database server. The Azure sharding pattern says one server has finite storage, compute and network. Read replicas do not divide write load, so heavy writes call for splitting the data into shards.",
+    "When most requests are answered with one shard key. Notion picked the workspace ID as its shard key because every block belongs to exactly one workspace and users usually work within one workspace at a time. In the recorded local run, finding one user by id asked a single shard.",
+    "When data must be kept apart by region or tenant. The Azure sharding pattern names regulations that keep data in the users' region and tenants that need physical isolation."
+  ],
+  "whenNotToUse": [
+    "When the data and throughput fit one database. The Azure sharding pattern says sharding adds permanent complexity to development, operations, testing and failure recovery. Monitoring, backups and schema changes also have to be coordinated across shards.",
+    "When the bottleneck is reads. Read replicas and caches take read traffic off without cross-shard queries. When table partitioning inside one database is enough, no extra servers or routing are needed either.",
+    "When transactions and joins across many rows are central. The Azure sharding pattern says most sharded systems avoid distributed transactions. Figma does not support atomic cross-shard transactions and handles partial failures in product logic. PostgreSQL's postgres_fdw does not use two-phase commit for remote transactions either."
+  ],
+  "cases": [
+    {
+      "title": "Notion: 480 logical shards on 32 databases",
+      "scenario": "Postgres was sharded by workspace ID. 480 logical shards sit on 32 physical databases, 15 each, and every logical shard is a Postgres schema. 480 is divisible by many numbers, so 32, 40 or 48 hosts all get an even share. All routing happens in the application.",
+      "sourceLabel": "Notion: Herding elephants: lessons learned from sharding Postgres at Notion (2021)",
+      "sourceUrl": "https://www.notion.com/blog/sharding-postgres-at-notion"
+    },
+    {
+      "title": "Instagram: several thousand logical shards",
+      "scenario": "Several thousand logical shards are mapped in code to far fewer physical databases. Each logical shard is a Postgres schema, and adding databases moves sets of logical shards without re-bucketing data. IDs carry a 13-bit logical shard ID, so the ID alone names the shard.",
+      "sourceLabel": "Instagram Engineering: Sharding & IDs at Instagram (2011)",
+      "sourceUrl": "https://instagram-engineering.tumblr.com/post/10853187575/sharding-ids-at-instagram"
+    },
+    {
+      "title": "Figma: hashed shard keys and DBProxy",
+      "scenario": "The first horizontally sharded table shipped in September 2023. Shard keys such as UserID, FileID and OrgID are hashed for routing, so auto-incrementing or timestamp-prefixed IDs do not pile up on one shard. DBProxy fans a query without a shard key out to every shard and gathers the results.",
+      "sourceLabel": "Figma: How Figma's databases team lived to tell the scale (2024)",
+      "sourceUrl": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/"
+    },
+    {
+      "title": "MongoDB: hashed shard keys and scatter-gather",
+      "scenario": "A monotonically increasing shard key piles new inserts on one shard. Every new insert goes to the chunk with maxKey as its upper bound, making its shard the write bottleneck. A hashed shard key spreads inserts across the cluster, but ranged queries become more likely to be broadcast to every shard. Queries without the shard key also go to every shard.",
+      "sourceLabel": "MongoDB Manual: Choose a Shard Key",
+      "sourceUrl": "https://www.mongodb.com/docs/manual/core/sharding-choose-a-shard-key/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Consistent Hashing",
+      "slug": "consistent-hashing",
+      "reason": "Reduces the rows to move when shards are added to or removed from hash sharding. In the recorded local run, going from four shards to five moved 80.0% of the rows with hash mod N and 20.1% with a hash ring."
+    },
+    {
+      "name": "Hot Partition",
+      "slug": "hot-partition",
+      "reason": "A skewed shard key or a popular key concentrates load on one shard. In the recorded local run, one tenant that placed 40% of the orders gave one shard 2.20 times the mean."
+    },
+    {
+      "name": "Read Replica",
+      "slug": "read-replica",
+      "reason": "Replicas divide only reads, while sharding divides writes too. Read replicas copy the same data, while sharding splits it. When reads are the bottleneck, replicas are simpler."
+    },
+    {
+      "name": "Shuffle Sharding",
+      "slug": "shuffle-sharding",
+      "reason": "A different technique despite the name. Sharding splits data for storage, while shuffle sharding gives each customer a different combination of workers to limit the blast radius."
+    },
+    {
+      "name": "Time-Ordered ID",
+      "slug": "time-ordered-id",
+      "reason": "Instagram puts the logical shard number into the ID, so the ID alone names the shard. Used as a range-sharding key, a time-ordered ID sends every new row to the last shard."
+    },
+    {
+      "name": "Table Partitioning",
+      "reason": "Splits a table inside one database. It reads only the partitions it needs without extra servers or routing, so check it first when one server is enough."
+    }
+  ]
+}

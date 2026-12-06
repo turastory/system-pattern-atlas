@@ -1,0 +1,77 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+sh/range-load	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_per_shard	50000,50000,50000,50000	shards 0..3
+sh/range-load	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	max_over_mean	1.000	
+sh/range-new-users	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	writes_per_shard	0,0,0,20000	20,000 new ids 200001..220000
+sh/range-new-users	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	max_over_mean	4.000	
+sh/range-new-users	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_per_shard	50000,50000,50000,70000	after the new users
+sh/hash-load	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_per_shard	50139,49606,49857,50398	shards 0..3
+sh/hash-load	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	max_over_mean	1.008	
+sh/hash-new-users	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	writes_per_shard	5019,4985,4940,5056	20,000 new ids 200001..220000
+sh/hash-new-users	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	max_over_mean	1.011	
+sh/hash-new-users	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_per_shard	55158,54591,54797,55454	after the new users
+sh/hot-tenant	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	writes_per_shard	5806,5860,6308,22026	40,000 orders sharded by tenant
+sh/hot-tenant	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	max_over_mean	2.203	
+sh/hot-tenant	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	hot_tenant_shard	3	shard that holds t-1
+sh/hot-tenant	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	hot_tenant_orders	16030	orders from t-1
+sh/query-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	shards_asked	1	
+sh/query-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_fetched	1	rows the shards sent
+sh/query-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_kept	1	rows in the answer
+sh/query-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	median_ms	0.363	301 interleaved rounds
+sh/query-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p95_ms	0.620	301 interleaved rounds
+sh/query-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	shards_asked	4	
+sh/query-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_fetched	1	rows the shards sent
+sh/query-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_kept	1	rows in the answer
+sh/query-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	median_ms	0.481	301 interleaved rounds
+sh/query-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p95_ms	0.863	301 interleaved rounds
+sh/query-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	shards_asked	1	
+sh/query-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_fetched	20	rows the shards sent
+sh/query-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_kept	20	rows in the answer
+sh/query-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	median_ms	0.393	301 interleaved rounds
+sh/query-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p95_ms	0.614	301 interleaved rounds
+sh/query-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	shards_asked	4	
+sh/query-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_fetched	80	rows the shards sent
+sh/query-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_kept	20	rows in the answer
+sh/query-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	median_ms	0.622	301 interleaved rounds
+sh/query-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p95_ms	0.966	301 interleaved rounds
+sh/slow-shard-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	shards_asked	1	
+sh/slow-shard-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_fetched	1	rows the shards sent
+sh/slow-shard-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_kept	1	rows in the answer
+sh/slow-shard-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	median_ms	2.024	301 interleaved rounds
+sh/slow-shard-by-id	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p95_ms	27.243	301 interleaved rounds
+sh/slow-shard-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	shards_asked	4	
+sh/slow-shard-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_fetched	1	rows the shards sent
+sh/slow-shard-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_kept	1	rows in the answer
+sh/slow-shard-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	median_ms	25.648	301 interleaved rounds
+sh/slow-shard-by-email	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p95_ms	31.903	301 interleaved rounds
+sh/slow-shard-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	shards_asked	1	
+sh/slow-shard-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_fetched	20	rows the shards sent
+sh/slow-shard-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_kept	20	rows in the answer
+sh/slow-shard-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	median_ms	1.803	301 interleaved rounds
+sh/slow-shard-tenant-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p95_ms	4.190	301 interleaved rounds
+sh/slow-shard-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	shards_asked	4	
+sh/slow-shard-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_fetched	80	rows the shards sent
+sh/slow-shard-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	rows_kept	20	rows in the answer
+sh/slow-shard-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	median_ms	26.179	301 interleaved rounds
+sh/slow-shard-all-newest	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	client	p95_ms	32.535	301 interleaved rounds
+sh/reshard-modulo	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_before	50139,49606,49857,50398	shards 0..3; hash32(id) mod 4, then mod 5
+sh/reshard-modulo	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	moved_rows	159980	of 200000
+sh/reshard-modulo	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	moved_fraction	0.7999	ideal 1/5 = 0.2000
+sh/reshard-modulo	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	move_ms	771	copy to the new shard, delete from the old, one client
+sh/reshard-modulo	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_after	39892,40427,39922,40029,39730	shards 0..4
+sh/reshard-modulo	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_match_router	true	count per shard equals the new picker's count
+sh/reshard-ring	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_before	49279,51871,48447,50403	shards 0..3; HashRing, 100 points per shard
+sh/reshard-ring	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	moved_rows	40140	of 200000
+sh/reshard-ring	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	moved_fraction	0.2007	ideal 1/5 = 0.2000
+sh/reshard-ring	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	move_ms	223	copy to the new shard, delete from the old, one client
+sh/reshard-ring	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_after	42427,37502,40813,39118,40140	shards 0..4
+sh/reshard-ring	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_match_router	true	count per shard equals the new picker's count
+sh/reshard-logical	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_before	50139,49606,49857,50398	shards 0..3; 64 logical shards, round robin, then addDatabase
+sh/reshard-logical	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	logical_moved	12	of 64 logical shards
+sh/reshard-logical	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	moved_rows	37756	of 200000
+sh/reshard-logical	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	moved_fraction	0.1888	ideal 1/5 = 0.2000
+sh/reshard-logical	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	move_ms	224	copy to the new shard, delete from the old, one client
+sh/reshard-logical	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_after	40814,40205,40349,40876,37756	shards 0..4
+sh/reshard-logical	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	rows_match_router	true	count per shard equals the new picker's count
+sh/snippet	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	file	snippet_sha256	a26c1a1f619c603efca5f9688d65e31900b13c71a1e9830d98bbcf76a1e4f4ad	sharding.sql run with psql -v ON_ERROR_STOP=1 on sh-pg-coord
+sh/snippet	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	snippet_output	CREATE EXTENSION CREATE SERVER CREATE SERVER CREATE SERVER CREATE SERVER CREATE USER MAPPING CREATE USER MAPPING CREATE USER MAPPING CREATE USER MAPPING CREATE TABLE CREATE FOREIGN TABLE CREATE FOREIGN TABLE CREATE FOREIGN TABLE CREATE FOREIGN TABLE INSERT 0 10000 users_0|2489 users_1|2527 users_2|2530 users_3|2454 Foreign Scan on users_2 users Append   ->  Async Foreign Scan on users_0 users_1   ->  Async Foreign Scan on users_1 users_2   ->  Async Foreign Scan on users_2 users_3   ->  Async Foreign Scan on users_3 users_4 42|user42@example.com	psql -At output, lines joined
+sh/snippet	2026-12-06	postgres:17.12	17.12 (Debian 17.12-1.pgdg13+1)	0.0	pg	shard_rows	2489,2527,2530,2454	count(*) in database fdw on sh-pg-0..3

@@ -42,6 +42,7 @@
     },
     {
       "name": "Sharding",
+      "slug": "sharding",
       "reason": "Use it when writes must split too. Read replicas copy the same data and split only reads; sharding splits the data, and writes with it."
     },
     {

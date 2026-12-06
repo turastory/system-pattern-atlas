@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "샤딩",
+      slug: "sharding",
       reason:
         "쓰기까지 나눠야 할 때 씁니다. 읽기 복제본은 같은 데이터를 복사해 읽기만 나누고, 샤딩은 데이터를 나눠 쓰기도 나눕니다.",
     },

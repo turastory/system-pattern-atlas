@@ -1,0 +1,14 @@
+{
+  "summary": "Splits rows across several databases by a shard key, so writes and data are divided together.",
+  "description": "Spreads rows over several databases with the same schema and lets the shard key decide which database holds each row. Splitting by range answers range queries from one shard, but ever-growing keys pile new writes on the last shard; splitting by hash spreads rows evenly, but range queries and queries without the shard key go to every shard. hash mod N moves most rows when a shard is added, so consistent hashing or a fixed number of logical shards reduces what has to move. Transactions and joins across shards are expensive, so most requests should be answered with one shard key.",
+  "aliases": [
+    "horizontal partitioning",
+    "shard key",
+    "partition key",
+    "scatter-gather",
+    "resharding",
+    "logical shards",
+    "virtual shards",
+    "postgres_fdw"
+  ]
+}

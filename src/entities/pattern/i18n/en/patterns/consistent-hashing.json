@@ -1,0 +1,14 @@
+{
+  "summary": "Places nodes and keys on a ring so adding or removing a node moves only some of the keys.",
+  "description": "Treats the hash range as a ring, places nodes and keys on it, and gives each key to the first node clockwise. hash(key) mod N sends most keys to a different node when the number of nodes changes, while on a ring a new node takes only the keys on the arc just before it. With one point per node the arcs are uneven, so Dynamo and Cassandra give each node many points (virtual nodes, tokens). It divides keys evenly but still sends every request for a popular key to one node, so bounded loads or a similar fix is needed for that.",
+  "aliases": [
+    "hash ring",
+    "ketama",
+    "virtual nodes",
+    "vnodes",
+    "tokens",
+    "jump consistent hash",
+    "jump hash",
+    "bounded loads"
+  ]
+}

@@ -106,7 +106,7 @@ export const STORY: Record<
         scene: "cost",
         body: [
           "복제본은 프라이머리의 쓰기를 모두 받아 다시 적용합니다(**쓰기 재생**). 복제본을 늘려도 쓰기는 나눠지지 않고, 쓰기가 늘면 복제본마다 재생할 일이 함께 늡니다. 이 시뮬레이션에서 복제본 두 대가 초당 읽기 120건을 나누는 동안 쓰기가 10건에서 70건으로 늘면, 쓰기가 40건을 넘는 순간 복제본이 용량을 넘습니다. 쓰기만 하는 프라이머리에는 아직 여유가 있습니다.",
-          "복제본마다 비용도 듭니다. Amazon RDS는 읽기 복제본을 같은 인스턴스 클래스의 일반 DB 인스턴스와 같은 요금으로 청구합니다. 쓰기까지 나눠야 하면 데이터를 나눠 저장하는 샤딩을 봅니다.",
+          "복제본마다 비용도 듭니다. Amazon RDS는 읽기 복제본을 같은 인스턴스 클래스의 일반 DB 인스턴스와 같은 요금으로 청구합니다. 쓰기까지 나눠야 하면 데이터를 나눠 저장하는 [샤딩](sharding)을 봅니다.",
         ],
       },
     ],
@@ -201,7 +201,7 @@ export const STORY: Record<
         scene: "cost",
         body: [
           "A replica receives every write of the primary and applies it again (**write replay**). More replicas don't split writes, and as writes grow, every replica has more to replay. In this simulation, while two replicas share 120 reads a second and writes grow from 10 to 70 a second, the replicas go over capacity once writes pass 40. The primary, doing only writes, still has room.",
-          "Each replica also costs money. Amazon RDS bills read replicas as standard DB instances at the same rates as their instance class. When writes must be split too, look at sharding, which splits the data itself.",
+          "Each replica also costs money. Amazon RDS bills read replicas as standard DB instances at the same rates as their instance class. When writes must be split too, look at [sharding](sharding), which splits the data itself.",
         ],
       },
     ],

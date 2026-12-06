@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "샤딩",
+      slug: "sharding",
       reason:
         "핫 파티션이 생기는 바탕입니다. 샤드 키 분포가 치우치거나 인기 키가 몰리면 한 샤드에 부하가 집중됩니다.",
     },

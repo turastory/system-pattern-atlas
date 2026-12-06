@@ -1,0 +1,70 @@
+{
+  "origin": "Karger et al. coined the term in a 1997 STOC paper on relieving hot spots in web caching. They called it consistent because the hash result barely changes when the set of buckets changes.",
+  "whenToUse": [
+    "When nodes come and go often, as with cache servers. With hash mod N, most keys move to a different node whenever N changes. The nginx docs say that with consistent only a few keys are remapped, which helps a higher cache hit ratio. In the recorded local run, going from four servers to five sent 79.95% of the keys to a different server with nginx hash and 20.15% with hash consistent.",
+    "When the node that holds a key must be computed without a central table. Every client that has the same node list and hash function picks the same node. Dynamo is designed so that every node can determine the nodes responsible for any key.",
+    "When requests for the same key should gather on one instance. Discord routes requests to its data services with consistent hashing on the channel ID, so all requests for the same channel go to the same instance."
+  ],
+  "whenNotToUse": [
+    "When most queries read ranges of keys. Hashing scatters neighbouring keys across nodes. The MongoDB docs say hashed sharding makes it more likely that a ranged query is broadcast to every shard.",
+    "When a few keys draw most of the requests. Consistent hashing divides keys evenly, but every request for a popular key goes to the one node that holds it. In the recorded local run, one popular key drew 1,353 of 10,000 requests and the busiest node handled 2.10 times the mean.",
+    "When shard numbers are fixed and only grow or shrink at the end. Lamping and Veach's jump hash divides keys more evenly with no table. In the recorded local run on ten nodes, jump hash kept keys per node within 1.01 times the mean, while a ring of 10,000 points reached 1.05."
+  ],
+  "cases": [
+    {
+      "title": "Amazon Dynamo: virtual nodes and the preference list",
+      "scenario": "A key goes to the first node clockwise on the ring and is replicated on the next N-1 nodes. One random position per node gives uneven load, so each node gets several points called tokens. Positions owned by the same physical node are skipped so the replica list holds distinct physical nodes.",
+      "sourceLabel": "DeCandia et al., Dynamo: Amazon's Highly Available Key-value Store (SOSP 2007)",
+      "sourceUrl": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "title": "Apache Cassandra: fewer tokens",
+      "scenario": "Each node holds several tokens on the hash ring. A new node takes roughly equal amounts of data from the others. The 2.x default was 256 per node, but every token added ring neighbours, raising outage risk and repair work. Since 3.x a deterministic token allocator keeps the ring balanced with far fewer tokens.",
+      "sourceLabel": "Apache Cassandra Documentation: Dynamo",
+      "sourceUrl": "https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html"
+    },
+    {
+      "title": "nginx: upstream hash consistent",
+      "scenario": "nginx in front of a group of cache servers picks the server by hashing a key. Without consistent, adding or removing a server may remap most keys; with it, ketama consistent hashing remaps only a few. The docs say it is compatible with Cache::Memcached::Fast with ketama_points set to 160.",
+      "sourceLabel": "nginx docs: ngx_http_upstream_module, hash",
+      "sourceUrl": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html#hash"
+    },
+    {
+      "title": "Vimeo: bounded-load consistent hashing in HAProxy",
+      "scenario": "Bounded loads were added to HAProxy's consistent hashing, which picked the server by video ID. Popular videos overloaded some servers, so Vimeo switched for a while to least connections with a shared memcached cache; in 2016 it implemented the algorithm of Mirrokni et al. in HAProxy, which shipped in 1.7.0. Each server takes at most c times the average load, and a full server is skipped for the next one on the hash ring. Peak outgoing bandwidth on the shared cache servers fell from 400 to 500 Mbit/s each to below 100 Mbit/s.",
+      "sourceLabel": "Vimeo Engineering Blog: Improving load balancing with a new consistent-hashing algorithm (2016)",
+      "sourceUrl": "https://medium.com/vimeo-engineering-blog/improving-load-balancing-with-a-new-consistent-hashing-algorithm-9f1bd75709ed"
+    },
+    {
+      "title": "Discord: routing data services by channel ID",
+      "scenario": "Requests to the data services are routed by consistent hashing. The data services sit between the API and the database, and for messages the key is the channel ID, so all requests for the same channel reach the same instance.",
+      "sourceLabel": "Discord: How Discord Stores Trillions of Messages",
+      "sourceUrl": "https://discord.com/blog/how-discord-stores-trillions-of-messages"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Sharding",
+      "slug": "sharding",
+      "reason": "Reduces the rows to move when shards are added to or removed from hash-based sharding. The Azure sharding pattern says hash(key) mod N reassigns most keys while consistent hashing moves only a small fraction."
+    },
+    {
+      "name": "Hot Partition",
+      "slug": "hot-partition",
+      "reason": "Consistent hashing evens out keys, not requests. Requests for a popular key pile up on the one node that holds it."
+    },
+    {
+      "name": "Quorum",
+      "slug": "quorum",
+      "reason": "Dynamo replicates a key on the N distinct nodes after it on the ring. Read and write quorums are met among those N nodes."
+    },
+    {
+      "name": "Load Balancing Algorithms",
+      "reason": "Hash-based selection keeps keys in place and gives up some load balance for it. Picking the least busy server per request does not keep keys in place."
+    },
+    {
+      "name": "Sticky Session",
+      "reason": "Both send the same requests to the same server. Hashing computes the server from a key, while a sticky session pins it with a cookie or similar session data."
+    }
+  ]
+}
