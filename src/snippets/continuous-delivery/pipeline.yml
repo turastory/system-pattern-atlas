@@ -1,0 +1,89 @@
+# GitHub Actions deployment pipeline: build and test once, then promote the same artifact.
+# The build job records the binary's sha256; stage and production download that artifact and
+# deploy it only when the digest matches (deployer promote, from promote.go). No later job runs
+# go build. The production environment has required reviewers, so a person presses the button:
+# continuous delivery. Without that protection rule every green commit goes to production:
+# continuous deployment. Stage and production run on self-hosted runners that can reach the
+# servers they deploy to.
+name: delivery
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: delivery-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.digest.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - name: Unit tests
+        run: go test ./...
+      - name: Build once
+        run: CGO_ENABLED=0 go build -trimpath -o app .
+      - name: Record the digest
+        id: digest
+        run: echo "digest=$(sha256sum app | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-${{ github.sha }}
+          path: app
+
+  integration:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-${{ github.sha }}
+      - name: Integration tests against the built binary
+        run: chmod +x app && APP_BIN="$PWD/app" WAIT=poll go test -tags integration ./...
+
+  stage:
+    needs: [build, integration]
+    runs-on: self-hosted
+    environment: stage
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-${{ github.sha }}
+      - name: Deploy the tested artifact
+        run: go run ./cmd/deployer promote app "${{ needs.build.outputs.digest }}" /srv/stage
+      - name: Smoke test
+        run: go run ./cmd/deployer smoke https://stage.example.com
+
+  production:
+    needs: [build, stage]
+    runs-on: self-hosted
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-${{ github.sha }}
+      - name: Promote the same artifact
+        run: go run ./cmd/deployer promote app "${{ needs.build.outputs.digest }}" /srv/production
+      - name: Smoke test
+        run: go run ./cmd/deployer smoke https://www.example.com

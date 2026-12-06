@@ -52,7 +52,7 @@ export const STORY: Record<
         title: "배포와 공개를 나누기",
         scene: "release",
         body: [
-          "Pete Hodgson은 피처 토글을 코드를 바꾸지 않고 시스템 동작을 바꾸게 해 주는 기법으로 설명합니다. 코드는 **토글 포인트**에서 플래그를 확인하고, __토글 라우터__가 어느 경로를 살릴지 정합니다. 새 코드를 꺼 둔 채 배포해 두고 공개는 나중에 따로 할 수 있습니다. Hodgson은 이것을 배포와 릴리스를 나누는 지속적 전달의 원칙과 연결합니다.",
+          "Pete Hodgson은 피처 토글을 코드를 바꾸지 않고 시스템 동작을 바꾸게 해 주는 기법으로 설명합니다. 코드는 **토글 포인트**에서 플래그를 확인하고, __토글 라우터__가 어느 경로를 살릴지 정합니다. 새 코드를 꺼 둔 채 배포해 두고 공개는 나중에 따로 할 수 있습니다. Hodgson은 이것을 배포와 릴리스를 나누는 [지속적 전달](continuous-delivery)의 원칙과 연결합니다.",
           "이 장면은 한 머신의 Docker에서 기록한 로컬 실행입니다. Go 서비스가 플래그 checkout-v2를 확인해 새 경로(new)나 옛 경로(old)로 답하고, 250ms마다 플래그 서비스에서 규칙을 받아 옵니다. 점 하나가 요청 하나이고, 높이는 응답 시간입니다.",
           "1.5초에 플래그 서비스에서 비율을 0에서 100으로 바꿨습니다. 약 0.04초 뒤부터 새 경로가 답했고, 그 뒤 요청 74개 중 73개가 새 경로였습니다. 서비스 프로세스는 처음부터 끝까지 하나였습니다.",
         ],
@@ -164,7 +164,7 @@ export const STORY: Record<
         title: "Separate deployment from release",
         scene: "release",
         body: [
-          "Pete Hodgson describes feature toggles as a technique that allows teams to modify system behavior without changing code. Code checks the flag at a **toggle point**, and a __toggle router__ decides which codepath is live. New code can ship switched off and be released later on its own. Hodgson ties this to the Continuous Delivery principle of separating release from deployment.",
+          "Pete Hodgson describes feature toggles as a technique that allows teams to modify system behavior without changing code. Code checks the flag at a **toggle point**, and a __toggle router__ decides which codepath is live. New code can ship switched off and be released later on its own. Hodgson ties this to the [Continuous Delivery](continuous-delivery) principle of separating release from deployment.",
           "This scene is a local run recorded on one machine in Docker. A Go service checks the flag checkout-v2 and answers from the new path (new) or the old one (old); it fetches the rules from the flag service every 250 ms. Each dot is one request; its height is the response time.",
           "At 1.5 s the percentage on the flag service went from 0 to 100. About 0.04 s later the new path started answering, and 73 of the 74 requests after the change took it. One service process ran from start to end.",
         ],

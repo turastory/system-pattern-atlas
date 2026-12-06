@@ -1,0 +1,5 @@
+{
+  "summary": "Keeps software releasable to production at any time, so deployment becomes a routine, push-button step through an automated pipeline.",
+  "description": "A software development discipline where software is built so it can be released to production at any time. Every change goes through the same deployment pipeline, and only an artifact that passed the build, the tests, a deploy to stage and a smoke test goes to production. The artifact is built once and that same file moves from stage to stage, so production runs what the tests ran. The smaller and more frequent the changes, the easier it is to find the cause of a failed release and the less there is to roll back. When a person presses the button for production it is continuous delivery; when every change that passes goes out automatically it is continuous deployment.",
+  "aliases": ["CD", "continuous deployment", "deployment pipeline", "build once"]
+}

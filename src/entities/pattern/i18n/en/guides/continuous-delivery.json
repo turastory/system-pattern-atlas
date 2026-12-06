@@ -1,0 +1,63 @@
+{
+  "origin": "Martin Fowler defines continuous delivery as a software development discipline where you build software so it can be released to production at any time, and names the book by Jez Humble and Dave Farley as the foundation book on the topic. That book came out in 2010. The indicators Fowler lists were developed by the Continuous Delivery working group at Thoughtworks. The first principle of the Agile Manifesto is also early and continuous delivery of valuable software.",
+  "whenToUse": [
+    "When changes pile up and releases grow big and rare. In the recorded local run, ten changes in one release all stopped because of one bad change, finding it with git bisect took three builds, and the nine good changes waited 10.2 s from commit to production. Shipped one at a time, only the bad change stopped and the rest reached production in 1.6 s at the median.",
+    "When deployment is painful and feared. DORA's research finds that continuous delivery improves software delivery performance, measured by the four key metrics, and availability, reduces deployment pain, and predicts lower burnout. continuousdelivery.com names the goal of making deployments predictable, routine affairs that can be performed on demand.",
+    "When production must run exactly what was tested. Building packages only once and moving that file from stage to stage means a failed deployment can rule out the packages as the cause. In the recorded local run, rebuilding per stage with a build time stamped in gave stage and production different sha256 digests."
+  ],
+  "whenNotToUse": [
+    "When the automated tests can't be trusted. A pipeline ships only what the tests pass, so if the tests miss real failures or report false ones, the pipeline is no more trustworthy than that. Google reports that about 84% of the pass-to-fail transitions its CI observed involved a flaky test.",
+    "When every production deploy needs a person's approval. Continuous deployment, which ships every change that passes automatically, doesn't fit then. Fowler explains that continuous delivery just means you are able to do frequent deployments but may choose not to. In GitHub Actions, the required reviewers protection rule holds a job that references the environment until it is approved.",
+    "When one pipeline run takes long. Every change goes through every stage, so the pipeline's duration is the price each change pays. In the recorded local run, shipping ten changes one at a time took 20.8 s and as one batch 11.2 s. Small batches work when the pipeline stays fast."
+  ],
+  "cases": [
+    {
+      "title": "Facebook",
+      "scenario": "Facebook pushed its web front end three times a day from a release branch, and in 2016, with the weekly push sometimes as many as 10,000 diffs, moved to pushing from master. Tens to hundreds of diffs go out every few hours, first to employees, then to 2% of production, then to 100%, and the push can be stopped if a problem shows. Many changes sit behind Gatekeeper, which is switched off instead of reverting.",
+      "sourceLabel": "Engineering at Meta: Rapid release at massive scale (2017)",
+      "sourceUrl": "https://engineering.fb.com/2017/08/31/web/rapid-release-at-massive-scale/"
+    },
+    {
+      "title": "Amazon",
+      "scenario": "The pipeline has source, build, test and production phases, and the test phase goes through alpha, beta and gamma environments. Production is split into waves of Regions, each starting with a one-box deployment, and the deployment system rolls back automatically when an alarm fires. With the default bake times a change reaches all Regions in about four or five business days.",
+      "sourceLabel": "Amazon Builders' Library: Automating safe, hands-off deployments (2020)",
+      "sourceUrl": "https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments"
+    },
+    {
+      "title": "Google",
+      "scenario": "All of a project's tests must pass before code is submitted or the project released, yet about 1.5% of all test runs reported a flaky result, passing and failing with the same code. Google reruns only the failing tests or reruns them automatically, and a tool quarantines tests that are too flaky and files a bug. The post notes that quarantine could mask a real race condition.",
+      "sourceLabel": "Google Testing Blog: Flaky Tests at Google and How We Mitigate Them (2016)",
+      "sourceUrl": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html"
+    },
+    {
+      "title": "GitHub Actions",
+      "scenario": "A job that references an environment proceeds only after that environment's deployment protection rules pass. With required reviewers, one of the listed people or teams must approve before the job proceeds, and until then the job cannot access the environment's secrets. Wait timers and deployment branch restrictions are rules too.",
+      "sourceLabel": "GitHub Docs: Deployments and environments",
+      "sourceUrl": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Continuous Integration",
+      "reason": "Continuous delivery builds on continuous integration. Fowler describes continuous integration as integrating, building and testing code within the development environment, and continuous delivery as building on it all the way to production."
+    },
+    {
+      "name": "Feature Flag",
+      "slug": "feature-flag",
+      "reason": "Separates deploying from releasing a feature, so code can ship often with new features switched off. The continuousdelivery.com patterns page names feature toggles as a way to separate the decision to deploy from the decision to launch a feature. Facebook keeps many changes behind Gatekeeper and switches it off instead of reverting to a previous version when there is a problem."
+    },
+    {
+      "name": "Canary Release",
+      "slug": "canary-release",
+      "reason": "A way to check the pipeline's last, production stage on a part of it first. Facebook rolls each release out to employees, then 2% of production, then 100%, over a few hours."
+    },
+    {
+      "name": "Error Budget",
+      "reason": "Lets the SLO decide how often to ship. The Google SRE book says new releases can be pushed as long as measured uptime is above the SLO, and releases are temporarily halted when the budget is spent."
+    },
+    {
+      "name": "Snowflake Server",
+      "reason": "A server that is difficult to reproduce because of configuration built up by hand. Fowler advises holding the entire operating configuration of the server in an automated recipe and fully automating application deployment, and calls version-controlled recipes for server configuration an important part of continuous delivery."
+    }
+  ]
+}

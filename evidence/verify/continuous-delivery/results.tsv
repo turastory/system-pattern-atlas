@@ -1,0 +1,491 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+cd/env	2026-12-06	golang:1.26	go1.26.11	0.0	host	cores	14	host logical cores
+cd/env	2026-12-06	golang:1.26	go1.26.11	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+cd/env	2026-12-06	golang:1.26	go1.26.11	0.0	lb	nginx_version	nginx version: nginx/1.30.8	
+cd/env	2026-12-06	golang:1.26	go1.26.11	0.0	builder	params	integration WARMUP_MAX_MS=60 sleep=50ms poll=10ms; smoke polls /healthz every 20 ms up to 5 s; build go build -trimpath CGO_ENABLED=0	pipeline settings
+cd/lead-r1	2026-12-06	golang:1.26	go1.26.11	145.5	pipeline	stage_build	ok:398	
+cd/lead-r1	2026-12-06	golang:1.26	go1.26.11	543.9	pipeline	stage_unit	ok:235	
+cd/lead-r1	2026-12-06	golang:1.26	go1.26.11	778.8	pipeline	stage_integration	ok:274	
+cd/lead-r1	2026-12-06	golang:1.26	go1.26.11	1052.8	pipeline	stage_stage	ok:226	
+cd/lead-r1	2026-12-06	golang:1.26	go1.26.11	1278.8	pipeline	stage_smoke	ok:70	
+cd/lead-r1	2026-12-06	golang:1.26	go1.26.11	1349.0	pipeline	stage_prod	ok:291	
+cd/lead-r1	2026-12-06	golang:1.26	go1.26.11	0.0	pipeline	run	l1|220457bd74b6|ok|1640	
+cd/lead-r2	2026-12-06	golang:1.26	go1.26.11	145.6	pipeline	stage_build	ok:341	
+cd/lead-r2	2026-12-06	golang:1.26	go1.26.11	486.7	pipeline	stage_unit	ok:232	
+cd/lead-r2	2026-12-06	golang:1.26	go1.26.11	718.7	pipeline	stage_integration	ok:270	
+cd/lead-r2	2026-12-06	golang:1.26	go1.26.11	988.4	pipeline	stage_stage	ok:264	
+cd/lead-r2	2026-12-06	golang:1.26	go1.26.11	1252.1	pipeline	stage_smoke	ok:63	
+cd/lead-r2	2026-12-06	golang:1.26	go1.26.11	1314.7	pipeline	stage_prod	ok:281	
+cd/lead-r2	2026-12-06	golang:1.26	go1.26.11	0.0	pipeline	run	l2|4faee1fccde6|ok|1596	
+cd/lead-r3	2026-12-06	golang:1.26	go1.26.11	207.8	pipeline	stage_build	ok:342	
+cd/lead-r3	2026-12-06	golang:1.26	go1.26.11	549.8	pipeline	stage_unit	ok:206	
+cd/lead-r3	2026-12-06	golang:1.26	go1.26.11	755.9	pipeline	stage_integration	ok:289	
+cd/lead-r3	2026-12-06	golang:1.26	go1.26.11	1045.3	pipeline	stage_stage	ok:266	
+cd/lead-r3	2026-12-06	golang:1.26	go1.26.11	1311.0	pipeline	stage_smoke	ok:75	
+cd/lead-r3	2026-12-06	golang:1.26	go1.26.11	1386.3	pipeline	stage_prod	ok:308	
+cd/lead-r3	2026-12-06	golang:1.26	go1.26.11	0.0	pipeline	run	l3|3bc92b494bc1|ok|1694	
+cd/lead-r4	2026-12-06	golang:1.26	go1.26.11	172.7	pipeline	stage_build	ok:335	
+cd/lead-r4	2026-12-06	golang:1.26	go1.26.11	507.8	pipeline	stage_unit	ok:246	
+cd/lead-r4	2026-12-06	golang:1.26	go1.26.11	753.6	pipeline	stage_integration	ok:336	
+cd/lead-r4	2026-12-06	golang:1.26	go1.26.11	1089.8	pipeline	stage_stage	ok:258	
+cd/lead-r4	2026-12-06	golang:1.26	go1.26.11	1347.5	pipeline	stage_smoke	ok:73	
+cd/lead-r4	2026-12-06	golang:1.26	go1.26.11	1420.8	pipeline	stage_prod	ok:335	
+cd/lead-r4	2026-12-06	golang:1.26	go1.26.11	0.0	pipeline	run	l4|c3e5756838fc|ok|1755	
+cd/lead-r5	2026-12-06	golang:1.26	go1.26.11	272.1	pipeline	stage_build	ok:379	
+cd/lead-r5	2026-12-06	golang:1.26	go1.26.11	651.1	pipeline	stage_unit	ok:221	
+cd/lead-r5	2026-12-06	golang:1.26	go1.26.11	872.0	pipeline	stage_integration	ok:269	
+cd/lead-r5	2026-12-06	golang:1.26	go1.26.11	1141.4	pipeline	stage_stage	ok:251	
+cd/lead-r5	2026-12-06	golang:1.26	go1.26.11	1392.7	pipeline	stage_smoke	ok:68	
+cd/lead-r5	2026-12-06	golang:1.26	go1.26.11	1460.4	pipeline	stage_prod	ok:304	
+cd/lead-r5	2026-12-06	golang:1.26	go1.26.11	0.0	pipeline	run	l5|2851f9d7e27a|ok|1765	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	187.9	c1	stage_build	ok:380	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	567.8	c1	stage_unit	ok:224	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	792.1	c1	stage_integration	ok:270	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	1062.5	c1	stage_stage	ok:245	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	1307.2	c1	stage_smoke	ok:73	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	1380.4	c1	stage_prod	ok:316	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	0.2	c1	run	c1|d665556b482b|ok|1696	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	1852.7	c2	stage_build	ok:338	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	2191.0	c2	stage_unit	ok:227	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	2418.0	c2	stage_integration	ok:316	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	2734.1	c2	stage_stage	ok:255	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	2989.4	c2	stage_smoke	ok:46	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	3035.0	c2	stage_prod	ok:250	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	1697.2	c2	run	c2|a449ad237dbe|ok|1588	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	3395.6	c3	stage_build	ok:373	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	3769.0	c3	stage_unit	ok:212	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	3980.8	c3	stage_integration	ok:282	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	4262.7	c3	stage_stage	ok:303	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	4566.1	c3	stage_smoke	ok:74	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	4640.2	c3	stage_prod	ok:594	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	3285.6	c3	run	c3|10cc362f19ad|ok|1948	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	5542.5	c4	stage_build	ok:444	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	5987.0	c4	stage_unit	ok:211	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	6197.6	c4	stage_integration	ok:276	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	6473.7	c4	stage_stage	ok:232	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	6705.7	c4	stage_smoke	ok:49	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	6754.5	c4	stage_prod	ok:303	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	5234.6	c4	run	c4|83395d8aa829|ok|1823	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	7219.3	c5	stage_build	ok:330	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	7548.9	c5	stage_unit	ok:247	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	7795.4	c5	stage_integration	ok:293	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	8088.3	c5	stage_stage	ok:252	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	8340.1	c5	stage_smoke	ok:51	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	8390.8	c5	stage_prod	ok:242	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	7058.4	c5	run	c5|9d4ab4befe79|ok|1575	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	8753.7	c6	stage_build	ok:324	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	9077.4	c6	stage_unit	ok:227	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	9304.1	c6	stage_integration	ok:311	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	9615.3	c6	stage_stage	ok:225	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	9840.1	c6	stage_smoke	ok:73	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	9912.9	c6	stage_prod	ok:288	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	8633.5	c6	run	c6|ba5eb3b89cec|ok|1567	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	10368.3	c7	stage_build	ok:367	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	10735.2	c7	stage_unit	ok:228	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	10963.0	c7	stage_integration	fail:3249	http/server.go:2862 net/http.(*ServeMux).HandleFunc(0x799c3bfb6de8?, {0x2db23a?, 0x799c3bfb6e01?}, 0xff6b0?) net/http/server.go:2836 +0x74 main.newMux() cdapp/main.go:30 +0x90 main.main() cdapp/main.go:42 +0x104 --- FAIL: TestIntegration (3.00s) integration_test.go:39: not ready: Get "http://127.0.0.1:18081/healthz": dial tcp 127.0.0.1:18081: connect: connection refused FAIL FAIL cdapp 3.003s FAIL
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	10201.3	c7	run	c7|20b53f076896|fail|none	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	14212.3	c7	culprit	c7	the failed release carried only this change; bisect steps 0
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	14315.6	revert-c7	stage_build	ok:348	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	14664.1	revert-c7	stage_unit	ok:208	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	14871.9	revert-c7	stage_integration	ok:273	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	15145.3	revert-c7	stage_stage	ok:254	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	15399.0	revert-c7	stage_smoke	ok:70	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	15468.5	revert-c7	stage_prod	ok:306	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	14212.4	revert-c7	run	revert-c7|9014b41da708|ok|1562	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	15910.1	c8	stage_build	ok:343	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	16252.7	c8	stage_unit	ok:245	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	16497.4	c8	stage_integration	ok:317	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	16814.0	c8	stage_stage	ok:232	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	17046.1	c8	stage_smoke	ok:59	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	17105.3	c8	stage_prod	ok:272	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	15775.0	c8	run	c8|c07d85410b6c|ok|1603	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	17551.6	c9	stage_build	ok:370	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	17921.6	c9	stage_unit	ok:219	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	18140.9	c9	stage_integration	ok:314	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	18455.3	c9	stage_stage	ok:255	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	18709.9	c9	stage_smoke	ok:98	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	18807.6	c9	stage_prod	ok:271	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	17378.6	c9	run	c9|af55f54991f0|ok|1700	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	19256.4	c10	stage_build	ok:346	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	19602.4	c10	stage_unit	ok:229	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	19831.9	c10	stage_integration	ok:315	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	20146.4	c10	stage_stage	ok:230	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	20376.4	c10	stage_smoke	ok:74	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	20450.6	c10	stage_prod	ok:314	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	19079.8	c10	run	c10|ddfc68cf797a|ok|1685	
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	20765.5	summary	summary	{"runs":11,"failedRuns":1,"deployments":10,"changesDeployed":10,"medianLeadTimeMs":1643.7354165000033,"deploymentsPerMinute":28.895587934546853}	delivery.ts summarize over the runs
+cd/batch1	2026-12-06	golang:1.26	go1.26.11	0.0	summary	held_back	1	changes a failed release held back
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	967.0	release	stage_build	ok:358	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	1325.3	release	stage_unit	ok:238	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	1563.1	release	stage_integration	fail:3285	http/server.go:2862 net/http.(*ServeMux).HandleFunc(0x5e47da2dcde8?, {0x2db251?, 0x5e47da2dce01?}, 0xff6b0?) net/http/server.go:2836 +0x74 main.newMux() cdapp/main.go:30 +0x90 main.main() cdapp/main.go:42 +0x104 --- FAIL: TestIntegration (3.00s) integration_test.go:39: not ready: Get "http://127.0.0.1:18081/healthz": dial tcp 127.0.0.1:18081: connect: connection refused FAIL FAIL cdapp 3.005s FAIL
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	942.4	release	run	c1,c2,c3,c4,c5,c6,c7,c8,c9,c10|1c3b32d343ef|fail|none	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	4849.6	bisect	tested	c5:good,c7:bad,c6:good	commits git bisect run built and tested, in order, with the verdict
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	4849.6	bisect	steps	3	delivery.ts bisectSteps(10) = 4
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	9517.4	bisect	culprit	c7	git bisect run result
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	4849.6	bisect	bisect_ms	4668	wall time of git bisect run
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	9673.4	revert-c7	stage_build	ok:321	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	9994.4	revert-c7	stage_unit	ok:241	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	10235.7	revert-c7	stage_integration	ok:324	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	10559.7	revert-c7	stage_stage	ok:229	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	10788.8	revert-c7	stage_smoke	ok:79	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	10867.9	revert-c7	stage_prod	ok:318	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	9604.6	revert-c7	run	c1,c2,c3,c4,c5,c6,c8,c9,c10|fc328e71e39f|ok|1582	
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	11186.2	summary	lead_time_ms	10244	every good change waited for the failed run, the bisect and the fixed run
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	11186.2	summary	summary	{"runs":2,"failedRuns":1,"deployments":1,"changesDeployed":9,"medianLeadTimeMs":1581.6726249999992,"deploymentsPerMinute":5.857196402070444}	delivery.ts summarize over the runs
+cd/batch10	2026-12-06	golang:1.26	go1.26.11	0.0	summary	held_back	10	changes the failed release held back
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	26.9	pipeline	stage_build	ok:347	
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	373.5	pipeline	stage_unit	ok:233	
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	606.2	pipeline	stage_integration	ok:278	
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	884.6	pipeline	stage_stage	ok:277	
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	1161.5	pipeline	stage_smoke	ok:66	
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	1227.9	pipeline	stage_prod	ok:291	
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	0.0	pipeline	run	c1,c2,c3|41db1f6303a1|ok|1518	
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	0.0	build	digest	64ea8e89ea83d0905b1c56778b15a82c809406e00e3cce9fc1a578eeff00e62f	go build -trimpath at 41db1f6303a1
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	0.0	stage	digest	64ea8e89ea83d0905b1c56778b15a82c809406e00e3cce9fc1a578eeff00e62f	sha256sum of the binary in the running container
+cd/build-once	2026-12-06	golang:1.26	go1.26.11	0.0	prod	digest	64ea8e89ea83d0905b1c56778b15a82c809406e00e3cce9fc1a578eeff00e62f	sha256sum of the binary in the running container
+cd/rebuild-same	2026-12-06	golang:1.26	go1.26.11	0.0	stage	digest	64ea8e89ea83d0905b1c56778b15a82c809406e00e3cce9fc1a578eeff00e62f	same commit, same toolchain image, -trimpath
+cd/rebuild-same	2026-12-06	golang:1.26	go1.26.11	0.0	prod	digest	64ea8e89ea83d0905b1c56778b15a82c809406e00e3cce9fc1a578eeff00e62f	same commit, same toolchain image, -trimpath
+cd/rebuild-stamp	2026-12-06	golang:1.26	go1.26.11	0.0	stage	digest	5555e19e690822ba9f8c8732aa7377c0b798779c582d89f6b077edceea71aa62	a build time stamped with -ldflags -X
+cd/rebuild-stamp	2026-12-06	golang:1.26	go1.26.11	0.0	prod	digest	51aae496e2ca2f7b438940b3d51cb24595245ea9c5c01a1ca685a9d7af3d1f62	a build time stamped with -ldflags -X
+cd/rebuild-path	2026-12-06	golang:1.26	go1.26.11	0.0	stage	digest	ce1d625d97ba69fdfed17403a643d1723c86f9fc9f47db879b9eff79204288da	no -trimpath: the clone path /tmp/rb-stage or /tmp/rb-prod is embedded
+cd/rebuild-path	2026-12-06	golang:1.26	go1.26.11	0.0	prod	digest	258e97768b61b1760faa6d944417b046d0ce6798cfdc3d9dc64aa20c37f1326a	no -trimpath: the clone path /tmp/rb-stage or /tmp/rb-prod is embedded
+cd/rebuild-stamp	2026-12-06	golang:1.26	go1.26.11	0.0	prod	promote	refused	result=fail error="artifact /w/research/verify/continuous-delivery/art/app-rebuilt has digest 7ee1fa58f2e7c354b719e450f31d7984accc2f50a99ade41e4b67681dfe718fb, the pipeline built 64ea8e89ea83d0905b1c56778b15a82c809406e00e3cce9fc1a578eeff00e62f"
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	151.1	f1-a1	stage_build	ok:401	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	552.5	f1-a1	stage_unit	ok:270	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	822.4	f1-a1	stage_integration	ok:326	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	1148.8	f1-a1	stage_stage	ok:243	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	1392.1	f1-a1	stage_smoke	ok:58	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	1450.4	f1-a1	stage_prod	ok:280	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	0.6	f1-a1	run	f1|6d97f3706c50|ok|1730	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	1731.1	f1	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	1872.5	f2-a1	stage_build	ok:355	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	2227.7	f2-a1	stage_unit	ok:223	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	2451.2	f2-a1	stage_integration	ok:293	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	2744.6	f2-a1	stage_stage	ok:220	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	2964.6	f2-a1	stage_smoke	ok:84	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	3048.9	f2-a1	stage_prod	ok:318	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	1731.5	f2-a1	run	f2|4040cf7d2c98|ok|1635	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	3366.7	f2	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	3539.0	f3-a1	stage_build	ok:327	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	3866.0	f3-a1	stage_unit	ok:210	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	4075.8	f3-a1	stage_integration	ok:317	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	4393.2	f3-a1	stage_stage	ok:175	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	4568.3	f3-a1	stage_smoke	ok:48	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	4616.0	f3-a1	stage_prod	ok:242	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	3367.1	f3-a1	run	f3|3d6b0630810a|ok|1491	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	4858.5	f3	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	5004.9	f4-a1	stage_build	ok:346	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	5350.5	f4-a1	stage_unit	ok:240	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	5590.3	f4-a1	stage_integration	ok:304	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	5894.4	f4-a1	stage_stage	ok:238	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	6132.2	f4-a1	stage_smoke	ok:70	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	6202.6	f4-a1	stage_prod	ok:350	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	4858.7	f4-a1	run	f4|f6941ea71b8e|ok|1694	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	6552.4	f4	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	6670.3	f5-a1	stage_build	ok:324	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	6994.5	f5-a1	stage_unit	ok:228	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	7222.5	f5-a1	stage_integration	ok:283	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	7505.3	f5-a1	stage_stage	ok:231	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	7736.3	f5-a1	stage_smoke	ok:75	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	7811.6	f5-a1	stage_prod	ok:293	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	6552.6	f5-a1	run	f5|cade92ebabf1|ok|1552	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	8105.7	f5	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	8271.8	f6-a1	stage_build	ok:323	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	8594.5	f6-a1	stage_unit	ok:236	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	8830.4	f6-a1	stage_integration	ok:326	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	9156.3	f6-a1	stage_stage	ok:293	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	9448.8	f6-a1	stage_smoke	ok:69	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	9518.1	f6-a1	stage_prod	ok:297	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	8106.1	f6-a1	run	f6|88ab895e76a8|ok|1709	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	9815.4	f6	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	9967.7	f7-a1	stage_build	ok:357	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	10324.5	f7-a1	stage_unit	ok:221	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	10545.9	f7-a1	stage_integration	ok:282	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	10828.0	f7-a1	stage_stage	ok:242	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	11069.7	f7-a1	stage_smoke	ok:71	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	11140.2	f7-a1	stage_prod	ok:304	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	9815.8	f7-a1	run	f7|4117faf4eff2|ok|1628	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	11444.0	f7	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	11588.6	f8-a1	stage_build	ok:343	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	11931.2	f8-a1	stage_unit	ok:225	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	12155.8	f8-a1	stage_integration	ok:318	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	12473.7	f8-a1	stage_stage	ok:238	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	12711.7	f8-a1	stage_smoke	ok:76	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	12787.3	f8-a1	stage_prod	ok:298	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	11444.3	f8-a1	run	f8|eced45462b03|ok|1641	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	13085.4	f8	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	13272.4	f9-a1	stage_build	ok:352	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	13624.8	f9-a1	stage_unit	ok:228	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	13853.1	f9-a1	stage_integration	ok:312	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	14164.7	f9-a1	stage_stage	ok:243	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	14407.5	f9-a1	stage_smoke	ok:46	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	14453.7	f9-a1	stage_prod	ok:303	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	13085.8	f9-a1	run	f9|2e23a86d1781|ok|1671	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	14757.3	f9	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	14931.2	f10-a1	stage_build	ok:372	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	15302.7	f10-a1	stage_unit	ok:245	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	15547.7	f10-a1	stage_integration	ok:339	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	15886.5	f10-a1	stage_stage	ok:248	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	16134.6	f10-a1	stage_smoke	ok:63	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	16197.3	f10-a1	stage_prod	ok:334	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	14757.9	f10-a1	run	f10|3153a1845a73|ok|1773	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	16531.2	f10	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	16661.2	f11-a1	stage_build	ok:355	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	17016.6	f11-a1	stage_unit	ok:246	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	17262.8	f11-a1	stage_integration	ok:323	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	17585.8	f11-a1	stage_stage	ok:243	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	17828.6	f11-a1	stage_smoke	ok:64	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	17892.5	f11-a1	stage_prod	ok:303	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	16531.5	f11-a1	run	f11|b641890ea27e|ok|1664	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	18196.0	f11	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	18343.8	f12-a1	stage_build	ok:344	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	18687.4	f12-a1	stage_unit	ok:226	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	18913.3	f12-a1	stage_integration	ok:331	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	19244.0	f12-a1	stage_stage	ok:226	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	19469.7	f12-a1	stage_smoke	ok:54	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	19524.0	f12-a1	stage_prod	ok:248	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	18196.4	f12-a1	run	f12|eb19f6065168|ok|1576	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	19772.4	f12	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	19904.9	f13-a1	stage_build	ok:318	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	20222.5	f13-a1	stage_unit	ok:238	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	20460.2	f13-a1	stage_integration	fail:326	--- FAIL: TestIntegration (0.05s) integration_test.go:47: GET /features: Get "http://127.0.0.1:18081/features": dial tcp 127.0.0.1:18081: connect: connection refused FAIL FAIL cdapp 0.054s FAIL
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	19772.7	f13-a1	run	f13|9d7bca74c053|fail|none	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	20845.0	f13-a2	stage_build	ok:152	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	20996.8	f13-a2	stage_unit	ok:221	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	21217.7	f13-a2	stage_integration	ok:251	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	21468.9	f13-a2	stage_stage	ok:191	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	21660.3	f13-a2	stage_smoke	ok:66	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	21726.6	f13-a2	stage_prod	ok:304	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	19772.7	f13-a2	run	f13|9d7bca74c053|ok|2257	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	22031.2	f13	attempts	2	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	22155.7	f14-a1	stage_build	ok:336	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	22491.6	f14-a1	stage_unit	ok:257	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	22748.5	f14-a1	stage_integration	fail:308	--- FAIL: TestIntegration (0.05s) integration_test.go:47: GET /features: Get "http://127.0.0.1:18081/features": dial tcp 127.0.0.1:18081: connect: connection refused FAIL FAIL cdapp 0.054s FAIL
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	22031.5	f14-a1	run	f14|29f2a6a69a6e|fail|none	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	23090.9	f14-a2	stage_build	ok:145	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	23235.8	f14-a2	stage_unit	ok:203	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	23438.8	f14-a2	stage_integration	ok:277	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	23716.2	f14-a2	stage_stage	ok:305	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	24021.7	f14-a2	stage_smoke	ok:49	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	24071.0	f14-a2	stage_prod	ok:323	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	22031.5	f14-a2	run	f14|29f2a6a69a6e|ok|2362	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	24393.8	f14	attempts	2	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	24583.2	f15-a1	stage_build	ok:343	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	24926.5	f15-a1	stage_unit	ok:254	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	25180.5	f15-a1	stage_integration	ok:348	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	25528.7	f15-a1	stage_stage	ok:260	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	25788.4	f15-a1	stage_smoke	ok:57	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	25845.5	f15-a1	stage_prod	ok:310	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	24394.1	f15-a1	run	f15|9e7789a264c2|ok|1761	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	26155.3	f15	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	26307.0	f16-a1	stage_build	ok:376	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	26683.4	f16-a1	stage_unit	ok:254	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	26937.7	f16-a1	stage_integration	ok:362	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	27299.7	f16-a1	stage_stage	ok:236	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	27535.5	f16-a1	stage_smoke	ok:71	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	27606.4	f16-a1	stage_prod	ok:324	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	26155.6	f16-a1	run	f16|bda35ff45791|ok|1774	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	27931.0	f16	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	28110.7	f17-a1	stage_build	ok:363	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	28473.3	f17-a1	stage_unit	ok:253	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	28726.4	f17-a1	stage_integration	ok:321	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	29047.5	f17-a1	stage_stage	ok:271	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	29318.5	f17-a1	stage_smoke	ok:71	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	29389.1	f17-a1	stage_prod	ok:343	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	27931.5	f17-a1	run	f17|94db9e79add5|ok|1800	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	29732.1	f17	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	29889.4	f18-a1	stage_build	ok:360	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	30249.8	f18-a1	stage_unit	ok:286	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	30535.8	f18-a1	stage_integration	ok:341	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	30876.5	f18-a1	stage_stage	ok:222	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	31098.2	f18-a1	stage_smoke	ok:95	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	31192.8	f18-a1	stage_prod	ok:333	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	29732.4	f18-a1	run	f18|dd5e0c00440b|ok|1793	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	31525.8	f18	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	31673.7	f19-a1	stage_build	ok:508	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	32181.5	f19-a1	stage_unit	ok:476	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	32657.3	f19-a1	stage_integration	ok:459	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	33116.3	f19-a1	stage_stage	ok:238	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	33354.4	f19-a1	stage_smoke	ok:69	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	33423.1	f19-a1	stage_prod	ok:323	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	31526.1	f19-a1	run	f19|d9402f19ff51|ok|2220	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	33745.9	f19	attempts	1	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	33878.0	f20-a1	stage_build	ok:369	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	34247.2	f20-a1	stage_unit	ok:260	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	34507.7	f20-a1	stage_integration	fail:331	--- FAIL: TestIntegration (0.05s) integration_test.go:47: GET /features: Get "http://127.0.0.1:18081/features": dial tcp 127.0.0.1:18081: connect: connection refused FAIL FAIL cdapp 0.054s FAIL
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	33746.1	f20-a1	run	f20|9ce37bac0206|fail|none	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	34876.6	f20-a2	stage_build	ok:163	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	35040.1	f20-a2	stage_unit	ok:217	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	35256.6	f20-a2	stage_integration	ok:294	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	35550.4	f20-a2	stage_stage	ok:247	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	35797.5	f20-a2	stage_smoke	ok:64	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	35861.2	f20-a2	stage_prod	ok:306	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	33746.1	f20-a2	run	f20|9ce37bac0206|ok|2421	
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	36167.8	f20	attempts	2	green
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	36167.9	summary	summary	{"runs":23,"failedRuns":3,"deployments":20,"changesDeployed":20,"medianLeadTimeMs":1719.4934584999974,"deploymentsPerMinute":33.17937592127801}	delivery.ts summarize over every run, reruns included
+cd/flaky-sleep	2026-12-06	golang:1.26	go1.26.11	0.0	summary	wall_ms	36168	20 changes to prod
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	147.4	f1-a1	stage_build	ok:330	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	476.9	f1-a1	stage_unit	ok:226	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	703.2	f1-a1	stage_integration	ok:254	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	957.0	f1-a1	stage_stage	ok:244	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	1200.6	f1-a1	stage_smoke	ok:45	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	1246.0	f1-a1	stage_prod	ok:299	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	0.5	f1-a1	run	f1|7b5f1e048806|ok|1545	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	1547.1	f1	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	1680.6	f2-a1	stage_build	ok:342	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	2023.1	f2-a1	stage_unit	ok:242	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	2265.4	f2-a1	stage_integration	ok:321	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	2586.2	f2-a1	stage_stage	ok:233	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	2818.9	f2-a1	stage_smoke	ok:60	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	2878.5	f2-a1	stage_prod	ok:265	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	1548.0	f2-a1	run	f2|f874a691ec96|ok|1596	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	3144.1	f2	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	3284.5	f3-a1	stage_build	ok:373	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	3657.3	f3-a1	stage_unit	ok:272	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	3929.5	f3-a1	stage_integration	ok:296	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	4225.6	f3-a1	stage_stage	ok:252	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	4477.7	f3-a1	stage_smoke	ok:52	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	4529.9	f3-a1	stage_prod	ok:302	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	3144.4	f3-a1	run	f3|39dc1ec2674f|ok|1688	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	4832.5	f3	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	4989.2	f4-a1	stage_build	ok:343	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	5332.6	f4-a1	stage_unit	ok:254	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	5586.9	f4-a1	stage_integration	ok:352	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	5938.4	f4-a1	stage_stage	ok:218	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	6156.8	f4-a1	stage_smoke	ok:67	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	6223.4	f4-a1	stage_prod	ok:283	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	4833.0	f4-a1	run	f4|4fa82b3581bb|ok|1673	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	6506.3	f4	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	6636.0	f5-a1	stage_build	ok:349	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	6984.7	f5-a1	stage_unit	ok:242	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	7226.3	f5-a1	stage_integration	ok:299	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	7524.8	f5-a1	stage_stage	ok:230	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	7754.8	f5-a1	stage_smoke	ok:87	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	7841.6	f5-a1	stage_prod	ok:309	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	6506.7	f5-a1	run	f5|baa44f52fdf3|ok|1644	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	8150.7	f5	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	8299.6	f6-a1	stage_build	ok:332	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	8631.4	f6-a1	stage_unit	ok:249	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	8880.4	f6-a1	stage_integration	ok:253	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	9133.5	f6-a1	stage_stage	ok:222	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	9355.4	f6-a1	stage_smoke	ok:70	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	9425.5	f6-a1	stage_prod	ok:278	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	8151.1	f6-a1	run	f6|1e34ee4d5550|ok|1553	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	9704.0	f6	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	9831.7	f7-a1	stage_build	ok:329	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	10161.0	f7-a1	stage_unit	ok:227	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	10387.6	f7-a1	stage_integration	ok:323	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	10710.9	f7-a1	stage_stage	ok:242	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	10953.2	f7-a1	stage_smoke	ok:74	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	11027.1	f7-a1	stage_prod	ok:302	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	9704.3	f7-a1	run	f7|bc8b4619fd8b|ok|1625	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	11329.3	f7	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	11492.6	f8-a1	stage_build	ok:352	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	11844.1	f8-a1	stage_unit	ok:254	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	12098.3	f8-a1	stage_integration	ok:311	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	12409.0	f8-a1	stage_stage	ok:272	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	12681.4	f8-a1	stage_smoke	ok:79	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	12760.3	f8-a1	stage_prod	ok:351	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	11329.8	f8-a1	run	f8|c31f38c14af4|ok|1781	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	13111.4	f8	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	13253.0	f9-a1	stage_build	ok:354	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	13606.6	f9-a1	stage_unit	ok:258	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	13864.5	f9-a1	stage_integration	ok:289	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	14153.4	f9-a1	stage_stage	ok:248	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	14401.2	f9-a1	stage_smoke	ok:74	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	14474.8	f9-a1	stage_prod	ok:301	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	13111.7	f9-a1	run	f9|d085070fbb83|ok|1664	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	14776.0	f9	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	14931.0	f10-a1	stage_build	ok:346	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	15276.8	f10-a1	stage_unit	ok:257	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	15533.9	f10-a1	stage_integration	ok:281	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	15814.5	f10-a1	stage_stage	ok:237	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	16051.4	f10-a1	stage_smoke	ok:62	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	16113.0	f10-a1	stage_prod	ok:296	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	14776.5	f10-a1	run	f10|b3d8eba88c82|ok|1633	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	16409.8	f10	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	16557.7	f11-a1	stage_build	ok:338	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	16895.8	f11-a1	stage_unit	ok:253	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	17148.9	f11-a1	stage_integration	ok:332	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	17480.5	f11-a1	stage_stage	ok:246	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	17726.7	f11-a1	stage_smoke	ok:64	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	17791.0	f11-a1	stage_prod	ok:304	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	16410.3	f11-a1	run	f11|c368e22d2fc9|ok|1685	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	18095.5	f11	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	18230.7	f12-a1	stage_build	ok:344	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	18574.6	f12-a1	stage_unit	ok:258	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	18832.3	f12-a1	stage_integration	ok:313	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	19145.2	f12-a1	stage_stage	ok:232	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	19377.3	f12-a1	stage_smoke	ok:80	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	19457.0	f12-a1	stage_prod	ok:327	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	18095.9	f12-a1	run	f12|722b372be228|ok|1688	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	19784.5	f12	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	19925.4	f13-a1	stage_build	ok:351	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	20276.4	f13-a1	stage_unit	ok:254	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	20530.8	f13-a1	stage_integration	ok:313	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	20843.8	f13-a1	stage_stage	ok:254	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	21097.4	f13-a1	stage_smoke	ok:71	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	21168.9	f13-a1	stage_prod	ok:305	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	19785.0	f13-a1	run	f13|4a201772fd5e|ok|1689	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	21474.8	f13	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	21628.8	f14-a1	stage_build	ok:352	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	21981.0	f14-a1	stage_unit	ok:286	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	22267.4	f14-a1	stage_integration	ok:340	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	22607.7	f14-a1	stage_stage	ok:243	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	22850.5	f14-a1	stage_smoke	ok:69	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	22919.7	f14-a1	stage_prod	ok:333	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	21475.4	f14-a1	run	f14|972794b03012|ok|1777	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	23252.6	f14	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	23447.8	f15-a1	stage_build	ok:365	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	23812.5	f15-a1	stage_unit	ok:298	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	24110.1	f15-a1	stage_integration	ok:330	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	24439.9	f15-a1	stage_stage	ok:243	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	24683.1	f15-a1	stage_smoke	ok:81	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	24764.0	f15-a1	stage_prod	ok:286	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	23253.2	f15-a1	run	f15|fe73e0f01bbb|ok|1797	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	25050.2	f15	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	25186.5	f16-a1	stage_build	ok:347	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	25533.6	f16-a1	stage_unit	ok:258	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	25791.9	f16-a1	stage_integration	ok:325	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	26117.0	f16-a1	stage_stage	ok:214	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	26331.2	f16-a1	stage_smoke	ok:72	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	26402.8	f16-a1	stage_prod	ok:304	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	25050.6	f16-a1	run	f16|91525b8466cb|ok|1657	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	26707.7	f16	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	26857.5	f17-a1	stage_build	ok:366	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	27223.6	f17-a1	stage_unit	ok:252	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	27476.0	f17-a1	stage_integration	ok:346	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	27822.4	f17-a1	stage_stage	ok:200	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	28022.3	f17-a1	stage_smoke	ok:69	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	28091.1	f17-a1	stage_prod	ok:280	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	26708.3	f17-a1	run	f17|306739f65911|ok|1663	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	28371.6	f17	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	28508.2	f18-a1	stage_build	ok:349	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	28857.0	f18-a1	stage_unit	ok:265	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	29122.2	f18-a1	stage_integration	ok:333	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	29454.8	f18-a1	stage_stage	ok:253	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	29708.2	f18-a1	stage_smoke	ok:80	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	29788.4	f18-a1	stage_prod	ok:325	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	28372.2	f18-a1	run	f18|2ece1a355eca|ok|1741	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	30113.9	f18	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	30260.3	f19-a1	stage_build	ok:357	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	30617.2	f19-a1	stage_unit	ok:273	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	30890.4	f19-a1	stage_integration	ok:305	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	31195.8	f19-a1	stage_stage	ok:218	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	31413.8	f19-a1	stage_smoke	ok:59	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	31473.0	f19-a1	stage_prod	ok:287	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	30114.4	f19-a1	run	f19|7184322a8942|ok|1646	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	31760.2	f19	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	31905.4	f20-a1	stage_build	ok:358	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	32262.9	f20-a1	stage_unit	ok:247	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	32510.2	f20-a1	stage_integration	ok:297	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	32807.4	f20-a1	stage_stage	ok:242	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	33049.3	f20-a1	stage_smoke	ok:67	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	33116.6	f20-a1	stage_prod	ok:301	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	31760.5	f20-a1	run	f20|19ece435e14f|ok|1657	
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	33417.9	f20	attempts	1	green
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	33418.0	summary	summary	{"runs":20,"failedRuns":0,"deployments":20,"changesDeployed":20,"medianLeadTimeMs":1663.4546665000016,"deploymentsPerMinute":35.909725508997425}	delivery.ts summarize over every run, reruns included
+cd/flaky-poll	2026-12-06	golang:1.26	go1.26.11	0.0	summary	wall_ms	33418	20 changes to prod
+cd/actionlint	2026-12-06	golang:1.26	go1.26.11	0.0	actionlint	result	no findings	actionlint pipeline.yml, exit 0 when clean
+cd/actionlint	2026-12-06	golang:1.26	go1.26.11	0.0	actionlint	version	1.7.12	
+cd/actionlint	2026-12-06	golang:1.26	go1.26.11	0.0	file	snippet_sha256	069fb5ce56da7c286a76c09fdad43fbd96563690610ad50c77c2d382eaaf0726	
