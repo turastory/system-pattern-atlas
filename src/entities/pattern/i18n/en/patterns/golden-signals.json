@@ -1,0 +1,5 @@
+{
+  "summary": "Monitors a user-facing system with four signals: latency, traffic, errors, and saturation.",
+  "description": "The four signals the Google SRE book says to focus on if you can only measure four metrics of a user-facing system. Latency is the time it takes to service a request, with successful and failed requests kept apart. Traffic is how much demand is placed on the system, for a web service HTTP requests per second. Errors are the rate of requests that fail, and saturation is how full the most constrained resource is. The book says to page a human when one signal is problematic, or for saturation nearly problematic. Latency and errors are symptoms users feel; traffic and saturation tell how close the service is to its limit.",
+  "aliases": ["golden signals", "latency traffic errors saturation", "Google SRE"]
+}

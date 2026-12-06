@@ -57,6 +57,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "네 가지 황금 신호",
+      slug: "golden-signals",
       reason:
         "포화도를 요청 지표와 함께 봅니다. Google SRE 책은 많은 시스템이 사용률 100%에 이르기 전에 느려지므로 사용률 목표가 꼭 필요하다고 적습니다.",
     },

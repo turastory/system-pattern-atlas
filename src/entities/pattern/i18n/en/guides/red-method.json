@@ -45,6 +45,7 @@
     },
     {
       "name": "Four Golden Signals",
+      "slug": "golden-signals",
       "reason": "They add saturation to RED. The Google SRE book says that if you can only measure four metrics of a user-facing system, they should be latency, traffic, errors and saturation."
     },
     {

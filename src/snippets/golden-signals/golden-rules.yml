@@ -1,0 +1,50 @@
+# The four golden signals as recording rules, and an alert on each. http_requests_total{code} is
+# a counter, http_request_duration_seconds{outcome} a classic histogram split by outcome, and
+# worker_pool_busy_seconds_total the worker time the pool spent busy (signals.go).
+groups:
+  - name: golden-signals
+    rules:
+      # Latency of successful and of failed requests, kept apart: fast 500s would pull a single
+      # latency figure down.
+      - record: job:http_request_duration_seconds:p99_ok_rate1m
+        expr: histogram_quantile(0.99, sum by (job, le) (rate(http_request_duration_seconds_bucket{outcome="ok"}[1m])))
+      - record: job:http_request_duration_seconds:p99_error_rate1m
+        expr: histogram_quantile(0.99, sum by (job, le) (rate(http_request_duration_seconds_bucket{outcome="error"}[1m])))
+      # Traffic: requests per second.
+      - record: job:http_requests:rate1m
+        expr: sum by (job) (rate(http_requests_total[1m]))
+      # Errors: share of requests answered 5xx; reads 0 while no 5xx series exists yet.
+      - record: job:http_request_errors:ratio_rate1m
+        expr: |
+          (
+            sum by (job) (rate(http_requests_total{code=~"5.."}[1m]))
+            or
+            sum by (job) (rate(http_requests_total[1m])) * 0
+          )
+          /
+          sum by (job) (rate(http_requests_total[1m]))
+      # Saturation: share of worker time in use.
+      - record: job:worker_pool:utilization_rate1m
+        expr: sum by (job) (rate(worker_pool_busy_seconds_total[1m])) / sum by (job) (worker_pool_size)
+      - alert: LatencyHigh
+        expr: job:http_request_duration_seconds:p99_ok_rate1m > 0.1
+        for: 2m
+        labels:
+          severity: page
+      - alert: ErrorRatioHigh
+        expr: job:http_request_errors:ratio_rate1m > 0.01
+        for: 2m
+        labels:
+          severity: page
+      # Traffic and saturation say how close the service is to its limit, not that users hurt:
+      # a ticket, not a page.
+      - alert: TrafficHigh
+        expr: job:http_requests:rate1m > 150
+        for: 5m
+        labels:
+          severity: ticket
+      - alert: SaturationHigh
+        expr: job:worker_pool:utilization_rate1m > 0.8
+        for: 5m
+        labels:
+          severity: ticket

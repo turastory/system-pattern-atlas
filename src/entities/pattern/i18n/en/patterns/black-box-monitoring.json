@@ -1,0 +1,11 @@
+{
+  "summary": "Tests the outside behavior users see, instead of internal metrics, to catch problems happening now.",
+  "description": "Monitoring that sends requests from outside, as a user would, and records whether they worked, instead of reading metrics measured inside the server. The Google SRE book calls it black-box monitoring and says it is symptom-oriented and represents active, not predicted, problems. It also catches failures that end before reaching the server, such as DNS errors or an expired certificate. In exchange it tests only the path the probe takes, learns of a failure one probe interval late, and says nothing about imminent problems or causes. So it is used together with white-box monitoring, which reads internal metrics.",
+  "aliases": [
+    "synthetic monitoring",
+    "white-box monitoring",
+    "probing",
+    "blackbox_exporter",
+    "certificate expiry"
+  ]
+}

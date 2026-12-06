@@ -106,7 +106,7 @@ export const STORY: Record<
         scene: "queue",
         body: [
           "checkout은 작업을 큐에 넣고 바로 202를 돌려줍니다. 큐는 작업자 둘이 비웁니다. 90초부터 작업자가 작업 하나에 400ms를 쓰자 초당 10건이 들어오고 5건이 처리됐습니다. 118초에 큐에는 134건이 쌓여 있었습니다.",
-          "같은 시각 checkout의 RED는 초당 10건, 오류 0.0%, p99 21ms였습니다. 응답 시간에는 큐에 넣는 데까지만 들어가기 때문입니다. 자원이 얼마나 찼는지를 **포화도**라고 합니다. Google SRE 책의 네 가지 황금 신호는 지연, 트래픽, 오류에 포화도를 더하고, Grafana 블로그는 이것을 RED에 포화도를 더한 것이라고 설명합니다. Prometheus 문서는 비동기로 처리하는 단계마다 들어온 항목, 처리 중인 항목, 내보낸 항목을 세라고 합니다. 이렇게 쌓이는 일은 [큐 적체](queue-backlog)로 이어집니다.",
+          "같은 시각 checkout의 RED는 초당 10건, 오류 0.0%, p99 21ms였습니다. 응답 시간에는 큐에 넣는 데까지만 들어가기 때문입니다. 자원이 얼마나 찼는지를 **포화도**라고 합니다. Google SRE 책의 [네 가지 황금 신호](golden-signals)는 지연, 트래픽, 오류에 포화도를 더하고, Grafana 블로그는 이것을 RED에 포화도를 더한 것이라고 설명합니다. Prometheus 문서는 비동기로 처리하는 단계마다 들어온 항목, 처리 중인 항목, 내보낸 항목을 세라고 합니다. 이렇게 쌓이는 일은 [큐 적체](queue-backlog)로 이어집니다.",
           "자원마다 사용률, 포화도, 오류를 확인하는 방법이 **USE 방법**입니다. Tom Wilkie는 USE와 RED를 같은 시스템을 보는 두 관점이라고 하며 함께 쓰라고 권합니다.",
         ],
       },
@@ -200,7 +200,7 @@ export const STORY: Record<
         scene: "queue",
         body: [
           "checkout puts a job on a queue and answers 202 at once. Two workers drain the queue. From 90 s on each job took a worker 400 ms, so 10 jobs a second came in and 5 were done. At 118 s the queue held 134 jobs.",
-          "At the same moment checkout's RED read 10 requests per second, 0.0% errors and a p99 of 21 ms, because the response time covers only putting the job on the queue. How full a resource is, is its **saturation**. The Four Golden Signals in Google's SRE book add saturation to latency, traffic and errors, and the Grafana blog describes them as RED with saturation added. The Prometheus docs say to track, for each stage of offline processing, the items coming in, those in progress and those sent out. Work piling up like this becomes a [queue backlog](queue-backlog).",
+          "At the same moment checkout's RED read 10 requests per second, 0.0% errors and a p99 of 21 ms, because the response time covers only putting the job on the queue. How full a resource is, is its **saturation**. The [Four Golden Signals](golden-signals) in Google's SRE book add saturation to latency, traffic and errors, and the Grafana blog describes them as RED with saturation added. The Prometheus docs say to track, for each stage of offline processing, the items coming in, those in progress and those sent out. Work piling up like this becomes a [queue backlog](queue-backlog).",
           "Checking utilization, saturation and errors for every resource is the **USE Method**. Tom Wilkie calls USE and RED two different views on the same system and recommends using both.",
         ],
       },

@@ -1,0 +1,38 @@
+# blackbox_exporter modules: each says how to probe a target from outside. Prometheus scrapes
+# /probe?module=<name>&target=<target> and gets probe_success and the probe's details back.
+modules:
+  # A page answers 2xx over HTTP.
+  http_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: ip4
+  # The public name answers 2xx over HTTPS with a certificate this CA signed and that has not
+  # expired. probe_ssl_earliest_cert_expiry says when the chain's first certificate runs out.
+  https_2xx:
+    prober: http
+    timeout: 5s
+    http:
+      preferred_ip_protocol: ip4
+      fail_if_not_ssl: true
+      tls_config:
+        ca_file: /config/ca.pem
+  # The port accepts a TCP connection.
+  tcp_connect:
+    prober: tcp
+    timeout: 5s
+    tcp:
+      preferred_ip_protocol: ip4
+  # The DNS server answers NOERROR with an A record for the public name.
+  dns_shop_a:
+    prober: dns
+    timeout: 5s
+    dns:
+      query_name: shop.atlas.test
+      query_type: A
+      preferred_ip_protocol: ip4
+      valid_rcodes:
+        - NOERROR
+      validate_answer_rrs:
+        fail_if_none_matches_regexp:
+          - "shop\\.atlas\\.test\\.\\s+\\d+\\s+IN\\s+A\\s+.*"

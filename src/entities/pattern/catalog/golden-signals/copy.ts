@@ -1,0 +1,92 @@
+import type {
+  Incident,
+  SceneId,
+  Signal,
+} from "@/entities/pattern/catalog/golden-signals/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the golden-signals scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "네 가지 황금 신호 로컬 실행 기록",
+    thumbTitle: "장애 넷을 차례로 넣은 서비스의 지연, 트래픽, 오류, 포화도",
+    header: {
+      latency: "20초부터 30초 동안 요청 20%가 150ms 더 기다림",
+      errors: "70초부터 30초 동안 요청 40%가 바로 500",
+      split: "같은 오류 구간, 지연을 한 숫자로 볼 때와 나눠 볼 때",
+      traffic: "120초부터 30초 동안 초당 250건",
+      saturation: "170초부터 60초 동안 초당 100건에서 420건으로",
+      matrix: "장애마다 임계값을 넘은 신호와 걸린 시간",
+    } satisfies Record<SceneId, string>,
+    signal: {
+      latency: "지연 p99",
+      traffic: "트래픽",
+      errors: "오류 비율",
+      saturation: "포화도",
+    } satisfies Record<Signal, string>,
+    signalShort: {
+      latency: "지연",
+      traffic: "트래픽",
+      errors: "오류",
+      saturation: "포화",
+    } satisfies Record<Signal, string>,
+    incident: {
+      latency: "느린 백엔드",
+      errors: "빠른 500",
+      traffic: "요청 급증",
+      saturation: "점진 증가",
+    } satisfies Record<Incident, string>,
+    crossed: (signals: string, s: number) => `${signals} 임계값 초과, ${s}초 만에`,
+    axisS: (s: number) => `${s}초`,
+    avgAll: "전체 평균",
+    avgOk: "성공 평균",
+    p50Error: "실패 중앙값",
+    queued: "대기 요청",
+    servedSent: "처리/요청",
+    max: (value: string) => `최대 ${value}`,
+    crossAt: (what: string, s: number) => `${what} ${s}초`,
+    seconds: (s: number) => `${s}초`,
+    none: "-",
+  },
+  en: {
+    title: "Four golden signals local run",
+    thumbTitle: "Latency, traffic, errors and saturation of a service through four incidents",
+    header: {
+      latency: "From 20 s for 30 s, 20% of requests wait 150 ms more",
+      errors: "From 70 s for 30 s, 40% fail fast with 500",
+      split: "Same error window: latency as one figure, or split",
+      traffic: "From 120 s for 30 s, 250 requests a second",
+      saturation: "From 170 s for 60 s, 100 to 420 requests a second",
+      matrix: "Signals over their threshold per incident, and when",
+    } satisfies Record<SceneId, string>,
+    signal: {
+      latency: "latency p99",
+      traffic: "traffic",
+      errors: "error ratio",
+      saturation: "saturation",
+    } satisfies Record<Signal, string>,
+    signalShort: {
+      latency: "latency",
+      traffic: "traffic",
+      errors: "errors",
+      saturation: "satur.",
+    } satisfies Record<Signal, string>,
+    incident: {
+      latency: "slow backend",
+      errors: "fast 500s",
+      traffic: "surge",
+      saturation: "ramp",
+    } satisfies Record<Incident, string>,
+    crossed: (signals: string, s: number) => `${signals} over threshold after ${s} s`,
+    axisS: (s: number) => `${s} s`,
+    avgAll: "mean, all",
+    avgOk: "mean, successful",
+    p50Error: "median, failed",
+    queued: "queued",
+    servedSent: "served/sent",
+    max: (value: string) => `max ${value}`,
+    crossAt: (what: string, s: number) => `${what} ${s} s`,
+    seconds: (s: number) => `${s} s`,
+    none: "-",
+  },
+} as const satisfies Record<Locale, unknown>;

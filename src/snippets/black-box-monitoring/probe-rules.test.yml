@@ -1,0 +1,46 @@
+rule_files:
+  - probe-rules.yml
+evaluation_interval: 15s
+tests:
+  # Probes every 15 s. One failed probe at 1m, then failures from 3m to 4m45s.
+  - interval: 15s
+    input_series:
+      - series: 'probe_success{job="shop", instance="https://shop.atlas.test/"}'
+        values: "1 1 1 1 0 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 1 1 1 1"
+    alert_rule_test:
+      - eval_time: 1m15s
+        alertname: ProbeFailing
+        exp_alerts: []
+      - eval_time: 3m15s
+        alertname: ProbeFailing
+        exp_alerts: []
+      - eval_time: 3m30s
+        alertname: ProbeFailing
+        exp_alerts:
+          - exp_labels:
+              job: shop
+              instance: https://shop.atlas.test/
+              severity: page
+            exp_annotations:
+              summary: "https://shop.atlas.test/ fails its shop probe"
+      - eval_time: 5m15s
+        alertname: ProbeFailing
+        exp_alerts: []
+  # A certificate that runs out 10 days after the start of the test.
+  - interval: 1m
+    input_series:
+      - series: 'probe_ssl_earliest_cert_expiry{job="shop", instance="https://shop.atlas.test/"}'
+        values: "864000x30"
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: CertExpiringSoon
+        exp_alerts: []
+      - eval_time: 15m
+        alertname: CertExpiringSoon
+        exp_alerts:
+          - exp_labels:
+              job: shop
+              instance: https://shop.atlas.test/
+              severity: ticket
+            exp_annotations:
+              summary: "https://shop.atlas.test/ certificate expires in 9.99 days"

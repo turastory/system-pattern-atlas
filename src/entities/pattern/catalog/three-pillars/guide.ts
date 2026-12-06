@@ -76,6 +76,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "네 가지 황금 신호",
+      slug: "golden-signals",
       reason:
         "지표로 무엇을 볼지 정합니다. Google SRE 책은 지연, 트래픽, 오류, 포화를 모니터링의 네 가지 황금 신호로 듭니다.",
     },

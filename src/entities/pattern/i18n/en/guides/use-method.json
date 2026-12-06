@@ -44,6 +44,7 @@
     },
     {
       "name": "Four Golden Signals",
+      "slug": "golden-signals",
       "reason": "They watch saturation next to request metrics. The Google SRE book says many systems degrade before they reach 100% utilization, so a utilization target is essential."
     },
     {

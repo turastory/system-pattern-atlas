@@ -1,0 +1,62 @@
+{
+  "origin": "Chapter 6 of the Google SRE book (2016), Monitoring Distributed Systems, defined black-box monitoring, testing externally visible behavior as a user would see it, apart from white-box monitoring based on metrics exposed by the internals of the system.",
+  "whenToUse": [
+    "When you need to catch failures that end before reaching the server. Requests cut off at DNS, the certificate or the load balancer leave nothing in server metrics. In the recorded local run, while 2,397 user requests failed at DNS and TLS the backends' up stayed 1, and the 15 s probe's alert fired within 12 s of each incident.",
+    "When deciding which symptoms page a human, from the user's side. The Google SRE book says black-box monitoring is symptom-oriented and represents active problems. The Prometheus docs likewise recommend supplementing white-box monitoring with external black-box monitoring.",
+    "When you want to know about certificate expiry ahead of time. An HTTPS probe reports the expiry of the certificate it received as a metric. In the recorded local run, switching to a certificate with 10 days left put the under-14-days alert into pending after 12.8 s."
+  ],
+  "whenNotToUse": [
+    "When one probe is meant to cover every backend. A probe tests only the path it took. In the recorded local run one backend answered every request with a 500 for 90 s and 38.3% of user requests failed, yet the probe on the public address never failed once.",
+    "When looking for imminent problems or causes. The Google SRE book says black-box monitoring is fairly useless for not-yet-occurring but imminent problems. Look at internal metrics such as saturation or error ratio.",
+    "When you must know sooner than the probe interval. A probe's result stays until the next probe. In the recorded local run the 60 s probe first failed only after a one-minute DNS incident was over, and a for: 30s alert fired on a single failure that cleared by itself a minute later."
+  ],
+  "cases": [
+    {
+      "title": "Google SRE: Prober",
+      "scenario": "The Practical Alerting chapter describes Prober, which runs protocol checks against a target and reports success or failure. It notes that queries that never make it due to a DNS error are invisible to the servers, and that Prober can be pointed at either the frontend domain or behind the load balancer.",
+      "sourceLabel": "Google SRE Book: Practical Alerting",
+      "sourceUrl": "https://sre.google/sre-book/practical-alerting/"
+    },
+    {
+      "title": "Prometheus: blackbox_exporter",
+      "scenario": "Probes endpoints over HTTP, HTTPS, DNS, TCP, ICMP and gRPC. When Prometheus scrapes /probe with a module and a target, the exporter sends the probe then and returns probe_success. Adding debug=true returns that probe's logs as well.",
+      "sourceLabel": "GitHub: prometheus/blackbox_exporter",
+      "sourceUrl": "https://github.com/prometheus/blackbox_exporter"
+    },
+    {
+      "title": "Prometheus: supplement white-box with black-box",
+      "scenario": "Alerts go on symptoms rather than causes, and external black-box monitoring supplements white-box monitoring, also serving as a fallback in case internal systems completely fail. Allow for slack in alerting to accommodate small blips.",
+      "sourceLabel": "Prometheus Docs: Alerting",
+      "sourceUrl": "https://prometheus.io/docs/practices/alerting/"
+    },
+    {
+      "title": "Grafana Cloud: Synthetic Monitoring",
+      "scenario": "Checks run continuously against remote targets from probe locations around the world, emulating user behavior. Each execution of a check simulates a single user from one probe location.",
+      "sourceLabel": "Grafana Docs: Synthetic Monitoring",
+      "sourceUrl": "https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/"
+    },
+    {
+      "title": "AWS CloudWatch Synthetics: canaries",
+      "scenario": "Scripts on a schedule follow the same routes as a customer to check endpoints and APIs. They can run as often as once per minute, check availability and latency, and let you discover issues before your customers do, even without customer traffic.",
+      "sourceLabel": "AWS Docs: CloudWatch Synthetics canaries",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Gray Failure",
+      "slug": "gray-failure",
+      "reason": "A failure that shows in only part of the system. Catching it takes probes to each backend and from several vantage points."
+    },
+    {
+      "name": "Health Check",
+      "slug": "health-check",
+      "reason": "A check the load balancer sends to each backend. It is used to take backends out and does not test the DNS and TLS users go through."
+    },
+    {
+      "name": "Four Golden Signals",
+      "slug": "golden-signals",
+      "reason": "Measures latency, traffic, errors and saturation inside the server. Look at them together to find imminent problems and causes."
+    }
+  ]
+}

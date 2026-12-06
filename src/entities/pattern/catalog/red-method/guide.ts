@@ -57,6 +57,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "네 가지 황금 신호",
+      slug: "golden-signals",
       reason:
         "RED에 포화도를 더합니다. Google SRE 책은 사용자 대면 시스템에서 지표를 넷만 잴 수 있다면 지연, 트래픽, 오류, 포화도를 보라고 합니다.",
     },

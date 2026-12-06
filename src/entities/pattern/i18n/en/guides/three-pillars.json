@@ -59,6 +59,7 @@
     },
     {
       "name": "Four Golden Signals",
+      "slug": "golden-signals",
       "reason": "Decides what to watch with metrics. The Google SRE book names latency, traffic, errors and saturation as the four golden signals of monitoring."
     }
   ]

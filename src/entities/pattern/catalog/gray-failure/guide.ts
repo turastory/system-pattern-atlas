@@ -50,6 +50,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "블랙박스 모니터링",
+      slug: "black-box-monitoring",
       reason:
         "사용자처럼 밖에서 실제 경로로 요청해 봅니다. 내부 헬스 체크가 놓치는 부분 실패를 사용자 관점에서 잡습니다.",
     },

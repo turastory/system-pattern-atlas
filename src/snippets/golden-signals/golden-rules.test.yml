@@ -1,0 +1,74 @@
+rule_files:
+  - golden-rules.yml
+evaluation_interval: 15s
+# Rates come out as 0.39999999999999997 and the like.
+fuzzy_compare: true
+tests:
+  # 100 requests a second, then 40 of them fail in 1 ms: the error ratio rises, the latency of
+  # successful requests stays where it was.
+  # Samples every 15 s: 1,500 requests per step is 100 a second.
+  - interval: 15s
+    input_series:
+      - series: 'http_requests_total{job="app", code="200"}'
+        values: "0+1500x20 30900+900x19"
+      - series: 'http_requests_total{job="app", code="500"}'
+        values: "0x20 600+600x19"
+      - series: 'http_request_duration_seconds_bucket{job="app", outcome="ok", le="0.025"}'
+        values: "0+1250x20 25750+750x19"
+      - series: 'http_request_duration_seconds_bucket{job="app", outcome="ok", le="0.05"}'
+        values: "0+1500x20 30900+900x19"
+      - series: 'http_request_duration_seconds_bucket{job="app", outcome="ok", le="+Inf"}'
+        values: "0+1500x20 30900+900x19"
+      - series: 'http_request_duration_seconds_bucket{job="app", outcome="error", le="0.025"}'
+        values: "0x20 600+600x19"
+      - series: 'http_request_duration_seconds_bucket{job="app", outcome="error", le="+Inf"}'
+        values: "0x20 600+600x19"
+    promql_expr_test:
+      - expr: job:http_request_errors:ratio_rate1m
+        eval_time: 4m
+        exp_samples:
+          - labels: 'job:http_request_errors:ratio_rate1m{job="app"}'
+            value: 0
+      - expr: job:http_request_errors:ratio_rate1m
+        eval_time: 9m
+        exp_samples:
+          - labels: 'job:http_request_errors:ratio_rate1m{job="app"}'
+            value: 0.4
+      - expr: job:http_requests:rate1m
+        eval_time: 9m
+        exp_samples:
+          - labels: 'job:http_requests:rate1m{job="app"}'
+            value: 100
+    alert_rule_test:
+      - eval_time: 9m
+        alertname: ErrorRatioHigh
+        exp_alerts:
+          - exp_labels:
+              job: app
+              severity: page
+      - eval_time: 9m
+        alertname: LatencyHigh
+        exp_alerts: []
+  # Eight workers busy 7.2 of 8 worker-seconds each second: utilization 0.9 for 10 minutes.
+  - interval: 15s
+    input_series:
+      - series: 'worker_pool_busy_seconds_total{job="app"}'
+        values: "0+108x40"
+      - series: 'worker_pool_size{job="app"}'
+        values: "8x40"
+    promql_expr_test:
+      - expr: job:worker_pool:utilization_rate1m
+        eval_time: 5m
+        exp_samples:
+          - labels: 'job:worker_pool:utilization_rate1m{job="app"}'
+            value: 0.9
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: SaturationHigh
+        exp_alerts: []
+      - eval_time: 7m
+        alertname: SaturationHigh
+        exp_alerts:
+          - exp_labels:
+              job: app
+              severity: ticket

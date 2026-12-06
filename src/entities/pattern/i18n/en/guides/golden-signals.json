@@ -1,0 +1,61 @@
+{
+  "origin": "The signals chapter 6 of the Google SRE book (2016), Monitoring Distributed Systems, says to measure if you can only measure four metrics of a user-facing system.",
+  "whenToUse": [
+    "When adding monitoring to a user-facing service for the first time. The Google SRE book says that if you measure all four golden signals and page a human when one is problematic, the service will be at least decently covered. In the recorded local run, the first three incidents each pushed only one signal over its threshold (latency, errors, traffic), and saturation crossed only in the ramp.",
+    "When deciding what pages. Latency and errors are symptoms users feel, so they page a person. The Prometheus docs say to alert on high latency and error rates as high up in the stack as possible, and note that being close to capacity has no immediate user impact but often needs human intervention.",
+    "When you want to know the limit before an outage. Measure saturation on the resource that runs out first. In the recorded local run, as the load climbed, the worker pool's utilization crossed its threshold 12 s before the p99 of successful requests did."
+  ],
+  "whenNotToUse": [
+    "When failed requests are mixed into one latency figure. The Google SRE book says factoring fast 500s into overall latency gives misleading calculations. In the recorded local run, when 40% of requests failed at once, the mean latency of all requests fell from 22.1 ms to 14.0 ms.",
+    "When demand is measured by the requests the server counted. The server's counter counts only finished requests. In the recorded local run, once the service saturated, the traffic the server counted stopped at 358.2 per second while the load generator sent up to 417 per second.",
+    "When you want to catch failures that never reach the server. The four signals measured inside the server cannot count DNS errors or requests dropped in front of it. The Practical Alerting chapter of the Google SRE book notes that queries that never make it due to a DNS error are invisible."
+  ],
+  "cases": [
+    {
+      "title": "Google SRE: the four golden signals",
+      "scenario": "A user-facing system is watched through latency, traffic, errors and saturation. Latency distinguishes successful from failed requests; errors count explicit failures, implicit ones with the wrong content, and failures by policy. Saturation emphasizes the most constrained resources, and latency increases are often a leading indicator of it.",
+      "sourceLabel": "Google SRE Book: Monitoring Distributed Systems",
+      "sourceUrl": "https://sre.google/sre-book/monitoring-distributed-systems/"
+    },
+    {
+      "title": "Prometheus: instrumenting online services and thread pools",
+      "scenario": "The key metrics of an online-serving system are performed queries, errors and latency. Failures should come with a metric for the total number of attempts. For a thread pool, measure queued requests, threads in use, total threads, tasks processed and how long they took, and monitor online services on both the client and the server side.",
+      "sourceLabel": "Prometheus Docs: Instrumentation",
+      "sourceUrl": "https://prometheus.io/docs/practices/instrumentation/"
+    },
+    {
+      "title": "OpenTelemetry: HTTP server request duration",
+      "scenario": "The http.server.request.duration histogram carries the status code and error.type. error.type is set only when the request ended with an error, to the status code as a string when the code indicates one. These attributes split the latency of successful and failed requests.",
+      "sourceLabel": "OpenTelemetry: Semantic conventions for HTTP metrics",
+      "sourceUrl": "https://opentelemetry.io/docs/specs/semconv/http/http-metrics/"
+    },
+    {
+      "title": "Prometheus: alert on symptoms",
+      "scenario": "Alert on symptoms associated with end-user pain rather than causes, which reduces noise. For online serving, alert on high latency and error rates as high up in the stack as possible, and page on latency at one point only. Being close to capacity has no immediate user impact but often needs human intervention.",
+      "sourceLabel": "Prometheus Docs: Alerting",
+      "sourceUrl": "https://prometheus.io/docs/practices/alerting/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "RED Method",
+      "slug": "red-method",
+      "reason": "Watches requests, errors and duration for each service that takes requests. The golden signals add saturation to them."
+    },
+    {
+      "name": "USE Method",
+      "slug": "use-method",
+      "reason": "Checks utilization, saturation and errors for every resource. Use it to find which resource saturation should be measured on."
+    },
+    {
+      "name": "Percentiles vs Averages",
+      "slug": "percentiles",
+      "reason": "Latency is read as percentiles rather than a mean. The Google SRE book notes that the mean latency hides a slow tail."
+    },
+    {
+      "name": "Black-Box Monitoring",
+      "slug": "black-box-monitoring",
+      "reason": "Sends requests from outside the server as a user would. It catches failures that never reach the server, which the four signals measured inside cannot see."
+    }
+  ]
+}

@@ -38,6 +38,7 @@
     },
     {
       "name": "Black-Box Monitoring",
+      "slug": "black-box-monitoring",
       "reason": "Sends real requests from outside, as a user would. It catches partial failures that internal health checks miss, from the user's point of view."
     },
     {
