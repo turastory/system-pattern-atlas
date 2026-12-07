@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "평균 복구 시간",
+      slug: "mttr",
       reason:
         "실제 장애에서 잰 복구 시간의 평균입니다. RTO는 미리 정한 목표이고, MTTR은 측정한 결과입니다.",
     },

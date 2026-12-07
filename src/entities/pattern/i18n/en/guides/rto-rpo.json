@@ -47,6 +47,7 @@
     },
     {
       "name": "MTTR (Mean Time to Recovery)",
+      "slug": "mttr",
       "reason": "The mean of recovery times measured in real incidents. The RTO is a target set in advance; the MTTR is a measured result."
     }
   ]

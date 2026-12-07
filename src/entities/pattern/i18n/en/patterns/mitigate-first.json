@@ -1,0 +1,5 @@
+{
+  "summary": "Stops the user impact first, through rollback, a flag or a drain, before looking for the root cause.",
+  "description": "An order of response that stops the impact users see, through a rollback, turning a flag off or draining traffic, before the cause of the outage is found. Such generic mitigations can be used without fully understanding the outage; knowing where the cause is is enough. They are blunt instruments, though: they can cause other disruptions, such as overloading the instances left, and the cause stays in place. So the mitigations are prepared and exercised in advance, and the root cause is analysed once the impact has stopped.",
+  "aliases": ["stop the bleeding", "mitigate first", "generic mitigation", "drain"]
+}

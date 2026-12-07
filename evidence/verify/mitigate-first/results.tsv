@@ -1,0 +1,153 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+mf/env	2026-12-07	nginx:stable-alpine	1.30.8	0.0	host	cores	14	
+mf/env	2026-12-07	nginx:stable-alpine	1.30.8	0.0	host	docker_vm	4 cpus 8308355072 bytes	
+mf/env	2026-12-07	nginx:stable-alpine	1.30.8	0.0	app	go_version	go1.26.11	
+mf/env	2026-12-07	nginx:stable-alpine	1.30.8	0.0	nginx	nginx_version	1.30.8	
+mf/env	2026-12-07	nginx:stable-alpine	1.30.8	0.0	app	serve	workers 4, queue 8, work 25 ms, --cpus 1 per instance	bin/app -mode serve
+mf/capacity	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	rate	240	requests a second, one instance (mf-v1)
+mf/capacity	2026-12-07	nginx:stable-alpine	1.30.8	6796.0	derived	ok_per_second	155.5	mean of 2 s to 6 s
+mf/capacity	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	shed_per_second	84.5	503 a second, mean of 2 s to 6 s
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	choose_mitigation	["flag-off","rollback","investigate"]	chooseMitigation() at 15 s
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	action	none	what this run did at 15 s
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	5123.0	step	release_v2	release_v2	traffic moved to v2 with nginx -s reload
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	15001.0	step	respond	respond	investigation starts; nothing changed
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	40000.0	step	cause_found	cause_found	fixed 25 s investigation in every run
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	42781.0	step	built_v21	built_v21	go build in golang:1.26, warm build cache, 2780 ms
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	build_ms	2780	building v2.1 from source
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	43076.0	step	v21_healthy	v21_healthy	mf-v21 started, /healthz answered
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	43156.0	step	roll_forward_v21	roll_forward_v21	traffic moved to v2.1 with nginx -s reload
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_ok	50,50,50,50,50,50,50,50,50,50,42,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,41,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50	per 500 ms from the load start
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_500	0,0,0,0,0,0,0,0,0,0,8,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_503	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_other	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	transport error or timeout, per 500 ms
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	requests	7500	
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	failed	1142	500, 503 or transport error
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_before_release	0	failures sent from 0 ms to 5000 ms
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_release_to_respond	293	failures sent from 5000 ms to 15000 ms
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_respond_to_forward	846	failures sent from 15000 ms to 43156 ms
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_forward	3	failures sent from 43156 ms to 75000 ms
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_release	1142	failures sent from 5000 ms to 75000 ms
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	mitigated_ms	-1	when the mitigation took effect (-1: none)
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	forward_ms	43156	when traffic moved to v2.1
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	last_failure_ms	43230	send time of the last failed request up to 2 s after the roll forward
+mf/debug-first	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	impact_ms	38230	release to the last failed request
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	choose_mitigation	["flag-off","rollback","investigate"]	chooseMitigation() at 15 s
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	action	rollback	what this run did at 15 s
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	5117.0	step	release_v2	release_v2	traffic moved to v2 with nginx -s reload
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	15244.0	step	v1_healthy	v1_healthy	docker start mf-v1, /healthz answered
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	15328.0	step	rollback_v1	rollback_v1	traffic moved back to v1 with nginx -s reload
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	40001.0	step	cause_found	cause_found	fixed 25 s investigation in every run
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	42641.0	step	built_v21	built_v21	go build in golang:1.26, warm build cache, 2640 ms
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	build_ms	2640	building v2.1 from source
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	43139.0	step	v21_healthy	v21_healthy	mf-v21 started, /healthz answered
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	43266.0	step	roll_forward_v21	roll_forward_v21	traffic moved to v2.1 with nginx -s reload
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_ok	50,50,50,50,50,50,50,50,50,50,42,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50	per 500 ms from the load start
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_500	0,0,0,0,0,0,0,0,0,0,8,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_503	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_other	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	transport error or timeout, per 500 ms
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	requests	7500	
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	failed	308	500, 503 or transport error
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_before_release	0	failures sent from 0 ms to 5000 ms
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_release_to_respond	293	failures sent from 5000 ms to 15000 ms
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_respond_to_forward	15	failures sent from 15000 ms to 43266 ms
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_forward	0	failures sent from 43266 ms to 75000 ms
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_release	308	failures sent from 5000 ms to 75000 ms
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	mitigated_ms	15328	when the mitigation took effect (-1: none)
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	forward_ms	43266	when traffic moved to v2.1
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	last_failure_ms	15420	send time of the last failed request up to 2 s after the roll forward
+mf/rollback	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	impact_ms	10420	release to the last failed request
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	choose_mitigation	["flag-off","rollback","investigate"]	chooseMitigation() at 15 s
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	action	flag-off	what this run did at 15 s
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	5126.0	step	release_v2	release_v2	traffic moved to v2 with nginx -s reload
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	15005.0	step	flag_off	flag_off	release=v2 new_checkout=false
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	40002.0	step	cause_found	cause_found	fixed 25 s investigation in every run
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	41133.0	step	built_v21	built_v21	go build in golang:1.26, warm build cache, 1130 ms
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	build_ms	1130	building v2.1 from source
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	41828.0	step	v21_healthy	v21_healthy	mf-v21 started, /healthz answered
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	42038.0	step	roll_forward_v21	roll_forward_v21	traffic moved to v2.1 with nginx -s reload
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_ok	50,50,50,50,50,50,50,50,50,50,42,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50	per 500 ms from the load start
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_500	0,0,0,0,0,0,0,0,0,0,8,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_503	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_other	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	transport error or timeout, per 500 ms
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	requests	7500	
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	failed	293	500, 503 or transport error
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_before_release	0	failures sent from 0 ms to 5000 ms
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_release_to_respond	293	failures sent from 5000 ms to 15000 ms
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_respond_to_forward	0	failures sent from 15000 ms to 42038 ms
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_forward	0	failures sent from 42038 ms to 75000 ms
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_release	293	failures sent from 5000 ms to 75000 ms
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	mitigated_ms	15005	when the mitigation took effect (-1: none)
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	forward_ms	42038	when traffic moved to v2.1
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	last_failure_ms	14930	send time of the last failed request up to 2 s after the roll forward
+mf/flag-off	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	impact_ms	9930	release to the last failed request
+mf/nginx-check	2026-12-07	nginx:stable-alpine	1.30.8	0.0	file	nginx_conf_sha256	d38c8a798d27e6a59cee0df31a071791916063c5f0826911207f016bea474106	site/src/snippets/mitigate-first/nginx.conf
+mf/nginx-check	2026-12-07	nginx:stable-alpine	1.30.8	0.0	lb	nginx_t	nginx: the configuration file /etc/nginx/nginx.conf syntax is ok nginx: configuration file /etc/nginx/nginx.conf test is successful	as written
+mf/nginx-check	2026-12-07	nginx:stable-alpine	1.30.8	0.0	lb	nginx_t_drained	nginx: the configuration file /etc/nginx/nginx.conf syntax is ok nginx: configuration file /etc/nginx/nginx.conf test is successful	drain(conf, mf-c:8080)
+mf/nginx-check	2026-12-07	nginx:stable-alpine	1.30.8	0.0	lb	drained_line	server mf-c:8080 down;	
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	choose_mitigation	["drain","investigate"]	chooseMitigation() at 15 s
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	drain_check	utilization=0.469 safe=true add=0	drainCheck(): 150 req/s over 320 req/s left
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	action	drain	what this run did at 15 s
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	rate	150	requests a second
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	5018.0	step	mf_c_fails	mf_c_fails	release=v2 new_checkout=true
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	15066.0	step	drained_mf_c	drained_mf_c	mf-c marked down with nginx -s reload
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_ok	75,75,75,75,75,75,75,75,75,75,67,68,67,68,67,68,67,68,67,68,67,68,67,68,67,68,67,68,67,68,73,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75	per 500 ms from the load start
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_500	0,0,0,0,0,0,0,0,0,0,8,7,8,7,8,7,8,7,8,7,8,7,8,7,8,7,8,7,8,7,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_503	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_other	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	transport error or timeout, per 500 ms
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	requests	6000	
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	failed	152	500, 503 or transport error
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_before_fault	0	failures sent from 0 ms to 5000 ms
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_fault_to_respond	150	failures sent from 5000 ms to 15000 ms
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_respond_to_drain	2	failures sent from 15000 ms to 15066 ms
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_drain	0	failures sent from 15066 ms to 40000 ms
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_last_20s	0	failures sent from 20000 ms to 40000 ms
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_500_per_s_5_15	15.0	500 a second, 6 s to 15 s
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_503_per_s_5_15	0.0	503 a second, 6 s to 15 s
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_500_per_s_20_40	0.0	500 a second, 20 s to 40 s
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_503_per_s_20_40	0.0	503 a second, 20 s to 40 s
+mf/drain-light	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	drained_ms	15066	when mf-c was marked down
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	choose_mitigation	["upsize-then-drain:1","investigate"]	chooseMitigation() at 15 s
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	drain_check	utilization=1.188 safe=false add=1	drainCheck(): 380 req/s over 320 req/s left
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	action	drain	what this run did at 15 s
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	rate	380	requests a second
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	5003.0	step	mf_c_fails	mf_c_fails	release=v2 new_checkout=true
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	15141.0	step	drained_mf_c	drained_mf_c	mf-c marked down with nginx -s reload
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_ok	190,190,190,190,190,190,190,190,190,190,170,172,171,170,172,171,170,172,171,170,172,171,170,172,171,170,172,171,170,172,179,156,155,155,153,152,156,155,153,155,156,151,152,157,152,155,151,154,156,154,156,155,156,154,143,150,156,156,155,156,151,157,153,155,154,156,154,154,156,155,155,156,155,151,145,153,156,154,152,153	per 500 ms from the load start
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_500	0,0,0,0,0,0,0,0,0,0,20,18,19,20,18,19,20,18,19,20,18,19,20,18,19,20,18,19,20,18,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_503	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,34,35,35,37,38,34,35,37,35,34,39,38,33,38,35,39,36,34,36,34,35,34,36,47,40,34,34,35,34,39,33,37,35,36,34,36,36,34,35,35,34,35,39,45,37,34,36,38,37	per 500 ms from the load start
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_other	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	transport error or timeout, per 500 ms
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	requests	15200	
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	failed	2161	500, 503 or transport error
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_before_fault	0	failures sent from 0 ms to 5000 ms
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_fault_to_respond	380	failures sent from 5000 ms to 15000 ms
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_respond_to_drain	6	failures sent from 15000 ms to 15141 ms
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_drain	1775	failures sent from 15141 ms to 40000 ms
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_last_20s	1450	failures sent from 20000 ms to 40000 ms
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_500_per_s_5_15	38.0	500 a second, 6 s to 15 s
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_503_per_s_5_15	0.0	503 a second, 6 s to 15 s
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_500_per_s_20_40	0.0	500 a second, 20 s to 40 s
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_503_per_s_20_40	72.5	503 a second, 20 s to 40 s
+mf/drain-heavy	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	drained_ms	15141	when mf-c was marked down
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	choose_mitigation	["upsize-then-drain:1","investigate"]	chooseMitigation() at 15 s
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	drain_check	utilization=1.188 safe=false add=1	drainCheck(): 380 req/s over 320 req/s left
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	decision	action	upsize-drain	what this run did at 15 s
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	rate	380	requests a second
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	5007.0	step	mf_c_fails	mf_c_fails	release=v2 new_checkout=true
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	15328.0	step	added_mf_d	added_mf_d	mf-d started and added with nginx -s reload
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	16437.0	step	drained_mf_c	drained_mf_c	mf-c marked down with nginx -s reload
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_ok	190,190,190,190,190,190,190,190,190,190,170,172,171,170,172,171,170,172,171,170,172,171,170,172,171,170,172,171,170,172,172,175,175,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190,190	per 500 ms from the load start
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_500	0,0,0,0,0,0,0,0,0,0,20,18,19,20,18,19,20,18,19,20,18,19,20,18,19,20,18,19,20,18,18,15,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_503	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	per 500 ms from the load start
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	bucket_other	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	transport error or timeout, per 500 ms
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	requests	15200	
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	load	failed	428	500, 503 or transport error
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_before_fault	0	failures sent from 0 ms to 5000 ms
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_fault_to_respond	380	failures sent from 5000 ms to 15000 ms
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_respond_to_drain	45	failures sent from 15000 ms to 16437 ms
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_after_drain	3	failures sent from 16437 ms to 40000 ms
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_last_20s	0	failures sent from 20000 ms to 40000 ms
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_500_per_s_5_15	38.0	500 a second, 6 s to 15 s
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_503_per_s_5_15	0.0	503 a second, 6 s to 15 s
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_500_per_s_20_40	0.0	500 a second, 20 s to 40 s
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	failed_503_per_s_20_40	0.0	503 a second, 20 s to 40 s
+mf/upsize-drain	2026-12-07	nginx:stable-alpine	1.30.8	0.0	derived	drained_ms	16437	when mf-c was marked down

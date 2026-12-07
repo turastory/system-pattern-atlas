@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When splitting one incident into stages to see where the time went. Štěpán Davidovič splits an incident into first impact, detection, mitigation and recovery. Rather than the whole MTTR, he suggests measuring a narrow stage on its own, such as the time to detection.",
+    "When reading the median and percentiles beside the mean. In this simulation, planting one 60-hour incident in 2025-Q3 raised the quarter's mean time to recovery from 96.2 min to 304.7 min, while the median went from 87.6 min to 88.0 min.",
+    "When the team first agrees on what it measures. Atlassian writes that the R in MTTR can be repair, recovery, respond or resolve. Over the same 129 incidents of this simulation, the means were 113.7 min for repair, 117.7 min for respond, 126.3 min for recovery and 5,980.7 min for resolve."
+  ],
+  "whenNotToUse": [
+    "When judging from quarterly MTTR whether response got better. All 8 quarters of this simulation come from the same distribution, yet the quarterly mean time to recovery ranged from 64.2 min to 304.7 min. Without the quarter with the planted incident it still ranged from 64.2 min to 194.1 min.",
+    "When proving a tool or process works through MTTR. In Davidovič's simulation, incidents really shortened by 10% still made MTTR look worse in 20% to 40% of the runs, depending on the company. In this simulation too, splitting 120 incidents in two made a 10% improvement look worse in 31.1% of the trials.",
+    "When one number should stand for the reliability of a whole service. Davidovič points out that if incidents doubled in count while following the same distribution, MTTR would barely change. Reliability trends are read from SLIs and SLOs, which measure the quality users get directly."
+  ],
+  "cases": [
+    {
+      "title": "Štěpán Davidovič, Incident Metrics in SRE (2021)",
+      "scenario": "In public incident data from three internet companies (798, 350 and 2,186 incidents), durations followed a positively skewed distribution. In a Monte Carlo simulation that split each company's 2019 incident count in two and shortened one half by 10%, MTTR looked worse in 38% of the runs for Company A, 40% for B and 20% for C. With nothing changed, Company A's MTTR looked at least half an hour better 19% of the time.",
+      "sourceLabel": "Google SRE: Incident Metrics in SRE",
+      "sourceUrl": "https://sre.google/resources/practices-and-processes/incident-metrics-in-sre/"
+    },
+    {
+      "title": "Google's 2019 incident data",
+      "scenario": "Splitting a year of Google's most severe incidents in two the same way gave a 90% confidence interval of ±18% of MTTR for the difference. With all significant incidents, about 15 times as many, it narrowed to -5.3% to +5.4%. Davidovič writes that he knows of no practical development that would promise that much shortening over such a wide range of incidents.",
+      "sourceLabel": "Google SRE: Incident Metrics in SRE",
+      "sourceUrl": "https://sre.google/static/pdf/IncidentMeticsInSre.pdf"
+    },
+    {
+      "title": "DORA renames its metric",
+      "scenario": "DORA has used mean time to recover (MTTR) since its 2014 study. In 2015 it grouped MTTR with change fail rate as the stability measures. The 2023 report renamed and redefined it as failed deployment recovery time, counting only recovery from failures a deployment caused. The earlier definition did not separate those from external factors such as a data center outage.",
+      "sourceLabel": "DORA: A history of DORA's software delivery metrics",
+      "sourceUrl": "https://dora.dev/insights/dora-metrics-history/"
+    },
+    {
+      "title": "Atlassian's MTTR definitions",
+      "scenario": "Atlassian explains MTTR as four metrics: mean time to repair, recovery, respond and resolve. Recovery runs from the failure until the system is fully operational, respond from the alert, and resolve includes the work to keep the failure from happening again. It advises a team to agree on which one it means before tracking MTTR.",
+      "sourceLabel": "Atlassian: MTBF, MTTR, MTTA, MTTF",
+      "sourceUrl": "https://www.atlassian.com/incident-management/kpis/common-metrics"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "SLI and SLO",
+      "slug": "sli-slo",
+      "reason": "Measures the quality users get directly and compares it with a target. Davidovič suggests such direct indicators over averaged incident durations when the question is whether reliability is improving."
+    },
+    {
+      "name": "Error Budget",
+      "slug": "error-budget",
+      "reason": "Reads how much of the failure the SLO allows has been used. How many incidents there were and how long each lasted go into one number."
+    },
+    {
+      "name": "Percentiles vs Averages",
+      "slug": "percentiles",
+      "reason": "For a distribution with a long tail, the median and higher percentiles show the shape better than the mean. In Davidovič's analysis, though, the median also swung widely with few incidents."
+    },
+    {
+      "name": "RTO and RPO",
+      "slug": "rto-rpo",
+      "reason": "RTO is a target, set in advance, for how long recovery may take; MTTR is the mean of how long past incidents actually took."
+    }
+  ]
+}

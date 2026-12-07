@@ -1,0 +1,14 @@
+{
+  "summary": "Average time from a failure to recovery, a metric whose high per-incident variance makes it a poor indicator of trends.",
+  "description": "The mean, over incidents, of the time from first impact to normal operation again. The time to detect (MTTD), acknowledge (MTTA) and mitigate (MTTM) are averaged the same way, and the number changes with whether R means repair, recovery, respond or resolve. Incident durations have a long right tail, so one long incident moves the mean a lot, and with few incidents the value swings from quarter to quarter even when nothing changed. To judge trends or improvements, measure only the stage being changed, or use direct indicators such as SLOs.",
+  "aliases": [
+    "MTTR",
+    "MTTD",
+    "MTTA",
+    "MTTM",
+    "MTTx",
+    "time to restore",
+    "failed deployment recovery time",
+    "mean time to recovery"
+  ]
+}

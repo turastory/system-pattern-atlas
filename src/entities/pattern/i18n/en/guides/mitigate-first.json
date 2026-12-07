@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When the outage started together with a recent deploy or configuration change. The SRE workbook notes that responders could roll back a recent release when an outage is correlated with the release cycle. In the recorded local run, with the investigation assumed to take 25 s, debugging first failed 1,142 requests over 38.2 s, and rolling back at 15 s failed 308 over 10.4 s.",
+    "When the location of the cause is known but not its details. The SRE workbook says that to mitigate you only need to know the location of the root cause, not the details. Narrowing it to a feature, an instance or a region lets you turn off or take out that unit.",
+    "When a mitigation has been prepared and exercised in advance. Jennifer Mace recommends that every service have at least one or two generic mitigations ready to go. Exercising them regularly validates their behaviour, and mitigations nobody uses will not work in an outage."
+  ],
+  "whenNotToUse": [
+    "When the mitigation pushes the rest past its capacity. In the recorded local run, draining one of three instances at 380 requests per second raised failures from 38 a second (500) to 72.5 a second (503). Adding an instance first and then draining left 3 failures after the drain.",
+    "When the previous version cannot read the data as it is now. AWS names a change of protocol, where the old version cannot read what the new one wrote, as the most common reason a rollback is not safe. Then choose a flag or a roll forward with a fixed version instead of a rollback.",
+    "When the mitigation stands in for root cause analysis. In the SRE workbook's Google Home case, mitigation stopped the impact three times, but the recurrence stopped only after the root cause was found. Keep evidence such as logs while mitigating, and analyse the cause once the impact has stopped."
+  ],
+  "cases": [
+    {
+      "title": "SRE workbook: GKE CreateCluster outage",
+      "scenario": "All cluster creation in Europe failed, and at 9:56 a.m. responders identified a rogue image. The corrupt image was purged, and by 12:11 p.m. all European zones had fallen to 0% error. The workbook finds that rolling back all images to a known good state once the issue's general location was known would have mitigated the incident by 10 a.m.",
+      "sourceLabel": "Google SRE Workbook: Incident Response",
+      "sourceUrl": "https://sre.google/workbook/incident-response/"
+    },
+    {
+      "title": "Cloudflare outage of July 2, 2019",
+      "scenario": "One WAF rule drove CPUs across the network to nearly 100%. A global terminate of the WAF was proposed at 14:02 and executed at 14:07, and traffic and CPU were back at 14:09. The WAF was re-enabled at 14:52, once the cause was understood and a fix was in place.",
+      "sourceLabel": "Cloudflare Blog: Details of the Cloudflare outage on July 2, 2019",
+      "sourceUrl": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/"
+    },
+    {
+      "title": "Google Cloud outage of June 12, 2025",
+      "scenario": "SRE was triaging within 2 minutes and identified the root cause within 10, but the rollout of the red-button that turned the new code path off completed about 40 minutes in. In larger regions such as us-central1, as Service Control tasks then restarted, they created a herd effect on the Spanner table they depend on, and recovery there took up to about 2 h 40 min.",
+      "sourceLabel": "Google Cloud Service Health: Incident ow5i3PPK96RduMcb1SsW",
+      "sourceUrl": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW"
+    },
+    {
+      "title": "Jennifer Mace, Generic mitigations (2020)",
+      "scenario": "Mace defines a generic mitigation as one you can use without fully understanding the outage, with rollback, data rollback, degrade, upsize, block list, drain and quarantine as examples. She proposes time to mitigate, not time to fix, as the measure of success for incident management.",
+      "sourceLabel": "O'Reilly: Generic mitigations",
+      "sourceUrl": "https://www.oreilly.com/content/generic-mitigations/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Rollback",
+      "slug": "rollback",
+      "reason": "Mace calls a binary rollback probably the most common generic mitigation. How soon it stops the impact depends a lot on whether the previous version is deployed again or traffic moves to an old version still running."
+    },
+    {
+      "name": "Feature Flag",
+      "slug": "feature-flag",
+      "reason": "Turns off only the bad feature, without a deploy. In the recorded local run, 0 requests failed after the flag was turned off."
+    },
+    {
+      "name": "Graceful Degradation",
+      "slug": "graceful-degradation",
+      "reason": "The degrade item in Mace's list. Doing less work but staying up keeps the whole service from going down."
+    },
+    {
+      "name": "Incident Commander",
+      "slug": "incident-commander",
+      "reason": "With one person coordinating the response, it is clear who decides whether to mitigate now or keep investigating."
+    }
+  ]
+}
