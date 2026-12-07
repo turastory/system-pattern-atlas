@@ -10,9 +10,15 @@ import (
 )
 
 func serve(t *testing.T, idle time.Duration) (*httptest.Server, *ConnCounter) {
+	return serveWithDelay(t, idle, 0)
+}
+
+// serveWithDelay holds each request for delay, so concurrent requests overlap on any scheduler.
+func serveWithDelay(t *testing.T, idle, delay time.Duration) (*httptest.Server, *ConnCounter) {
 	t.Helper()
 	counter := &ConnCounter{}
 	s := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		time.Sleep(delay)
 		_, _ = io.Copy(io.Discard, r.Body)
 		_, _ = io.WriteString(w, "ok")
 	}))
@@ -57,21 +63,22 @@ func TestDisableKeepAlivesOpensOneConnectionPerRequest(t *testing.T) {
 	}
 }
 
-// burst runs workers goroutines of rounds requests each and returns the connections opened.
+// burst runs rounds of workers concurrent requests. Each round waits for the previous one to
+// finish, so the pool size decides how many idle connections the next round can reuse.
 func burst(t *testing.T, transport *http.Transport, workers, rounds int) int64 {
-	s, counter := serve(t, time.Minute)
+	s, counter := serveWithDelay(t, time.Minute, 20*time.Millisecond)
 	client := &http.Client{Transport: transport}
-	var wg sync.WaitGroup
-	for range workers {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for range rounds {
+	for range rounds {
+		var wg sync.WaitGroup
+		for range workers {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
 				get(t, client, s.URL)
-			}
-		}()
+			}()
+		}
+		wg.Wait()
 	}
-	wg.Wait()
 	return counter.Opened()
 }
 
@@ -80,8 +87,9 @@ func TestPoolSizedForConcurrencyOpensFewerConnections(t *testing.T) {
 	sized := NewTransport(TransportOptions{Concurrency: 16, ServerIdle: time.Minute, Margin: time.Second})
 	defaultOpened := burst(t, small, 16, 20)
 	sizedOpened := burst(t, sized, 16, 20)
-	if sizedOpened >= defaultOpened {
-		t.Fatalf("sized pool opened %d, default %d; want fewer", sizedOpened, defaultOpened)
+	// The default pool keeps 2 idle connections, so each round dials about 14 new ones.
+	if sizedOpened*4 >= defaultOpened {
+		t.Fatalf("sized pool opened %d, default %d; want far fewer", sizedOpened, defaultOpened)
 	}
 }
 
