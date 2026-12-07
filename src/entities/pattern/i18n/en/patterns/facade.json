@@ -1,0 +1,5 @@
+{
+  "summary": "Puts one simple entry in front of a complex subsystem.",
+  "description": "A GoF structural pattern: clients call one higher-level interface, and the facade calls the subsystem's classes in the right order. The order of the calls and the undo steps then live in one place, so a change inside the subsystem stops at the facade instead of every client. Clients can still go past it when they need what it doesn't offer, and a facade that takes every request becomes coupled to everything. Local runs on a small Go lab count the client files a shipping API change touched with and without a facade, and measure what happened to its methods and to a client's dependencies when it grew.",
+  "aliases": ["Facade pattern", "Façade", "unified interface", "subsystem facade"]
+}

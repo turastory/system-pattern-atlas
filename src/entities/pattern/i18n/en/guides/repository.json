@@ -1,0 +1,58 @@
+{
+  "origin": "A pattern in Martin Fowler's Patterns of Enterprise Application Architecture catalog; the catalog page credits Edward Hieatt and Rob Mee. It mediates between the domain and data mapping layers using a collection-like interface for accessing domain objects. Eric Evans's Domain-Driven Design also treats it as the way to reach aggregates.",
+  "whenToUse": [
+    "When queries for the same table spread through the domain code. Fowler's PoEAA catalog explains that with many domain classes or heavy querying, a repository layer concentrates the code that builds queries and reduces duplicated query logic. In this entry's recorded run, renaming the email column changed the schema, 5 domain files and 1 test on the side that writes SQL itself, and only the SQL implementation file and the schema on the repository side.",
+    "When domain rules should be testable without a database. Microsoft explains that with repository interfaces in the domain layer and dependency injection, you can plug in repositories that return fake data and unit test application logic without connectivity to the database. In this entry's recorded run, with node:sqlite blocked, all 5 domain tests passed on the repository side and 0 on the side that writes SQL itself.",
+    "When the domain model reads and changes whole aggregates. Evans says that for each type of aggregate that needs global access, a repository should give the illusion of an in-memory collection of all objects of that root type. Microsoft says to create one repository per aggregate root and never one per table."
+  ],
+  "whenNotToUse": [
+    "When screen queries need to join tables freely. Microsoft's eShopOnContainers makes updates only through repositories and aggregates, and runs queries outside the domain model as plain SQL with Dapper. Those queries aren't restricted by the aggregates' rules and can join any tables, which Microsoft calls much more flexible than repositories.",
+    "When a generic repository with the same methods for every table is all there is. With only findAll and findById, a screen reads the whole list and then reads again for every item. In this entry's recorded run a screen of 50 orders took 51 statements and 1,050 rows this way, and a method shaped for the screen took 1 statement and 50 rows.",
+    "When hiding the persistence details does more harm than good. Jimmy Bogard's feedback in Microsoft's guide is that repositories hide the important details of the underlying persistence mechanism, and that with mocked repositories an integration test with the real database is still needed. Microsoft also notes that repositories aren't essential to a DDD design."
+  ],
+  "cases": [
+    {
+      "title": "Microsoft eShopOnContainers: OrderRepository in the ordering service",
+      "scenario": "The ordering microservice has one repository per aggregate root: IOrderRepository extends IRepository<Order>, and the generic interface accepts only IAggregateRoot types. The implementation relies on EF Core's DbContext, which already implements the Repository and Unit of Work patterns, and screen queries run outside the repositories with Dapper.",
+      "sourceLabel": "Microsoft Learn: Designing the infrastructure persistence layer",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/infrastructure-persistence-layer-design"
+    },
+    {
+      "title": "Spring Data JPA: repositories declared as interfaces",
+      "scenario": "Developers declare an interface that extends CrudRepository, and Spring Data JPA creates a JPQL query from a method name such as findByEmailAddressAndLastname. When a lazy association must be read in the same query, an @EntityGraph on the repository method configures that query's fetch plan.",
+      "sourceLabel": "Spring Data JPA reference: JPA Query Methods",
+      "sourceUrl": "https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html"
+    },
+    {
+      "title": "Hibernate ORM: SELECT fetching per association",
+      "scenario": "The Hibernate 5.2 user guide calls loading associated data with a separate SQL select the strategy generally termed N+1, and warns that forgetting to JOIN FETCH all EAGER associations makes Hibernate issue secondary selects that can lead to N+1 query issues. It says @BatchSize is better than an N+1 issue, but a DTO projection or a JOIN FETCH is most of the time a much better alternative.",
+      "sourceLabel": "Hibernate ORM 5.2 User Guide: Fetching",
+      "sourceUrl": "https://docs.hibernate.org/orm/5.2/userguide/html_single/chapters/fetching/Fetching.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "N+1 Query",
+      "slug": "n-plus-one",
+      "reason": "A generic repository with lazy loading makes it easy to cause. In this entry's recorded run, a screen that called findById for every order sent 51 statements for 50 orders. A repository method shaped for the screen, or one IN query, brings it down."
+    },
+    {
+      "name": "CQRS",
+      "slug": "cqrs",
+      "reason": "Used together. Microsoft explains that updates go only through repositories and aggregate roots, while queries, which don't change state, can take another channel."
+    },
+    {
+      "name": "Hexagonal Architecture",
+      "slug": "hexagonal-architecture",
+      "reason": "The repository interface plays the port and the SQL implementation the adapter. Microsoft describes persistence abstractions defined as interfaces in the domain model, implemented by persistence-specific adapters elsewhere in the application."
+    },
+    {
+      "name": "Test Double",
+      "reason": "Used together. Swapping the repository interface for an in-memory fake tests domain logic without a database. The fake has to imitate constraints such as UNIQUE with the same rules, and the SQL implementation is checked separately by an integration test against a real database."
+    },
+    {
+      "name": "Extraneous Fetching",
+      "reason": "An interface that loads whole aggregates makes it easy to read rows and columns the screen doesn't need. Microsoft describes retrieving more data than a business operation needs as this antipattern. In this entry's recorded run, findAll read 1,000 order rows for a screen of 50 lines."
+    }
+  ]
+}

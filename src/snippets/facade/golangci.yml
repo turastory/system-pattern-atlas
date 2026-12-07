@@ -1,0 +1,25 @@
+# Clients place orders through orders.Facade, so only the facade knows the order of the inventory,
+# payment and shipping calls. GoF's facade doesn't stop clients from using a subsystem directly;
+# this rule is a team's choice to make the facade the only way in for these three.
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+  settings:
+    depguard:
+      rules:
+        order-subsystems:
+          files:
+            - "**/clients/**/*.go"
+            - "!$test"
+          deny:
+            - pkg: example.com/shop/inventory
+              desc: place orders through orders.Facade
+            - pkg: example.com/shop/payment
+              desc: place orders through orders.Facade
+            - pkg: example.com/shop/shipping
+              desc: place orders through orders.Facade
+issues:
+  # Report every import, not the first three.
+  max-same-issues: 0

@@ -1,0 +1,24 @@
+date	2026-12-07
+go	go1.26.0
+cpu	Apple M4 Pro
+shape_direct-before	client_subsystem_imports=16 client_subsystem_calls=32 client_facade_calls=0 client_code_lines=144 sequence_tests=12 facade_methods=0 facade_imports=0 per_client=admin:8,mobile:8,subscription:8,web:8
+shape_direct-after	client_subsystem_imports=16 client_subsystem_calls=36 client_facade_calls=0 client_code_lines=160 sequence_tests=12 facade_methods=0 facade_imports=0 per_client=admin:9,mobile:9,subscription:9,web:9
+shape_facade-before	client_subsystem_imports=0 client_subsystem_calls=0 client_facade_calls=4 client_code_lines=20 sequence_tests=3 facade_methods=1 facade_imports=4 per_client=admin:0,mobile:0,subscription:0,web:0
+shape_facade-after	client_subsystem_imports=0 client_subsystem_calls=0 client_facade_calls=4 client_code_lines=20 sequence_tests=3 facade_methods=1 facade_imports=4 per_client=admin:0,mobile:0,subscription:0,web:0
+shape_facade-grown	client_subsystem_imports=0 client_subsystem_calls=0 client_facade_calls=4 client_code_lines=20 sequence_tests=3 facade_methods=5 facade_imports=4 per_client=admin:0,mobile:0,subscription:0,web:0
+change_direct	files=10 subsystem_files=2 client_side_files=8 client_side_added=32 client_side_removed=8 clients_files=8 orders_files=0 list=clients/admin/admin.go:+5-1,clients/admin/admin_test.go:+3-1,clients/mobile/mobile.go:+5-1,clients/mobile/mobile_test.go:+3-1,clients/subscription/subscription.go:+5-1,clients/subscription/subscription_test.go:+3-1,clients/web/web.go:+5-1,clients/web/web_test.go:+3-1,inventory/inventory.go:+6-1,shipping/shipping.go:+16-3
+change_facade	files=4 subsystem_files=2 client_side_files=2 client_side_added=8 client_side_removed=2 clients_files=0 orders_files=2 list=inventory/inventory.go:+6-1,orders/orders.go:+5-1,orders/orders_test.go:+3-1,shipping/shipping.go:+16-3
+test_direct-before	PASS
+test_direct-after	PASS
+test_facade-before	PASS
+test_facade-after	PASS
+test_facade-grown	PASS
+deps_pricepreview_direct-before	count=1 list=pricing
+deps_pricepreview_facade-before	count=1 list=pricing
+deps_pricepreview_facade-grown	count=5 list=inventory,orders,payment,pricing,shipping
+golangci_lint	2.15.0
+depguard_config_verify	OK
+depguard_direct-before	exit=1 issues=12 files=4
+depguard_facade-before	exit=0 issues=0 files=0
+depguard_facade-after	exit=0 issues=0 files=0
+depguard_facade-grown	exit=0 issues=0 files=0

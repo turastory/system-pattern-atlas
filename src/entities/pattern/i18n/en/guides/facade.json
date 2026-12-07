@@ -1,0 +1,54 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a structural pattern in Design Patterns. Its intent is to provide a unified interface to a set of interfaces in a subsystem; the facade defines a higher-level interface that makes the subsystem easier to use.",
+  "whenToUse": [
+    "When a complex subsystem needs a simple default way in. GoF list providing a simple interface to a complex subsystem as the first case, and say a facade can provide a simple default view that is good enough for most clients. In this entry's recorded run, the code of the 4 order clients was 144 lines when they called the subsystems directly and 20 lines through a facade.",
+    "When several clients repeat the same order of calls and undo steps. With the order and the undo steps in the facade, their tests live in one place too. In this entry's recorded run, tests checking the order came to 12 across 4 clients, and 3 in one file with a facade. When the shipping API changed, 8 client files changed on the direct side and 0 on the facade side.",
+    "When subsystems are layered and each layer needs an entry point. GoF say to use a facade to define an entry point to each subsystem level, and that dependent subsystems can be simplified by making them communicate with each other solely through their facades."
+  ],
+  "whenNotToUse": [
+    "When clients need different details of the subsystem. Shalloway and Trott note that because the facade is not complete, certain functionality may be unavailable to the client. GoF's facade doesn't prevent clients that need them from using subsystem classes directly.",
+    "When unrelated features pile into one facade. The refactoring.guru catalog warns that a facade can become a god object coupled to all classes of an app. In this entry's recorded run, a facade given 4 methods for other screens, added for the measurement, went from 1 method to 5. Moving a client that only shows prices onto this facade took its dependencies from 1 package to 5.",
+    "When the communication between objects itself needs redesigning. GoF distinguish a mediator, which abstracts arbitrary communication between colleague objects and often centralizes functionality that doesn't belong in any one of them, from a facade, which merely abstracts the interface to subsystem objects to make them easier to use and doesn't define new functionality."
+  ],
+  "cases": [
+    {
+      "title": "SLF4J: a facade in front of logging frameworks",
+      "scenario": "SLF4J serves as a simple facade or abstraction for various logging frameworks. Library code calls only the SLF4J API, and the end user picks the logging implementation at deployment time by putting the desired framework's binding on the class path.",
+      "sourceLabel": "SLF4J user manual",
+      "sourceUrl": "https://www.slf4j.org/manual.html"
+    },
+    {
+      "title": "API gateway: one entry in front of a set of services",
+      "scenario": "Chris Richardson explains that an API gateway in front of microservices encapsulates the internal system architecture and provides an API tailored to each client, and writes that it is similar to the Facade pattern from object-oriented design.",
+      "sourceLabel": "Chris Richardson, NGINX blog: Building Microservices: Using an API Gateway (2015)",
+      "sourceUrl": "https://www.f5.com/company/blog/nginx/building-microservices-using-an-api-gateway"
+    },
+    {
+      "title": "Azure anti-corruption layer: a facade in front of a legacy order system",
+      "scenario": "Microsoft says to implement a facade or adapter layer between subsystems that don't share the same semantics. In its example, API Management handles authentication, throttling and a REST facade, and Azure Functions translates between the new system's model and the legacy order system's.",
+      "sourceLabel": "Azure Architecture Center: Anti-Corruption Layer pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Adapter",
+      "slug": "adapter",
+      "reason": "Compared. A facade defines a new interface for existing objects, while an adapter tries to make an existing interface usable."
+    },
+    {
+      "name": "API Gateway",
+      "slug": "api-gateway",
+      "reason": "An entry at the network level, in front of a set of services. Chris Richardson describes the API gateway as similar to the Facade pattern from object-oriented design. To hide modules inside one process, a facade in code is enough."
+    },
+    {
+      "name": "Anti-Corruption Layer",
+      "slug": "anti-corruption-layer",
+      "reason": "Uses a facade. Microsoft describes a facade or adapter layer between subsystems that don't share the same semantics, which translates the requests between them."
+    },
+    {
+      "name": "Mediator",
+      "reason": "Compared. GoF note that a mediator centralizes communication between colleague objects and often functionality that belongs to none of them, while a facade only makes a subsystem easier to use and the subsystem classes don't know about it."
+    }
+  ]
+}

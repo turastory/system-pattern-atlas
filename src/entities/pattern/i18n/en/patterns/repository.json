@@ -1,0 +1,11 @@
+{
+  "summary": "Hides storage access behind an interface that handles domain objects like a collection.",
+  "description": "Domain code asks a repository for aggregates by criteria that make sense in the domain, adds and removes them as if from a collection, and never sees SQL. One implementation talks to the database and a fake keeps objects in memory for tests. A schema change then touches the repository instead of every caller, at the cost of a layer that can hide the shape of the queries it sends. Local runs on a small Node and SQLite lab count the files a column rename changes with and without a repository, run domain tests with the database blocked, and log the queries of one screen read through a generic repository and a screen-shaped method.",
+  "aliases": [
+    "repository pattern",
+    "collection-like interface",
+    "in-memory repository",
+    "generic repository",
+    "aggregate repository"
+  ]
+}

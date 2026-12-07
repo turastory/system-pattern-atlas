@@ -1,0 +1,23 @@
+date	2026-12-07
+node	v24.21.0
+sqlite	3.53.4
+cpu	Apple M4 Pro
+sql_inline-before	sql_files=5 sql_sites=9 column_files=5 column_sites=8 test_sql_sites=2 tests=5 db_test_files=5 list=shop/checkout.ts:1,shop/marketing.ts:1,shop/receipt.ts:1,shop/signup.ts:2,shop/support.ts:3
+sql_inline-after	sql_files=5 sql_sites=9 column_files=5 column_sites=8 test_sql_sites=2 tests=5 db_test_files=5 list=shop/checkout.ts:1,shop/marketing.ts:1,shop/receipt.ts:1,shop/signup.ts:2,shop/support.ts:3
+sql_repo-before	sql_files=1 sql_sites=8 column_files=1 column_sites=5 test_sql_sites=0 tests=6 db_test_files=1 list=shop/sqlRepositories.ts:5
+sql_repo-after	sql_files=1 sql_sites=8 column_files=1 column_sites=5 test_sql_sites=0 tests=6 db_test_files=1 list=shop/sqlRepositories.ts:5
+rename_inline	files=7 shop_files=5 test_files=1 added=10 removed=10 list=schema.sql:+1-1,shop/checkout.ts:+1-1,shop/marketing.ts:+1-1,shop/receipt.ts:+1-1,shop/signup.ts:+2-2,shop/support.ts:+3-3,test/checkout.test.ts:+1-1
+rename_repo	files=2 shop_files=1 test_files=0 added=6 removed=6 list=schema.sql:+1-1,shop/sqlRepositories.ts:+5-5
+test_inline-before	exit=0 tests=5 pass=5 fail=0
+nodb_inline-before	tests=5 pass=0 fail=5
+test_inline-after	exit=0 tests=5 pass=5 fail=0
+nodb_inline-after	tests=5 pass=0 fail=5
+test_repo-before	exit=0 tests=6 pass=6 fail=0
+nodb_repo-before	tests=5 pass=5 fail=0
+test_repo-after	exit=0 tests=6 pass=6 fail=0
+nodb_repo-after	tests=5 pass=5 fail=0
+shape_generic	page=50 orders=1000 customers=200 statements=51 rows=1050 distinct_sql=2 lines=50
+shape_batched	page=50 orders=1000 customers=200 statements=2 rows=1050 distinct_sql=2 lines=50
+shape_shaped	page=50 orders=1000 customers=200 statements=1 rows=50 distinct_sql=1 lines=50
+shape_same_result	yes sqlite=3.53.4
+schema_apply	tables=customers,orders indexes=orders_created_at plan=SCAN_o_USING_INDEX_orders_created_at|SEARCH_c_USING_INTEGER_PRIMARY_KEY_(rowid=?) rename_columns=id,name,email_address,tier
