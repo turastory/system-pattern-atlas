@@ -1,0 +1,54 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a behavioral pattern in Design Patterns. Its intent is to define a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically. It is also known as Dependents and Publish-Subscribe.",
+  "whenToUse": [
+    "When a change to one object must reach others and you don't know how many. GoF list this as a case for the pattern: a change to one object requires changing others, and you don't know how many objects need to be changed. In this entry's recorded run, adding one more dependent changed 2 orders files on the direct side and 0 on the observer side.",
+    "When the notifying side must not know who receives. GoF explain that the subject doesn't know the concrete class of any observer, so a lower-level subject can inform a higher-level observer and keep the layering intact. In this entry's recorded run, the depguard rule from the config example flagged 4 imports on the direct side after invoice joined, and 0 on the observer side.",
+    "When notifying in order, right away and in the same process is fine. Node.js's EventEmitter calls listeners synchronously in the order in which they were registered, and its docs say this ensures proper sequencing and helps avoid race conditions and logic errors."
+  ],
+  "whenNotToUse": [
+    "When observers can be slow or fail and still run inside the same call. In this entry's recorded run, one listener that takes 50 ms held emit() for 50.03 ms (median of 5 on one machine), and one throwing listener kept EventEmitter from calling the next. GoF also warn that a seemingly innocuous operation may cause a cascade of observer updates.",
+    "When notifications cross a process boundary or subscribers may be down. In Microsoft's Publisher-Subscriber pattern, the broker keeps a subscriber failure from affecting the publisher or other subscribers, and retains messages for a recovered subscriber.",
+    "When the order of notifications, or one notification per state change, matters. Java deprecated java.util.Observable in Java 9, citing that the order of notifications is unspecified and that state changes are not in one-for-one correspondence with notifications. GoF also note that when every state-setting operation notifies, consecutive operations cause consecutive updates."
+  ],
+  "cases": [
+    {
+      "title": "Smalltalk MVC: the model notifies its views",
+      "scenario": "In Smalltalk MVC the Model is the subject and the View the observer. In MVC, the first known use GoF give, the Model plays the role of Subject and View is the base class for observers. In GoF's motivating example, a spreadsheet and a bar chart depict the same data object without knowing about each other, and both reflect a change to it.",
+      "sourceLabel": "Design Patterns (Gamma et al.), Observer, MIT CSAIL copy",
+      "sourceUrl": "https://people.csail.mit.edu/addy/pattern/pat5g.htm"
+    },
+    {
+      "title": "Node.js EventEmitter: a warning on listener count",
+      "scenario": "EventEmitter calls listeners synchronously in registration order. By default it emits MaxListenersExceededWarning when more than 10 listeners are added for one event, and the docs say this default helps finding memory leaks.",
+      "sourceLabel": "Node.js documentation: Events",
+      "sourceUrl": "https://nodejs.org/api/events.html"
+    },
+    {
+      "title": "Java: deprecating java.util.Observable",
+      "scenario": "Java marked Observable and Observer deprecated since Java 9. It cites a limited event model and an unspecified notification order, and points to java.beans, java.util.concurrent and the Flow API instead.",
+      "sourceLabel": "Java SE 21 API: java.util.Observable",
+      "sourceUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Observable.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Backpressure",
+      "slug": "backpressure",
+      "reason": "Complements asynchronous observers. Moving observers behind a queue lets work pile up at the slow end, and Reactive Streams makes backpressure part of its model so the receiving side isn't forced to buffer arbitrary amounts."
+    },
+    {
+      "name": "Idempotent Consumer",
+      "slug": "idempotent-consumer",
+      "reason": "Needed once notifications go through a broker. Microsoft notes that at-least-once delivery can produce duplicates, and if the broker doesn't deduplicate, subscribers should handle messages idempotently."
+    },
+    {
+      "name": "Dead Letter Queue",
+      "slug": "dead-letter-queue",
+      "reason": "Handles subscribers that keep failing on the broker side. Microsoft says to capture poison messages elsewhere, and brokers like Service Bus support this through dead-letter queues."
+    },
+    {
+      "name": "Mediator",
+      "reason": "Used together when update rules get complex. GoF explain that the ChangeManager, which encapsulates the update semantics between subjects and observers, acts as a mediator between them."
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a behavioral pattern in Design Patterns, also known as Policy. Its intent is to define a family of algorithms, encapsulate each one, and make them interchangeable; Strategy lets the algorithm vary independently from clients that use it.",
+  "whenToUse": [
+    "When the same conditional repeats across several operations. GoF advise that when a class defines many behaviors that appear as multiple conditional statements in its operations, related branches move into their own Strategy class. In this entry's record, 3 functions switched on the backoff policy name, and adding the exponential policy changed 7 existing files (4 code, 3 test). On the strategy side 1 existing file changed and 2 new files appeared.",
+    "When an algorithm doing the same job must be picked at run time. GoF list related classes that differ only in their behavior, and variants of an algorithm with different space/time trade-offs. The AWS SDKs pick a retry strategy with the retry_mode setting, and gRPC picks a load balancing policy by the name in the service config.",
+    "When an algorithm uses data clients shouldn't know about. GoF use Strategy to avoid exposing complex, algorithm-specific data structures. In this entry's example the retry loop calls only Delay, and base, step and factor stay inside the policy type."
+  ],
+  "whenNotToUse": [
+    "When there is one variant, or clients don't need to know the difference. GoF list as a drawback that a client must understand how strategies differ before it can select one, and say to use the pattern only when the variation in behavior is relevant to clients.",
+    "When the algorithm is a few lines and a type would only add weight. GoF note that strategies increase the number of objects. In this entry's record, adding exponential took 56 lines on the strategy side and 24 on the switch side. The Go docs for sort.Sort note that in many situations the newer slices.SortFunc is more ergonomic and runs faster. When one function is enough, pass a func value as the strategy.",
+    "When strategies need very different data. GoF note that the Strategy interface is shared by all concrete strategies, so simple ones may not use the information passed to them, and the context may create parameters that never get used. If that is an issue, strategy and context need tighter coupling."
+  ],
+  "cases": [
+    {
+      "title": "Go sort and slices: the ordering as an interface or a function",
+      "scenario": "sort.Sort takes a sort.Interface with Len, Less and Swap and sorts in the order Less defines. The slices.SortFunc function does the same with one comparison function, cmp.",
+      "sourceLabel": "Go standard library: package sort, package slices",
+      "sourceUrl": "https://pkg.go.dev/sort#Sort"
+    },
+    {
+      "title": "AWS SDKs: retry_mode picks the retry strategy",
+      "scenario": "The AWS SDKs and tools pick a retry strategy from the AWS_RETRY_MODE environment variable or retry_mode in the shared config. The modes are standard, adaptive and legacy; standard uses exponential backoff with jitter and a retry quota, and adaptive adds a client-side rate limiter.",
+      "sourceLabel": "AWS SDKs and Tools Reference Guide: Retry behavior",
+      "sourceUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
+    },
+    {
+      "title": "gRPC: the service config names the load balancing policy",
+      "scenario": "A gRPC client uses pick_first by default, and the service config can switch it to another policy such as round_robin. A custom policy has to be registered in the load balancer registry before the service config can refer to it by name.",
+      "sourceLabel": "gRPC docs: Custom Load Balancing Policies",
+      "sourceUrl": "https://grpc.io/docs/guides/custom-load-balancing/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "State",
+      "slug": "state",
+      "reason": "Similar structure, but a different party makes the change. In GoF's Strategy, clients usually create a ConcreteStrategy and pass it to the context; in State, the context or the state objects decide which state comes next."
+    },
+    {
+      "name": "Template Method",
+      "reason": "For varying part of an algorithm. GoF note that template methods use inheritance to vary part of an algorithm, while strategies use delegation to vary the entire algorithm."
+    },
+    {
+      "name": "Dependency Injection",
+      "slug": "dependency-injection",
+      "reason": "A way to put the strategy into the context. GoF describe clients that create a ConcreteStrategy, pass it to the context, and thereafter interact with the context exclusively."
+    }
+  ]
+}

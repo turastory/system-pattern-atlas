@@ -1,0 +1,23 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+golangci_lint	2.15.0
+tsc	6.0.3
+property_flags-before	exit=1 sequences=5460 violations=528 first=pay,cancel,ship:ship_after_cancel
+property_flags-constonly	exit=1 sequences=19530 violations=1244 first=pay,cancel,ship:ship_after_cancel
+property_flags-after	exit=1 sequences=19530 violations=1244 first=pay,cancel,pack:pack_after_cancel
+property_table-before	exit=0 sequences=5460 violations=0 first=
+property_table-constonly	exit=0 sequences=19530 violations=0 first=
+property_table-after	exit=0 sequences=19530 violations=0 first=
+decls_flags	changed=8 added=1 changed_list=Event.String,Events,Order,Order.Fire,Order.Status,Order.cancel,Order.ship,Pay added_list=Order.pack
+decls_table	changed=7 added=0 changed_list=Created,Event.String,Events,Pay,State.IsTerminal,State.String,transitions added_list=
+lint_config_verify	OK
+lint_flags-before	exit=0 issues=0 decls=
+lint_flags-constonly	exit=1 issues=2 decls=Event.String,Order.Fire
+lint_flags-after	exit=0 issues=0 decls=
+lint_table-before	exit=0 issues=0 decls=
+lint_table-constonly	exit=1 issues=4 decls=Event.String,State.IsTerminal,State.String,transitions
+lint_table-after	exit=0 issues=0 decls=
+lint_snippet	exit=0 issues=0
+tsc_before	exit=0 errors=0 codes=
+tsc_constonly	exit=2 errors=1 codes=TS2322

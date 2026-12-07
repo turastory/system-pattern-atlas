@@ -58,6 +58,7 @@
     },
     {
       "name": "Strategy",
+      "slug": "strategy",
       "reason": "Used together. Constructor injection decides which strategy an object uses."
     }
   ]

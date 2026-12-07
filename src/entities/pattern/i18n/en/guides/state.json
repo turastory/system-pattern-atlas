@@ -1,0 +1,50 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a behavioral pattern in Design Patterns, also known as Objects for States. Its intent is to allow an object to alter its behavior when its internal state changes, so that the object appears to change its class. The book's example is a TCPConnection moving between the Established, Listening and Closed states.",
+  "whenToUse": [
+    "When the same state conditional repeats across operations. GoF list operations with large, multipart conditional statements that depend on the object's state, often with several operations sharing the same conditional structure. In this entry's record, the order with one boolean flag per step needed 9 declarations changed to add a packing step, and the exhaustive linter didn't point at the conditions in ship and cancel.",
+    "When illegal transitions must be stopped. GoF note that when an object defines its state solely by internal data values, its transitions only show up as assignments to variables, while state objects make transitions explicit and protect the context from inconsistent internal states. In this entry's record, replaying all 5,460 event sequences up to length 6 found 528 breaking a rule in the flag version (shortest: pay, cancel, ship) and 0 in the transition table version.",
+    "When a tool should find what a new state has to reach. With the state as one enum, golangci-lint's exhaustive linter or TypeScript's never check reports the places that don't handle a new state. In this entry's record, with only the new constants added, the linter flagged 4 places in the table version, which were every changed declaration apart from the constant blocks and the event list."
+  ],
+  "whenNotToUse": [
+    "When there are two or three states and the behavior barely differs. GoF note that the pattern distributes behavior for different states across several classes, which increases the number of classes and is less compact than a single class, and that this distribution pays off when there are many states.",
+    "When transition rules must change as data, a transition table fits better than state objects. GoF describe Cargill's table-based approach: you can change the transition criteria by modifying data instead of program code, but the criteria become less explicit and it's difficult to add actions to the transitions. Tables focus on defining state transitions; the State pattern models state-specific behavior.",
+    "When state objects knowing about each other is a burden. GoF note that letting the state subclasses specify their successors makes the logic easy to extend, but one state subclass then knows about at least one other, which introduces implementation dependencies. If the criteria are fixed, the transitions can live entirely in the context."
+  ],
+  "cases": [
+    {
+      "title": "TCP: the connection state machine in the specification",
+      "scenario": "RFC 9293 defines the states a TCP connection goes through, such as LISTEN, SYN-SENT, ESTABLISHED and TIME-WAIT. A connection moves from one state to another in response to events: user calls such as OPEN, SEND and CLOSE, incoming segments carrying the SYN, ACK, RST and FIN flags, and timeouts.",
+      "sourceLabel": "RFC 9293: Transmission Control Protocol, 3.3.2 State Machine Overview",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9293#section-3.3.2"
+    },
+    {
+      "title": "Go net/http: ConnState of a server connection",
+      "scenario": "http.ConnState is the state of a client connection to a server. A connection starts in StateNew and moves to StateActive or StateClosed; after a request it moves to StateIdle, StateClosed or StateHijacked. StateHijacked and StateClosed are terminal, and the Server.ConnState hook sees the transitions.",
+      "sourceLabel": "Go standard library: net/http ConnState",
+      "sourceUrl": "https://pkg.go.dev/net/http#ConnState"
+    },
+    {
+      "title": "Resilience4j: a circuit breaker built as a finite state machine",
+      "scenario": "Resilience4j's CircuitBreaker is implemented via a finite state machine with three normal states, CLOSED, OPEN and HALF_OPEN, and three special states, METRICS_ONLY, DISABLED and FORCED_OPEN.",
+      "sourceLabel": "Resilience4j docs: CircuitBreaker",
+      "sourceUrl": "https://resilience4j.readme.io/docs/circuitbreaker"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Strategy",
+      "slug": "strategy",
+      "reason": "Similar structure, but a different party makes the change. In State, the context or the state objects decide which state comes next; in Strategy, clients usually choose a ConcreteStrategy and pass it to the context."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "A fault isolation pattern built as a state machine. Microsoft describes implementing the circuit breaker proxy as a state machine with Closed, Open and Half-Open states."
+    },
+    {
+      "name": "Saga",
+      "slug": "saga",
+      "reason": "An orchestrator follows the steps of a transaction that spans several services. In the AWS Prescriptive Guidance saga orchestration example, a Step Functions state machine calls the order, inventory and payment services and runs the reverting steps on failure."
+    }
+  ]
+}

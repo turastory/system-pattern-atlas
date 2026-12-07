@@ -1,0 +1,5 @@
+{
+  "summary": "Notifies subscribed objects when its state changes.",
+  "description": "A GoF behavioral pattern: the subject keeps a list of observers that subscribed and notifies them when its state changes, without knowing their concrete classes. A new observer then subscribes itself and the subject stays unchanged. The costs are in the lifetime and the call: a subscription nobody ends keeps its listener alive, and an observer that is slow or throws holds up or cuts off the others. Local runs on a small Go lab count the files adding a dependent touched with direct calls and with subscriptions, and a Node.js run measures a forgotten unsubscribe, a slow listener and a throwing one.",
+  "aliases": ["Observer pattern", "listener", "event-subscriber", "Dependents", "Publish-Subscribe"]
+}

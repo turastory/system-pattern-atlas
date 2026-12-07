@@ -1,0 +1,61 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a behavioral pattern in Design Patterns. Its intent is to encapsulate a request as an object, thereby letting you parameterize clients with different requests, queue or log requests, and support undoable operations. It is also known as Action or Transaction.",
+  "whenToUse": [
+    "When the same action runs from several places, such as a menu, a button or a script. GoF explain that a menu and a push button can offer the same feature by sharing an instance of the same concrete command. In this entry's recorded run, adding a discount action changed 6 files of the toolbar, command line and job runner on the direct side, and 0 of those files on the command side.",
+    "When multi-level undo and redo are needed. GoF keep executed commands in a history list; traversing it backwards calling Unexecute and forwards calling Execute gives unlimited-level undo and redo. In this entry's recorded run, undoing all 979 commands returned the start state, and redoing them returned the end state.",
+    "When a request has to run later, or in another process. GoF write that a command can have a lifetime independent of the original request, and that if the receiver can be represented in an address space-independent way, the command can be transferred to a different process. In this entry's recorded run the 4 command types became JSON messages of 66 to 72 bytes that hold only a type, an id and the arguments.",
+    "When changes must be logged and reapplied after a crash. GoF augment the command interface with load and store operations to keep a persistent log of changes; recovering from a crash means reloading the logged commands and reexecuting them with Execute."
+  ],
+  "whenNotToUse": [
+    "When an action is simple, with no undo and no arguments. For such commands GoF show a template that binds a receiver and an action so that not every action needs its own Command subclass, and they describe commands as an object-oriented replacement for callbacks. In this entry's recorded run, adding one discount action as a command took 3 files and 32 lines.",
+    "When the state to undo can't be kept exactly. GoF warn that errors can accumulate as commands are executed and unexecuted repeatedly, so the state drifts from its original values, and suggest storing more information in the command or using a Memento. In this entry's recorded run, a command that undid a 15% discount by computing the price back went from 1999 cents to 1980 after 1000 cycles.",
+    "When a command that holds a function or a connection is to be queued. Go's encoding/json cannot encode function values and returns an UnsupportedTypeError, and the Celery docs note that JSON is limited to strings, floats, Booleans, dictionaries and lists. Put only the arguments in the message and let the side that runs it pass in the receiver.",
+    "When commands whose order changes the result would be moved to a dead-letter queue. The Amazon SQS docs say not to use a dead-letter queue with a FIFO queue if the exact order of messages or operations must be kept, giving the instructions in an Edit Decision List for a video editing suite as the example."
+  ],
+  "cases": [
+    {
+      "title": "Visual Studio Code: command IDs and handlers",
+      "scenario": "One command ID is bound to one handler. In VS Code, commands trigger actions, and registerCommand binds a command ID to a handler function in an extension. The same handler runs whether the command is executed programmatically with executeCommand, from the VS Code UI or through a keybinding.",
+      "sourceLabel": "Visual Studio Code Extension API: Commands",
+      "sourceUrl": "https://code.visualstudio.com/api/extension-guides/command"
+    },
+    {
+      "title": "Java Swing UndoManager: undo through a list of edits",
+      "scenario": "UndoManager manages a list of UndoableEdits, providing a way to undo or redo the appropriate edits. Adding an edit removes all edits from the index of the next edit to the end of the list, and getLimit returns the maximum number of edits it holds.",
+      "sourceLabel": "Java Platform SE 8 API: javax.swing.undo.UndoManager",
+      "sourceUrl": "https://docs.oracle.com/javase/8/docs/api/javax/swing/undo/UndoManager.html"
+    },
+    {
+      "title": "Celery: send a task as a message and retry it",
+      "scenario": "Celery sends a task call to workers as a message. It serializes the data it transfers between clients and workers, with JSON as the default serializer. Retrying sends a new message with the same task id, and the docs say task functions should ideally be idempotent, causing no unintended effects even if called multiple times with the same arguments.",
+      "sourceLabel": "Celery user guide: Calling Tasks, Tasks",
+      "sourceUrl": "https://docs.celeryq.dev/en/stable/userguide/tasks.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "CQRS",
+      "slug": "cqrs",
+      "reason": "Compared. A CQRS command is a request sent to the write model. In Microsoft's example the RateProduct command holds only fields and a separate handler calls the domain methods, while a GoF concrete command holds its receiver and carries out the request in Execute."
+    },
+    {
+      "name": "Idempotency Key",
+      "slug": "idempotency-key",
+      "reason": "Used together. A queued command is delivered again when its acknowledgement is lost. In this entry's recorded run, the worker that recorded message ids executed only 100 of 111 deliveries."
+    },
+    {
+      "name": "Dead Letter Queue",
+      "slug": "dead-letter-queue",
+      "reason": "Used together. Setting aside command messages that keep failing lets you isolate them to see why processing did not succeed, as the Amazon SQS docs describe."
+    },
+    {
+      "name": "Event Sourcing",
+      "slug": "event-sourcing",
+      "reason": "Compared. GoF list logging commands to reexecute them after a crash, and event sourcing stores all changes to application state as a sequence of events. Fowler writes that events cast as differences are the easiest to reverse."
+    },
+    {
+      "name": "Composite",
+      "reason": "Used together. GoF write that a MacroCommand, which executes a sequence of commands, can be implemented with the Composite pattern."
+    }
+  ]
+}

@@ -71,6 +71,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "전략",
+      slug: "strategy",
       reason: "함께 씁니다. 어떤 전략을 쓸지 생성자 주입으로 정합니다.",
     },
   ],

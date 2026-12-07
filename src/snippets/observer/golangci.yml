@@ -1,0 +1,27 @@
+# The orders package notifies subscribers through its Observer interface and must not import
+# them: a new subscriber then registers itself in the wiring code and orders stays unchanged.
+# Tests are left out so a test can still wire real subscribers.
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+  settings:
+    depguard:
+      rules:
+        subject-knows-no-subscribers:
+          files:
+            - "**/orders/*.go"
+            - "!$test"
+          deny:
+            - pkg: example.com/shop/email
+              desc: subscribe email to orders.Service instead
+            - pkg: example.com/shop/analytics
+              desc: subscribe analytics to orders.Service instead
+            - pkg: example.com/shop/loyalty
+              desc: subscribe loyalty to orders.Service instead
+            - pkg: example.com/shop/invoice
+              desc: subscribe invoice to orders.Service instead
+issues:
+  # Report every import, not the first three.
+  max-same-issues: 0

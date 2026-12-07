@@ -1,0 +1,5 @@
+{
+  "summary": "Turns a request into an object that can be queued or undone.",
+  "description": "A GoF behavioral pattern: a request becomes an object that holds its arguments and, when needed, the state to undo it. Invokers such as a toolbar, a command line or a job runner only execute commands, so a new action is a new command type rather than a change to every invoker. Executed commands kept in a history give undo and redo, and commands written as messages can be queued and run by another process, where redelivery calls for an idempotency key. Local runs on a small Go lab count the files a new action touched with and without commands, undo 979 commands, measure drift when undo computes a value back, and redeliver queued commands with and without a key.",
+  "aliases": ["Command pattern", "Action", "Transaction", "undo", "command object"]
+}

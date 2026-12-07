@@ -1,0 +1,21 @@
+# A new order state or event has to be handled everywhere the code lists states or events. The
+# exhaustive linter reports each switch and map literal keyed by an enum type that misses one of
+# its constants, so adding a constant turns into a list of places to change.
+version: "2"
+run:
+  # States are handled in code; the tests list events on purpose.
+  tests: false
+linters:
+  default: none
+  enable:
+    - exhaustive
+  settings:
+    exhaustive:
+      check:
+        - switch
+        - mapliteral
+      # A default branch doesn't count as handling the missing constants.
+      default-signifies-exhaustive: false
+issues:
+  # Report every place, not the first three.
+  max-same-issues: 0

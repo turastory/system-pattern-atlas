@@ -1,0 +1,5 @@
+{
+  "summary": "Wraps each algorithm in its own object so one can be swapped for another at run time.",
+  "description": "A GoF behavioral pattern: a family of algorithms sits behind one interface, and the code that uses them, the context, calls only that interface. Picking a policy then moves out of switch statements spread over many functions and into one place, often a registry keyed by the name in a config. The cost is more types and files, and callers must know how the strategies differ to choose one. Local runs on a small Go retry lab count the files an added exponential backoff policy touched with switches and with strategy types, check a gRPC service config that picks a load balancing policy by name with grpc-go, and benchmark a switch, an interface call and a func value.",
+  "aliases": ["Strategy pattern", "Policy", "Policy pattern", "pluggable algorithm"]
+}

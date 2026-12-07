@@ -1,0 +1,25 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+shape_direct-before	invoker_receiver_calls=15 invoker_action_cases=12 invoker_code_lines=149 invoker_tests=10 command_types=0 commands_tests=0 per_invoker=ui:9/6,cli:3/3,jobs:3/3
+shape_direct-after	invoker_receiver_calls=20 invoker_action_cases=16 invoker_code_lines=173 invoker_tests=13 command_types=0 commands_tests=0 per_invoker=ui:12/8,cli:4/4,jobs:4/4
+shape_command-before	invoker_receiver_calls=0 invoker_action_cases=0 invoker_code_lines=82 invoker_tests=5 command_types=3 commands_tests=5 per_invoker=ui:0/0,cli:0/0,jobs:0/0
+shape_command-after	invoker_receiver_calls=0 invoker_action_cases=0 invoker_code_lines=82 invoker_tests=5 command_types=4 commands_tests=6 per_invoker=ui:0/0,cli:0/0,jobs:0/0
+change_direct	files=7 receiver_files=1 invoker_side_files=6 invoker_side_added=52 invoker_side_removed=0 invoker_files=6 commands_files=0 list=catalog/catalog.go:+5-0,cli/cli.go:+9-0,cli/cli_test.go:+8-0,jobs/jobs.go:+4-0,jobs/jobs_test.go:+8-0,ui/ui.go:+13-0,ui/ui_test.go:+10-0
+change_command	files=4 receiver_files=1 invoker_side_files=3 invoker_side_added=32 invoker_side_removed=3 invoker_files=0 commands_files=3 list=catalog/catalog.go:+5-0,commands/discount.go:+23-0,commands/discount_test.go:+5-0,commands/registry.go:+4-3
+test_direct-before	PASS
+test_direct-after	PASS
+test_command-before	PASS
+test_command-after	PASS
+undo	tried=1000 rejected=21 recorded=979 undone=979 start_restored=true redone=979 end_restored=true
+drift_stored	start=1999 cycles=1000 end=1999 first_off_cycle=0
+drift_inverse	start=1999 cycles=1000 end=1980 first_off_cycle=1
+retry_without_key	messages=100 deliveries=111 executed=111 stock_added=111
+retry_with_key	messages=100 deliveries=111 executed=100 stock_added=100
+dead_letter	max_attempts=3 deliveries=3 dead_letters=1 executed=0
+serialize	types=4 round_trip_equal=4 bytes=set-price:66,rename:68,adjust-stock:68,apply-discount:72
+serialize_callback	error_type=json.UnsupportedTypeError
+check_jsonschema	0.33.0
+schema_metaschema	OK
+schema_valid	files=4 exit=0
+schema_invalid	files=3 rejected=3

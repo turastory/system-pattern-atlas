@@ -1,0 +1,5 @@
+{
+  "summary": "Gives each state its own behavior and changes behavior by moving between states.",
+  "description": "A GoF behavioral pattern: an object's behavior depends on its state, and each state's behavior lives in its own object, or the states and their transitions live in one table. Compared with one boolean flag per step and if-chains, with a single state value any transition the table doesn't list is rejected, and an exhaustiveness check lists what a new state has to reach. The cost is more types, and a table makes transition criteria less explicit. Local runs on a small Go order lab replay every event sequence up to length 6 against flags and a transition table, then add a packing step and record what the exhaustive linter and tsc flagged.",
+  "aliases": ["State pattern", "state machine", "finite state machine", "Objects for States"]
+}

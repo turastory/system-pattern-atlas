@@ -1,0 +1,25 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+shape_switch-before	policy_switches=3 policy_cases=6 policy_types=0 code_files=5
+shape_switch-after	policy_switches=3 policy_cases=9 policy_types=0 code_files=5
+shape_strategy-before	policy_switches=0 policy_cases=0 policy_types=2 code_files=4
+shape_strategy-after	policy_switches=0 policy_cases=0 policy_types=3 code_files=5
+change_switch	existing_files=7 existing_code=4 existing_test=3 new_files=0 added=24 removed=2 list=backoff/config.go:+4-2,backoff/delay.go:+6-0,backoff/delay_test.go:+2-0,backoff/describe.go:+2-0,backoff/describe_test.go:+1-0,backoff/validate.go:+7-0,backoff/validate_test.go:+2-0
+change_strategy	existing_files=1 existing_code=1 existing_test=0 new_files=2 added=56 removed=2 list=backoff/backoff.go:+4-2,backoff/exponential.go:+34-0:new,backoff/exponential_test.go:+18-0:new
+test_switch-before	PASS
+cases_switch-before	passed=12 failed=0 leaves=backoff.TestDelay/constant_first,backoff.TestDelay/constant_third,backoff.TestDelay/linear_capped,backoff.TestDelay/linear_third,backoff.TestDescribe/constant,backoff.TestDescribe/linear,backoff.TestValidate/constant,backoff.TestValidate/constant_without_base,backoff.TestValidate/linear,backoff.TestValidate/linear_max_below_base,backoff.TestValidate/unknown_name,retry.TestDoWaitsBetweenAttempts
+test_switch-after	PASS
+cases_switch-after	passed=17 failed=0 leaves=backoff.TestDelay/constant_first,backoff.TestDelay/constant_third,backoff.TestDelay/exponential_capped,backoff.TestDelay/exponential_third,backoff.TestDelay/linear_capped,backoff.TestDelay/linear_third,backoff.TestDescribe/constant,backoff.TestDescribe/exponential,backoff.TestDescribe/linear,backoff.TestValidate/constant,backoff.TestValidate/constant_without_base,backoff.TestValidate/exponential,backoff.TestValidate/exponential_factor_1,backoff.TestValidate/linear,backoff.TestValidate/linear_max_below_base,backoff.TestValidate/unknown_name,retry.TestDoWaitsBetweenAttempts
+test_strategy-before	PASS
+cases_strategy-before	passed=7 failed=0 leaves=backoff.TestConstant/delays,backoff.TestConstant/without_base,backoff.TestFromConfigRejectsUnknownName,backoff.TestLinear/capped,backoff.TestLinear/delays,backoff.TestLinear/max_below_base,retry.TestDoWaitsBetweenAttempts
+test_strategy-after	PASS
+cases_strategy-after	passed=9 failed=0 leaves=backoff.TestConstant/delays,backoff.TestConstant/without_base,backoff.TestExponential/delays,backoff.TestExponential/factor_1,backoff.TestFromConfigRejectsUnknownName,backoff.TestLinear/capped,backoff.TestLinear/delays,backoff.TestLinear/max_below_base,retry.TestDoWaitsBetweenAttempts
+bench_Switch	runs=10 median_ns=2.73 min_ns=2.65 max_ns=2.79 allocs=0
+bench_Interface	runs=10 median_ns=2.45 min_ns=2.36 max_ns=2.52 allocs=0
+bench_Func	runs=10 median_ns=2.51 min_ns=2.48 max_ns=2.55 allocs=0
+grpc_go	v1.83.2
+grpc_config	ok
+grpc_unknown	error="grpc: the provided default service config is invalid: no supported policies found in config: [{ \"decorrelated_jitter\": {} }]"
+grpc_registry	pick_first=true round_robin=true least_request_experimental=false decorrelated_jitter=false
+grpc_registry_with_import	least_request_experimental=true

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/command-message.json",
+  "title": "Queued catalog command",
+  "description": "One command written to the job queue: its type, an id the worker uses to skip a redelivered message, and the arguments. The receiver is not in the message; the worker passes its own catalog to the command.",
+  "type": "object",
+  "required": ["type", "id", "args"],
+  "additionalProperties": false,
+  "properties": {
+    "type": { "enum": ["set-price", "rename", "adjust-stock", "apply-discount"] },
+    "id": { "type": "string", "minLength": 1 },
+    "args": { "type": "object" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "set-price" } } },
+      "then": { "properties": { "args": { "$ref": "#/$defs/setPrice" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "rename" } } },
+      "then": { "properties": { "args": { "$ref": "#/$defs/rename" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "adjust-stock" } } },
+      "then": { "properties": { "args": { "$ref": "#/$defs/adjustStock" } } }
+    },
+    {
+      "if": { "properties": { "type": { "const": "apply-discount" } } },
+      "then": { "properties": { "args": { "$ref": "#/$defs/applyDiscount" } } }
+    }
+  ],
+  "$defs": {
+    "sku": { "type": "string", "minLength": 1 },
+    "setPrice": {
+      "type": "object",
+      "required": ["sku", "cents"],
+      "additionalProperties": false,
+      "properties": {
+        "sku": { "$ref": "#/$defs/sku" },
+        "cents": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "rename": {
+      "type": "object",
+      "required": ["sku", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "sku": { "$ref": "#/$defs/sku" },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "adjustStock": {
+      "type": "object",
+      "required": ["sku", "delta"],
+      "additionalProperties": false,
+      "properties": { "sku": { "$ref": "#/$defs/sku" }, "delta": { "type": "integer" } }
+    },
+    "applyDiscount": {
+      "type": "object",
+      "required": ["sku", "percent"],
+      "additionalProperties": false,
+      "properties": {
+        "sku": { "$ref": "#/$defs/sku" },
+        "percent": { "type": "integer", "minimum": 1, "maximum": 99 }
+      }
+    }
+  }
+}

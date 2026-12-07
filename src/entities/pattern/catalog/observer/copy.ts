@@ -1,0 +1,83 @@
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the observer scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "주문 서비스가 알릴 곳을 직접 부를 때와 구독자에게 알릴 때",
+    thumbTitle:
+      "invoice가 새로 붙자 직접 부르는 쪽은 orders가 바뀌고, 구독 목록을 둔 쪽은 orders가 그대로인 모습",
+    subject: "orders",
+    place: "Place()",
+    dependents: "알릴 곳",
+    subscribers: "구독자",
+    newDependent: "invoice 추가",
+    directSummary: (imports: number, calls: number) => `import ${imports}개, 호출 ${calls}곳`,
+    diff: (added: number, removed: number) => `+${added} -${removed}`,
+    addSummary: (files: number, orders: number) => `기존 파일 ${files}개, 그중 orders ${orders}개`,
+    observerSummary: (orders: number, wiring: number) =>
+      `orders 파일 ${orders}개, 연결 코드 +${wiring}줄`,
+    depguard: (direct: number, observer: number) =>
+      `depguard: 직접 ${direct}건, 옵서버 ${observer}건`,
+    mounts: (n: number) => `위젯 마운트 ${n}번`,
+    forgottenRow: "off 없음",
+    offRow: "언마운트 때 off",
+    listeners: (n: number) => `리스너 ${n}개`,
+    heap: (mib: string) => `힙 +${mib} MiB`,
+    warning: (at: number) => `MaxListenersExceededWarning (${at}번째)`,
+    lapsedSummary: (forgotten: number, off: number) => `리스너 ${forgotten}개 대 ${off}개`,
+    syncRow: "동기 실행",
+    deferredRow: "setImmediate로 미룸",
+    caller: "호출자",
+    emitMs: (ms: string) => `emit() ${ms} ms`,
+    slowSummary: (sync: string, deferred: string) => `emit() ${sync} ms 대 ${deferred} ms`,
+    eventEmitterRow: "EventEmitter",
+    eventTargetRow: "EventTarget",
+    subjectRow: "Subject",
+    threw: "throw",
+    skipped: "안 불림",
+    toCaller: "호출자로 전파",
+    uncaught: "uncaughtException",
+    collected: (n: number) => `errors ${n}개`,
+    throwsSummary: (emitter: number, target: number, subject: number) =>
+      `불린 리스너 ${emitter}개, ${target}개, ${subject}개`,
+  },
+  en: {
+    title: "An order service calling the parts it informs, and notifying subscribers",
+    thumbTitle:
+      "When invoice joins, orders changes on the direct side and stays as it is behind a subscriber list",
+    subject: "orders",
+    place: "Place()",
+    dependents: "dependents",
+    subscribers: "subscribers",
+    newDependent: "invoice added",
+    directSummary: (imports: number, calls: number) => `${imports} imports, ${calls} calls`,
+    diff: (added: number, removed: number) => `+${added} -${removed}`,
+    addSummary: (files: number, orders: number) => `${files} existing files, ${orders} in orders`,
+    observerSummary: (orders: number, wiring: number) =>
+      `${orders} orders files, wiring +${wiring} lines`,
+    depguard: (direct: number, observer: number) =>
+      `depguard: direct ${direct}, observer ${observer}`,
+    mounts: (n: number) => `${n} widget mounts`,
+    forgottenRow: "no off",
+    offRow: "off on unmount",
+    listeners: (n: number) => `${n} listeners`,
+    heap: (mib: string) => `heap +${mib} MiB`,
+    warning: (at: number) => `MaxListenersExceededWarning (at ${at})`,
+    lapsedSummary: (forgotten: number, off: number) => `${forgotten} listeners vs ${off}`,
+    syncRow: "synchronous",
+    deferredRow: "deferred to setImmediate",
+    caller: "caller",
+    emitMs: (ms: string) => `emit() ${ms} ms`,
+    slowSummary: (sync: string, deferred: string) => `emit() ${sync} ms vs ${deferred} ms`,
+    eventEmitterRow: "EventEmitter",
+    eventTargetRow: "EventTarget",
+    subjectRow: "Subject",
+    threw: "throw",
+    skipped: "not called",
+    toCaller: "thrown to caller",
+    uncaught: "uncaughtException",
+    collected: (n: number) => `${n} error returned`,
+    throwsSummary: (emitter: number, target: number, subject: number) =>
+      `listeners called: ${emitter}, ${target}, ${subject}`,
+  },
+} as const satisfies Record<Locale, unknown>;

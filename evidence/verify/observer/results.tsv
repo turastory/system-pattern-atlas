@@ -1,0 +1,29 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+shape_direct-before	orders_deps=3 orders_calls=3 wiring_subscribes=0 list=analytics,email,loyalty
+shape_direct-after	orders_deps=4 orders_calls=4 wiring_subscribes=0 list=analytics,email,invoice,loyalty
+shape_observer-before	orders_deps=0 orders_calls=1 wiring_subscribes=3 list=
+shape_observer-after	orders_deps=0 orders_calls=1 wiring_subscribes=4 list=
+change_direct	files=4 existing_files=3 existing_added=10 existing_removed=1 orders_files=2 list=cmd/app/main.go:+2-0,invoice/invoice.go:+10-0,orders/orders.go:+3-0,orders/orders_test.go:+5-1
+change_observer	files=2 existing_files=1 existing_added=2 existing_removed=0 orders_files=0 list=cmd/app/main.go:+2-0,invoice/invoice.go:+14-0
+test_direct-before	PASS
+test_direct-after	PASS
+test_observer-before	PASS
+test_observer-after	PASS
+golangci_lint	2.15.0
+depguard_config_verify	OK
+depguard_direct-before	exit=1 issues=3
+depguard_direct-after	exit=1 issues=4
+depguard_observer-before	exit=0 issues=0
+depguard_observer-after	exit=0 issues=0
+node	v24.21.0
+lapsed_forgotten	listeners=1000 heap_growth_mib=62.7 warnings=1 warned_at=11 max_listeners=10
+lapsed_off	listeners=0 heap_growth_mib=0.0 warnings=0 warned_at=0 max_listeners=10
+lapsed_subject-signal	listeners=0 heap_growth_mib=0.2 warnings=0 warned_at=0 max_listeners=10
+slow_sync	emit_ms_median=50.03 emit_ms_max=50.07 runs=5 order=email,report,loyalty,caller
+slow_deferred	emit_ms_median=0.02 emit_ms_max=0.04 runs=5 order=email,loyalty,caller,report
+throws_eventemitter	called=email,analytics caller_caught=1 uncaught=0
+throws_eventtarget	called=email,analytics,loyalty caller_caught=0 uncaught=1
+throws_subject	called=email,analytics,loyalty delivered=2 errors=1
+pitfalls_stderr_warning	1
