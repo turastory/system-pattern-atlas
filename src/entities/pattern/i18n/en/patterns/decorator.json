@@ -1,0 +1,5 @@
+{
+  "summary": "Wraps an object behind the same interface to add behavior.",
+  "description": "A GoF structural pattern: each decorator conforms to the interface of the component it wraps, forwards requests to it, and does its own work before or after. Features become objects that stack in any order and number, instead of one subclass per combination. In Go the component is often http.RoundTripper or io.Reader. Local runs on a small Go lab count the types needed with and without decorators, show how the order of the layers changes the result, and benchmark the cost per layer.",
+  "aliases": ["Wrapper", "middleware"]
+}

@@ -1,0 +1,22 @@
+# Outbound HTTP must go through the client built with the decorator chain (logging, metrics,
+# retry, auth). http.DefaultClient and the package-level helpers use DefaultTransport and skip
+# every decorator, so forbidigo reports them.
+version: "2"
+linters:
+  default: none
+  enable:
+    - forbidigo
+  settings:
+    forbidigo:
+      # Match by package path through type information, so a renamed import is still caught.
+      analyze-types: true
+      forbid:
+        - pattern: ^http\.(Get|Head|Post|PostForm)$
+          pkg: ^net/http$
+          msg: use the client from httpclient.New, which carries the decorator chain
+        - pattern: ^http\.DefaultClient$
+          pkg: ^net/http$
+          msg: use the client from httpclient.New, which carries the decorator chain
+issues:
+  # Report every call that skips the chain, not the first three.
+  max-same-issues: 0

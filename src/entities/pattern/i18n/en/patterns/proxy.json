@@ -1,0 +1,5 @@
+{
+  "summary": "Stands in for an object and decides whether and when a call reaches it.",
+  "description": "A GoF structural pattern: a proxy provides the same interface as the real subject and controls access to it. Among the kinds GoF list, a virtual proxy creates an expensive object on first use, a protection proxy checks the caller's rights, and a remote proxy represents an object in another address space. A caching proxy, which answers repeated reads, isn't one of GoF's kinds but has the same structure. A proxy sees only the calls made on it. Local runs on a small Go lab measure startup with and without a virtual proxy, replay a request mix through a caching proxy, and count the deletes a protection proxy never sees.",
+  "aliases": ["Surrogate", "virtual proxy", "protection proxy", "remote proxy"]
+}

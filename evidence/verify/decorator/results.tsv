@@ -1,0 +1,27 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+snippet_copy	SAME
+count_chain	types=5 log_sites=1 metrics_sites=1 retry_sites=2 auth_sites=1 lines=126
+count_combo_n3	types=7 log_sites=4 metrics_sites=0 retry_sites=4 auth_sites=4 lines=152
+count_combo_n4	types=15 log_sites=8 metrics_sites=8 retry_sites=8 auth_sites=8 lines=312
+test	PASS
+order_log_auth	logging_outside_leaks=0 logging_inside_leaks=10 calls=10
+order_metrics_retry	calls=10 outside_counted=10 outside_attempts=30 outside_ok=10 inside_counted=30 inside_attempts=30 inside_ok=10
+order_retry_timeout_timeout_outside	runs=6 outcomes=error_deadline:6 attempts=1:6 median_ms=101.0 min_ms=101.0 max_ms=101.2
+order_retry_timeout_retry_outside	runs=6 outcomes=status_200:6 attempts=3:6 median_ms=202.1 min_ms=201.2 max_ms=202.9
+golangci_lint	2.15.0
+forbidigo_config_verify	OK
+forbidigo_ok	exit=0 issues=0
+forbidigo_bypass	exit=1 issues=2
+forbidigo_bypass-notypes	exit=0 issues=0
+bench_Passthrough/layers=0	runs=6 median_ns=0.77 min_ns=0.76 max_ns=0.83 bytes=0 allocs=0
+bench_Passthrough/layers=1	runs=6 median_ns=1.28 min_ns=1.27 max_ns=1.30 bytes=0 allocs=0
+bench_Passthrough/layers=2	runs=6 median_ns=2.01 min_ns=2.00 max_ns=2.04 bytes=0 allocs=0
+bench_Passthrough/layers=4	runs=6 median_ns=3.33 min_ns=3.31 max_ns=3.37 bytes=0 allocs=0
+bench_Passthrough/layers=8	runs=6 median_ns=6.16 min_ns=5.99 max_ns=6.83 bytes=0 allocs=0
+bench_Each/logging	runs=6 median_ns=160.70 min_ns=159.50 max_ns=162.40 bytes=48 allocs=2
+bench_Each/metrics	runs=6 median_ns=1.97 min_ns=1.96 max_ns=2.00 bytes=0 allocs=0
+bench_Each/retry	runs=6 median_ns=2.04 min_ns=2.03 max_ns=2.12 bytes=0 allocs=0
+bench_Each/auth	runs=6 median_ns=255.30 min_ns=245.20 max_ns=268.90 bytes=896 allocs=6
+bench_Stack	runs=6 median_ns=473.80 min_ns=434.90 max_ns=492.50 bytes=944 allocs=8

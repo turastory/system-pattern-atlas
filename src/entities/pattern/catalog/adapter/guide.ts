@@ -42,6 +42,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "데코레이터",
+      slug: "decorator",
       reason:
         "비교됩니다. 어댑터는 기존 객체에 다른 인터페이스를 주고, 데코레이터는 인터페이스를 유지하거나 넓히며 기능을 더합니다.",
     },

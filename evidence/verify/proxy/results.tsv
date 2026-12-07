@@ -1,0 +1,22 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+snippet_copy	SAME
+vet	PASS
+startup_eager	runs=6 n=50000 construct_ms=28.639 min_construct_ms=27.893 max_construct_ms=29.778 heap_mb=53.0 min_heap_mb=53.0 max_heap_mb=53.0 first_get_ms=0.022 min_first_get_ms=0.02 max_first_get_ms=0.036 heap_after_first_mb=53.0 min_heap_after_first_mb=53.0 max_heap_after_first_mb=53.0
+startup_lazy	runs=6 n=50000 construct_ms=0.003 min_construct_ms=0.002 max_construct_ms=0.004 heap_mb=0.0 min_heap_mb=0.0 max_heap_mb=0.0 first_get_ms=28.984 min_first_get_ms=27.112 max_first_get_ms=29.264 heap_after_first_mb=53.0 min_heap_after_first_mb=53.0 max_heap_after_first_mb=53.1
+cache_mix	requests=20000 distinct=1624
+cache_direct	runs=6 hits=0 misses=20000 hit_rate=0.000 store_gets=20000 median_us_per_request=12.55 min_us=12.48 max_us=12.67
+cache_capacity_20	runs=6 hits=7616 misses=12384 hit_rate=0.381 store_gets=12384 median_us_per_request=8.05 min_us=7.84 max_us=8.09
+cache_capacity_100	runs=6 hits=12235 misses=7765 hit_rate=0.612 store_gets=7765 median_us_per_request=4.97 min_us=4.87 max_us=5.04
+cache_capacity_500	runs=6 hits=16361 misses=3639 hit_rate=0.818 store_gets=3639 median_us_per_request=2.42 min_us=2.36 max_us=2.51
+guard	calls=6 denied=3 audited_deletes=2 audited_purges=1 store_deletes=180 unaudited_deletes=178
+bench_direct	runs=6 median_ns=1.13 min_ns=1.12 max_ns=1.13 bytes=0 allocs=0
+bench_lazy	runs=6 median_ns=4.07 min_ns=4.02 max_ns=4.48 bytes=0 allocs=0
+bench_guard	runs=6 median_ns=1.64 min_ns=1.61 max_ns=1.66 bytes=0 allocs=0
+bench_caching_hit	runs=6 median_ns=6.03 min_ns=5.95 max_ns=6.17 bytes=0 allocs=0
+eslint	v10.15.0
+eslint_ok	exit=0 files=3 errors=0 rules=- flagged=-
+eslint_bypass	exit=1 files=5 errors=2 rules=@typescript-eslint/no-restricted-imports,no-restricted-syntax flagged=admin.ts,export.ts
+eslint_bypass-nosyntax	exit=1 files=5 errors=1 rules=@typescript-eslint/no-restricted-imports flagged=export.ts
+tsc	PASS

@@ -1,0 +1,55 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a structural pattern in Design Patterns: Elements of Reusable Object-Oriented Software. Its intent is to attach additional responsibilities to an object dynamically, as a flexible alternative to subclassing for extending functionality; it is also known as Wrapper.",
+  "whenToUse": [
+    "When features are added to or removed from individual objects. GoF list adding responsibilities to individual objects dynamically and transparently, without affecting other objects, and responsibilities that can be withdrawn. Go's http.Client takes any RoundTripper in its Transport field, so each client can have its own stack.",
+    "When independent features combine in many ways. In this entry's recorded run, a type per combination took 7 types for three features and 15 for four. Decorators took 5 types for five features.",
+    "When the type can't be subclassed. GoF also use Decorator when a class definition is hidden or otherwise unavailable for subclassing. Go has no type hierarchy, so a concrete type such as http.Transport gains features by being wrapped in another RoundTripper."
+  ],
+  "whenNotToUse": [
+    "When no single place decides the order of the layers. The same layers in another order give another result. In this entry's recorded run, Logging inside Auth wrote the token into all 10 log lines, and Metrics inside Retry counted 30 attempts instead of 10 calls.",
+    "When code relies on object identity. GoF write that a decorated component is not identical to the component itself, so you shouldn't rely on object identity. They also list the many little look-alike objects, which can be hard to learn and debug.",
+    "When the component itself is heavyweight. GoF write that Strategy is the better choice when the Component class is intrinsically heavyweight, making Decorator too costly to apply. The component keeps a list of extension objects and calls them itself, as MacApp and Bedrock do."
+  ],
+  "cases": [
+    {
+      "title": "Go net/http: TimeoutHandler, StripPrefix, MaxBytesHandler",
+      "scenario": "All three take a Handler and return a Handler. TimeoutHandler runs h with a time limit and answers 503 when a call runs longer. StripPrefix removes a prefix from the URL path and then invokes h, and MaxBytesHandler runs h with its ResponseWriter and Request.Body wrapped by a MaxBytesReader.",
+      "sourceLabel": "Go standard library: net/http",
+      "sourceUrl": "https://pkg.go.dev/net/http"
+    },
+    {
+      "title": "Go io: LimitReader and TeeReader",
+      "scenario": "io.LimitReader returns a Reader that reads from r but stops with EOF after n bytes. io.TeeReader returns a Reader that writes to w what it reads from r. Both take a Reader and return a Reader, so they nest.",
+      "sourceLabel": "Go standard library: io",
+      "sourceUrl": "https://pkg.go.dev/io"
+    },
+    {
+      "title": "Java I/O: FilterInputStream and BufferedInputStream",
+      "scenario": "A FilterInputStream wraps some other input stream, which it uses as its basic source of data, possibly transforming the data or providing additional functionality. Its subclass BufferedInputStream adds buffering and support for mark and reset to another input stream.",
+      "sourceLabel": "Java SE 21 API: java.io.FilterInputStream",
+      "sourceUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/FilterInputStream.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Adapter",
+      "slug": "adapter",
+      "reason": "Compared. GoF put it this way: a decorator only changes an object's responsibilities, not its interface, while an adapter gives an object a completely new interface."
+    },
+    {
+      "name": "Proxy",
+      "slug": "proxy",
+      "reason": "Compared. The implementations are similar but the purposes differ: GoF write that a decorator adds responsibilities to an object, whereas a proxy controls access to it."
+    },
+    {
+      "name": "Strategy",
+      "slug": "strategy",
+      "reason": "An alternative. GoF describe a decorator as changing the skin of an object and a strategy as changing its guts. When the component is heavyweight, Strategy is the better choice."
+    },
+    {
+      "name": "Composite",
+      "slug": "composite",
+      "reason": "Compared. Both rely on recursive composition, and a decorator can be viewed as a degenerate composite with one component, but GoF point out that a decorator adds responsibilities and isn't intended for object aggregation."
+    }
+  ]
+}

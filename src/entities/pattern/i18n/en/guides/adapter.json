@@ -33,6 +33,7 @@
   "alternatives": [
     {
       "name": "Decorator",
+      "slug": "decorator",
       "reason": "Compared. An adapter gives an existing object a different interface; a decorator keeps or extends the interface and adds behavior."
     },
     {

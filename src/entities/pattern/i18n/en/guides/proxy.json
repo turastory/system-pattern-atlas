@@ -1,0 +1,56 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a structural pattern in Design Patterns: Elements of Reusable Object-Oriented Software. Its intent is to provide a surrogate or placeholder for another object to control access to it; it is also known as Surrogate.",
+  "whenToUse": [
+    "When an expensive object is needed by only some requests. GoF describe the virtual proxy, which creates expensive objects on demand. In this entry's recorded run, building the store at startup took 28.6 ms and 53.0 MB of heap before any request; behind a virtual proxy it took 0.003 ms and 0.0 MB. The cost moved to the first Get (29.0 ms).",
+    "When the same reads repeat often. In this entry's recorded run, 20,000 requests generated with a fixed seed and sent through a proxy caching 100 reports were 61.2% answered by the proxy, and the time per request went from 12.55 µs to 4.97 µs.",
+    "When access checks must be added without changing the calling code. GoF say protection proxies are useful when objects should have different access rights. In this entry's recorded run, Guard denied 3 of 6 calls and added 0.51 ns per call.",
+    "When an object in another address space should be called like a local one. GoF call this a remote proxy. A gRPC client's stub is a local object with the same methods as the service that sends each call to the server, so this entry reads it as a remote proxy."
+  ],
+  "whenNotToUse": [
+    "When the check must also cover calls the real subject makes on itself. A proxy sees only the calls made on it. In this entry's recorded run, the store's Purge called its own Delete 178 times, and Guard's audit log got none of them. The Spring docs also say self-invocation bypasses the advice in proxy-based AOP.",
+    "When the first request can't absorb the delay. A virtual proxy doesn't remove the cost; it moves it to the first call. In this entry's recorded run, the first Get went from 0.022 ms to 29.0 ms.",
+    "When the wrapped object relies on identity or internal state. MDN notes that a JavaScript proxy is still another object with a different identity, and that objects with internal slots, like Map, can't be forwarded with an empty handler. GoF also write that with Smalltalk proxies you can't expect identity on proxies to mean identity on their real subjects."
+  ],
+  "cases": [
+    {
+      "title": "JavaScript Proxy object",
+      "scenario": "new Proxy(target, handler) creates an object that can be used in place of the original, and the handler's traps intercept and redefine fundamental operations such as getting, setting and defining properties. MDN says proxies are commonly used to log property accesses, validate, format or sanitize inputs.",
+      "sourceLabel": "MDN: Proxy",
+      "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy"
+    },
+    {
+      "title": "gRPC client stubs",
+      "scenario": "A gRPC client has a local object, the stub, that implements the same methods as the service. The stub's methods wrap the parameters in a protocol buffer message, send the request to the server and return the server's response.",
+      "sourceLabel": "gRPC: Core concepts",
+      "sourceUrl": "https://grpc.io/docs/what-is-grpc/core-concepts/"
+    },
+    {
+      "title": "Spring AOP proxies",
+      "scenario": "Spring AOP applies advice by creating a JDK dynamic proxy or a CGLIB proxy for the target object. If the target implements at least one interface it uses a JDK dynamic proxy, otherwise a CGLIB proxy, a runtime-generated subclass of the target type. Self-invocation through this inside the target bypasses the proxy, so the advice doesn't run.",
+      "sourceLabel": "Spring Framework: Proxying Mechanisms",
+      "sourceUrl": "https://docs.spring.io/spring-framework/reference/core/aop/proxying.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Decorator",
+      "slug": "decorator",
+      "reason": "Compared. Both wrap another object behind the same interface, but GoF separate them: a decorator adds responsibilities, a proxy controls access. To combine features in layers, use decorators."
+    },
+    {
+      "name": "Reverse Proxy",
+      "slug": "reverse-proxy",
+      "reason": "Compared. The same idea at the network level: a server such as NGINX takes client requests, sends them to the servers behind it and returns the responses."
+    },
+    {
+      "name": "Adapter",
+      "slug": "adapter",
+      "reason": "Compared. GoF write that an adapter provides a different interface to the object it adapts, while a proxy provides the same interface as its subject. A protection proxy may refuse some operations, so its interface may effectively be a subset."
+    },
+    {
+      "name": "Cache-Aside",
+      "slug": "cache-aside",
+      "reason": "Used together. This entry's caching proxy reads in the cache-aside order, with the proxy doing it in place of the calling code. Microsoft describe Cache-Aside as a way for an application to emulate read-through caching."
+    }
+  ]
+}
