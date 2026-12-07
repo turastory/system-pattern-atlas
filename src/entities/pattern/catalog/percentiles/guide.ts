@@ -73,6 +73,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "SLI와 SLO",
+      slug: "sli-slo",
       reason:
         "백분위수를 목표로 씁니다. Google SRE 책의 SLO 예는 Get RPC 호출의 99%가 100ms 안에 끝나는 식으로 지연 목표를 백분위로 정합니다.",
     },

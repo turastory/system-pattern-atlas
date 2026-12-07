@@ -1,0 +1,11 @@
+{
+  "summary": "An indicator that measures the level of service, and the target value it must reach.",
+  "description": "A service level indicator (SLI) is a carefully defined quantitative measure of some aspect of the level of service; a service level objective (SLO) is a target value for a service level measured by an SLI. The SRE Workbook recommends treating an SLI as the number of good events divided by the total number of events. Availability becomes the share of requests that did not end in a 5xx, and latency the share of requests faster than a threshold. The same requests give different SLIs depending on where they are counted: metrics inside the server miss requests that never reach it. The target is judged over a window such as four weeks, and rolling and calendar windows count the same incident differently.",
+  "aliases": [
+    "service level objective",
+    "service level indicator",
+    "SLA",
+    "availability",
+    "rolling window"
+  ]
+}

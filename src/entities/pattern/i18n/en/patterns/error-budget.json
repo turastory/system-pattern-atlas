@@ -1,0 +1,5 @@
+{
+  "summary": "Treats the unreliability an SLO allows as a budget, and uses what remains to decide how fast to release changes.",
+  "description": "An error budget is 100% minus the SLO: the failures the objective allows. With a 99.9% SLO, a service that receives 3 million requests over four weeks has a budget of 3,000 errors. The Google SRE book describes pushing new releases as long as the measured uptime is above the SLO, and halting them temporarily once the budget is spent. The SRE Workbook's example policy halts all changes other than P0 issues and security fixes once the budget is exceeded, and requires a postmortem when a single incident consumes more than 20% of it. Counting the budget in requests or in windows of time makes the same incident use different amounts of it.",
+  "aliases": ["error budget policy", "release freeze", "request-based SLO", "windows-based SLO"]
+}

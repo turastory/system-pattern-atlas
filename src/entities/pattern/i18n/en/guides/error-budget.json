@@ -1,0 +1,55 @@
+{
+  "origin": "Chapter 3 of the Google SRE book (2016), Embracing Risk, described setting release velocity with an error budget derived from the SLO, and the SRE Workbook (2018) published an example error budget policy as an appendix.",
+  "whenToUse": [
+    "When feature releases and reliability work compete for priority. The Google SRE book says the error budget provides a common incentive for product development and SRE to balance innovation and reliability. When the budget is nearly drained, the product developers themselves push for more testing or slower push velocity.",
+    "When you want to agree in advance on what happens after an SLO miss. The SRE Workbook says error budget enforcement starts with a written policy. Its example policy halts all changes other than P0 issues or security fixes once the budget is exceeded.",
+    "When sizing the follow-up for each incident. The example policy requires a postmortem when a single incident consumes more than 20% of the four-week budget. In the recorded local run, a 1 s outage while traffic was busy used 72% of the budget, and the same 1 s while traffic was quiet used 14%."
+  ],
+  "whenNotToUse": [
+    "When stakeholders have not agreed to the SLO. The SRE Workbook says all stakeholders must agree to an SLO for it to be useful. Halting releases on the budget needs an SLO that was agreed.",
+    "When traffic is uneven and the budget is counted only in windows of time. The Google Cloud Monitoring docs say that in a windows-based SLO, intervals with few calls count against the SLO as much as busy ones. In the recorded local run, counted in 1 s windows the quiet and the busy 1 s outages both used 33% of the budget; counted in requests they used 14% and 72%.",
+    "When the budget is used as a punishment. The SRE Workbook's example policy says it is not intended as a punishment for missing SLOs. Disagreements about the calculation are escalated to the CTO."
+  ],
+  "cases": [
+    {
+      "title": "Google: setting release velocity with an error budget",
+      "scenario": "Product Management defines an SLO as the uptime expected per quarter, and a neutral third party, the monitoring system, measures the actual uptime. The difference is the budget remaining for the quarter, and new releases can be pushed while budget remains. If SLO violations expend the budget, releases are temporarily halted while additional resources go into system testing and development.",
+      "sourceLabel": "Google SRE Book: Embracing Risk",
+      "sourceUrl": "https://sre.google/sre-book/embracing-risk/"
+    },
+    {
+      "title": "SRE Workbook: example error budget policy",
+      "scenario": "If the service has exceeded its error budget for the preceding four-week window, all changes and releases other than P0 issues or security fixes halt until it is back within its SLO. If a single incident consumes more than 20% of the four-week budget, the team conducts a postmortem with at least one P0 action item. Disagreements about the calculation go to the CTO.",
+      "sourceLabel": "SRE Workbook: Example Error Budget Policy",
+      "sourceUrl": "https://sre.google/workbook/error-budget-policy/"
+    },
+    {
+      "title": "Google Cloud Monitoring: request-based and windows-based budgets",
+      "scenario": "Computes the error budget as (1 - SLO goal) × eligible events in the compliance period. With an 85% SLO over a 7-day rolling period and 60,480 requests, 9,072 requests may be bad. A windows-based SLO of 99% over 30 days of 1-minute intervals needs 42,768 good minutes out of 43,200.",
+      "sourceLabel": "Google Cloud: Concepts in service monitoring",
+      "sourceUrl": "https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "SLI and SLO",
+      "slug": "sli-slo",
+      "reason": "The error budget comes from the SLO: the failure allowance an SLO permits is the error budget."
+    },
+    {
+      "name": "Continuous Delivery",
+      "slug": "continuous-delivery",
+      "reason": "Deployments continue while error budget remains and stop to focus on stability once it is exhausted."
+    },
+    {
+      "name": "Canary Release",
+      "slug": "canary-release",
+      "reason": "Ships a change to part of the traffic first. The SRE Workbook says a canary's impact on the budget is directly proportional to the amount of traffic exposed to defects."
+    },
+    {
+      "name": "Burn Rate Alert",
+      "slug": "burn-rate-alert",
+      "reason": "Burn rate alerts decide whether to page based on how fast the error budget is being consumed."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "summary": "Alerts on how fast the error budget is being consumed relative to the SLO, rather than on raw error counts.",
+  "description": "An alert tuned to defending an SLO. The burn rate is how fast, relative to the SLO, the service consumes the error budget: the error ratio divided by the budget ratio. At 1 the budget is exactly 0 at the end of the SLO period; 14.4 over a 1-hour window means 2% of a 30-day budget spent. The Google SRE Workbook recommends 2% in one hour and 5% in six hours as starting numbers for paging, and 10% in three days for tickets. Pairing each long window with a short one 1/12 its length, and alerting only when both are over, makes the alert stop soon after the errors do.",
+  "aliases": [
+    "burn rate",
+    "multiwindow multi-burn-rate",
+    "multi-window multi-burn-rate",
+    "SLO alerting"
+  ]
+}

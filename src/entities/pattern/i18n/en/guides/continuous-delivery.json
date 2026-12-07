@@ -53,6 +53,7 @@
     },
     {
       "name": "Error Budget",
+      "slug": "error-budget",
       "reason": "Lets the SLO decide how often to ship. The Google SRE book says new releases can be pushed as long as measured uptime is above the SLO, and releases are temporarily halted when the budget is spent."
     },
     {

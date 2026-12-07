@@ -1,0 +1,50 @@
+# Page on what users get; keep causes for tickets and dashboards, except causes that will soon
+# hurt users with no symptom to catch first. client_requests_total{code} and
+# client_request_duration_seconds are measured where requests enter (symptom.go): after the load
+# balancer and its retries, code "000" when no response came back.
+groups:
+  - name: symptoms
+    rules:
+      # Reads 0 while no 5xx or 000 series exists yet.
+      - record: edge:client_request_errors:ratio_rate5m
+        expr: |
+          (
+            sum(rate(client_requests_total{code=~"5..|000"}[5m]))
+            or
+            sum(rate(client_requests_total[5m])) * 0
+          )
+          /
+          sum(rate(client_requests_total[5m]))
+      - record: edge:client_request_duration_seconds:p99_rate5m
+        expr: histogram_quantile(0.99, sum by (le) (rate(client_request_duration_seconds_bucket[5m])))
+      - alert: UserErrorRatioHigh
+        expr: edge:client_request_errors:ratio_rate5m > 0.01
+        for: 5m
+        labels:
+          severity: page
+      - alert: UserLatencyHigh
+        expr: edge:client_request_duration_seconds:p99_rate5m > 0.25
+        for: 5m
+        labels:
+          severity: page
+  - name: causes
+    rules:
+      # A busy CPU is not a user problem by itself: a ticket, read next to the symptoms.
+      - alert: InstanceCPUHigh
+        expr: rate(process_cpu_seconds_total{job="app"}[5m]) > 0.8
+        for: 15m
+        labels:
+          severity: ticket
+      # One replica down out of three is absorbed by the others and the load balancer's retry.
+      # A single replica left (N+0) is imminent: one more failure and users see it.
+      - alert: AppRedundancyLost
+        expr: sum(up{job="app"}) < 2
+        for: 1m
+        labels:
+          severity: page
+      # A disk that fills has no symptom until writes fail: page hours ahead, at the cause.
+      - alert: DiskWillFillIn4h
+        expr: predict_linear(node_filesystem_avail_bytes{mountpoint="/data"}[1h], 4 * 3600) < 0
+        for: 5m
+        labels:
+          severity: page

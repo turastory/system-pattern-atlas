@@ -1,0 +1,50 @@
+{
+  "origin": "Rob Ewaschuk's My Philosophy on Alerting, written from his observations at Google, set out the principle of paging on symptoms rather than causes. Chapter 6 of the Google SRE book, Monitoring Distributed Systems, builds on it and splits the two questions of monitoring into the symptom (what is broken) and the cause (why); the Prometheus docs recommend reading the paper first.",
+  "whenToUse": [
+    "When deciding for the first time what pages a person. The Prometheus docs say to alert on symptoms that are associated with end-user pain rather than trying to catch every possible way that pain could be caused. In the recorded local run, the symptom alerts paged only for the incident in which 1,800 of 7,002 user requests failed.",
+    "When replicas and retries absorb failures. The failure of one server does not become a user error. In the recorded local run, when a replica died nginx sent requests to the other replicas and users got 0 errors, yet the target-down alert paged.",
+    "When there are so many pages that the on-call engineer wears out. The Google SRE book says that when pages occur too frequently, employees second-guess, skim, or even ignore incoming alerts, and that every page should be actionable. In the recorded local run, both pages from the cause alerts came from incidents with 0 user errors."
+  ],
+  "whenNotToUse": [
+    "When a cause must be stopped before any symptom shows. Ewaschuk notes that there is often no symptom to almost running out of quota, memory or disk I/O. Page on an imminent cause, such as usage that will run out within 4 hours, and send the same cause at a less urgent level to a ticket.",
+    "When a failure is too rare to stand out from the noise of the symptom. Ewaschuk notes that if a service has 99.99% availability and a common event makes 0.001% of requests fail, you can't alert on it as a symptom, and it may be simplest to alert on the cause.",
+    "When the highest point of the stack cannot tell request types apart. Ewaschuk notes that when endpoints that are tolerated to be slow mix with fast ones at the load balancers, the distinction is lost. Walk down the stack and alert from the highest place where you still have the distinction."
+  ],
+  "cases": [
+    {
+      "title": "Google SRE: symptoms and causes, and Bigtable's over-alerting",
+      "scenario": "Splits the two with examples such as serving HTTP 500s (the symptom) and database servers refusing connections (the cause). Bigtable SRE sent email alerts as the SLO approached and pages when it was exceeded, often missed the problems that actually affected users, and disabled the email alerts because there were too many to diagnose.",
+      "sourceLabel": "Google SRE Book: Monitoring Distributed Systems",
+      "sourceUrl": "https://sre.google/sre-book/monitoring-distributed-systems/"
+    },
+    {
+      "title": "Prometheus: alerting on user pain",
+      "scenario": "Online serving systems alert on high latency and error rates as high up in the stack as possible. If a lower-level component is slow but overall user latency is fine, there is no need to page, and for error rates the page goes on user-visible errors. Failures that are not user-visible but need human involvement, such as losing a lot of money, get pages of their own.",
+      "sourceLabel": "Prometheus Docs: Alerting",
+      "sourceUrl": "https://prometheus.io/docs/practices/alerting/"
+    },
+    {
+      "title": "Rob Ewaschuk: cause rules alongside the page",
+      "scenario": "When you write a rule for a cause, check that the symptom is also caught. Print a terse summary of all firing cause-based rules in every page, so a quick skim shows whether the symptom already has an identified cause. Remove or tune cause-based rules that are noisy or persistent.",
+      "sourceLabel": "Rob Ewaschuk: My Philosophy on Alerting",
+      "sourceUrl": "https://docs.google.com/document/d/199PqyG3UsyXlwieHaqbGiWVa8eMWi8zzAn0YfcApr8Q/edit"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Four Golden Signals",
+      "slug": "golden-signals",
+      "reason": "Watches latency, traffic, errors and saturation. Of these, latency and errors are the symptoms that page a person."
+    },
+    {
+      "name": "Black-Box Monitoring",
+      "slug": "black-box-monitoring",
+      "reason": "Measures the symptom directly by sending requests from outside as a user would. It catches failures that never reach the server as symptoms too."
+    },
+    {
+      "name": "Burn Rate Alert",
+      "slug": "burn-rate-alert",
+      "reason": "Makes the symptom alert on the error rate users see concrete in terms of an SLO. It pages on how fast the error budget goes."
+    }
+  ]
+}

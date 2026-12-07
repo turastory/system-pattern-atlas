@@ -1,0 +1,57 @@
+rule_files:
+  - slo-rules.yml
+evaluation_interval: 1m
+# Rates come out as 0.9900000000000001 and the like.
+fuzzy_compare: true
+tests:
+  # Every minute 1,000 requests: 990 answered 200 and 10 answered 500. Of the 990, 891 took at
+  # most 100 ms.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="app", code="200"}'
+        values: "0+990x30"
+      - series: 'http_requests_total{job="app", code="500"}'
+        values: "0+10x30"
+      - series: 'http_request_duration_seconds_bucket{job="app", le="0.1"}'
+        values: "0+891x30"
+      - series: 'http_request_duration_seconds_bucket{job="app", le="+Inf"}'
+        values: "0+990x30"
+      - series: 'http_request_duration_seconds_count{job="app"}'
+        values: "0+990x30"
+    promql_expr_test:
+      - expr: job:sli_availability:ratio_rate5m
+        eval_time: 20m
+        exp_samples:
+          - labels: 'job:sli_availability:ratio_rate5m{job="app"}'
+            value: 0.99
+      - expr: job:sli_latency:ratio_rate5m
+        eval_time: 20m
+        exp_samples:
+          - labels: 'job:sli_latency:ratio_rate5m{job="app"}'
+            value: 0.9
+  # 29 days, one sample an hour. One failure in 1,001 requests meets 99.9%; two in 1,002 miss it.
+  - interval: 1h
+    input_series:
+      - series: 'http_requests_total{job="meets", code="200"}'
+        values: "0+1000x700"
+      - series: 'http_requests_total{job="meets", code="500"}'
+        values: "0+1x700"
+      - series: 'http_requests_total{job="misses", code="200"}'
+        values: "0+1000x700"
+      - series: 'http_requests_total{job="misses", code="500"}'
+        values: "0+2x700"
+    promql_expr_test:
+      - expr: job:sli_availability:ratio_rate28d{job="misses"}
+        eval_time: 700h
+        exp_samples:
+          - labels: 'job:sli_availability:ratio_rate28d{job="misses"}'
+            value: 0.998003992015968
+    alert_rule_test:
+      - eval_time: 700h
+        alertname: AvailabilitySLOMissed
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              job: misses
+            exp_annotations:
+              summary: "Availability over 28 days is 99.8%, under the 99.9% SLO"

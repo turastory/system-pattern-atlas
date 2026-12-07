@@ -1,0 +1,37 @@
+# Two SLIs as recording rules, and a ticket when the 28-day availability misses its SLO.
+# http_requests_total{code} counts every request the server answered; the histogram
+# http_request_duration_seconds holds only requests that did not end in a 5xx (sli.go), with a
+# bucket at exactly 0.1 so the latency SLI needs no interpolation.
+groups:
+  - name: sli-slo
+    rules:
+      # Availability SLI: good (not 5xx) requests among all requests.
+      - record: job:sli_availability:ratio_rate5m
+        expr: |
+          sum by (job) (rate(http_requests_total{code!~"5.."}[5m]))
+          /
+          sum by (job) (rate(http_requests_total[5m]))
+      # Latency SLI: successful requests that took at most 100 ms among all successful requests.
+      - record: job:sli_latency:ratio_rate5m
+        expr: |
+          sum by (job) (rate(http_request_duration_seconds_bucket{le="0.1"}[5m]))
+          /
+          sum by (job) (rate(http_request_duration_seconds_count[5m]))
+      # The same SLIs over the SLO's window: 28 days, rolling.
+      - record: job:sli_availability:ratio_rate28d
+        expr: |
+          sum by (job) (increase(http_requests_total{code!~"5.."}[28d]))
+          /
+          sum by (job) (increase(http_requests_total[28d]))
+      - record: job:sli_latency:ratio_rate28d
+        expr: |
+          sum by (job) (increase(http_request_duration_seconds_bucket{le="0.1"}[28d]))
+          /
+          sum by (job) (increase(http_request_duration_seconds_count[28d]))
+      # SLO: 99.9% of requests are good over 28 days.
+      - alert: AvailabilitySLOMissed
+        expr: job:sli_availability:ratio_rate28d < 0.999
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Availability over 28 days is {{ $value | humanizePercentage }}, under the 99.9% SLO"

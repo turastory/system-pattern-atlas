@@ -1,0 +1,61 @@
+{
+  "origin": "Chapter 5 of the Google SRE Workbook, Alerting on SLOs, compares six ways to turn an SLO into alerts in turn and recommends the last, multiwindow, multi-burn-rate alerts, as the most appropriate approach to defending an SLO.",
+  "whenToUse": [
+    "When you have an SLO and want alerts that defend it. The Workbook says that alerting only on events that spend a significant portion of the error budget gives good precision. In the recorded local run, the multiwindow rule fired only for the two cases that spent 13.86% and 9.03% of the budget, and not for 0.09% errors over 24 hours within the SLO or for a 3-minute spike.",
+    "When both fast outages and slow leaks must be caught. Use a 1-hour burn rate of 14.4 together with a 6-hour burn rate of 6. In the recorded local run, an outage with 20% errors for 30 minutes paged after 4 min 15 s, and a leak of 0.8% for 8 hours after 4 h 24 min 45 s.",
+    "When the alert must stop soon after the problem ends. Pair every long window with a short one 1/12 its length. In the recorded local run, the alert on the 1-hour window alone fired for 55 min 45 s after the outage ended, and the pair with a 5-minute window stopped after 4 min 30 s."
+  ],
+  "whenNotToUse": [
+    "When the service gets very little traffic. The Workbook notes that if a system receives 10 requests per hour, a single failed request is an hourly error rate of 10%, a 1,000x burn rate for a 99.9% SLO, and pages immediately. Generate artificial traffic or combine services to add signal.",
+    "When the availability goal is extremely high. The Workbook notes that a 100% outage of a service with a monthly target of 99.999% exhausts its budget in 26 seconds. The budget is gone before an alert arrives, so this level has to be defended by the design of the system.",
+    "When the target is low or the budget period long. The Workbook notes that with a 90% target even a 100% outage consumes only 1.4% of the budget in an hour, so a 2% alert could never fire. With long periods the alerting parameters need tuning."
+  ],
+  "cases": [
+    {
+      "title": "Google SRE Workbook: multiwindow, multi-burn-rate alerts",
+      "scenario": "Compares six approaches for a 99.9% SLO on precision, recall, detection time and reset time. Recommends paging on a burn rate of 14.4 over 1 hour and 5 minutes and of 6 over 6 hours and 30 minutes, and a ticket on a burn rate of 1 over 3 days and 6 hours. Includes Prometheus rule examples.",
+      "sourceLabel": "Google SRE Workbook: Alerting on SLOs",
+      "sourceUrl": "https://sre.google/workbook/alerting-on-slos/"
+    },
+    {
+      "title": "Google Cloud Monitoring: burn-rate alerting policies",
+      "scenario": "Alerting policies read each SLO's burn rate with select_slo_burn_rate. A good starting point for fast burn is 10 times the baseline over a 1- or 2-hour lookback period, and for slow burn 2 times over 24 hours.",
+      "sourceLabel": "Google Cloud: Alerting on your burn rate",
+      "sourceUrl": "https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/alerting-on-budget-burn-rate"
+    },
+    {
+      "title": "Sloth: Prometheus rules generated from SLOs",
+      "scenario": "Generates SLI recording rules over several time windows and multiwindow, multi-burn-rate alert rules (page and warning) from an SLO definition. It says it is based on Google's SLO implementation and its multiwindow, multi-burn-rate alerting framework.",
+      "sourceLabel": "GitHub: slok/sloth",
+      "sourceUrl": "https://github.com/slok/sloth"
+    },
+    {
+      "title": "Pyrra: burn-rate rules generated from SLO objects",
+      "scenario": "Watches SLO objects, creates burn-rate recording rules for each SLO, and generates four multi-burn-rate alerts with different severity. The README's example SLO records burn rates over windows from 3 minutes to 2 days.",
+      "sourceLabel": "GitHub: pyrra-dev/pyrra",
+      "sourceUrl": "https://github.com/pyrra-dev/pyrra"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Symptom-Based Alerting",
+      "slug": "symptom-based-alerting",
+      "reason": "Alerts on the errors and latency users feel rather than on causes. A burn rate alert makes that error rate concrete in terms of an SLO."
+    },
+    {
+      "name": "Error Budget",
+      "slug": "error-budget",
+      "reason": "The yardstick burn rate alerts use. How much budget is left decides how fast to release."
+    },
+    {
+      "name": "SLI and SLO",
+      "slug": "sli-slo",
+      "reason": "Decides what counts as a good request and the target value. The burn rate follows from that target."
+    },
+    {
+      "name": "Four Golden Signals",
+      "slug": "golden-signals",
+      "reason": "The starting point that alerts on latency and errors with fixed thresholds. Once there is an SLO, the error alert can become a burn rate alert."
+    }
+  ]
+}

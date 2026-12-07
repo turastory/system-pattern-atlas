@@ -59,6 +59,7 @@
     },
     {
       "name": "SLI and SLO",
+      "slug": "sli-slo",
       "reason": "Uses percentiles as targets. The SLO examples in the Google SRE book set latency targets as percentiles, such as 99% of Get RPC calls completing in less than 100 ms."
     }
   ]

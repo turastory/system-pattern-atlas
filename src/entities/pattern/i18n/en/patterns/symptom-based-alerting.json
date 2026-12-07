@@ -1,0 +1,5 @@
+{
+  "summary": "Pages on user-visible symptoms such as errors and latency rather than on internal causes, reducing noisy alerts.",
+  "description": "The practice of paging a person on what users get rather than on causes. The Google SRE book says monitoring should answer what is broken (the symptom) and why (the cause), and that paging should focus on symptoms. Cause alerts such as CPU or an instance down fire for failures that retries and replicas absorbed, and miss causes that are not on the list. Cause-based information goes into symptom-based pages and dashboards, and only imminent causes, which need action before any symptom shows, get pages of their own.",
+  "aliases": ["alert on symptoms", "symptoms vs causes", "alert fatigue", "cause-based alerting"]
+}

@@ -68,6 +68,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "오류 예산",
+      slug: "error-budget",
       reason:
         "얼마나 자주 내보낼지를 SLO로 정합니다. Google SRE 책은 측정한 가용성이 SLO 위에 있는 동안 새 릴리스를 내보내고, 예산을 다 쓰면 릴리스를 잠시 멈춘다고 설명합니다.",
     },

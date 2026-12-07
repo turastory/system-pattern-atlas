@@ -1,0 +1,48 @@
+# Multiwindow, multi-burn-rate alerts for a 99.9% availability SLO over 30 days, after the
+# Google SRE Workbook, "Alerting on SLOs". http_requests_total{code} is a counter of answered
+# requests; a 5xx is a bad event. The error budget is 1 - 0.999 = 0.001 of requests.
+#
+# Burn rate is the error ratio divided by the budget: 1 spends exactly the 30-day budget in 30
+# days, 14.4 spends 2% of it in one hour (14.4 * 1h / 720h), 6 spends 5% in six hours.
+groups:
+  - name: slo-error-ratios
+    rules:
+      - record: job:slo_errors_per_request:ratio_rate5m
+        expr: sum by (job) (rate(http_requests_total{code=~"5.."}[5m])) / sum by (job) (rate(http_requests_total[5m]))
+      - record: job:slo_errors_per_request:ratio_rate30m
+        expr: sum by (job) (rate(http_requests_total{code=~"5.."}[30m])) / sum by (job) (rate(http_requests_total[30m]))
+      - record: job:slo_errors_per_request:ratio_rate1h
+        expr: sum by (job) (rate(http_requests_total{code=~"5.."}[1h])) / sum by (job) (rate(http_requests_total[1h]))
+      - record: job:slo_errors_per_request:ratio_rate6h
+        expr: sum by (job) (rate(http_requests_total{code=~"5.."}[6h])) / sum by (job) (rate(http_requests_total[6h]))
+      - record: job:slo_errors_per_request:ratio_rate3d
+        expr: sum by (job) (rate(http_requests_total{code=~"5.."}[3d])) / sum by (job) (rate(http_requests_total[3d]))
+  - name: slo-burn-rate-alerts
+    rules:
+      # Page when 2% of the budget went in the last hour, or 5% in the last six hours. The short
+      # window (1/12 of the long one) must agree, so the page stops about 5 minutes (or 30) after
+      # the errors stop instead of an hour (or six) later. No for: the long window already
+      # waits for enough budget to be spent.
+      - alert: ErrorBudgetBurn
+        expr: |
+          (
+            job:slo_errors_per_request:ratio_rate1h > (14.4 * 0.001)
+            and
+            job:slo_errors_per_request:ratio_rate5m > (14.4 * 0.001)
+          )
+          or
+          (
+            job:slo_errors_per_request:ratio_rate6h > (6 * 0.001)
+            and
+            job:slo_errors_per_request:ratio_rate30m > (6 * 0.001)
+          )
+        labels:
+          severity: page
+      # A ticket when 10% of the budget went in three days.
+      - alert: ErrorBudgetBurnSlow
+        expr: |
+          job:slo_errors_per_request:ratio_rate3d > (1 * 0.001)
+          and
+          job:slo_errors_per_request:ratio_rate6h > (1 * 0.001)
+        labels:
+          severity: ticket

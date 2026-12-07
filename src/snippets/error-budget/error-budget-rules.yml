@@ -1,0 +1,22 @@
+# The error budget left in a 28-day rolling window for a 99.9% availability SLO, and a ticket once
+# it is spent. http_requests_total{code} counts every request the server answered.
+groups:
+  - name: error-budget
+    rules:
+      # Availability SLI over the SLO's window: good (not 5xx) requests among all requests.
+      - record: job:sli_availability:ratio_rate28d
+        expr: |
+          sum by (job) (increase(http_requests_total{code!~"5.."}[28d]))
+          /
+          sum by (job) (increase(http_requests_total[28d]))
+      # Share of the budget left: 1 with no failures, 0 when the failures equal 0.1% of the
+      # requests, negative once the SLO is missed.
+      - record: job:slo_error_budget_remaining:ratio
+        expr: 1 - (1 - job:sli_availability:ratio_rate28d) / (1 - 0.999)
+      # The error budget policy: with the budget spent, only P0 and security fixes ship.
+      - alert: ErrorBudgetExhausted
+        expr: job:slo_error_budget_remaining:ratio <= 0
+        labels:
+          severity: ticket
+        annotations:
+          summary: "Error budget spent ({{ $value | humanizePercentage }} left): freeze releases except P0 and security fixes"

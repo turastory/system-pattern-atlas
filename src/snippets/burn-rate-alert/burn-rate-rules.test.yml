@@ -1,0 +1,89 @@
+rule_files:
+  - burn-rate-rules.yml
+evaluation_interval: 1m
+tests:
+  # 100 requests a second (6,000 a minute). After 7 hours without errors, 20% of requests fail
+  # for 30 minutes. The 1h error ratio passes 1.44% between the 4th and 5th minute.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="sharp", code="200"}'
+        values: "0+6000x420 2524800+4800x30 2668800+6000x300"
+      - series: 'http_requests_total{job="sharp", code="500"}'
+        values: "0x420 1200+1200x29 36000x300"
+    alert_rule_test:
+      - eval_time: 7h3m
+        alertname: ErrorBudgetBurn
+        exp_alerts: []
+      - eval_time: 7h6m
+        alertname: ErrorBudgetBurn
+        exp_alerts:
+          - exp_labels:
+              job: sharp
+              severity: page
+      # 10 minutes after the errors stopped the 5m window is clean, so the one-hour pair is off,
+      # but the 30m window still holds 20 minutes of the outage: the six-hour pair keeps paging.
+      - eval_time: 7h40m
+        alertname: ErrorBudgetBurn
+        exp_alerts:
+          - exp_labels:
+              job: sharp
+              severity: page
+      # Once the 30m window is clean too, the page stops.
+      - eval_time: 8h5m
+        alertname: ErrorBudgetBurn
+        exp_alerts: []
+    promql_expr_test:
+      - expr: job:slo_errors_per_request:ratio_rate5m
+        eval_time: 7h40m
+        exp_samples:
+          - labels: 'job:slo_errors_per_request:ratio_rate5m{job="sharp"}'
+            value: 0
+  # 0.8% of requests fail for 8 hours: a burn rate of 8, under 14.4, so only the six-hour pair
+  # pages, once 4.5 hours of the leak are inside the 6h window.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="leak", code="200"}'
+        values: "0+6000x420 2524800+5952x480"
+      - series: 'http_requests_total{job="leak", code="500"}'
+        values: "0x420 48+48x479"
+    alert_rule_test:
+      - eval_time: 11h20m
+        alertname: ErrorBudgetBurn
+        exp_alerts: []
+      - eval_time: 11h40m
+        alertname: ErrorBudgetBurn
+        exp_alerts:
+          - exp_labels:
+              job: leak
+              severity: page
+  # 5% of requests fail for 3 minutes: 0.35% of the 30-day budget. No page.
+  - interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="spike", code="200"}'
+        values: "0+6000x420 2525700+5700x2 2537100+6000x60"
+      - series: 'http_requests_total{job="spike", code="500"}'
+        values: "0x420 300+300x2 900x60"
+    alert_rule_test:
+      - eval_time: 7h2m
+        alertname: ErrorBudgetBurn
+        exp_alerts: []
+      - eval_time: 7h5m
+        alertname: ErrorBudgetBurn
+        exp_alerts: []
+  # 0.15% of requests fail for three days: a burn rate of 1.5, a ticket and no page.
+  - interval: 10m
+    input_series:
+      - series: 'http_requests_total{job="steady", code="200"}'
+        values: "0+59910x432"
+      - series: 'http_requests_total{job="steady", code="500"}'
+        values: "0+90x432"
+    alert_rule_test:
+      - eval_time: 3d
+        alertname: ErrorBudgetBurnSlow
+        exp_alerts:
+          - exp_labels:
+              job: steady
+              severity: ticket
+      - eval_time: 3d
+        alertname: ErrorBudgetBurn
+        exp_alerts: []

@@ -1,0 +1,61 @@
+{
+  "origin": "Chapter 4 of the Google SRE book (2016), Service Level Objectives, defined SLIs, SLOs and SLAs, and chapter 2 of the SRE Workbook (2018), Implementing SLOs, set out how to treat an SLI as the number of good events divided by the total number of events.",
+  "whenToUse": [
+    "When agreeing in numbers on whether a service is reliable enough. The SRE Workbook says that for a proposed SLO to be useful and effective, all stakeholders must agree to it. The operations team must agree that it is defensible without Herculean effort, excessive toil and burnout.",
+    "When setting a latency target. The SRE Workbook defines latency SLIs as the proportion of requests faster than defined thresholds. In the recorded local run, the mean of the 10 s window p99s was 75.1 ms and the p99 of all requests 58.5 ms, while 99.38% of the requests that did not fail finished within 100 ms.",
+    "When setting priorities between releases and reliability work. Instead of insisting that SLOs be met 100% of the time, the Google SRE book allows an error budget, a rate at which the SLOs can be missed, tracked daily or weekly."
+  ],
+  "whenNotToUse": [
+    "When the target is 100%. The Google SRE book says it is both unrealistic and undesirable to insist that SLOs will be met 100% of the time. Users build on the reality of what you offer rather than what you say you will supply.",
+    "When only metrics counted inside the server decide. The SRE Workbook says server logs miss requests that fail to reach the backend. In the recorded local run, where the service was down for 5 s, availability over the whole run was 99.80% by its own counters and 98.13% by nginx's access log.",
+    "When an SLO is judged on the mean of per-window percentiles. The Prometheus docs say averaging precomputed quantiles yields statistically nonsensical values. The share of requests under a threshold can be recomputed for any period by adding up counts."
+  ],
+  "cases": [
+    {
+      "title": "Google: the global Chubby planned outage",
+      "scenario": "SRE makes sure global Chubby meets but does not significantly exceed its SLO. Because true outages were rare, services added dependencies on Chubby assuming it would never go down. In a quarter where a true failure has not dropped availability below the target, a controlled outage is synthesized to flush out those dependencies.",
+      "sourceLabel": "Google SRE Book: Service Level Objectives",
+      "sourceUrl": "https://sre.google/sre-book/service-level-objectives/"
+    },
+    {
+      "title": "SRE Workbook: comparing where SLIs are measured",
+      "scenario": "Measured from the server log, a home page latency SLI misses requests that fail to reach the backend; measured by probers running JavaScript in a browser, it also catches errors when requests cannot reach the network. Of application server logs, load balancer monitoring, black-box monitoring and client-side instrumentation, the example game service uses load balancer metrics, which are already available and closer to the user's experience.",
+      "sourceLabel": "SRE Workbook: Implementing SLOs",
+      "sourceUrl": "https://sre.google/workbook/implementing-slos/"
+    },
+    {
+      "title": "Google Cloud Monitoring: rolling and calendar periods",
+      "scenario": "Each SLO picks a compliance period, rolling or calendar. With a rolling period the oldest data drops out of the calculation; with a calendar period the compliance period and error budget reset on well-known calendar boundaries.",
+      "sourceLabel": "Google Cloud: Concepts in service monitoring",
+      "sourceUrl": "https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring"
+    },
+    {
+      "title": "Prometheus: an SLO from histogram buckets",
+      "scenario": "For an SLO to serve 95% of requests within 300 ms, configure a bucket with upper bound 0.3 and divide its rate by the rate of _count. The expression strictly requires a bucket boundary at 0.3; without it, no result is returned.",
+      "sourceLabel": "Prometheus Docs: Histograms and summaries",
+      "sourceUrl": "https://prometheus.io/docs/practices/histograms/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Error Budget",
+      "slug": "error-budget",
+      "reason": "Treats the failures an SLO allows as a budget, and uses what remains to decide whether releases continue or stop."
+    },
+    {
+      "name": "Four Golden Signals",
+      "slug": "golden-signals",
+      "reason": "Golden signals such as latency and errors are the default candidates for SLIs."
+    },
+    {
+      "name": "Percentiles vs Averages",
+      "slug": "percentiles",
+      "reason": "How to read a latency distribution. Percentiles cannot be averaged, so an SLO set as the share of requests under a threshold is easier to combine."
+    },
+    {
+      "name": "Black-Box Monitoring",
+      "slug": "black-box-monitoring",
+      "reason": "Probes from outside the server, as a user would. Catches the failures that never reach the server, which an SLI counted inside misses."
+    }
+  ]
+}

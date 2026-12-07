@@ -1,0 +1,35 @@
+rule_files:
+  - error-budget-rules.yml
+evaluation_interval: 1h
+# 1 - 0.999 is not exactly 0.001 in floating point, so "half" reads 0.5000000000000555.
+fuzzy_compare: true
+tests:
+  # 29 days, one sample an hour. "half" fails 1 request in 2,000 and has half its budget left;
+  # "spent" fails 3 in 1,000 and has overspent it three times.
+  - interval: 1h
+    input_series:
+      - series: 'http_requests_total{job="half", code="200"}'
+        values: "0+1999x700"
+      - series: 'http_requests_total{job="half", code="500"}'
+        values: "0+1x700"
+      - series: 'http_requests_total{job="spent", code="200"}'
+        values: "0+997x700"
+      - series: 'http_requests_total{job="spent", code="500"}'
+        values: "0+3x700"
+    promql_expr_test:
+      - expr: job:slo_error_budget_remaining:ratio
+        eval_time: 700h
+        exp_samples:
+          - labels: 'job:slo_error_budget_remaining:ratio{job="half"}'
+            value: 0.5000000000000555
+          - labels: 'job:slo_error_budget_remaining:ratio{job="spent"}'
+            value: -2
+    alert_rule_test:
+      - eval_time: 700h
+        alertname: ErrorBudgetExhausted
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+              job: spent
+            exp_annotations:
+              summary: "Error budget spent (-200% left): freeze releases except P0 and security fixes"
