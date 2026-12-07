@@ -1,0 +1,44 @@
+date	2026-12-07
+go	go1.26.0
+golangci_lint	2.15.0
+tests_layered	3/3 ok
+tests_clean	6/6 ok
+config_verify	ok
+lint_clean	0 issues.
+violation_usecase_imports_gateway_go_build	ok
+violation_usecase_imports_gateway_lint	create_task.go:6:2: import 'example.com/tasks/clean/adapter/gateway' is not allowed from list 'use-cases': declare a port in usecase and let an adapter implement it (depguard)
+violation_entity_json_tags_go_build	ok
+violation_entity_json_tags_lint	task.go:5:2: import 'encoding/json' is not allowed from list 'entities': storage and wire formats belong to the adapters (depguard)
+deps_clean_entity	-
+deps_clean_usecase	entity
+deps_clean_adapter/gateway	entity
+deps_clean_adapter/controller	entity,usecase
+deps_clean_adapter/presenter	entity,usecase
+deps_clean_framework/web	entity,usecase,adapter/controller,adapter/gateway,adapter/presenter
+deps_layered_storage	-
+deps_layered_service	storage
+deps_layered_web	storage,service
+retest_layered_storage	3/3
+retest_layered_storage_packages	service,storage,web
+retest_clean_gateway	2/6
+retest_clean_gateway_packages	adapter/gateway,framework/web
+retest_clean_web	1/6
+retest_clean_web_packages	framework/web
+retest_clean_entity	4/6
+retest_clean_entity_packages	adapter/presenter,entity,framework/web,usecase
+retest_layered_service	2/3
+retest_layered_service_packages	service,web
+size_layered_files	3
+size_layered_lines	98
+size_layered_types	2
+size_layered_interfaces	0
+size_layered_mappers	0
+size_layered_type_names	File,Task
+size_layered_mapper_names	
+size_clean_files	6
+size_clean_lines	228
+size_clean_types	14
+size_clean_interfaces	3
+size_clean_mappers	5
+size_clean_type_names	Controller,CreateTask,CreateTaskInput,CreateTaskInputPort,CreateTaskOutput,CreateTaskOutputPort,CreateTaskRequest,File,Presenter,Task,TaskGateway,TaskRow,TaskView,ViewModel
+size_clean_mapper_names	fromRow,toInput,toOutput,toRow,toView

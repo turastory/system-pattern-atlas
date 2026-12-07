@@ -49,6 +49,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "부패 방지 계층",
+      slug: "anti-corruption-layer",
       reason:
         "함께 씁니다. 다른 컨텍스트나 레거시 시스템과 만나는 경계에 번역 계층을 둬 그쪽 모델이 내 모델로 새어 들어오지 않게 합니다.",
     },

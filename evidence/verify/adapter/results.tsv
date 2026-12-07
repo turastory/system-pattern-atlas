@@ -1,0 +1,22 @@
+date	2026-12-07
+go	go1.26.0
+cpu	Apple M4 Pro
+sdk_use_direct-before	checkout_prod_files=5 checkout_prod_sites=5 checkout_test_files=0 checkout_test_sites=0 payments_prod_files=0 payments_prod_sites=0 payments_test_files=0 payments_test_sites=0 list=checkout/giftcard.go:1,checkout/order.go:1,checkout/refund.go:1,checkout/subscription.go:1,checkout/wire.go:1
+sdk_use_direct-after	checkout_prod_files=5 checkout_prod_sites=8 checkout_test_files=0 checkout_test_sites=0 payments_prod_files=0 payments_prod_sites=0 payments_test_files=0 payments_test_sites=0 list=checkout/giftcard.go:2,checkout/order.go:2,checkout/refund.go:1,checkout/subscription.go:2,checkout/wire.go:1
+sdk_use_adapted-before	checkout_prod_files=0 checkout_prod_sites=0 checkout_test_files=0 checkout_test_sites=0 payments_prod_files=2 payments_prod_sites=3 payments_test_files=0 payments_test_sites=0 list=payments/acme.go:2,payments/wire.go:1
+sdk_use_adapted-after	checkout_prod_files=0 checkout_prod_sites=0 checkout_test_files=0 checkout_test_sites=0 payments_prod_files=2 payments_prod_sites=4 payments_test_files=0 payments_test_sites=0 list=payments/wire.go:1,payments/zeta.go:3
+swap_direct	files=5 checkout_files=5 added=26 removed=23 list=checkout/giftcard.go:+7-6,checkout/order.go:+7-6,checkout/refund.go:+3-3,checkout/subscription.go:+7-6,checkout/wire.go:+2-2
+swap_adapted	files=3 checkout_files=0 added=31 removed=35 list=payments/acme.go:+0-33,payments/wire.go:+2-2,payments/zeta.go:+29-0
+test_direct-before	PASS
+test_direct-after	PASS
+test_adapted-before	PASS
+test_adapted-after	PASS
+golangci_lint	2.15.0
+depguard_config_verify	OK
+depguard_adapted-before	exit=0 issues=0
+depguard_adapted-after	exit=0 issues=0
+depguard_direct-before	exit=1 issues=5
+bench_ChargeDirect	runs=6 median_ns=43.94 min_ns=43.24 max_ns=44.82 bytes=55 allocs=2
+bench_ChargeAdapter	runs=6 median_ns=46.17 min_ns=43.83 max_ns=49.98 bytes=55 allocs=2
+bench_NoopDirect	runs=6 median_ns=0.76 min_ns=0.76 max_ns=0.77 bytes=0 allocs=0
+bench_NoopAdapter	runs=6 median_ns=1.26 min_ns=1.26 max_ns=1.27 bytes=0 allocs=0

@@ -1,0 +1,5 @@
+{
+  "summary": "Puts a translation layer between your domain model and an outside model so the outside one doesn't corrupt yours.",
+  "description": "A downstream system gets an upstream or legacy system's functionality through an isolating layer that speaks the upstream system's existing interface and translates its model into the downstream domain model. Status codes, floating-point money and combined name fields are read in one place instead of in every caller, so a change or a translation bug on the legacy side is fixed once. The layer adds code, latency and something to operate. Local runs on a small TypeScript lab, with the compiler, ESLint and the lab code itself, compare the same legacy changes with and without the layer.",
+  "aliases": ["ACL", "anticorruption layer", "translation layer", "legacy facade"]
+}

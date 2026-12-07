@@ -37,6 +37,7 @@
     },
     {
       "name": "Anti-Corruption Layer",
+      "slug": "anti-corruption-layer",
       "reason": "Used together. A translation layer at the boundary with another context or a legacy system keeps that model from leaking into yours."
     },
     {

@@ -38,6 +38,7 @@ export const STORY: Record<
         term: "부패 방지 계층",
         gloss:
           "하위 컨텍스트가 상위 시스템의 기능을 자기 모델의 말로 받도록 둘 사이를 번역하는 격리 계층입니다.",
+        slug: "anti-corruption-layer",
       },
       {
         term: "공유 커널",
@@ -132,6 +133,7 @@ export const STORY: Record<
         term: "Anticorruption layer",
         gloss:
           "An isolating layer that translates between two models so a downstream context gets an upstream system's functionality in terms of its own model.",
+        slug: "anti-corruption-layer",
       },
       {
         term: "Shared kernel",

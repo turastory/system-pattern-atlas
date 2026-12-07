@@ -1,0 +1,5 @@
+{
+  "summary": "Converts an interface that doesn't fit into the one a client expects.",
+  "description": "A GoF structural pattern: the client is written against a target interface, and an adapter wraps an existing class, the adaptee, to implement that target by calling the adaptee's operations. In Go an object adapter is a struct holding the library's client that satisfies the client's interface. Swapping the library then means writing another adapter instead of changing every caller, at the cost of one more layer and one call through an interface. Local runs on a small Go lab count the files a payment SDK swap changes with and without an adapter, and benchmark the call overhead.",
+  "aliases": ["Wrapper", "object adapter", "class adapter", "translator"]
+}

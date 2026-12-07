@@ -1,0 +1,20 @@
+# Only the adapters in the payments package may import the payment SDK. Checkout code and the
+# rest of the shop are written against payments.Gateway, so swapping the SDK touches one package.
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+  settings:
+    depguard:
+      rules:
+        payment-sdk:
+          files:
+            - $all
+            - "!**/payments/*.go"
+          deny:
+            - pkg: example.com/paysdk
+              desc: call payments.Gateway; only the adapters in payments import the SDK
+issues:
+  # Report every file that imports the SDK, not the first three.
+  max-same-issues: 0

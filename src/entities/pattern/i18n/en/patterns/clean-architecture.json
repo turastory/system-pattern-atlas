@@ -1,0 +1,5 @@
+{
+  "summary": "Keep the domain in the inner circle and point source dependencies only from outside in.",
+  "description": "Concentric circles with the business rules at the center: entities, use cases, interface adapters, and frameworks and drivers. Robert C. Martin described it in 2012. The dependency rule says source code dependencies only point inward, so inner code never names anything declared outside; where a call must go outward, the inner circle declares an interface and the outer one implements it. Data crosses boundaries as simple structures, not entities or database rows. A linter such as depguard can enforce the rule; the price is extra types and mappers at every boundary.",
+  "aliases": ["onion architecture", "dependency rule", "use case interactor"]
+}

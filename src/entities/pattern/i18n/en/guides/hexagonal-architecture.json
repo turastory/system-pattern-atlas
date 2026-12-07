@@ -1,0 +1,48 @@
+{
+  "origin": "Alistair Cockburn wrote it up in 2005 under the name Ports and Adapters. The hexagon is not a hexagon because the number six is important; it gives the people drawing room to insert ports and adapters as they need.",
+  "whenToUse": [
+    "When several kinds of input must use the same domain logic. AWS says to use the pattern when multiple types of clients can use the same domain logic. Cockburn states the intent as letting an application be driven equally by users, programs, automated tests or batch scripts.",
+    "When you know a data source or store will change. Netflix's Studio Workflows team knew the monolith would be broken up, so they put data sources behind repository interfaces. They moved the reads for one entity from a JSON API to a GraphQL data source within 2 hours.",
+    "When the domain rules must be tested without infrastructure. In this entry's recorded run the direct version passed 1 of 6 tests with no database and no payment service, and the ports version passed all 6 on in-memory adapters. Netflix keeps most of its tests on the interactors and runs around 3000 specs in 100 seconds on a single process."
+  ],
+  "whenNotToUse": [
+    "When there is one input and one output and neither will change. AWS says the adapter code is justified only when there are several inputs and outputs or the data store has to change, and otherwise becomes another layer to maintain. In this entry's recorded run the same order flow went from 1 file and 38 lines to 8 files and 126 lines.",
+    "When the call path cannot take one more step of latency. AWS says ports and adapters add another layer, which might result in latency.",
+    "When in-memory adapter tests are meant to be the only tests. Whether the real adapters behind the ports work with the database and services still needs its own checks. Netflix keeps separate data source tests and full-stack integration specs, and this entry's recorded run also needed a separate integration suite with the SQLite and HTTP adapters."
+  ],
+  "cases": [
+    {
+      "title": "Netflix Studio Workflows, swapping data sources",
+      "scenario": "A studio app keeps its data sources behind repository interfaces. It reads data from many services and a monolith, is built from entities, repository interfaces and interactors, and each data source is an adapter that implements a repository interface. A one-line change moved the reads for one entity from a JSON API to a GraphQL data source within 2 hours.",
+      "sourceLabel": "Netflix Technology Blog: Ready for changes with Hexagonal Architecture",
+      "sourceUrl": "https://netflixtechblog.com/ready-for-changes-with-hexagonal-architecture-b315ec967749"
+    },
+    {
+      "title": "AWS Lambda domain model sample",
+      "scenario": "A Lambda function keeps its reservation rules apart from DynamoDB access. In the function, called through API Gateway, the rules live in a domain model and an input port, and DynamoDB access sits in adapter classes. The domain model is unit tested without the database by injecting mock classes.",
+      "sourceLabel": "AWS Prescriptive Guidance: Hexagonal architecture pattern",
+      "sourceUrl": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/hexagonal-architecture.html"
+    },
+    {
+      "title": "Cockburn's discount example",
+      "scenario": "The amount comes in through the user-side port and the rate through the database-side port. The formula is discount = amount x rate. A FIT test adapter passes an in-memory rate repository to the constructor, so the same application is tested without a GUI or the real database.",
+      "sourceLabel": "Alistair Cockburn: Hexagonal architecture",
+      "sourceUrl": "https://alistair.cockburn.us/hexagonal-architecture/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Layered Architecture",
+      "reason": "The domain depends on the data access layer. Presentation, domain and data access stack from top to bottom. Cockburn says people tend not to take the lines in the layered drawing seriously and let application logic leak across the layer boundaries."
+    },
+    {
+      "name": "Clean Architecture",
+      "slug": "clean-architecture",
+      "reason": "It divides the same idea further into concentric circles under one dependency rule. The circles are entities, use cases, adapters and frameworks. Robert C. Martin lists hexagonal architecture among the ideas it integrates."
+    },
+    {
+      "name": "Dependency Injection",
+      "reason": "It decides, at the composition root, which adapter plugs into each port. Cockburn points to the Dependency Inversion Principle and Fowler's Dependency Injection as the way to create swappable adapters."
+    }
+  ]
+}

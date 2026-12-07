@@ -1,0 +1,54 @@
+{
+  "origin": "Eric Evans first described this pattern in his book Domain-Driven Design: Tackling Complexity in the Heart of Software. His DDD Reference lists it among the context mapping patterns, next to shared kernel and conformist.",
+  "whenToUse": [
+    "When an outside system's model doesn't fit yours. Evans writes that the models of legacy systems are usually weak, and that even a clearly designed one may not fit the current project, making it impractical to conform, while the integration may still be very valuable or even required. Microsoft also suggests the pattern when two subsystems have different semantics but need to communicate.",
+    "When new and legacy systems must stay integrated while features move over in stages. Microsoft lists a migration that happens over multiple stages as the first case for the pattern. AWS uses the layer when a service split out of a monolith gets a different interface, so that the callers don't have to change.",
+    "When changes to an outside API should land in one place. In this entry's recorded run, the legacy API renamed its status field: the variant that reads it directly got 5 errors in 4 service files. The variant with a translation layer got 0 in service files; all 4 errors were in the layer and its test data."
+  ],
+  "whenNotToUse": [
+    "When the two models have no significant semantic differences. Microsoft says the pattern might not be suitable then. Evans writes that a conformist relationship, adhering to the upstream model, eliminates the complexity of translation and enormously simplifies integration.",
+    "When the layer would take on business rules, not just translation. Microsoft says to focus the layer on translation logic and avoid placing business rules or orchestration in it. Rules that pile up in the layer form one more model outside your domain model.",
+    "When the added latency and operating effort can't be afforded. Microsoft notes that the layer adds latency to calls between the two systems and adds a service to manage and scale. AWS warns that it can become a single point of failure and suggests retries and circuit breakers."
+  ],
+  "cases": [
+    {
+      "title": "AWS: an ACL in front of a user service split out of a monolith",
+      "scenario": "A monolith's cart service calls the user service, which has been migrated to a microservice with a different interface. In the AWS example a UserServiceACL class inside the monolith joins two address lines into one field and parses the string zip code into an integer, then calls the new service behind API Gateway, so the cart code doesn't change.",
+      "sourceLabel": "AWS Prescriptive Guidance: Anti-corruption layer pattern",
+      "sourceUrl": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/acl.html"
+    },
+    {
+      "title": "Microsoft: Azure Functions in front of a legacy order system",
+      "scenario": "Clients go through API Management to an Azure Functions ProcessOrderFunction, which maps the REST DTO to the domain model and the domain model to the legacy DTO before calling the legacy order system. Azure Monitor and Application Insights track the success and latency of the translation.",
+      "sourceLabel": "Microsoft Azure Architecture Center: Anti-Corruption Layer pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer"
+    },
+    {
+      "title": "Patterns of Legacy Displacement: layers that stay and layers that go",
+      "scenario": "In an example replacing a monolith that supports sales, logistics and business performance, the new system must still integrate with an external logistics partner system, so an anti-corruption layer is put in front of it. Unlike the components used only during the migration, this layer endures in the target architecture, so the authors don't count it as transitional.",
+      "sourceLabel": "Cartwright, Horn, Lewis: Legacy Mimic (martinfowler.com), 2022",
+      "sourceUrl": "https://martinfowler.com/articles/patterns-legacy-displacement/legacy-mimic.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bounded Context",
+      "slug": "bounded-context",
+      "reason": "Used together. The layer sits where your bounded context meets another context or a legacy system. Evans lists it as one kind of relationship between contexts."
+    },
+    {
+      "name": "Strangler Fig",
+      "slug": "strangler-fig",
+      "reason": "Used together. While features move out of an old system one at a time and the new system still has to call the old one, the layer keeps the old model from seeping into the new code."
+    },
+    {
+      "name": "Adapter",
+      "slug": "adapter",
+      "reason": "Used inside the layer. Microsoft and AWS describe implementing the layer as an adapter or a facade. An adapter makes an interface fit; the anti-corruption layer also translates the meaning of the model on top of that."
+    },
+    {
+      "name": "Facade",
+      "reason": "Used inside the layer. It wraps calls to a complex outside system in one simple entry point shaped for your domain."
+    }
+  ]
+}

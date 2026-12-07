@@ -1,0 +1,48 @@
+{
+  "origin": "Robert C. Martin gave it the name in his 2012 blog post The Clean Architecture, which integrates hexagonal, Onion, Screaming, DCI and BCE into one drawing of concentric circles.",
+  "whenToUse": [
+    "When the business rules will live long and the web or database may change. Martin says the architecture produces systems independent of frameworks, UI, database and any external agency, with the example that a web UI could be replaced with a console UI without changing the business rules.",
+    "When the business rules must be tested without the UI, database or web server. Microsoft says that because the Application Core doesn't depend on Infrastructure, automated unit tests for that layer are very easy to write. In this entry's recorded run the usecase package was tested with an in-memory gateway and a spy presenter.",
+    "When a codebase many people change for years can keep its boundaries with a tool. This entry's golangci.yml blocks outward imports with depguard, and in the recorded run it caught two violations that go build accepted. The ardalis templates recommend the multi-project template for larger, long-lived applications."
+  ],
+  "whenNotToUse": [
+    "When most of the app is simple CRUD screens. Every boundary adds request models, response models, rows, views and mappers. In this entry's recorded run one create-task flow grew from 2 type declarations to 14 and from 98 lines to 228.",
+    "When the structure is not settled yet, as in an MVP. For MVPs and smaller applications, ardalis recommends a minimal template: a single project organized by vertical slices with layer boundaries enforced by NsDepCop.",
+    "When keeping exactly four circles becomes the goal. Martin says the circles are schematic and there is no rule that there must be four, but the dependency rule always applies."
+  ],
+  "cases": [
+    {
+      "title": "Microsoft eShopOnWeb",
+      "scenario": "The ASP.NET Core reference application is split into three projects. They are Application Core, Infrastructure and UI. The Core defines interfaces, Infrastructure implements them, and dependency injection wires them at the app's composition root.",
+      "sourceLabel": "Microsoft Learn: Common web application architectures",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures"
+    },
+    {
+      "title": "ardalis CleanArchitecture templates",
+      "scenario": "dotnet new templates that put the domain model at the center. They target ASP.NET Core, and dependencies point inward toward the domain model. They ship a multi-project template (Core, UseCases, Infrastructure, Web) for larger applications and a single-project template whose layer boundaries NsDepCop enforces.",
+      "sourceLabel": "GitHub: ardalis/CleanArchitecture README",
+      "sourceUrl": "https://github.com/ardalis/CleanArchitecture"
+    },
+    {
+      "title": "go-clean-arch",
+      "scenario": "An example project that applies Martin's rules in Go. It has four layers: Models, Repository, Usecase and Delivery. The latest version declares interfaces on the consuming side.",
+      "sourceLabel": "GitHub: bxcodec/go-clean-arch README",
+      "sourceUrl": "https://github.com/bxcodec/go-clean-arch"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Hexagonal Architecture",
+      "slug": "hexagonal-architecture",
+      "reason": "It keeps only an inside and an outside that meet through ports and adapters. Martin lists hexagonal architecture among the ideas Clean Architecture integrates, and Microsoft says the same architecture has gone by the names Hexagonal, Ports-and-Adapters, Onion and Clean."
+    },
+    {
+      "name": "Layered Architecture",
+      "reason": "It also splits code into layers, but the business logic depends on the data access layer. Microsoft says testing business logic then often requires a test database, and that the dependency inversion principle addresses this."
+    },
+    {
+      "name": "SOLID",
+      "reason": "The dependency rule rests on one of them, the Dependency Inversion Principle. Martin resolves calls across circle boundaries with it, so source code dependencies oppose the flow of control."
+    }
+  ]
+}

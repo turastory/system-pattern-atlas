@@ -1,0 +1,26 @@
+date	2026-12-07
+typescript	6.0.3
+node	v24.21.0
+baseline_direct	errors=0 files=0 domain=0 layer=0 list=
+baseline_acl	errors=0 files=0 domain=0 layer=0 list=
+legacy_reads_direct	sites=17 files=5 list=billing/invoice.ts:6,billing/refund.ts:3,notify/email.ts:3,reports/daily.ts:3,shipping/label.ts:2
+amount_conversions_direct	sites=3 files=3 list=billing/invoice.ts:1,billing/refund.ts:1,reports/daily.ts:1
+legacy_reads_acl	sites=8 files=1 list=acl/fromLegacy.ts:8
+amount_conversions_acl	sites=1 files=1 list=acl/fromLegacy.ts:1
+change_status_rename_direct	errors=5 files=4 domain=5 layer=0 list=billing/refund.ts:2,notify/email.ts:1,reports/daily.ts:1,shipping/label.ts:1
+change_status_rename_acl	errors=4 files=2 domain=0 layer=4 list=acl/cases.ts:2,acl/fromLegacy.ts:2
+change_amount_string_direct	errors=3 files=3 domain=3 layer=0 list=billing/invoice.ts:1,billing/refund.ts:1,reports/daily.ts:1
+change_amount_string_acl	errors=3 files=2 domain=0 layer=3 list=acl/cases.ts:2,acl/fromLegacy.ts:1
+money_before_fix_direct	amounts=10000 paths=3 list=billing/invoice.ts:invoiceLine:573,billing/refund.ts:refundCents:573,reports/daily.ts:revenueCents:573 first=29|57|58
+money_before_fix_acl	amounts=10000 paths=1 list=acl/fromLegacy.ts:toOrder:573 first=29|57|58
+money_after_fix_direct	amounts=10000 paths=3 list=billing/invoice.ts:invoiceLine:0,billing/refund.ts:refundCents:0,reports/daily.ts:revenueCents:0 first=
+fix_direct	edits=3 files=3
+money_after_fix_acl	amounts=10000 paths=1 list=acl/fromLegacy.ts:toOrder:0 first=
+fix_acl	edits=1 files=1
+layer_tests_before_fix	cases=2 failed=1 list=A-1:AMT=19.99:got=1998:want=1999
+layer_tests_after_fix	cases=2 failed=0 list=
+unknown_status	code=03 acl=unknown_legacy_status_03 direct_email=Hi_MINJI,_your_order_N-1999_is_cancelled.
+layer_size	fromLegacy_lines=23 order_model_lines=11
+eslint	10.15.0
+eslint_direct	files=5 list=billing/invoice.ts:1,billing/refund.ts:1,notify/email.ts:1,reports/daily.ts:1,shipping/label.ts:1
+eslint_acl	files=0 list=

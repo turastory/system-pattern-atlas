@@ -1,0 +1,52 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a structural pattern in Design Patterns: Elements of Reusable Object-Oriented Software. Its intent is to convert the interface of a class into another interface clients expect; it is also known as Wrapper.",
+  "whenToUse": [
+    "When a class you want to use has an interface that doesn't match the one you need. GoF list wanting to use an existing class whose interface does not match the one you need as the first case. In Go's standard library, http.HandlerFunc is an adapter that lets ordinary functions be used as HTTP handlers.",
+    "When the outside library may be replaced. In this entry's recorded run, swapping the payment SDK changed all 5 checkout files on the side that calls it directly. On the side with an adapter, only 3 files in the payments package changed, and 0 checkout files. The wiring that picks the SDK, wire.go, sits in payments too.",
+    "When domain code should be testable without the outside library. If domain code knows only its own interface, a test passes in a fake. In this entry's recorded run one of the adapter side's checkout tests ran with a fake Gateway, and 0 checkout files, test files included, imported the SDK."
+  ],
+  "whenNotToUse": [
+    "When the interfaces already match. In Go a type with the needed methods implements an interface without declaring it, and TypeScript relates types by their members alone. Wrapping an interface that already fits adds a layer that only renames.",
+    "When a few nanoseconds per call matter. An adapter adds one call through an interface. In this entry's recorded run an empty method call went from 0.76 ns to 1.26 ns, with no added allocations.",
+    "When the meaning of the model differs, not just the interface. GoF write that adapters vary from simple renaming to supporting an entirely different set of operations. When meaning has to be carried over, like status codes or money units, an anti-corruption layer gathers that translation in one place."
+  ],
+  "cases": [
+    {
+      "title": "Go net/http: HandlerFunc",
+      "scenario": "An HTTP server expects a Handler with a ServeHTTP method. The HandlerFunc type is an adapter that turns an ordinary function with the right signature into a Handler, and its ServeHTTP just calls the function. Effective Go shows it used as http.Handle(\"/args\", http.HandlerFunc(ArgServer)).",
+      "sourceLabel": "Effective Go: Interfaces and methods",
+      "sourceUrl": "https://go.dev/doc/effective_go#interface_methods"
+    },
+    {
+      "title": "SLF4J: bridging modules for legacy logging APIs",
+      "scenario": "When components you depend on use a logging API other than SLF4J and won't switch soon, SLF4J ships bridging modules that redirect calls made to log4j 1.x, JCL and java.util.logging to behave as if they were made to the SLF4J API. For JCL, you just replace commons-logging.jar with jcl-over-slf4j.jar.",
+      "sourceLabel": "SLF4J: Bridging legacy APIs",
+      "sourceUrl": "https://www.slf4j.org/legacy.html"
+    },
+    {
+      "title": "Go log/slog: existing log calls into a new handler",
+      "scenario": "After slog.SetDefault, output from the log package's default Logger is logged using the slog Handler, so existing code that uses log.Printf doesn't need to be rewritten. slog.NewLogLogger returns a log.Logger whose every Output call dispatches a Record to the given Handler.",
+      "sourceLabel": "Go standard library: log/slog",
+      "sourceUrl": "https://pkg.go.dev/log/slog"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Decorator",
+      "reason": "Compared. An adapter gives an existing object a different interface; a decorator keeps or extends the interface and adds behavior."
+    },
+    {
+      "name": "Facade",
+      "reason": "Compared. A facade defines a new interface in front of a whole subsystem, while an adapter usually wraps one object to make an existing interface usable."
+    },
+    {
+      "name": "Anti-Corruption Layer",
+      "slug": "anti-corruption-layer",
+      "reason": "Uses adapters. It translates an outside system's interface and also the meaning of its model into your domain model; Microsoft and AWS describe implementing it as an adapter or a facade."
+    },
+    {
+      "name": "Hexagonal Architecture",
+      "reason": "Uses adapters. Cockburn puts a technology-specific adapter outside each port of the application, converting outside signals into the API the application uses."
+    }
+  ]
+}

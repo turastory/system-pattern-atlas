@@ -1,0 +1,48 @@
+# The dependency rule as depguard rules: each circle may import only circles inside it.
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+  settings:
+    depguard:
+      rules:
+        entities:
+          list-mode: lax
+          files:
+            - "**/clean/entity/*.go"
+          deny:
+            - pkg: example.com/tasks/clean/usecase
+              desc: entities must not know the use cases
+            - pkg: example.com/tasks/clean/adapter
+              desc: entities must not know the adapters
+            - pkg: example.com/tasks/clean/framework
+              desc: entities must not know the frameworks
+            - pkg: encoding/json
+              desc: storage and wire formats belong to the adapters
+            - pkg: net/http
+              desc: the web is a detail
+            - pkg: database/sql
+              desc: the database is a detail
+        use-cases:
+          list-mode: lax
+          files:
+            - "**/clean/usecase/*.go"
+          deny:
+            - pkg: example.com/tasks/clean/adapter
+              desc: declare a port in usecase and let an adapter implement it
+            - pkg: example.com/tasks/clean/framework
+              desc: use cases must not know the frameworks
+            - pkg: encoding/json
+              desc: storage and wire formats belong to the adapters
+            - pkg: net/http
+              desc: the web is a detail
+            - pkg: database/sql
+              desc: the database is a detail
+        adapters:
+          list-mode: lax
+          files:
+            - "**/clean/adapter/**/*.go"
+          deny:
+            - pkg: example.com/tasks/clean/framework
+              desc: adapters must not know the outer circle

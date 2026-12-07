@@ -1,0 +1,12 @@
+{
+  "summary": "Put the domain in the middle and meet the outside only through ports and adapters.",
+  "description": "Alistair Cockburn's ports and adapters architecture (2005). The application declares ports, interfaces for each purposeful conversation with the outside, and technology-specific adapters plug into them: an HTTP handler, a CLI or a test drives the application, and the application drives a SQL store, a file or an in-memory fake. Code on the inside must not leak to the outside, so the domain can be tested without the database and a store can be swapped without touching the rules. The price is more files and an extra layer of indirection.",
+  "aliases": [
+    "ports and adapters",
+    "ports & adapters",
+    "primary adapter",
+    "secondary adapter",
+    "driving adapter",
+    "driven adapter"
+  ]
+}
