@@ -1,0 +1,56 @@
+date	2026-12-07
+node	v24.21.0
+go	go1.26.0
+typescript	6.0.3
+cases	6
+repeat	30
+ts_hidden_no_infra_passed	1/6
+ts_hidden_no_infra_failures	stores a new user:ERR_SQLITE_ERROR;rejects a duplicate:ERR_SQLITE_ERROR;sends a welcome mail:ERR_SQLITE_ERROR;ends the trial 14 days later across a leap day:ERR_SQLITE_ERROR;keeps the user when mail fails:ERR_SQLITE_ERROR
+ts_hidden_infra_passed	5/6
+ts_hidden_infra_failures	ends the trial 14 days later across a leap day:wrong
+ts_hidden_infra_median_ms	16.165
+ts_injected_fakes_passed	6/6
+ts_injected_fakes_failures	-
+ts_injected_fakes_median_ms	0.010
+ts_injected_integration_passed	6/6
+ts_injected_integration_failures	-
+ts_injected_integration_median_ms	10.152
+swap_hidden_new_sites	invite.ts,passwordReset.ts,signup.ts
+swap_injected_new_sites	main.ts,mainContainer.ts
+swap_hidden_files_edited	invite.ts,passwordReset.ts,signup.ts
+swap_hidden_files_added	outboxMailer.ts
+swap_hidden_edited_lines	12
+swap_injected_files_edited	main.ts
+swap_injected_files_added	adapters/outbox.ts
+swap_injected_edited_lines	5
+swap_hidden_result	created/outbox=1
+swap_injected_result	created/outbox=1
+wire_requests	signup,passwordReset,signup,signup,passwordReset,invite,signup,invite
+wire_base_tsc_errors	0
+wire_base_failed_at	0
+wire_manual_tsc_errors	1
+wire_manual_tsc_first	injected/main.ts(13,13): error TS2554: Expected 2 arguments, but got 1.
+wire_container_tsc_errors	0
+wire_container_startup	no provider for linkSigner
+wire_locator_tsc_errors	0
+wire_locator_startup	ok
+wire_locator_failed_at	6
+wire_locator_error	no service registered for linkSigner
+wire_locator_served_before	5
+wire_manual_root_lines	15
+wire_container_root_lines	18
+wire_container_lines	26
+wire_container_registrations	6
+wire_manual_constructor_calls	5
+go_hidden_no_infra_passed	1/6
+go_hidden_no_infra_failed	TestStoresNewUser;TestRejectsDuplicate;TestSendsWelcomeMail;TestTrialEndsFourteenDaysLaterAcrossLeapDay;TestKeepsUserWhenMailFails
+go_hidden_infra_passed	5/6
+go_hidden_infra_failed	TestTrialEndsFourteenDaysLaterAcrossLeapDay
+go_injected_passed	6/6
+go_injected_failed	-
+go_newdep_build	cmd/app/main.go:33:38: not enough arguments in call to injected.NewInviteService
+golangci_lint	2.15.0
+lint_config_verify	ok
+lint_injected_and_root	0 issues.
+lint_hidden	hidden/signup.go:23 os.Getenv;hidden/signup.go:57 time.Now;hidden/signup.go:64 http.Post
+lint_hidden_issues	3

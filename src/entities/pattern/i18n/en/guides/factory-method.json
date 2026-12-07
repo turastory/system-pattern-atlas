@@ -1,0 +1,48 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a creational pattern in Design Patterns: Elements of Reusable Object-Oriented Software. Its intent is to define an interface for creating an object but let subclasses decide which class to instantiate; it is also known as Virtual Constructor.",
+  "whenToUse": [
+    "When the class of the objects to create can't be fixed in advance. GoF list a class that can't anticipate the class of objects it must create, and a class that wants its subclasses to specify the objects it creates. In this entry's recorded run, adding a mail provider changed all 5 service files on the side that builds the object directly, and 0 service files behind the factory method.",
+    "When the way objects are built may change. In this entry's recorded run, adding a required Timeout field changed 7 code files (5 services) on the direct side and 3 (0 services) behind the factory. A Go struct literal compiles with keyed fields left out, and the state with invoice.go missed passed go build.",
+    "When tests should swap in another object. In this entry's recorded run all 5 service tests on the direct side opened a TCP listener. With the factory method in a field, tests put in a function that returns a fake Mailer, and 0 of 6 tests needed a listener."
+  ],
+  "whenNotToUse": [
+    "When there is one type to build and it won't change. GoF name a potential disadvantage: clients might have to subclass the Creator class just to create a particular product. Effective Go recommends a constructor that returns an interface when the type exists only to implement that interface.",
+    "When an allocation per call matters on the path. In this entry's recorded run a direct call to the factory function was inlined by the compiler: 1.75 ns with 0 allocations. Calling the factory held in a field took 15.84 ns and allocated 48 B once per call.",
+    "When callers need behavior specific to the concrete type. Effective Go writes that exporting just the interface makes it clear the value has no interesting behavior beyond what the interface describes. Return the concrete type when its own methods are needed."
+  ],
+  "cases": [
+    {
+      "title": "Go hash: crc32.NewIEEE and adler32.New",
+      "scenario": "Both constructors return the hash.Hash32 interface. Effective Go explains that substituting Adler-32 for CRC-32 requires only changing the constructor call, and the rest of the code is unaffected by the change of algorithm.",
+      "sourceLabel": "Effective Go: Generality",
+      "sourceUrl": "https://go.dev/doc/effective_go#generality"
+    },
+    {
+      "title": "Go net/http: Transport.DialContext",
+      "scenario": "Transport creates unencrypted TCP connections with the function in its DialContext field. If the field is nil, it dials using package net. The Go docs don't use the name factory method; reading this swappable field that creates connections as a factory method is this entry's interpretation.",
+      "sourceLabel": "Go standard library: net/http Transport",
+      "sourceUrl": "https://pkg.go.dev/net/http#Transport"
+    },
+    {
+      "title": "MacApp, ET++: documents an application creates",
+      "scenario": "In a framework for applications with many documents, Application knows when a new document should be created but not which Document subclass to create. Subclasses override CreateDocument to return their own document, and GoF cite this document example as a typical use in MacApp and ET++.",
+      "sourceLabel": "Design Patterns: Factory Method (Motivation, Known Uses)",
+      "sourceUrl": "https://people.csail.mit.edu/addy/pattern/pat3c.htm"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Abstract Factory",
+      "slug": "abstract-factory",
+      "reason": "Compared. A factory method changes the method that creates one product, through a subclass or a function; an abstract factory changes the object that creates a family of products that fit together. GoF write that abstract factories are often implemented with factory methods."
+    },
+    {
+      "name": "Template Method",
+      "reason": "Used together. GoF write that factory methods are usually called within template methods. The skeleton of the algorithm stays in the parent, and only the object to create is decided below."
+    },
+    {
+      "name": "Prototype",
+      "reason": "Compared. GoF write that prototypes don't require subclassing the Creator, but they often require an Initialize operation on the product class."
+    }
+  ]
+}

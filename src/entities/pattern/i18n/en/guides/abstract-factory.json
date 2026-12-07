@@ -1,0 +1,50 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a creational pattern in Design Patterns: Elements of Reusable Object-Oriented Software. Its intent is to provide an interface for creating families of related or dependent objects without specifying their concrete classes; it is also known as Kit.",
+  "whenToUse": [
+    "When products must be used together and that constraint must hold. This is an applicability condition GoF give. In this entry's recorded run, picking the blob store and the queue with one setting each let a config mix a local blob store with the shared queue, and 10 of 20 jobs failed. With one family picked, both configs had 0 failures.",
+    "When the system should be configured with one of several families. GoF write that the class of a concrete factory appears only once in an application, where it's instantiated, which makes exchanging product families easy. In this entry's lab the cloud and local families switch with a single family setting.",
+    "When clients shouldn't know concrete class names. GoF write that product class names are isolated in the implementation of the concrete factory and do not appear in client code. In this entry's lab the app package uses only the BlobStore and Queue interfaces."
+  ],
+  "whenNotToUse": [
+    "When kinds of product are added often. GoF write that supporting new kinds of products requires extending the factory interface, which involves changing the AbstractFactory class and all of its subclasses. In this entry's recorded run adding StatusCache changed all 3 concrete factories.",
+    "When the products have no constraint to keep between them. In this entry's recorded run the config that mixed the shared blob store with a local queue processed all 20 jobs. Tying such products to a factory cuts the combinations you can pick down to the number of families.",
+    "When there are many families that differ only slightly. GoF write that a factory method per product requires a new concrete factory for each family, even if the families differ only slightly. With many families they also describe implementing the concrete factory with Prototype."
+  ],
+  "cases": [
+    {
+      "title": "Go database/sql: drivers",
+      "scenario": "A driver registers under a name with sql.Register. driver.Driver's Open returns a Conn, and a Conn returns a Stmt from Prepare and a Tx from Begin. The Go docs don't use the name abstract factory; reading each driver, whose connection decides the statements and transactions made from it, as an abstract factory is this entry's interpretation.",
+      "sourceLabel": "Go standard library: database/sql/driver",
+      "sourceUrl": "https://pkg.go.dev/database/sql/driver"
+    },
+    {
+      "title": "ET++: resources per window system",
+      "scenario": "ET++ uses a WindowSystem abstract base class for portability across window systems such as X Windows and SunView. Operations like MakeWindow, MakeFont and MakeColor create window system resources, and at run time an instance of a concrete WindowSystem subclass creates the concrete resource objects.",
+      "sourceLabel": "Design Patterns: Abstract Factory (Known Uses)",
+      "sourceUrl": "https://www.informit.com/articles/article.aspx?p=1398599"
+    },
+    {
+      "title": "InterViews: WidgetKit and DialogKit",
+      "scenario": "InterViews uses the Kit suffix for abstract factory classes. WidgetKit and DialogKit generate look-and-feel-specific user interface objects, and LayoutKit generates different composition objects depending on the layout desired.",
+      "sourceLabel": "Design Patterns: Abstract Factory (Known Uses)",
+      "sourceUrl": "https://www.informit.com/articles/article.aspx?p=1398599"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Factory Method",
+      "slug": "factory-method",
+      "reason": "Compared. A factory method changes the method that creates one product, below; an abstract factory changes the factory object that creates a set of products. GoF give a factory method per product as the most common way for a concrete factory to create its products."
+    },
+    {
+      "name": "Builder",
+      "slug": "builder",
+      "reason": "Compared. An abstract factory creates a family of objects that fit together and returns each product immediately; a builder constructs one complex object step by step and returns it as a final step."
+    },
+    {
+      "name": "Singleton",
+      "slug": "singleton",
+      "reason": "Used together. GoF note that an application typically needs only one concrete factory instance per product family, so it's usually implemented as a Singleton."
+    }
+  ]
+}

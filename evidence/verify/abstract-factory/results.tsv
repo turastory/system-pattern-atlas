@@ -1,0 +1,31 @@
+date	2026-12-07
+go	go1.26.0
+cpu	Apple M4 Pro
+mixrun_perproduct_blob-cloud.queue-cloud	uploads=20 ok=20 failed=0
+mixrun_perproduct_blob-cloud.queue-local	uploads=20 ok=20 failed=0
+mixrun_perproduct_blob-local.queue-cloud	uploads=20 ok=10 failed=10
+mixrun_perproduct_blob-local.queue-local	uploads=20 ok=20 failed=0
+mixrun_factory_family-cloud	uploads=20 ok=20 failed=0
+mixrun_factory_family-local	uploads=20 ok=20 failed=0
+choices_perproduct-before	settings=2 combos=4 one_family=2 mixed=2 list=NewBlobStore:cloud|local,NewQueue:cloud|local
+choices_perproduct-family	settings=2 combos=9 one_family=3 mixed=6 list=NewBlobStore:cloud|local|memory,NewQueue:cloud|local|memory
+choices_perproduct-kind	settings=3 combos=27 one_family=3 mixed=24 list=NewBlobStore:cloud|local|memory,NewQueue:cloud|local|memory,NewStatusCache:cloud|local|memory
+choices_factory-before	settings=1 combos=2 one_family=2 mixed=0 list=NewFactory:cloud|local
+choices_factory-family	settings=1 combos=3 one_family=3 mixed=0 list=NewFactory:cloud|local|memory
+choices_factory-kind	settings=1 combos=3 one_family=3 mixed=0 list=NewFactory:cloud|local|memory
+change_perproduct_family	files=3 added_files=2 modified_files=1 factory_files=0 config_files=0 app_files=0 added=66 removed=0 list=infra/memory/blob.go:new:+32-0,infra/memory/queue.go:new:+29-0,setup/setup.go:+5-0
+change_perproduct_kind	files=12 added_files=3 modified_files=9 factory_files=0 config_files=4 app_files=1 added=121 removed=10 list=app/app.go:+4-2,app/app_test.go:+1-1,configs/blob-cloud.queue-cloud.json:+1-1,configs/blob-cloud.queue-local.json:+1-1,configs/blob-local.queue-cloud.json:+1-1,configs/blob-local.queue-local.json:+1-1,infra/cloud/cache.go:new:+17-0,infra/endpoint.go:+17-1,infra/infra.go:+6-0,infra/local/cache.go:new:+28-0,infra/memory/cache.go:new:+25-0,setup/setup.go:+19-2
+change_factory_family	files=4 added_files=3 modified_files=1 factory_files=0 config_files=0 app_files=0 added=73 removed=0 list=infra/memory/blob.go:new:+32-0,infra/memory/factory.go:new:+9-0,infra/memory/queue.go:new:+29-0,setup/setup.go:+3-0
+change_factory_kind	files=10 added_files=3 modified_files=7 factory_files=3 config_files=0 app_files=1 added=108 removed=10 list=app/app.go:+4-2,infra/cloud/cache.go:new:+17-0,infra/cloud/factory.go:+3-2,infra/endpoint.go:+17-1,infra/infra.go:+7-0,infra/local/cache.go:new:+28-0,infra/local/factory.go:+3-2,infra/memory/cache.go:new:+25-0,infra/memory/factory.go:+3-2,setup/setup.go:+1-1
+test_perproduct-before	PASS
+test_perproduct-family	PASS
+test_perproduct-kind	PASS
+test_factory-before	PASS
+test_factory-family	PASS
+test_factory-kind	PASS
+probe_missing_method	build_exit=1 missing_method_errors=1
+check_jsonschema	0.40.0
+schema_metaschema	OK
+schema_factory	valid=2 invalid=0
+schema_perproduct	valid=0 invalid=4
+schema_probe	valid=1 invalid=2

@@ -1,0 +1,26 @@
+# Mail products are built in one place: the mail package's factory. Code elsewhere asks
+# mail.New for a Mailer, and every product literal must set every field.
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+    - exhaustruct_v5
+  settings:
+    depguard:
+      rules:
+        mail-products:
+          files:
+            - $all
+            - "!**/mail/*.go"
+          deny:
+            - pkg: example.com/notify/mail/
+              desc: call mail.New; only the mail package builds a concrete Mailer
+    exhaustruct_v5:
+      # Check only the types listed below.
+      explicit-mode: true
+      enforce-patterns:
+        - '.+/mail/(smtp|sendapi)\.Mailer$'
+issues:
+  # Report every file, not the first three of each kind.
+  max-same-issues: 0

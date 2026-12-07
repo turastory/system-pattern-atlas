@@ -47,6 +47,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "퍼사드",
+      slug: "facade",
       reason:
         "비교됩니다. 퍼사드는 하위 시스템 전체 앞에 새 인터페이스를 정의하고, 어댑터는 보통 객체 하나를 감싸 기존 인터페이스를 쓸 수 있게 합니다.",
     },

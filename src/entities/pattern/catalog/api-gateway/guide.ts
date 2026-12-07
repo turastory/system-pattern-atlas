@@ -72,6 +72,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "퍼사드",
+      slug: "facade",
       reason:
         "게이트웨이는 서비스 묶음 앞에 둔 퍼사드와 비슷합니다. Chris Richardson은 API 게이트웨이가 객체 설계의 퍼사드 패턴과 비슷하다고 설명합니다. 같은 프로세스 안의 모듈을 감출 때는 코드의 퍼사드로 충분합니다.",
     },

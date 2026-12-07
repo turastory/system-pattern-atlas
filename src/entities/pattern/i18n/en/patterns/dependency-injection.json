@@ -1,0 +1,5 @@
+{
+  "summary": "Receives the objects a class depends on from outside instead of building them inside.",
+  "description": "With dependency injection a class takes the objects it needs, such as a store, a mail client or a clock, as constructor arguments instead of building them or reading them from globals. Tests can pass fakes and a fixed clock and run without a database, and the real implementations are picked in one composition root, so swapping one is a single edit. A runtime DI container such as NestJS works out the build order but reports a missing dependency at startup rather than at compile time, and a service locator hides dependencies until the code path runs. Local runs in TypeScript and Go come with it.",
+  "aliases": ["DI", "inversion of control", "IoC", "constructor injection", "composition root"]
+}

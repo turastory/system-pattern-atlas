@@ -37,6 +37,7 @@
     },
     {
       "name": "Facade",
+      "slug": "facade",
       "reason": "Compared. A facade defines a new interface in front of a whole subsystem, while an adapter usually wraps one object to make an existing interface usable."
     },
     {

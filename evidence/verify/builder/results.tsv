@@ -1,0 +1,25 @@
+date	2026-12-07
+go	go1.26.0
+cpu	Apple M4 Pro
+node	v24.21.0
+tsc	6.0.3
+count_positional	sites=12 values=72 lib_lines=32
+count_config	sites=12 values=27 lib_lines=49
+count_builder	sites=12 values=27 lib_lines=46
+count_funcopts	sites=12 values=27 lib_lines=46
+test_before	PASS
+added_positional	broken_sites=12 lib_added=4 lib_removed=2
+added_config	broken_sites=0 lib_added=7 lib_removed=1
+added_builder	broken_sites=0 lib_added=6 lib_removed=0
+added_funcopts	broken_sites=0 lib_added=6 lib_removed=0
+retries_asked_zero	positional=0,0 config=3,3 builder=0,0 funcopts=0,0
+bench_Positional	runs=6 median_ns=18.05 min_ns=17.36 max_ns=18.61 bytes=80 allocs=1
+bench_Config	runs=6 median_ns=23.69 min_ns=22.65 max_ns=25.02 bytes=80 allocs=1
+bench_Builder	runs=6 median_ns=23.54 min_ns=22.73 max_ns=24.46 bytes=80 allocs=1
+bench_FuncOpts	runs=6 median_ns=25.97 min_ns=25.44 max_ns=27.81 bytes=80 allocs=1
+escape_FuncOpts	closures_not_escaping=3 closures_to_heap=0 variadic_not_escaping=1
+ts_before	positional_errors=0 options_errors=0
+ts_added	positional_errors=12 options_errors=0
+ts_exact	errors=1 codes=TS2379
+ts_loose	errors=0 codes=none
+ts_runtime_loose	retries=undefined

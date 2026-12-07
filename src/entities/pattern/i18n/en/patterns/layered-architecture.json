@@ -1,0 +1,5 @@
+{
+  "summary": "Splits presentation, domain and data access into layers and depends only downward.",
+  "description": "A layered architecture splits code into presentation, business logic and data access, and lets an upper layer call only the layers under it. A rule kept in the business layer is the same for every entry point, and each layer gives a smaller scope to think about. Closed layers make every request pass every layer, so methods that only forward pile up; open layers let simple requests skip a layer but couple presentation to data access. One new field still touches a file in each layer, and unless the import closes a cycle, nothing in the compiler stops a lower layer from importing an upper one, so a linter such as ESLint no-restricted-imports or depguard checks the rule. Local runs in TypeScript and Go come with it.",
+  "aliases": ["n-tier", "n-layer", "closed layers", "open layers", "three-layer architecture"]
+}

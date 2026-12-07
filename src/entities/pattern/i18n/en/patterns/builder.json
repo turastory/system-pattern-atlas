@@ -1,0 +1,5 @@
+{
+  "summary": "Constructs a complex object step by step.",
+  "description": "A GoF creational pattern: a builder takes the parts of a complex object one step at a time and hands over the finished product at the end, so the construction process stays separate from the representation. For objects with many optional settings, it starts from defaults, keeps every value given, and checks the whole combination once in Build. Go code often uses functional options for the same job, and TypeScript an options object. Local runs on a small Go and TypeScript lab count the call sites that break when a setting is added to a positional constructor, a config struct, a builder and functional options, and benchmark building one client each way.",
+  "aliases": ["builder pattern", "fluent builder", "functional options", "options object"]
+}

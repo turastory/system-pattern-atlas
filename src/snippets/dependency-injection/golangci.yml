@@ -1,0 +1,28 @@
+# Keeps dependencies visible: outside the composition root (cmd/) and tests, code may not read
+# the clock, the environment or the network directly. It takes a Clock, settings and a Mailer
+# through its constructor instead.
+version: "2"
+linters:
+  default: none
+  enable:
+    - forbidigo
+  settings:
+    forbidigo:
+      analyze-types: true
+      forbid:
+        - pattern: ^time\.Now$
+          msg: take a Clock in the constructor; cmd/ passes the system clock
+        - pattern: ^os\.(Getenv|LookupEnv)$
+          msg: read settings in cmd/ and pass the values in
+        - pattern: ^http\.(Get|Post|PostForm|Head)$
+          msg: take a Mailer or client interface in the constructor
+        - pattern: ^http\.DefaultClient$
+          msg: take a Mailer or client interface in the constructor
+  exclusions:
+    rules:
+      - path: ^cmd/
+        linters: [forbidigo]
+      - path: _test\.go$
+        linters: [forbidigo]
+issues:
+  max-same-issues: 0

@@ -1,0 +1,53 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a creational pattern in Design Patterns: Elements of Reusable Object-Oriented Software. Its intent is to ensure a class only has one instance, and provide a global point of access to it.",
+  "whenToUse": [
+    "When an expensive object should be shared by the whole process. In this entry's recorded run a new http.Client per request opened 100 new connections for 100 requests, and one shared client used 1. The .NET docs also recommend a static or singleton HttpClient instance.",
+    "When there must be exactly one instance, accessible from a well-known access point. That is the GoF applicability. In Go a package-level function built with sync.OnceValue is that point, and the constructor runs once even when many goroutines call it at the same time.",
+    "When a serverless function that reuses its execution environment should initialize a client once. AWS recommends initializing SDK clients and database connections outside the Lambda handler, so later invocations processed by the same instance reuse them."
+  ],
+  "whenNotToUse": [
+    "When each test needs its own state. In this entry's recorded run three tests reading a singleton flag store all passed one at a time, but 1 failed when run together, and 12 of 20 -shuffle seeds failed. The same tests with an injected store all passed.",
+    "When writing lazy initialization by hand with a nil check. In this entry's recorded run 8 goroutines accessing it first at the same time built 2 or more instances in 190 of 200 trials, and -race reported a DATA RACE. In Go, use sync.Once or sync.OnceValue.",
+    "When the data differs per request or per user. AWS says not to store user data or events in the execution environment, to avoid data leaks across invocations. An instance that is one per process is seen by every request."
+  ],
+  "cases": [
+    {
+      "title": "Go net/http: DefaultClient",
+      "scenario": "net/http's DefaultClient is the default Client used by Get, Head and Post. The docs say a Client's Transport typically has internal state (cached TCP connections), so Clients should be reused instead of created as needed, and that Clients are safe for concurrent use by multiple goroutines.",
+      "sourceLabel": "Go standard library: net/http",
+      "sourceUrl": "https://pkg.go.dev/net/http#Client"
+    },
+    {
+      "title": ".NET: a static or singleton HttpClient",
+      "scenario": "Each HttpClient instance uses its own connection pool, and creating and disposing one per request can exhaust the available ports when the request rate is high. The .NET docs recommend a static or singleton HttpClient with PooledConnectionLifetime set so DNS changes are picked up too.",
+      "sourceLabel": "Microsoft Learn: HttpClient guidelines for .NET",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines"
+    },
+    {
+      "title": "AWS Lambda: initialize once outside the handler",
+      "scenario": "A Lambda function takes advantage of execution environment reuse by initializing SDK clients and database connections outside the handler, so later invocations processed by the same instance reuse them. The same page says not to store user data in the execution environment, to avoid data leaks across invocations.",
+      "sourceLabel": "AWS Lambda: Best practices",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Dependency Injection",
+      "slug": "dependency-injection",
+      "reason": "Used instead. Build one instance, but share it by handing it to the code that uses it instead of global access, and swap in another instance in tests."
+    },
+    {
+      "name": "Improper Instantiation",
+      "reason": "Prevented. The antipattern builds a client that should be created once and shared anew for every request; in this entry's recorded run that opened 100 new connections for 100 requests."
+    },
+    {
+      "name": "Flaky Test",
+      "reason": "Caused. The singleton's state stays between tests, so results vary with the order they run in."
+    },
+    {
+      "name": "Connection Pooling",
+      "slug": "connection-pooling",
+      "reason": "Used together. Each instance gets its own connection pool, so connections are reused only when one client holding the pool is kept per process."
+    }
+  ]
+}

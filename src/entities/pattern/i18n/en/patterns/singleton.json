@@ -1,0 +1,5 @@
+{
+  "summary": "Keeps one instance and uses the same one everywhere.",
+  "description": "A GoF creational pattern: a class has only one instance and a global point of access to it, usually created lazily on first use. In Go that is a package-level variable built with sync.OnceValue; in TypeScript a module-level instance. It saves rebuilding expensive objects such as HTTP clients, at the cost of hidden global state: the dependency doesn't show in signatures and tests that change it affect each other. Local runs on a small Go lab count the connections a per-request client opens, catch unsynchronized lazy initialization with the race detector, and make tests order-dependent until the instance is injected.",
+  "aliases": ["single instance", "global instance", "sync.Once", "lazy initialization"]
+}

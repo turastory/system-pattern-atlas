@@ -1,0 +1,57 @@
+date	2026-12-07
+node	v24.21.0
+go	go1.26.0
+typescript	6.0.3
+eslint	10.15.0
+golangci_lint	2.15.0
+rule_points	1500
+rule_mixed_copies	2
+rule_layered_copies	1
+rule_before_mixed	gold/gold
+rule_before_layered	gold/gold
+rule_one_copy_mixed	silver/gold
+rule_mixed_files_edited	app.ts,cli.ts
+rule_layered_files_edited	business/member.ts
+rule_after_mixed	silver/silver
+rule_after_layered	silver/silver
+ts_closed_business_methods	6
+ts_closed_pass_through	3
+ts_closed_pass_through_names	listMembers,renameMember,deleteMember
+ts_closed_presentation_files_importing_data	0
+ts_open_business_methods	3
+ts_open_pass_through	0
+ts_open_presentation_files_importing_data	memberController.ts,report.ts
+ts_open_files_edited	main.ts,business/memberService.ts,presentation/memberController.ts,presentation/report.ts
+go_business_methods	6
+go_pass_through_names	Find,Rename,Delete
+go_pass_through	3
+field_mixed_files_edited	app.ts
+field_mixed_lines	7
+field_layered_files_edited	business/memberService.ts,data/memberRepository.ts,presentation/dto.ts,presentation/memberController.ts
+field_layered_files_count	4
+field_layered_lines	22
+field_layered_layers	business,data,presentation
+field_layered_response_nickname	kk
+field_mixed_response_nickname	kk
+tsc_base_errors	0
+tsc_field_errors	0
+tsc_relaxed_errors	0
+upward_tsc_errors	0
+base_closed_eslint_errors	0
+base_closed_eslint_messages	-
+upward_closed_eslint_errors	1
+upward_closed_eslint_messages	src/data/memberRepository.ts:4 no-restricted-imports
+relaxed_closed_eslint_errors	2
+relaxed_closed_eslint_messages	src/presentation/memberController.ts:3 no-restricted-imports;src/presentation/report.ts:3 no-restricted-imports
+relaxed_open_eslint_errors	0
+relaxed_open_eslint_messages	-
+upward_open_eslint_errors	1
+upward_open_eslint_messages	src/data/memberRepository.ts:4 no-restricted-imports
+go_config_verify	ok
+go_base_build	ok
+go_base_lint	0 issues.
+go_upward_build	ok
+go_upward_lint	data/repository.go:7:2: import 'example.com/layers/presentation/dto' is not allowed from list 'data': data access does not import presentation types (depguard)
+go_cycle_build	imports example.com/layers/business from controller.go: import cycle not allowed
+go_bench_through_layers_ns	19.67
+go_bench_repository_direct_ns	19.82

@@ -1,0 +1,5 @@
+{
+  "summary": "Leaves the choice of which object to create to a subclass or a function.",
+  "description": "A GoF creational pattern: the creator calls a factory method instead of building the product itself, and a subclass decides which concrete product it returns. In Go the same structure is a function that returns an interface, held where the code that needs the product can call it. A new required field or a new product type then changes the factory instead of every caller, and tests can put in a fake. Local runs on a small Go lab count the files two changes touch with and without a factory method, reproduce a missed call site that still compiles, and benchmark the factory call.",
+  "aliases": ["Virtual Constructor", "factory", "factory function", "constructor function"]
+}

@@ -1,0 +1,64 @@
+{
+  "origin": "Martin Fowler named it in a 2004 article. The lightweight containers of the time talked about Inversion of Control, which he found too generic a term and confusing, and after a lot of discussion with various IoC advocates they settled on the name Dependency Injection.",
+  "whenToUse": [
+    "When tests must swap a database or an external API for a fake. A dependency taken in the constructor is one a test can pass a fake for. In this entry's recorded runs, a signup service that builds its own dependencies passed 1 of 6 tests with no infrastructure, and the version with fakes injected passed all 6. The median of one set was 16.165 ms for the version that builds its own dependencies with the database and mail API up, and 0.010 ms with fakes injected.",
+    "When a value such as the time must be fixed to test. If a class reads the system clock itself, a test cannot choose the date. In this entry's recorded runs, the test of a 14-day trial across a leap day failed only in the version that builds its own dependencies, even with all the infrastructure up.",
+    "When several classes use the same implementation and it may change. Picking the implementation moves to one composition root. In this entry's recorded runs, sending mail to an outbox table instead edited 3 service files in the version that builds its own dependencies and only main.ts in the injected one."
+  ],
+  "whenNotToUse": [
+    "When data or configuration values become things to inject. Microsoft's .NET guidelines say to avoid storing data and configuration directly in the service container, for example a user's shopping cart, and to use the options pattern for configuration. Injection is for swapping objects with behaviour.",
+    "When constructor arguments keep growing. Injection shows dependencies; it does not reduce them. Microsoft says a class with many injected dependencies might have too many responsibilities, and suggests moving some of them into new classes.",
+    "When a container comes into a small program whose wiring is a few lines. The Go blog gives large applications, whose dependency graphs produce a big block of order-dependent initialization code, as the reason Wire exists. In this entry's recorded runs, manual wiring took 15 lines, and wiring the same graph through the lab's container took 18 lines of registrations plus 26 lines of container."
+  ],
+  "cases": [
+    {
+      "title": "ASP.NET Core: a built-in container, and no service locator",
+      "scenario": "ASP.NET Core does constructor injection with its built-in service container. The .NET guidelines say to avoid direct instantiation of dependent classes within services, and to avoid the service locator pattern, such as calling GetService to obtain a service instance when you can use DI instead. A singleton that holds a scoped service captive surfaces as an InvalidOperationException when scope validation is on.",
+      "sourceLabel": "Microsoft Learn: Dependency injection guidelines",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines"
+    },
+    {
+      "title": "NestJS: an IoC container that resolves by type",
+      "scenario": "NestJS has a built-in IoC container that manages the relationships between providers, and resolves dependencies by the types written in a constructor such as constructor(private catsService: CatsService). A provider carries @Injectable() and is registered in the providers array of a module. If a dependency refers to something that does not exist at runtime, the application fails at startup with a Nest can't resolve dependencies error.",
+      "sourceLabel": "NestJS docs: Providers",
+      "sourceUrl": "https://docs.nestjs.com/providers"
+    },
+    {
+      "title": "Go Wire: compile-time dependency injection",
+      "scenario": "Wire, from the Go Cloud team, uses code generation rather than reflection or service locators to wire the dependency graph. Providers are ordinary Go functions that provide values given their dependencies, and the generated injector calls them in dependency order. Problems like forgetting a dependency become compile-time errors, not run-time errors. The repository was archived on 25 August 2025 and is no longer maintained.",
+      "sourceLabel": "The Go Blog: Compile-time Dependency Injection With Go Cloud's Wire",
+      "sourceUrl": "https://go.dev/blog/wire"
+    },
+    {
+      "title": "Android: an architecture guide that recommends Hilt",
+      "scenario": "Android's guide to app architecture presents dependency injection, where classes define their dependencies without constructing them and another class provides them at runtime, next to the service locator, a registry classes obtain their dependencies from. It recommends the dependency injection pattern and the Hilt library, and says Hilt provides compile-time verification of dependencies.",
+      "sourceLabel": "Android Developers: Guide to app architecture",
+      "sourceUrl": "https://developer.android.com/topic/architecture"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Singleton",
+      "slug": "singleton",
+      "reason": "Instead of global access, inject the one instance you create and share it, and swap it in tests. Microsoft's guidelines say to avoid global state and stateful static classes and to use singleton services instead."
+    },
+    {
+      "name": "Hexagonal Architecture",
+      "slug": "hexagonal-architecture",
+      "reason": "Used together. Which adapter plugs into a port is decided by injection in the composition root."
+    },
+    {
+      "name": "Layered Architecture",
+      "slug": "layered-architecture",
+      "reason": "Used together. Passing each layer's implementation in from the composition root lets tests replace the data access layer with a fake."
+    },
+    {
+      "name": "Test Double",
+      "reason": "Used together. A dependency that comes from outside is easy to replace with a fake object in a test."
+    },
+    {
+      "name": "Strategy",
+      "reason": "Used together. Constructor injection decides which strategy an object uses."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "summary": "Creates a family of objects that fit together without naming their concrete classes.",
+  "description": "A GoF creational pattern: an abstract factory declares one operation per kind of product, and a concrete factory for each family creates that family's products. A client built from one factory can't mix products from different families, and switching families means switching one factory. The cost is that adding a kind of product changes the factory interface and every concrete factory. Local runs on a small Go lab show a mixed blob store and queue losing jobs, count the files a new family and a new kind of product change, and check a config schema that allows one family setting.",
+  "aliases": ["Kit", "product family"]
+}

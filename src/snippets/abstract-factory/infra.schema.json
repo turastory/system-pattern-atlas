@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/media/infra.schema.json",
+  "title": "Media app infrastructure",
+  "description": "The deployment picks one product family. There is no setting per product, so a config can't pair a blob store from one family with a queue from another.",
+  "type": "object",
+  "required": ["infra"],
+  "properties": {
+    "infra": {
+      "type": "object",
+      "required": ["family"],
+      "additionalProperties": false,
+      "properties": {
+        "family": {
+          "description": "cloud: shared object store and queue for every host. local: one host's disk. memory: one process, for tests.",
+          "enum": ["cloud", "local", "memory"]
+        }
+      }
+    }
+  }
+}

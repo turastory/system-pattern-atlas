@@ -1,0 +1,34 @@
+date	2026-12-07
+go	go1.26.0
+cpu	Apple M4 Pro
+count_direct-before	construct_files=5 construct_sites=5 tests=5 listener_tests=5 list=services/alert.go:1,services/digest.go:1,services/invoice.go:1,services/reset.go:1,services/signup.go:1
+count_direct-field	construct_files=5 construct_sites=5 tests=5 listener_tests=5 list=services/alert.go:1,services/digest.go:1,services/invoice.go:1,services/reset.go:1,services/signup.go:1
+count_direct-product	construct_files=5 construct_sites=10 tests=6 listener_tests=6 list=services/alert.go:2,services/digest.go:2,services/invoice.go:2,services/reset.go:2,services/signup.go:2
+count_factory-before	construct_files=1 construct_sites=1 tests=6 listener_tests=0 list=mail/mail.go:1
+count_factory-field	construct_files=1 construct_sites=1 tests=6 listener_tests=0 list=mail/mail.go:1
+count_factory-product	construct_files=1 construct_sites=2 tests=7 listener_tests=0 list=mail/mail.go:2
+count_direct-missed	construct_files=5 construct_sites=5 tests=5 listener_tests=5 list=services/alert.go:1,services/digest.go:1,services/invoice.go:1,services/reset.go:1,services/signup.go:1
+change_direct_field	files=8 code_files=7 service_files=5 added=28 removed=14 list=config/config.go:+6-3,mail/smtp/smtp.go:+15-5,services/alert.go:+1-1,services/digest.go:+1-1,services/invoice.go:+1-1,services/reset.go:+1-1,services/services_test.go:+2-1,services/signup.go:+1-1
+change_direct_product	files=8 code_files=7 service_files=5 added=95 removed=0 list=config/config.go:+3-0,mail/sendapi/sendapi.go:+34-0,services/alert.go:+5-0,services/digest.go:+5-0,services/invoice.go:+5-0,services/reset.go:+5-0,services/services_test.go:+33-0,services/signup.go:+5-0
+change_factory_field	files=4 code_files=3 service_files=0 added=25 removed=11 list=config/config.go:+6-3,mail/mail.go:+1-1,mail/mail_test.go:+3-2,mail/smtp/smtp.go:+15-5
+change_factory_product	files=4 code_files=3 service_files=0 added=53 removed=0 list=config/config.go:+3-0,mail/mail.go:+4-0,mail/mail_test.go:+12-0,mail/sendapi/sendapi.go:+34-0
+test_direct-before	PASS
+test_direct-field	PASS
+test_direct-product	PASS
+test_factory-before	PASS
+test_factory-field	PASS
+test_factory-product	PASS
+missed_direct	build=PASS failing_tests=TestSendInvoice error=smtp:_Timeout_must_be_positive
+golangci_lint	2.15.0
+lint_config_verify	OK
+lint_direct-before	exit=1 depguard=5 exhaustruct=0
+lint_direct-field	exit=1 depguard=5 exhaustruct=0
+lint_direct-product	exit=1 depguard=10 exhaustruct=0
+lint_factory-before	exit=0 depguard=0 exhaustruct=0
+lint_factory-field	exit=0 depguard=0 exhaustruct=0
+lint_factory-product	exit=0 depguard=0 exhaustruct=0
+lint_direct-missed	exit=1 depguard=5 exhaustruct=1
+bench_Literal	runs=6 median_ns=1.85 min_ns=1.84 max_ns=1.88 bytes=0 allocs=0
+bench_FactoryCall	runs=6 median_ns=1.75 min_ns=1.74 max_ns=1.79 bytes=0 allocs=0
+bench_FactoryField	runs=6 median_ns=15.84 min_ns=15.59 max_ns=17.50 bytes=48 allocs=1
+escape_factory	1 inlinable, 1 inlined call

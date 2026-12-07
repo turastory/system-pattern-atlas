@@ -1,0 +1,24 @@
+date	2026-12-07
+go	go1.26.0
+cpu	Apple M4 Pro
+conns	requests=100 per_request_conns=100 shared_conns=1
+trials_lazy	variant=lazy gomaxprocs=14 trials=200 goroutines=8 trials_built_more_than_once=190 max_built=8 max_distinct_seen=8
+race_lazy	exit=66 data_race_reports=4 stack_frames_in_lazy_Instance=6
+trials_once	variant=once gomaxprocs=14 trials=200 goroutines=8 trials_built_more_than_once=0 max_built=1 max_distinct_seen=1
+race_once	exit=0 data_race_reports=0 stack_frames_in_lazy_Instance=0
+alone_TestClassicFlowByDefault	PASS
+alone_TestNewFlowWhenEnabled	PASS
+alone_TestReceiptV1ByDefault	PASS
+together_globalcheckout	FAIL failed_tests=1
+shuffle_globalcheckout	seeds=1-20 pass=8 fail=12 failing_seeds=2,3,4,5,7,9,11,13,14,16,18,20
+together_injectedcheckout	PASS failed_tests=0
+shuffle_injectedcheckout	seeds=1-20 pass=20 fail=0 failing_seeds=none
+golangci_lint	2.15.0
+lint_config_verify	OK
+lint_globalflags	exit=1 issues=1
+lint_globalcheckout	exit=0 issues=0
+lint_flags	exit=0 issues=0
+lint_injectedcheckout	exit=0 issues=0
+lint_lazy	exit=1 issues=2
+lint_once	exit=1 issues=2
+lint_conns	exit=1 issues=1

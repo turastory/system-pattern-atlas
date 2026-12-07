@@ -58,6 +58,7 @@
     },
     {
       "name": "Facade",
+      "slug": "facade",
       "reason": "A gateway is similar to a facade in front of a group of services. Chris Richardson describes the API gateway as similar to the Facade pattern from object-oriented design. To hide modules inside one process, a facade in code is enough."
     }
   ]

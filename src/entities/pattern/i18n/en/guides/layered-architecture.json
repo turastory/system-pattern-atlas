@@ -1,0 +1,60 @@
+{
+  "whenToUse": [
+    "When screen, rule and storage code grow tangled in one place. Fowler gives reducing the scope of attention as the main reason to split presentation, domain logic and data access. The boundaries also become places to substitute implementations and to add tests.",
+    "When several entry points need the same rule. With the rule in one place in the business layer, HTTP and a batch job call the same code. In this entry's recorded runs, the version with two copies of the rule left a 1,500-point member silver over HTTP and gold in the report after one copy changed, while the layered version edited one file and both said silver.",
+    "When the team has to start right away with a structure it knows. Azure Architecture Center lists among the benefits of the N-tier style that it requires less learning curve for most developers and follows a natural evolution from the traditional application model."
+  ],
+  "whenNotToUse": [
+    "When most requests pass CRUD straight through. Azure says a middle tier that only performs basic create, read, update, delete operations adds latency and complexity without delivering meaningful value. In this entry's recorded runs, 3 of the 6 business methods in closed layers only forwarded the repository call.",
+    "When business rules must be tested without a database. In traditional layering, compile-time dependencies run from the top to the bottom, so the business layer depends on data access implementation details. Microsoft says testing business logic in such an architecture is often difficult, requiring a test database, and recommends Clean Architecture, which inverts the dependency.",
+    "When the system is large enough to split by feature. Fowler says top-level namespaces such as view, model and data are OK for smaller systems, and that larger ones should split the top level into domain-oriented modules which are internally layered."
+  ],
+  "cases": [
+    {
+      "title": "Microsoft .NET: N-Layer with UI, BLL and DAL",
+      "scenario": "Microsoft's ASP.NET Core architecture guide names UI, BLL (Business Logic Layer) and DAL (Data Access Layer) as the most common organization into layers. The UI interacts only with the BLL and never calls the DAL directly, and only the BLL reaches persistence through the DAL. The same guide names the BLL's dependence on data access implementation details as the weakness of this layout, and its reference app eShopOnWeb uses Clean Architecture instead.",
+      "sourceLabel": "Microsoft Learn: Common web application architectures",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures"
+    },
+    {
+      "title": "Azure Architecture Center: closed and open layers",
+      "scenario": "Azure's N-tier architecture style says a higher layer can use services in a lower layer, but not the other way round. In a closed layer architecture a layer can only call the next layer immediately down; in an open layer architecture it can call any layer under it. Closed layers limit the dependencies between layers, but might create unnecessary network traffic when a layer only passes requests along. For physical tiers, the page says the relaxed approach, which lets requests skip tiers, has more couplings, which makes changes more difficult.",
+      "sourceLabel": "Azure Architecture Center: N-tier architecture style",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/n-tier"
+    },
+    {
+      "title": "Android: UI layer, data layer and an optional domain layer",
+      "scenario": "Android's guide to app architecture recommends at least two layers: a UI layer that displays data, and a data layer that contains the business logic and exposes data. The domain layer between them is optional, for complex logic or logic reused by several ViewModels. The guide says arrows in its diagrams represent dependencies between classes, for example the domain layer depending on data layer classes.",
+      "sourceLabel": "Android Developers: Guide to app architecture",
+      "sourceUrl": "https://developer.android.com/topic/architecture"
+    },
+    {
+      "title": "ArchUnit: layer rules checked in a test",
+      "scenario": "The Java library ArchUnit defines Controller, Service and Persistence layers by package with layeredArchitecture(), and checks in a unit test that Service may only be accessed by Controller and Persistence only by Service. A dependency that breaks the rule fails the test. Go's depguard and ESLint's no-restricted-imports do the same per import.",
+      "sourceLabel": "ArchUnit User Guide: Layer Checks",
+      "sourceUrl": "https://www.archunit.org/userguide/html/000_Index.html#_layer_checks"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Hexagonal Architecture",
+      "slug": "hexagonal-architecture",
+      "reason": "Instead of the domain depending on the data access layer, ports turn the dependency around. Business rules can then be tested without a database."
+    },
+    {
+      "name": "Clean Architecture",
+      "slug": "clean-architecture",
+      "reason": "Both split code into layers, but Clean Architecture inverts the dependency so that data access depends on the domain. Microsoft's guide defines interfaces in the Application Core and lets the Infrastructure layer implement them."
+    },
+    {
+      "name": "Dependency Injection",
+      "slug": "dependency-injection",
+      "reason": "Used together. Picking each layer's implementation in one place lets tests replace the data layer with a fake. Microsoft's guide does this wiring at application startup through dependency injection."
+    },
+    {
+      "name": "Repository",
+      "slug": "repository",
+      "reason": "Used together. It is a common way to build the data access layer: Microsoft's guide calls the Repository design pattern the most common way to abstract data access implementation code."
+    }
+  ]
+}

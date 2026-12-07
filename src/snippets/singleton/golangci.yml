@@ -1,0 +1,14 @@
+# Flag package-level variables and init functions, the usual homes of a singleton. Shared
+# objects are built in main and passed in; a test then builds its own and nothing leaks between
+# tests. Exceptions the linter already allows: "_", errors named err/Err, regexp.MustCompile,
+# //go:embed and a variable named version.
+version: "2"
+linters:
+  default: none
+  enable:
+    - gochecknoglobals
+    - gochecknoinits
+issues:
+  # Report every global: by default golangci-lint keeps 3 issues with the same text and 50 per linter.
+  max-same-issues: 0
+  max-issues-per-linter: 0
