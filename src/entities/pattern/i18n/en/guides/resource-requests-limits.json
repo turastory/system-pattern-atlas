@@ -1,0 +1,45 @@
+{
+  "whenToUse": [
+    "When several workloads share nodes. The scheduler places Pods by the sum of requests, and under CPU contention containers with larger requests get more CPU time. A container may use more than its request when the node has room.",
+    "When you must decide which Pods to keep when a node runs short of memory. The kubelet evicts Pods using more than their requests first and picks Guaranteed and Burstable Pods within their requests last. When the kernel's OOM killer picks, it adds oom_score_adj, set from the QoS class, to the share of memory used.",
+    "When one container's memory leak must not spread to the whole node. Past the memory limit the kernel stops a process in that container. If it is PID 1, the container ends as OOMKilled, and if the container is restartable the kubelet starts it again.",
+    "When an HPA scales on CPU utilization. Utilization is usage divided by the CPU request, so without a request the HPA cannot compute it."
+  ],
+  "whenNotToUse": [
+    "When a latency-sensitive service gets a CPU limit sized to its average use. The CPU limit sets the CPU time for each 100 ms period, and once it is used up execution pauses for the rest of the period. Even with the average far below the limit, short bursts past the period's quota raise tail latency.",
+    "When requests are set well above real use. The scheduler looks at the sum of requests, not at real use. Even on an idle node, a Pod stays Pending when the requests would exceed the allocatable amount.",
+    "When the runtime does not know the CPU limit. Go 1.24 and earlier set GOMAXPROCS to the node's logical CPUs, so more threads than the limit use up the quota early and get throttled. From Go 1.25 the default follows the cgroup CPU limit, unless the go.mod go version is 1.24 or lower."
+  ],
+  "cases": [
+    {
+      "title": "CPU throttling at Indeed",
+      "scenario": "Containers were heavily throttled while using little CPU, and high response times matched the periods of heavy throttling. The cause was a CFS quota expiration change in Linux 4.18; after the fix reached kernels 5.4 and later, one application's worst-case latency fell from over two seconds to 30 ms.",
+      "sourceLabel": "Indeed Engineering: Unthrottled: Fixing CPU Limits in the Cloud",
+      "sourceUrl": "https://engineering.indeedblog.com/blog/2019/12/unthrottled-fixing-cpu-limits-in-the-cloud/"
+    },
+    {
+      "title": "Uber automaxprocs",
+      "scenario": "A library that sets GOMAXPROCS to match the container CPU quota. On Uber's internal load balancer with a 200% quota, GOMAXPROCS 2 had a P99.9 of 26.38 ms and the default of 24 had 76.19 ms, with lower throughput.",
+      "sourceLabel": "GitHub: uber-go/automaxprocs",
+      "sourceUrl": "https://github.com/uber-go/automaxprocs"
+    },
+    {
+      "title": "Container-aware GOMAXPROCS in Go 1.25",
+      "scenario": "On Linux, when the cgroup CPU limit is below the logical CPU count, the GOMAXPROCS default is that limit rounded up, and it is updated periodically if the limit changes. CPU requests are not considered.",
+      "sourceLabel": "Go Blog: Container-aware GOMAXPROCS",
+      "sourceUrl": "https://go.dev/blog/container-aware-gomaxprocs"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Noisy Neighbor",
+      "slug": "noisy-neighbor",
+      "reason": "Requests and limits keep a Pod from taking the share of other Pods on the same node. Letting a container use spare CPU or capping it with a limit is a choice between the neighbor problem and tail latency."
+    },
+    {
+      "name": "Horizontal Pod Autoscaler",
+      "slug": "horizontal-pod-autoscaler",
+      "reason": "The HPA's CPU utilization is usage over the request. Only with requests set does the HPA change the number of Pods."
+    }
+  ]
+}

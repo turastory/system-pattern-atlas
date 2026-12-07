@@ -53,6 +53,7 @@
     },
     {
       "name": "Resource Requests and Limits",
+      "slug": "resource-requests-limits",
       "reason": "Sets CPU and memory requests and limits per Pod. One Pod cannot take another Pod's share on the same node."
     }
   ]

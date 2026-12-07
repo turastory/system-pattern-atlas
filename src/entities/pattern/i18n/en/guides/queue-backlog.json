@@ -43,6 +43,7 @@
     },
     {
       "name": "Horizontal Pod Autoscaler",
+      "slug": "horizontal-pod-autoscaler",
       "reason": "Adds consumer Pods based on a metric. It can compare an external metric with a target, adding spare capacity so recovery comes sooner."
     },
     {

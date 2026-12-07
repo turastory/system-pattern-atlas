@@ -1,0 +1,5 @@
+Summary: 1 resource found parsing stdin - Valid: 1, Invalid: 0, Errors: 0, Skipped: 0
+stdin - HorizontalPodAutoscaler web is invalid: problem validating schema. Check JSON formatting: jsonschema validation failed with 'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.0-standalone-strict/horizontalpodautoscaler-autoscaling-v2.json#' - at '/spec/metrics/0/resource/target': additional properties 'averageUtilisation' not allowed
+Summary: 1 resource found parsing stdin - Valid: 0, Invalid: 1, Errors: 0, Skipped: 0
+horizontalpodautoscaler.autoscaling/web created (server dry run)
+The HorizontalPodAutoscaler "web" is invalid: spec.behavior.scaleDown.stabilizationWindowSeconds: Invalid value: 7200: must be less than or equal to 3600

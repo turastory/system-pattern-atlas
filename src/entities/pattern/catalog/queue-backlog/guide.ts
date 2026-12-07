@@ -55,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "수평 파드 오토스케일러",
+      slug: "horizontal-pod-autoscaler",
       reason:
         "지표를 보고 소비자 파드 수를 늘립니다. 외부 지표를 목표값과 비교할 수 있어, 남는 처리 여력을 키워 회복을 앞당깁니다.",
     },

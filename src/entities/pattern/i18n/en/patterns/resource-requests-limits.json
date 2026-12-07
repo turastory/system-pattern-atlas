@@ -1,0 +1,18 @@
+{
+  "summary": "Requests are what the scheduler counts and limits are ceilings: past the memory limit a container is OOMKilled, past the CPU limit it is throttled.",
+  "description": "The CPU and memory requests and limits written for each Kubernetes container. The scheduler places a Pod on a node only while the requests already placed there plus the new Pod's stay within the node's allocatable amount. On Linux the CPU limit becomes the cgroup's cpu.max, CPU time per 100 ms period, and a container that uses it up waits for the next period. A process past the memory limit is stopped by the kernel's OOM killer, with the reason OOMKilled and exit code 137. How requests relate to limits sets the Pod's QoS class.",
+  "aliases": [
+    "requests",
+    "limits",
+    "OOMKilled",
+    "CPU throttling",
+    "cpu.max",
+    "cpu.stat",
+    "QoS class",
+    "Guaranteed",
+    "Burstable",
+    "BestEffort",
+    "GOMAXPROCS",
+    "CFS quota"
+  ]
+}

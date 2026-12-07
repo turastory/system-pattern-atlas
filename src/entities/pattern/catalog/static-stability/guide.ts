@@ -57,6 +57,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "수평 파드 오토스케일러",
+      slug: "horizontal-pod-autoscaler",
       reason:
         "부하에 맞춰 용량을 그때 늘릴 때 씁니다. 장애 때 필요한 용량을 오토스케일로 그때 만들지 않고 미리 갖춰 두는 쪽이 정적 안정성입니다.",
     },

@@ -44,6 +44,7 @@
     },
     {
       "name": "Horizontal Pod Autoscaler",
+      "slug": "horizontal-pod-autoscaler",
       "reason": "Use it to add capacity as the load grows. Static stability keeps the capacity a failure needs in advance instead of autoscaling it at the time."
     },
     {

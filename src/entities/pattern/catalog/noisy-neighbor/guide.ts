@@ -63,6 +63,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "리소스 요청과 제한",
+      slug: "resource-requests-limits",
       reason:
         "파드마다 CPU와 메모리의 요청값과 상한을 둡니다. 같은 노드의 다른 파드 몫을 침범하지 못합니다.",
     },

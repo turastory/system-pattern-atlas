@@ -1,0 +1,13 @@
+{
+  "summary": "Adds and removes Pods by watching a metric such as the Pods' CPU utilization.",
+  "description": "A Kubernetes controller that reads metrics every 15 s by default and changes the replica count of a workload such as a Deployment. CPU utilization is usage over the Pods' CPU requests, and the desired replicas are ceil(current replicas × current value / target value). Within 10% of the target it changes nothing, and when scaling down it follows the highest recommendation of the last 300 s by default. Until the metric rises and new Pods are Ready, the existing Pods take the load.",
+  "aliases": [
+    "HPA",
+    "HorizontalPodAutoscaler",
+    "autoscaling",
+    "averageUtilization",
+    "stabilizationWindowSeconds",
+    "metrics-server",
+    "autoscaler"
+  ]
+}

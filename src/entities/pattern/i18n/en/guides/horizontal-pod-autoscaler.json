@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "When a stateless service's load rises and falls over minutes. The HPA reads metrics every 15 s by default and sets the replicas to ceil(current replicas × current value / target value). It helps only when more Pods give more throughput.",
+    "When a metric other than CPU shows the load better. The HPA also scales on custom and external metrics. KEDA feeds values from event sources such as a Kafka topic to the HPA so it sets the number of consumer Pods.",
+    "When each Pod's CPU request matches its real use. CPU utilization is usage divided by the request, so the request is what utilization is measured against."
+  ],
+  "whenNotToUse": [
+    "When the service must absorb a spike that is over in tens of seconds. Until the metric rises, the HPA reads it on its next loop and new Pods are Ready, the existing Pods take the whole load. In the recorded local runs it took tens of seconds from the load rising to the HPA changing the replicas. Spare capacity kept in advance or load shedding covers that gap.",
+    "When containers have no CPU request. If any container lacks the request, CPU utilization is not defined and the HPA takes no action for that metric. In the recorded local run the HPA reported missing request for cpu and left 1 replica.",
+    "When clients hold connections open for long. L4 balancing such as kube-proxy picks a Pod when the connection is made, so keep-alive connections already open do not move to new Pods. In the recorded local run the new Pods got no requests.",
+    "When VPA works on the same CPU or memory metric. The GKE docs say not to use the HPA together with the standard VPA on CPU or memory. Nor can it scale workloads whose replica count cannot change, such as DaemonSets."
+  ],
+  "cases": [
+    {
+      "title": "Kubernetes HPA walkthrough",
+      "scenario": "An HPA with a 50% average target is set on php-apache, whose Pods request 200m CPU each. Within a minute or so of load, utilization shows 305% and the replicas go to 7.",
+      "sourceLabel": "Kubernetes Docs: HorizontalPodAutoscaler Walkthrough",
+      "sourceUrl": "https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/"
+    },
+    {
+      "title": "Google Kubernetes Engine HPA",
+      "scenario": "Scaling on a resource's utilization needs a request for that resource on every container. The scale-down stabilization defaults to 300 seconds, and with the Performance HPA profile on GKE 1.33 or later the recalculation period stays within 15 seconds for up to 5,000 HPA objects.",
+      "sourceLabel": "GKE Docs: Horizontal Pod autoscaling",
+      "sourceUrl": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler"
+    },
+    {
+      "title": "KEDA",
+      "scenario": "It watches an event source such as messages waiting in a Kafka topic and feeds the value to the HPA. The HPA decides scaling from 1 to N, and KEDA itself handles 0 to 1.",
+      "sourceLabel": "KEDA Docs: Scaling Deployments, StatefulSets and Custom Resources",
+      "sourceUrl": "https://keda.sh/docs/2.18/concepts/scaling-deployments/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Static Stability",
+      "slug": "static-stability",
+      "reason": "The capacity needed in a failure or a spike is kept ready in advance instead of being built by autoscaling at that moment. It trades the risk of waiting for new Pods for cost."
+    },
+    {
+      "name": "Load Shedding",
+      "slug": "load-shedding",
+      "reason": "Until new Pods are Ready, excess requests are dropped so the remaining Pods hold. Use it together with an HPA."
+    },
+    {
+      "name": "Horizontal and Vertical Scaling",
+      "slug": "horizontal-scaling",
+      "reason": "The HPA does horizontal scaling automatically from a metric. Throughput grows with the instances only when they share no state."
+    },
+    {
+      "name": "Resource Requests and Limits",
+      "slug": "resource-requests-limits",
+      "reason": "A CPU utilization target is a ratio to the Pods' requests. Set the requests to the real use so a 50% target means the headroom you intend."
+    }
+  ]
+}
