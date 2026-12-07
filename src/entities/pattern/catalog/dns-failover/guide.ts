@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "DNS 조회",
+      slug: "dns-resolution",
       reason:
         "DNS 장애 조치가 기대는 동작입니다. 리졸버가 응답을 TTL 동안 캐시하므로 전환 속도가 TTL에 묶입니다.",
     },

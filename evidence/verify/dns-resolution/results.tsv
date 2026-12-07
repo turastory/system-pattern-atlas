@@ -1,0 +1,742 @@
+date	bind	unbound	go	java	case	kind	at_ms	source	value	note
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	config				case=walk delay=20ms api_ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	dig	0	cold	192	NOERROR a ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	dig	1508	warm	0	NOERROR a ttl=29
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	dig	2850	sibling	22	NOERROR www ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	dig	4741	warm2	1	NOERROR a ttl=25
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	upstream	30	root	. NS	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	upstream	52	root	root A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	upstream	74	root	ns.root A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	upstream	96	root	test A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	upstream	138	tld	app.test A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	upstream	181	auth	api.app.test A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	walk	upstream	2862	auth	www.app.test A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	config				case=stale delay=20ms api_ttl=10 warm_s=3 seconds=36
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	change	0	auth	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-3376	resolver	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-3053	resolver	a	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-2775	resolver	a	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-2501	resolver	a	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-2229	resolver	a	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-1960	resolver	a	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-1689	resolver	a	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-1416	resolver	a	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-1139	resolver	a	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-851	resolver	a	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-574	resolver	a	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-297	resolver	a	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-20	resolver	a	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	273	resolver	a	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	559	resolver	a	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	837	resolver	a	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	1107	resolver	a	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	1379	resolver	a	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	1652	resolver	a	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	1926	resolver	a	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	2205	resolver	a	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	2487	resolver	a	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	2780	resolver	a	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	3049	resolver	a	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	3325	resolver	a	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	3626	resolver	a	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	3962	resolver	a	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	4249	resolver	a	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	4545	resolver	a	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	4826	resolver	a	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	5114	resolver	a	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	5393	resolver	a	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	5664	resolver	a	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	5956	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	6234	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	6510	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	6780	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	7052	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	7323	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	7596	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	7868	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	8139	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	8413	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	8689	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	8959	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	9236	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	9511	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	9785	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	10065	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	10342	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	10644	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	10940	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	11210	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	11484	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	11760	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	12031	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	12300	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	12569	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	12840	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	13110	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	13378	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	13655	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	13935	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	14220	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	14499	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	14779	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	15058	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	15329	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	15597	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	15869	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	16160	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	16433	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	16707	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	16980	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	17255	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	17524	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	17795	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	18063	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	18336	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	18607	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	18882	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	19166	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	19442	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	19719	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	19995	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	20265	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	20537	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	20811	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	21084	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	21353	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	21627	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	21899	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	22169	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	22443	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	22713	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	22994	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	23285	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	23615	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	23897	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	24172	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	24441	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	24712	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	24985	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	25257	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	25528	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	25795	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	26064	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	26332	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	26600	resolver	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	26868	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	27146	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	27433	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	27713	resolver	b	NOERROR ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	27984	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	28253	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	28525	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	28800	resolver	b	NOERROR ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	29078	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	29353	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	29624	resolver	b	NOERROR ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	29899	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	30186	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	30521	resolver	b	NOERROR ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	30847	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	31271	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	31572	resolver	b	NOERROR ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	31843	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	32113	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	32385	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	32659	resolver	b	NOERROR ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	32929	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	33205	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	33475	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	33750	resolver	b	NOERROR ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	34023	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	34297	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	34567	resolver	b	NOERROR ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	34836	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	35107	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	35376	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	35646	resolver	b	NOERROR ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-3227	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-2902	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-2604	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-2312	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-2021	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-1729	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-1431	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-1137	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-840	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-541	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	-243	auth	a	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	57	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	355	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	656	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	946	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	1241	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	1544	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	1840	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	2139	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	2464	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	2779	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	3072	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	3385	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	3722	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	4050	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	4358	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	4675	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	5050	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	5353	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	5649	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	5977	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	6273	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	6562	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	6857	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	7149	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	7442	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	7734	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	8030	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	8322	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	8617	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	8920	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	9235	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	9524	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	9815	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	10106	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	10402	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	10711	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	11025	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	11316	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	11617	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	11909	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	12199	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	12491	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	12784	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	13081	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	13376	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	13670	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	13964	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	14260	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	14549	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	14839	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	15128	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	15417	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	15706	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	15997	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	16289	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	16584	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	16878	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	17174	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	17462	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	17750	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	18038	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	18328	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	18619	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	18910	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	19203	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	19496	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	19787	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	20081	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	20374	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	20664	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	20955	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	21244	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	21535	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	21833	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	22133	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	22433	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	22725	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	23028	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	23356	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	23658	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	23955	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	24248	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	24537	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	24829	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	25120	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	25409	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	25697	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	25987	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	26277	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	26567	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	26866	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	27172	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	27468	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	27764	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	28055	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	28345	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	28636	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	28929	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	29223	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	29515	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	29806	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	30100	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	30442	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	30791	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	31143	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	31463	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	31755	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	32050	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	32357	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	32651	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	32940	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	33231	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	33520	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	33808	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	34098	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	34389	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	34680	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	34971	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	35260	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	poll	35549	auth	b	NOERROR ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-3661	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-3185	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-2931	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-2678	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-2427	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-2175	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-1924	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-1673	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-1420	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-1169	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-917	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-665	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-414	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-163	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	92	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	345	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	601	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	852	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	1103	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	1355	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	1607	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	1859	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	2111	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	2365	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	2617	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	2869	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	3128	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	3383	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	3638	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	3891	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	4144	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	4395	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	4649	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	4907	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	5160	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	5412	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	5663	go	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	5915	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	6212	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	6463	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	6719	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	6971	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	7222	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	7474	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	7725	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	7976	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	8228	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	8479	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	8730	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	8981	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	9232	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	9484	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	9736	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	9987	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	10239	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	10492	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	10748	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	11003	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	11254	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	11506	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	11757	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	12009	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	12260	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	12511	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	12763	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	13015	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	13267	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	13518	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	13769	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	14021	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	14272	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	14523	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	14775	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	15027	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	15278	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	15529	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	15781	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	16032	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	16304	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	16555	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	16806	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	17058	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	17309	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	17561	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	17812	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	18063	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	18314	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	18565	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	18817	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	19069	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	19320	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	19571	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	19823	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	20074	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	20325	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	20577	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	20828	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	21080	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	21331	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	21582	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	21834	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	22086	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	22338	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	22590	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	22841	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	23093	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	23344	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	23599	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	23851	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	24102	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	24353	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	24605	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	24856	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	25107	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	25358	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	25609	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	25861	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	26154	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	26406	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	26657	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	26909	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	27161	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	27413	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	27665	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	27917	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	28168	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	28420	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	28671	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	28922	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	29174	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	29428	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	29679	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	29931	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	30182	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	30434	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	30689	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	30949	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	31251	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	31503	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	31754	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	32007	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	32261	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	32512	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	32764	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	33015	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	33267	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	33519	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	33770	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	34021	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	34272	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	34524	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	34775	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	35027	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	35278	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	35529	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	35781	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	36033	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	36327	go	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-3076	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-2800	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-2549	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-2299	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-2048	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-1797	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-1546	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-1295	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-1043	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-793	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-542	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-291	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	-40	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	211	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	463	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	716	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	966	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	1217	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	1470	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	1721	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	1972	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	2223	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	2474	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	2727	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	2978	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	3228	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	3480	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	3733	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	3996	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	4249	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	4501	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	4757	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	5020	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	5272	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	5523	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	5775	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	6026	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	6277	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	6528	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	6779	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	7031	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	7281	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	7532	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	7783	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	8034	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	8285	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	8537	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	8789	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	9040	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	9291	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	9542	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	9793	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	10044	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	10294	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	10546	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	10803	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	11055	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	11306	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	11557	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	11808	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	12060	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	12311	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	12563	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	12814	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	13065	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	13316	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	13567	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	13818	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	14069	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	14320	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	14571	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	14821	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	15072	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	15326	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	15576	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	15827	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	16078	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	16329	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	16579	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	16831	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	17081	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	17333	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	17584	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	17835	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	18086	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	18337	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	18588	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	18839	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	19091	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	19342	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	19593	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	19844	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	20094	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	20345	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	20596	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	20847	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	21097	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	21348	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	21599	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	21850	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	22103	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	22354	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	22607	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	22858	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	23109	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	23362	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	23612	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	23863	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	24114	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	24365	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	24615	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	24866	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	25117	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	25367	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	25618	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	25868	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	26123	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	26374	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	26624	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	26875	java	a	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	27126	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	27382	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	27635	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	27885	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	28136	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	28387	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	28637	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	28891	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	29142	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	29393	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	29644	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	29895	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	30147	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	30402	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	30662	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	30927	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	31248	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	31501	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	31752	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	32003	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	32254	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	32505	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	32755	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	33006	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	33257	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	33507	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	33758	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	34009	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	34260	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	34511	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	34762	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	35013	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	35264	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	35514	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	35765	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	36017	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	36268	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	36519	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	look	36770	java	b	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	client-config		java		networkaddress.cache.ttl=null java=21.0.13.1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	asked		go	316	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	stale	asked		java	4	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	config				case=negative delay=20ms soa_ttl=30 soa_minimum=10 seconds=14
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	change	0	auth	new	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	dig	-1810	first	189	NXDOMAIN
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-1444	resolver	-	NXDOMAIN ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-1173	resolver	-	NXDOMAIN ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-900	resolver	-	NXDOMAIN ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-625	resolver	-	NXDOMAIN ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-343	resolver	-	NXDOMAIN ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-73	resolver	-	NXDOMAIN ttl=9
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	220	resolver	-	NXDOMAIN ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	512	resolver	-	NXDOMAIN ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	789	resolver	-	NXDOMAIN ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	1060	resolver	-	NXDOMAIN ttl=8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	1331	resolver	-	NXDOMAIN ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	1603	resolver	-	NXDOMAIN ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	1874	resolver	-	NXDOMAIN ttl=7
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	2147	resolver	-	NXDOMAIN ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	2424	resolver	-	NXDOMAIN ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	2696	resolver	-	NXDOMAIN ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	2965	resolver	-	NXDOMAIN ttl=6
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	3237	resolver	-	NXDOMAIN ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	3508	resolver	-	NXDOMAIN ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	3783	resolver	-	NXDOMAIN ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	4057	resolver	-	NXDOMAIN ttl=5
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	4326	resolver	-	NXDOMAIN ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	4596	resolver	-	NXDOMAIN ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	4869	resolver	-	NXDOMAIN ttl=4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	5139	resolver	-	NXDOMAIN ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	5410	resolver	-	NXDOMAIN ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	5680	resolver	-	NXDOMAIN ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	5951	resolver	-	NXDOMAIN ttl=3
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	6223	resolver	-	NXDOMAIN ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	6495	resolver	-	NXDOMAIN ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	6765	resolver	-	NXDOMAIN ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	7036	resolver	-	NXDOMAIN ttl=2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	7310	resolver	-	NXDOMAIN ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	7590	resolver	-	NXDOMAIN ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	7869	resolver	-	NXDOMAIN ttl=1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	8150	resolver	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	8448	resolver	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	8739	resolver	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	9041	resolver	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	9315	resolver	new	NOERROR ttl=29
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	9586	resolver	new	NOERROR ttl=29
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	9856	resolver	new	NOERROR ttl=29
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	10124	resolver	new	NOERROR ttl=28
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	10391	resolver	new	NOERROR ttl=28
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	10659	resolver	new	NOERROR ttl=28
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	10930	resolver	new	NOERROR ttl=28
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	11197	resolver	new	NOERROR ttl=27
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	11465	resolver	new	NOERROR ttl=27
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	11732	resolver	new	NOERROR ttl=27
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	12007	resolver	new	NOERROR ttl=27
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	12279	resolver	new	NOERROR ttl=26
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	12558	resolver	new	NOERROR ttl=26
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	12839	resolver	new	NOERROR ttl=26
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	13122	resolver	new	NOERROR ttl=25
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	13399	resolver	new	NOERROR ttl=25
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	13680	resolver	new	NOERROR ttl=25
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	13956	resolver	new	NOERROR ttl=25
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-1212	auth	-	NXDOMAIN ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-918	auth	-	NXDOMAIN ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-625	auth	-	NXDOMAIN ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-328	auth	-	NXDOMAIN ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	-37	auth	-	NXDOMAIN ttl=10
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	258	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	549	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	846	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	1137	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	1426	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	1714	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	2005	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	2300	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	2590	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	2880	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	3179	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	3485	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	3783	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	4075	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	4365	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	4665	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	4955	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	5248	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	5543	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	5832	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	6122	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	6412	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	6711	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	7008	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	7306	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	7599	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	7894	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	8186	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	8480	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	8782	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	9082	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	9372	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	9660	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	9947	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	10235	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	10529	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	10819	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	11108	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	11398	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	11691	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	11993	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	12288	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	12583	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	12874	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	13165	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	13457	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	13747	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	poll	14040	auth	new	NOERROR ttl=30
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	upstream	-1630	auth	new.app.test A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	negative	upstream	8165	auth	new.app.test A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	config				case=ndots delay=20ms resolv=resolv-pod.conf
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	lookup	0	go	api.app.test	8
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	0	go	api.app.test.default.svc.cluster.local. AAAA	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	0	go	api.app.test.default.svc.cluster.local. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	0	go	api.app.test.svc.cluster.local. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	0	go	api.app.test.svc.cluster.local. AAAA	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	0	go	api.app.test.cluster.local. AAAA	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	0	go	api.app.test.cluster.local. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	0	go	api.app.test. AAAA	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	0	go	api.app.test. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	lookup	1871	go	api.app.test.	2
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	1871	go	api.app.test. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	1871	go	api.app.test. AAAA	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	lookup	3364	glibc	api.app.test	4
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	3364	glibc	api.app.test.default.svc.cluster.local. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	3364	glibc	api.app.test.svc.cluster.local. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	3364	glibc	api.app.test.cluster.local. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	3364	glibc	api.app.test. A	
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	lookup	4753	glibc	api.app.test.	1
+2026-12-07	9.20.30-1~deb13u1-Debian	1.26.2	go1.26.11	21.0.13.1	ndots	query	4753	glibc	api.app.test. A	

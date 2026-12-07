@@ -1,0 +1,70 @@
+{
+  "whenToUse": [
+    "When instances change often with deploys and scaling. A static list never learns of new instances and keeps sending to ones that are gone. In this entry's local run, all 75 requests the static-list client sent to b failed, and the newly started c got none.",
+    "When dead instances must leave the list on their own. Consul takes instances that fail their health check out of the passing list and DNS answers. In this entry's local run, a check every 1 s removed b at 0.72 s, and 6 requests failed in between.",
+    "When instances must leave during a deploy without failures. Deregistering before stopping lets clients drop the instance first. A Kubernetes EndpointSlice marks a pod that is being deleted as terminating and takes it out of ready."
+  ],
+  "whenNotToUse": [
+    "When you call a few targets whose addresses rarely change. Envoy also has a Static cluster type whose configuration names the addresses directly.",
+    "When changes must reach clients within a second but go through DNS caches. Consul DNS serves services with a TTL of 0 by default, but with a TTL set, a cache in front keeps returning removed instances for that TTL. In this entry's local run, a client behind a 5 s TTL cache kept sending to b for 1.69 s, and 15 requests failed.",
+    "When building a discovery client for every language is hard. microservices.io explains that client-side discovery couples clients to the registry and needs logic for each language. With server-side discovery, where a router or load balancer picks, the client code is simpler."
+  ],
+  "cases": [
+    {
+      "title": "HashiCorp Consul: finding services through DNS",
+      "scenario": "Consul answers names in the form [tag.]service.service.domain with the service's instances, and omits services that fail their health check or a node check. SRV records are served only when the client asks for them, and dns_config.service_ttl sets the TTL on service answers, 0 by default.",
+      "sourceLabel": "Consul docs: Perform static DNS queries",
+      "sourceUrl": "https://developer.hashicorp.com/consul/docs/discover/service/static"
+    },
+    {
+      "title": "HashiCorp Consul: blocking queries",
+      "scenario": "Sending X-Consul-Index back as index makes Consul hold the answer until something changes or the wait ends. wait defaults to 5 minutes, at most 10. The docs say a return is no guarantee of a change, that an index that goes backwards should be reset to 0, and that 1 should be used instead of an index of 0 or less.",
+      "sourceLabel": "Consul docs: Blocking queries",
+      "sourceUrl": "https://developer.hashicorp.com/consul/api-docs/features/blocking"
+    },
+    {
+      "title": "Netflix Eureka: heartbeats and the client cache",
+      "scenario": "Eureka clients renew their lease with a heartbeat every 30 seconds, and the server removes an instance it has not seen renew for 90 seconds. Clients fetch the registry, cache it and refresh it every 30 seconds, so changes can take up to 2 minutes to reach all clients. On shutdown a client sends a cancel request.",
+      "sourceLabel": "Eureka wiki: Understanding Eureka client server communication",
+      "sourceUrl": "https://github.com/Netflix/eureka/wiki/Understanding-eureka-client-server-communication"
+    },
+    {
+      "title": "Kubernetes: EndpointSlice conditions",
+      "scenario": "The control plane creates EndpointSlices for every Service with a selector, and kube-proxy routes by them. Endpoints carry serving, terminating and ready conditions, and ready is true when serving and not terminating.",
+      "sourceLabel": "Kubernetes docs: EndpointSlices",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/"
+    },
+    {
+      "title": "Envoy: discovery and health checks together",
+      "scenario": "Envoy finds cluster members through Static, Strict DNS, Logical DNS or EDS. It treats discovery as eventually consistent and combines it with health checks, removing a host only when it is absent from discovery and failing its health check.",
+      "sourceLabel": "Envoy docs: Service discovery",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/service_discovery"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Health Check",
+      "slug": "health-check",
+      "reason": "Used together. The registry removes instances that fail their health check from the list."
+    },
+    {
+      "name": "DNS Resolution",
+      "slug": "dns-resolution",
+      "reason": "What DNS-based discovery relies on. Resolver and runtime caches delay list changes by their TTL."
+    },
+    {
+      "name": "Liveness and Readiness Probes",
+      "slug": "liveness-readiness",
+      "reason": "Used together on Kubernetes. An EndpointSlice's serving condition follows the pod's Ready condition."
+    },
+    {
+      "name": "L4 vs L7 Load Balancer",
+      "slug": "l4-l7-load-balancer",
+      "reason": "The part that picks the instance in server-side discovery. microservices.io names AWS ELB as an example of a server-side discovery router."
+    },
+    {
+      "name": "Service mesh",
+      "reason": "Sidecar proxies take over discovery. Envoy receives endpoint lists from a management server through EDS."
+    }
+  ]
+}

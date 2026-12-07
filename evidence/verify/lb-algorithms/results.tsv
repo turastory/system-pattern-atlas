@@ -1,0 +1,21 @@
+date	2026-12-07
+nginx_image	nginx:stable-alpine
+nginx_version	1.30.8
+envoy_image	envoyproxy/envoy:v1.36.4
+lab_image	debian:trixie-slim
+nginx_t	nginx: configuration file /etc/nginx/nginx.conf test is successful
+envoy_validate	configuration '/etc/envoy/envoy.yaml' OK
+backends	a,b,c 10 ms; d 40 ms; 2 workers each
+load	Poisson 180 per second for 20 s, seed 1
+scenario	rate	seconds	requests	requests_abcd	max_inflight_abcd	errors	p50_ms	p99_ms	max_ms
+nginx-round-robin	180	20	3620	905,905,905,905	3,3,3,9	0	11.7	131.1	177.1
+nginx-least-conn	180	20	3620	1062,1048,1042,468	3,3,3,3	0	11.6	44.2	73.4
+nginx-random-two	180	20	3620	1018,1045,1025,532	3,3,3,3	0	11.7	48.6	80.6
+envoy-round-robin	180	20	3620	905,905,905,905	2,2,2,9	0	12.3	128.5	174.2
+envoy-least-request	180	20	3620	1009,1013,1015,583	4,5,4,5	0	12.3	66.3	96.2
+envoy-random	180	20	3620	873,889,929,929	5,4,5,23	0	12.6	368.4	465.7
+keys	keys	moved_share	to_new_share	after_spread
+nginx-hash	10000	0.8007	0.2026	a:1983,b:1994,c:2009,d:1988,e:2026
+nginx-hash-consistent	10000	0.1679	0.1679	a:2061,b:2190,c:2187,d:1883,e:1679
+envoy-ring-hash	10000	0.3052	0.2028	a:1982,b:2142,c:1970,d:1878,e:2028
+envoy-maglev	10000	0.1963	0.1952	a:2062,b:2009,c:1995,d:1982,e:1952

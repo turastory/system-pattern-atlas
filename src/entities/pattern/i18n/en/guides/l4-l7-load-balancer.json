@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "L4 when latency and processing cost matter most. The gRPC blog says an L3/L4 load balancer does very little processing, adds less latency than L7 and is cheaper. In this entry's runs the median latency was 0.26 ms through L4 and 0.39 ms through L7.",
+    "L7 when load varies a lot between connections. The gRPC blog recommends an application-level load balancer when RPC load varies a lot among connections. In this entry's runs, four connections split at L4 gave one backend half of the requests, while L7 split them evenly over three.",
+    "L7 when the path or headers decide where a request goes. The AWS Application Load Balancer evaluates listener rules in priority order to pick a target group. This entry's Envoy config retries 5xx on /api/ only.",
+    "L7 when retries depend on the response status. L4 only copies the response bytes, so it never sees the status code. In this entry's runs, with one backend answering only 503, L4 failed all 200 requests on that backend's connection, while L7 retries saved all 200 requests from a single client."
+  ],
+  "whenNotToUse": [
+    "When long-lived HTTP/2 or gRPC connections are split only at L4. The Kubernetes blog explains that gRPC multiplexes all requests over one connection, so connection-level balancing pins every request to a single pod. Request-level balancing in an L7 proxy or in the client is needed.",
+    "When the PROXY protocol is turned on for a port that does not expect it. The HAProxy specification says the receiver must be configured to expect the header and must not guess whether it is present. AWS warns that targets that cannot parse the header may fail, including their health checks.",
+    "When L7 retries are on and the limit on concurrent retries is ignored. Envoy caps a cluster's retries in flight with max_retries (3 by default). In this entry's runs, with four clients sending at once, the 130 retries over that limit simply failed."
+  ],
+  "cases": [
+    {
+      "title": "AWS: Network Load Balancer and Application Load Balancer",
+      "scenario": "NLB splits connections and ALB splits requests. NLB selects a target with a flow hash of the protocol, the source and destination IP addresses and ports, and the TCP sequence number, and routes each TCP connection to a single target for its life. ALB evaluates listener rules in priority order for each request, uses round robin by default, and can route requests from many clients to a target through a single backend connection.",
+      "sourceLabel": "AWS docs: How Elastic Load Balancing works",
+      "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+    },
+    {
+      "title": "Kubernetes: gRPC and connection-level balancing",
+      "scenario": "gRPC requests get pinned to one pod. gRPC is built on HTTP/2, which multiplexes all requests over a single long-lived TCP connection. With the connection-level balancing Kubernetes provides there is nothing left to balance once the connection is established, so the post says to shift from connection balancing to request balancing.",
+      "sourceLabel": "Kubernetes blog: gRPC Load Balancing on Kubernetes without Tears (2018)",
+      "sourceUrl": "https://kubernetes.io/blog/2018/11/07/grpc-load-balancing-on-kubernetes-without-tears/"
+    },
+    {
+      "title": "gRPC: L3/L4 and L7 proxy load balancers",
+      "scenario": "The gRPC blog compares the two levels. At L3/L4 the load balancer terminates the TCP connection, opens another to the chosen backend and simply copies the HTTP/2 and gRPC frames. At L7 it terminates and parses HTTP/2 and distributes the streams from one client among multiple backends. It recommends L3/L4 when latency is paramount and L7 when RPC load varies a lot among connections.",
+      "sourceLabel": "gRPC blog: gRPC Load Balancing (2017)",
+      "sourceUrl": "https://grpc.io/blog/grpc-load-balancing/"
+    },
+    {
+      "title": "Google: the Maglev network load balancer",
+      "scenario": "Google has served traffic through Maglev, a software L4 load balancer, since 2008. It combines consistent hashing with connection tracking so that packets of one connection reach the same backend. Responses skip Maglev through Direct Server Return, and one Maglev machine can saturate a 10Gbps link with small packets.",
+      "sourceLabel": "Eisenbud et al.: Maglev, A Fast and Reliable Software Network Load Balancer (NSDI 2016)",
+      "sourceUrl": "https://www.usenix.org/system/files/conference/nsdi16/nsdi16-paper-eisenbud.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Reverse Proxy",
+      "slug": "reverse-proxy",
+      "reason": "An L7 load balancer is a reverse proxy that spreads requests over several targets, so the two are often confused. Proxy behaviour such as client address headers, buffering and timeouts is covered there."
+    },
+    {
+      "name": "Load Balancing Algorithms",
+      "slug": "lb-algorithms",
+      "reason": "Used together. L4 or L7 decides the unit being balanced, and an algorithm such as round robin or least request decides which target gets each unit."
+    },
+    {
+      "name": "Health Check",
+      "slug": "health-check",
+      "reason": "Used together. Targets that fail their health check get no traffic. At L4, which cannot see status codes, the health check is what takes a broken target out."
+    },
+    {
+      "name": "TLS Handshake",
+      "slug": "tls-handshake",
+      "reason": "To split HTTPS at L7 the load balancer must terminate TLS and parse the requests, so it handshakes with the client itself. L4 can pass the encrypted bytes through."
+    },
+    {
+      "name": "Sticky Session",
+      "reason": "Keeps sending one user's requests to the same server. Cookie-based stickiness needs an L7 load balancer that parses HTTP."
+    }
+  ]
+}

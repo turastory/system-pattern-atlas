@@ -1,0 +1,17 @@
+{
+  "summary": "An L4 load balancer routes TCP connections, while an L7 load balancer routes HTTP requests using paths and headers.",
+  "description": "An L4 load balancer picks a target when a TCP connection opens and copies the bytes inside as they are. When connections live long, every request on one connection lands on one target, and with HTTP/2 and gRPC all requests can be pinned to a single backend. An L7 load balancer parses HTTP and picks a target per request, routes by path and retries a 5xx on another target. In return every request costs more processing, and backends must receive the client address separately, through the PROXY protocol or X-Forwarded-For. Local runs recorded with Envoy 1.36.4 come with it.",
+  "aliases": [
+    "NLB",
+    "ALB",
+    "Network Load Balancer",
+    "Application Load Balancer",
+    "tcp_proxy",
+    "connection-level load balancing",
+    "request-level load balancing",
+    "PROXY protocol",
+    "gRPC load balancing",
+    "layer 4 load balancer",
+    "layer 7 load balancer"
+  ]
+}

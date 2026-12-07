@@ -1,0 +1,17 @@
+{
+  "service": {
+    "name": "web",
+    "id": "web-a",
+    "address": "10.89.0.11",
+    "port": 8080,
+    "check": {
+      "id": "web-a-http",
+      "name": "HTTP on /health",
+      "http": "http://10.89.0.11:8080/health",
+      "interval": "1s",
+      "timeout": "500ms",
+      "failures_before_critical": 1,
+      "deregister_critical_service_after": "1m"
+    }
+  }
+}

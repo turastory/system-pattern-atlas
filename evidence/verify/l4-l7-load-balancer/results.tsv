@@ -1,0 +1,21 @@
+date	2026-12-07
+envoy_image	envoyproxy/envoy:v1.36.4
+envoy_version	1.36.4
+lab_image	debian:trixie-slim
+validate	configuration '/etc/envoy/envoy.yaml' OK
+retry_overflow_fail_l7_retry	130
+retry_overflow_fail_l7_retry_serial	0
+scenario	clients	requests_per_client	keepalive	requests_abc	conns_abc	failed	p50_ms	p99_ms	peer_seen	xff
+short-l4	4	200	false	267,266,267	267,266,267	0	3.04	12.69	lb	none
+keep-l4	4	200	true	200,400,200	1,2,1	0	0.47	4.78	lb	none
+keep-l7	4	200	true	267,266,267	2,2,2	0	0.85	9.65	lb	client
+fail-l4	4	200	true	200,400,200	1,2,1	200	0.56	4.61	lb	none
+fail-l7	4	200	true	267,266,267	0,0,2	267	0.59	2.29	lb	client
+fail-l7-retry	4	200	true	335,335,130	0,0,157	130	1.09	31.81	lb	client
+fail-l7-retry-serial	1	200	true	100,100,0	0,0,100	0	2.03	26.42	lb	client
+ip-l4	1	5	true	0,5,0	0,1,0	0	0.32	1.10	lb	none
+ip-l4-proxy-protocol	1	5	true	5,0,0	1,0,0	0	0.46	1.57	client	none
+ip-l7	1	5	true	2,1,2	0,0,1	0	0.35	1.79	lb	client
+cost-direct	1	2000	true	2000,0,0	1,0,0	0	0.11	1.11	client	none
+cost-l4	1	2000	true	0,2000,0	0,1,0	0	0.26	2.00	lb	none
+cost-l7	1	2000	true	667,666,667	0,0,0	0	0.39	5.56	lb	client

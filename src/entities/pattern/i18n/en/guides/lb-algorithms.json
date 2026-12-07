@@ -1,0 +1,71 @@
+{
+  "whenToUse": [
+    "Round robin when backends are alike and requests cost about the same. nginx, Envoy and AWS ALB all default to round robin. It does not count requests in flight, so late counts cannot mislead it.",
+    "Least request when backends differ in speed or requests vary in cost. In this entry's runs, with one of four backends four times slower, nginx's p99 was 131.1 ms with round robin and 44.2 ms with least_conn, which sent the slow backend fewer requests.",
+    "The power of two choices when there are several load balancers or the counts arrive late. In HAProxy's test with several sidecar load balancers per service, under moderate contention Power of Two had peak connection counts about 4% above Least Connections and about 30% below Round Robin and Random. With equal weights, Envoy's LEAST_REQUEST draws two random hosts and compares them by default.",
+    "A hash when the same key must reach the same server for a cache or a session to work. nginx's hash and Envoy's RING_HASH and MAGLEV pick the server from a key. In this entry's runs, adding a fifth server to four sent 80.07% of keys to a different server with nginx hash, 16.79% with hash consistent and 19.63% with Envoy MAGLEV."
+  ],
+  "whenNotToUse": [
+    "When a slow backend sits in the pool and round robin stays on. Round robin sends a slow server the same share, so its queue grows. In this entry's runs Envoy ROUND_ROBIN had a p99 of 128.5 ms and LEAST_REQUEST 66.3 ms.",
+    "When the only choice is a single random pick. HAProxy wrote that under high contention the load distribution of Random is disastrous, and concluded that Power of Two is always better than Random. In this entry's runs Envoy RANDOM had a p99 of 368.4 ms.",
+    "When load concentrates on a few keys and a hash splits it. A hash looks only at the key, not at the server's load, so only the server that gets a popular key gets busy. Bounded loads are covered in the consistent hashing entry."
+  ],
+  "cases": [
+    {
+      "title": "Envoy: two random choices in LEAST_REQUEST",
+      "scenario": "With equal weights, Envoy picks the host with the fewest active requests among N random hosts. N is choice_count, 2 by default (P2C). The docs say this is nearly as good as an O(N) full scan. With unequal weights it runs weighted round robin with weights that shrink as active requests grow.",
+      "sourceLabel": "Envoy docs: Supported load balancers (v1.36.4)",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/intro/arch_overview/upstream/load_balancing/load_balancers"
+    },
+    {
+      "title": "nginx: least_conn, random two, hash consistent",
+      "scenario": "nginx picks a method per upstream. The default is weighted round robin; least_conn passes a request to the server with the least number of active connections, and random two least_conn to the one of two random servers with fewer active connections. With hash, adding or removing a server may remap most keys, while consistent uses ketama consistent hashing so only a few keys move.",
+      "sourceLabel": "nginx docs: ngx_http_upstream_module",
+      "sourceUrl": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html"
+    },
+    {
+      "title": "HAProxy: testing Power of Two",
+      "scenario": "Algorithms were compared with six and twelve sidecar load balancers in front of each service. Under moderate contention Power of Two had peak connection counts about 30% lower than Random and Round Robin, and Least Connections about 4% lower than Power of Two. The post explains that multiple load balancers deciding independently risk choosing the same server and overloading it.",
+      "sourceLabel": "HAProxy blog: Test Driving Power of Two Random Choices Load Balancing",
+      "sourceUrl": "https://www.haproxy.com/blog/power-of-two-load-balancing"
+    },
+    {
+      "title": "Twitter Finagle: P2C as the default balancer",
+      "scenario": "Finagle clients distribute load with P2C by default. The algorithm picks two endpoints at random and selects the least loaded of the two. Because these balancers can degrade to random selection without sufficient concurrent load, Finagle also offers Aperture, which balances across a subset of servers.",
+      "sourceLabel": "Finagle docs: Clients, Load Balancing",
+      "sourceUrl": "https://twitter.github.io/finagle/guide/Clients.html"
+    },
+    {
+      "title": "Google: Maglev hashing",
+      "scenario": "Maglev gives each backend a preference list of lookup table positions and lets the backends take turns filling them. The numbers of entries different backends occupy differ by at most 1. Consistent hashing built for web caches prioritizes minimal disruption, while Maglev prioritizes even balance and tolerates a small number of disruptions.",
+      "sourceLabel": "Eisenbud et al.: Maglev, A Fast and Reliable Software Network Load Balancer (NSDI 2016)",
+      "sourceUrl": "https://www.usenix.org/system/files/conference/nsdi16/nsdi16-paper-eisenbud.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Consistent Hashing",
+      "slug": "consistent-hashing",
+      "reason": "Gives up some load balance to send the same key to the same target. Hash rings, virtual nodes and bounded loads are covered there."
+    },
+    {
+      "name": "L4 vs L7 Load Balancer",
+      "slug": "l4-l7-load-balancer",
+      "reason": "Used together. The load balancer's layer decides what the algorithm picks for: L4 runs it per connection, L7 per request."
+    },
+    {
+      "name": "Outlier Detection",
+      "slug": "outlier-detection",
+      "reason": "Used together. The algorithm picks among the candidates, and outlier detection takes hosts with frequent errors out of them for a while."
+    },
+    {
+      "name": "Tail Latency Amplification",
+      "slug": "tail-latency-amplification",
+      "reason": "An algorithm that sends a slow backend the same share adds that backend's queue to the latency tail. When one request waits on many servers, that tail shows up more often."
+    },
+    {
+      "name": "Sticky Session",
+      "reason": "Keeps sending one user's requests to the same server. Like a hash it picks a fixed target, and cookie-based stickiness needs an L7 load balancer."
+    }
+  ]
+}

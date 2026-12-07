@@ -1,0 +1,56 @@
+{
+  "whenToUse": [
+    "When you change the address of a record in use. Resolvers return the answer they cached before the change until its TTL ends. The Route 53 docs advise that when changing a domain that is already in use you specify a shorter value first, such as 300 seconds, and increase it after you confirm the new settings.",
+    "When a name may have been looked up before you create it. Per RFC 2308, resolvers cache NXDOMAIN for the lesser of the SOA's MINIMUM and the SOA's TTL. In this entry's local run the resolver kept answering NXDOMAIN for 8.15 s after the name was added.",
+    "When you run on a runtime that caches lookups itself, such as the JVM. Java's networkaddress.cache.ttl is implementation specific without a security manager, and the OpenJDK 21 default is 30 seconds. The AWS SDK for Java docs recommend 5 seconds.",
+    "When Kubernetes pods often look up names outside the cluster. A pod's resolv.conf uses ndots:5 and three search domains. In this entry's local run Go's resolver sent 8 queries for one lookup of api.app.test and 2 for the name with a final dot."
+  ],
+  "whenNotToUse": [
+    "When every client must move within seconds. Resolver caches and client caches each keep the old address for their TTL. Within one LAN, virtual IP failover does not wait for caches.",
+    "When you spread load over instances that come and go using DNS caches alone. Resolvers keep returning a removed instance for the TTL. Service discovery that receives registry changes as they happen fits better.",
+    "When you expect a very short TTL to solve it. The Route 53 docs explain that a longer TTL means fewer calls from resolvers and a lower bill. A short TTL brings more queries and a higher bill in turn. The TTL is honoured by resolvers, so it does not reach clients that cache on their own, such as the JVM."
+  ],
+  "cases": [
+    {
+      "title": "Kubernetes: a pod's resolv.conf and ndots:5",
+      "scenario": "The kubelet writes a resolv.conf for each pod, with the pod's namespace and the cluster domain in the search list and options ndots:5. Without a dnsPolicy, ClusterFirst is used, and dnsConfig options can change ndots.",
+      "sourceLabel": "Kubernetes docs: DNS for Services and Pods",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/"
+    },
+    {
+      "title": "Kubernetes: NodeLocal DNSCache",
+      "scenario": "A DNS caching agent runs on every node as a DaemonSet, and pods ask the cache on their own node. Skipping kube-proxy's DNAT and connection tracking reduces conntrack races, and the docs say negative caching can be re-enabled to cut queries to CoreDNS.",
+      "sourceLabel": "Kubernetes docs: Using NodeLocal DNSCache in Kubernetes Clusters",
+      "sourceUrl": "https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/"
+    },
+    {
+      "title": "Amazon Route 53: SOA minimum TTL and negative caching",
+      "scenario": "Route 53 sets how long resolvers cache NXDOMAIN and NODATA to the lesser of the SOA record's minimum TTL and the SOA record's TTL. The docs warn that raising it lowers the query bill, but if you delete a valid record and recreate it, users cannot reach the resource for longer.",
+      "sourceLabel": "Route 53 docs: NS and SOA records that Route 53 creates for a public hosted zone",
+      "sourceUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/SOA-NSrecords.html"
+    },
+    {
+      "title": "AWS SDK for Java: the JVM's DNS cache TTL",
+      "scenario": "The JVM caches DNS lookups for a set TTL. Some Java configurations never refresh DNS entries until the JVM restarts. AWS recommends setting networkaddress.cache.ttl to 5 seconds so applications pick up a resource's new IP address.",
+      "sourceLabel": "AWS SDK for Java docs: Set the JVM TTL for DNS name lookups",
+      "sourceUrl": "https://docs.aws.amazon.com/sdk-for-java/latest/developer-guide/jvm-ttl-dns.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "DNS Failover",
+      "slug": "dns-failover",
+      "reason": "Works on top of DNS resolution. It changes the record by a health check, so how fast it switches is bound by resolvers' TTL."
+    },
+    {
+      "name": "Service Discovery",
+      "slug": "service-discovery",
+      "reason": "Use it when the instance list changes often. DNS-based discovery goes through the caches described here, while watching the registry directly does not."
+    },
+    {
+      "name": "Virtual IP Failover",
+      "slug": "virtual-ip-failover",
+      "reason": "Use it to move an address within one LAN. The address the name points to stays the same, so it does not wait for DNS caches."
+    }
+  ]
+}

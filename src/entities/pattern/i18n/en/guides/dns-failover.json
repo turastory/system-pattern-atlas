@@ -53,6 +53,7 @@
     },
     {
       "name": "DNS Resolution",
+      "slug": "dns-resolution",
       "reason": "The behaviour DNS failover relies on. Resolvers cache answers for the TTL, so the switch is bound by the TTL."
     }
   ]

@@ -1,0 +1,15 @@
+{
+  "summary": "Dynamically finds the network addresses of available service instances and supplies them to the load balancer.",
+  "description": "Instances register their addresses in a registry, and a client or a load balancer gets the list of instances alive now and spreads requests over it. A static list cannot follow instances that change, and a list received through DNS lags by the caches' TTL. Getting changes as they happen, as with blocking queries, is fast, but an instance that dies without deregistering stays listed until a health check notices. The scenes replay local runs of Consul 1.22, Unbound 1.26 and Go 1.26 on one Docker VM.",
+  "aliases": [
+    "DNS-based discovery",
+    "EDS",
+    "Consul",
+    "service registry",
+    "client-side discovery",
+    "server-side discovery",
+    "blocking query",
+    "EndpointSlice",
+    "Eureka"
+  ]
+}

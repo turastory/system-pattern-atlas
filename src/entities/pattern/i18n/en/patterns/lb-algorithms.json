@@ -1,0 +1,16 @@
+{
+  "summary": "Strategies such as round robin, least request, and power of two choices that decide which upstream host receives each request.",
+  "description": "Round robin picks servers in turn and sends a slow server the same share, growing its queue. Least request picks the server with the fewest requests in flight and avoids slow servers, but when the counts arrive late or several load balancers decide independently, everyone can pile onto the same server. The power of two choices (P2C) picks the less busy of two random servers and gets close to a full scan without one. When the same key must reach the same server, a hash picks it, and consistent hashing moves fewer keys when servers are added. Local runs recorded with nginx 1.30.8 and Envoy 1.36.4 come with it.",
+  "aliases": [
+    "round robin",
+    "least request",
+    "least connections",
+    "least_conn",
+    "power of two choices",
+    "P2C",
+    "random two least_conn",
+    "LEAST_REQUEST",
+    "RING_HASH",
+    "MAGLEV"
+  ]
+}

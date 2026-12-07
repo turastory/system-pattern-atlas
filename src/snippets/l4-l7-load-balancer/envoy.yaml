@@ -1,0 +1,97 @@
+# Envoy v1.36: the same three backends behind an L4 and an L7 listener.
+# Checked with `envoy --mode validate` and run as is by the recorded runs of this entry
+# (research/verify/l4-l7-load-balancer/run.sh), where app-a, app-b and app-c are Docker hosts.
+static_resources:
+  listeners:
+    # L4: tcp_proxy picks a backend once per TCP connection and copies bytes both ways.
+    - name: l4
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10001 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.tcp_proxy
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+                stat_prefix: l4
+                cluster: app
+    # L4 again, but each upstream connection starts with a PROXY protocol header naming the client.
+    - name: l4_proxy_protocol
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10002 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.tcp_proxy
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+                stat_prefix: l4_pp
+                cluster: app_proxy_protocol
+    # L7: the HTTP connection manager parses each request and picks a backend per request.
+    - name: l7
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 10003 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: l7
+                # Edge proxy: append the client's address to x-forwarded-for.
+                use_remote_address: true
+                route_config:
+                  virtual_hosts:
+                    - name: app
+                      domains: ["*"]
+                      routes:
+                        # Routing by path: only /api/ retries a 5xx on another host.
+                        - match: { prefix: "/api/" }
+                          route:
+                            cluster: app
+                            timeout: 2s
+                            retry_policy:
+                              retry_on: 5xx
+                              num_retries: 2
+                              # Without this a retry can land on the host that just failed.
+                              retry_host_predicate:
+                                - name: envoy.retry_host_predicates.previous_hosts
+                                  typed_config:
+                                    "@type": type.googleapis.com/envoy.extensions.retry.host.previous_hosts.v3.PreviousHostsPredicate
+                              host_selection_retry_max_attempts: 3
+                        - match: { prefix: "/" }
+                          route: { cluster: app, timeout: 2s }
+                http_filters:
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: app
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: app
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: app-a, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: app-b, port_value: 8080 } } }
+              - endpoint: { address: { socket_address: { address: app-c, port_value: 8080 } } }
+    - name: app_proxy_protocol
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      lb_policy: ROUND_ROBIN
+      # The backends must expect the header on this port (8081) and nowhere else.
+      transport_socket:
+        name: envoy.transport_sockets.upstream_proxy_protocol
+        typed_config:
+          "@type": type.googleapis.com/envoy.extensions.transport_sockets.proxy_protocol.v3.ProxyProtocolUpstreamTransport
+          config: { version: V1 }
+          transport_socket:
+            name: envoy.transport_sockets.raw_buffer
+            typed_config:
+              "@type": type.googleapis.com/envoy.extensions.transport_sockets.raw_buffer.v3.RawBuffer
+      load_assignment:
+        cluster_name: app_proxy_protocol
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: app-a, port_value: 8081 } } }
+              - endpoint: { address: { socket_address: { address: app-b, port_value: 8081 } } }
+              - endpoint: { address: { socket_address: { address: app-c, port_value: 8081 } } }

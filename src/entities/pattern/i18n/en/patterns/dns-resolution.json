@@ -1,0 +1,14 @@
+{
+  "summary": "A resolver turns a domain name into IP addresses and caches the answer for its TTL.",
+  "description": "A resolver with an empty cache asks the root, the TLD server and the authoritative server in turn, then keeps the answer for its TTL and reuses it. So after a record changes, the old answer comes back until the TTL passes, and the answer that a name does not exist (NXDOMAIN) is cached for a time set by the SOA. A runtime that caches again, such as the JVM, shows changes later still, and a Kubernetes pod's ndots:5 turns one lookup into several queries. The scenes replay local runs of BIND 9.20, Unbound 1.26, Go 1.26 and JDK 21 on one Docker VM.",
+  "aliases": [
+    "resolver",
+    "recursive resolver",
+    "TTL",
+    "negative caching",
+    "NXDOMAIN",
+    "ndots",
+    "resolv.conf",
+    "networkaddress.cache.ttl"
+  ]
+}
