@@ -1,0 +1,11 @@
+{
+  "summary": "Create failures on purpose so the real response team runs its procedures and finds the gaps.",
+  "description": "An exercise that creates a failure on purpose in a production-like environment, so the team that would handle the real one responds with its usual procedures. Each experiment writes down a hypothesis first: when the alert should fire and how much users should be affected. The fault goes in and the result is compared with the hypothesis. The conditions for stopping the experiment and the way to undo it are set beforehand. A gap that turns up is fixed, then the same experiment runs again to confirm it. Amazon created GameDay in the early 2000s, Google runs a similar annual exercise called DiRT, and AWS Well-Architected recommends conducting game days regularly.",
+  "aliases": [
+    "GameDay",
+    "DiRT",
+    "disaster recovery testing",
+    "wheel of misfortune",
+    "disaster role playing"
+  ]
+}

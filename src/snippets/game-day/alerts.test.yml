@@ -1,0 +1,46 @@
+# promtool test rules alerts.test.yml
+# The game day's error burst kept as a test: 100 requests a second, half of them 500 for two
+# minutes (1m to 3m). With `for: 1m` the page fires inside the burst; with `for: 5m` it never did.
+rule_files:
+  - alerts.yml
+evaluation_interval: 15s
+tests:
+  - interval: 15s
+    input_series:
+      - series: 'lab_requests_total{job="app", instance="app1", code="200"}'
+        values: "0+1500x4 6000+750x8 12000+1500x8"
+      - series: 'lab_requests_total{job="app", instance="app1", code="500"}'
+        values: "0x4 0+750x8 6000x8"
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: ErrorRatioHigh
+        exp_alerts: []
+      - eval_time: 2m45s
+        alertname: ErrorRatioHigh
+        exp_alerts:
+          - exp_labels:
+              severity: page
+            exp_annotations:
+              runbook: Roll back the last config push or deploy.
+      - eval_time: 5m
+        alertname: ErrorRatioHigh
+        exp_alerts: []
+  - interval: 15s
+    input_series:
+      - series: 'up{job="app", instance="app1"}'
+        values: "1x1 0x6"
+      - series: 'up{job="app", instance="app2"}'
+        values: "1x7"
+    alert_rule_test:
+      - eval_time: 45s
+        alertname: InstanceDown
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: InstanceDown
+        exp_alerts:
+          - exp_labels:
+              severity: page
+              job: app
+              instance: app1
+            exp_annotations:
+              runbook: Start the instance again and check that up returns to 1.

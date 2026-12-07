@@ -1,0 +1,60 @@
+{
+  "origin": "The name comes from GameDay, a program Amazon created in the early 2000s. Jesse Robbins, who designed it, drew on his training as a firefighter. Google calls its exercise of the same kind DiRT (Disaster Recovery Testing), held every year.",
+  "whenToUse": [
+    "When your response procedures exist only as documents and have never been run. AWS Well-Architected lists documenting procedures but never exercising them as a common anti-pattern. Kripa Krishnan, who ran Google's DiRT, writes that copious documentation on how something should work doesn't mean anyone will use it, or that it will work if they do.",
+    "When you have just built or changed your recovery design. AWS says game days confirm that critical services can be recovered or scaled within expected timelines. Krishnan says an untested disaster recovery plan isn't really a plan at all.",
+    "When the people and teams who would respond need to practise together. AWS says a game day uses the same people and procedures you would use for a real event. Google's DiRT designs tests that require engineers from several groups who might not normally work together to interact."
+  ],
+  "whenNotToUse": [
+    "When you would break production without a plan to revert. Krishnan says every test needs a thorough review by a cross-functional technical team and a plan to revert should things go wrong. Running a test that has never been attempted in a sandbox first can contain its effects.",
+    "When you already know the service will not survive. Google exempts services it already knows won't survive certain tests. There is no point causing an outage when the failing condition is already well understood.",
+    "When nobody has time to fix what you find. Krishnan writes that tests are of almost no value if no effort is put into fixing the problems that surface. AWS also lists not incorporating the lessons learned from game days into recovery processes as an anti-pattern."
+  ],
+  "cases": [
+    {
+      "title": "Amazon GameDay, powering off a data center",
+      "scenario": "Company-wide briefings announced an exercise on the scale of a full data-center destruction months ahead, and on the day a facility was powered off without notice. People received notifications through the standard incident-management process and responded. The exercise also exposed latent defects such as monitoring needed for the recovery being taken out with the failure.",
+      "sourceLabel": "ACM Queue: Resilience Engineering: Learning to Embrace Failure (2012)",
+      "sourceUrl": "https://queue.acm.org/detail.cfm?id=2371297"
+    },
+    {
+      "title": "Google DiRT, paging infrastructure in the facility brought down",
+      "scenario": "A test that brought down a facility revealed that the paging infrastructure was located in it. Pages queued up without reaching anyone, and when the test was undone, thousands went out at once with no way to tell real pages from test ones. That got fixed.",
+      "sourceLabel": "ACM Queue: Resilience Engineering: Learning to Embrace Failure (2012)",
+      "sourceUrl": "https://queue.acm.org/detail.cfm?id=2371297"
+    },
+    {
+      "title": "Google DiRT, the emergency communications plan",
+      "scenario": "In the first DiRT exercise exactly one person was able to find the documented emergency communications plan and show up on the correct phone bridge. In the following drill more than 100 people found it, and that is when the team learned the bridge wouldn't hold more than 40 callers.",
+      "sourceLabel": "ACM Queue: Weathering the Unexpected (Kripa Krishnan, 2012)",
+      "sourceUrl": "https://queue.acm.org/detail.cfm?id=2371516"
+    },
+    {
+      "title": "Google Search SRE, \"Let's burn a search cluster to the ground!\"",
+      "scenario": "Starting from a known good configuration, the team impairs the stack at selected bottlenecks one by one and watches upstream and downstream effects through monitoring. Before the damage, participants give their predictions of how the system will react, and the observed behavior checks them. Run quarterly, it shakes out new bugs each time.",
+      "sourceLabel": "Google SRE Book: Accelerating SREs to On-Call and Beyond",
+      "sourceUrl": "https://sre.google/sre-book/accelerating-sre-on-call/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Blameless Postmortem",
+      "slug": "blameless-postmortem",
+      "reason": "Past postmortems become exercise scripts, and the gaps an exercise finds become action items like a postmortem's. The Google SRE book's Wheel of Misfortune reenacts a previous postmortem with engineers playing the roles."
+    },
+    {
+      "name": "Disaster Recovery Strategies",
+      "slug": "disaster-recovery-strategies",
+      "reason": "Used together. Only an actual failover shows whether a recovery strategy recovers within its target time."
+    },
+    {
+      "name": "Chaos Engineering",
+      "reason": "Runs fault injection continuously instead of on a set day. AWS Well-Architected lists chaos engineering (REL12-BP04) and game days (REL12-BP05) as separate best practices."
+    },
+    {
+      "name": "Runbook",
+      "slug": "runbook",
+      "reason": "An exercise shows whether the runbook actually works. AWS says game days confirm that critical services are covered by runbooks."
+    }
+  ]
+}

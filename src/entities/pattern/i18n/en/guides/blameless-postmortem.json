@@ -1,0 +1,56 @@
+{
+  "origin": "The Google SRE book says blameless culture originated in the healthcare and avionics industries, where mistakes can be fatal. In a 2012 post, Etsy's John Allspaw described blameless postmortems as part of a Just Culture, which balances safety and accountability.",
+  "whenToUse": [
+    "When users saw an outage or any data was lost. The Google SRE book lists user-visible downtime or degradation beyond a threshold, data loss of any kind, on-call intervention such as a rollback, a resolution time above a threshold, and a monitoring failure as common postmortem triggers. Define them before an incident occurs.",
+    "When the same incident keeps coming back. The Google SRE workbook says that when failures mirror previous incidents, ask whether action items take too long to close and whether the right action items were captured in the first place.",
+    "When the cause can only be understood from the detailed account of the people who acted. Allspaw writes that an engineer who thinks they will be reprimanded is disincentivized to give the details, and that lack of understanding all but guarantees the failure will repeat."
+  ],
+  "whenNotToUse": [
+    "When you would write one for every small event below your criteria. The Google SRE book says a postmortem has an inherent cost in time and effort, so teams are deliberate in choosing when to write one.",
+    "When nobody will have time for the action items afterwards. The Google SRE workbook says postmortem quality suffers when a team is overloaded, and subpar postmortems with incomplete action items make a recurrence far more likely. Reward writing postmortems but not closing their action items, and unclosed postmortems pile up.",
+    "When you would use the postmortem to judge individuals. The workbook says highlighting individuals in a postmortem leads team members to become risk-averse for fear of public shaming, and they may cover up facts critical to preventing recurrence. The Google SRE book also says not to stigmatize frequent production of postmortems by a person or team."
+  ],
+  "cases": [
+    {
+      "title": "Google, every satellite machine sent to diskerase",
+      "scenario": "Rerunning the automation to decommission one rack triggered an input validation bug that sent all satellite machines worldwide to decommission. The workbook shows a bad postmortem that blames one person next to the actual one. The actual postmortem focused on gaps in the system and gave every action item an owner, a priority and a tracking bug. When a similar incident happened three years later, those action items dramatically reduced its blast radius.",
+      "sourceLabel": "Google SRE Workbook: Postmortem Culture: Learning from Failure",
+      "sourceUrl": "https://sre.google/workbook/postmortem-culture/"
+    },
+    {
+      "title": "Google TGIF, The Art of the Postmortem",
+      "scenario": "At a 2014 all-hands, an SRE talked about a release he had pushed that took down a critical service for four minutes. He rolled it back immediately so the outage lasted only four minutes, and received two peer bonuses and a round of applause from an audience that included the founders.",
+      "sourceLabel": "Google SRE Book: Postmortem Culture: Learning from Failure",
+      "sourceUrl": "https://sre.google/sre-book/postmortem-culture/"
+    },
+    {
+      "title": "Etsy, blameless postmortems and a Just Culture",
+      "scenario": "Engineers involved in an accident give a detailed account of what actions they took at what time, what effects they observed, and what they expected and assumed, without fear of punishment. People who made mistakes become the experts on educating the rest of the organization how not to make them.",
+      "sourceLabel": "Etsy Code as Craft: Blameless PostMortems and a Just Culture (2012)",
+      "sourceUrl": "https://www.etsy.com/codeascraft/blameless-postmortems"
+    },
+    {
+      "title": "Google, a postmortem repository and action item tracking",
+      "scenario": "Thousands of postmortems dating back to 2009 are stored in one tool, and their action items are filed as bugs in a central tracker so their closure can be monitored. FixIt weeks twice a year give small tokens of appreciation to the people who close the most postmortem action items.",
+      "sourceLabel": "Google SRE Workbook: Postmortem Culture: Learning from Failure",
+      "sourceUrl": "https://sre.google/workbook/postmortem-culture/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Incident Severity Levels",
+      "slug": "incident-severity",
+      "reason": "Criteria set in advance pick the incidents that get a postmortem. The Google SRE book says to define postmortem criteria before an incident occurs so that everyone knows when one is necessary."
+    },
+    {
+      "name": "Mitigate Before Root Cause",
+      "slug": "mitigate-first",
+      "reason": "During the incident you stop the impact first and leave the cause analysis to the postmortem. The Google SRE workbook says Google always aims to first stop the impact of an incident and then find the root cause."
+    },
+    {
+      "name": "Game Day",
+      "slug": "game-day",
+      "reason": "Past postmortems become exercise scripts. The Google SRE book's Wheel of Misfortune reenacts a previous postmortem with engineers playing roles, and the original incident commander attends to make it as real as possible."
+    }
+  ]
+}

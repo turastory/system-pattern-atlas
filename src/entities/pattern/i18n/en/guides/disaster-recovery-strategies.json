@@ -58,6 +58,7 @@
     },
     {
       "name": "Game Day",
+      "slug": "game-day",
       "reason": "Use together. Only an actual failover shows whether recovery finishes within the objective."
     }
   ]

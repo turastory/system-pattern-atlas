@@ -1,0 +1,35 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+pm/env	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	host	cores	14	
+pm/env	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	host	docker_vm	4 cpus 8308355072 bytes	
+pm/env	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	app	go_version	go1.26.11	
+pm/env	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	node	node_version	v24.21.0	
+pm/env	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	prometheus	prometheus_build_info	3.8.0	
+pm/env	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	nginx	nginx_version	nginx/1.30.8	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	load	plan	100 req/s for 170 s; push at 30 s; rollback 30 s after ErrorRatioHigh fires (assumption)	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	30010.0	operator	event	config push {"pricing_v2": true} to 2 of 2 instances: gd-app1 pricing_v2=true; gd-app2 pricing_v2=true	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	33009.0	prometheus	event	ErrorRatioHigh pending	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	93023.0	prometheus	event	ErrorRatioHigh firing	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	123033.0	on-call	event	config rollback {"pricing_v2": false} on gd-app1 pricing_v2=false; gd-app2 pricing_v2=false	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	load	ok_per_second	100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,38,30,40,37,48,48,44,33,39,56,37,50,40,38,40,45,49,35,36,45,36,35,42,33,43,31,50,40,42,37,39,38,38,50,47,43,44,42,40,40,46,53,39,42,48,46,41,40,49,36,31,37,37,39,47,37,36,51,45,50,41,33,41,36,34,37,46,35,40,46,41,46,42,38,44,41,30,37,38,40,39,43,36,41,38,39,47,38,41,35,32,44,39,98,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100	client view through nginx, by load second
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	load	failed_per_second	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,62,70,60,63,52,52,56,67,61,44,63,50,60,62,60,55,51,65,64,55,64,65,58,67,57,69,50,60,58,63,61,62,62,50,53,57,56,58,60,60,54,47,61,58,52,54,59,60,51,64,69,63,63,61,53,63,64,49,55,50,59,67,59,64,66,63,54,65,60,54,59,54,58,62,56,59,70,63,62,60,61,57,64,59,62,61,53,62,59,65,68,56,61,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	5xx or transport error, by load second
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	nginx	requests	17000	access log lines from the load start
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	nginx	failed	5516	status >= 500
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	nginx	failed_share	0.3245	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	nginx	first_failure_ms	30018	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	nginx	last_failure_ms	123027	
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	derived	detect_s	63.0	ErrorRatioHigh firing, s after the first failed request
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	derived	mitigate_s	93.0	last failed request, s after the first
+pm/incident	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	derived	rollback_after_fire_s	30.0	the on-call delay, an assumption
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	blameful	root_cause	Operator error: the operator pushed pricing_v2 without checking it first.	
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	blameful	item_B1	mitigate P2 - -	Retrain the operator on the config push procedure
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	blameful	item_B2	detect P2 - -	Improve alerting
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	blameful	findings	11	
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	blameful	finding_rules	no-single-owner@owner,blame@rootCause,people-fix@B1,no-owner@B1,no-bug@B1,vague@B2,no-owner@B2,no-bug@B2,flat-priority@actionItems,no-prevent@actionItems,no-p0-p1@actionItems	
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	factors	root_cause	The pricing_v2 code path fails 60% of order requests. The config push that turned it on reached both instances in the same second, so every user saw the failures until the rollback.	
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	factors	item_A1	prevent P0 pricing-team LAB-101	Add an integration test for the pricing_v2 path and require it before a config can enable the flag
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	factors	item_A2	mitigate P1 config-tooling LAB-102	Push config to one instance first and stop the push when its 5xx share is above 1% after 1 minute
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	factors	item_A3	detect P1 orders-sre LAB-103	Add a fast page: 5xx share above 20% for 10 s
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	factors	item_A4	mitigate P2 orders-sre LAB-104	Add a one-command config rollback for all instances to the runbook
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	factors	findings	0	
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	factors	finding_rules		
+pm/writeup	2026-12-07	prom/prometheus:v3.8.0	3.8.0	0.0	factors	rendered	postmortem.example.md	renderMarkdown(factors)

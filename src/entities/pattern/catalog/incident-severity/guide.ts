@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "비난 없는 회고",
+      slug: "blameless-postmortem",
       reason:
         "일정 등급 이상의 장애에 회고를 붙입니다. GitLab은 S1과 S2 장애마다 사후 검토를 요구합니다.",
     },

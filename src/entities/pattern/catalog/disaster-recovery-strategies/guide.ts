@@ -74,6 +74,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "게임 데이",
+      slug: "game-day",
       reason: "함께 씁니다. 실제로 전환해 봐야 목표한 시간 안에 복구되는지 알 수 있습니다.",
     },
   ],

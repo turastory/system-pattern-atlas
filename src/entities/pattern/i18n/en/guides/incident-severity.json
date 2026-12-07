@@ -43,6 +43,7 @@
     },
     {
       "name": "Blameless Postmortem",
+      "slug": "blameless-postmortem",
       "reason": "Attaches a postmortem to incidents at or above a level. GitLab requires a review for every S1 and S2 incident."
     }
   ]

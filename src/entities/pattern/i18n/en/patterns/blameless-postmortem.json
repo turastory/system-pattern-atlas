@@ -1,0 +1,5 @@
+{
+  "summary": "A postmortem that looks for causes in systems and processes, not in people.",
+  "description": "After an incident, a written record of the incident, its impact, the response, the root causes and the follow-up actions to prevent it from recurring. It indicts no individual or team, assumes everyone involved did the right thing with the information they had, and looks for the conditions in the system and the process that contributed. People who fear blame leave out the details, and the same incident comes back. Every action item gets an owner, a priority and a tracking bug, and is tracked until it closes. Google SRE and Etsy have described the practice publicly, and the Google SRE book says blameless culture originated in the healthcare and avionics industries.",
+  "aliases": ["postmortem", "post-mortem", "incident review", "postmortem culture", "just culture"]
+}
