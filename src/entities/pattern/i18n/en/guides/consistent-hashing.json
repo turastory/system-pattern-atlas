@@ -64,6 +64,7 @@
     },
     {
       "name": "Sticky Session",
+      "slug": "sticky-session",
       "reason": "Both send the same requests to the same server. Hashing computes the server from a key, while a sticky session pins it with a cookie or similar session data."
     }
   ]

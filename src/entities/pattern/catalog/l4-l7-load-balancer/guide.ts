@@ -74,6 +74,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "스티키 세션",
+      slug: "sticky-session",
       reason:
         "같은 사용자의 요청을 같은 서버로 계속 보낼 때 씁니다. 쿠키 기반 고정은 HTTP를 해석하는 L7 로드 밸런서가 해야 합니다.",
     },

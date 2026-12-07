@@ -1,0 +1,32 @@
+date	2026-12-07
+envoy_image	envoyproxy/envoy:v1.36.4
+envoy_version	1.36.4
+envoy_validate	configuration '/etc/envoy/envoy.yaml' OK
+conf_sha256	c92848017248b2b055d985aad72782681a8862bb4b0b68425cebbd06be4c4dca
+envoy_concurrency	2
+latency_direct	n=2000 errors=0 p50_ms=0.096 p90_ms=0.131 p99_ms=0.180
+latency_mesh	n=2000 errors=0 p50_ms=0.342 p90_ms=0.425 p99_ms=0.610
+latency_direct_again	n=2000 errors=0 p50_ms=0.089 p90_ms=0.122 p99_ms=0.237
+latency_mesh_again	n=2000 errors=0 p50_ms=0.303 p90_ms=0.373 p99_ms=0.488
+memory_front_proxy	15.34MiB
+memory_back_proxy	15.66MiB
+memory_back_app	7.434MiB
+mtls_no_cert	no_cert="remote error: tls: certificate required"
+mtls_plain_http	plain_http=error
+mtls_mesh_call	status=200 ms=1
+mtls_back_saw	xfcc=By=spiffe://mesh.local/back;Hash=51a73673a46c75749c45a13a8d752fc606615abb656dac0c9de50ef82dd05fec;URI=spiffe://mesh.local/front
+flaky_direct	calls=1000 failed=195 app_attempts=1000 statuses=200:805,503:195 mean_ms=0.1 back_received=1000
+flaky_mesh_retries0	calls=1000 failed=200 app_attempts=1000 statuses=200:800,503:200 mean_ms=0.3 back_received=1000
+flaky_mesh_retries2	calls=1000 failed=5 app_attempts=1000 statuses=200:995,503:5 mean_ms=5.0 back_received=1232
+stats_upstream_rq_total	1232
+stats_upstream_rq_200	995
+stats_upstream_rq_503	5
+stats_upstream_rq_retry	232
+stats_upstream_rq_retry_success	192
+outage_direct_app2	calls=100 failed=100 app_attempts=300 statuses=503:100 mean_ms=0.7 back_received=300
+outage_mesh_app0	calls=100 failed=100 app_attempts=100 statuses=503:100 mean_ms=41.7 back_received=300
+outage_mesh_app2	calls=100 failed=100 app_attempts=300 statuses=503:100 mean_ms=135.8 back_received=900
+slow_direct	status=200 ms=2003
+slow_mesh	status=504 ms=958 back_received=3
+stats_slow_upstream_rq_timeout	0
+stats_slow_upstream_rq_per_try_timeout	3

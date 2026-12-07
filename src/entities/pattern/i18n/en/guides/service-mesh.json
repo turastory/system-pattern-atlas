@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "When services in several languages need the same communication policy. A sidecar gives retries, timeouts and encryption the same way whatever the app's language. Microsoft says to use the sidecar pattern when the primary application uses diverse languages and frameworks, and Lyft, running PHP, Python, Node and Go, moved to having every service communicate through Envoy.",
+    "When traffic between services must be encrypted and callers checked without changing the apps. Istio and Linkerd set up mutual TLS between sidecars, and Linkerd turns it on by default for TCP traffic between meshed pods. In this entry's recorded run the sidecar refused a call without a certificate, and the back app got the caller's SPIFFE URI in a header.",
+    "When you need per-request metrics without changing service code. Istio describes automatic metrics, logs and traces for all traffic within a cluster, with few or no service code changes. In this entry's recorded run front's sidecar counted 232 retries and 192 retry successes."
+  ],
+  "whenNotToUse": [
+    "When there are few services in one language. Microsoft notes that language-specific libraries provide deeper integration and less network overhead, and that for a small application the resource cost of a sidecar per instance might outweigh the isolation benefits.",
+    "When every call must save every bit of latency. Each call passes two more sidecars. In this entry's recorded run GET had a p50 of 0.096 ms directly and 0.342 ms through two sidecars with mTLS, and one sidecar used 15.66 MiB. Values from one run on one machine.",
+    "When the app already retries and you add mesh retries. Istio retries HTTP requests twice by default and warns that this works independently of application retries and might conflict. In this entry's recorded run, 100 calls reached back 900 times while it was down.",
+    "When the platform or a sidecar-less data plane already gives the same features. Microsoft says sidecars add unnecessary complexity when the platform already provides the capabilities, and that a sidecar-less data plane avoids the resource overhead of a proxy for each instance. Istio offers ambient mode with a per-node Layer 4 proxy."
+  ],
+  "cases": [
+    {
+      "title": "Lyft: Envoy next to every service",
+      "scenario": "At Lyft every service communicates with other services through Envoy, colocated with each service on localhost. The reasons were multiple languages and frameworks, inconsistent observability, and retries and timeouts that were not fully implemented. The deployment covers hundreds of microservices, about 10,000 hosts and five to ten million mesh requests per second, with 100% trace coverage without gaps between services.",
+      "sourceLabel": "InfoQ: Lyft's Envoy, Embracing a Service Mesh (QCon New York 2018)",
+      "sourceUrl": "https://www.infoq.com/news/2018/07/qcon-klein-service-mesh"
+    },
+    {
+      "title": "Istio: the data plane and istiod",
+      "scenario": "Istio's data plane is a set of Envoy proxies deployed as sidecars, which mediate and control all network communication between microservices. Envoy provides dynamic service discovery, load balancing, TLS termination, circuit breakers, health checks, percentage-based traffic split and rich metrics. The control plane, istiod, provides service discovery, configuration and certificate management, and acts as a certificate authority.",
+      "sourceLabel": "Istio docs: Architecture",
+      "sourceUrl": "https://istio.io/latest/docs/ops/deployment/architecture/"
+    },
+    {
+      "title": "Linkerd: Rust micro-proxies and automatic mTLS",
+      "scenario": "Linkerd installs ultralight micro-proxies written in Rust next to each service instance. It automatically enables mutual TLS for TCP traffic between meshed pods; the proxies' certificates expire after 24 hours, are rotated automatically and are bound to the pod's ServiceAccount.",
+      "sourceLabel": "Linkerd docs: Automatic mTLS",
+      "sourceUrl": "https://linkerd.io/2-edge/features/automatic-mtls/"
+    },
+    {
+      "title": "Envoy: out of process architecture",
+      "scenario": "Envoy is a self-contained process designed to run alongside every application server, and all the Envoys form a transparent communication mesh. In a service to service deployment the app calls other services through a local egress listener on localhost, and remote Envoys come in through the ingress listener. The app only needs to know about the local Envoy, not the network topology.",
+      "sourceLabel": "Envoy docs: What is Envoy (v1.36.4)",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/v1.36.4/intro/what_is_envoy"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Reverse Proxy",
+      "slug": "reverse-proxy",
+      "reason": "A sidecar is a proxy attached to each service instance. A reverse proxy at the edge handles only requests coming in from outside."
+    },
+    {
+      "name": "API Gateway",
+      "reason": "A gateway handles traffic coming in from outside, a service mesh the traffic between services. The two are often used together."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "Retrying in the app's library keeps the policy visible in code and needs no sidecar. Unless retries live in only one of the two layers, the attempts multiply."
+    },
+    {
+      "name": "Service Discovery",
+      "slug": "service-discovery",
+      "reason": "Used together. Sidecars balance over the endpoint list that discovery gives them; in Istio, istiod hands it out."
+    },
+    {
+      "name": "TLS Handshake",
+      "slug": "tls-handshake",
+      "reason": "Used together. Mutual TLS between sidecars goes through the same handshake; the only difference is that both sides present a certificate."
+    }
+  ]
+}

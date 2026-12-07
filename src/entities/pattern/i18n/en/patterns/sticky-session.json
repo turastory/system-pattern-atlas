@@ -1,0 +1,12 @@
+{
+  "summary": "Keeps sending the same user's requests to the same server, with a cookie or similar.",
+  "description": "When an app keeps sessions in server memory and requests are split round robin, the next request lands on a server without the session and gets a 401. A sticky session has the load balancer name the chosen server in a cookie, or pick the server by client address, so the same user keeps reaching the same server. In exchange, users behind one NAT address or heavy users pile onto one server, removing a server loses its sessions, and adding one does not move existing users. Keeping sessions in a store such as Redis removes the need to stick. Local runs recorded with nginx 1.30.8, Envoy 1.36.4 and Redis 7.4 come with it.",
+  "aliases": [
+    "session affinity",
+    "AWSALB",
+    "sticky cookie",
+    "ip_hash",
+    "sessionAffinity ClientIP",
+    "stateful session"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "summary": "Hands traffic between services to sidecar proxies, which take care of retries and encryption.",
+  "description": "A sidecar proxy next to each service sends and receives the requests between services, handling retries, timeouts, mutual TLS and per-request metrics outside the app's code. A control plane hands the sidecars their configuration and certificates. Policies change without touching the app, but when the app also retries the attempts multiply, every call passes two more proxies, and every sidecar uses memory. Local runs recorded with Envoy 1.36.4 sidecars and no control plane come with it.",
+  "aliases": [
+    "sidecar",
+    "sidecar proxy",
+    "Envoy",
+    "Istio",
+    "Linkerd",
+    "mTLS",
+    "data plane",
+    "control plane",
+    "ambient mode"
+  ]
+}

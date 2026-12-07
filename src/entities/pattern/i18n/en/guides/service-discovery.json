@@ -63,7 +63,8 @@
       "reason": "The part that picks the instance in server-side discovery. microservices.io names AWS ELB as an example of a server-side discovery router."
     },
     {
-      "name": "Service mesh",
+      "name": "Service Mesh",
+      "slug": "service-mesh",
       "reason": "Sidecar proxies take over discovery. Envoy receives endpoint lists from a management server through EDS."
     }
   ]

@@ -81,6 +81,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "스티키 세션",
+      slug: "sticky-session",
       reason:
         "둘 다 같은 요청을 같은 서버로 보냅니다. 해시는 키로 서버를 계산하고, 스티키 세션은 쿠키 같은 세션 정보로 서버를 고정합니다.",
     },

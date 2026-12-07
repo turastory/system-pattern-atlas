@@ -48,6 +48,7 @@ export const STORY: Record<
         term: "스티키 세션",
         gloss:
           "같은 클라이언트의 요청을 늘 같은 인스턴스로 보내는 라우팅입니다. 세션 어피니티라고도 합니다.",
+        slug: "sticky-session",
       },
     ],
     chapters: [
@@ -146,6 +147,7 @@ export const STORY: Record<
         term: "Sticky session",
         gloss:
           "Routing that always sends the same client's requests to the same instance, also called session affinity.",
+        slug: "sticky-session",
       },
     ],
     chapters: [

@@ -1,0 +1,23 @@
+date	2026-12-07
+nginx_version	1.30.8
+nginx_t	nginx: configuration file /etc/nginx/nginx.conf test is successful
+envoy_image	envoyproxy/envoy:v1.36.4
+envoy_validate	configuration '/etc/envoy/envoy.yaml' OK
+redis_version	7.4.12
+conf_sha256	38d2eaf0a6337ac0afc4b01061cfeda8b952453e17aa6fec3bbd5e8fdd47d40b
+scenario	round	requests	by_backend	unauthorized	users_401	relogins	moved	errors	p50_ms	p99_ms	users_home
+none-memory	1	3000	a:999,b:1012,c:989	2023	300	0	0	0	1.91	12.88	a:98,b:87,c:106
+cookie-memory	1	3000	a:1090,b:1020,c:890	0	0	0	0	0	1.50	5.93	a:109,b:102,c:89
+none-store	1	3000	a:1002,b:993,c:1005	0	0	0	0	0	2.28	7.84	a:102,b:112,c:86
+ip-distinct	1	3000	a:990,b:1000,c:1010	0	0	0	0	0	1.76	8.72	a:99,b:100,c:101
+ip-nat	1	3000	a:2590,b:200,c:210	0	0	0	0	0	2.26	15.26	a:259,b:20,c:21
+cookie-heavy	1	4140	a:1360,b:1520,c:1260	0	0	0	0	0	1.44	11.88	a:117,b:95,c:88
+none-store-heavy	1	4140	a:1376,b:1382,c:1382	0	0	0	0	0	2.96	12.52	a:108,b:89,c:103
+cookie-remove	1	1500	a:555,b:475,c:470	0	0	0	0	0	2.01	7.08	a:111,b:95,c:94
+cookie-remove	2	1500	a:840,b:660	94	94	94	94	0	2.22	10.27	a:111,b:95
+cookie-add	1	1500	a:530,b:495,c:475	0	0	0	0	0	1.82	8.00	a:106,b:99,c:95
+cookie-add	2	2250	a:730,b:675,c:655,d:190	0	0	0	0	0	1.79	8.99	a:106,b:99,c:95,d:0
+envoy-add	1	1500	a:540,b:415,c:545	0	0	0	0	0	2.10	15.18	a:108,b:83,c:109
+envoy-add	2	2250	a:550,b:475,c:605,d:620	78	78	78	78	0	5.94	37.40	a:108,b:83,c:109,d:0
+store-remove	1	1500	a:509,b:501,c:490	0	0	0	0	0	2.72	12.96	a:109,b:101,c:90
+store-remove	2	1500	a:750,b:750	0	0	0	294	0	1.98	6.96	a:109,b:101

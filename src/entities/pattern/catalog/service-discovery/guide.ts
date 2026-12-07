@@ -79,6 +79,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "서비스 메시",
+      slug: "service-mesh",
       reason:
         "사이드카 프록시가 디스커버리를 맡습니다. Envoy는 EDS로 관리 서버에서 엔드포인트 목록을 받습니다.",
     },

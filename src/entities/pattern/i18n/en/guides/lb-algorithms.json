@@ -65,6 +65,7 @@
     },
     {
       "name": "Sticky Session",
+      "slug": "sticky-session",
       "reason": "Keeps sending one user's requests to the same server. Like a hash it picks a fixed target, and cookie-based stickiness needs an L7 load balancer."
     }
   ]
