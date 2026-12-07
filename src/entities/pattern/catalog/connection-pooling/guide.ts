@@ -65,6 +65,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "HTTP 연결 재사용",
+      slug: "http-keep-alive",
       reason:
         "HTTP 클라이언트도 같은 원리로 연결을 다시 씁니다. HTTP/1.1은 기본으로 지속 연결을 써서 연결 하나로 요청과 응답을 여러 번 주고받습니다.",
     },

@@ -54,6 +54,7 @@
     },
     {
       "name": "Reverse Proxy",
+      "slug": "reverse-proxy",
       "reason": "A single proxy in front of the origin can cache responses too. It cuts origin load, but if the proxy sits at one place near the origin, users are about as far from it as from the origin. Cloudflare's example has a Paris user served by a local reverse proxy in Paris; placing caches near users like that is what a CDN's edge does."
     },
     {

@@ -1,0 +1,147 @@
+date	2026-12-07
+image	nginx:stable-alpine
+kernel	6.8.0-117-generic
+netem_delay_ms_each_way	25
+server_somaxconn	8
+client_tcp_syn_retries	6
+client_tcp_syn_linear_timeouts	4
+client_ip_local_port_range	32768 60999
+listen_overflows_burst_3s	67
+listen_overflows_burst_9s	128
+churn_time_wait_before	74
+churn_connections	300
+churn_distinct_ports	300
+churn_time_wait_now	373
+churn_time_wait_after_30s	297
+churn_time_wait_after_70s	0
+scenario	index	start_ms	connect_ms	first_byte_ms	status
+connect	0	0	53.2		ok
+connect	1	0	51.2		ok
+connect	2	0	51.8		ok
+connect	3	0	52.0		ok
+connect	4	0	51.8		ok
+connect	5	0	53.5		ok
+connect	6	0	51.0		ok
+connect	7	0	50.8		ok
+connect	8	0	51.1		ok
+connect	9	0	53.2		ok
+connect	10	0	51.6		ok
+connect	11	0	51.3		ok
+connect	12	0	52.5		ok
+connect	13	0	51.8		ok
+connect	14	0	51.6		ok
+connect	15	0	53.8		ok
+connect	16	0	52.7		ok
+connect	17	0	50.4		ok
+connect	18	0	52.1		ok
+connect	19	0	50.8		ok
+http-new	0	0		106.1	ok
+http-new	1	0		101.9	ok
+http-new	2	0		106.3	ok
+http-new	3	0		104.8	ok
+http-new	4	0		106.0	ok
+http-new	5	0		104.7	ok
+http-new	6	0		104.0	ok
+http-new	7	0		104.2	ok
+http-new	8	0		103.9	ok
+http-new	9	0		104.1	ok
+http-new	10	0		104.9	ok
+http-new	11	0		102.5	ok
+http-new	12	0		105.2	ok
+http-new	13	0		101.0	ok
+http-new	14	0		104.5	ok
+http-new	15	0		105.0	ok
+http-new	16	0		102.3	ok
+http-new	17	0		102.8	ok
+http-new	18	0		103.1	ok
+http-new	19	0		102.5	ok
+http-reuse	0	0		55.1	ok
+http-reuse	1	0		53.4	ok
+http-reuse	2	0		52.9	ok
+http-reuse	3	0		51.7	ok
+http-reuse	4	0		51.3	ok
+http-reuse	5	0		52.2	ok
+http-reuse	6	0		52.2	ok
+http-reuse	7	0		52.5	ok
+http-reuse	8	0		52.2	ok
+http-reuse	9	0		51.6	ok
+http-reuse	10	0		52.9	ok
+http-reuse	11	0		52.3	ok
+http-reuse	12	0		52.4	ok
+http-reuse	13	0		53.0	ok
+http-reuse	14	0		51.3	ok
+http-reuse	15	0		52.5	ok
+http-reuse	16	0		51.5	ok
+http-reuse	17	0		52.0	ok
+http-reuse	18	0		51.4	ok
+http-reuse	19	0		54.4	ok
+burst-3s	0	0.0	50.4	102.5	ok
+burst-3s	1	50.4	52.3	2952.1	ok
+burst-3s	2	102.5	51.3	2900.0	ok
+burst-3s	3	150.5	51.7	2852.0	ok
+burst-3s	4	202.3	51.7	2800.3	ok
+burst-3s	5	250.1	50.9	2752.4	ok
+burst-3s	6	300.3	51.3	2702.2	ok
+burst-3s	7	350.5	50.6	2652.1	ok
+burst-3s	8	400.8	53.2	2601.8	ok
+burst-3s	9	450.5	51.7	2552.0	ok
+burst-3s	10	502.1	3101.3	3152.4	ok
+burst-3s	11	550.7	3115.9	3168.7	ok
+burst-3s	12	601.2	3129.4	3180.5	ok
+burst-3s	13	650.5	3150.0	3196.4	ok
+burst-3s	14	701.1	3157.1	3207.4	ok
+burst-3s	15	750.9	3106.9	3157.6	ok
+burst-3s	16	801.1	3120.6	3173.9	ok
+burst-3s	17	851.6	3134.3	3185.3	ok
+burst-3s	18	901.2	2124.8	2175.3	ok
+burst-3s	19	951.0	2142.9	2196.9	ok
+burst-3s	20	1000.1	2093.7	2147.7	ok
+burst-3s	21	1050.5	2105.3	2156.3	ok
+burst-3s	22	1100.3	2119.0	2169.8	ok
+burst-3s	23	1151.0	2130.5	2182.0	ok
+burst-3s	24	1200.5	2081.0	2132.5	ok
+burst-3s	25	1251.2	2095.3	2146.8	ok
+burst-3s	26	1301.3	2110.2	2161.7	ok
+burst-3s	27	1350.1	2123.6	2176.3	ok
+burst-3s	28	1400.5	2137.4	2188.9	ok
+burst-3s	29	1451.6	2086.3	2137.7	ok
+burst-3s	30	1502.2	2101.1	2152.3	ok
+burst-3s	31	1550.7	2116.0	2168.8	ok
+burst-3s	32	1600.1	2130.5	2181.5	ok
+burst-3s	33	1651.2	2079.4	2130.4	ok
+burst-3s	34	1700.6	2094.8	2146.3	ok
+burst-3s	35	1751.4	2106.8	2157.1	ok
+burst-3s	36	1800.4	2121.5	2174.6	ok
+burst-3s	37	1850.1	2135.8	2186.9	ok
+burst-3s	38	1900.5	2085.5	2136.5	ok
+burst-3s	39	1952.5	1073.6	1124.0	ok
+burst-9s	0	0.0	51.5	102.6	ok
+burst-9s	1	101.6	53.2	8904.9	ok
+burst-9s	2	203.9	51.1	8802.6	ok
+burst-9s	3	300.5	51.5	8706.1	ok
+burst-9s	4	400.2	51.9	8606.3	ok
+burst-9s	5	503.5	52.6	8503.1	ok
+burst-9s	6	600.5	51.8	8406.1	ok
+burst-9s	7	701.5	52.3	8305.1	ok
+burst-9s	8	800.3	50.8	8206.2	ok
+burst-9s	9	901.2	50.7	8105.4	ok
+burst-9s	10	1000.2	11281.6	11334.5	ok
+burst-9s	11	1100.8	11242.4	11293.9	ok
+burst-9s	12	1200.9	11272.9	11325.3	ok
+burst-9s	13	1300.1	11237.6	11288.2	ok
+burst-9s	14	1400.6	11266.6	11318.9	ok
+burst-9s	15	1500.8	11289.9	11340.7	ok
+burst-9s	16	1600.2	11255.0	11307.0	ok
+burst-9s	17	1701.7	11282.1	11334.3	ok
+burst-9s	18	1800.6	7215.4	7266.7	ok
+burst-9s	19	1901.5	7244.1	7295.4	ok
+burst-9s	20	2000.1	7209.5	7261.2	ok
+burst-9s	21	2100.8	7234.9	7286.5	ok
+burst-9s	22	2200.1	7201.5	7252.7	ok
+burst-9s	23	2301.0	7228.0	7279.4	ok
+burst-9s	24	2402.1	7255.9	7306.8	ok
+burst-9s	25	2501.1	7218.5	7270.2	ok
+burst-9s	26	2601.3	7246.0	7296.4	ok
+burst-9s	27	2702.4	7209.0	7261.7	ok
+burst-9s	28	2800.7	7238.8	7290.2	ok
+burst-9s	29	2901.0	7202.7	7253.4	ok

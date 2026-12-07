@@ -53,6 +53,7 @@
     },
     {
       "name": "HTTP Keep-Alive",
+      "slug": "http-keep-alive",
       "reason": "HTTP clients reuse connections the same way. HTTP/1.1 defaults to persistent connections, carrying many requests and responses over one connection."
     }
   ]

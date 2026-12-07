@@ -1,0 +1,9 @@
+date 2026-12-07
+image nginx:stable-alpine
+kernel 6.8.0-117-generic
+net.core.somaxconn 16384
+net.ipv4.tcp_max_syn_backlog 16384
+net.ipv4.tcp_syncookies 1
+net.ipv4.tcp_abort_on_overflow 0
+net.ipv4.tcp_syn_retries 6
+net.ipv4.tcp_syn_linear_timeouts 4

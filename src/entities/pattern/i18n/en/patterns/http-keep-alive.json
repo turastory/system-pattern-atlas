@@ -1,0 +1,13 @@
+{
+  "summary": "Keeps a connection open after a response and reuses it for the next request.",
+  "description": "HTTP/1.1 keeps the TCP connection open after a response and sends the next request over it, so requests skip the TCP and TLS handshake round trips. Clients keep idle connections in a per-host pool, and a proxy reuses its own connections to the backends. Either side may close an idle connection at any time, so a request sent just as the server closes one can fail. That is why the client's idle timeout should be shorter than the server's.",
+  "aliases": [
+    "keep-alive",
+    "persistent connection",
+    "connection reuse",
+    "keepalive_timeout",
+    "upstream keepalive",
+    "IdleConnTimeout",
+    "MaxIdleConnsPerHost"
+  ]
+}

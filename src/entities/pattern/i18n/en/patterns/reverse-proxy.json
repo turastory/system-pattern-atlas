@@ -1,0 +1,14 @@
+{
+  "summary": "Receives client requests on behalf of the servers behind it, forwards them and returns the responses.",
+  "description": "A server between clients and backends that receives requests on their behalf, forwards each one to a server behind it and returns the response to the client. Clients know only the proxy's address; the proxy picks a backend by host and path. It can end TLS, pass the client address on in X-Forwarded-For or Forwarded, buffer responses so backends are freed early, and, when a backend is too slow, answer 504 or send the request to another server.",
+  "aliases": [
+    "NGINX",
+    "proxy_pass",
+    "TLS termination",
+    "X-Forwarded-For",
+    "Forwarded",
+    "proxy_buffering",
+    "proxy_next_upstream",
+    "httputil.ReverseProxy"
+  ]
+}

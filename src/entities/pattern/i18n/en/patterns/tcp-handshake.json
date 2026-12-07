@@ -1,0 +1,16 @@
+{
+  "summary": "Establishes a TCP connection by exchanging SYN, SYN-ACK, and ACK segments before any data is sent.",
+  "description": "A TCP connection is established by a three-way handshake of SYN, SYN-ACK and ACK. The client can send data only after the SYN-ACK arrives, so a new connection spends one round trip before the request. When the server's accept queue is full, SYNs are dropped and the client resends them after a 1 second retransmission timeout. The side that closes first keeps a TIME-WAIT socket.",
+  "aliases": [
+    "3-way handshake",
+    "three-way handshake",
+    "SYN",
+    "SYN-ACK",
+    "connect()",
+    "somaxconn",
+    "listen backlog",
+    "accept queue",
+    "TIME_WAIT",
+    "tcp_syn_retries"
+  ]
+}

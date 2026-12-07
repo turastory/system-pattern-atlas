@@ -1,0 +1,62 @@
+{
+  "origin": "The three-way handshake was part of the TCP specification in RFC 793 (1981). RFC 9293 (2022) obsoletes RFC 793 and restates the same procedure.",
+  "whenToUse": [
+    "When the first request on a new connection is one round trip late. The client can send data only after the SYN-ACK arrives, so a new connection spends one round trip before the request. In the recorded run on a 50 ms round-trip network, a request took 104.2 ms on a new connection and 52.3 ms on a connection kept open.",
+    "When connect() time jumps in whole seconds instead of the RTT. A dropped SYN is resent after a 1 second retransmission timeout. Since Linux 6.5 it resends the first five times 1 second apart by default, then doubles the interval, and gives up after 131 seconds.",
+    "When ListenOverflows rises as connections pile up. With the accept queue full, the kernel drops SYNs and the final ACK of the handshake. The listen() backlog is capped by net.core.somaxconn, which defaults to 4096 since Linux 5.4 and to 128 before.",
+    "When TIME-WAIT sockets pile up on a client. On Linux the side that closes first stays in TIME-WAIT for 60 seconds. Connections to the same server differ in their local port, and the default local port range is 32768 to 60999."
+  ],
+  "whenNotToUse": [
+    "When requests go over a connection that is already open. HTTP/1.1 defaults to persistent connections that carry several requests. A request on an open connection has no handshake, so look for the delay elsewhere.",
+    "When the connection is QUIC (HTTP/3). QUIC runs over UDP datagrams, and its handshake negotiates cryptographic and transport parameters together. Counting a TCP handshake and then a TLS handshake does not apply.",
+    "When syncookies are relied on because legitimate connections overflow the SYN queue. The Linux docs call syncookies a fallback that must not be used to help highly loaded servers stand a legal connection rate. They say to tune other parameters such as tcp_max_syn_backlog instead."
+  ],
+  "cases": [
+    {
+      "title": "Cloudflare: running with SYN and accept queues that overflow",
+      "scenario": "Cloudflare sets net.core.somaxconn to 16384 on its servers. It explains that when the accept queue is full the kernel drops inbound SYNs and the final ACK and increments ListenOverflows and ListenDrops, and it sees this as a push-back mechanism. It advises leaving tcp_abort_on_overflow alone.",
+      "sourceLabel": "Cloudflare Blog: SYN packet handling in the wild (2018)",
+      "sourceUrl": "https://blog.cloudflare.com/syn-packet-handling-in-the-wild/"
+    },
+    {
+      "title": "Linux 5.4: somaxconn default from 128 to 4096",
+      "scenario": "SOMAXCONN, the cap on the listen() backlog, had defaulted to 128 for more than 20 years, and many people had to raise it on their hosts after problems. Google had used 1024 for at least 15 years and later 4096, and this change made 4096 the default.",
+      "sourceLabel": "Linux commit 19f92a0: net: increase SOMAXCONN to 4096",
+      "sourceUrl": "https://github.com/torvalds/linux/commit/19f92a030ca6d772ab44b22ee6a01378a8cb32d4"
+    },
+    {
+      "title": "Google: web latency cut with TCP Fast Open",
+      "scenario": "For short web transfers the TCP handshake is a significant source of latency. TCP Fast Open, which carries data in the SYN, saves one round trip; traffic analysis and emulation showed it would cut HTTP transaction network latency by 15% and whole-page load time by over 10% on average, up to 40% in some cases.",
+      "sourceLabel": "Radhakrishnan et al.: TCP Fast Open (CoNEXT 2011)",
+      "sourceUrl": "https://research.google/pubs/tcp-fast-open/"
+    },
+    {
+      "title": "Go net/http: two idle connections per host",
+      "scenario": "Go's http.Transport keeps idle connections for reuse, but by default it keeps 2 per host (DefaultMaxIdleConnsPerHost). With more concurrent requests to one host, the connections beyond 2 are closed when their requests finish, and when requests pile up again, that many go through a new connection and handshake.",
+      "sourceLabel": "Go source: net/http/transport.go",
+      "sourceUrl": "https://github.com/golang/go/blob/master/src/net/http/transport.go"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "TLS Handshake",
+      "slug": "tls-handshake",
+      "reason": "The next round trips, which start once the TCP connection is up. A new HTTPS connection adds one round trip for TLS 1.3 and two for TLS 1.2 on top of the TCP handshake."
+    },
+    {
+      "name": "HTTP Keep-Alive",
+      "slug": "http-keep-alive",
+      "reason": "Takes the handshake off the request path. Sending the next request on a connection that stayed open saves a round trip and a TIME-WAIT socket."
+    },
+    {
+      "name": "Connection Pooling",
+      "slug": "connection-pooling",
+      "reason": "Keeps open connections ready and lends one to each request. Requests skip the handshake, but the pool holds that many server connections all the time."
+    },
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "Puts a limit on setting up the connection. When SYNs are dropped Linux gives up only after 131 seconds, so without a connect timeout the call is held that long."
+    }
+  ]
+}

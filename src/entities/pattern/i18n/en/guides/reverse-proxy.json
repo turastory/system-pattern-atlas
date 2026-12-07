@@ -1,0 +1,69 @@
+{
+  "whenToUse": [
+    "When several backends sit behind one address. Clients know only the proxy, and the proxy picks the server by host and path. The nginx docs say proxying is typically used to distribute the load among several servers and seamlessly show content from different websites. In the recorded local runs, of 12 HTTPS requests the 4 for shop.example/api/ went to app-a and the other 8 to app-b.",
+    "When TLS should end in one place. Certificates and TLS settings live on the proxy, and backends receive plain HTTP. Whether the original request used HTTPS travels in X-Forwarded-Proto or the proto of Forwarded. In the recorded local runs, TLS ended at nginx and the backends got X-Forwarded-Proto: https on all 12 requests.",
+    "When backends must be freed from slow clients. By default nginx buffers the backend's response and holds it while the client downloads. The docs say passing a response synchronously to slow clients can waste the proxied server's time. In the recorded local runs, with a client reading an 8 MiB response slowly, app-a was held writing for 4 ms with buffering on and 1727 ms with it off."
+  ],
+  "whenNotToUse": [
+    "When clients can reach a backend without the proxy. A backend that trusts X-Forwarded-For because of the proxy reads only what the client wrote when the client connects directly. MDN says that if the server can be directly connected to from the internet, no part of the X-Forwarded-For list can be considered trustworthy for security-related uses.",
+    "When the leftmost X-Forwarded-For value decides the address. The client can make that value up. In the recorded local runs, when the client sent X-Forwarded-For: 203.0.113.7, nginx appended the real address after it and the leftmost value was the made-up one. Count from the right, as many hops as there are trusted proxies.",
+    "When non-idempotent requests are retried on the next server automatically. RFC 9110 says a proxy MUST NOT automatically retry non-idempotent requests. In the recorded local runs, with non_idempotent added to proxy_next_upstream, app-a (past its 1 s) and app-b (which got the request next) both ran the same POST."
+  ],
+  "cases": [
+    {
+      "title": "AWS Application Load Balancer",
+      "scenario": "X-Forwarded-For handling is one of append (default), preserve and remove. The append mode adds the client IP address to the existing header or creates one. The docs say entries can only be considered trustworthy if added by systems that are properly secured within the network.",
+      "sourceLabel": "Elastic Load Balancing: HTTP headers and Application Load Balancers",
+      "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/x-forwarded-headers.html"
+    },
+    {
+      "title": "Google Cloud Application Load Balancer",
+      "scenario": "It appends two addresses to X-Forwarded-For: the client's and the load balancer's. Values before them came from the client and are not verified by the load balancer; only the two it appends can be trusted.",
+      "sourceLabel": "Google Cloud: External Application Load Balancer overview",
+      "sourceUrl": "https://cloud.google.com/load-balancing/docs/https"
+    },
+    {
+      "title": "Cloudflare",
+      "scenario": "It passes the visitor's address to the origin in the CF-Connecting-IP header. If the request already had X-Forwarded-For, Cloudflare appends the address that connected to it. It recommends that logs and applications look at CF-Connecting-IP or True-Client-IP instead of X-Forwarded-For.",
+      "sourceLabel": "Cloudflare docs: Cloudflare HTTP headers",
+      "sourceUrl": "https://developers.cloudflare.com/fundamentals/reference/http-headers/"
+    },
+    {
+      "title": "Envoy",
+      "scenario": "As an edge proxy, Envoy should have use_remote_address set. It then appends the TCP peer's address to X-Forwarded-For. With trusted proxies in front, xff_num_trusted_hops counts that many addresses from the right to find the client.",
+      "sourceLabel": "Envoy docs: HTTP header manipulation, x-forwarded-for",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_conn_man/headers#x-forwarded-for"
+    },
+    {
+      "title": "Go httputil.ReverseProxy",
+      "scenario": "With a Rewrite function, inbound forwarding headers are dropped first. ReverseProxy removes the inbound request's Forwarded and X-Forwarded headers before Rewrite is called, and SetXForwarded sets X-Forwarded-For to the client address. The older Director is deprecated as insecure: it keeps inbound forwarding headers, which can permit IP spoofing.",
+      "sourceLabel": "Go net/http/httputil package",
+      "sourceUrl": "https://pkg.go.dev/net/http/httputil#ReverseProxy"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Content Delivery Network",
+      "slug": "cdn",
+      "reason": "It is reverse proxies with a response cache, placed in many locations near users. A CloudFront edge requests an object it does not have from the origin, passes the response to the user and adds it to its cache."
+    },
+    {
+      "name": "Health Check",
+      "slug": "health-check",
+      "reason": "To take a failed server out, a proxy has to know server health. By default nginx stops using a server for fail_timeout (10 seconds by default) after failed attempts; max_fails defaults to 1."
+    },
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "proxy_read_timeout caps how long the proxy waits on a backend. When it runs out, nginx answers 504 and only closes the backend connection, so a backend that does not check for the closed connection keeps working."
+    },
+    {
+      "name": "L4 vs L7 Load Balancer",
+      "reason": "An L7 load balancer is a reverse proxy that picks the target by looking at the HTTP request. An AWS ALB picks a target group by listener rules and adds X-Forwarded-For, while an NLB, at layer 4, routes each TCP connection to one target for the life of the connection."
+    },
+    {
+      "name": "API Gateway",
+      "reason": "It is also the front door to backends, with features for APIs on top. Amazon API Gateway lists traffic management, authorization and access control, monitoring, and API version management among its tasks."
+    }
+  ]
+}

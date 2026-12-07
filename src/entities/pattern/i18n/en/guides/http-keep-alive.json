@@ -1,0 +1,66 @@
+{
+  "whenToUse": [
+    "When requests to the same server follow one another. A new connection adds a TCP handshake round trip before the request, and with HTTPS a TLS handshake as well. In the recorded local runs, with a 50 ms round trip, GETs on a new connection each had a median latency of 102 ms over HTTP and 154 ms over HTTPS; over one reused connection, both were 51 ms after the first request.",
+    "When a proxy forwards requests to a backend. Reusing the client to proxy connection does not reuse the proxy to backend one. nginx enables upstream keepalive by default since 1.29.7; before that, keepalive and HTTP/1.1 had to be configured. In the recorded local runs, 20 requests made 20 backend connections with keepalive 0 and 1 with keepalive 16.",
+    "When a client sends many requests at once. Go's http.Transport keeps only DefaultMaxIdleConnsPerHost (2) idle connections per host, so with more concurrent requests it closes connections after responses and opens them again. In the recorded local runs, 16 goroutines sending 25 GETs each made the backend accept 202 connections with the default and 16 with MaxIdleConnsPerHost 16. The count with the default changed from run to run under the same conditions."
+  ],
+  "whenNotToUse": [
+    "When the client holds idle connections longer than the server. RFC 9112 says either side may close a connection at any time, and a client might start a new request just as the server closes the idle connection. In the recorded local runs, against nginx keepalive_timeout 1s, a Go client with IdleConnTimeout 90s sent 41 POSTs after 900 ms to 1100 ms idle and 6 failed. AWS recommends an application idle timeout longer than the ALB's.",
+    "When a failed request cannot be sent again. Go resends a request after a network error on a reused connection only if it is idempotent (GET, HEAD, OPTIONS, TRACE, or carrying an Idempotency-Key header). RFC 9110 says a client SHOULD NOT automatically retry a request with a non-idempotent method. In the recorded local runs, GETs under the same conditions were resent 10 times and all succeeded, while the POSTs returned the error.",
+    "When requests come further apart than the idle timeout. No connection is left to reuse, so every request pays the handshakes again. In the recorded local runs, a client with IdleConnTimeout 500ms opened a new connection for all 42 requests. After the first, each came at least 900 ms later."
+  ],
+  "cases": [
+    {
+      "title": "AWS Application Load Balancer",
+      "scenario": "An ALB's idle timeout is 60 seconds by default. AWS recommends an application idle timeout longer than that. If the application closes a connection first, the ALB may send a request on it before it learns the connection is closed and return 502 to the client. ALBs also route requests from multiple clients to a target through a single backend connection (connection multiplexing).",
+      "sourceLabel": "Elastic Load Balancing: Edit attributes for your Application Load Balancer",
+      "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-load-balancer-attributes.html"
+    },
+    {
+      "title": "nginx upstream keepalive",
+      "scenario": "keepalive sets how many idle backend connections each worker keeps in its cache. It does not limit the total number of connections. Since 1.29.7 it is on by default as keepalive 32 local; before that, HTTP/1.1 and a cleared Connection header had to be set with it.",
+      "sourceLabel": "nginx: ngx_http_upstream_module, keepalive",
+      "sourceUrl": "https://nginx.org/en/docs/http/ngx_http_upstream_module.html#keepalive"
+    },
+    {
+      "title": "Go net/http Transport",
+      "scenario": "DefaultTransport keeps up to 2 idle connections per host. In total it keeps up to 100, and closes a connection after 90 seconds idle. After a network error on a reused connection it resends a request only when the request is idempotent and its body can be replayed.",
+      "sourceLabel": "Go net/http package",
+      "sourceUrl": "https://pkg.go.dev/net/http#Transport"
+    },
+    {
+      "title": "Node.js http",
+      "scenario": "Since Node.js 19, http.globalAgent enables keep-alive. Its socket timeout is 5 seconds. A server's keepAliveTimeout also defaults to 5 seconds, and the socket stays open 1 second longer to reduce ECONNRESET errors. An agent with a timeout closes the socket at the server's Keep-Alive: timeout minus 1 second when that is shorter.",
+      "sourceLabel": "Node.js docs: HTTP",
+      "sourceUrl": "https://nodejs.org/api/http.html"
+    },
+    {
+      "title": "Envoy",
+      "scenario": "A connection's idle_timeout defaults to 1 hour when not set. The max_requests_per_connection option caps the requests one connection serves; setting it to 1 effectively disables keep-alive.",
+      "sourceLabel": "Envoy docs: HttpProtocolOptions",
+      "sourceUrl": "https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/protocol.proto"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Connection Pooling",
+      "slug": "connection-pooling",
+      "reason": "An HTTP client's connection pool collects keep-alive connections and lends them out again. With a pool smaller than the concurrency, connections keep being closed and opened."
+    },
+    {
+      "name": "Retry",
+      "slug": "retry",
+      "reason": "A request that failed because a reused connection closed usually succeeds when sent again. Go resends only idempotent requests by itself; for the rest, the caller decides whether to retry."
+    },
+    {
+      "name": "Idempotency Key",
+      "slug": "idempotency-key",
+      "reason": "With an Idempotency-Key header, Go treats even a POST as idempotent. If the body can be replayed (GetBody), Go resends it after an error on a reused connection. The server has to drop duplicates by that key, or the request runs twice."
+    },
+    {
+      "name": "TCP Handshake",
+      "slug": "tcp-handshake",
+      "reason": "It is the cost keep-alive saves. A reused connection does not pay a TCP handshake round trip for every request."
+    }
+  ]
+}
