@@ -1,0 +1,12 @@
+{
+  "summary": "Take turns holding the pager: for a set period, receive alerts and start responding to incidents within an agreed time.",
+  "description": "One person is always available to work on production within minutes, and the role passes from person to person on a set schedule. The Google SRE book gives 5 minutes for user-facing services and 30 minutes for less time-sensitive systems as typical response times, and sets a maximum of 2 incidents per 12-hour shift. Keeping pages within that budget means grouping alerts, waiting before paging on a condition that has only just turned true, and paging only for things a person must act on. Night pages can go away with a follow-the-sun rotation, where two sites in different time zones each cover their daytime, at the cost of more people.",
+  "aliases": [
+    "on call",
+    "on-call rotation",
+    "pager duty",
+    "primary and secondary on-call",
+    "follow the sun",
+    "pager budget"
+  ]
+}

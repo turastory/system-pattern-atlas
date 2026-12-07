@@ -1,0 +1,42 @@
+run_id	case	step	kind	metric	value	note
+rb/env	-	-	-	date	2026-12-07	
+rb/env	-	-	-	node_version	v24.21.0	
+rb/env	-	-	-	prometheus_version	3.8.0	prom/prometheus:v3.8.0
+rb/env	-	-	-	operator_s_per_step	40	model assumption for a written step
+rb/env	-	-	-	df_after_fill	tmpfs              16384 16384         0 100% /data	
+rb/alert	fill-1	-	-	fired_after_ms	62601	from the disk filling to state firing (for: 1m)
+rb/alert	fill-1	-	-	firing_runbook_url	https://runbooks.example.com/records-api/record-writes-failing	/api/v1/alerts
+rb/alert	fill-1	-	-	firing_summary	records: record writes are failing	
+rb/alert	fill-1	-	-	firing_severity	page	
+rb/prom	-	-	-	stale_query_result_count	0	sum(rate(app_write_errors_total[1m])) status success
+rb/written	written-stale	s1	1. Confirm the writes are failing	command_ms	12	empty result, read as 0
+rb/written	written-stale	s1	1. Confirm the writes are failing	operator_s_model	40	assumption
+rb/written	written-stale	-	-	outcome	resolved_as_false_alarm	
+rb/written	written-stale	-	-	total_s_model	40	measured command time + 40 s per step
+rb/written	written-stale	-	-	error_rate_after	10.00	writes still failing after the operator resolved the alert
+rb/exec	exec-stale	s1	check	command_ms	8	FAIL: no series for sum(rate(app_write_errors_total[1m])): is the metric renamed or not scraped? Stop and escalate.
+rb/exec	exec-stale	-	-	outcome	stopped	s1
+rb/exec	exec-stale	-	-	total_s	0.0	measured
+rb/written	written-current	s1	1. Confirm the writes are failing	command_ms	12	value 10.00
+rb/written	written-current	s1	1. Confirm the writes are failing	operator_s_model	40	assumption
+rb/written	written-current	s2	2. Check the data disk	command_ms	568	tmpfs              16384 16384         0 100% /data
+rb/written	written-current	s2	2. Check the data disk	operator_s_model	40	assumption
+rb/written	written-current	s3	3. Find what filled it	command_ms	420	16384	/data
+rb/written	written-current	s3	3. Find what filled it	operator_s_model	40	assumption
+rb/written	written-current	s4	4. Delete crash dumps (never records.log)	command_ms	256	
+rb/written	written-current	s4	4. Delete crash dumps (never records.log)	operator_s_model	40	assumption
+rb/written	written-current	s5	5. Confirm writes recovered	command_ms	16155	value 0
+rb/written	written-current	s5	5. Confirm writes recovered	operator_s_model	40	assumption
+rb/written	written-current	-	-	outcome	fixed	
+rb/written	written-current	-	-	total_s_model	217	measured command time + 40 s per step
+rb/alert	fill-2	-	-	fired_after_ms	62448	
+rb/exec	exec-current	s1	check	command_ms	3	ok: sum(rate(app_writes_total{result="error"}[1m])) = 10
+rb/exec	exec-current	s2	check	command_ms	133	ok: Use% 100
+rb/exec	exec-current	s3	check	command_ms	112	ok: 1 dump(s)
+rb/exec	exec-current	s4	action	command_ms	109	ok: deleted 1
+rb/exec	exec-current	s5	verify	command_ms	16069	ok: sum(increase(app_writes_total{result="error"}[15s])) = 0
+rb/exec	exec-current	-	-	outcome	fixed	
+rb/exec	exec-current	-	-	total_s	16.4	measured
+rb/promtool	-	-	-	promtool_version	promtool, version 3.8.0 (branch: HEAD, revision: e44ed351cdf0181f9fde56ba096f4d949f9e295d)	
+rb/promtool	-	-	-	promtool_check	SUCCESS: 2 rules found	promtool check rules alerts.yml
+rb/promtool	-	-	-	promtool_test	SUCCESS	promtool test rules alerts.test.yml

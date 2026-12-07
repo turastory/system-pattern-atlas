@@ -1,0 +1,5 @@
+{
+  "summary": "Write down the checks and actions for common failures in advance.",
+  "description": "A runbook is a documented process of check and action steps to achieve a specific outcome. AWS asks it to state the desired outcome, the tools and permissions needed, error handling and escalation, keeps it in version control, and separates it from a playbook, which investigates a cause. A runbook_url annotation on a Prometheus alert lets the on-call engineer open the runbook straight from the alert. Runbooks go stale as the system changes, so teams also move them into code that checks the expected answer at every step.",
+  "aliases": ["run book", "playbook", "executable runbook", "runbook automation", "runbook_url"]
+}

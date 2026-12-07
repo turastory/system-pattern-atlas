@@ -1,0 +1,28 @@
+run_id	case	metric	value	note
+oc/env	-	date	2026-12-07	
+oc/env	-	utc_time	06:37	
+oc/am	ungrouped	alerts_posted	11	group_by: ['...'], no inhibit_rules
+oc/am	ungrouped	notifications	11	webhook posts in 6 s
+oc/am	ungrouped	alerts_in_notifications	1+1+1+1+1+1+1+1+1+1+1	
+oc/am	ungrouped	receivers	seoul-oncall	at 06:37 UTC
+oc/am	grouped	alerts_posted	11	group_by: [alertname, service], no inhibit_rules
+oc/am	grouped	notifications	3	webhook posts in 6 s
+oc/am	grouped	alerts_in_notifications	1+5+5	
+oc/am	grouped	receivers	seoul-oncall	at 06:38 UTC
+oc/am	grouped_inhibit	alerts_posted	11	the snippet as written
+oc/am	grouped_inhibit	notifications	1	webhook posts in 6 s
+oc/am	grouped_inhibit	alerts_in_notifications	1	
+oc/am	grouped_inhibit	receivers	seoul-oncall	at 06:38 UTC
+oc/am	other_site_daytime	alerts_posted	11	time zones swapped so the second route's interval is the active one
+oc/am	other_site_daytime	notifications	1	webhook posts in 6 s
+oc/am	other_site_daytime	alerts_in_notifications	1	
+oc/am	other_site_daytime	receivers	sao-paulo-oncall	at 06:38 UTC
+oc/am	other_site_no_continue	alerts_posted	11	as other_site_daytime without continue: true on the first route
+oc/am	other_site_no_continue	notifications	0	webhook posts in 6 s
+oc/am	other_site_no_continue	alerts_in_notifications	0	
+oc/am	other_site_no_continue	receivers	none	at 06:38 UTC
+oc/env	-	alertmanager_version	0.35.1	release binary
+oc/env	-	amtool_module	v0.35.1	go install
+oc/amtool	alertmanager.yml	check_config	SUCCESS	Checking '../../../site/src/snippets/on-call/alertmanager.yml' SUCCESS Found: - global config - route - 1 inhibit rules - 2 receivers - 0 templates 
+oc/amtool	alertmanager.yml	routes_test	seoul-oncall,sao-paulo-oncall	amtool config routes test alertname=HighLatency service=search (time intervals not applied)
+oc/promtool	flap.test.yml	promtool_test	SUCCESS	no for: fires at the blips (1m, 4m, 7m); for: 5m: silent through them, fires at 17m for the problem that began at 12m

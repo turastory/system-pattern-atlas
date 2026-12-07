@@ -1,0 +1,51 @@
+{
+  "origin": "AWS Well-Architected says runbooks have been used in operations going back to the early days of aviation. The Google SRE book calls the same thing a playbook; AWS separates runbooks, which achieve a specific outcome, from playbooks, which investigate a cause.",
+  "whenToUse": [
+    "When the same alert gets the same checks and actions every time. AWS says to start with processes that are run semiregularly, short in number of steps and with low impact failures. For a known root cause, the investigation finds it and a runbook fixes it.",
+    "When the on-call engineer gets alerts from an unfamiliar system. GitLab's runbooks repository is guidance for engineers starting an on-call shift, and says each alert should point to the right runbook. AWS says runbooks let new team members start performing tasks sooner.",
+    "When people run the same process differently. AWS lists different team members performing the same process with different steps or outcomes, and relying on memory for each step, as anti-patterns. A runbook is there to give the same outcome no matter who uses it."
+  ],
+  "whenNotToUse": [
+    "When investigating a new incident with an unknown cause. AWS uses a playbook for this: steps to scope the impact and find the root cause, which then point to a runbook that resolves it.",
+    "When nobody will keep the document current. AWS lists letting runbooks drift out of sync with system changes as an anti-pattern and asks for updates as part of change management. In this entry's recorded run, the scripted operator who followed a runbook asking for a renamed metric resolved the alert as a false alarm, assuming an empty result reads as 0.",
+    "When a step is the same commands every time. The Google SRE workbook recommends implementing automation when a playbook is a deterministic list of commands run every time a particular alert fires. What stays in prose is the part that needs a person's judgement."
+  ],
+  "cases": [
+    {
+      "title": "kube-prometheus, a runbook_url on every alert",
+      "scenario": "The alerting rules kube-prometheus ships give every alert a runbook_url annotation pointing at a page on runbooks.prometheus-operator.dev. The pages are written as Meaning, Impact, Diagnosis and Mitigation.",
+      "sourceLabel": "kube-prometheus: kubeStateMetrics-prometheusRule.yaml",
+      "sourceUrl": "https://github.com/prometheus-operator/kube-prometheus/blob/main/manifests/kubeStateMetrics-prometheusRule.yaml"
+    },
+    {
+      "title": "GitLab's infrastructure runbooks repository",
+      "scenario": "A collection of runbooks for GitLab's infrastructure reliability engineers, who provide 24x7 on-call coverage. Each alert should point to the right runbook, and runbooks follow the order symptoms, pre-checks, resolution, post-checks and rollback.",
+      "sourceLabel": "GitLab: runbooks README",
+      "sourceUrl": "https://gitlab.com/gitlab-com/runbooks"
+    },
+    {
+      "title": "AWS Systems Manager Automation runbooks",
+      "scenario": "Flat text runbooks become automations that run against the workload and can run in response to events. AWS recommends starting with runbooks that are short and frequently used.",
+      "sourceLabel": "AWS Well-Architected OPS07-BP03: Use runbooks to perform procedures",
+      "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/ops_ready_to_support_use_runbooks.html"
+    },
+    {
+      "title": "Google SRE, playbooks and MTTR",
+      "scenario": "Thinking through and recording best practices ahead of time in a playbook produces roughly a 3x improvement in MTTR compared with winging it. The hero jack-of-all-trades on-call engineer does work, but the practiced on-call engineer armed with a playbook works much better; playbooks do not replace engineers who can think on the fly.",
+      "sourceLabel": "Google SRE Book: Introduction",
+      "sourceUrl": "https://sre.google/sre-book/introduction/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "On-call",
+      "slug": "on-call",
+      "reason": "The person who opens the runbook is the one on call. With a runbook, the on-call engineer can follow set checks and actions even for an alert from an unfamiliar system."
+    },
+    {
+      "name": "Symptom-Based Alerting",
+      "slug": "symptom-based-alerting",
+      "reason": "Every alert that pages a person needs a runbook. PagerDuty says alerts with neither steps to resolve the problem nor a link to a run book are useless."
+    }
+  ]
+}

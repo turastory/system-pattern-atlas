@@ -44,6 +44,7 @@
     },
     {
       "name": "On-call",
+      "slug": "on-call",
       "reason": "The engineer on call who gets the alert starts the response. At GitLab the engineer on call is the first responder to automated alerts and, in a small incident, also leads it."
     }
   ]

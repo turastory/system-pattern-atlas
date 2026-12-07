@@ -55,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "온콜",
+      slug: "on-call",
       reason:
         "알림을 받은 당번이 먼저 대응을 시작합니다. GitLab에서 당번은 자동 알림의 첫 대응자이고, 작은 장애에서는 지휘까지 함께 맡습니다.",
     },

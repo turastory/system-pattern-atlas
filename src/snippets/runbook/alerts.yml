@@ -1,0 +1,25 @@
+# The page for the records API, with the runbook one click away. Annotations carry the text and
+# links a responder reads; labels route the alert (severity: page goes to the on-call engineer).
+# The runbook's first step queries the same metric as `expr`, so renaming the metric breaks both
+# at once and the rule test below catches it.
+groups:
+  - name: records-api
+    rules:
+      - alert: RecordWritesFailing
+        expr: sum by (job) (rate(app_writes_total{result="error"}[1m])) > 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: "{{ $labels.job }}: record writes are failing"
+          description: "{{ $value | humanize }} failed writes per second over the last minute."
+          runbook_url: "https://runbooks.example.com/records-api/record-writes-failing"
+      # Free space alone does not hurt users yet: a ticket, not a page.
+      - alert: DataDiskAlmostFull
+        expr: min by (job) (app_data_free_bytes / app_data_size_bytes) < 0.1
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "{{ $labels.job }}: less than 10% free on /data"
+          runbook_url: "https://runbooks.example.com/records-api/data-disk-almost-full"

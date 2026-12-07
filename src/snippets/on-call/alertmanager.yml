@@ -1,0 +1,42 @@
+# Pages for the records team: one notification per alert name and service, ServiceDown mutes
+# the rest of its service, and the pager follows the sun between Seoul and Sao Paulo
+# (each site covers 09:00 to 21:00 local time, so nobody is paged at night).
+route:
+  receiver: seoul-oncall
+  group_by: [alertname, service]
+  # Wait for the rest of the group before the first page, then batch later additions.
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    # Both routes match every alert; each sends only during its site's daytime. `continue`
+    # lets the second route see the alert when the first one is outside its hours.
+    - receiver: seoul-oncall
+      active_time_intervals: [seoul-day]
+      continue: true
+    - receiver: sao-paulo-oncall
+      active_time_intervals: [sao-paulo-day]
+
+inhibit_rules:
+  # The whole service is down: the instance alerts of that service add nothing.
+  - source_matchers: [alertname="ServiceDown"]
+    target_matchers: [alertname=~"HighErrorRate|HighLatency"]
+    equal: [service]
+
+time_intervals:
+  - name: seoul-day
+    time_intervals:
+      - times: [{ start_time: "09:00", end_time: "21:00" }]
+        location: Asia/Seoul
+  - name: sao-paulo-day
+    time_intervals:
+      - times: [{ start_time: "09:00", end_time: "21:00" }]
+        location: America/Sao_Paulo
+
+receivers:
+  - name: seoul-oncall
+    pagerduty_configs:
+      - routing_key_file: /etc/alertmanager/secrets/seoul-oncall.key
+  - name: sao-paulo-oncall
+    pagerduty_configs:
+      - routing_key_file: /etc/alertmanager/secrets/sao-paulo-oncall.key

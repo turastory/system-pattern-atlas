@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "When a service needs a response within minutes. The Google SRE book gives 5 minutes for user-facing or otherwise highly time-critical services and 30 minutes for less time-sensitive systems as typical response times. Someone who can work on production has to be available within that time, at all times.",
+    "When people must act outside working hours. GitLab's reliability engineers and managers provide 24x7 on-call coverage so that incidents are responded to promptly. PagerDuty sends alerts that need immediate human action as high-priority alerts 24/7/365.",
+    "When an alert asks a human to act. PagerDuty counts as an alert only something that requires a human to perform an action; anything else is a notification that should not wake anyone. The Google SRE book also says all paging alerts should be actionable."
+  ],
+  "whenNotToUse": [
+    "When people would be paged for alerts with nothing to do. The Google SRE book says the fatigue such alerts induce can cause serious alerts to be treated with less attention than necessary. Notifications go to a channel that pages nobody.",
+    "When shifts keep going over the page budget. The Google SRE book sets a maximum of 2 incidents per 12-hour shift. Above that, fix the alerts and the system before adding people. The Google SRE workbook also targets at most two incidents per on-call shift and says corrective action is warranted when the pager load gets too high.",
+    "When there are too few people for 24-hour on-call. With a primary and a secondary, the Google SRE book puts the minimum at eight engineers for a single site and six per site for two sites. Eight at one site means each person is on call one week a month, which comes from the rule of at most 25% of time on call."
+  ],
+  "cases": [
+    {
+      "title": "Google SRE, follow-the-sun on-call across two sites",
+      "scenario": "Two sites in different time zones each cover their daytime, which avoids night shifts. With a primary and a secondary, a single-site team needs at least eight engineers and a dual-site team six per site, and on-call stays within 25% of SRE time.",
+      "sourceLabel": "Google SRE Book: Being On-Call",
+      "sourceUrl": "https://sre.google/sre-book/being-on-call/"
+    },
+    {
+      "title": "Google, a new SRE team on call within three months",
+      "scenario": "A new seven-person SRE team in Mountain View took over on-call for three services from the Kirkland team within three months. From the second month three of its members shadowed the outgoing team's shifts, and at three months the team became primary on-call with the Kirkland SREs as backup. Each shift starts by reading the previous handoff and ends with a handoff email to the next on-call.",
+      "sourceLabel": "Google SRE Workbook: On-Call",
+      "sourceUrl": "https://sre.google/workbook/on-call/"
+    },
+    {
+      "title": "Evernote, paging redefined as SLOs",
+      "scenario": "Evernote reframed paging events in terms of first principles, wrote the principles down as explicit SLOs, and focused on higher-level indicators such as API responsiveness. The on-call engineer was freed from project work during the shift.",
+      "sourceLabel": "Google SRE Workbook: On-Call",
+      "sourceUrl": "https://sre.google/workbook/on-call/"
+    },
+    {
+      "title": "PagerDuty's on-call rules",
+      "scenario": "Always have a backup schedule, generally right after the primary shift, and set the escalation timeout to 5 minutes. When going off call, give the next on-call a quick summary of issues that may come up.",
+      "sourceLabel": "PagerDuty Incident Response Guide: Being On-Call",
+      "sourceUrl": "https://docs.pagerduty.com/ops-guides/incident-response-guide/being-oncall"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Symptom-Based Alerting",
+      "slug": "symptom-based-alerting",
+      "reason": "Pages only when users are affected, which cuts the needless pages the on-call engineer gets. The Google SRE workbook says that for a team using SLO-based and symptom-based alerting, relaxing thresholds is rarely the right response to being paged."
+    },
+    {
+      "name": "Runbook",
+      "slug": "runbook",
+      "reason": "The on-call engineer can follow set checks and actions even for an unfamiliar alert. PagerDuty says alerts with neither steps to resolve the problem nor a link to a runbook are useless."
+    },
+    {
+      "name": "Incident Commander",
+      "slug": "incident-commander",
+      "reason": "The on-call engineer who gets the page responds first, and a large incident gets a commander who divides the roles. In a long PagerDuty incident the on-call engineers and the commander were rotated every four hours."
+    }
+  ]
+}

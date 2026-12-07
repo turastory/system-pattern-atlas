@@ -1,0 +1,29 @@
+rule_files:
+  - alerts.yml
+evaluation_interval: 15s
+tests:
+  # Writes fail from minute 3: the page fires one minute later and carries its runbook link.
+  - interval: 15s
+    input_series:
+      - series: 'app_writes_total{job="records", result="ok"}'
+        values: "0+75x12 900x20"
+      - series: 'app_writes_total{job="records", result="error"}'
+        values: "0x12 0+75x20"
+      - series: 'app_data_free_bytes{job="records"}'
+        values: "400000-30000x12 0x20"
+      - series: 'app_data_size_bytes{job="records"}'
+        values: "4194304x32"
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RecordWritesFailing
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: RecordWritesFailing
+        exp_alerts:
+          - exp_labels:
+              job: records
+              severity: page
+            exp_annotations:
+              summary: "records: record writes are failing"
+              description: "5 failed writes per second over the last minute."
+              runbook_url: "https://runbooks.example.com/records-api/record-writes-failing"
