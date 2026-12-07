@@ -1,0 +1,13 @@
+{
+  "summary": "Uses one model for writes and a separate model shaped for reads.",
+  "description": "Commands update a write model built for business rules, and queries read a separate model shaped like the screens, so they skip joins over the write schema. The read model can be updated in the command's transaction, or applied later by a projector from events, which leaves a window where a writer can't see their own write until the projection catches up or the query waits for it. Event sourcing and the transactional outbox often feed the read side. Fowler warns that for most systems CQRS adds risky complexity. Local runs recorded on PostgreSQL 17.12 come with it.",
+  "aliases": [
+    "command query responsibility segregation",
+    "read model",
+    "write model",
+    "projection",
+    "materialized view",
+    "command query separation",
+    "CQS"
+  ]
+}

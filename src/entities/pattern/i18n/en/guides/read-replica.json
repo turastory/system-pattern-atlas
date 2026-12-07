@@ -47,6 +47,7 @@
     },
     {
       "name": "CQRS",
+      "slug": "cqrs",
       "reason": "Use it when reads need a model of their own. Replicas copy the same schema; CQRS designs the read model separately."
     },
     {

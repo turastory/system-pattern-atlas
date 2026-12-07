@@ -59,6 +59,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "CQRS",
+      slug: "cqrs",
       reason:
         "읽기에 맞는 모델이 따로 필요할 때 씁니다. 복제본은 같은 스키마를 복사하고, CQRS는 읽기 모델 자체를 따로 설계합니다.",
     },

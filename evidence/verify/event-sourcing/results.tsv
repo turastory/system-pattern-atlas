@@ -1,0 +1,47 @@
+date	2026-12-07
+image	postgres:17
+server_version	17.12 (Debian 17.12-1.pgdg13+1)
+go_version	go1.26.0
+snippet_sha256	859c984911ee0dfe9cd3559d2fc5248fe61f98f43b02340fe54707d0967cc768
+case	metric	value	note
+replay/1000	events_read	1000	
+replay/1000	balance	300000	
+replay/1000	replay_ms_median	1.76	median of 5 after one warm-up
+replay/10000	events_read	10000	
+replay/10000	balance	3000000	
+replay/10000	replay_ms_median	8.24	median of 5 after one warm-up
+replay/100000	events_read	100000	
+replay/100000	balance	30000000	
+replay/100000	replay_ms_median	77.28	median of 5 after one warm-up
+replay/1000000	events_read	1000000	
+replay/1000000	balance	300000000	
+replay/1000000	replay_ms_median	708.37	median of 5 after one warm-up
+snapshot/full	events_read	100500	stream of 100500 events, no snapshot
+snapshot/full	replay_ms_median	86.53	median of 5 after one warm-up
+snapshot/every-1000	snapshots	100	one per 1000 events
+snapshot/every-1000	events_read	500	events after the latest snapshot
+snapshot/every-1000	replay_ms_median	1.50	median of 5 after one warm-up
+snapshot/every-1000	same_state	true	balance 30150000 version 100500
+race/update-in-place	accepted_withdrawals	true,true	A 70000 and B 50000 from 100000
+race/update-in-place	final_balance	50000	A's write is lost
+race/update-in-place	rows_kept	1	only the latest state
+race/expected-version	a_append	ok	expected version 1
+race/expected-version	b_append	40001	expected version 1: wrong expected version: acct-race is at 2, expected 1
+race/expected-version	b_retry	rejected: insufficient funds	reloaded balance 30000 at version 2
+race/expected-version	final_balance	30000	
+race/expected-version	events_kept	2	every change stays in the stream
+race/in-flight	b_waiting_on_lock	true	B blocked while A's transaction was open
+race/in-flight	b_append	23505	after A committed: duplicate key value violates unique constraint "events_stream_id_version_key"
+race/eight-writers	events	2000	8 writers x 250 appends
+race/eight-writers	max_version	2000	
+race/eight-writers	distinct_versions	2000	no version taken twice
+race/eight-writers	conflicts_40001	9246	stale version caught by the check (varies run to run)
+race/eight-writers	conflicts_23505	2248	caught by the unique index (varies run to run)
+append-only	update	23001	events are append-only (UPDATE refused)
+append-only	delete	23001	events are append-only (DELETE refused)
+upcast/none	balance	200000	500 events, v2 reader only
+upcast/v1-to-v2	balance	500000	v1 events upcast on read
+upcast/v1-to-v2	v1_rows_after	300	stored rows unchanged
+temporal/as-of 2026-12-01 10:30+09	balance	100000	version 2
+temporal/as-of 2026-12-01 11:30+09	balance	70000	version 3
+temporal/as-of 2026-12-01 12:30+09	balance	75000	version 4

@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "이벤트 소싱",
+      slug: "event-sourcing",
       reason:
         "이벤트를 상태의 원본으로 저장해도 될 때 씁니다. 구독자가 저장된 이벤트를 읽으므로 따로 발행할 일이 없습니다.",
     },

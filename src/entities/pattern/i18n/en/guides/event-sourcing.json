@@ -1,0 +1,61 @@
+{
+  "whenToUse": [
+    "When the history of changes and their reasons must be the data itself. Azure's design guidance says to use the pattern when you want to capture intent, purpose or reason in the data, for example changes to a customer as event types such as Moved home or Closed account. CRUD stores only the current state and loses history without a separate audit log.",
+    "When you must recompute the state at a past time. Fowler lists discarding the state and rebuilding it from events, and determining the state at any point in time, as advantages of the pattern. In this entry's recorded run, replaying the same stream as of 10:30, 11:30 and 12:30 gave balances of 100,000, 70,000 and 75,000 won.",
+    "When writes pile onto the same entity and conflicts must surface. An event store only appends, so it avoids the row-level lock contention of updates in place, and it rejects an append if the stream changed since it was read. In this entry's recorded run, eight writers appending 250 events each to one stream left 2,000 versions with none taken twice or skipped.",
+    "When several read models must come from the same events. Azure's guidance says the pattern gives the flexibility to change the format of materialized models when requirements change, or to adapt a CQRS read model. Replaying the events from the start builds a new view."
+  ],
+  "whenNotToUse": [
+    "When plain CRUD of the current state is enough. Azure's guidance says the operational overhead of an event store isn't justified for CRUD that needs no auditability, replay or historical reconstruction. It warns that for most systems traditional data management is sufficient and that migrating to or from the pattern is costly.",
+    "When a screen must be right immediately after a write. Views and projections built by replaying events are only eventually consistent. Azure's guidance says the pattern might not suit systems that require consistency and real-time updates to the views.",
+    "When personal data that must be deletable goes into events as is. An append-only store conflicts with deletion requirements such as the right to be forgotten. Azure's guidance describes keeping personal data outside the event store and referencing it by identifier, or crypto-shredding: encrypting it with a per-subject key and deleting the key.",
+    "When the system is short-lived or the team is new to event-driven design. Azure's guidance says the investment in event design, schema evolution and projections rarely pays back for prototypes and MVPs. It adds that adopting the pattern without that experience raises the risk of antipatterns that are costly to reverse."
+  ],
+  "cases": [
+    {
+      "title": "LMAX: in-memory business logic and replayed input events",
+      "scenario": "The LMAX Business Logic Processor runs entirely in memory with no database, and keeps the input event stream in a durable store so that replaying it recreates the current state. It takes a snapshot every night during low activity, and a restart loads a recent snapshot and replays a day's journals.",
+      "sourceLabel": "Martin Fowler: The LMAX Architecture (2011)",
+      "sourceUrl": "https://martinfowler.com/articles/lmax.html"
+    },
+    {
+      "title": "KurrentDB (EventStoreDB): appends with an expected revision",
+      "scenario": "KurrentDB clients pass an expected state when appending to a stream: any, no_stream, stream_exists or a specific revision. If the stream isn't in that state an exception is thrown, and in the docs' example, of two writes that read the same revision, the order cancellation fails with a concurrency conflict. Appending the same event ID again in quick succession stores only one event.",
+      "sourceLabel": "Kurrent docs: Appending events (Node.js client v1.3)",
+      "sourceUrl": "https://docs.kurrent.io/clients/node/v1.3/appending-events"
+    },
+    {
+      "title": "Marten: upcasting in a PostgreSQL event store",
+      "scenario": "Marten is a .NET library that uses PostgreSQL as an event store. It recommends leaving stored events alone even when their values were wrong and compensating with new events. When an event's shape changes, an upcaster converts the old JSON to the new shape each time the event is read; the stored rows stay as they are, so the upcaster keeps running for as long as they exist.",
+      "sourceLabel": "Marten docs: Events Versioning",
+      "sourceUrl": "https://martendb.io/events/versioning.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "CQRS",
+      "slug": "cqrs",
+      "reason": "Used together. The event store is the write model, and a separate read model shaped for queries is built from the same events. An event store is good at reading by stream ID, so queries across streams go to the read model."
+    },
+    {
+      "name": "Change Data Capture",
+      "slug": "change-data-capture",
+      "reason": "Both produce a flow of change events. CDC reads changes to current-state tables from the log, so the existing CRUD model stays. In event sourcing the events are the source and tables are derived from them."
+    },
+    {
+      "name": "Transactional Outbox",
+      "slug": "transactional-outbox",
+      "reason": "Keeps the current state and writes the change message in the same transaction. In event sourcing, storing the event is the state change, so subscribers read the event store."
+    },
+    {
+      "name": "Optimistic Locking",
+      "slug": "optimistic-locking",
+      "reason": "The expected-version check in event sourcing is optimistic locking on a stream. If the version that was read has changed, the append is rejected and the writer reloads and decides again."
+    },
+    {
+      "name": "Idempotent Consumer",
+      "slug": "idempotent-consumer",
+      "reason": "Used together. Events are usually delivered at least once, so projections and handlers must give the same result when they get an event twice. Azure's guidance says to track the last processed sequence number per consumer and skip duplicates."
+    }
+  ]
+}

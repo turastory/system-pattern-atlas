@@ -1,0 +1,55 @@
+{
+  "origin": "A pattern introduced by Greg Young. It comes from Bertrand Meyer's command query separation (CQS); it was long described as CQS at a higher level before it was recognized as a different pattern. CQS has each method either change state or return a value, not both; CQRS splits the object itself into a command side and a query side.",
+  "whenToUse": [
+    "When reads and writes differ greatly in shape and load. Azure's design guidance says the pattern helps when read and write performance must be tuned separately, especially when reads greatly outnumber writes. In this entry's recorded run, the top 10 products by revenue over the last 7 days took 41.56 ms through joins on the write tables and 2.65 ms from a read table.",
+    "When the write side has complex business rules and the UI is task based. Azure's guidance says commands should represent business tasks such as \"Book hotel room\" rather than status updates, and that the pattern benefits task-based UIs and complex domain models. The read model has no business logic or validation.",
+    "When changes are already recorded as events. Azure's guidance says that combined with event sourcing the event store becomes the write model, and the read model is materialized views built from the same events. Replaying the events builds new views or changes them."
+  ],
+  "whenNotToUse": [
+    "When the domain is simple and CRUD is enough. Fowler warns that for most systems CQRS adds risky complexity, and Azure's guidance says it might not be suitable when the domain or business rules are simple, or a simple CRUD-style UI and data access are sufficient.",
+    "When splitting the whole system at once. Fowler says CQRS should only be used on specific portions of a system. Each bounded context decides its own way of modeling.",
+    "When the stores are separate but a screen must be current right after a write. With separate read and write stores, the read data might not show the most recent changes immediately. In this entry's recorded run, the read table behind a projector polling every 100 ms missed all 50 reads made right after a write.",
+    "When only a few slow queries are the problem. Fowler suggests that if the domain doesn't fit CQRS, a reporting database can take only the most demanding queries. Check whether an index or a read replica is enough first."
+  ],
+  "cases": [
+    {
+      "title": "eShopOnContainers ordering service: simplified CQRS",
+      "scenario": "Microsoft's .NET microservices guide describes the eShopOnContainers ordering service as a simplified CQRS with one database and two logical models. Queries and the ViewModels for clients are split from commands, the domain model and transactions, so they aren't bound by DDD constraints, and event sourcing isn't used. The guide points out that what is separated is the model, not necessarily the database.",
+      "sourceLabel": "Microsoft Learn: Applying simplified CQRS and DDD patterns in a microservice",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/apply-simplified-microservice-cqrs-ddd-patterns"
+    },
+    {
+      "title": "Marten: inline, async and live projections",
+      "scenario": "Marten runs projections over its PostgreSQL event store in three ways. Inline projections run in the same unit of work that persists the events, async ones in a background process (the async daemon) with eventual consistency, and live ones on demand in memory from the events. Projections need to be rebuilt when their code changes, which an IDaemon does on demand.",
+      "sourceLabel": "Marten docs: Projections",
+      "sourceUrl": "https://martendb.io/events/projections/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Event Sourcing",
+      "slug": "event-sourcing",
+      "reason": "Used together. The event store becomes the write model and the source of truth, and the read model is built by replaying the same events. After a change to the read model, replaying the events from the start builds it again."
+    },
+    {
+      "name": "Read Replica",
+      "slug": "read-replica",
+      "reason": "A replica copies the same schema to spread reads. A CQRS read model is a different schema shaped for queries. If read load is the only problem, a replica is simpler."
+    },
+    {
+      "name": "Transactional Outbox",
+      "slug": "transactional-outbox",
+      "reason": "Used together. With separate stores, the state change and its event must be recorded atomically or the read model misses changes. This entry's order_events table is an outbox written in the same transaction as the order."
+    },
+    {
+      "name": "Change Data Capture",
+      "slug": "change-data-capture",
+      "reason": "Reads changes to the write tables from the database log and sends them to the read model. The application doesn't have to write events itself."
+    },
+    {
+      "name": "Idempotent Consumer",
+      "slug": "idempotent-consumer",
+      "reason": "Used together. Azure's guidance says to make the read-model consumer idempotent to tolerate duplicate delivery. This entry's projection skips order rows it already has and moves its checkpoint in the same transaction."
+    }
+  ]
+}

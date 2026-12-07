@@ -1,0 +1,14 @@
+{
+  "summary": "Stores change events instead of the current state and builds the state by replaying them.",
+  "description": "Instead of overwriting the current state, every change to an entity is appended to its event stream, and the state comes from replaying the stream. History, temporal queries and new read models come from the same events. In exchange, replay time grows with the stream (snapshots cut it), concurrent writers need an expected-version check, old event shapes must be upcast on every read, and views built from events are eventually consistent. Local runs recorded on PostgreSQL 17.12 come with it.",
+  "aliases": [
+    "event store",
+    "event stream",
+    "append-only log",
+    "snapshot",
+    "upcasting",
+    "expected version",
+    "temporal query",
+    "rehydration"
+  ]
+}

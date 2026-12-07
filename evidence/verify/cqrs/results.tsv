@@ -1,0 +1,40 @@
+date	2026-12-07
+image	postgres:17
+server_version	17.12 (Debian 17.12-1.pgdg13+1)
+go_version	go1.26.0
+snippet_sha256	9e8e914387d0f5e705eb5c76310ec4c2d40ba7e889bd5e4ef20b159e8dd3e407
+case	metric	value	note
+seed	orders	200000	20000 customers, 2000 products, 90 days
+seed	order_lines	600000	
+seed	order_events	200000	one OrderPlaced per order
+rebuild	events_projected	200000	41 calls of project_orders(5000)
+rebuild	order_summary_rows	200000	
+rebuild	product_sales_daily_rows	153519	
+rebuild	seconds	4.63	one run
+same-answer	my_orders	true	customer 4242
+same-answer	top_products	true	last 7 days before 2026-12-01
+query/my-orders-join	execution_ms_median	0.097	EXPLAIN ANALYZE, median of 7 after one warm-up
+query/my-orders-join	shared_buffers	202	hit + read, last run
+query/my-orders-join	rows	10	
+query/my-orders-read	execution_ms_median	0.016	EXPLAIN ANALYZE, median of 7 after one warm-up
+query/my-orders-read	shared_buffers	13	hit + read, last run
+query/my-orders-read	rows	10	
+query/top-products-join	execution_ms_median	41.563	EXPLAIN ANALYZE, median of 7 after one warm-up
+query/top-products-join	shared_buffers	6385	hit + read, last run
+query/top-products-join	rows	10	
+query/top-products-read	execution_ms_median	2.647	EXPLAIN ANALYZE, median of 7 after one warm-up
+query/top-products-read	shared_buffers	219	hit + read, last run
+query/top-products-read	rows	10	
+write/async	place_order_ms_p50	2.04	300 orders, one client
+write/async	place_order_ms_p99	4.94	
+write/inline	place_order_ms_p50	2.95	300 orders, one client
+write/inline	place_order_ms_p99	6.57	
+lag/read-after-write	misses	50	50 orders: read order_summary right after the command
+lag/read-after-write	visible_ms_p50	62.35	from the command's start until the row is readable
+lag/read-after-write	visible_ms_max	106.20	projector polls every 100 ms
+lag/wait-for-position	misses	0	50 orders: wait until the checkpoint reaches the event's position, then read
+lag/wait-for-position	wait_ms_p50	51.58	
+lag/wait-for-position	wait_ms_max	60.02	
+rebuild-again	events_projected	200700	42 calls of project_orders(5000)
+rebuild-again	seconds	3.96	one run
+same-answer-after-rebuild	my_orders	true	

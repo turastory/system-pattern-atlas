@@ -46,6 +46,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "이벤트 소싱",
+      slug: "event-sourcing",
       reason:
         "이벤트를 상태의 원본으로 둘 때 씁니다. CDC는 테이블 상태에서 변경을 뽑고, 이벤트 소싱은 이벤트를 먼저 저장하고 상태를 그로부터 만듭니다.",
     },

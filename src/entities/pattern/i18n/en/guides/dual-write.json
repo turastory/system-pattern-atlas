@@ -43,6 +43,7 @@
     },
     {
       "name": "Event Sourcing",
+      "slug": "event-sourcing",
       "reason": "Use it when events can be the source of truth for state. Subscribers read the stored events, so there is nothing to publish separately."
     },
     {

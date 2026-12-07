@@ -37,6 +37,7 @@
     },
     {
       "name": "Event Sourcing",
+      "slug": "event-sourcing",
       "reason": "Use it when events are the source of truth for state. CDC derives changes from table state; event sourcing stores the events first and builds state from them."
     },
     {
