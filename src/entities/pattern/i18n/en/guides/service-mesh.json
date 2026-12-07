@@ -44,6 +44,7 @@
     },
     {
       "name": "API Gateway",
+      "slug": "api-gateway",
       "reason": "A gateway handles traffic coming in from outside, a service mesh the traffic between services. The two are often used together."
     },
     {

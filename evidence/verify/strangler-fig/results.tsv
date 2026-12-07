@@ -1,0 +1,22 @@
+date	2026-12-07
+nginx_image	nginx:stable-alpine
+nginx_version	1.30.8
+postgres_version	17.12
+nginx_t	test is successful
+conf_sha256	10b05936fd4ffc7db9a4dcd71c84417f43471da1e1b2bcecf81c8e7b0eb3f723
+drift_start	orders=200 order_count_sum=200 drift=0
+step0	requests=1000 errors=0 legacy=1000 modern=0 share_modern_pct=0.0 posts_legacy=200 posts_modern=0
+step1	requests=1000 errors=0 legacy=600 modern=400 share_modern_pct=40.0 posts_legacy=200 posts_modern=0
+drift_step1	orders=600 order_count_sum=600 drift=0
+compare_floor	compared=200 differ=100 legacy={"id":"1","total":"11.41"} modern={"id":"1","total":"11.40"}
+compare_halfup	compared=200 differ=0 
+step2	requests=1000 errors=0 legacy=300 modern=700 share_modern_pct=70.0 posts_legacy=200 posts_modern=0
+drift_step2	orders=800 order_count_sum=800 drift=0
+step3	requests=1000 errors=0 legacy=100 modern=900 share_modern_pct=90.0 posts_legacy=0 posts_modern=200
+drift_step3	orders=1000 order_count_sum=800 drift=200
+rollback_during_traffic	requests=2000 errors=0 legacy=482 modern=1518 share_modern_pct=75.9 posts_legacy=282 posts_modern=118
+rollback_reload_ms	168
+drift_after_rollback	orders=1400 order_count_sum=1082 drift=318
+step3_fixed	requests=1000 errors=0 legacy=100 modern=900 share_modern_pct=90.0 posts_legacy=0 posts_modern=200
+step4	requests=1000 errors=0 legacy=0 modern=1000 share_modern_pct=100.0 posts_legacy=0 posts_modern=200
+drift_end	orders=1800 order_count_sum=1482 drift=318

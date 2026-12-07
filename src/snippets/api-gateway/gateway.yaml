@@ -1,0 +1,110 @@
+# Envoy v1.36 as an API gateway in front of the orders and users services and an aggregator.
+# One listener for every client. Routing by path prefix, JWT check (ES256, local JWKS file) for
+# every route but /healthz, and a token bucket per verified user (10 requests/s, bursts of 20).
+# Checked with `envoy --mode validate` and recorded runs (research/verify/api-gateway/run.sh).
+static_resources:
+  listeners:
+    - name: gateway
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 8000 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.http_connection_manager
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+                stat_prefix: gateway
+                route_config:
+                  virtual_hosts:
+                    - name: shop_api
+                      domains: ["*"]
+                      routes:
+                        # Gateway routing: the client knows one address; the path picks the service.
+                        - match: { prefix: "/orders/" }
+                          route: { cluster: orders, timeout: 2s }
+                        - match: { prefix: "/users/" }
+                          route: { cluster: users, timeout: 2s }
+                        # Gateway aggregation: one call, answered by a service that calls both.
+                        - match: { prefix: "/home/" }
+                          route: { cluster: home, timeout: 2s }
+                        - match: { path: "/healthz" }
+                          direct_response: { status: 200, body: { inline_string: "ok" } }
+                http_filters:
+                  # Gateway offloading: the services never see a request without a valid token.
+                  - name: envoy.filters.http.jwt_authn
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.jwt_authn.v3.JwtAuthentication
+                      providers:
+                        shop:
+                          issuer: https://auth.shop.example
+                          audiences: [shop-api]
+                          local_jwks:
+                            filename: /etc/gateway/jwks.json
+                          # The verified "sub" claim reaches the services as x-user-id.
+                          claim_to_headers:
+                            - header_name: x-user-id
+                              claim_name: sub
+                      rules:
+                        - match: { path: "/healthz" }
+                        - match: { prefix: "/" }
+                          requires: { provider_name: shop }
+                  # Runs after the JWT check, so x-user-id is the verified claim, never the
+                  # client's own header (jwt_authn replaces it).
+                  - name: envoy.filters.http.local_ratelimit
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.local_ratelimit.v3.LocalRateLimit
+                      stat_prefix: per_user
+                      # Every request also takes a token here: a cap for the whole process.
+                      token_bucket:
+                        max_tokens: 1000
+                        tokens_per_fill: 1000
+                        fill_interval: 1s
+                      # Both default to 0%: without them the filter limits nothing.
+                      filter_enabled:
+                        runtime_key: local_rate_limit_enabled
+                        default_value: { numerator: 100, denominator: HUNDRED }
+                      filter_enforced:
+                        runtime_key: local_rate_limit_enforced
+                        default_value: { numerator: 100, denominator: HUNDRED }
+                      rate_limits:
+                        - actions:
+                            - request_headers:
+                                header_name: x-user-id
+                                descriptor_key: user
+                      descriptors:
+                        # No value: a separate bucket for every user.
+                        - entries: [{ key: user }]
+                          token_bucket:
+                            max_tokens: 20
+                            tokens_per_fill: 10
+                            fill_interval: 1s
+                  - name: envoy.filters.http.router
+                    typed_config:
+                      "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+  clusters:
+    - name: orders
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: orders
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: orders, port_value: 8080 } } }
+    - name: users
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: users
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: users, port_value: 8080 } } }
+    - name: home
+      type: STRICT_DNS
+      connect_timeout: 0.25s
+      load_assignment:
+        cluster_name: home
+        endpoints:
+          - lb_endpoints:
+              - endpoint: { address: { socket_address: { address: home, port_value: 8080 } } }
+admin:
+  address:
+    socket_address: { address: 127.0.0.1, port_value: 9901 }

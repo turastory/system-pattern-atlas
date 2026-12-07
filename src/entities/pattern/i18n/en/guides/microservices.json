@@ -1,0 +1,58 @@
+{
+  "whenToUse": [
+    "When teams need to deploy at different speeds. In a monolith a change to a small part means rebuilding and redeploying the whole, so change cycles are tied together. Split into services, one service can be changed and deployed alone. In this entry's recorded run, after one line of the payment rule changed, only payment-svc of the three service binaries changed.",
+    "When parts need different resources and must scale separately. Lewis and Fowler point out that scaling a monolith requires scaling the entire application rather than the parts that need more resources. Microsoft notes that services can be scaled independently, so only the subsystems that need more resources are scaled out.",
+    "When the system has grown too complex to manage as a monolith. Fowler advises not to even consider microservices unless the system is too complex to manage as a monolith, and names sheer size as the biggest factor."
+  ],
+  "whenNotToUse": [
+    "When the domain boundaries are not yet clear. Fowler writes that even experienced architects have great difficulty getting boundaries right at the beginning, and that refactoring functionality between services is much harder than in a monolith. So in MonolithFirst he argues for building a new application as a monolith first, to find the right boundaries before splitting it.",
+    "When two services would keep changing together. Lewis and Fowler write that repeatedly changing two services together is a sign they should be merged. Microsoft also says functions likely to change together should be packaged and deployed together; kept apart, a change in one requires updating the other.",
+    "When several steps must be one transaction and every call's latency counts. With a database per service, a change is unlikely to be one ACID transaction, and every call crosses the network. In this entry's recorded run the p50 rose from 11 µs to 114 µs, and without a compensating step 200 of 1,000 orders left their reservations behind. Local values from one machine.",
+    "When the team is not ready to run a distributed system. Microsoft notes that microservices require a mature DevOps culture and that service discovery, data consistency and interservice communication must be designed for. Fowler calls this complexity a premium on the project's cost and risk."
+  ],
+  "cases": [
+    {
+      "title": "Segment: 140-odd services back into one",
+      "scenario": "Segment ran a separate service and queue per destination until it had over 140 services. Shared library versions diverged between services and operational load grew with every destination, so it moved to a single service where Centrifuge replaced the individual queues. It consolidated the code into one repository with one version of each of 120 dependencies, and reported 32 improvements to its shared libraries while the microservice architecture was in place and 46 one year later.",
+      "sourceLabel": "Segment (Twilio blog): Goodbye Microservices, 2018",
+      "sourceUrl": "https://www.twilio.com/en-us/blog/developers/best-practices/goodbye-microservices"
+    },
+    {
+      "title": "Uber: 2,200 microservices grouped into domains",
+      "scenario": "Uber had around 2,200 critical microservices and describes having to work through around 50 services across 12 teams to find one root cause. It moved to DOMA, grouping related services into domains with a single gateway as each domain's entry point, classified them into about 70 domains, and reports platforms cutting the time to onboard new features by 25 to 50%.",
+      "sourceLabel": "Uber Engineering: Introducing Domain-Oriented Microservice Architecture, 2020",
+      "sourceUrl": "https://www.uber.com/blog/microservice-architecture/"
+    },
+    {
+      "title": "Shopify: a modular monolith instead of a split",
+      "scenario": "Shopify chose a modular monolith over microservices, citing multiple deployment pipelines, the latency and reliability cost of calls between services, and the difficulty of refactoring across services. It reorganized the code into components named after real-world concepts such as orders, shipping, inventory and billing, and built a call graph in CI that flags calls between components that do not go through a public interface.",
+      "sourceLabel": "Shopify Engineering: Deconstructing the Monolith, 2019",
+      "sourceUrl": "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bounded Context",
+      "slug": "bounded-context",
+      "reason": "Service boundaries follow bounded contexts. Microsoft says each service should implement a single business capability within a bounded context."
+    },
+    {
+      "name": "Saga",
+      "slug": "saga",
+      "reason": "Used together. With a database per service, a change across services is kept consistent by a saga's local transactions and compensating steps."
+    },
+    {
+      "name": "Distributed Monolith",
+      "reason": "Split into services that still deploy together and fail together. Services that keep changing together are closer to this."
+    },
+    {
+      "name": "API Gateway",
+      "slug": "api-gateway",
+      "reason": "Used together. One entry point in front of many services, so clients need not know how the services are laid out."
+    },
+    {
+      "name": "Conway's Law",
+      "reason": "Read alongside. Lewis and Fowler cite it, that a system's structure copies the organization's communication structure, as a reason to split services by business capability."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+date	2026-12-07
+envoy_image	envoyproxy/envoy:v1.36.4
+envoy_version	1.36.4
+envoy_validate	configuration '/etc/envoy/envoy.yaml' OK
+conf_sha256	ffb5914664427008ea41e81f472600e6e83d28f337e87f024c6a032f728e7e9c
+envoy_concurrency	2
+netem_delay_ms	25
+route_orders	status=200 body={"id":"1","service":"orders","user":"user-42"}
+route_users	status=200 body={"id":"1","service":"users","user":"user-42"}
+route_home	status=200 body={"orders":{"id":"1","service":"orders","user":"user-42"},"users":{"id":"1","service":"users","user":"user-42"}}
+route_unknown	status=404 body=
+auth_no_token	calls=50 s401=50 orders_received=0
+auth_wrong_key	calls=50 s401=50 orders_received=0
+auth_header_spoof	status=200 body={"id":"1","service":"orders","user":"user-42"}
+bypass_direct	status=200 body={"id":"1","service":"orders","user":"admin"}
+ratelimit_user42	calls=100 s200=20 s429=80 orders_received=20
+ratelimit_user7	calls=10 s200=10
+stats_rate_limited	80
+hop_direct	n=2000 requests_per_round=1 errors=0 p50_ms=0.078 p90_ms=0.144 p99_ms=0.292
+hop_gateway	n=2000 requests_per_round=1 errors=0 p50_ms=0.249 p90_ms=0.340 p99_ms=0.582
+hop_direct_again	n=2000 requests_per_round=1 errors=0 p50_ms=0.083 p90_ms=0.137 p99_ms=0.499
+hop_gateway_again	n=2000 requests_per_round=1 errors=0 p50_ms=0.256 p90_ms=0.385 p99_ms=0.750
+memory_gateway	15.48MiB
+netem_qdisc	qdisc netem 8044: root refcnt 5 limit 1000 delay 25ms seed 7060012508215520565
+agg_two_calls_sequential	n=100 requests_per_round=2 errors=0 p50_ms=54.533 p90_ms=56.738 p99_ms=59.169
+agg_two_calls_parallel	n=100 requests_per_round=2 errors=0 p50_ms=27.348 p90_ms=28.851 p99_ms=30.891
+agg_one_call	n=100 requests_per_round=1 errors=0 p50_ms=27.645 p90_ms=29.577 p99_ms=30.891
+spof_orders	calls=20 serror=20
+spof_users	calls=20 serror=20
+spof_direct_orders	calls=20 s200=20

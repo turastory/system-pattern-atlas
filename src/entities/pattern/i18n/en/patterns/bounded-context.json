@@ -1,0 +1,12 @@
+{
+  "summary": "Divides a large domain model into several models with clear boundaries and makes the relationships between them explicit.",
+  "description": "The central pattern of strategic Domain-Driven Design: each model applies within an explicit boundary, usually one team's subsystem with its own code and schema, and its terms are kept strictly consistent there. The same word, such as customer, can mean different things in different contexts, so contexts exchange data through explicit translation drawn on a context map. A change to one context's model stays inside it and its translators, at the price of duplicated fields and translation code. Local runs recorded with the TypeScript compiler on a shared model and on a model per context come with it.",
+  "aliases": [
+    "DDD",
+    "domain-driven design",
+    "context map",
+    "ubiquitous language",
+    "shared kernel",
+    "anticorruption layer"
+  ]
+}

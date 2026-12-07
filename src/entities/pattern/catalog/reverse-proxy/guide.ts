@@ -79,6 +79,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "API 게이트웨이",
+      slug: "api-gateway",
       reason:
         "백엔드 앞의 입구라는 점은 같고, API를 위한 기능을 더 얹습니다. Amazon API Gateway는 트래픽 관리, 인가와 접근 제어, 모니터링, API 버전 관리를 맡는다고 적습니다.",
     },

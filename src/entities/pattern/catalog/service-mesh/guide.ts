@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "API 게이트웨이",
+      slug: "api-gateway",
       reason:
         "게이트웨이는 외부에서 들어오는 트래픽을, 서비스 메시는 서비스 사이 트래픽을 맡습니다. 둘을 함께 두는 경우가 많습니다.",
     },

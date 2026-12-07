@@ -1,0 +1,17 @@
+date	2026-12-07
+typescript	6.0.3
+node	v24.21.0
+baseline_shared	errors=0 files=0 billing=0 shipping=0 boundary=0 list=
+baseline_contexts	errors=0 files=0 billing=0 shipping=0 boundary=0 list=
+change_addresses_shared	errors=12 files=5 billing=5 shipping=7 boundary=0 list=billing/invoice.ts:4,billing/tax.ts:1,shipping/label.ts:4,shipping/notify.ts:1,shipping/route.ts:2
+change_addresses_contexts	errors=8 files=4 billing=0 shipping=7 boundary=1 list=shipping/fromCustomers.ts:1,shipping/label.ts:4,shipping/notify.ts:1,shipping/route.ts:2
+change_rename_shared	errors=3 files=3 billing=1 shipping=2 boundary=0 list=billing/invoice.ts:1,shipping/label.ts:1,shipping/notify.ts:1
+change_rename_contexts	errors=2 files=2 billing=0 shipping=0 boundary=2 list=billing/fromCustomers.ts:1,shipping/fromCustomers.ts:1
+shared_fields	count=11 list=id,name,email,phone,address,taxId,paymentTerms,creditLimit,invoiceEmail,deliveryNotes,preferredCarrier
+shared_used_billing	count=7 list=address,creditLimit,email,invoiceEmail,name,paymentTerms,taxId
+shared_used_shipping	count=5 list=address,deliveryNotes,name,phone,preferredCarrier
+shared_used_both	count=2 list=name,address
+contexts_model_BillingAccount	fields=7
+contexts_model_Recipient	fields=6
+contexts_model_CustomerRegistered	fields=5
+contexts_translators	files=2 lines=29

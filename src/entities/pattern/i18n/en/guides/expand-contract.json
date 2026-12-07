@@ -54,6 +54,7 @@
     },
     {
       "name": "Strangler Fig",
+      "slug": "strangler-fig",
       "reason": "Both migrate by running old and new side by side, but expand and contract works per schema or interface and strangler fig per system."
     }
   ]

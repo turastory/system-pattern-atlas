@@ -68,6 +68,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "스트랭글러 피그",
+      slug: "strangler-fig",
       reason:
         "둘 다 옛것과 새것을 함께 돌리며 옮기지만, 확장 후 축소는 스키마나 인터페이스 단위이고 스트랭글러 피그는 시스템 단위입니다.",
     },

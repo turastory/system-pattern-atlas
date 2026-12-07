@@ -63,6 +63,7 @@
     },
     {
       "name": "API Gateway",
+      "slug": "api-gateway",
       "reason": "It is also the front door to backends, with features for APIs on top. Amazon API Gateway lists traffic management, authorization and access control, monitoring, and API version management among its tasks."
     }
   ]

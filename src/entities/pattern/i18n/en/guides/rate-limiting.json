@@ -47,6 +47,7 @@
     },
     {
       "name": "API Gateway",
+      "slug": "api-gateway",
       "reason": "When you apply the limits of many services in one place. The gateway every request passes through enforces per-client limits."
     },
     {

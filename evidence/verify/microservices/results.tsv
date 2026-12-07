@@ -1,0 +1,27 @@
+date	2026-12-07
+go_version	go1.26.0 darwin/arm64
+sqlite_module	modernc.org/sqlite@v1.64.0
+machine	Darwin arm64
+latency_monolith	orders=2000 p50_us=11 p99_us=26 network_calls=0
+latency_services	orders=2000 p50_us=114 p99_us=268 network_calls=4000 calls_per_order=2
+down_payment	orders=20 failed=20 total_ms=0 max_ms=0 payment_calls=0 reserved=0 charged=0 first_error=connection_refused
+slow_no_timeout	orders=5 failed=0 total_ms=10006 max_ms=2002 payment_calls=5 reserved=5 charged=5 first_error=
+slow_timeout_300ms	orders=20 failed=20 total_ms=6021 max_ms=302 payment_calls=20 reserved=0 charged=20 first_error=timeout
+slow_timeout_breaker	orders=20 failed=20 total_ms=920 max_ms=302 payment_calls=3 reserved=0 charged=3 first_error=timeout
+tx_monolith	orders=1000 placed=800 reserved=800 charged=800 leaked=0 declined=200
+tx_services_no_compensation	orders=1000 placed=800 reserved=1000 charged=800 leaked=200 crashed=0
+tx_services_saga	orders=1000 placed=800 reserved=800 charged=800 leaked=0 crashed=0
+tx_services_saga_crash	orders=1000 placed=780 reserved=800 charged=780 leaked=20 crashed=20
+deps_monolith	shop_packages=3 list=example.com/shop/inventory,example.com/shop/monolith,example.com/shop/payment
+deps_order-svc	shop_packages=1 list=example.com/shop/order
+deps_inventory-svc	shop_packages=1 list=example.com/shop/inventory
+deps_payment-svc	shop_packages=1 list=example.com/shop/payment
+deploy_monolith	changed=yes
+deploy_order-svc	changed=no
+deploy_inventory-svc	changed=no
+deploy_payment-svc	changed=yes
+deploy_changed	count=2 of=4 list=monolith,payment-svc
+golangci_lint	2.15.0
+depguard_config_verify	OK
+depguard_lab	issues=0
+depguard_shortcut	exit=1 issues=1 first="order/order.go:6:2: import 'example.com/shop/payment' is not allowed from list 'order': order calls the payment service over HTTP (depguard)"

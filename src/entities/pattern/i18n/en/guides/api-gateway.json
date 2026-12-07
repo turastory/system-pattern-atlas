@@ -1,0 +1,64 @@
+{
+  "whenToUse": [
+    "When a client has to use several services. Without a gateway the client must know each service's endpoint and change along with them. Microsoft explains that with a gateway the client knows a single endpoint, and when a service is consolidated, decomposed or replaced only the routing changes. In this entry's recorded run the client reached orders, users and /home through gateway:8000 alone.",
+    "When you don't want every service to implement authentication and request limits. Microsoft's Gateway Offloading pattern has the gateway handle cross-cutting concerns such as authentication, TLS termination, monitoring and throttling. In this entry's recorded run all 100 calls without a token or signed with another key got 401 and none reached orders. The per-user bucket let 20 of user-42's 100 calls through and all 10 of user-7's.",
+    "When a client on a high-latency network calls several services for one screen. Microsoft explains that a gateway that takes one request, sends it to several back ends and returns the results together improves performance over high-latency networks such as cellular. In this entry's recorded run, with 25 ms added to every packet, one screen had a p50 of 54.533 ms with two calls in a row and 27.645 ms with one /home call."
+  ],
+  "whenNotToUse": [
+    "When the application is simple, with one or two services. Microsoft notes that gateway routing might not be suitable then. microservices.io lists as a drawback that the gateway is yet another moving part to develop, deploy and manage.",
+    "When latency matters and the work you would move to the gateway is light. The gateway adds a network hop to every request. In this entry's recorded run GET had a p50 of 0.078 ms directly and 0.249 ms through the gateway. These values come from one machine.",
+    "When the gateway would need service-specific logic. Microsoft says never to offload business logic to the gateway, and that offloading might not be suitable when every backend change also forces a gateway configuration change. It also suggests putting response aggregation in an aggregation service behind the gateway.",
+    "When you can't run more than one gateway. A gateway that every request passes can become a single point of failure and a bottleneck, and Microsoft recommends running multiple instances. In this entry's recorded run, with the gateway stopped, every call to /orders/ and /users/ failed, while orders still answered when called directly."
+  ],
+  "cases": [
+    {
+      "title": "Netflix Zuul",
+      "scenario": "Zuul is an L7 application gateway for dynamic routing, monitoring, resiliency and security. Netflix's wiki says a Zuul filter can send a specific customer's or device's requests to a separate API cluster for debugging, and that Zuul routes requests from the west coast region to the east coast. Calls to origins are wrapped with Hystrix to shed and prioritize traffic when issues occur.",
+      "sourceLabel": "Netflix/zuul wiki: How We Use Zuul At Netflix",
+      "sourceUrl": "https://github.com/Netflix/zuul/wiki/How-We-Use-Zuul-At-Netflix"
+    },
+    {
+      "title": "REA and SoundCloud: a BFF per experience",
+      "scenario": "Sam Newman writes that he saw backends for frontends, one backend per user experience, at REA and SoundCloud. REA had a BFF per mobile platform, and SoundCloud's iOS and Android listener apps shared one BFF. He explains that a single call into a BFF commonly results in multiple downstream calls to microservices.",
+      "sourceLabel": "Sam Newman: Pattern: Backends For Frontends (2015)",
+      "sourceUrl": "https://samnewman.io/patterns/architectural/bff/"
+    },
+    {
+      "title": "Azure API Management: an order summary",
+      "scenario": "When a customer opens an order page, API Management's send-request policy calls the order, shipment and customer profile services and returns one combined response. The back-end services stay hidden from direct client access. The page recommends making it explicit in the policy whether a failed back end yields a partial response or fails the whole request.",
+      "sourceLabel": "Azure Architecture Center: Gateway Aggregation pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Reverse Proxy",
+      "slug": "reverse-proxy",
+      "reason": "This entry's gateway is a reverse proxy with API features added. On top of path routing it checks tokens, limits each user and aggregates responses. If you only need path routing and TLS termination, a reverse proxy is enough."
+    },
+    {
+      "name": "Service Mesh",
+      "slug": "service-mesh",
+      "reason": "A gateway handles traffic coming in from outside, a service mesh the traffic between services. Istio, too, handles traffic entering and leaving the mesh with gateway proxies at its edge rather than with the sidecars next to the services."
+    },
+    {
+      "name": "Rate Limiting",
+      "slug": "rate-limiting",
+      "reason": "Used together. A gateway that every request passes is a good place for per-client request limits. Envoy's local rate limit counts per Envoy process by default."
+    },
+    {
+      "name": "L4 vs L7 Load Balancer",
+      "slug": "l4-l7-load-balancer",
+      "reason": "Gateway routing works at L7 and picks the service from the request. Microsoft notes it can be based on IP, port, header or URL. For traffic that only needs its connections spread, an L4 load balancer is enough."
+    },
+    {
+      "name": "Microservices",
+      "slug": "microservices",
+      "reason": "Used together. One entry in front of many services means clients don't need to know how the services are laid out."
+    },
+    {
+      "name": "Facade",
+      "reason": "A gateway is similar to a facade in front of a group of services. Chris Richardson describes the API gateway as similar to the Facade pattern from object-oriented design. To hide modules inside one process, a facade in code is enough."
+    }
+  ]
+}

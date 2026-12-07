@@ -1,0 +1,14 @@
+{
+  "summary": "Splits an application into small services that each run in their own process and deploy on their own.",
+  "description": "Builds one application as a suite of small services organized around business capabilities, each with its own process and database and deployed on its own, talking to the others over the network. A team can change and ship its service without rebuilding the rest, and scale it separately. The price is the premium Fowler names: calls between services are slower and can fail or hang, and a change across services has no transaction around it, so timeouts, circuit breakers and sagas come with it. Local runs recorded with one Go program, as one process and as three services over loopback HTTP, come with it.",
+  "aliases": [
+    "microservice architecture",
+    "MSA",
+    "monolith",
+    "modular monolith",
+    "independent deployment",
+    "database per service",
+    "microservice premium",
+    "monolith first"
+  ]
+}

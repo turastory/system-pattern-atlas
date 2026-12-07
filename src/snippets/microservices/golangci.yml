@@ -1,0 +1,37 @@
+# Service boundaries for the shop lab: each service's code may not import another service's
+# packages. Services talk over HTTP; only the monolith binary links them together.
+version: "2"
+linters:
+  default: none
+  enable:
+    - depguard
+  settings:
+    depguard:
+      rules:
+        order:
+          files:
+            - "**/order/*.go"
+            - "**/cmd/order-svc/*.go"
+          deny:
+            - pkg: example.com/shop/inventory
+              desc: order calls the inventory service over HTTP
+            - pkg: example.com/shop/payment
+              desc: order calls the payment service over HTTP
+        inventory:
+          files:
+            - "**/inventory/*.go"
+            - "**/cmd/inventory-svc/*.go"
+          deny:
+            - pkg: example.com/shop/order
+              desc: inventory does not know about orders' code
+            - pkg: example.com/shop/payment
+              desc: inventory does not know about payment's code
+        payment:
+          files:
+            - "**/payment/*.go"
+            - "**/cmd/payment-svc/*.go"
+          deny:
+            - pkg: example.com/shop/order
+              desc: payment does not know about orders' code
+            - pkg: example.com/shop/inventory
+              desc: payment does not know about inventory's code

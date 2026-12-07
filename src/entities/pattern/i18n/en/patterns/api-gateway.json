@@ -1,0 +1,15 @@
+{
+  "summary": "Takes every client request at one entry point and routes it to the right internal service.",
+  "description": "One gateway in front of several services is the address every client calls. It routes each request by path, checks tokens and applies per-user limits before any service sees the request, and can answer one call by collecting several services' answers. Clients no longer change when services are split or replaced, but every request passes one more hop and the gateway must not become a single point of failure. Local runs recorded with an Envoy 1.36.4 gateway in front of Go services come with it.",
+  "aliases": [
+    "BFF",
+    "backends for frontends",
+    "gateway routing",
+    "gateway offloading",
+    "gateway aggregation",
+    "Envoy",
+    "Zuul",
+    "JWT",
+    "edge gateway"
+  ]
+}

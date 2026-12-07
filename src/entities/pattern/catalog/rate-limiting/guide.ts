@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "API 게이트웨이",
+      slug: "api-gateway",
       reason:
         "여러 서비스의 한도를 한곳에서 걸 때. 모든 요청이 지나가는 게이트웨이에서 클라이언트별 한도를 적용합니다.",
     },

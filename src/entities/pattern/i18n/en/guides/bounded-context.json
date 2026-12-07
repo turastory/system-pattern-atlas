@@ -1,0 +1,51 @@
+{
+  "whenToUse": [
+    "When teams use the same word with different meanings. Fowler sees the confusion recur with polysemes like Customer and Product, differences that can be smoothed over in conversation but not in code. Where a word's meaning splits is a candidate boundary.",
+    "When one team's changes keep breaking another team's code. With a model per context, a change stays inside that context and its translation layer. In this entry's recorded run the same shipping change gave billing 5 errors with a shared model and 0 with a model per context.",
+    "When service or module boundaries have to be drawn. Microsoft says each service should implement a single business capability within a bounded context, and to find the bounded contexts by domain analysis before choosing the services."
+  ],
+  "whenNotToUse": [
+    "When one team can keep one model consistent. Fowler writes that a model needs to be unified to be effective, and that a single unified model gets progressively harder to build as the domain grows. Evans also places multiple models on large projects. Splitting means maintaining the models and the translation separately. In this entry's recorded run a model per context grew the field declarations from 11 to 18 and added 2 translator files of 29 lines.",
+    "When splitting along technical layers. Microsoft says to design around business capabilities, not horizontal layers such as data access or messaging. Lewis and Fowler also write that when teams are split along technology layers, even simple changes can become a cross-team project.",
+    "When two teams always change the same concept together. With a translation layer the same change lands three times, in two models and the translator. For this Evans offers the shared kernel: a small part both teams agree to share and do not change without consulting each other."
+  ],
+  "cases": [
+    {
+      "title": "Microsoft's drone delivery example: two models of a drone",
+      "scenario": "Drone repair and predictive analysis need a drone's physical characteristics, such as maintenance history, mileage and model number, while scheduling a delivery only needs whether a drone is available and the ETA. Microsoft explains that one model for both makes it harder to evolve because changes must satisfy several teams, and that the same drone is better represented by a different model in each context.",
+      "sourceLabel": "Microsoft Azure Architecture Center: Use domain analysis to model microservices",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/microservices/model/domain-analysis"
+    },
+    {
+      "title": "Fowler's electricity utility: three meanings of meter",
+      "scenario": "At an electricity utility Fowler worked with, meter meant the connection between the grid and a location, the connection between the grid and a customer, or the physical meter that could be replaced if faulty, depending on the part of the organization. Differences smoothed over in conversation became a problem in the system, and he gives this as an example of why bounded contexts are needed.",
+      "sourceLabel": "Martin Fowler: BoundedContext, 2014",
+      "sourceUrl": "https://martinfowler.com/bliki/BoundedContext.html"
+    },
+    {
+      "title": "Shopify: components by real-world concept, with boundary checks",
+      "scenario": "Shopify reorganized code laid out by software concepts such as models, views and controllers into components named after real-world concepts such as orders, shipping, inventory and billing. It built a call graph in CI that flags calls and associations between components that do not go through what is explicitly public.",
+      "sourceLabel": "Shopify Engineering: Deconstructing the Monolith, 2019",
+      "sourceUrl": "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Microservices",
+      "slug": "microservices",
+      "reason": "Used together. Service boundaries drawn along bounded contexts keep the services' models from tangling. Bounded contexts are used inside a monolith that is never split, too."
+    },
+    {
+      "name": "Anti-Corruption Layer",
+      "reason": "Used together. A translation layer at the boundary with another context or a legacy system keeps that model from leaking into yours."
+    },
+    {
+      "name": "Shared Database",
+      "reason": "When each context owns its data, other teams do not read and write its tables directly. Evans also says to draw boundaries in code bases and database schemas."
+    },
+    {
+      "name": "Conway's Law",
+      "reason": "Read alongside. Evans says to set boundaries in terms of team organization too, and Microsoft says to define boundaries by domain analysis and then align team ownership to them."
+    }
+  ]
+}

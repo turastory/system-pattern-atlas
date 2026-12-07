@@ -1,0 +1,13 @@
+{
+  "summary": "Puts the new system in front of the old one and moves functionality over piece by piece.",
+  "description": "A facade in front of the legacy system intercepts every request and sends each endpoint to the legacy or the new system. Endpoints move one at a time by changing the facade's routing, can be compared against the old answers before they move, and can be sent back with one routing line. Clients don't change during the migration, but both systems run for a long time, and writes to a shared database don't roll back with the route. Local runs recorded with an nginx 1.30.8 facade, two Go systems and PostgreSQL 17 come with it.",
+  "aliases": [
+    "strangler pattern",
+    "strangler application",
+    "strangler facade",
+    "incremental migration",
+    "legacy modernization",
+    "shadow comparison",
+    "transitional architecture"
+  ]
+}

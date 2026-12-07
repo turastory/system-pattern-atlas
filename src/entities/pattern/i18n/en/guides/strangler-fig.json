@@ -1,0 +1,59 @@
+{
+  "origin": "Martin Fowler named it after strangler figs he saw in the Queensland rainforest in 2001. The fig draws nutrients from its host tree until it reaches the ground, and the host may die, leaving the fig as an echo of its shape. The original post was titled Strangler Application.",
+  "whenToUse": [
+    "When a large system takes long to replace and the old one must keep running meanwhile. Fowler writes that he has seen the plan of replacing a big system in one rewrite go down in flames most of the time. Microsoft recommends the pattern when replacing large systems or key components introduces risk.",
+    "When requests can be intercepted in front of the clients. A facade sends each endpoint to the legacy or the new system, and clients keep the same interface. In this entry's recorded run the new system answered 0%, 40%, 70%, 90% and 100% of the same 1,000 requests at each step, with 0 failures.",
+    "When a moved endpoint must be sent back right away. One routing line returns the endpoint to the legacy system. In this entry's recorded run, reloading nginx with the route flipped back while 2,000 requests ran failed 0 requests."
+  ],
+  "whenNotToUse": [
+    "When requests can't be intercepted or the legacy system can't be changed at all. Microsoft notes the pattern might not be suitable when requests can't be intercepted, or when neither the legacy source code nor another integration point such as its database can be changed.",
+    "When the system is small enough to replace whole, or the old one must go quickly. Both systems and the facade run side by side for a long time. Fowler describes this transitional architecture as code that goes away once the migration is complete.",
+    "When both systems write the same data and there is no way to match their write rules. Microsoft says to decide how to handle the data stores both systems use. In this entry's recorded run, moving order writes to the new system lost the order_count update the legacy system made, leaving 1,000 orders against an order_count sum of 800."
+  ],
+  "cases": [
+    {
+      "title": "Shopify: settings out of the Shop model (2020)",
+      "scenario": "Shopify moved locked_settings out of its huge Shop model into a new table in the Capital component. It defined a new interface and redirected callers, created the new table and wrote to both in transactions, then compared the two tables after a backfill. Reads then moved to the new table, and the old writes and column were removed.",
+      "sourceLabel": "Shopify Engineering: Refactoring Legacy Code with the Strangler Fig Pattern",
+      "sourceUrl": "https://shopify.engineering/refactoring-legacy-code-strangler-fig-pattern"
+    },
+    {
+      "title": "GitHub merge rewrite (2015)",
+      "scenario": "Rewriting its merge implementation, GitHub ran the old and new code side by side in production with Scientist, and users always received the old code's result. It started at 1% of requests and ran at 100% for 24 hours with no mismatches nor slow cases. The new implementation took over after tens of millions of merge commits were checked.",
+      "sourceLabel": "GitHub Blog: Move Fast and Fix Things",
+      "sourceUrl": "https://blog.github.com/engineering/engineering-principles/move-fast/"
+    },
+    {
+      "title": "Azure: splitting a shared database by domain",
+      "scenario": "A new service first uses its domain's tables in the legacy database as they are. Next the tables are copied to a new database with ETL, kept in sync with CDC, and checked for consistency before the cutover. Rollback stays possible until the legacy domain objects and the sync are removed.",
+      "sourceLabel": "Azure Architecture Center: Strangler Fig pattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Expand and Contract",
+      "slug": "expand-contract",
+      "reason": "Both run old and new side by side while moving. Expand and contract works per schema or interface, the strangler fig per system."
+    },
+    {
+      "name": "Dark Launch",
+      "slug": "dark-launch",
+      "reason": "Used together. Before an endpoint moves, copies of real read requests can go to the new system and the answers can be compared. A copy of a write request changes the data twice."
+    },
+    {
+      "name": "Dual Write",
+      "slug": "dual-write",
+      "reason": "Moving a data store means writing to both stores for a while. Shopify wrapped these double writes in transactions and compared the two tables after a backfill."
+    },
+    {
+      "name": "Reverse Proxy",
+      "slug": "reverse-proxy",
+      "reason": "The strangler fig's facade is a reverse proxy. It splits requests by path between the legacy and the new system."
+    },
+    {
+      "name": "Anti-Corruption Layer",
+      "reason": "Used together. When the new system calls the legacy one during the migration, or the other way round, it translates the requests so the old model doesn't leak into the new system."
+    }
+  ]
+}
