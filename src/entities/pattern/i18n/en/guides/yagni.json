@@ -1,0 +1,50 @@
+{
+  "origin": "An Extreme Programming (XP) mantra, short for You Aren't Gonna Need It. Martin Fowler writes that it comes from an early conversation on the C3 project, where Chet Hendrickson brought Kent Beck a series of capabilities the system would soon need and to each one Kent replied that you aren't going to need it, and that it is a way to refer to the XP practice of Simple Design.",
+  "whenToUse": [
+    "When it isn't yet known whether a feature will be used. Kohavi et al. report that at Microsoft only about 1/3 of ideas improved the metrics they were designed to improve. Fowler takes this to put the odds of building an unnecessary presumptive feature at at least 2/3.",
+    "When you want to add elements for flexibility. In Kent Beck's rules of simple design as Fowler states them, the last rule is fewest elements, and Fowler explains that elements added for future requirements usually made systems harder to modify. In this entry's constructed example, the plugin design carried 94 more code lines and 80 more test lines, and for the change that actually came the touched code files held 107 lines instead of 46.",
+    "When you want to add one field or method ahead of time. Ron Jeffries says to write the getter you need but not the setter because you're going to need it. Fowler writes that many small yagni decisions add up to significant reductions in complexity while speeding up delivery of the features needed more urgently."
+  ],
+  "whenNotToUse": [
+    "When you follow it without self-testing code and refactoring. Fowler writes that yagni is only a viable strategy if the code is easy to change. Without self-testing code and continuous delivery, he writes, yagni turns from a beneficial practice into a curse.",
+    "When it delays making the code easier to modify. Fowler writes that effort spent on refactoring isn't a violation of yagni, and that yagni is not a justification for neglecting the health of the code base. For future needs that don't add complexity, such as lookup tables for error messages instead of inline literals, there is no reason to invoke it.",
+    "When you build features others will use, as in a framework. Refactoring.Guru makes an exception to Speculative Generality for frameworks, where it is reasonable to create functionality not used in the framework itself.",
+    "When changing later would cost far more than now. Fowler grants that there are times when applying yagni leads to an expensive change where an earlier change would have been much cheaper. Such cases are hard to spot in advance, and his sense is that they are rare and outweighed by the times yagni succeeds."
+  ],
+  "cases": [
+    {
+      "title": "Microsoft's experimentation platform: about 1/3 of ideas improved the metric",
+      "scenario": "Kohavi et al. report that of the ideas evaluated in controlled experiments at Microsoft, only about 1/3 improved the metrics they were designed to improve, about 1/3 were flat and about 1/3 hurt them. When Office Online changed its rating system from yes/no to 5 stars, it lost over 80% of responses, and it took eight months to detect, analyze and replace that version.",
+      "sourceLabel": "Kohavi et al., Online Experimentation at Microsoft (2009)",
+      "sourceUrl": "https://ai.stanford.edu/~ronnyk/ExPThinkWeek2009Public.pdf"
+    },
+    {
+      "title": "XProgramming: resist the 'we're going to need it' impulse every time",
+      "scenario": "Ron Jeffries wrote in 1998 that when you hear yourself saying you're going to need something while building a class, you should resist that impulse every time. If you don't need it after all, the time spent implementing it, the time everyone else spends reading it and the space it takes up are wasted.",
+      "sourceLabel": "Ron Jeffries, You're NOT gonna need it! (1998)",
+      "sourceUrl": "https://ronjeffries.com/xprog/articles/practices/pracnotneed/"
+    },
+    {
+      "title": "Martin Fowler: regex group highlighting left until needed",
+      "scenario": "Writing code that highlights part of a line selected by a regular expression, Fowler saw how a regex group could handle a match wider than the highlight, but didn't implement it because he hadn't needed such a regex yet. For similar reasons, he writes, he doesn't add fields or methods until he is ready to use them.",
+      "sourceLabel": "Martin Fowler, Yagni (2015)",
+      "sourceUrl": "https://martinfowler.com/bliki/Yagni.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Strategy",
+      "slug": "strategy",
+      "reason": "Compared. In this entry's constructed example, the Exporter in the plugin state had the shape of a strategy that swaps one implementation per format, and CSV was its only implementation."
+    },
+    {
+      "name": "SOLID",
+      "slug": "solid",
+      "reason": "Compared. It can clash with designs that open extension points in advance. Fowler writes that yagni doesn't mean to forego all abstractions, but any abstraction that makes it harder to understand the code for current requirements is presumed guilty."
+    },
+    {
+      "name": "Test-Driven Development",
+      "reason": "Used together. Fowler describes TDD as writing functional code until the test passes and then refactoring, and writes that without self-testing code yagni turns from a beneficial practice into a curse."
+    }
+  ]
+}

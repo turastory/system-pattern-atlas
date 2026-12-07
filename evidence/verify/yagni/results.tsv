@@ -1,0 +1,29 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+shape_simple	code_files=3 test_files=2 code_lines=46 test_lines=31 test_funcs=2 exported=6 interfaces=0 export_code_lines=25
+shape_simple-stream	code_files=3 test_files=2 code_lines=59 test_lines=31 test_funcs=2 exported=8 interfaces=0 export_code_lines=38
+shape_simple-json	code_files=4 test_files=3 code_lines=71 test_lines=54 test_funcs=4 exported=7 interfaces=0 export_code_lines=43
+shape_plugin	code_files=5 test_files=4 code_lines=140 test_lines=111 test_funcs=12 exported=23 interfaces=1 export_code_lines=115
+shape_plugin-stream	code_files=5 test_files=4 code_lines=153 test_lines=111 test_funcs=12 exported=25 interfaces=1 export_code_lines=128
+shape_plugin-json	code_files=6 test_files=5 code_lines=160 test_lines=125 test_funcs=13 exported=26 interfaces=1 export_code_lines=135
+change_stream_simple	files=5 new_files=0 added=29 removed=11 touched_code_lines=46 list=app/app.go:+2-2,app/app_test.go:+1-1,cmd/report/main.go:+1-1,export/export.go:+24-6,export/export_test.go:+1-1
+change_stream_plugin	files=6 new_files=0 added=30 removed=12 touched_code_lines=107 list=app/app.go:+2-2,app/app_test.go:+1-1,cmd/report/main.go:+1-1,export/csv.go:+8-5,export/csv_test.go:+1-1,export/exporter.go:+17-2
+change_json_simple	files=5 new_files=2 added=59 removed=5 touched_code_lines=21 list=app/app.go:+10-3,app/app_test.go:+11-1,cmd/report/main.go:+1-1,export/json.go:+21-0,export/json_test.go:+16-0
+change_json_plugin	files=3 new_files=2 added=44 removed=1 touched_code_lines=0 list=export/exporter_test.go:+1-1,export/json.go:+27-0,export/json_test.go:+16-0
+test_simple	PASS
+test_simple-stream	PASS
+test_simple-json	PASS
+test_plugin	PASS
+test_plugin-stream	PASS
+test_plugin-json	PASS
+deadcode_cmd	go run golang.org/x/tools/cmd/deadcode@v0.40.0 ./...
+deadcode_simple	count=0 list=
+deadcode_simple-stream	count=0 list=
+deadcode_simple-json	count=0 list=
+deadcode_plugin	count=2 list=Formats,FieldsByName
+deadcode_plugin-stream	count=2 list=Formats,FieldsByName
+deadcode_plugin-json	count=2 list=Formats,FieldsByName
+actionlint	1.7.7
+actionlint_result	no findings
+workflow_sha256	7d10032a25690ac1f58aaaa21e452795e26de2966bdf893119d53f24e796d7ca

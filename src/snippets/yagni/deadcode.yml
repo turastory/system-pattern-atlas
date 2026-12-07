@@ -1,0 +1,27 @@
+# GitHub Actions workflow (.github/workflows/deadcode.yml). It fails a pull request when the Go
+# module holds functions that no main package reaches, such as a lookup or option helper that
+# only tests call. deadcode (golang.org/x/tools) follows calls from every main function. It
+# reports unreachable functions; it does not judge whether a reachable abstraction is needed.
+name: deadcode
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  deadcode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Report functions no main package reaches
+        run: |
+          out=$(go run golang.org/x/tools/cmd/deadcode@v0.40.0 ./...)
+          if [ -n "$out" ]; then
+            echo "$out"
+            echo "::error::Functions unreachable from main. Delete them, or use them first."
+            exit 1
+          fi

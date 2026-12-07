@@ -1,0 +1,5 @@
+{
+  "summary": "Don't build a feature just because it seems it will be needed later.",
+  "description": "An Extreme Programming principle: build a capability when it is actually needed, not when you foresee needing it. Martin Fowler names the costs of building ahead: the cost of build when the feature isn't needed, the cost of delay for other features, the cost of carry on every later change, and the cost of repair when it was built wrong. It relies on code that stays easy to change through refactoring and self-testing code. Local runs on a constructed Go example compare a one-function export with a speculative plugin design: the code and tests each carries, the files and lines the change that actually came and the change that was presumed touched, and what deadcode reported.",
+  "aliases": ["You Aren't Gonna Need It", "yagni", "presumptive feature", "Speculative Generality"]
+}

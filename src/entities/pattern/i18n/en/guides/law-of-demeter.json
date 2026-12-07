@@ -1,0 +1,49 @@
+{
+  "origin": "A style rule for object-oriented design, first proposed at Northeastern University in the fall of 1987 by Ian Holland. It is named after the Demeter Project the rule was discovered in, and is also called the Principle of Least Knowledge. Karl Lieberherr's page lists Lieberherr and Holland's 1989 IEEE Software paper, Assuring Good Style for Object-Oriented Programs.",
+  "whenToUse": [
+    "When several clients follow the same object structure. Google's Testing on the Toilet says such a class depends on other objects' internal structure, so if any of them change, the class could break. In this entry's recorded run, splitting the address into shipping and billing gave 9 compile errors in 5 client files on the chain side, and 0 on the side that asks the order only.",
+    "When tests keep setting up mocks that return mocks. Mockito's RETURNS_DEEP_STUBS documentation warns that the feature should rarely be required for regular clean code. It says that mocking a mock to return a mock, to return something meaningful, hints at violation of the Law of Demeter or at mocking a value object, a well known anti-pattern.",
+    "When you want to find the classes where bugs will gather. Guo et al. analysed five Eclipse sub-projects and report that violations of the Law of Demeter highly correlate with the number of bugs and are an early predictor of software quality."
+  ],
+  "whenNotToUse": [
+    "When the chain is a builder returning itself, or values. In Lieberherr's definition, objects created in the method are closely related. In this entry's recorded run, an ESLint rule that counts dots and calls reported 3 times on a query builder chain and a chain of array methods.",
+    "When the only thing growing is forwarding methods. Lieberherr's page, crediting the point to Mitch Wand, says that at the class level the law leads to wide interfaces by requiring many auxiliary methods, and Fowler writes that middle men objects bloated with forwarding methods are also a smell. In this entry's recorded run, Order and Customer gained 17 forwarding methods. Remove Middle Man in the refactoring catalog goes the other way.",
+    "When objects collaborate well by handing over information. Fowler writes that he has seen tell-don't-ask encourage people to seek to get rid of all query methods, and that there are times when objects collaborate effectively by providing information."
+  ],
+  "cases": [
+    {
+      "title": "NASA JPL: the integration cost of breaking the law on Mars Pathfinder",
+      "scenario": "In a 1997 email to Lieberherr, JPL's David E. Smyth wrote that he had used the Law of Demeter pervasively since about 1990, and that the Telemetry Delivery System, the Flight System Testbed and Mars Pathfinder flight software used it extensively. On Mars Pathfinder, the integration costs of the law breaking parts were at least an order of magnitude higher, and they paid that cost on every integration cycle.",
+      "sourceLabel": "Karl Lieberherr, Law of Demeter: Principle of Least Knowledge (Northeastern)",
+      "sourceUrl": "https://www.ccs.neu.edu/home/lieber/LoD.html"
+    },
+    {
+      "title": "Google Testing on the Toilet: take only what you need in the constructor",
+      "scenario": "When an Emailer takes a Server and digs through its EmailSystem to the Sender, every test has to mock the Server, the EmailSystem and the Sender, with at least 10 lines of setup. Episode 236 (2011) changes the Emailer to take the Sender and the from address in its constructor, which removes its dependency on Server and EmailSystem.",
+      "sourceLabel": "Google Testing on the Toilet, Episode 236: Loose Coupling with Demeter (2011, copy hosted at Northeastern)",
+      "sourceUrl": "https://www.ccs.neu.edu/home/lieber/LoD/law_of_demeter_healthy_code-external.pdf"
+    },
+    {
+      "title": "Rails delegate: one line per forwarding method",
+      "scenario": "Rails' Active Support provides a delegate macro that exposes contained objects' public methods as your own. In the guide's example, a User offers user.name instead of user.profile.name with one line, delegate :name, to: :profile.",
+      "sourceLabel": "Ruby on Rails Guides: Active Support Core Extensions, Method Delegation",
+      "sourceUrl": "https://guides.rubyonrails.org/active_support_core_extensions.html#method-delegation"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Facade",
+      "slug": "facade",
+      "reason": "Used together. GoF explain that a facade shields clients from subsystem components, reducing the number of objects that clients deal with. It puts one entry in front of a subsystem rather than methods on one object."
+    },
+    {
+      "name": "Dependency Injection",
+      "slug": "dependency-injection",
+      "reason": "Used together. Testing on the Toilet suggests, as one way to apply the Law of Demeter, bypassing the containing class and taking only your direct dependencies in from the constructor. It notes that with injection of a containing object such as the Server, tests still needed three mocks."
+    },
+    {
+      "name": "Tell-Don't-Ask",
+      "reason": "Compared. A principle that says to tell an object what to do rather than ask it for data and act on it. Fowler writes that he doesn't use it himself, and that looking to co-locate data and behavior often leads to similar results."
+    }
+  ]
+}

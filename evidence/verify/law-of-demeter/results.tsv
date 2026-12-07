@@ -1,0 +1,20 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+shape_ask-before	client_chains=13 client_chains3=11 client_chain_files=5 client_lines=43 order_chains=0 order_lines=36 order_methods=2 customer_methods=2 order_forwarders=0 customer_forwarders=0
+shape_ask-after	client_chains=13 client_chains3=11 client_chain_files=5 client_lines=43 order_chains=0 order_lines=39 order_methods=2 customer_methods=3 order_forwarders=0 customer_forwarders=0
+shape_tell-before	client_chains=0 client_chains3=0 client_chain_files=0 client_lines=43 order_chains=0 order_lines=51 order_methods=10 customer_methods=9 order_forwarders=9 customer_forwarders=8
+shape_tell-after	client_chains=0 client_chains3=0 client_chain_files=0 client_lines=43 order_chains=0 order_lines=53 order_methods=10 customer_methods=9 order_forwarders=9 customer_forwarders=8
+change_ask	files=9 client_code_files=5 client_test_files=2 order_files=2 added=24 removed=19 list=clients/delivery/delivery.go:+2-2,clients/fraud/fraud.go:+1-1,clients/invoice/invoice.go:+3-3,clients/invoice/invoice_test.go:+1-1,clients/label/label.go:+2-2,clients/tax/tax.go:+1-1,clients/tax/tax_test.go:+1-1,order/customer.go:+11-7,order/sample.go:+2-1
+change_tell	files=4 client_code_files=0 client_test_files=2 order_files=2 added=19 removed=17 list=clients/invoice/invoice_test.go:+1-1,clients/tax/tax_test.go:+1-1,order/customer.go:+15-14,order/sample.go:+2-1
+broken_ask	errors=9 files=5 list=clients/delivery/delivery.go,clients/fraud/fraud.go,clients/invoice/invoice.go,clients/label/label.go,clients/tax/tax.go
+broken_tell	errors=0 files=0 list=
+test_ask-before	PASS
+test_ask-after	PASS
+test_tell-before	PASS
+test_tell-after	PASS
+eslint	10.15.0
+eslint_ask	reports=12
+eslint_builder	reports=3
+eslint_getters	reports=0
+eslint_example	reports=0

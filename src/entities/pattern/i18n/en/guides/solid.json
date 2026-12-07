@@ -55,6 +55,7 @@
     },
     {
       "name": "YAGNI",
+      "slug": "yagni",
       "reason": "Opening extension points in advance runs against the principle of not building abstractions you don't need yet."
     }
   ]

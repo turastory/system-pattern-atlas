@@ -68,6 +68,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "YAGNI",
+      slug: "yagni",
       reason:
         "확장 지점을 미리 열어 두는 설계는 당장 필요 없는 추상화를 만들지 말라는 원칙과 부딪힙니다.",
     },

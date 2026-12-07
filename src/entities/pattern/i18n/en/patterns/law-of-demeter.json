@@ -1,0 +1,5 @@
+{
+  "summary": "An object sends messages only to the objects closely related to it, and knows nothing beyond them.",
+  "description": "A style rule for object-oriented design from Northeastern University (1987): a method talks to its own object, its arguments, its parts and the objects it creates, and not to the objects they return. A change in an inner structure then stops where that structure is known instead of reaching every client, and tests need fewer mocks that return mocks. The cost is forwarding methods on the objects in the middle, and a check that counts calls in the syntax both flags builders and misses property chains. Local runs on a small Go lab count the chains, the compile errors and the files an address split touched with and without the rule, the forwarding methods it added, and what an ESLint rule reported.",
+  "aliases": ["Principle of Least Knowledge", "LoD", "train wreck", "Tell-Don't-Ask"]
+}
