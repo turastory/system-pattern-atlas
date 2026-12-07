@@ -1,0 +1,55 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a structural pattern in Design Patterns: Elements of Reusable Object-Oriented Software. Its intent is to compose objects into tree structures to represent part-whole hierarchies, so that clients treat individual objects and compositions of objects uniformly.",
+  "whenToUse": [
+    "When single objects and groups must be handled the same way. GoF note that the pattern keeps the client simple because it avoids tag-and-case-statement-style functions over the classes. In this entry's Go lab, the 4 type switches across 4 operations became 0 in the composite.",
+    "When node kinds grow more often than operations. In this entry's recorded run, adding a gift card kind took one new file in the composite and changed no existing declaration. The switch version compiled without errors, gave wrong results in 3 of 4 operations, and needed all 4 operation functions fixed.",
+    "When groups contain other groups recursively. In the GoF example a Picture can contain other Pictures, and GoF list the Smalltalk MVC View and a portfolio of assets among known uses."
+  ],
+  "whenNotToUse": [
+    "When operations grow more often than node kinds. In this entry's recorded run, adding a Names operation changed the interface and all 3 existing types in the composite, while the switch version added one new function. GoF note that the Visitor pattern gathers operations that would otherwise be spread across these classes.",
+    "When the types allowed inside a group must be restricted. GoF note that making new components easy to add makes it harder to restrict the components of a composite, so you have to rely on run-time checks instead of the type system.",
+    "When the tree can be very deep and operations are written only as recursion. In this entry's recorded run, Node v24.21.0 with its default stack threw RangeError at a nesting depth of just over 10,000. A loop that uses an array as its stack walked 1,000,000 levels."
+  ],
+  "cases": [
+    {
+      "title": "Go: Node and Inspect in go/ast",
+      "scenario": "In Go's standard go/ast package, every syntax tree node type implements the Node interface with Pos and End. ast.Inspect calls a function on any node in depth-first order, and if the function returns true, recurses into each non-nil child of that node.",
+      "sourceLabel": "Go package documentation: go/ast",
+      "sourceUrl": "https://pkg.go.dev/go/ast"
+    },
+    {
+      "title": "Browser DOM: Node.appendChild",
+      "scenario": "The DOM declares appendChild on every Node. When the parent is not a Document, DocumentFragment or Element, for example a text node, it throws a HierarchyRequestError DOMException. It is the transparent design: child management in the common interface, failing at run time on a leaf.",
+      "sourceLabel": "MDN: Node.appendChild()",
+      "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Node/appendChild"
+    },
+    {
+      "title": "Java AWT: Container extends Component",
+      "scenario": "In Java AWT, Container extends Component and is a component that can contain other AWT components. Contained components are tracked in a list, and the list order defines their front-to-back stacking order within the container.",
+      "sourceLabel": "Java SE 21 API: java.awt.Container",
+      "sourceUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/Container.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Decorator",
+      "slug": "decorator",
+      "reason": "Compared. GoF note that a decorator can be viewed as a degenerate composite with only one component, but a decorator adds responsibilities and is not intended for object aggregation."
+    },
+    {
+      "name": "Builder",
+      "slug": "builder",
+      "reason": "Used together. GoF note that what a builder builds is often a Composite."
+    },
+    {
+      "name": "Command",
+      "slug": "command",
+      "reason": "Used together. GoF note that the Command pattern describes how commands can be composed and sequenced with a MacroCommand Composite class."
+    },
+    {
+      "name": "Chain of Responsibility",
+      "slug": "chain-of-responsibility",
+      "reason": "Used together. GoF note that the component-parent link is often used as the successor in a Chain of Responsibility."
+    }
+  ]
+}

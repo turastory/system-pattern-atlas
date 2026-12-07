@@ -1,0 +1,16 @@
+# For code that keeps a type switch over node kinds instead of a composite: gochecksumtype
+# reports every switch on a sealed interface marked //sumtype:decl that misses a kind, so a new
+# kind cannot fall silently into the code after the switch.
+version: "2"
+linters:
+  default: none
+  enable:
+    - gochecksumtype
+  settings:
+    gochecksumtype:
+      # A default clause does not count as handling every kind.
+      default-signifies-exhaustive: false
+issues:
+  # Report every switch: by default golangci-lint keeps 3 issues with the same text.
+  max-same-issues: 0
+  max-issues-per-linter: 0

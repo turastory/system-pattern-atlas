@@ -1,0 +1,50 @@
+{
+  "origin": "Gamma, Helm, Johnson and Vlissides catalogued it as a behavioral pattern in Design Patterns: Elements of Reusable Object-Oriented Software. Its intent is to avoid coupling the sender of a request to its receiver by giving more than one object a chance to handle the request, chaining the receiving objects and passing the request along the chain until an object handles it.",
+  "whenToUse": [
+    "When the sender need not know who handles the request. GoF recommend the pattern when more than one object may handle a request and the handler isn't known a priori, and when you want to issue a request without specifying the receiver explicitly. Each object only needs to know the next handler.",
+    "When shared checks sit in front of several paths and keep growing. In this entry's Go lab, adding an IP block list changed 4 functions and added 16 lines where each endpoint called the checks itself. In the chain it took 1 new handler and 1 line in the assembly code.",
+    "When an early step should reject a request and spare the later ones. In this entry's recorded run, a request through a 16-handler chain took 583.9 ns when every handler passed it on and 49.03 ns when the first one rejected it. A Java Servlet Filter can likewise block a request by not invoking the next filter."
+  ],
+  "whenNotToUse": [
+    "When every request must be handled and nothing at the end catches it. GoF warn that a request can fall off the end of the chain without ever being handled. In this entry's recorded run, a Go chain with no last handler sent an empty-bodied 200 for 20 unknown paths.",
+    "When every step must run every time. Work that always applies, such as logging or compression, fits a wrapper that never stops midway. GoF say a decorator forwards requests to its component and may do more before and after forwarding.",
+    "When handler order changes the result but the order is not visible in one place. In this entry's recorded run, swapping auth and the request limit cut the served token requests from 200 to 60 of 200. A Caddyfile re-sorts directives by a built-in order, so the written order and the run order can differ."
+  ],
+  "cases": [
+    {
+      "title": "Express: middleware and next()",
+      "scenario": "Express middleware functions run between the request and the response in the order they are loaded. A function that does not end the request-response cycle must call next() to pass control on; otherwise the request is left hanging. A 404 means none of the middleware and routes responded, so the docs suggest a 404 middleware at the very bottom of the stack.",
+      "sourceLabel": "Express: Using middleware, FAQ",
+      "sourceUrl": "https://expressjs.com/en/guide/using-middleware.html"
+    },
+    {
+      "title": "Java Servlet: Filter and FilterChain",
+      "scenario": "The servlet container passes a request through a chain of filters. Each filter's doFilter uses the FilterChain to invoke the next filter, or the resource at the end of the chain when it is the last. A filter can also block the request by not passing it on.",
+      "sourceLabel": "Java EE 7 API: javax.servlet.Filter",
+      "sourceUrl": "https://docs.oracle.com/javaee/7/api/javax/servlet/Filter.html"
+    },
+    {
+      "title": "Caddy: the HTTP handler chain and route",
+      "scenario": "Many Caddyfile directives build Caddy's HTTP handler chain, and because order matters the adapter sorts them by a built-in order. Terminating handlers such as redir and file_server write the response and do not call the next handler. A route block puts its directives into the chain in the order written.",
+      "sourceLabel": "Caddy documentation: route directive",
+      "sourceUrl": "https://caddyserver.com/docs/caddyfile/directives/route"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Decorator",
+      "slug": "decorator",
+      "reason": "Compared. Both wrap and pass on through the same interface, but a GoF decorator forwards requests to its component, while a handler in a chain can end the processing midway. GoF do not compare the two directly; this contrast is a reading of the two chapters side by side."
+    },
+    {
+      "name": "Observer",
+      "slug": "observer",
+      "reason": "Compared. Both decouple senders from receivers, but in a chain one handler takes the request, while an observer notifies every registered subscriber."
+    },
+    {
+      "name": "Composite",
+      "slug": "composite",
+      "reason": "Used together. GoF note that Chain of Responsibility is often applied with Composite, where a component's parent can act as its successor."
+    }
+  ]
+}

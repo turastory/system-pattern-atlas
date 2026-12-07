@@ -1,0 +1,34 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+node	v24.21.0
+tsc	6.0.3
+golangci_lint	2.15.0
+test	PASS
+count_switchy	type_switches=4 case_clauses=8
+count_comp	type_switches=0 case_clauses=0
+diff_kind_switchy	changed=0 added=2 files_changed=1 files_added=0 changed_list=none added_list=func:GiftCard.node,type:GiftCard
+diff_kind_comp	changed=0 added=5 files_changed=0 files_added=1 changed_list=none added_list=func:GiftCard.Count,func:GiftCard.Price,func:GiftCard.Render,func:GiftCard.Weight,type:GiftCard
+diff_kindfix_switchy	changed=4 added=2 files_changed=5 files_added=0 changed_list=func:Count,func:Price,func:Render,func:Weight added_list=func:GiftCard.node,type:GiftCard
+diff_op_switchy	changed=0 added=1 files_changed=0 files_added=1 changed_list=none added_list=func:Names
+diff_op_comp	changed=1 added=3 files_changed=4 files_added=0 changed_list=type:Item added_list=func:Bundle.Names,func:GiftCard.Names,func:Product.Names
+totals_before_comp	price=195000 weight=11000 count=3 lines=5
+totals_before_switchy	price=195000 weight=11000 count=3 lines=5 wrong_ops=0
+totals_kind_comp	price=245000 weight=11000 count=4 lines=6
+totals_kind_switchy	price=195000 weight=11000 count=3 lines=5 wrong_ops=3
+totals_kindfix_switchy	price=245000 weight=11000 count=4 lines=6 wrong_ops=0
+build_missing_comp	errors=1 missing_method=Render
+lint_config_verify	OK
+lint_before	exit=0 issues=0 files=none
+lint_kind	exit=1 issues=4 files=count.go,price.go,render.go,weight.go
+lint_kindfix	exit=0 issues=0 files=none
+bench_Recursive_10	runs=6 median_ns_per_node=1.21 min=1.21 max=1.24
+bench_Recursive_1000	runs=6 median_ns_per_node=2.69 min=2.66 max=2.75
+bench_Recursive_100000	runs=6 median_ns_per_node=2.83 min=2.79 max=2.95
+bench_Iterative_10	runs=6 median_ns_per_node=8.90 min=8.63 max=10.54
+bench_Iterative_1000	runs=6 median_ns_per_node=6.68 min=6.63 max=7.05
+bench_Iterative_100000	runs=6 median_ns_per_node=16.80 min=15.53 max=17.78
+ts_transparent	errors=0 codes=none
+ts_safe	errors=1 codes=TS2339
+ts_runtime_transparent	result=threw message="a product cannot hold items"
+ts_depth	max_recursive_depth=10338 first_failing_depth=10339 iterative_depth=1000000 iterative_ok=true

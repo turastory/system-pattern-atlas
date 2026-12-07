@@ -1,0 +1,5 @@
+{
+  "summary": "Passes a request along a chain of handlers until one handles it.",
+  "description": "A GoF behavioral pattern: the receivers of a request form a chain, and each one handles the request or passes it to the next, so the sender never names the receiver. HTTP middleware in Express, Servlet filters and Caddy's handler chain have this shape. Local runs on a small Go lab measure what adding a check changed, how swapping auth and a request limit changed who got served, what an unanswered request received at the end of the chain, and what a request costs as handlers are added; caddy adapt shows how a Caddyfile orders its handlers.",
+  "aliases": ["chain of responsibility", "middleware", "handler chain", "pipeline"]
+}

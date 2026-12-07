@@ -49,6 +49,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "컴포지트",
+      slug: "composite",
       reason: "함께 씁니다. GoF는 빌더가 만드는 객체가 컴포지트인 경우가 많다고 적습니다.",
     },
   ],

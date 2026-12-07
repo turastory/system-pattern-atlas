@@ -1,0 +1,20 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+caddy	v2.11.9
+test	PASS
+diff_added_direct	changed=4 added=0 files_changed=1 files_added=0 changed_list=func:Server.Coupons,func:Server.Orders,func:Server.Reports,func:Server.Users added_list=none
+diff_added_chain	changed=1 added=1 files_changed=1 files_added=1 changed_list=func:New added_list=func:Blocklist
+lines_added_direct	16
+lines_added_chain_server	1
+order_auth_first	alice_ok=200 status_200=200 status_401=800 status_429=0 limit_counted=200 auth_runs=1000 limit_runs=200 routes_runs=200 handlers_per_request=1.40
+order_limit_first	alice_ok=60 status_200=60 status_401=240 status_429=700 limit_counted=1000 auth_runs=300 limit_runs=1000 routes_runs=60 handlers_per_request=1.36
+falloff_no_terminal	unknown_paths=20 status_200=100 unknown_empty_body=20
+falloff_not_found	unknown_paths=20 status_200=80 status_404=20 unknown_empty_body=0
+bench_pass_handlers=1	runs=6 median_ns=75.37 min_ns=74.42 max_ns=82.15 bytes=120 allocs=4
+bench_pass_handlers=4	runs=6 median_ns=135.40 min_ns=132.40 max_ns=149.10 bytes=192 allocs=7
+bench_pass_handlers=16	runs=6 median_ns=583.90 min_ns=573.20 max_ns=600.70 bytes=480 allocs=19
+bench_reject-first_handlers=16	runs=6 median_ns=49.03 min_ns=47.07 max_ns=58.45 bytes=96 allocs=3
+caddy_sorted	authentication,static_response
+caddy_literal	static_response,authentication
+caddy_snippet	validate=OK handlers=authentication,static_response,static_response,static_response

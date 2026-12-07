@@ -68,6 +68,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "컴포지트",
+      slug: "composite",
       reason:
         "함께 씁니다. GoF는 여러 커맨드를 차례로 실행하는 MacroCommand를 컴포지트로 만들 수 있다고 씁니다.",
     },

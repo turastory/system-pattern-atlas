@@ -1,0 +1,5 @@
+{
+  "summary": "Treats single objects and groups of objects through one interface.",
+  "description": "A GoF structural pattern: objects are composed into a tree, and leaves and the groups that hold them implement the same interface, so client code handles both alike. A group answers an operation by asking its children. Local runs on a small Go and TypeScript lab compare a cart priced with a type switch in every operation against a composite: what adding a node kind and an operation changed and broke, where the compiler or a linter caught it, where add() is declared, and how deep a recursive walk went.",
+  "aliases": ["composite pattern", "object tree", "part-whole hierarchy"]
+}

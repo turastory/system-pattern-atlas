@@ -38,6 +38,7 @@
     },
     {
       "name": "Composite",
+      "slug": "composite",
       "reason": "Used together. GoF note that what a builder builds is often a Composite."
     }
   ]

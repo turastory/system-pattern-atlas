@@ -55,6 +55,7 @@
     },
     {
       "name": "Composite",
+      "slug": "composite",
       "reason": "Used together. GoF write that a MacroCommand, which executes a sequence of commands, can be implemented with the Composite pattern."
     }
   ]

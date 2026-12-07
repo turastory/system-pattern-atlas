@@ -1,0 +1,15 @@
+# Caddy 2.11: the handler chain for one site, in the order written. Outside a route block the
+# Caddyfile adapter sorts directives by its built-in order; inside route it keeps this order.
+# basic_auth answers 401 for /admin/* without valid credentials and passes the rest on; respond
+# answers and ends the chain. The last respond catches whatever no earlier handler answered.
+# The hash is for the password "lab-only-password" (caddy hash-password); use your own.
+:8080 {
+	route {
+		basic_auth /admin/* {
+			alice $2a$14$9itoF938BRKTwi6TqSTVGO.5c2fHeVQJM7Fj9pI.ML1f49cOYe2Qe
+		}
+		respond /admin/* "admin area" 200
+		respond /healthz "ok" 200
+		respond "not found" 404
+	}
+}
