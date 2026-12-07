@@ -1,0 +1,309 @@
+run_id	date	image	server_version	t_ms	node	metric	value	note
+gs/env	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	host	cores	14	host logical cores
+gs/env	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	host	docker_vm	4 cpus 8308355072 bytes	colima VM every container shares
+gs/env	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	node	go	go1.26.11	Go that built gsapp
+gs/env	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	file	deployment_yaml_sha256	0781f11befc0832d1183c9358be2e02a7f8181650d8b076327123a7eccad1fc4	snippets/graceful-shutdown/deployment.yaml
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.7	load	delete_ms	3000.7	kubectl delete pod web-664887559-bdfpw --wait=false, 95 ms; 150 POST/s of 300 ms for 14 s, new connection each; app exits at SIGTERM; no preStop
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	150 POST/s of 300 ms for 14 s, new connection each; app exits at SIGTERM; no preStop
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	15	status other than 200 or a transport error
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	reset:15	HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	-199.6	send time of the first failed request, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	86.3	send time of the last failed request, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	141	200 answers from the deleted Pod, whole run
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	0	200 answers from the deleted Pod to requests sent after the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms		send time of the last request the deleted Pod answered, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	141	answers from the deleted Pod that carried Connection: close
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	74.5	when the deleted Pod's last answer arrived, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	92.9	SIGTERM in the deleted Pod, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	15	requests running in the deleted Pod at SIGTERM
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit immediate	the deleted Pod's exit line; none means it was killed before writing one
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	95.2	exit line, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	1204.7	Pod object deleted, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4614.3 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 91.1 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 156.3 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 207.1 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	91.6	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	208.5	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	50,53,51,41,49,57,68,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	25,22,24,34,26,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,8,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	14,12,16,22,17,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.9	load	delete_ms	3000.9	kubectl delete pod web-986486c67-25lfv --wait=false, 94.6 ms; 150 POST/s of 300 ms for 14 s, new connection each; Shutdown at SIGTERM; no preStop
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	150 POST/s of 300 ms for 14 s, new connection each; Shutdown at SIGTERM; no preStop
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	1	status other than 200 or a transport error
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	refused:1	HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	106.9	send time of the first failed request, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	106.9	send time of the last failed request, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	149	200 answers from the deleted Pod, whole run
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	5	200 answers from the deleted Pod to requests sent after the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	79.2	send time of the last request the deleted Pod answered, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	149	answers from the deleted Pod that carried Connection: close
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	379.7	when the deleted Pod's last answer arrived, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	98.8	SIGTERM in the deleted Pod, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	19	requests running in the deleted Pod at SIGTERM
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=<nil> in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	383.9	exit line, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	1157.0	Pod object deleted, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4611.4 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 88.0 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 111.8 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 455.6 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	98.9	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	457.8	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	51,52,49,48,58,48,69,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	24,23,26,27,17,27,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	14,14,19,21,12,18,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3001.1	load	delete_ms	3001.1	kubectl delete pod web-986486c67-mm2vj --wait=false, 55.6 ms; repeat 2 of gs/drain
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	repeat 2 of gs/drain
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	0	status other than 200 or a transport error
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds		HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms		send time of the first failed request, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms		send time of the last failed request, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	148	200 answers from the deleted Pod, whole run
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	4	200 answers from the deleted Pod to requests sent after the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	46.1	send time of the last request the deleted Pod answered, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	148	answers from the deleted Pod that carried Connection: close
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	347.1	when the deleted Pod's last answer arrived, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	56.8	SIGTERM in the deleted Pod, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	18	requests running in the deleted Pod at SIGTERM
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=<nil> in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	608.4	exit line, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	1150.8	Pod object deleted, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4610.3 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 54.1 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 127.0 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 686.8 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	60.3	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	691.8	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	57,54,46,48,55,46,71,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	18,21,29,27,20,29,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	7,9,14,17,11,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/drain-2	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.1	load	delete_ms	3000.1	kubectl delete pod web-986486c67-bt4n7 --wait=false, 78.3 ms; repeat 3 of gs/drain
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	repeat 3 of gs/drain
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	0	status other than 200 or a transport error
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds		HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms		send time of the first failed request, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms		send time of the last failed request, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	145	200 answers from the deleted Pod, whole run
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	5	200 answers from the deleted Pod to requests sent after the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	80.3	send time of the last request the deleted Pod answered, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	145	answers from the deleted Pod that carried Connection: close
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	382.7	when the deleted Pod's last answer arrived, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	90.6	SIGTERM in the deleted Pod, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	16	requests running in the deleted Pod at SIGTERM
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=<nil> in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	647.6	exit line, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	1209.1	Pod object deleted, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4589.8 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 76.1 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 179.5 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 733.2 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	81.7	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	736.3	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	50,51,57,53,52,47,70,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	25,24,18,22,23,28,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	14,14,11,15,12,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/drain-3	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.5	load	delete_ms	3000.5	kubectl delete pod web-986486c67-2pz2s --wait=false, 99.1 ms; repeat 4 of gs/drain
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	repeat 4 of gs/drain
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	0	status other than 200 or a transport error
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds		HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms		send time of the first failed request, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms		send time of the last failed request, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	153	200 answers from the deleted Pod, whole run
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	3	200 answers from the deleted Pod to requests sent after the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	40.4	send time of the last request the deleted Pod answered, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	153	answers from the deleted Pod that carried Connection: close
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	341.2	when the deleted Pod's last answer arrived, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	103.1	SIGTERM in the deleted Pod, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	15	requests running in the deleted Pod at SIGTERM
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=<nil> in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	381.2	exit line, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	1118.6	Pod object deleted, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4593.3 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 92.1 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 487.0 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	95.9	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	492.1	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	47,50,49,56,48,50,72,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	28,25,26,19,27,25,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	15,15,15,14,14,17,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/drain-4	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.8	load	delete_ms	3000.8	kubectl delete pod web-986486c67-6qzcm --wait=false, 73.5 ms; repeat 5 of gs/drain
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	repeat 5 of gs/drain
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	0	status other than 200 or a transport error
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds		HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms		send time of the first failed request, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms		send time of the last failed request, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	145	200 answers from the deleted Pod, whole run
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	3	200 answers from the deleted Pod to requests sent after the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	66.1	send time of the last request the deleted Pod answered, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	145	answers from the deleted Pod that carried Connection: close
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	368.0	when the deleted Pod's last answer arrived, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	82.9	SIGTERM in the deleted Pod, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	13	requests running in the deleted Pod at SIGTERM
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=<nil> in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	637.8	exit line, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	1203.6	Pod object deleted, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4587.6 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 69.9 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 157.1 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 742.2 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	73.5	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	748.3	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	54,51,44,55,54,50,72,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	21,24,31,20,21,25,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	15,12,18,11,15,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/drain-5	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3001.2	load	delete_ms	3001.2	kubectl delete pod web-84f8c886fd-4sj2w --wait=false, 76.2 ms; 150 POST/s of 300 ms for 14 s, new connection each; preStop 5 s, then Shutdown (deployment.yaml)
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	150 POST/s of 300 ms for 14 s, new connection each; preStop 5 s, then Shutdown (deployment.yaml)
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	0	status other than 200 or a transport error
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds		HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms		send time of the first failed request, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms		send time of the last failed request, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	162	200 answers from the deleted Pod, whole run
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	7	200 answers from the deleted Pod to requests sent after the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	78.9	send time of the last request the deleted Pod answered, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	162	answers from the deleted Pod that carried Connection: close
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	381.7	when the deleted Pod's last answer arrived, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	5083.8	SIGTERM in the deleted Pod, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	0	requests running in the deleted Pod at SIGTERM
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=<nil> in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	5085.3	exit line, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	6165.7	Pod object deleted, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4619.2 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 73.6 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 5186.7 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	77.6	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	5185.6	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	budget	needed=25 spare=5 fits=true	shutdownBudget({"preStopSeconds":5,"timeoutSeconds":20,"terminationGracePeriodSeconds":30}) from snippets/graceful-shutdown/shutdown.ts
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	50,53,46,50,46,50,68,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	25,22,29,25,29,25,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	17,10,19,16,19,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/prestop	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.3	load	delete_ms	3000.3	kubectl delete pod web-7b555884bb-df9fc --wait=false, 88.6 ms; 150 POST/s of 300 ms for 14 s over keep-alive connections; preStop 5 s, then exit at SIGTERM
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	150 POST/s of 300 ms for 14 s over keep-alive connections; preStop 5 s, then exit at SIGTERM
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	13	status other than 200 or a transport error
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	reset:13	HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	4826.7	send time of the first failed request, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	5100.4	send time of the last failed request, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	323	200 answers from the deleted Pod, whole run
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	200	200 answers from the deleted Pod to requests sent after the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	4793.3	send time of the last request the deleted Pod answered, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	0	answers from the deleted Pod that carried Connection: close
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	5094.1	when the deleted Pod's last answer arrived, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	5096.2	SIGTERM in the deleted Pod, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	12	requests running in the deleted Pod at SIGTERM
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit immediate	the deleted Pod's exit line; none means it was killed before writing one
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	5098.6	exit line, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	6132.3	Pod object deleted, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4652.0 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 83.8 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 5214.7 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	88.2	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	5217.1	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	53,53,59,54,55,53,53,56,52,56,55,54,55,54,53,55,69,75,75,75,75,75,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	22,22,16,21,20,22,22,19,23,19,20,21,20,21,22,13,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,6,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	12,13,12,12,12,13,13,13,12,11,11,11,13,13,13,5,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/ka-exit	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3003.2	load	delete_ms	3003.2	kubectl delete pod web-84f8c886fd-2rzrk --wait=false, 100.4 ms; 150 POST/s of 300 ms for 14 s over keep-alive connections; preStop 5 s, then Shutdown
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	2101	150 POST/s of 300 ms for 14 s over keep-alive connections; preStop 5 s, then Shutdown
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	1	status other than 200 or a transport error
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	reset:1	HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	5104.4	send time of the first failed request, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	5104.4	send time of the last failed request, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	433	200 answers from the deleted Pod, whole run
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	272	200 answers from the deleted Pod to requests sent after the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	5090.3	send time of the last request the deleted Pod answered, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	15	answers from the deleted Pod that carried Connection: close
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	5391.9	when the deleted Pod's last answer arrived, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	5102.8	SIGTERM in the deleted Pod, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	15	requests running in the deleted Pod at SIGTERM
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=<nil> in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	5643.3	exit line, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	6185.6	Pod object deleted, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4606.9 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 100.0 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 5153.2 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 5744.0 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	96.4	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	5748.1	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	48,50,46,49,49,48,49,49,47,48,49,47,50,46,48,51,67,75,75,75,74,76,75,75,75,75,75,75	answered 200 by the other Pods, per 500 ms by send time
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	27,25,29,26,26,26,27,26,28,27,26,28,25,29,26,25,7,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	16,16,17,15,16,15,16,16,16,17,16,16,16,17,17,16,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/ka-drain	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.2	load	delete_ms	3000.2	kubectl delete pod web-7c48b7d875-894l2 --wait=false, 72.5 ms; 20 POST/s of 6 s for 12 s; preStop 2 s; Shutdown timeout 2 s; terminationGracePeriodSeconds 30
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	240	20 POST/s of 6 s for 12 s; preStop 2 s; Shutdown timeout 2 s; terminationGracePeriodSeconds 30
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	15	status other than 200 or a transport error
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	reset:15	HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	-1749.3	send time of the first failed request, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	-127.0	send time of the last failed request, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	11	200 answers from the deleted Pod, whole run
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	0	200 answers from the deleted Pod to requests sent after the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms		send time of the last request the deleted Pod answered, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	11	answers from the deleted Pod that carried Connection: close
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	4052.7	when the deleted Pod's last answer arrived, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	2083.9	SIGTERM in the deleted Pod, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	26	requests running in the deleted Pod at SIGTERM
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=context deadline exceeded in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	4094.6	exit line, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	5168.3	Pod object deleted, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4620.1 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 72.3 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 3110.0 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 4204.1 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	75.3	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	4206.7	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	budget	needed=4 spare=26 fits=true	shutdownBudget({"preStopSeconds":2,"timeoutSeconds":2,"terminationGracePeriodSeconds":30}) from snippets/graceful-shutdown/shutdown.ts
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	4,7,6,4,6,7,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10	answered 200 by the other Pods, per 500 ms by send time
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	6,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,2,6,4,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	6,9,11,11,11,11,11,11,11,11,11,11,5,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/long-cut	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3001.4	load	delete_ms	3001.4	kubectl delete pod web-7754d7c648-7pjbq --wait=false, 94.1 ms; 20 POST/s of 6 s for 12 s; preStop 2 s; Shutdown timeout 20 s; terminationGracePeriodSeconds 4
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	240	20 POST/s of 6 s for 12 s; preStop 2 s; Shutdown timeout 20 s; terminationGracePeriodSeconds 4
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	12	status other than 200 or a transport error
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds	reset:12	HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms	-1800.1	send time of the first failed request, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms	-350.9	send time of the last failed request, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	9	200 answers from the deleted Pod, whole run
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	0	200 answers from the deleted Pod to requests sent after the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms		send time of the last request the deleted Pod answered, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	9	answers from the deleted Pod that carried Connection: close
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	4102.9	when the deleted Pod's last answer arrived, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	2101.7	SIGTERM in the deleted Pod, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	21	requests running in the deleted Pod at SIGTERM
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	none	the deleted Pod's exit line; none means it was killed before writing one
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms		exit line, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	5170.4	Pod object deleted, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4624.5 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 92.0 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 2123.8 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 4239.0 node=ceae328565c7 ready=false terminating=true phase=Failed state=terminated/Error/137	the deleted Pod's states, ms from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	103.6	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	4240.0	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	budget	needed=22 spare=-18 fits=false	shutdownBudget({"preStopSeconds":2,"timeoutSeconds":20,"terminationGracePeriodSeconds":4}) from snippets/graceful-shutdown/shutdown.ts
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	7,6,3,7,7,9,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10	answered 200 by the other Pods, per 500 ms by send time
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	3,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,5,3,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	3,7,9,9,9,9,9,9,9,9,9,9,6,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/long-kill	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	3000.3	load	delete_ms	3000.3	kubectl delete pod web-6b94cdd997-9nwt4 --wait=false, 114.8 ms; 20 POST/s of 6 s for 12 s; preStop 2 s; Shutdown timeout 20 s; terminationGracePeriodSeconds 30
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	requests	240	20 POST/s of 6 s for 12 s; preStop 2 s; Shutdown timeout 20 s; terminationGracePeriodSeconds 30
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	errors	0	status other than 200 or a transport error
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	error_kinds		HTTP status or transport error (refused, reset, timeout, idle-closed)
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	first_error_ms		send time of the first failed request, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	last_error_ms		send time of the last failed request, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered	26	200 answers from the deleted Pod, whole run
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_answered_after_delete	2	200 answers from the deleted Pod to requests sent after the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_sent_ms	100.8	send time of the last request the deleted Pod answered, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_close	26	answers from the deleted Pod that carried Connection: close
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	victim_last_done_ms	6105.3	when the deleted Pod's last answer arrived, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	sigterm_ms	2115.7	SIGTERM in the deleted Pod, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	in_flight_at_sigterm	26	requests running in the deleted Pod at SIGTERM
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit	exit drained err=<nil> in_flight=0	the deleted Pod's exit line; none means it was killed before writing one
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	app	exit_ms	6330.7	exit line, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	gone_ms	7178.9	Pod object deleted, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	watch	victim_states	-4633.0 node=ceae328565c7 ready=true terminating=false phase=Running state=running | 111.4 node=ceae328565c7 ready=true terminating=true phase=Running state=running | 3135.8 node=ceae328565c7 ready=false terminating=true phase=Running state=running | 6508.4 node=ceae328565c7 ready=false terminating=true phase=Succeeded state=terminated/Completed/0	the deleted Pod's states, ms from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_unready_ms	119.2	the deleted Pod no longer ready in the EndpointSlice, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	eps	victim_removed_ms	6512.8	the deleted Pod no longer in the EndpointSlice, from the delete
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	check	budget	needed=22 spare=8 fits=true	shutdownBudget({"preStopSeconds":2,"timeoutSeconds":20,"terminationGracePeriodSeconds":30}) from snippets/graceful-shutdown/shutdown.ts
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_others	7,5,6,4,6,8,8,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10	answered 200 by the other Pods, per 500 ms by send time
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim	3,5,4,6,4,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	answered 200 by the deleted Pod, per 500 ms by send time
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_errors	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed other than by timeout, per 500 ms by send time
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_timeouts	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	dial or request timeouts, per 500 ms by send time
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_victim_in_flight	3,8,12,18,22,24,26,26,26,26,26,26,23,18,14,8,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	requests the deleted Pod was answering at the end of each 500 ms (answered ones only)
+gs/long-ok	2026-12-07	rancher/k3s:v1.34.2-k3s1	v1.34.2+k3s1	0.0	load	bucket_failed_by_end	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	failed requests per 500 ms by the time they failed

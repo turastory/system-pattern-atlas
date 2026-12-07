@@ -1,0 +1,5 @@
+Summary: 1 resource found parsing stdin - Valid: 1, Invalid: 0, Errors: 0, Skipped: 0
+stdin - PodDisruptionBudget web is invalid: problem validating schema. Check JSON formatting: jsonschema validation failed with 'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.0-standalone-strict/poddisruptionbudget-policy-v1.json#' - at '/spec': additional properties 'maxUnavailble' not allowed
+Summary: 1 resource found parsing stdin - Valid: 0, Invalid: 1, Errors: 0, Skipped: 0
+poddisruptionbudget.policy/web created (server dry run)
+The PodDisruptionBudget "web" is invalid: spec.unhealthyPodEvictionPolicy: Unsupported value: "Always": supported values: "AlwaysAllow", "IfHealthyBudget"

@@ -1,0 +1,15 @@
+{
+  "summary": "Limits how many Pods may go down at once in voluntary disruptions such as a node drain.",
+  "description": "A Kubernetes object in which an application states how many Pods it can lose at once to voluntary disruptions. Set either minAvailable or maxUnavailable, and the disruption controller writes the Ready Pods minus the Pods to keep as disruptionsAllowed. Tools that call the Eviction API, such as kubectl drain, get 429 while it is 0 and try again. It cannot stop a direct Pod delete or a node failure, and with a budget set to 0 a drain never completes.",
+  "aliases": [
+    "PDB",
+    "PodDisruptionBudget",
+    "voluntary disruption",
+    "Eviction API",
+    "kubectl drain",
+    "minAvailable",
+    "maxUnavailable",
+    "unhealthyPodEvictionPolicy",
+    "eviction"
+  ]
+}

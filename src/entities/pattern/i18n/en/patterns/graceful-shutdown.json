@@ -1,0 +1,13 @@
+{
+  "summary": "At a stop signal, takes no new requests, finishes the ones in progress, then exits.",
+  "description": "A server that gets a stop signal stops taking new requests, finishes the ones it already has, and then exits. When Kubernetes deletes a Pod it runs the preStop hook and sends TERM, and sends KILL once the grace period (terminationGracePeriodSeconds, 30 s by default) ends. It starts removing the Pod from EndpointSlices at the same time, so the server has to keep answering until it leaves the endpoints, tell kept-alive connections to close with Connection: close, and finish its requests within the grace period.",
+  "aliases": [
+    "SIGTERM",
+    "drain",
+    "preStop",
+    "connection draining",
+    "terminationGracePeriodSeconds",
+    "http.Server.Shutdown",
+    "graceful termination"
+  ]
+}

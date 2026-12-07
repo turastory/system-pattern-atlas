@@ -1,0 +1,36 @@
+# Kubernetes 1.34: a Pod that leaves the Service before it stops, then drains.
+# Checked with kubeconform (strict, Kubernetes 1.34 schemas) and applied on k3s v1.34.2 in the
+# recorded graceful-shutdown runs (research/verify/graceful-shutdown/run.sh), with the image
+# swapped.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: web }
+  template:
+    metadata:
+      labels: { app: web }
+    spec:
+      # The kubelet sends SIGKILL when this runs out, counted from the start of the preStop hook.
+      # preStop (5 s) plus the app's drain timeout (20 s) fit in it.
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: web
+          image: registry.example.com/web:1.0
+          # The app calls http.Server.Shutdown at SIGTERM and gives requests 20 s to finish.
+          args: ["-on-term", "drain", "-timeout", "20s"]
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet: { path: /readyz, port: 8080 }
+            periodSeconds: 1
+            failureThreshold: 1
+          lifecycle:
+            # Removal from the EndpointSlices starts at the same time as the kubelet's shutdown.
+            # Keep serving for 5 s so connections routed in that moment reach a live process;
+            # the kubelet sends SIGTERM after this.
+            preStop:
+              sleep: { seconds: 5 }

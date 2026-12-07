@@ -1,0 +1,18 @@
+# Kubernetes 1.34: a budget that lets a node drain take one web Pod at a time.
+# Checked with kubeconform (strict, Kubernetes 1.34 schemas) and applied on k3s v1.34.2 in the
+# recorded pod-disruption-budget runs (research/verify/pod-disruption-budget/run.sh).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: web
+spec:
+  # The same selector as the Deployment's Pods, and no other PDB may select them: the Eviction
+  # API refuses a Pod covered by more than one budget.
+  selector:
+    matchLabels: { app: web }
+  # Evictions may leave at most one of the Deployment's replicas not Ready. With 3 replicas this
+  # is the same as minAvailable: 2, and it follows the replica count when that changes.
+  maxUnavailable: 1
+  # Running Pods that are not Ready may be evicted even while the budget is used up, so a broken
+  # rollout does not block every node drain (the default, IfHealthyBudget, waits for them).
+  unhealthyPodEvictionPolicy: AlwaysAllow

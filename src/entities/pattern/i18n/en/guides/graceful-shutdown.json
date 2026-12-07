@@ -1,0 +1,55 @@
+{
+  "whenToUse": [
+    "When stopping a server that must not lose the requests it is handling. At every deployment, scale-in and node drain, Kubernetes sends TERM to the container and KILL once the grace period ends. In the recorded local run, a Pod that exited at TERM cut 15 requests in progress, and a Pod that shut down gracefully with http.Server.Shutdown cut none.",
+    "When the load balancer takes time to take an instance out. Kubernetes starts removing a Pod from EndpointSlices at the same time as it starts the Pod's shutdown, and an AWS Application Load Balancer sends no new requests to a deregistering target while it waits 300 s by default for requests in flight. The server going away has to keep answering meanwhile.",
+    "When clients keep connections open. In the recorded local run, the deleted Pod answered 272 requests that came over kept-alive connections after the delete. The server has to answer with Connection: close and close idle connections during the shutdown so that clients move to another server."
+  ],
+  "whenNotToUse": [
+    "When one request takes longer than the grace period. Kubernetes waits 30 s by default, and Cloud Run sends SIGKILL 10 s after SIGTERM. In the recorded local run, 12 requests of 6 s were cut by SIGKILL with a 4 s grace period. Split such work into smaller units that can start again.",
+    "When the failure to handle comes without a signal. A graceful shutdown works only when TERM arrives, and does nothing for a node failure or a KILL. Handle those failures with client retries and idempotency keys.",
+    "When upgraded connections are left to Shutdown. Go's http.Server.Shutdown neither closes nor waits for hijacked connections such as WebSockets. Tell those connections about the shutdown yourself, for example with RegisterOnShutdown."
+  ],
+  "cases": [
+    {
+      "title": "Kubernetes Pod termination",
+      "scenario": "When a Pod is deleted, the kubelet runs the preStop hook, then sends TERM to the containers, and KILL once the grace period (30 s by default) ends. At the same time the control plane starts removing the Pod from EndpointSlices, and terminating endpoints get ready false.",
+      "sourceLabel": "Kubernetes Docs: Termination of Pods",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/workloads/pods/pod-termination/"
+    },
+    {
+      "title": "AWS Application Load Balancer",
+      "scenario": "A deregistering target goes into the draining state, and the load balancer sends it no new requests. It waits for requests in flight during the deregistration delay, 300 s by default, and if the target closes the connection before that, the client gets a 500-level error.",
+      "sourceLabel": "Elastic Load Balancing: Edit target group attributes",
+      "sourceUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/edit-target-group-attributes.html"
+    },
+    {
+      "title": "nginx",
+      "scenario": "QUIT is a graceful shutdown, and TERM and INT a fast shutdown. When the configuration is reloaded, old worker processes close their listen sockets, keep serving their clients to the end, and then exit.",
+      "sourceLabel": "nginx: Controlling nginx",
+      "sourceUrl": "https://nginx.org/en/docs/control.html"
+    },
+    {
+      "title": "Google Cloud Run",
+      "scenario": "When an instance that is processing requests has to shut down, those requests get time to finish, and new requests go to other instances. Before shutting an instance down, Cloud Run sends SIGTERM to all its containers, and SIGKILL 10 s later.",
+      "sourceLabel": "Cloud Run: Container runtime contract",
+      "sourceUrl": "https://docs.cloud.google.com/run/docs/container-contract"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Liveness and Readiness Probes",
+      "slug": "liveness-readiness",
+      "reason": "Once the shutdown starts, fail readiness so that no new traffic comes in. Kubernetes always marks terminating endpoints ready false and keeps them out of regular traffic."
+    },
+    {
+      "name": "HTTP Keep-Alive",
+      "slug": "http-keep-alive",
+      "reason": "A kept-alive connection keeps sending requests to the server it reached, even after the endpoints change. A server shutting down gracefully answers with Connection: close and closes idle connections so that clients open new ones."
+    },
+    {
+      "name": "Pod Disruption Budget",
+      "slug": "pod-disruption-budget",
+      "reason": "A graceful shutdown lets one Pod go without losing requests, and a PDB limits how many Pods go at once in voluntary disruptions such as a node drain. Together they keep both capacity and requests through a drain."
+    }
+  ]
+}

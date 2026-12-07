@@ -1,0 +1,49 @@
+{
+  "whenToUse": [
+    "When a service can lose some of its replicas at once, but not all. The Kubernetes docs give a stateless frontend a PDB such as minAvailable 90% so that it never loses more than 10% of its serving capacity. In the recorded local run, a node drained with a PDB of maxUnavailable 1 never left fewer than 2 of the 3 Pods Ready.",
+    "When running a store with a quorum. For applications such as etcd, ZooKeeper or Consul, whose writes fail below quorum, the Kubernetes docs suggest maxUnavailable 1 or a minAvailable of the quorum size.",
+    "When the people who manage nodes are not the application owners. The application owner states the disruption it allows in a PDB, and cluster tools keep to it by calling the Eviction API instead of deleting Pods. kubectl drain and the node upgrades of GKE and EKS work that way."
+  ],
+  "whenNotToUse": [
+    "When a drain must not be blocked for good. With minAvailable equal to replicas, or maxUnavailable 0, a drain of a node running those Pods never completes. In the recorded local run, 3 Pods with minAvailable 3 got 18 429s and the drain hit its 30 s limit. For a single instance that can stop briefly, the docs also suggest having no PDB.",
+    "When the goal is to stop node failures or direct Pod deletes. A PDB limits only voluntary disruptions that go through the Eviction API; involuntary ones such as a hardware failure only count against the budget. In the recorded local run, killing the node's container left 0 Pods Ready even with a PDB. Prepare for node failures by spreading Pods across nodes and zones.",
+    "When the goal is to pace a Deployment rollout. Pods taken down by a rolling update count against the budget, but Deployment and StatefulSet rollouts are not limited by PDBs. Availability during a rollout is set with the Deployment's maxUnavailable and maxSurge."
+  ],
+  "cases": [
+    {
+      "title": "kubectl drain",
+      "scenario": "It marks the node unschedulable so that no new Pods arrive, evicts the Pods on it, and waits for their graceful termination. --timeout is how long it waits before giving up, and 0 means forever.",
+      "sourceLabel": "Kubernetes Docs: kubectl drain",
+      "sourceUrl": "https://kubernetes.io/docs/reference/kubectl/generated/kubectl_drain/"
+    },
+    {
+      "title": "Google Kubernetes Engine node upgrades",
+      "scenario": "A surge upgrade drains each node while respecting PodDisruptionBudget and termination grace periods for up to one hour. After one hour, the Pods left are forcefully evicted so the upgrade can go on.",
+      "sourceLabel": "GKE Docs: Node pool upgrade strategies",
+      "sourceUrl": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/node-pool-upgrade-strategies"
+    },
+    {
+      "title": "Amazon EKS managed node groups",
+      "scenario": "Updating a node group drains the Pods from old nodes. If the Pods do not leave within 15 minutes, the update fails with PodEvictionFailure, and the listed causes include an aggressive PDB or several PDBs pointing at the same Pod. With the force flag, the Pods are deleted and the update goes on.",
+      "sourceLabel": "Amazon EKS User Guide: Understand each phase of node updates",
+      "sourceUrl": "https://docs.aws.amazon.com/eks/latest/userguide/managed-node-update-behavior.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Rolling Update",
+      "slug": "rolling-update",
+      "reason": "A PDB applies to voluntary disruptions such as a node drain, and a Deployment rollout is limited separately by maxUnavailable and maxSurge. Set both for the same application."
+    },
+    {
+      "name": "Graceful Shutdown",
+      "slug": "graceful-shutdown",
+      "reason": "A PDB limits how many Pods go down at once, and each Pod finishes its requests with a graceful shutdown. An eviction is a graceful termination that honors terminationGracePeriodSeconds."
+    },
+    {
+      "name": "Multi-AZ Deployment",
+      "slug": "multi-az",
+      "reason": "Node and zone failures, which a PDB cannot stop, are survived by spreading replicas across nodes and zones. The Kubernetes docs also say to spread replicated applications across racks or zones with anti-affinity for higher availability."
+    }
+  ]
+}
