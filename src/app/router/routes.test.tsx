@@ -20,7 +20,8 @@ function renderAt(path: string) {
 /** Opens a detail page and waits for its guidance sections, which load after the header. */
 async function renderDetailAt(path: string) {
   const router = renderAt(path);
-  await screen.findByRole("region", { name: "When to use" });
+  // The detail page is lazy-loaded; under the coverage run it can take more than the default 1 s.
+  await screen.findByRole("region", { name: "When to use" }, { timeout: 10_000 });
   return router;
 }
 
