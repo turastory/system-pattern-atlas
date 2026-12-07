@@ -1,0 +1,15 @@
+# Fail fast starts with not dropping errors. errcheck reports every call whose error result is
+# ignored; check-blank and check-type-assertions also report `v, _ := f()` and `x := v.(T)`,
+# which errcheck skips by default.
+version: "2"
+linters:
+  default: none
+  enable:
+    - errcheck
+  settings:
+    errcheck:
+      check-blank: true
+      check-type-assertions: true
+issues:
+  # Report every dropped error, not the first three of a kind.
+  max-same-issues: 0

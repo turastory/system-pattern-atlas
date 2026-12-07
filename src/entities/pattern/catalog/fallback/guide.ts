@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "빠른 실패",
+      slug: "fail-fast",
       reason:
         "오류를 숨기지 않고 드러내는 편이 나을 때. 원인을 빨리 찾고, 호출한 쪽이 재시도나 다른 처리를 고를 수 있습니다.",
     },

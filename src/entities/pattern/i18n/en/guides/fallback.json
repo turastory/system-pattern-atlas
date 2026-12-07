@@ -54,6 +54,7 @@
     },
     {
       "name": "Fail Fast",
+      "slug": "fail-fast",
       "reason": "When showing the error beats hiding it. The cause is found sooner, and the caller can choose to retry or handle it otherwise."
     },
     {

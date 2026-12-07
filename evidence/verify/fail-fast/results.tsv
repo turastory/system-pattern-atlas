@@ -1,0 +1,25 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+test	PASS
+startup_url_parse	err=<nil> scheme="" host=""
+startup_strict	runs=5 exit=1 median_ms=13 listened=false names_var=true
+startup_strict_message	config: REFUND_WEBHOOK_URL="hooks.example.com/refund": want an absolute http(s) URL with a host
+startup_lazy	ready=true ms=33
+startup_lazy_trace	requests=600 ok=591 failed=9 refunds=9 first_fail=52 ok_before_first=51 names_var=false fail_at=52,111,177,277,375,447,476,519,566
+startup_lazy_message	Post "hooks.example.com/refund": unsupported protocol scheme ""
+startup_strict_valid	ready=true ms=15
+order_nocheck	loaded=true billed=0 panicked=true config_in_stack=false pricing_in_stack=false names_var=false frames=order/tax.For,order/invoice.Build
+order_nocheck_message	runtime error: index out of range [-1]
+order_clamp	loaded=true billed=100 negative=100 errors=0 lowest=-3570000
+order_checked	loaded=false billed=0 names_var=true
+order_checked_message	DISCOUNT_RATE="15": want a fraction in [0, 1), such as 0.15 for 15%
+cost_strict	requests=600 served=420 failed=180 availability=70.0 flush_errors=1 restarts=18 stopped_at=120 back_at=300
+cost_strict_dial_error	connect: connection refused
+cost_tolerant	requests=600 served=600 failed=0 availability=100.0 flush_errors=18 restarts=0 stopped_at=-1 back_at=-1
+cost_tolerant_dial_error	connect: connection refused
+golangci_lint	2.15.0
+errcheck_config_verify	OK
+errcheck_dropped	exit=1 issues=6 calls=url.Parse,strconv.ParseFloat,os.ReadFile,json.Unmarshal,type-assertion,os.Setenv
+errcheck_checked	exit=0 issues=0 calls=
+errcheck_dropped-defaults	exit=1 issues=2 calls=json.Unmarshal,os.Setenv

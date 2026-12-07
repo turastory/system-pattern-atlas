@@ -1,0 +1,5 @@
+{
+  "summary": "When something goes wrong, fails right there and visibly instead of working around it or covering it with a default, so the cause shows up early.",
+  "description": "A design principle Jim Shore described in IEEE Software in 2004: a program that fails fast stops immediately and visibly when a problem occurs, instead of failing slowly, carrying on and breaking in strange ways later. Settings are checked at start-up, values are checked with assertions where they enter, and error messages name the cause. The cost is that the program stops more often, so a dependency it can do without should log and carry on instead. Local runs on a small Go lab start a service with a bad webhook URL with and without a start-up check, send a bad discount rate through four layers, lint dropped errors with errcheck, and close an optional metrics exporter for a while.",
+  "aliases": ["fail-fast", "failing fast", "fail early"]
+}

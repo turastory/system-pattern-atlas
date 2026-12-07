@@ -79,6 +79,7 @@ export const STORY: Record<
       {
         term: "빠른 실패",
         gloss: "의존성이 실패하면 기다리거나 우회하지 않고 바로 예외를 던지는 처리입니다.",
+        slug: "fail-fast",
       },
       {
         term: "대체 응답",
@@ -181,6 +182,7 @@ export const STORY: Record<
         term: "Fail fast",
         gloss:
           "Throwing an exception at once when a dependency fails, instead of waiting or working around it.",
+        slug: "fail-fast",
       },
       {
         term: "Fallback",

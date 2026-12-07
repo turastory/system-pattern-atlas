@@ -1,0 +1,49 @@
+{
+  "origin": "Jim Shore set it out in Fail Fast, a design column in the September/October 2004 issue of IEEE Software, edited by Martin Fowler. The point is to make software fail immediately and visibly when a problem occurs, so defects are easier to find. Shore writes that the technique won't reduce the overall number of bugs, at least not at first, but it makes most defects much easier to find.",
+  "whenToUse": [
+    "When a setting that is wrong makes the whole service misbehave. In Shore's example, a typo in a configuration file covered by a default value turns into mysterious slowdowns once customers use the software, while failing fast stops at once with an error naming the property and the file path. In this entry's recorded runs, a service that kept a webhook URL with no scheme first failed at request 52, and a service that checked it at start-up exited with code 1 before taking any request.",
+    "When a value is stored as it crosses a module or layer boundary. Shore says assertions shine in the seams of the system, and he asserts that a parameter is not null when assigning it to an instance variable. In this entry's recorded runs, a discount rate wrongly given as 15 passed through three layers and panicked in tax, and config, which read the value, was not on the stack.",
+    "When field errors that are hard to reproduce must become fewer. Shore says not to disable assertions in the field. An error that occurs at the customer's site made it through testing and is hard to reproduce, and a well-placed assertion explaining the problem could save days of effort. The message shouldn't repeat the condition; it should give context such as the key and the config file."
+  ],
+  "whenNotToUse": [
+    "When a dependency you can serve requests without has failed. Shore holds that in deployed software a crash is never appropriate and uses a global exception handler that brings the error to the developers' attention and keeps going. In this entry's recorded runs the metrics exporter was closed for 180 seconds; in this simulation the service that required it answered 420 of 600 requests, and the one that treated it as optional answered all 600.",
+    "When the goal is the correctness of one method. Shore says to avoid writing assertions for problems in the method itself. Tests, particularly test-driven development, are a better way of ensuring individual methods are correct.",
+    "When a check after every assignment starts to look tempting. Shore warns that this would drown the code in a sea of useless assertions. Think about what kinds of defects are possible and how they occur, and place assertions close to the original problem."
+  ],
+  "cases": [
+    {
+      "title": "Go regexp and text/template: Must functions that panic at initialization",
+      "scenario": "regexp.MustCompile is like Compile but panics if the expression cannot be parsed. Its docs say it simplifies safe initialization of global variables holding compiled regular expressions, and template.Must is likewise intended for variable initializations.",
+      "sourceLabel": "Go standard library: regexp.MustCompile, text/template.Must",
+      "sourceUrl": "https://pkg.go.dev/regexp#MustCompile"
+    },
+    {
+      "title": "Kubernetes Deployment: a rollout that stops at new Pods that never become ready",
+      "scenario": "When the new ReplicaSet's Pods don't become ready, the rollout can't progress. Past progressDeadlineSeconds the Progressing condition gets reason ProgressDeadlineExceeded, and kubectl rollout status returns a non-zero exit code. The docs list readiness probe failures and application runtime misconfiguration among the causes.",
+      "sourceLabel": "Kubernetes docs: Deployments, Failed Deployment",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#failed-deployment"
+    },
+    {
+      "title": "Node.js: exiting with code 1 on an uncaught exception",
+      "scenario": "By default Node.js prints the stack trace of an uncaught exception to stderr and exits with code 1. Its docs say it is not safe to resume normal operation after 'uncaughtException', and recommend setting process.exitCode rather than calling process.exit so pending output still goes out.",
+      "sourceLabel": "Node.js docs: Process, 'uncaughtException' and process.exit()",
+      "sourceUrl": "https://nodejs.org/api/process.html#event-uncaughtexception"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Fallback",
+      "slug": "fallback",
+      "reason": "Turns a failure into a response chosen in advance to keep availability. It suits a dependency you can do without, such as metrics; covering a configuration error or a broken precondition with a default is what Shore calls failing slowly."
+    },
+    {
+      "name": "Robustness Principle",
+      "reason": "The opposite direction: be tolerant when receiving. RFC 9413 finds that some interpretations of this principle can harm interoperability over time, and writes that generating fatal errors for unspecified conditions instead of attempting error recovery can ensure that faults receive attention."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "Fails calls to a remote target that keeps failing right away. Unlike this entry, which makes the cause visible, its aim is to stop waiting on calls that are likely to fail."
+    }
+  ]
+}
