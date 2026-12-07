@@ -1,0 +1,23 @@
+# Two SOLID heuristics as lint rules. interfacebloat flags interfaces with more methods than
+# max (interface segregation); depguard keeps the billing policy from importing mail details
+# (dependency inversion).
+version: "2"
+linters:
+  default: none
+  enable:
+    - interfacebloat
+    - depguard
+  settings:
+    interfacebloat:
+      max: 4
+    depguard:
+      rules:
+        billing-policy:
+          list-mode: lax
+          files:
+            - "**/billing/*.go"
+          deny:
+            - pkg: net/smtp
+              desc: billing declares a Notifier; a mail package implements it
+            - pkg: example.com/solid/mail
+              desc: details depend on the policy, not the other way round

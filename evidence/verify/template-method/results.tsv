@@ -1,0 +1,64 @@
+date	2026-12-07
+node	v24.21.0
+go	go1.26.0
+typescript	6.0.3
+dup_copied_files	3
+dup_copied_lines	57
+dup_copied_lines_in_all	10
+dup_copied_duplicated_lines	30
+dup_template_skeleton_lines	27
+dup_template_steps_lines	36
+dup_template_steps_lines_in_all	2
+dup_template_steps_lines_in_all_list	import type { ImportSteps } from "./importJob.ts"; | parse: (text) =>
+tests_copied_before	9/12
+tests_copied_before_failures	users:closes the source when parsing fails;orders:closes the source when parsing fails;products:closes the source when parsing fails
+tests_copied_after	12/12
+tests_copied_after_failures	-
+fix_copied_files_edited	orders.ts,products.ts,users.ts
+fix_copied_lines_changed	117
+fix_copied_lines_changed_ignoring_space	15
+tests_template_before	9/12
+tests_template_before_failures	users:closes the source when parsing fails;orders:closes the source when parsing fails;products:closes the source when parsing fails
+tests_template_after	12/12
+tests_template_after_failures	-
+fix_template_files_edited	importJob.ts
+fix_template_lines_changed	29
+fix_template_lines_changed_ignoring_space	5
+fragile_base_rows_before	3
+fragile_base_rows_after	3
+fragile_rows_before	3
+fragile_rows_after	3
+fragile_audited_before	3
+fragile_audited_after	6
+hook_rows_before	3
+hook_rows_after	3
+hook_audited_before	3
+hook_audited_after	3
+fragile_base_lines_changed	14
+fragile_subclass_files_edited	0
+rename_base_loose_tsc	-
+rename_base_hooks_tsc	TS4114,TS4114,TS4114
+rename_base_hooks_tsc_count	3
+rename_override_base_hooks_tsc	-
+rename_loose_tsc	-
+rename_loose_rows	3
+rename_loose_without_currency	3
+rename_before_without_currency	0
+rename_hooks_tsc	TS4113
+rename_hooks_tsc_first	inherit/AuditedOrders.ts(22,22): error TS4113: This member cannot have an 'override' modifier because it is not declared in the base class 'ImportJob<Order>'.
+go_tests_passed	TestEmbeddingDoesNotDispatch,TestEmbeddingThroughInterface,TestFuncStruct,TestInterface
+go_funcs_imported	3
+go_funcs_skipped	1
+go_funcs_error	-
+go_iface_imported	3
+go_iface_skipped	1
+go_iface_error	-
+go_embed_imported	0
+go_embed_skipped	0
+go_embed_error	bad line "ABC-1\t1200"
+go_embed_outer_parse_calls	0
+go_embed_base_parse_calls	1
+go_embed_via_iface_imported	3
+go_embed_via_iface_skipped	1
+go_embed_via_iface_error	-
+go_embed_via_iface_outer_parse_calls	1

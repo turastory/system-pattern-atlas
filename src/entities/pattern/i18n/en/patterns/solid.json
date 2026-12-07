@@ -1,0 +1,5 @@
+{
+  "summary": "Five object-oriented design principles.",
+  "description": "Five design principles Robert C. Martin wrote up: single responsibility, open-closed, Liskov substitution, interface segregation and dependency inversion. Each says how to place code so that one kind of change touches as little as possible: group what changes for the same reason, add variants without editing working code, keep subtypes true to the caller's expectations, give clients small interfaces, and let policy own the abstractions its details implement. They are design heuristics, worth their cost when the change they prepare for arrives. Local Go runs come with one small example each: tests rerun after a change, files edited to add a format, a contract test that catches a store the compiler accepts, stub methods in test fakes, and packages a policy pulls in.",
+  "aliases": ["SRP", "OCP", "LSP", "ISP", "DIP"]
+}

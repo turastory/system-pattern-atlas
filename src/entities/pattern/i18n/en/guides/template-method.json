@@ -1,0 +1,52 @@
+{
+  "origin": "Catalogued by GoF in Design Patterns as a behavioral pattern. Its intent is to define the skeleton of an algorithm in an operation, deferring some steps to subclasses. GoF write that template methods are so fundamental that they can be found in almost every abstract class.",
+  "whenToUse": [
+    "When several jobs run in the same order and differ in a few steps. GoF use it to implement the invariant parts of an algorithm once and to factor common behaviour among subclasses into one class to avoid code duplication. In this entry's recorded runs, three copied import jobs had 30 of 57 lines that were repeats of the same lines.",
+    "When a bug in the shared flow must be fixed in one place. With one skeleton there is one place to fix. In this entry's recorded runs, closing the source when parse fails took 3 files and 15 lines in the copied shape, and importJob.ts only, 5 lines, in the skeleton shape.",
+    "When you want to decide where extension is allowed. GoF say a template method can call hook operations at specific points, permitting extensions only at those points. Where a subclass extends a parent operation and can easily forget to call it, they suggest letting the parent call a hook instead."
+  ],
+  "whenNotToUse": [
+    "When the whole algorithm changes, not one step. GoF draw the line this way: template methods use inheritance to vary part of an algorithm, strategies use delegation to vary the entire algorithm.",
+    "When subclasses override methods that are not steps. GoF explain that inheritance exposes a subclass to details of its parent's implementation, so a change in the parent's implementation forces the subclass to change. In this entry's recorded runs, a subclass overriding save and saveAll went from 3 audit entries to 6 when the base class changed run(), with no edit to the subclass.",
+    "When imitating it in Go by embedding a base struct. Effective Go says that when an embedded method is invoked, the receiver is the inner type. In this entry's recorded runs, Run on a TSVJob that redefined Parse called the outer Parse 0 times. Pass the steps as function fields or an interface instead.",
+    "When the steps to fill in keep multiplying. GoF name minimizing the number of primitive operations that must be overridden as an important goal in designing template methods."
+  ],
+  "cases": [
+    {
+      "title": "Go sort: fill in sort.Interface and sort.Sort does the sorting",
+      "scenario": "Package sort sorts any value that implements sort.Interface, with Len, Less and Swap. The sorting algorithm is fixed in the package and the caller supplies only length, comparison and swap. The docs note that in many situations the newer slices.SortFunc is more ergonomic and runs faster.",
+      "sourceLabel": "Go Packages: sort",
+      "sourceUrl": "https://pkg.go.dev/sort"
+    },
+    {
+      "title": "Java AbstractList: a list from get and size",
+      "scenario": "To implement an unmodifiable list, extend AbstractList and implement only get(int) and size(). A modifiable list must also override set(int, E), and a variable-size list add(int, E) and remove(int); set throws UnsupportedOperationException unless overridden. The documentation of each non-abstract method describes its implementation in detail.",
+      "sourceLabel": "Java SE 21 API: AbstractList",
+      "sourceUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/AbstractList.html"
+    },
+    {
+      "title": "Spring JdbcTemplate: the template runs the workflow, the app gives SQL and extracts results",
+      "scenario": "JdbcTemplate handles the creation and release of resources and performs the core JDBC workflow, such as statement creation and execution. Application code provides SQL and extracts results, implementing only callback interfaces such as PreparedStatementCreator and RowCallbackHandler. The steps come in as callback objects rather than subclasses.",
+      "sourceLabel": "Spring Framework: Using the JDBC Core Classes",
+      "sourceUrl": "https://docs.spring.io/spring-framework/reference/data-access/jdbc/core.html"
+    },
+    {
+      "title": "Python unittest: setUp and tearDown hooks",
+      "scenario": "TestCase calls setUp immediately before the test method and tearDown immediately after the test method has been called and the result recorded. The default implementation of both does nothing, so only the test classes that need them override them. tearDown runs even if the test raised, but only if setUp succeeded.",
+      "sourceLabel": "Python docs: unittest",
+      "sourceUrl": "https://docs.python.org/3/library/unittest.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Strategy",
+      "slug": "strategy",
+      "reason": "Uses delegation instead of inheritance to vary the algorithm. GoF say template methods vary part of an algorithm and strategies vary the entire algorithm."
+    },
+    {
+      "name": "Factory Method",
+      "slug": "factory-method",
+      "reason": "Used together. Make a factory method one of the template method's steps, so subclasses decide only which object to create. GoF note that factory methods are often called by template methods."
+    }
+  ]
+}

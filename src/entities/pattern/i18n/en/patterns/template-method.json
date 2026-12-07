@@ -1,0 +1,5 @@
+{
+  "summary": "Keeps an algorithm's skeleton in one place and lets subclasses change only some steps.",
+  "description": "A GoF behavioral pattern. One operation defines the skeleton of an algorithm and calls steps that subclasses or a steps object fill in, so the shared flow and its fixes live in one place. The skeleton decides where extension is allowed through hook methods; with inheritance, a subclass that overrides more than the steps can break when the base class changes. In Go, which has no inheritance, the steps come in as function fields or an interface, the way sort.Sort takes a sort.Interface. Local runs in TypeScript and Go come with it: duplicated lines and files to fix in copied import jobs, a base class change that doubles an audit count, and an embedded base type that never calls the outer step.",
+  "aliases": ["hook method", "template pattern", "Hollywood principle"]
+}

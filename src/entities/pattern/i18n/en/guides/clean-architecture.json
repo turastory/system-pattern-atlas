@@ -42,6 +42,7 @@
     },
     {
       "name": "SOLID",
+      "slug": "solid",
       "reason": "The dependency rule rests on one of them, the Dependency Inversion Principle. Martin resolves calls across circle boundaries with it, so source code dependencies oppose the flow of control."
     }
   ]

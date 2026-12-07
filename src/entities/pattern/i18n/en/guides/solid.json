@@ -1,0 +1,61 @@
+{
+  "origin": "Robert C. Martin covered the open-closed (January), Liskov substitution (March), dependency inversion (May) and interface segregation principles in turn in his 1996 Engineering Notebook columns for The C++ Report. Martin introduces the open-closed principle as one Bertrand Meyer coined in 1988, and his Liskov substitution column quotes Barbara Liskov's 1988 paper. He covered the single responsibility principle in his 2002 book Agile Software Development, Principles, Patterns, and Practices, writing that Tom DeMarco and Meilir Page-Jones had described it and called it cohesion.",
+  "whenToUse": [
+    "When one module keeps changing for different reasons. Martin defines a responsibility as a reason for change. In this entry's recorded runs, a CSV format change alone made go test rerun all 4 tests in the package that held both the calculation and the report, and 2 in the split packages.",
+    "When variants of the same kind keep being added. The open-closed principle says to extend behaviour by adding new code, not by changing code that already works. In this entry's recorded runs, adding a TSV format edited the existing export.go in the switch shape and no existing file in the registry shape.",
+    "When several implementations share one interface. Martin explains that a function violating the Liskov substitution principle must know about all the derivatives. In this entry's recorded runs, a shared contract test caught a BoundedStore that compiled as a Store.",
+    "When policy code must be tested and reused without the infrastructure. The dependency inversion principle makes both the high-level policy and the low-level details depend on abstractions. In this entry's recorded runs, the billing policy that owns Notifier went from 164 packages pulled in to 60 and passed its test with no mail server."
+  ],
+  "whenNotToUse": [
+    "When building abstractions ahead of changes that have not come. Martin writes that no significant program can be 100% closed, so the designer must choose from experience which changes to close against. Martin Fowler writes that YAGNI also argues against abstractions put in now to support future flexibility.",
+    "When code that only happens to look alike is merged for a principle's sake. Microsoft warns against binding together behaviour that is only coincidentally repetitive, and writes that duplication is always preferable to coupling to the wrong abstraction. Martin himself wrote in 2009 that the SOLID principles are not rules and not laws.",
+    "When passing the type checker is taken to mean a type can be swapped in. Liskov and Wing note that type checking captures only a small part of what it means for a program to be correct. Substitutability is checked against behaviour, not against a method list."
+  ],
+  "cases": [
+    {
+      "title": "Go io: Reader and Writer, one method each",
+      "scenario": "In Go's io package, Reader is the interface that wraps the basic Read method and Writer the one that wraps Write. Code that needs both takes a separate ReadWriter that groups them. A function that only reads takes a Reader, so its test double implements Read alone.",
+      "sourceLabel": "Go Packages: io",
+      "sourceUrl": "https://pkg.go.dev/io"
+    },
+    {
+      "title": "Java Collection: optional operations and UnsupportedOperationException",
+      "scenario": "Some methods of Java's Collection interface are optional operations, and an implementation that does not support one defines it to throw UnsupportedOperationException. The unmodifiable views returned by Collections.unmodifiableList have every mutator specified to throw it. This entry reads that as: the type alone does not tell a caller whether add will work.",
+      "sourceLabel": "Java SE 21 API: Collection",
+      "sourceUrl": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html"
+    },
+    {
+      "title": "Microsoft .NET architecture guide: dependency inversion and single responsibility",
+      "scenario": "Microsoft's ASP.NET Core architecture guide explains that when compile-time dependencies follow runtime execution, A depends on B and B on C, while having A call an abstraction that B implements makes B depend on an interface controlled by A. It says the practice of dependency injection is made possible by following the principle, and treats single responsibility as an architectural principle too.",
+      "sourceLabel": "Microsoft Learn: Architectural principles",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/architecture/modern-web-apps-azure/architectural-principles"
+    },
+    {
+      "title": "C stdio: device independence of getchar and putchar",
+      "scenario": "In his dependency inversion column Martin explains that a Copy function written with getchar and putchar depends not on the device details it controls but on the abstractions declared in stdio.h. The IO drivers eventually invoked depend on the same abstractions, so he cites the device independence of stdio.h as an example of dependency inversion.",
+      "sourceLabel": "Robert C. Martin: The Dependency Inversion Principle (C++ Report, 1996)",
+      "sourceUrl": "https://cs.utexas.edu/~downing/papers/DIP-1996.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Dependency Injection",
+      "slug": "dependency-injection",
+      "reason": "The dependency inversion principle (the D) and the dependency injection technique are often confused. Inversion is about the direction of dependencies, injection about how implementations are handed in; Microsoft says injection is made possible by following the inversion principle."
+    },
+    {
+      "name": "Clean Architecture",
+      "slug": "clean-architecture",
+      "reason": "Its dependency rule, pointing only from the outside in, relies on the dependency inversion principle."
+    },
+    {
+      "name": "Strategy",
+      "slug": "strategy",
+      "reason": "Used together. A strategy, implementations behind an interface picked by name, is a common shape for keeping the open-closed principle."
+    },
+    {
+      "name": "YAGNI",
+      "reason": "Opening extension points in advance runs against the principle of not building abstractions you don't need yet."
+    }
+  ]
+}

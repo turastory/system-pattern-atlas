@@ -38,6 +38,7 @@
     },
     {
       "name": "Template Method",
+      "slug": "template-method",
       "reason": "For varying part of an algorithm. GoF note that template methods use inheritance to vary part of an algorithm, while strategies use delegation to vary the entire algorithm."
     },
     {

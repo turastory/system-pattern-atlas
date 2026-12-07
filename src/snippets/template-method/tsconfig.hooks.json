@@ -1,0 +1,14 @@
+{
+  "//": "Template method with classes: every overridden step must say so, so a renamed hook in the base class fails the build (TS4113) instead of being skipped in silence.",
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitOverride": true,
+    "noEmit": true,
+    "module": "nodenext",
+    "target": "es2024",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
+    "types": []
+  }
+}

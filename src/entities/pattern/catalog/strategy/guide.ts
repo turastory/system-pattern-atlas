@@ -48,6 +48,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "템플릿 메서드",
+      slug: "template-method",
       reason:
         "알고리즘 일부만 바꿀 때 씁니다. GoF는 템플릿 메서드가 상속으로 알고리즘의 일부를 바꾸고, 전략은 위임으로 알고리즘 전체를 바꾼다고 구분합니다.",
     },

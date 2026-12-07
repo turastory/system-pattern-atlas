@@ -1,0 +1,61 @@
+date	2026-12-07
+go	go1.26.0
+golangci_lint	2.15.0
+srp_format_tests_pass	ok
+srp_format_mixed_files_edited	payroll.go,payroll_test.go
+srp_format_mixed_tests_rerun	4/4
+srp_format_split_files_edited	csvreport/csvreport.go,csvreport/csvreport_test.go
+srp_format_split_tests_rerun	2/4
+srp_tax_tests_pass	ok
+srp_tax_mixed_files_edited	payroll.go,payroll_test.go
+srp_tax_mixed_tests_rerun	4/4
+srp_tax_split_files_edited	pay/pay.go,pay/pay_test.go
+srp_tax_split_tests_rerun	4/4
+ocp_switch_files_before	export.go,export_test.go
+ocp_switch_files_edited	export.go
+ocp_switch_files_added	tsv_test.go
+ocp_switch_tests	ok
+ocp_registry_files_before	csv.go,export.go,export_test.go,json.go
+ocp_registry_files_edited	-
+ocp_registry_files_added	tsv.go,tsv_test.go
+ocp_registry_tests	ok
+ocp_switch_cases_added	2
+lsp_map_contract_passed	4/4
+lsp_map_contract_failed	-
+lsp_bounded_contract_passed	3/4
+lsp_bounded_contract_failed	keeps every key put
+lsp_users	5
+lsp_bounded_cap	3
+lsp_map_logged_in	5
+lsp_bounded_logged_in	3
+dip_direct_send_without_smtp	connection refused
+isp_fat_fake_methods	24
+isp_fat_methods_by_fake	reportFake:8,uploadFake:8,sweepFake:8
+isp_fat_stubs_by_fake	reportFake:6,uploadFake:7,sweepFake:6
+isp_fat_unused_stubs	19
+isp_fat_interfaces	1
+isp_split_fake_methods	5
+isp_split_methods_by_fake	reportFake:2,uploadFake:1,sweepFake:2
+isp_split_stubs_by_fake	reportFake:0,uploadFake:0,sweepFake:0
+isp_split_unused_stubs	0
+isp_split_interfaces	6
+isp_fat_storage_methods	8
+isp_compact_fat_test	build failed
+isp_compact_fat_broken_fakes	3
+isp_compact_fat_first	isp/fat/storage_test.go:53:19: cannot use reportFake{…} (value of struct type reportFake) as Storage value in argument to Report: reportFake does not implement Storage (missing method Compact)
+isp_compact_split_test	ok
+isp_compact_split_broken_fakes	0
+dip_direct_deps	164
+dip_direct_has_net_smtp	yes
+dip_direct_has_crypto_tls	yes
+dip_direct_imports	example.com/solid/mail/direct,fmt,time
+dip_inverted_deps	60
+dip_inverted_has_net_smtp	no
+dip_inverted_has_crypto_tls	no
+dip_inverted_imports	fmt,time
+dip_inverted_test	ok
+dip_inverted_adapter_imports	example.com/solid/dip/inverted/billing,fmt,net/smtp
+lint_config_verify	ok
+lint_issues	2
+lint_depguard	dip/direct/billing/billing.go:9:2: import 'example.com/solid/mail/direct' is not allowed from list 'billing-policy': details depend on the policy, not the other way round (depguard)
+lint_interfacebloat	isp/fat/storage.go:6:14: the interface has more than 4 methods: 8 (interfacebloat)

@@ -38,6 +38,7 @@
     },
     {
       "name": "Template Method",
+      "slug": "template-method",
       "reason": "Used together. GoF write that factory methods are usually called within template methods. The skeleton of the algorithm stays in the parent, and only the object to create is decided below."
     },
     {

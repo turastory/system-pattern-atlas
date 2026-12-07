@@ -53,6 +53,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "SOLID 원칙",
+      slug: "solid",
       reason:
         "의존 규칙은 그중 의존성 역전 원칙에 기댑니다. Martin은 원의 경계를 넘는 호출을 의존성 역전 원칙으로 풀어, 소스 의존이 호출 흐름과 반대로 향하게 한다고 적습니다.",
     },

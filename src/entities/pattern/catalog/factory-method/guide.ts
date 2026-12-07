@@ -48,6 +48,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "템플릿 메서드",
+      slug: "template-method",
       reason:
         "함께 씁니다. GoF는 팩토리 메서드가 보통 템플릿 메서드 안에서 불린다고 씁니다. 알고리즘의 뼈대는 상위에 두고, 만들 객체만 하위에서 정합니다.",
     },
