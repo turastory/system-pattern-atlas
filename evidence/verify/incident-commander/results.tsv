@@ -1,0 +1,116 @@
+run_id	date	node_version	responders	mode	metric	value	note
+ic/sweep	2026-12-07	v24.21.0	-	-	seeds	1000	incidents per case, seeds 1..1000
+ic/sweep	2026-12-07	v24.21.0	-	-	range_taskMinutes	2..6	minutes, uniform integers
+ic/sweep	2026-12-07	v24.21.0	-	-	range_rollbackMinutes	3..7	minutes, uniform integers
+ic/sweep	2026-12-07	v24.21.0	-	-	range_restartMinutes	2..4	minutes, uniform integers
+ic/sweep	2026-12-07	v24.21.0	-	-	range_questionEveryMin	3..5	minutes, uniform integers
+ic/sweep	2026-12-07	v24.21.0	-	-	range_questionMinutes	1..2	minutes, uniform integers
+ic/sweep	2026-12-07	v24.21.0	-	-	range_joinEveryMin	1..2	minutes, uniform integers
+ic/sweep	2026-12-07	v24.21.0	2	freelance	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	2	freelance	ttm_median_min	22	
+ic/sweep	2026-12-07	v24.21.0	2	freelance	ttm_p90_min	30	
+ic/sweep	2026-12-07	v24.21.0	2	freelance	share_with_collision	0.92	
+ic/sweep	2026-12-07	v24.21.0	2	freelance	collisions_mean	0.92	
+ic/sweep	2026-12-07	v24.21.0	2	freelance	duplicate_min_mean	7.95	
+ic/sweep	2026-12-07	v24.21.0	2	freelance	responder_answer_min_mean	7.03	
+ic/sweep	2026-12-07	v24.21.0	2	commander	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	2	commander	ttm_median_min	13	
+ic/sweep	2026-12-07	v24.21.0	2	commander	ttm_p90_min	17	
+ic/sweep	2026-12-07	v24.21.0	2	commander	share_with_collision	0	
+ic/sweep	2026-12-07	v24.21.0	2	commander	collisions_mean	0	
+ic/sweep	2026-12-07	v24.21.0	2	commander	duplicate_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	2	commander	responder_answer_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	2	commander	decision_wait_median_min	1	cause found to fix chosen
+ic/sweep	2026-12-07	v24.21.0	2	roles	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	2	roles	ttm_median_min	13	
+ic/sweep	2026-12-07	v24.21.0	2	roles	ttm_p90_min	17	
+ic/sweep	2026-12-07	v24.21.0	2	roles	share_with_collision	0	
+ic/sweep	2026-12-07	v24.21.0	2	roles	collisions_mean	0	
+ic/sweep	2026-12-07	v24.21.0	2	roles	duplicate_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	2	roles	responder_answer_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	2	roles	decision_wait_median_min	1	cause found to fix chosen
+ic/sweep	2026-12-07	v24.21.0	2	roles_vs_freelance	share_faster	0.97	same incident, roles mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	2	freelance_vs_roles	share_faster	0.02	same incident, freelance mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	2	roles_vs_commander	share_faster	0.19	same incident, roles mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	2	commander_vs_roles	share_faster	0	same incident, commander alone mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	3	freelance	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	3	freelance	ttm_median_min	24	
+ic/sweep	2026-12-07	v24.21.0	3	freelance	ttm_p90_min	33	
+ic/sweep	2026-12-07	v24.21.0	3	freelance	share_with_collision	0.98	
+ic/sweep	2026-12-07	v24.21.0	3	freelance	collisions_mean	1.93	
+ic/sweep	2026-12-07	v24.21.0	3	freelance	duplicate_min_mean	19.35	
+ic/sweep	2026-12-07	v24.21.0	3	freelance	responder_answer_min_mean	8.29	
+ic/sweep	2026-12-07	v24.21.0	3	commander	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	3	commander	ttm_median_min	13	
+ic/sweep	2026-12-07	v24.21.0	3	commander	ttm_p90_min	16	
+ic/sweep	2026-12-07	v24.21.0	3	commander	share_with_collision	0	
+ic/sweep	2026-12-07	v24.21.0	3	commander	collisions_mean	0	
+ic/sweep	2026-12-07	v24.21.0	3	commander	duplicate_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	3	commander	responder_answer_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	3	commander	decision_wait_median_min	1	cause found to fix chosen
+ic/sweep	2026-12-07	v24.21.0	3	roles	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	3	roles	ttm_median_min	13	
+ic/sweep	2026-12-07	v24.21.0	3	roles	ttm_p90_min	15	
+ic/sweep	2026-12-07	v24.21.0	3	roles	share_with_collision	0	
+ic/sweep	2026-12-07	v24.21.0	3	roles	collisions_mean	0	
+ic/sweep	2026-12-07	v24.21.0	3	roles	duplicate_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	3	roles	responder_answer_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	3	roles	decision_wait_median_min	1	cause found to fix chosen
+ic/sweep	2026-12-07	v24.21.0	3	roles_vs_freelance	share_faster	0.98	same incident, roles mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	3	freelance_vs_roles	share_faster	0.02	same incident, freelance mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	3	roles_vs_commander	share_faster	0.19	same incident, roles mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	3	commander_vs_roles	share_faster	0	same incident, commander alone mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	4	freelance	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	4	freelance	ttm_median_min	25	
+ic/sweep	2026-12-07	v24.21.0	4	freelance	ttm_p90_min	32	
+ic/sweep	2026-12-07	v24.21.0	4	freelance	share_with_collision	0.97	
+ic/sweep	2026-12-07	v24.21.0	4	freelance	collisions_mean	2.91	
+ic/sweep	2026-12-07	v24.21.0	4	freelance	duplicate_min_mean	30.98	
+ic/sweep	2026-12-07	v24.21.0	4	freelance	responder_answer_min_mean	8.60	
+ic/sweep	2026-12-07	v24.21.0	4	commander	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	4	commander	ttm_median_min	13	
+ic/sweep	2026-12-07	v24.21.0	4	commander	ttm_p90_min	16	
+ic/sweep	2026-12-07	v24.21.0	4	commander	share_with_collision	0	
+ic/sweep	2026-12-07	v24.21.0	4	commander	collisions_mean	0	
+ic/sweep	2026-12-07	v24.21.0	4	commander	duplicate_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	4	commander	responder_answer_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	4	commander	decision_wait_median_min	1	cause found to fix chosen
+ic/sweep	2026-12-07	v24.21.0	4	roles	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	4	roles	ttm_median_min	13	
+ic/sweep	2026-12-07	v24.21.0	4	roles	ttm_p90_min	15	
+ic/sweep	2026-12-07	v24.21.0	4	roles	share_with_collision	0	
+ic/sweep	2026-12-07	v24.21.0	4	roles	collisions_mean	0	
+ic/sweep	2026-12-07	v24.21.0	4	roles	duplicate_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	4	roles	responder_answer_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	4	roles	decision_wait_median_min	1	cause found to fix chosen
+ic/sweep	2026-12-07	v24.21.0	4	roles_vs_freelance	share_faster	0.98	same incident, roles mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	4	freelance_vs_roles	share_faster	0.02	same incident, freelance mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	4	roles_vs_commander	share_faster	0.29	same incident, roles mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	4	commander_vs_roles	share_faster	0	same incident, commander alone mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	6	freelance	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	6	freelance	ttm_median_min	28	
+ic/sweep	2026-12-07	v24.21.0	6	freelance	ttm_p90_min	35	
+ic/sweep	2026-12-07	v24.21.0	6	freelance	share_with_collision	0.98	
+ic/sweep	2026-12-07	v24.21.0	6	freelance	collisions_mean	4.87	
+ic/sweep	2026-12-07	v24.21.0	6	freelance	duplicate_min_mean	54.65	
+ic/sweep	2026-12-07	v24.21.0	6	freelance	responder_answer_min_mean	9.67	
+ic/sweep	2026-12-07	v24.21.0	6	commander	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	6	commander	ttm_median_min	13	
+ic/sweep	2026-12-07	v24.21.0	6	commander	ttm_p90_min	16	
+ic/sweep	2026-12-07	v24.21.0	6	commander	share_with_collision	0	
+ic/sweep	2026-12-07	v24.21.0	6	commander	collisions_mean	0	
+ic/sweep	2026-12-07	v24.21.0	6	commander	duplicate_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	6	commander	responder_answer_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	6	commander	decision_wait_median_min	1	cause found to fix chosen
+ic/sweep	2026-12-07	v24.21.0	6	roles	unmitigated_by_120	0	
+ic/sweep	2026-12-07	v24.21.0	6	roles	ttm_median_min	13	
+ic/sweep	2026-12-07	v24.21.0	6	roles	ttm_p90_min	15	
+ic/sweep	2026-12-07	v24.21.0	6	roles	share_with_collision	0	
+ic/sweep	2026-12-07	v24.21.0	6	roles	collisions_mean	0	
+ic/sweep	2026-12-07	v24.21.0	6	roles	duplicate_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	6	roles	responder_answer_min_mean	0	
+ic/sweep	2026-12-07	v24.21.0	6	roles	decision_wait_median_min	1	cause found to fix chosen
+ic/sweep	2026-12-07	v24.21.0	6	roles_vs_freelance	share_faster	0.98	same incident, roles mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	6	freelance_vs_roles	share_faster	0.02	same incident, freelance mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	6	roles_vs_commander	share_faster	0.48	same incident, roles mitigated earlier
+ic/sweep	2026-12-07	v24.21.0	6	commander_vs_roles	share_faster	0	same incident, commander alone mitigated earlier

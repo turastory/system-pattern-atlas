@@ -1,0 +1,61 @@
+run_id	case	metric	value	note
+sev/env	-	date	2026-12-07	
+sev/env	-	node_version	v24.21.0	
+sev/env	-	go_version	go1.26.0	
+sev/env	-	alertmanager_module	v0.35.1	amtool built from github.com/prometheus/alertmanager/cmd/amtool
+sev/classify	web-down	pagerduty_level	SEV-2	label=sev2
+sev/classify	web-down	pagerduty_response	major-incident	page_now=true commander=true
+sev/classify	web-down	atlassian_level	SEV 1	
+sev/classify	web-down	atlassian_response	major-incident	page_now=true
+sev/classify	web-down	same_level_number	false	
+sev/classify	web-down	same_paging	true	
+sev/classify	data-exposed	pagerduty_level	SEV-1	label=sev1
+sev/classify	data-exposed	pagerduty_response	major-incident	page_now=true commander=true
+sev/classify	data-exposed	atlassian_level	SEV 1	
+sev/classify	data-exposed	atlassian_response	major-incident	page_now=true
+sev/classify	data-exposed	same_level_number	true	
+sev/classify	data-exposed	same_paging	true	
+sev/classify	checkout-sla	pagerduty_level	SEV-1	label=sev1
+sev/classify	checkout-sla	pagerduty_response	major-incident	page_now=true commander=true
+sev/classify	checkout-sla	atlassian_level	SEV 2	
+sev/classify	checkout-sla	atlassian_response	major-incident	page_now=true
+sev/classify	checkout-sla	same_level_number	false	
+sev/classify	checkout-sla	same_paging	true	
+sev/classify	login-tenth	pagerduty_level	SEV-3	label=sev3
+sev/classify	login-tenth	pagerduty_response	high-urgency	page_now=true commander=false
+sev/classify	login-tenth	atlassian_level	SEV 2	
+sev/classify	login-tenth	atlassian_response	major-incident	page_now=true
+sev/classify	login-tenth	same_level_number	false	
+sev/classify	login-tenth	same_paging	true	
+sev/classify	data-lost	pagerduty_level	SEV-3	label=sev3
+sev/classify	data-lost	pagerduty_response	high-urgency	page_now=true commander=false
+sev/classify	data-lost	atlassian_level	SEV 1	
+sev/classify	data-lost	atlassian_response	major-incident	page_now=true
+sev/classify	data-lost	same_level_number	false	
+sev/classify	data-lost	same_paging	true	
+sev/classify	search-slow	pagerduty_level	SEV-4	label=sev4
+sev/classify	search-slow	pagerduty_response	low-urgency	page_now=true commander=false
+sev/classify	search-slow	atlassian_level	SEV 3	
+sev/classify	search-slow	atlassian_response	business-hours	page_now=false
+sev/classify	search-slow	same_level_number	false	
+sev/classify	search-slow	same_paging	false	
+sev/classify	no-redundancy	pagerduty_level	SEV-3	label=sev3
+sev/classify	no-redundancy	pagerduty_response	high-urgency	page_now=true commander=false
+sev/classify	no-redundancy	atlassian_level	SEV 3	
+sev/classify	no-redundancy	atlassian_response	business-hours	page_now=false
+sev/classify	no-redundancy	same_level_number	true	
+sev/classify	no-redundancy	same_paging	false	
+sev/classify	logo	pagerduty_level	SEV-5	label=sev5
+sev/classify	logo	pagerduty_response	ticket	page_now=false commander=false
+sev/classify	logo	atlassian_level	SEV 3	
+sev/classify	logo	atlassian_response	business-hours	page_now=false
+sev/classify	logo	same_level_number	false	
+sev/classify	logo	same_paging	true	
+sev/classify	range	pagerduty_level	SEV-2	share 0.3..0.6, higher level kept
+sev/amtool	alertmanager.yml	check_config	SUCCESS	Checking '../../../site/src/snippets/incident-severity/alertmanager.yml' SUCCESS Found: - global config - route - 0 inhibit rules - 4 receivers - 0 templates 
+sev/amtool	sev1	routes_test	incident-commander,service-oncall-high	amtool config routes test severity=sev1 service=web
+sev/amtool	sev2	routes_test	incident-commander,service-oncall-high	amtool config routes test severity=sev2 service=web
+sev/amtool	sev3	routes_test	service-oncall-high	amtool config routes test severity=sev3 service=web
+sev/amtool	sev4	routes_test	service-oncall-low	amtool config routes test severity=sev4 service=web
+sev/amtool	sev5	routes_test	ticket	amtool config routes test severity=sev5 service=web
+sev/go	severity.go	go_test	ok systempatternatlas/snippets/incident-severity	

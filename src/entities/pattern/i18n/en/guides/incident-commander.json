@@ -1,0 +1,50 @@
+{
+  "origin": "The commander role of the Incident Command System (ICS), which came out of US wildfire response. ICS was part of FIRESCOPE, built in the 1970s by local, state and federal agencies in California, and is now part of the US NIMS. The Google SRE book says Google's incident management system is based on ICS.",
+  "whenToUse": [
+    "When the incident needs a second team. The Google SRE book says an event is an incident if a second team is needed, if the outage is visible to customers, or if it is unsolved after an hour of concentrated analysis. The Google SRE workbook says Google's experience shows that managed incidents are resolved faster.",
+    "When the incident has a high severity. PagerDuty treats SEV-1 and SEV-2 as major incidents and pages an incident commander. GitLab engages an incident manager for an S1 or a security incident, and when an incident is upgraded from S3 to S1, incident.io pages the engineer on call, the incident manager and the communications manager automatically.",
+    "When the incident runs long enough to need shifts. PagerDuty's NTP clock drift incident lasted more than 10 hours, and the on-call engineers and the incident commander were rotated every four hours. With a commander, the state and the command pass from one person to the next at each shift change."
+  ],
+  "whenNotToUse": [
+    "When one person can finish a small incident right away. In an S4 incident at GitLab the engineer on call plays both the incident lead and the responder. PagerDuty also scales its roles to the size of the incident rather than filling each with a different person.",
+    "When the commander is the one expert who cannot let go of the keyboard. A commander who fixes things leaves nobody watching the whole. The Google SRE workbook says the commander may hand off the role and take the Ops Lead role, or assign the Ops Lead role to someone else.",
+    "When you would pick a commander for the first time in the middle of an incident. Roles and procedures need to exist beforehand. The Google SRE book advises developing and documenting incident management procedures in advance with the participants, and using them routinely so they become second nature."
+  ],
+  "cases": [
+    {
+      "title": "Google Kubernetes Engine, CreateCluster outage",
+      "scenario": "A handful of first responders pursued their own investigations without coordination, and a formal response structure came two hours after the first page. The senior SRE who had started a working document took command and designated an Ops Lead and a Communications Lead. Cluster creation in Europe failed for 6 hours and 40 minutes.",
+      "sourceLabel": "Google SRE Workbook: Incident Response, Case Study 2",
+      "sourceUrl": "https://sre.google/workbook/incident-response/"
+    },
+    {
+      "title": "PagerDuty, clock drift on internal NTP servers",
+      "scenario": "The commander assembled the response team and had it join a dedicated conference call and Slack channel. The incident lasted more than 10 hours with very minimal customer impact. Rotating the on-call engineers and the commander every four hours let engineers rest and brought new ideas in.",
+      "sourceLabel": "Google SRE Workbook: Incident Response, Case Study 4",
+      "sourceUrl": "https://sre.google/workbook/incident-response/"
+    },
+    {
+      "title": "PagerDuty incident response roles",
+      "scenario": "In each major incident one commander is the single source of truth about what is happening and delegates all repair actions. A Deputy stands ready to take over, a Scribe keeps the timeline, and a Customer Liaison and an Internal Liaison handle customers and internal stakeholders.",
+      "sourceLabel": "PagerDuty Incident Response Guide: Different Roles",
+      "sourceUrl": "https://docs.pagerduty.com/ops-guides/incident-response-guide/different-roles"
+    },
+    {
+      "title": "GitLab, roles that split with severity",
+      "scenario": "In a small incident the engineer on call plays several roles; as severity increases, each role gets its own person. In a serious incident the incident manager relies on a communications lead for communication across channels.",
+      "sourceLabel": "GitLab Handbook: Incident Management",
+      "sourceUrl": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/incident-management/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Incident Severity Levels",
+      "slug": "incident-severity",
+      "reason": "The level decides whether a commander is called. PagerDuty pages an incident commander from SEV-2 up, and says to trigger the incident response process for a lower severity too when it needs coordinated response."
+    },
+    {
+      "name": "On-call",
+      "reason": "The engineer on call who gets the alert starts the response. At GitLab the engineer on call is the first responder to automated alerts and, in a small incident, also leads it."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# Page the incident commander rotation for major incidents, as Alertmanager routes.
+# PagerDuty's severity guide pages an IC for SEV-1 and SEV-2 (major incidents); here alerts
+# carry a `severity` label sev1..sev5. A major incident pages two people: the commander, who
+# assigns the work and decides, and the service on-call, who works on the system. `continue: true`
+# on the first route lets the alert also reach the second one. sev3 is a high-urgency page to
+# the service on-call alone. sev4 and sev5 (low-urgency pages, tickets) are left out of this
+# example and reach `no-page`, a receiver with no integrations.
+# Checked with `amtool check-config` and `amtool config routes test` (Alertmanager v0.35.1);
+# the routing key files are placeholders.
+route:
+  receiver: no-page
+  group_by: [alertname, service]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['severity=~"sev1|sev2"']
+      receiver: incident-commander
+      group_wait: 10s
+      repeat_interval: 30m
+      continue: true
+    - matchers: ['severity=~"sev1|sev2|sev3"']
+      receiver: service-oncall
+
+receivers:
+  - name: incident-commander
+    pagerduty_configs:
+      - routing_key_file: /etc/alertmanager/keys/incident-commander
+        severity: critical
+        class: major-incident
+  - name: service-oncall
+    pagerduty_configs:
+      - routing_key_file: /etc/alertmanager/keys/service-oncall
+        severity: critical
+  - name: no-page

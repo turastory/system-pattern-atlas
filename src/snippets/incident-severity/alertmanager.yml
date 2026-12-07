@@ -1,0 +1,50 @@
+# Who is notified for each severity, as Alertmanager routes. Alerts carry a `severity` label
+# sev1..sev5 (PagerDuty's SEV levels, set by severity.ts or by the alert rule).
+#   sev1, sev2: major incident. Page the incident commander rotation and the service on-call.
+#   sev3:       high-urgency page to the service on-call.
+#   sev4:       low-urgency page to the service on-call (does not escalate).
+#   sev5:       ticket, no page.
+# PagerDuty Dynamic Notifications turn the event severity into urgency: critical and error use
+# high-urgency rules and escalate, warning and info use low-urgency rules and cannot escalate.
+# Checked with `amtool check-config` and `amtool config routes test` (Alertmanager v0.35.1).
+route:
+  receiver: service-oncall-low
+  group_by: [alertname, service]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: ['severity=~"sev1|sev2"']
+      receiver: incident-commander
+      group_wait: 10s
+      repeat_interval: 30m
+      continue: true
+    - matchers: ['severity=~"sev1|sev2|sev3"']
+      receiver: service-oncall-high
+      group_wait: 10s
+      repeat_interval: 1h
+    - matchers: ['severity="sev4"']
+      receiver: service-oncall-low
+      repeat_interval: 12h
+    - matchers: ['severity="sev5"']
+      receiver: ticket
+      repeat_interval: 24h
+
+receivers:
+  - name: incident-commander
+    pagerduty_configs:
+      - routing_key_file: /etc/alertmanager/keys/incident-commander
+        severity: critical
+        class: major-incident
+  - name: service-oncall-high
+    pagerduty_configs:
+      - routing_key_file: /etc/alertmanager/keys/service-oncall
+        severity: critical
+  - name: service-oncall-low
+    pagerduty_configs:
+      - routing_key_file: /etc/alertmanager/keys/service-oncall
+        severity: warning
+  - name: ticket
+    webhook_configs:
+      - url: http://ticket-bridge.internal.example:8080/alerts
+        send_resolved: false

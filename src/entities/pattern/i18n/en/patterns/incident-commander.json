@@ -1,0 +1,13 @@
+{
+  "summary": "One person assigns roles and makes the decisions during an incident.",
+  "description": "When several people respond to an incident, one person holds the overall state, assigns the work and decides. The commander does not fix things; the people assigned investigate and change the system, and only the operations side modifies it. As an incident grows, separate roles take over: a communications lead who keeps stakeholders informed, an operations lead who works on the system, and roles that keep the record and plan handoffs. When the commander changes, the outgoing one briefs the next and waits for an acknowledgement. Google and PagerDuty built their procedures on the Incident Command System (ICS) that came out of US wildfire response, and Atlassian and GitLab have published similar role structures.",
+  "aliases": [
+    "IC",
+    "incident command system",
+    "ICS",
+    "incident manager",
+    "IMAG",
+    "communications lead",
+    "operations lead"
+  ]
+}

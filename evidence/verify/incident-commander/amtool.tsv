@@ -1,0 +1,9 @@
+run_id	case	metric	value	note
+ic/amtool	-	date	2026-12-07	
+ic/amtool	-	alertmanager_version	v0.35.1	amtool built from github.com/prometheus/alertmanager v0.35.1 source
+ic/amtool	alertmanager.yml	check_config	SUCCESS	Checking '../../../site/src/snippets/incident-commander/alertmanager.yml' SUCCESS Found: - global config - route - 0 inhibit rules - 3 receivers - 0 templates 
+ic/amtool	sev1	routes_test	incident-commander,service-oncall	amtool config routes test severity=sev1 service=web
+ic/amtool	sev2	routes_test	incident-commander,service-oncall	amtool config routes test severity=sev2 service=web
+ic/amtool	sev3	routes_test	service-oncall	amtool config routes test severity=sev3 service=web
+ic/amtool	sev4	routes_test	no-page	amtool config routes test severity=sev4 service=web
+ic/amtool	sev5	routes_test	no-page	amtool config routes test severity=sev5 service=web

@@ -1,0 +1,81 @@
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the incident severity scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "장애 등급 시뮬레이션",
+    thumbTitle: "같은 장애 여덟 건을 PagerDuty와 Atlassian 기준표로 매긴 등급",
+    incident: {
+      "web-down": "웹 앱 전체 중단",
+      "data-exposed": "다른 고객 데이터 노출",
+      "checkout-sla": "결제 60% 실패, SLA 초과",
+      "login-tenth": "로그인 10% 실패",
+      "data-lost": "고객 3명 데이터 유실",
+      "search-slow": "검색 느림, 사용 가능",
+      "no-redundancy": "예비 노드 없음",
+      logo: "로고 위치 어긋남",
+    } as Record<string, string>,
+    response: {
+      "major-incident": "지휘관 호출",
+      "high-urgency": "긴급 호출",
+      "low-urgency": "일반 호출",
+      ticket: "티켓",
+      "business-hours": "업무 시간",
+    } as Record<string, string>,
+    header: { incident: "장애", level: "등급", response: "대응" },
+    differs: (n: number) => `호출 여부가 다른 장애 ${n}건`,
+    sameLevel: (n: number, total: number) => `같은 등급 ${n}/${total}건`,
+    rowsCaption: (n: number, total: number) => `${n}/${total}건 분류`,
+    range: {
+      axis: "쓰지 못하는 고객 비율",
+      majority: "과반",
+      estimate: "추정 범위",
+      end: (share: number, level: string) => `${share}%면 ${level}`,
+      chosen: (level: string) => `${level}로 대응`,
+      growing: "영향 범위 추정 중",
+    },
+    escalation: {
+      axis: "쓰지 못하는 고객 비율",
+      minute: (m: number) => `${m}분`,
+      step: (level: string, receivers: string) => `${level}, ${receivers}`,
+    },
+  },
+  en: {
+    title: "Incident severity simulation",
+    thumbTitle: "Eight incidents graded on PagerDuty's and Atlassian's scales",
+    incident: {
+      "web-down": "web app down for all",
+      "data-exposed": "customer data exposed",
+      "checkout-sla": "checkout 60% failing, SLA",
+      "login-tenth": "login failing for 10%",
+      "data-lost": "3 customers lost data",
+      "search-slow": "search slow, usable",
+      "no-redundancy": "no redundancy left",
+      logo: "logo out of place",
+    } as Record<string, string>,
+    response: {
+      "major-incident": "page IC",
+      "high-urgency": "high urgency",
+      "low-urgency": "low urgency",
+      ticket: "ticket",
+      "business-hours": "work hours",
+    } as Record<string, string>,
+    header: { incident: "incident", level: "level", response: "response" },
+    differs: (n: number) => `${n} incidents paged differently`,
+    sameLevel: (n: number, total: number) => `same level ${n}/${total}`,
+    rowsCaption: (n: number, total: number) => `${n}/${total} classified`,
+    range: {
+      axis: "share of customers who can't use it",
+      majority: "majority",
+      estimate: "estimate",
+      end: (share: number, level: string) => `${share}%: ${level}`,
+      chosen: (level: string) => `respond as ${level}`,
+      growing: "estimating the impact",
+    },
+    escalation: {
+      axis: "share of customers who can't use it",
+      minute: (m: number) => `${m} min`,
+      step: (level: string, receivers: string) => `${level}, ${receivers}`,
+    },
+  },
+} as const satisfies Record<Locale, unknown>;

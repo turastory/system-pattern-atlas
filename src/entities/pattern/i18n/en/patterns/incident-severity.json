@@ -1,0 +1,13 @@
+{
+  "summary": "Grades incidents by the size of their impact to set the size of the response and how much risk to accept.",
+  "description": "Incidents get a number such as SEV-1 or SEV-2 by the size of their impact, and each number comes with who is called and how urgently, decided in advance. Lower numbers are more severe. PagerDuty uses five levels and pages an incident commander for SEV-1 and SEV-2; Atlassian uses three and pages on-call staff at any hour for SEV 1 and 2. Scales differ by organization, so they are made specific with metrics such as the share of users affected. When unsure of the level, respond at the higher one, and change the level during the incident as the impact changes.",
+  "aliases": [
+    "SEV",
+    "SEV-1",
+    "severity",
+    "priority",
+    "severity levels",
+    "incident priority",
+    "Alertmanager"
+  ]
+}

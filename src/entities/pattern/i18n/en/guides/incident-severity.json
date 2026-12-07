@@ -1,0 +1,49 @@
+{
+  "whenToUse": [
+    "When every incident starts with an argument about whom to wake. Atlassian writes that a team without severity levels is likely to spend the first minutes of a major incident figuring out how important it is and who should handle it. With a response decided per level, that time goes into the fix.",
+    "When the size of the response should follow the size of the incident. PagerDuty pages an incident commander for SEV-1 and SEV-2, sends SEV-3 to the service team as a high-urgency page, SEV-4 as a low-urgency page and SEV-5 as a ticket. It says more risky moves are acceptable for higher severities.",
+    "When the alerting tool should pick receivers and urgency from the level. PagerDuty Dynamic Notifications send critical and error as high urgency and warning and info as low urgency. In the recorded run, Alertmanager routing sent sev1 and sev2 to both the incident commander rotation and the service on-call."
+  ],
+  "whenNotToUse": [
+    "When settling the level delays the response. PagerDuty says not to litigate severities during an incident, but to assume the higher one and review it in the postmortem.",
+    "When the level alone should decide what to fix first. Atlassian explains that severity measures impact and priority measures urgency, and the two can disagree. A typo in the homepage headline can be low severity and high priority.",
+    "When one alert's severity would become the incident's level. GitLab notes that one incident can trigger alerts at several severities, and that the incident's severity follows its impact definitions."
+  ],
+  "cases": [
+    {
+      "title": "PagerDuty, SEV-1 to SEV-5",
+      "scenario": "Five levels, with anything above SEV-3 a major incident. SEV-1 and SEV-2 page an incident commander, SEV-3 is a high-urgency page to the service team, SEV-4 a low-urgency page and SEV-5 a JIRA ticket. The published table generalizes the internal definitions, and PagerDuty advises making your own specific and metric driven, such as a percentage of users affected.",
+      "sourceLabel": "PagerDuty Incident Response Guide: Severity Levels",
+      "sourceUrl": "https://docs.pagerduty.com/ops-guides/incident-response-guide/severity-levels"
+    },
+    {
+      "title": "Atlassian, a three-tier scale",
+      "scenario": "SEV 1 is a service down for all customers, a confidentiality breach or customer data loss; SEV 2 is a service down for a subset of customers or core functionality significantly impacted. SEV 3 goes to the delivery teams during business hours, and SEV 1 and 2 page on-call staff whatever the hour.",
+      "sourceLabel": "Atlassian: Understanding incident severity levels",
+      "sourceUrl": "https://www.atlassian.com/incident-management/kpis/severity-levels"
+    },
+    {
+      "title": "GitLab, S1 to S4",
+      "scenario": "The severity is set early with the information available at the time and adjusted as more becomes available. When unsure but seeing a large customer impact, pick S1 or S2; the engineer on call is paged automatically only for S1 or S2. Every S1 and S2 incident gets a review.",
+      "sourceLabel": "GitLab Handbook: Incident Management",
+      "sourceUrl": "https://handbook.gitlab.com/handbook/engineering/infrastructure-platforms/incident-management/"
+    },
+    {
+      "title": "PagerDuty Dynamic Notifications",
+      "scenario": "An alert's severity sets the incident's urgency. Critical and error use high-urgency notification rules and escalate if not acknowledged; warning and info do not escalate. When an alert changes from warning to critical, the incident changes from low to high urgency.",
+      "sourceLabel": "PagerDuty Docs: Dynamic Notifications",
+      "sourceUrl": "https://support.pagerduty.com/main/docs/dynamic-notifications"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Incident Commander",
+      "slug": "incident-commander",
+      "reason": "Calls in the person who leads the response at high levels. The level sets the size of the response; the commander runs it."
+    },
+    {
+      "name": "Blameless Postmortem",
+      "reason": "Attaches a postmortem to incidents at or above a level. GitLab requires a review for every S1 and S2 incident."
+    }
+  ]
+}
