@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "불안정한 테스트",
+      slug: "flaky-test",
       reason:
         "원인이 됩니다. 싱글턴의 상태가 테스트 사이에 남아 실행 순서에 따라 결과가 달라집니다.",
     },

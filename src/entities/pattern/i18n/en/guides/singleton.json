@@ -42,6 +42,7 @@
     },
     {
       "name": "Flaky Test",
+      "slug": "flaky-test",
       "reason": "Caused. The singleton's state stays between tests, so results vary with the order they run in."
     },
     {

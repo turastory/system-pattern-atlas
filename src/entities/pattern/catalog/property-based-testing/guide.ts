@@ -43,6 +43,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "뮤테이션 테스트",
+      slug: "mutation-testing",
       reason:
         "입력 대신 코드를 바꿔 테스트의 빈틈을 찾습니다. 코드에 뮤턴트를 넣고 테스트가 실패하는지 보며, 죽인 뮤턴트 비율이 높을수록 테스트가 효과적이라고 봅니다.",
     },

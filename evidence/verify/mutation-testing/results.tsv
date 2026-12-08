@@ -1,0 +1,28 @@
+date	2026-12-08
+node	v24.21.0
+cpu	Apple M4 Pro
+config_sha256	d99c0b24c692f317372afcc4f47820fc02b12260355c7f658f9d53ce042ec3a4
+vitest	5.1.2
+stryker	10.1.1
+coverage_weak	lines=100 statements=100 branches=100 functions=100
+vitest_ms_weak	699
+tests_weak	4
+stryker_ms_weak	2528
+stryker_exit_weak	1
+tests_per_mutant_weak	1.24
+stryker_weak	mutants=29 killed=20 survived=9 no_coverage=0 timeout=0 ignored=0 score=68.97
+survivors_weak	16|ConditionalExpression|if (line.qty <= 0) continue;|false;16|EqualityOperator|if (line.qty <= 0) continue;|line.qty < 0;17|ArithmeticOperator|sum += line.price * line.qty;|line.price / line.qty;23|EqualityOperator|if (amount >= FREE_SHIPPING_MIN) return 0;|amount > FREE_SHIPPING_MIN;28|ConditionalExpression|if (rate < 0 || rate > MAX_COUPON_RATE) {|false;28|EqualityOperator|if (rate < 0 || rate > MAX_COUPON_RATE) {|rate <= 0;28|EqualityOperator|if (rate < 0 || rate > MAX_COUPON_RATE) {|rate >= MAX_COUPON_RATE;29|StringLiteral|throw new RangeError(`coupon rate ${rate} is out of range`);|``;36|ArithmeticOperator|return discounted + shippingFee(discounted, isMember);|discounted - shippingFee(discounted, isMember)
+mutants_weak	13:BlockStatement:Killed,15:BlockStatement:Killed,16:ConditionalExpression:Killed,16:ConditionalExpression:Survived,16:EqualityOperator:Killed,16:EqualityOperator:Survived,17:AssignmentOperator:Killed,17:ArithmeticOperator:Survived,22:BlockStatement:Killed,23:ConditionalExpression:Killed,23:ConditionalExpression:Killed,23:EqualityOperator:Killed,23:EqualityOperator:Survived,27:BlockStatement:Killed,28:ConditionalExpression:Killed,28:ConditionalExpression:Killed,28:ConditionalExpression:Survived,28:EqualityOperator:Killed,28:EqualityOperator:Survived,28:LogicalOperator:Killed,28:ConditionalExpression:Killed,28:EqualityOperator:Killed,28:EqualityOperator:Survived,28:BlockStatement:Killed,29:StringLiteral:Survived,31:ArithmeticOperator:Killed,31:ArithmeticOperator:Killed,34:BlockStatement:Killed,36:ArithmeticOperator:Survived
+coverage_strong	lines=100 statements=100 branches=100 functions=100
+vitest_ms_strong	690
+tests_strong	5
+stryker_ms_strong	2912
+stryker_exit_strong	0
+tests_per_mutant_strong	1.17
+stryker_strong	mutants=29 killed=28 survived=1 no_coverage=0 timeout=0 ignored=0 score=96.55
+survivors_strong	16|EqualityOperator|if (line.qty <= 0) continue;|line.qty < 0
+mutants_strong	13:BlockStatement:Killed,15:BlockStatement:Killed,16:ConditionalExpression:Killed,16:ConditionalExpression:Killed,16:EqualityOperator:Killed,16:EqualityOperator:Survived,17:AssignmentOperator:Killed,17:ArithmeticOperator:Killed,22:BlockStatement:Killed,23:ConditionalExpression:Killed,23:ConditionalExpression:Killed,23:EqualityOperator:Killed,23:EqualityOperator:Killed,27:BlockStatement:Killed,28:ConditionalExpression:Killed,28:ConditionalExpression:Killed,28:ConditionalExpression:Killed,28:EqualityOperator:Killed,28:EqualityOperator:Killed,28:LogicalOperator:Killed,28:ConditionalExpression:Killed,28:EqualityOperator:Killed,28:EqualityOperator:Killed,28:BlockStatement:Killed,29:StringLiteral:Killed,31:ArithmeticOperator:Killed,31:ArithmeticOperator:Killed,34:BlockStatement:Killed,36:ArithmeticOperator:Killed
+stryker_ms_incremental	1885
+incremental_reused	29/29
+stryker_exit_ignored	0
+stryker_ignored	mutants=29 killed=27 survived=0 no_coverage=0 timeout=0 ignored=2 score=100.00

@@ -1,0 +1,11 @@
+{
+  "summary": "The same test passes and fails on unchanged code.",
+  "description": "Google defines a flaky test result as a test that both passes and fails with the same code, and reports that about 1.5% of its test runs and almost 16% of its tests are flaky. Luo et al. found the most common causes to be waiting on asynchronous work, concurrency and order dependence through shared state. Rerunning and retrying keep builds green but hide real failures; quarantine takes a test off the critical path but can mask a real race; fixing the cause makes the test deterministic again. Local runs on a constructed vitest and Go lab show each kind of flaky test run 200 times on the same code, before and after the fix, and a test with an off-by-one bug that passes every run with retry: 2.",
+  "aliases": [
+    "flakiness",
+    "non-deterministic test",
+    "flakey test",
+    "intermittent test failure",
+    "test order dependency"
+  ]
+}

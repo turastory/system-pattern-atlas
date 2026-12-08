@@ -1,0 +1,13 @@
+{
+  "summary": "Insert small faults into the code on purpose and measure test quality by whether the tests catch them.",
+  "description": "Mutation testing changes the code in small ways, such as turning >= into > or + into -, and runs the tests against each change, called a mutant. A mutant is killed when a test fails and survives when all pass, and the mutation score is the share of mutants detected. Where code coverage says which code ran, it shows which results the tests actually check. Equivalent mutants, which mean the same as the original, can't be killed, and running the tests once per mutant is expensive, so Google mutates only the changed lines of a code review. Local runs on a constructed TypeScript cart module show StrykerJS on a suite with 100% line coverage and on a strengthened one: the mutants each left alive, the equivalent mutant marked with a disable comment, and the time and incremental reuse.",
+  "aliases": [
+    "mutation analysis",
+    "mutant",
+    "Stryker",
+    "StrykerJS",
+    "PIT",
+    "pitest",
+    "mutation score"
+  ]
+}

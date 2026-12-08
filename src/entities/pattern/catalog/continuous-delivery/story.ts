@@ -50,6 +50,7 @@ export const STORY: Record<
       {
         term: "불안정한 테스트",
         gloss: "같은 코드에서 통과하기도 하고 실패하기도 하는 테스트입니다.",
+        slug: "flaky-test",
       },
     ],
     chapters: [
@@ -149,6 +150,7 @@ export const STORY: Record<
       {
         term: "Flaky test",
         gloss: "A test that both passes and fails with the same code.",
+        slug: "flaky-test",
       },
     ],
     chapters: [

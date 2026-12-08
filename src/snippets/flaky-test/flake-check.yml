@@ -1,0 +1,38 @@
+# Runs the tests a pull request touches many times in shuffled order, with no retries, so a
+# flaky test fails here before it reaches main.
+name: flake-check
+
+on:
+  pull_request:
+    paths: ["**/*.go", "**/*.ts"]
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - name: Run every Go test 20 times in shuffled order with the race detector
+        run: go test -race -count=20 -shuffle=on ./...
+
+  vitest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+      - name: Run the suite 20 times, each with a new shuffle seed and no retries
+        run: |
+          for seed in $(seq 1 20); do
+            npx vitest run --sequence.shuffle --sequence.seed="$seed" --retry=0 || {
+              echo "failed with --sequence.seed=$seed"
+              exit 1
+            }
+          done

@@ -1,0 +1,17 @@
+date	2026-12-08
+runs	200
+node	v24.21.0
+go	go1.26.0
+cpu	Apple M4 Pro
+vitest	5.1.2
+ts_before_default	runs=200 failed_runs=84 order_registers_a_coupon=0 order_starts_with_no_coupons=0 port_serves_a_request_on_port_4318_a=33 port_serves_a_request_on_port_4318_b=34 random_formats_a_6_character_code=5 retry_picks_a_replica=10 retry_picks_a_replica_retry_2=0 timing_finishes_the_export=11
+ts_before_shuffle	runs=200 failed_runs=142 order_registers_a_coupon=0 order_starts_with_no_coupons=104 port_serves_a_request_on_port_4318_a=39 port_serves_a_request_on_port_4318_b=40 random_formats_a_6_character_code=5 retry_picks_a_replica=8 retry_picks_a_replica_retry_2=0 timing_finishes_the_export=10
+ts_after_shuffle	runs=200 failed_runs=0 order_registers_a_coupon=0 order_starts_with_no_coupons=0 port_serves_a_request_on_a_free_port_a=0 port_serves_a_request_on_a_free_port_b=0 random_formats_0_as_6_characters=0 random_formats_2176782335_as_6_characters=0 random_formats_35_as_6_characters=0 random_formats_60466175_as_6_characters=0 random_formats_60466176_as_6_characters=0 retry_picks_a_replica_at_both_ends_of_random=0 timing_finishes_the_export=0
+go_before_count	TestExportSleep=14/200 TestRegisters=0/200 TestStartsEmpty=199/200
+go_before_sleep	TestExportSleep=15/200
+go_before_shuffle	TestRegisters=0/200 TestStartsEmpty=97/200
+go_after_cmd	go test -race -count=200 -shuffle=on -cpu 1,2,4 ./...
+go_after	TestExportSleep=0/600 TestRegisters=0/600 TestStartsEmpty=0/600
+actionlint	1.7.7
+actionlint_result	no findings
+workflow_sha256	6d9971c6afecfd6d614d0c77bca09796ac02ebe222784dc5ebcff315d31d92f3

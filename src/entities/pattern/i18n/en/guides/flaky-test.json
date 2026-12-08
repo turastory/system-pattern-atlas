@@ -1,0 +1,44 @@
+{
+  "origin": "A 2016 post on the Google Testing Blog defines a flaky test result as a test that exhibits both a passing and a failing result with the same code. Luo et al. (FSE 2014), the first extensive study of flaky tests, analyzed 201 commits that likely fix flaky tests in 51 open-source projects and found the top three root causes to be Async Wait, Concurrency and Test Order Dependency.",
+  "whenToUse": [
+    "When rerunning the same commit makes the test pass. Google reports that about 1.5% of all test runs report a flaky result and almost 16% of tests have some level of flakiness. In this entry's constructed example, running vitest 200 times without changing the code gave 84 runs in which some test failed.",
+    "When shuffling or repeating the tests makes one fail. This is test order dependency, where shared state is left between tests. Luo et al. found 74% of these were fixed by cleaning the shared state between test runs. In this entry's recorded run, the test that used a module-level registry passed all 200 runs in the default order and failed 104 of 200 with --sequence.shuffle.",
+    "When a test waits for asynchronous work with a sleep. Async Wait was the largest category in Luo et al. at 45%, and 34% of those used a simple method call with time delays to enforce orderings. In this entry's recorded run, a test that slept 50 ms for work taking 25 to 52.5 ms failed 11 of 200 runs.",
+    "When a test uses a fixed port or the network. Luo et al. split network flakiness into remote connection failures (60%) and local bad socket management (40%). In this entry's recorded run, two test files that both listened on port 4318 ran in parallel and failed 33 and 34 of 200 runs with EADDRINUSE."
+  ],
+  "whenNotToUse": [
+    "When the intermittent failure points at a bug in the code. In Luo et al.'s sample, 24% of flaky test fixes modified the code under test, and 94% of those fixed a bug. In this entry's recorded run, the failures of the random id test (5 of 200) and the replica test (10 of 200) both came from bugs in the code.",
+    "When a retry setting is meant to settle the problem. Google writes that marking a test flaky so it reports a failure only after 3 failures in a row reduces false positives but encourages developers to ignore flakiness in their own tests. In this entry's recorded run, the test with retry: 2 passed all 200 runs even though the code returned undefined about 1 time in 21."
+  ],
+  "cases": [
+    {
+      "title": "Google: 84% of pass-to-fail transitions involve a flaky test",
+      "scenario": "Google reports that about 84% of the pass-to-fail transitions its CI observes involve a flaky test. A project with 1,000 tests will likely see about 15 fail and need investigation, and it is quite common to ignore legitimate failures because of the false positives. Google reruns failing tests, has a flaky mark that reports a failure only after 3 failures in a row, and automatically quarantines very flaky tests, which could mask a real race condition.",
+      "sourceLabel": "Google Testing Blog, Flaky Tests at Google and How We Mitigate Them (2016)",
+      "sourceUrl": "https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html"
+    },
+    {
+      "title": "GitHub: flaky builds reduced by 18x",
+      "scenario": "In GitHub's monolith, 1 in 11 commits had at least one red build caused by a flaky test. GitHub reran failing tests on the same code to detect flakiness automatically, contained those failures so that only the test's author was bothered, and assigned high-impact flaky tests as issues to the people who recently changed them. The flaky build rate fell from about 9% to under 0.5%.",
+      "sourceLabel": "GitHub Blog, Reducing flaky builds by 18x (2020)",
+      "sourceUrl": "https://github.blog/2020-12-16-reducing-flaky-builds-by-18x/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Singleton",
+      "slug": "singleton",
+      "reason": "Causes it. Global state stays between tests, so the result depends on the order they run in. In this entry's lab, a module-level registry was that case."
+    },
+    {
+      "name": "Test Double",
+      "slug": "test-double",
+      "reason": "Prevents it. Replacing non-deterministic dependencies such as the network and time with doubles fixes the result."
+    },
+    {
+      "name": "Test Pyramid",
+      "slug": "test-pyramid",
+      "reason": "Prevents it. A 2017 Google analysis found that the larger the test, the more likely it is to be flaky, and the pyramid keeps the share of large end-to-end tests small."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "origin": "The Stryker docs describe mutation testing as introducing changes to your code, then running your unit tests against the changed code. If the tests fail, the mutant is killed; if they pass, the mutant survived. The PIT docs likewise describe faults (or mutations) automatically seeded into your code before the tests run, and note that traditional test coverage measures only which code is executed by your tests.",
+  "whenToUse": [
+    "When coverage is high but you don't know whether the tests check the results. Petrović and Ivanković of Google write that coverage alone might be misleading, as in many cases statements are covered but their consequences not asserted upon. In this entry's constructed example, a suite with 100% line coverage let 9 of 29 mutants survive.",
+    "When you want to know whether the tests guard boundaries and operators. Stryker's EqualityOperator moves a boundary by one step, turning >= into > or < into <=. In this entry's recorded run, 4 of the 9 surviving mutants were such boundary mutants; adding tests on both sides of each boundary killed 3, and the fourth was an equivalent mutant.",
+    "When you want to show the test gaps of a change under review. Google mutates only the lines a diff changes that are covered and not arid, generates at most one mutant per line, and surfaces surviving mutants in code review. StrykerJS also has an incremental mode that reuses earlier results."
+  ],
+  "whenNotToUse": [
+    "When the goal is a 100% score. An equivalent mutant, one that means the same as the original code, cannot be killed by any test, and the Google paper notes that the question of equivalence is undecidable. Stryker lets a disable comment mark such a mutant as ignored, and ignored mutants don't count toward the score.",
+    "When you plan to write a test for every surviving mutant. Google's 2021 paper reports that developers initially classified 85% of reported mutants as unproductive. Like a mutant that changes a collection's initial capacity, such a mutant can be killed, but the test that kills it pins the implementation and becomes brittle.",
+    "When you mutate a large codebase in full every time. Both Google papers treat traditional mutation analysis as computationally prohibitive and solve it by mutating only changed lines. Even on this entry's small example, a Stryker run took several times as long as one vitest run of the same tests."
+  ],
+  "cases": [
+    {
+      "title": "Google: surviving mutants surfaced in code review",
+      "scenario": "For each diff under review, Google mutates only covered lines that are not arid, at most one mutant per line, and surfaces the surviving ones as code findings in the review. The 2018 paper reports use by 6,000 engineers, an evaluation of more than 70,000 diffs with 1.1 million mutants tested and 150,000 actionable findings surfaced, and reported usefulness rising from 20% to 80% through developer feedback.",
+      "sourceLabel": "Petrović and Ivanković, State of Mutation Testing at Google (ICSE-SEIP 2018)",
+      "sourceUrl": "https://research.google/pubs/state-of-mutation-testing-at-google/"
+    },
+    {
+      "title": "Google: filtering unproductive mutants raised the productive share",
+      "scenario": "The 2021 paper reports that developers initially classified 85% of reported mutants as unproductive. Suppression heuristics built from the feedback of more than 20,000 developers over six years raised the ratio of productive mutants from 15% to 89%, in an approach used by more than 24,000 developers on more than 1,000 projects.",
+      "sourceLabel": "Petrović et al., Practical Mutation Testing at Scale (arXiv 2102.11378, 2021)",
+      "sourceUrl": "https://arxiv.org/abs/2102.11378"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Property-Based Testing",
+      "slug": "property-based-testing",
+      "reason": "Compared. Both find gaps that example tests leave, but mutation testing changes the code while property-based testing generates the inputs."
+    },
+    {
+      "name": "Continuous Integration",
+      "slug": "continuous-integration",
+      "reason": "Used together. When the score falls below Stryker's thresholds.break, Stryker exits with code 1 and fails the build. In this entry's recorded run, with break at 75, the weak suite (68.97) failed and the strengthened suite (96.55) passed."
+    }
+  ]
+}

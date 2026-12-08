@@ -33,6 +33,7 @@
   "alternatives": [
     {
       "name": "Mutation Testing",
+      "slug": "mutation-testing",
       "reason": "Changes the code instead of the input to find gaps in the tests. It inserts mutants into the code and checks whether the tests fail; the higher the share of mutants killed, the more effective the tests."
     },
     {
