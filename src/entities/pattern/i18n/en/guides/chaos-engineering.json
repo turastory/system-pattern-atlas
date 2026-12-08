@@ -1,0 +1,56 @@
+{
+  "origin": "It began with Netflix running Chaos Monkey, which terminates virtual machine instances of production services at random. Basiri and colleagues on Netflix's Traffic and Chaos Team defined the discipline and its principles in the article Chaos Engineering in IEEE Software, May/June 2016. The principles are published at principlesofchaos.org, last updated March 2019.",
+  "whenToUse": [
+    "When you designed fallbacks or failover but never checked that they work. AWS Well-Architected REL12-BP04 lists designing for resiliency without verifying how the workload functions as a whole when faults occur as a common anti-pattern. In this entry's runs, checkout without a timeout failed all 276 experimental requests, and after a timeout and a fallback were added the same experiment saw all of them succeed.",
+    "When weaknesses come from how services interact. The principles say that even when all the individual services function properly, the interactions between them can cause unpredictable outcomes. They name improper fallback settings, retry storms from improperly tuned timeouts and cascading failures when a single point of failure crashes.",
+    "When the system changes so often that past checks are hard to trust. Basiri and colleagues write that services and configuration keep changing, so confidence in past results decreases over time, and experiments must be automated to run continuously. REL12-BP04 says an experiment the system withstands should be kept as an automated regression test."
+  ],
+  "whenNotToUse": [
+    "When you already know the system will fail. REL12-BP04 says not to run the experiment if you know the workload will fail. Experimenting on a workload known to be broken gives no new insight, and chaos engineering is for finding known-unknowns and unknown-unknowns.",
+    "When there is no steady-state metric and no way to stop. The AWS FIS docs say to define the steady state first and build the stop condition from it. In this entry's runs a blackhole for 5% of users failed 5,668 of 6,000 requests with no abort, and the run with an automatic abort stopped at 15.",
+    "When you can't narrow the harm or keep a control group. The principles make it the Chaos Engineer's responsibility to keep the fallout minimized and contained. REL12-BP04 recommends running faults in a non-production environment first. In this entry's runs latency for 100% of users failed all 6,000 requests and left no control group to compare with."
+  ],
+  "cases": [
+    {
+      "title": "Netflix Chaos Monkey: terminating production instances at random",
+      "scenario": "It randomly terminates virtual machine instances and containers that run inside the production environment. Exposing engineers to failures more often is meant to make them build resilient services. This version is integrated with Spinnaker, Netflix's continuous delivery platform, and works only for apps managed with Spinnaker.",
+      "sourceLabel": "GitHub: Netflix/chaosmonkey README",
+      "sourceUrl": "https://github.com/Netflix/chaosmonkey"
+    },
+    {
+      "title": "A Netflix hypothetical: does a bookmark service failure affect streaming?",
+      "scenario": "A hypothetical example from Basiri and colleagues. A small share of users is divided into a control and an experimental group, and the failure injection testing service fails only the experimental users' requests to the bookmark service. The hypothesis is that stream starts per second (SPS) are about equal in both groups, compared after some time.",
+      "sourceLabel": "Basiri et al., Chaos Engineering, IEEE Software 33(3), 2016 (arXiv:1702.05843)",
+      "sourceUrl": "https://arxiv.org/abs/1702.05843"
+    },
+    {
+      "title": "AWS FIS: an experiment stopped by a CloudWatch alarm",
+      "scenario": "A CloudWatch alarm attached to an experiment template as a stop condition makes FIS stop the experiment when the alarm triggers, and a stopped experiment can't be resumed. The docs say to first define the application's steady state in metrics such as latency, CPU load or number of retries, then build the stop condition from it.",
+      "sourceLabel": "AWS FIS User Guide: Stop conditions for AWS FIS",
+      "sourceUrl": "https://docs.aws.amazon.com/fis/latest/userguide/stop-conditions.html"
+    },
+    {
+      "title": "Chaos Mesh Workflow: abort when the status check fails",
+      "scenario": "A StatusCheck node in a Workflow checks an application or monitoring system with HTTP requests. When failureThreshold failures come in a row the status check fails, and with abortWithStatusCheck set to true the Workflow aborts, ending the chaos experiments quickly.",
+      "sourceLabel": "Chaos Mesh docs: Status Check in Workflow",
+      "sourceUrl": "https://chaos-mesh.org/docs/status-check-in-workflow/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Game Day",
+      "slug": "game-day",
+      "reason": "A drill on a set day where the real response team handles a fault. Chaos engineering is a continuous, automated experiment against a steady state; a game day tests the people and the procedure. REL12-BP04 notes that AWS FIS is a good choice to use during chaos engineering game days."
+    },
+    {
+      "name": "SLI and SLO",
+      "slug": "sli-slo",
+      "reason": "Gives the metric and target to use as the steady state. The principles name throughput, error rates and latency percentiles as steady-state outputs, and the AWS FIS docs build stop-condition alarms from the steady state."
+    },
+    {
+      "name": "Canary Release",
+      "slug": "canary-release",
+      "reason": "Ships a new version to a share of traffic and compares it with the rest. REL12-BP04 recommends running experiments in production under real load using canary deployments that spin up both a control and an experimental deployment, where feasible."
+    }
+  ]
+}

@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "카오스 엔지니어링",
+      slug: "chaos-engineering",
       reason:
         "정해진 날의 훈련 대신 장애 주입을 계속 돌립니다. AWS Well-Architected는 카오스 엔지니어링(REL12-BP04)과 게임 데이(REL12-BP05)를 서로 다른 모범 사례로 둡니다.",
     },

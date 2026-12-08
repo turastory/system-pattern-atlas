@@ -1,0 +1,59 @@
+# Chaos Mesh 2.8 Workflow: the lab's experiment on a Kubernetes cluster.
+# For 10 minutes, calls from 5% of the checkout Pods (mode fixed-percent, value "5") to the
+# recommendations Pods get 2 s of extra latency. In parallel, a StatusCheck asks a steady-state
+# endpoint once a second; after 3 failures in a row (failureThreshold) the Workflow aborts and
+# the fault is removed. steady-state.shop.svc is an example name for a service you write
+# yourself: it should answer 200 while the experiment group's success rate stays in the steady
+# state and the control group's does too.
+apiVersion: chaos-mesh.org/v1alpha1
+kind: Workflow
+metadata:
+  name: checkout-recommendations-latency
+  namespace: shop
+spec:
+  entry: experiment
+  templates:
+    - name: experiment
+      templateType: Parallel
+      deadline: 10m
+      children:
+        - recommendations-latency
+        - steady-state
+    - name: recommendations-latency
+      templateType: NetworkChaos
+      deadline: 10m
+      networkChaos:
+        action: delay
+        mode: fixed-percent
+        value: "5"
+        selector:
+          namespaces: [shop]
+          labelSelectors:
+            app: checkout
+        direction: to
+        target:
+          mode: all
+          selector:
+            namespaces: [shop]
+            labelSelectors:
+              app: recommendations
+        delay:
+          latency: 2s
+          correlation: "100"
+          jitter: 0ms
+    - name: steady-state
+      templateType: StatusCheck
+      deadline: 10m
+      abortWithStatusCheck: true
+      statusCheck:
+        mode: Continuous
+        type: HTTP
+        intervalSeconds: 1
+        timeoutSeconds: 1
+        failureThreshold: 3
+        successThreshold: 1
+        http:
+          url: http://steady-state.shop.svc:8080/checkout
+          method: GET
+          criteria:
+            statusCode: "200"

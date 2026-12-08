@@ -49,6 +49,7 @@
     },
     {
       "name": "Chaos Engineering",
+      "slug": "chaos-engineering",
       "reason": "Runs fault injection continuously instead of on a set day. AWS Well-Architected lists chaos engineering (REL12-BP04) and game days (REL12-BP05) as separate best practices."
     },
     {

@@ -1,0 +1,30 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+lab_test	PASS
+lab_same_on_cpu4	true
+lab_deterministic	count=10 cpu=1,2,4 PASS
+config	seconds=60 rps=100 users=1000 percent=5 delay_ms=2000 timeout_fix_ms=150 pool=16 client_timeout_ms=1000 steady_min_success=0.995 steady_max_p99_ms=250 check_every_s=1 abort_min_success=0.95 failure_threshold=3
+run_baseline	exp_n=276 exp_ok=276 exp_success=1.0000 exp_p99_ms=69 exp_fallbacks=0 ctl_n=300 ctl_ok=300 ctl_success=1.0000 ctl_p99_ms=57 all_n=6000 all_failed=0 all_success=1.0000 all_p99_ms=67 max_queue=0 aborted_at_s=-1 first_fail_ms=-1 verdict=holds
+run_latency_bug_5	exp_n=276 exp_ok=0 exp_success=0.0000 exp_p99_ms=1000 exp_fallbacks=0 ctl_n=300 ctl_ok=300 ctl_success=1.0000 ctl_p99_ms=57 all_n=6000 all_failed=276 all_success=0.9540 all_p99_ms=1000 max_queue=2 aborted_at_s=-1 first_fail_ms=80 verdict=disproved
+run_latency_fix_5	exp_n=276 exp_ok=276 exp_success=1.0000 exp_p99_ms=152 exp_fallbacks=276 ctl_n=300 ctl_ok=300 ctl_success=1.0000 ctl_p99_ms=57 all_n=6000 all_failed=0 all_success=1.0000 all_p99_ms=152 max_queue=0 aborted_at_s=-1 first_fail_ms=-1 verdict=holds
+run_error_bug_5	exp_n=276 exp_ok=0 exp_success=0.0000 exp_p99_ms=2 exp_fallbacks=0 ctl_n=300 ctl_ok=300 ctl_success=1.0000 ctl_p99_ms=57 all_n=6000 all_failed=276 all_success=0.9540 all_p99_ms=66 max_queue=0 aborted_at_s=-1 first_fail_ms=80 verdict=disproved
+run_error_fix_5	exp_n=276 exp_ok=276 exp_success=1.0000 exp_p99_ms=2 exp_fallbacks=276 ctl_n=300 ctl_ok=300 ctl_success=1.0000 ctl_p99_ms=57 all_n=6000 all_failed=0 all_success=1.0000 all_p99_ms=66 max_queue=0 aborted_at_s=-1 first_fail_ms=-1 verdict=holds
+run_blackhole_bug_5	exp_n=276 exp_ok=0 exp_success=0.0000 exp_p99_ms=1000 exp_fallbacks=0 ctl_n=300 ctl_ok=18 ctl_success=0.0600 ctl_p99_ms=1000 all_n=6000 all_failed=5668 all_success=0.0553 all_p99_ms=1000 max_queue=5652 aborted_at_s=-1 first_fail_ms=80 verdict=inconclusive
+run_blackhole_fix_5	exp_n=276 exp_ok=276 exp_success=1.0000 exp_p99_ms=152 exp_fallbacks=276 ctl_n=300 ctl_ok=300 ctl_success=1.0000 ctl_p99_ms=57 all_n=6000 all_failed=0 all_success=1.0000 all_p99_ms=152 max_queue=0 aborted_at_s=-1 first_fail_ms=-1 verdict=holds
+run_latency_bug_100	exp_n=6000 exp_ok=0 exp_success=0.0000 exp_p99_ms=1000 exp_fallbacks=0 ctl_n=0 ctl_ok=0 ctl_success=1.0000 ctl_p99_ms=0 all_n=6000 all_failed=6000 all_success=0.0000 all_p99_ms=1000 max_queue=5520 aborted_at_s=-1 first_fail_ms=0 verdict=no-control
+run_latency_fix_100	exp_n=6000 exp_ok=6000 exp_success=1.0000 exp_p99_ms=152 exp_fallbacks=6000 ctl_n=0 ctl_ok=0 ctl_success=1.0000 ctl_p99_ms=0 all_n=6000 all_failed=0 all_success=1.0000 all_p99_ms=152 max_queue=0 aborted_at_s=-1 first_fail_ms=-1 verdict=no-control
+run_latency_bug_5_abort	exp_n=276 exp_ok=257 exp_success=0.9312 exp_p99_ms=1000 exp_fallbacks=0 ctl_n=300 ctl_ok=300 ctl_success=1.0000 ctl_p99_ms=57 all_n=6000 all_failed=19 all_success=0.9968 all_p99_ms=70 max_queue=0 aborted_at_s=4 first_fail_ms=80 verdict=disproved
+checks_latency_bug_5_abort	1:0/0,2:0/5,3:0/4,4:0/4
+run_blackhole_bug_5_abort	exp_n=276 exp_ok=261 exp_success=0.9457 exp_p99_ms=1000 exp_fallbacks=0 ctl_n=300 ctl_ok=300 ctl_success=1.0000 ctl_p99_ms=106 all_n=6000 all_failed=15 all_success=0.9975 all_p99_ms=354 max_queue=59 aborted_at_s=4 first_fail_ms=80 verdict=disproved
+checks_blackhole_bug_5_abort	1:0/0,2:0/5,3:0/4,4:0/4
+snippet_go_test	count=10 cpu=1,2,4 PASS
+kubeconform	v0.8.0
+schema_sha256	216764bd883bde187ff167af897f962d9db9bfecfeb7f41b77483195346abe3f
+schema_crd_url	https://raw.githubusercontent.com/chaos-mesh/chaos-mesh/v2.8.9/manifests/crd.yaml
+schema_crd_sha256	5069d8ef31a936071c23d9fb7fe20612ab19aed17d0042a84eebfa9b0e61a496
+kubeconform_workflow	exit=0 Valid=1 Invalid=0 Errors=0
+kubeconform_typo	exit=1 at=/spec/templates/2 says=additional_properties_'abortWithStatusChecks'_not_allowed
+kubeconform_mode	exit=1 at=/spec/templates/1/networkChaos/mode says=value_must_be_one_of_'one',_'all',_'fixed',_'fixed-percent',_'random-max-percent'
+kubeconform_statuscheck_mode	exit=1 at=/spec/templates/2/statusCheck/mode says=value_must_be_one_of_'Synchronous',_'Continuous'
+kubeconform_threshold_string	exit=1 at=/spec/templates/2/statusCheck/failureThreshold says=got_string,_want_integer

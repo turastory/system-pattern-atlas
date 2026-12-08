@@ -36,10 +36,13 @@ jobs:
       - name: Verify
         run: mise run verify
 
+      # The module stays at go 1.22; the toolchain matches the one the recorded runs used, so
+      # tests gated on newer Go (testing/synctest needs 1.25) run instead of being skipped.
       - name: Set up Go for the examples
         uses: actions/setup-go@v5
         with:
-          go-version-file: src/snippets/go.mod
+          go-version: "1.26.0"
+          cache: false
 
       - name: Check the Go examples
         working-directory: src/snippets

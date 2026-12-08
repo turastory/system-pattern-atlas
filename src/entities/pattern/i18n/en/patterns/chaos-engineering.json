@@ -1,0 +1,5 @@
+{
+  "summary": "Injects faults on purpose, in or near production, to check that the system withstands them.",
+  "description": "The discipline of experimenting on a system to build confidence that it withstands turbulent conditions in production, which grew out of Netflix's Chaos Monkey. An experiment defines the steady state as a measurable output such as success rate or latency percentiles, hypothesizes that it continues in both a control and an experimental group, injects a real-world event into the experimental group only, and looks for a difference. The blast radius is kept small by touching only a share of users, and a stop condition ends the experiment when the steady state is gone. Experiments are kept as code and run continuously. Local runs in go test on a fake clock inject latency, errors and a blackhole into a checkout service's dependency, fix it with a timeout and a fallback, compare 5% and 100% injection, abort automatically, and check a Chaos Mesh Workflow with kubeconform.",
+  "aliases": ["fault injection", "Chaos Monkey", "chaos experiment", "failure injection testing"]
+}
