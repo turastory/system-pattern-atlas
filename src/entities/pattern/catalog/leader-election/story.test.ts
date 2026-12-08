@@ -5,9 +5,11 @@ import {
   handoverMs,
   nextLeader,
   recorded,
+  resignHandoverMs,
   runRows,
   SCENES,
 } from "@/entities/pattern/catalog/leader-election/simulation";
+import { guide } from "@/entities/pattern/catalog/leader-election/guide";
 import { STORY } from "@/entities/pattern/catalog/leader-election/story";
 import { chapterOfKeyword } from "@/entities/pattern/ui/StoryChapters";
 
@@ -56,7 +58,7 @@ describe("leader-election story", () => {
   });
 
   it("quotes the resign and release runs", () => {
-    expect(text(3)).toContain(`${handoverMs("resign")}ms 뒤 ${nextLeader("resign")!.node}가`);
+    expect(text(3)).toContain(`${resignHandoverMs()}ms 안에 ${nextLeader("resign")!.node}이`);
     expect(text(3)).toContain(`${seconds(handoverMs("k8s-release"))}초였습니다`);
   });
 
@@ -64,7 +66,17 @@ describe("leader-election story", () => {
     const stepDown = recorded("pause", "step_down");
     const resumed = recorded("pause", "event", { value: "resumed" }).tMs;
     expect(text(4)).toContain(`${seconds(nextLeader("pause")!.tMs)}초 뒤 c2가`);
-    expect(text(4)).toContain(`${Math.round(stepDown.tMs - resumed)}ms 만에 물러났습니다`);
+    // The step-down came with c1's first renewal reply after the resume.
+    const firstAfter = runRows("pause").find(
+      (row) => row.node === stepDown.node && row.tMs > 0 && row.metric !== "event",
+    )!;
+    expect(firstAfter).toMatchObject({
+      metric: "keepalive",
+      value: "lease gone",
+      tMs: stepDown.tMs,
+    });
+    expect(Math.abs(stepDown.tMs - resumed)).toBeLessThan(100);
+    expect(text(4)).toContain("바로 물러났습니다");
     expect(
       runRows("pause").some((row) => row.metric === "work" && row.node === "c1" && row.tMs > 0),
     ).toBe(false);
@@ -76,10 +88,22 @@ describe("leader-election story", () => {
     const stopped = recorded(run, "stopped_leading", { node: "c1" }).tMs;
     expect(text(5)).toContain(`${seconds(handoverMs(run))}초 뒤 c3가`);
     expect(text(5)).toContain(`${seconds(stopped - resumed)}초 뒤에야`);
-    expect(recorded(run, "is_leader", { node: "c1", value: "false" }).tMs - resumed).toBeLessThan(
-      100,
-    );
+    // IsLeader() and the resume come from different clocks (VM and host), so the text only says
+    // "right away" for this sub-second gap.
+    expect(
+      Math.abs(recorded(run, "is_leader", { node: "c1", value: "false" }).tMs - resumed),
+    ).toBeLessThan(200);
+    expect(text(5)).toContain("곧바로 false");
     expect(text(5)).toContain(`${seconds(handoverMs("k8s-kill"))}초였습니다`);
+  });
+
+  it("quotes the client-go run in the guide", () => {
+    const run = "k8s-pause";
+    // Both rows come from the electors' container clock.
+    const late = seconds(
+      recorded(run, "stopped_leading", { node: "c1" }).tMs - recorded(run, "started_leading").tMs,
+    );
+    expect(guide.whenNotToUse[2]).toContain(`새 리더가 정해지고 ${late}초 뒤`);
   });
 
   it("introduces every key term in a chapter", () => {

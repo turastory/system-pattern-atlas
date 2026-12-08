@@ -5,6 +5,7 @@ import {
   handoverMs,
   nextLeader,
   recorded,
+  resignHandoverMs,
   runRows,
   runTimeAt,
   SCENES,
@@ -54,14 +55,16 @@ describe("leader-election scenes from the recorded runs", () => {
 
   it("hands over within milliseconds when the leader resigns", () => {
     expect(handoverMs("resign")).toBeLessThan(50);
-    expect(recorded("resign", "resigned").tMs).toBeLessThanOrEqual(nextLeader("resign")!.tMs);
+    // The resigning and the next leader stamp their rows with the same container clock.
+    expect(resignHandoverMs()).toBeLessThanOrEqual(5);
+    expect(SCENES.resign.marks[0]!.values).toEqual([String(resignHandoverMs())]);
   });
 
   it("makes a resumed leader step down on its first keepalive", () => {
     const stepDown = recorded("pause", "step_down");
     const resumed = recorded("pause", "event", { value: "resumed" }).tMs;
     expect(stepDown.value).toBe("lease gone");
-    expect(stepDown.tMs - resumed).toBeLessThan(100);
+    expect(Math.abs(stepDown.tMs - resumed)).toBeLessThan(100);
     // It did no work between the stop and the step-down.
     const oldWork = runRows("pause").filter(
       (row) => row.metric === "work" && row.node === stepDown.node && row.tMs > 0,

@@ -1,13 +1,13 @@
 {
   "whenToUse": [
     "When only one instance of the same code should do a piece of work. The Azure Architecture Center says to elect one leader when the instances are peers with no natural coordinator, to prevent conflicts and contention for shared resources. Kubernetes likewise lets only one kube-controller-manager and one kube-scheduler run when several are deployed.",
-    "When another instance must take over without a person when the leader dies. Attaching an expiring lease to the leader slot frees a dead leader's slot on its own. In the recorded etcd run, killing a leader holding a 5 s lease with SIGKILL let the next candidate lead 3.7 s later.",
+    "When another instance must take over without a person when the leader dies. Attaching an expiring lease to the leader slot frees a dead leader's slot on its own. In the recorded etcd run, killing the container of a leader holding a 5 s lease with docker kill let the next candidate lead 3.8 s later.",
     "When you already run a coordination service such as etcd, ZooKeeper or the Kubernetes API. The Azure docs recommend an established implementation over a custom election algorithm and name etcd's election API, ZooKeeper with Curator, and Kubernetes Leases."
   ],
   "whenNotToUse": [
     "When there is a natural leader or a dedicated process already. The Azure docs say a singleton process can coordinate instead, and be shut down and restarted when it fails.",
     "When the instances only need coordinated access to a shared resource. The Azure docs say optimistic or pessimistic locking is the better solution then.",
-    "When leader election alone must funnel the writes to one place. The client-go docs state that the implementation does not guarantee that only one client is acting as a leader. In the recorded k3s run, the OnStoppedLeading of an old leader that was stopped and resumed ran 15.8 s after the new leader was chosen. The store has to refuse writes with a fencing check."
+    "When leader election alone must funnel the writes to one place. The client-go docs state that the implementation does not guarantee that only one client is acting as a leader. In the recorded k3s run, the OnStoppedLeading of an old leader that was stopped and resumed ran 12.6 s after the new leader was chosen. The store has to refuse writes with a fencing check."
   ],
   "cases": [
     {

@@ -1,13 +1,15 @@
 /**
  * Leader election as recorded runs: three candidates (c1, c2, c3) on one etcd 3.6.6 member, and
- * three client-go electors on k3s v1.34.2 with a Lease lock. Every time and value comes from
- * recordedRuns.ts, which copies research/verify/leader-election. t = 0 is the moment the first
- * leader was killed, stopped or told to leave.
+ * three client-go electors on k3s v1.34.2 with a Lease lock, each in its own container. Every time
+ * and value comes from recordedRuns.ts, which copies research/verify/leader-election. t = 0 is when
+ * the docker command that killed, paused or signalled the first leader returned on the host.
+ * Candidates stamp their events with the container VM clock, so gaps under about 20 ms between
+ * t = 0 (or "resumed") and their events are below what the runs resolve.
  *
  * Thumbnail scenario (the "lease" scene, etcd election with a 5 s lease):
  * - c1 leads and does its work every 250 ms.
- * - c1 is killed with SIGKILL; nobody leads while its lease runs out.
- * - About 3.7 s later c2 is elected and the work goes on there.
+ * - c1's container is killed with docker kill; nobody leads while its lease runs out.
+ * - About 3.8 s later c2 is elected and the work goes on there.
  */
 import {
   RECORDED,
@@ -104,10 +106,20 @@ export function firstLeader(run: string): RecordedRow {
   return row;
 }
 
-/** The candidate elected after t = 0, if any. */
+/**
+ * The candidate elected after the first leader, if any. After a resign it can carry a t below 0:
+ * the handover finished before the docker command returned on the host.
+ */
 export function nextLeader(run: string): RecordedRow | undefined {
-  const first = firstLeader(run).node;
-  return runRows(run).find((row) => row.metric === "elected" && row.node !== first && row.tMs >= 0);
+  const first = firstLeader(run);
+  return runRows(run).find(
+    (row) => row.metric === "elected" && row.node !== first.node && row.tMs > first.tMs,
+  );
+}
+
+/** ms between the resigning leader's "resigned" row and the next leader's election, both from the VM clock. */
+export function resignHandoverMs(): number {
+  return Math.abs(nextLeader("resign")!.tMs - recorded("resign", "resigned").tMs);
 }
 
 /** Recorded time from t = 0 to the next leader, in ms. */
@@ -219,8 +231,8 @@ function resign(): TimelineScene {
       { lane: first.node, at: resigned, id: "resigned" },
       { lane: next.node, at: next.tMs, id: "elected" },
     ],
-    gap: { from: 0, to: next.tMs },
-    marks: [{ at: next.tMs, id: "handoverMs", values: [String(handoverMs(run))] }],
+    gap: { from: 0, to: Math.max(0, next.tMs) },
+    marks: [{ at: next.tMs, id: "handoverMs", values: [String(resignHandoverMs())] }],
     startMs: first.tMs - 300,
     endMs,
   };
@@ -256,7 +268,7 @@ function pause(): TimelineScene {
   };
 }
 
-/** client-go elector stopped with SIGSTOP for 20 s on k3s. */
+/** client-go elector whose container was frozen with docker pause for 20 s on k3s. */
 function kube(): TimelineScene {
   const run = "k8s-pause";
   const stopped = recorded(run, "event", { value: "stopped" });
