@@ -1,0 +1,5 @@
+{
+  "summary": "Someone other than the author reads and checks a change before it is merged.",
+  "description": "A practice in which someone other than the author reads a change before it merges, to keep the code base healthy over time and to spread knowledge. Review works best on small, self-contained changes; on GitHub, CODEOWNERS routes each changed path to its owners and a ruleset can require their approval before a merge, while continuous integration takes the mechanical checks. Local runs on a constructed Go repository send one refund feature as one big pull request and as five stacked small ones, and record the size of each, the owner teams hmarr/codeowners requested, go test at every head, and a ruleset validated against GitHub's published OpenAPI schema.",
+  "aliases": ["pull request review", "CL review", "CODEOWNERS", "small CLs", "LGTM"]
+}

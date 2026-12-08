@@ -1,0 +1,5 @@
+{
+  "summary": "MAJOR.MINOR.PATCH tells consumers how compatible a release is.",
+  "description": "A versioning rule from the Semantic Versioning 2.0.0 specification: MAJOR goes up for incompatible changes to the public API, MINOR for functionality added in a backward compatible manner, PATCH for backward compatible bug fixes. Package managers build on it: npm's caret range ^1.2.0 takes any version below 2.0.0, and Go puts the major version in the module path from v2 on. The number is the author's estimate, so a breaking change shipped under a minor version reaches every consumer whose range allows it. Local runs on a constructed library record which versions npm 11 and Go 1.26 resolved when a breaking change was published as 1.4.0 and as 2.0.0, what a lockfile held, and whether the consumer's code still worked.",
+  "aliases": ["semver", "SemVer", "semantic version", "caret range", "major version suffix"]
+}

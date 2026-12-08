@@ -1,0 +1,13 @@
+{
+  "name": "shop",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@lab/money": "^1.2.0",
+    "@lab/draft": "^0.2.0"
+  },
+  "scripts": {
+    "install:ci": "npm ci",
+    "deps:check": "npm outdated"
+  }
+}

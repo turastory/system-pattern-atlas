@@ -1,0 +1,8 @@
+# Owners are requested for review when a pull request changes their files.
+# The last matching pattern takes precedence.
+*                 @shop/leads
+/billing/         @shop/payments
+/api/             @shop/api
+/db/migrations/   @shop/dba
+/web/             @shop/web
+/docs/            @shop/docs

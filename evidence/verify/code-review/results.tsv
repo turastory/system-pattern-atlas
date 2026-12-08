@@ -1,0 +1,29 @@
+date	2026-12-08
+go	go1.26.0
+git	2.54.0
+cpu	Apple M4 Pro
+codeowners	1.2.1
+same_tree	yes
+pr_big	files=9 added=230 removed=1 owners=@shop/api,@shop/dba,@shop/docs,@shop/payments,@shop/web test=PASS list=api/handlers.go:+4-0,api/refund.go:+42-0,api/refund_test.go:+35-0,billing/refund.go:+49-0,billing/refund_test.go:+41-0,db/migrations/0007_refunds.sql:+10-0,docs/README.md:+1-1,docs/refunds.md:+14-0,web/src/RefundButton.tsx:+34-0
+pr_big_owned	api/handlers.go:@shop/api,api/refund.go:@shop/api,api/refund_test.go:@shop/api,billing/refund.go:@shop/payments,billing/refund_test.go:@shop/payments,db/migrations/0007_refunds.sql:@shop/dba,docs/README.md:@shop/docs,docs/refunds.md:@shop/docs,web/src/RefundButton.tsx:@shop/web
+pr_1-migration	files=1 added=10 removed=0 owners=@shop/dba test=PASS list=db/migrations/0007_refunds.sql:+10-0
+pr_1-migration_owned	db/migrations/0007_refunds.sql:@shop/dba
+pr_2-billing	files=2 added=90 removed=0 owners=@shop/payments test=PASS list=billing/refund.go:+49-0,billing/refund_test.go:+41-0
+pr_2-billing_owned	billing/refund.go:@shop/payments,billing/refund_test.go:@shop/payments
+pr_3-api	files=3 added=81 removed=0 owners=@shop/api test=PASS list=api/handlers.go:+4-0,api/refund.go:+42-0,api/refund_test.go:+35-0
+pr_3-api_owned	api/handlers.go:@shop/api,api/refund.go:@shop/api,api/refund_test.go:@shop/api
+pr_4-web	files=1 added=34 removed=0 owners=@shop/web test=PASS list=web/src/RefundButton.tsx:+34-0
+pr_4-web_owned	web/src/RefundButton.tsx:@shop/web
+pr_5-docs	files=2 added=15 removed=1 owners=@shop/docs test=PASS list=docs/README.md:+1-1,docs/refunds.md:+14-0
+pr_5-docs_owned	docs/README.md:@shop/docs,docs/refunds.md:@shop/docs
+unowned_files	0
+parse_broken	exit=1 out=line 9: invalid owner format 'shop-web' at position 19
+openapi_commit	b92256ce46b5b43d8b43e016c9a8158167a23b0a
+openapi_sha256	b3bed8edc0032a53f48c0ee90aa4f99a5895bf1b2123193f17e7554aadf0d6ec
+ajv	8.17.1
+openapi_operation	repos/create-repo-ruleset
+ruleset_errors	none
+ruleset_typo_errors	/rules/0/parameters must have required property 'required_approving_review_count'
+ruleset_wrong_type_errors	/rules/0/parameters/required_approving_review_count must be integer
+ruleset_suite	PASS
+ruleset_sha256	42fa36760c2dbd729a65d46a78850db65f751a570a51bae2c3906e39995e3441

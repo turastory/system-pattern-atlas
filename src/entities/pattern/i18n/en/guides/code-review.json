@@ -1,0 +1,41 @@
+{
+  "origin": "Bacchelli and Bird describe code review today as less formal and more lightweight than the code inspections performed and studied in the 1970s and 80s, and tool-based. At Google essentially every change is reviewed before being committed, and Google publishes the code review guide it follows.",
+  "whenToUse": [
+    "When many people change the same code base over a long time. Google's guide gives the primary purpose of code review as making sure the overall code health of the code base improves over time. Reviewers should favor approving a change once it definitely improves overall code health, even if it isn't perfect.",
+    "When knowledge and context should spread across the team. Bacchelli and Bird report that reviews provide benefits such as knowledge transfer, increased team awareness and alternative solutions. Software Engineering at Google likewise counts knowledge sharing and consistency across the code base among the benefits.",
+    "When each directory has its own responsible people or team. GitHub automatically requests review from the code owners in CODEOWNERS when a pull request changes their paths. In this entry's local runs, the refund pull request requested review from five owner teams, and the same change split into five pull requests requested one team each."
+  ],
+  "whenNotToUse": [
+    "When you expect it to be the main way to find defects. Of the 570 review comments Bacchelli and Bird classified at Microsoft, 78 (14%) were about defects, mainly small logical low-level issues. They report that understanding the change is the key aspect of reviewing.",
+    "When a change is too large to understand at once. Google's guide says 1000 lines is usually too large, and tells reviewers to ask the developer to split the change into several smaller changes that build on each other.",
+    "When people check what machines can. Software Engineering at Google writes that linters, formatters and tests provide that checking automatically, letting reviewers focus on more important concerns than formatting.",
+    "When review responses take more than a day and work stalls. Google's guide sets one business day as the maximum time to respond to a review request. Slow reviews decrease the velocity of the team as a whole, make developers protest the review process, and can hurt code health."
+  ],
+  "cases": [
+    {
+      "title": "Google: three approvals for every change",
+      "scenario": "At Google essentially every change is reviewed before being committed. It needs a correctness and comprehension check from another engineer (LGTM), approval from an owner of the directory, and approval from someone with language readability. About 35% of the changes at Google are to a single file, and most changes are expected to be reviewed within about a day.",
+      "sourceLabel": "Software Engineering at Google, Chapter 9: Code Review",
+      "sourceUrl": "https://abseil.io/resources/swe-book/html/ch09.html"
+    },
+    {
+      "title": "Microsoft: only 14% of review comments about defects",
+      "scenario": "Bacchelli and Bird observed 17 developers at Microsoft, surveyed 165 managers and 873 programmers, and classified 570 review comments. Finding defects was the top motivation, yet the most frequent comments were code improvements (165, 29%) and defects numbered 78 (14%).",
+      "sourceLabel": "Bacchelli and Bird, Expectations, Outcomes, and Challenges of Modern Code Review (ICSE 2013)",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ICSE202013-codereview.pdf"
+    },
+    {
+      "title": "Google engineering practices: small changes",
+      "scenario": "Google's published code review guide defines a small change as one self-contained change that addresses just one thing. It calls 100 lines usually a reasonable size and 1000 lines usually too large, and notes that groups of files needing different reviewers can be sent as separate changes and reviewed at the same time.",
+      "sourceLabel": "Google Engineering Practices, Small CLs",
+      "sourceUrl": "https://google.github.io/eng-practices/review/developer/small-cls.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Continuous Integration",
+      "slug": "continuous-integration",
+      "reason": "Used together. When automated builds and tests take the mechanical checks, reviewers focus on design and intent. Required status checks in a GitHub ruleset make the required CI checks pass before a merge."
+    }
+  ]
+}
