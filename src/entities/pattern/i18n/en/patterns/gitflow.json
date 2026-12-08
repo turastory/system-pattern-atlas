@@ -1,0 +1,12 @@
+{
+  "summary": "Keeps develop next to main, with feature, release and hotfix branches, and ships by version.",
+  "description": "Vincent Driessen's 2010 branching model. The main branch always holds production-ready code and every merge into it is a release with a tag; develop collects the work for the next release. Features branch off develop and merge back with --no-ff, a release branch leaves develop to take only bug fixes and release preparation and merges into main and develop, and a hotfix branch leaves main and merges into main and develop. It fits software that is explicitly versioned or has several versions in the wild; Driessen himself suggests a simpler workflow for continuously delivered web apps. Local runs on a constructed Go shop release the same work as 1.0.0, 1.0.1 and 1.1.0 with git-flow, with git-flow where the hotfix never reached develop, and from trunk, counting git commands and conflicts and showing the bug return in 1.1.0 when the release merge's conflicts were resolved on the release side, with a GitHub Actions release guard validated by actionlint.",
+  "aliases": [
+    "git-flow",
+    "gitflow",
+    "release branch",
+    "hotfix branch",
+    "develop branch",
+    "Driessen branching model"
+  ]
+}

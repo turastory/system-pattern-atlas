@@ -70,6 +70,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "트렁크 기반 개발",
+      slug: "trunk-based-development",
       reason:
         "함께 씁니다. 짧은 브랜치를 자주 메인에 합쳐야 지속적 통합이 실제로 이루어집니다. Fowler는 기능 브랜치에서 빌드를 돌리는 것을 semi-integration이라 부르고 지속적 통합과 구분합니다.",
     },

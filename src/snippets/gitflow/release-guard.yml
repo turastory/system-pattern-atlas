@@ -1,0 +1,33 @@
+# Fails a push to develop or a release branch when a commit of an earlier release tag is missing.
+# git-flow merges a hotfix into main and tags it there; it must also be merged into develop (or
+# the open release branch), or the next release ships without the fix.
+name: release-guard
+
+on:
+  push:
+    branches: [develop, "release-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  merged-back:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The whole history and every tag.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Every released commit is on this branch
+        run: |
+          missing=0
+          for tag in $(git tag --list '[0-9]*.[0-9]*.[0-9]*'); do
+            commits=$(git rev-list --no-merges "$tag" ^HEAD)
+            if [ -n "$commits" ]; then
+              echo "::error::$tag has $(echo "$commits" | wc -l | tr -d ' ') commit(s) missing here: $(echo "$commits" | cut -c1-7 | tr '\n' ' ')"
+              missing=1
+            fi
+          done
+          if [ "$missing" = 0 ]; then echo "every released commit is on $(git rev-parse --abbrev-ref HEAD)"; fi
+          exit "$missing"

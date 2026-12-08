@@ -55,6 +55,7 @@
     },
     {
       "name": "Trunk-Based Development",
+      "slug": "trunk-based-development",
       "reason": "Used together. Continuous Integration only happens when short branches merge into the mainline often. Fowler calls running builds on a feature branch semi-integration and keeps it apart from Continuous Integration."
     }
   ]

@@ -1,0 +1,11 @@
+{
+  "summary": "Developers merge short-lived branches into a single trunk often, at least daily.",
+  "description": "A branching model where developers collaborate on code in a single branch called trunk. Very small teams commit straight to trunk; larger teams use short-lived feature branches, one developer each, that merge within a couple of days after a review. Unfinished work merges dark, behind a feature flag or by branch by abstraction, so trunk can go live at any time. Releases come from trunk, and a fix goes to trunk first and is cherry-picked to a release branch. Local runs on a constructed Go shop replay three developers' five days on feature branches and on trunk, measuring branch age, lines diverged and conflicts at each merge, the price a coupon cart got with the flag off and on, and the flag cleanup, with a GitHub Actions branch-age check validated by actionlint.",
+  "aliases": [
+    "TBD",
+    "short-lived branches",
+    "trunk",
+    "branch by abstraction",
+    "mainline development"
+  ]
+}

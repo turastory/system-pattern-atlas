@@ -1,0 +1,43 @@
+# Fails a pull request into main when its branch has lived longer than two days.
+# trunkbaseddevelopment.com: a short-lived feature branch should only last a couple of days;
+# longer, it risks becoming a long-lived feature branch. Unfinished work merges to trunk
+# behind a feature flag or a branch by abstraction instead of waiting on its branch.
+name: branch-age
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  BRANCH_MAX_AGE_HOURS: 48
+
+jobs:
+  age:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The whole history, so the branch's first commit can be found.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check branch age
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        # NOW defaults to the current time; a replay of a past history can set it.
+        run: |
+          first=$(git log --reverse --format=%ct "$BASE_REF..$HEAD_SHA" | head -n 1)
+          if [ -z "$first" ]; then
+            echo "no commits on the branch"
+            exit 0
+          fi
+          now=${NOW:-$(date +%s)}
+          age=$(( (now - first) / 3600 ))
+          echo "branch age: ${age}h, limit ${BRANCH_MAX_AGE_HOURS}h"
+          if [ $(( now - first )) -gt $(( BRANCH_MAX_AGE_HOURS * 3600 )) ]; then
+            echo "::error::branch is ${age}h old; merge to main within ${BRANCH_MAX_AGE_HOURS}h or hide unfinished work behind a flag"
+            exit 1
+          fi

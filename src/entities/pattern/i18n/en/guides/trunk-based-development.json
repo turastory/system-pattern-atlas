@@ -1,0 +1,54 @@
+{
+  "origin": "trunkbaseddevelopment.com defines Trunk-Based Development as a source-control branching model where developers collaborate on code in a single branch called trunk, and calls it a key enabler of Continuous Integration. In Patterns for Managing Source Code Branches (2020), Martin Fowler notes that some people started to use the term instead of Continuous Integration, and cites the 2016 State of DevOps Report linking branches with very short lifetimes (less than a day) to higher performance.",
+  "whenToUse": [
+    "When several people change the same code every day. Fowler writes that frequent integration increases the frequency of merges but reduces their complexity and risk. In this entry's constructed example, a coupon branch that lived 103 hours left 7 lines in conflict in 2 files, while the same work merged day by day took 14 merges with no conflicts.",
+    "When the mainline should be ready to release at any time. DORA explains that in its 2016 and 2017 data, three or fewer active branches, merging to trunk at least once a day and no code freezes led to higher delivery and operational performance. trunkbaseddevelopment.com calls Trunk-Based Development a key enabler of Continuous Integration and, by extension, Continuous Delivery.",
+    "When unfinished work can sit behind a flag or an abstraction. In this entry's record, the coupon feature was on main from day 2, but with the flag off a 50,000 cart cost the same all five days, and the pricing replacement merged in four steps by branch by abstraction."
+  ],
+  "whenNotToUse": [
+    "When reviews take days. The trunkbaseddevelopment.com page on short-lived feature branches says time spent waiting for review counts toward the branch's short life. DORA explains that an overly heavy code-review process makes developers batch changes, so reviews get larger and slower. In this entry's record, trunk took 14 merges, twice the 7 of feature branching.",
+    "When automated tests don't run before merging. DORA lists teams that don't run automated tests before committing code as risking a broken trunk. trunkbaseddevelopment.com writes that with more than a couple of developers on the project you are going to need to hook up a build server.",
+    "When there is no time to remove flags. The trunkbaseddevelopment.com page on feature flags warns that flags get put into codebases over time and often get forgotten, suggests a review-for-delete date, and says CI should guard the reasonable expected permutations of flags. In this entry's record, day 5's main held 7 flag references in 3 files, and the cleanup branch changed 26 lines."
+  ],
+  "cases": [
+    {
+      "title": "Google: trunk in a monorepo of about 50,000 engineers",
+      "scenario": "About 50,000 engineers share one repository. Between humans and semiautomated processes, it handles 60,000 to 70,000 commits per work day. Development branches are kept minimal or very short-lived, and only a couple of the roughly 1,000 teams have a long-lived development branch. Release branches receive cherry-picks from trunk and are not merged back.",
+      "sourceLabel": "Software Engineering at Google, Chapter 16: Version Control and Branch Management",
+      "sourceUrl": "https://abseil.io/resources/swe-book/html/ch16.html"
+    },
+    {
+      "title": "Facebook: from a release branch to master",
+      "scenario": "Facebook moved its web front end to releasing directly from master. It had pushed three times a day with a master and release branch strategy, until a weekly push sometimes reached 10,000 diffs and the manual coordination was not sustainable. In 2017, 100 percent of its production web servers ran code deployed directly from master. Many changes sit behind Gatekeeper and are switched off when a problem appears.",
+      "sourceLabel": "Engineering at Meta: Rapid release at massive scale (2017)",
+      "sourceUrl": "https://engineering.fb.com/2017/08/31/web/rapid-release-at-massive-scale/"
+    },
+    {
+      "title": "DORA: the trunk-based development capability",
+      "scenario": "DORA links three practices to higher performance. Analysis of its 2016 and 2017 data shows that teams with three or fewer active branches, merging to trunk at least once a day, and no code freezes or integration phases achieve higher software delivery and operational performance. DORA measures active branches, freeze periods, the share of branches merged daily and the time to approve code changes.",
+      "sourceLabel": "DORA: Trunk-based development",
+      "sourceUrl": "https://dora.dev/capabilities/trunk-based-development/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Continuous Integration",
+      "slug": "continuous-integration",
+      "reason": "Continuous Integration actually happens when short branches merge into the mainline often. Fowler notes that people started to use the term Trunk-Based Development instead of Continuous Integration."
+    },
+    {
+      "name": "Feature Flag",
+      "slug": "feature-flag",
+      "reason": "A flag hides an unfinished feature so a short branch can merge into the mainline right away. A flag is also code that has to be removed after the feature ships."
+    },
+    {
+      "name": "Git Flow",
+      "slug": "gitflow",
+      "reason": "The other choice of branching strategy: long-lived develop and release branches, or short branches merged straight into the mainline. Fowler writes that git-flow was designed for projects with multiple versions released in production, and that for a single-production web app such a branching structure easily becomes more complicated than necessary."
+    },
+    {
+      "name": "GitHub flow",
+      "reason": "A simple flow that keeps only a mainline and feature branches. Fowler explains that it assumes a single version in production with high-frequency integration, and fixes production issues the same way as regular features."
+    }
+  ]
+}

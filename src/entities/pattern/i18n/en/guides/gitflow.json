@@ -1,0 +1,54 @@
+{
+  "origin": "The branching model Vincent Driessen proposed in his January 2010 post A successful Git branching model. The Git extensions nvie/gitflow provided high-level repository operations for the model; the repository was archived in October 2025 and points to git-flow-next. In 2020 Driessen added a note of reflection to the top of the post, suggesting a simpler workflow to teams doing continuous delivery.",
+  "whenToUse": [
+    "When the software is explicitly versioned. In his 2020 note, Driessen writes that for software that is explicitly versioned git-flow may still be as good of a fit. Martin Fowler also explains that git-flow was designed for projects with multiple versions released in production.",
+    "When a production version has to be fixed apart from the next release. A hotfix branch branches off main, so it brings none of the features waiting on develop. In this entry's record, 1.0.1 fixed only the shipping bug, and the coupon and express features on develop went into 1.1.0.",
+    "When every release needs a stabilization period. A release branch takes bug fixes and release preparation but no large new features, so develop keeps taking features for the release after it."
+  ],
+  "whenNotToUse": [
+    "When the software is continuously delivered, like a web app. Driessen notes that web apps are typically continuously delivered, not rolled back, and don't have to support multiple versions, and suggests a much simpler workflow like GitHub flow. Fowler writes that in a single-production web app such a branching structure easily becomes more complicated than necessary.",
+    "When merging the hotfix into both branches is left to memory. Fowler writes that it's too easy to neglect to copy release branch fixes over to the mainline. In this entry's record, with the hotfix merged into main only and the release merge's conflicts resolved on the release side, the shipping bug came back in 1.1.0. Run locally, the check step of release-guard.yml failed on that release branch.",
+    "When feature branches live long. Atlassian explains that long-lived feature branches, whose merge is delayed until the feature is complete, require more collaboration to merge, have a higher risk of deviating from the trunk branch and can introduce conflicting updates. It also writes that Gitflow can be challenging to use with CI/CD."
+  ],
+  "cases": [
+    {
+      "title": "The git-flow extensions (nvie/gitflow)",
+      "scenario": "Git extensions provided high-level repository operations for Driessen's branching model: git flow init, and start and finish commands for features, releases and hotfixes. The repository was archived on October 14, 2025, is no longer maintained, and its README points to git-flow-next.",
+      "sourceLabel": "GitHub: nvie/gitflow",
+      "sourceUrl": "https://github.com/nvie/gitflow"
+    },
+    {
+      "title": "Atlassian: the Gitflow workflow tutorial",
+      "scenario": "Atlassian calls Gitflow a legacy Git workflow that has fallen in popularity in favor of trunk-based workflows. A hotfix branches off main, is merged into both main and develop, and main gets a new version tag.",
+      "sourceLabel": "Atlassian Git tutorials: Gitflow workflow",
+      "sourceUrl": "https://www.atlassian.com/git/tutorials/comparing-workflows/gitflow-workflow"
+    },
+    {
+      "title": "Facebook: from a release branch to master",
+      "scenario": "Facebook pushed its web front end three times a day with a master and release branch strategy, putting the cherry-picks engineers requested onto the release branch. When a weekly push sometimes reached 10,000 diffs, it judged the manual coordination not sustainable and moved to releasing directly from master.",
+      "sourceLabel": "Engineering at Meta: Rapid release at massive scale (2017)",
+      "sourceUrl": "https://engineering.fb.com/2017/08/31/web/rapid-release-at-massive-scale/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Trunk-Based Development",
+      "slug": "trunk-based-development",
+      "reason": "The other choice of branching strategy: long-lived develop and release branches, or short branches merged straight into the mainline. On trunk a fix lands on trunk first and is cherry-picked to the release branch, so the next release has it on its own."
+    },
+    {
+      "name": "GitHub flow",
+      "reason": "A lightweight, branch-based workflow. Create a branch, make changes, get a pull request reviewed, merge it into the default branch and delete the branch. Driessen names it in his 2020 note as an example for teams doing continuous delivery."
+    },
+    {
+      "name": "Continuous Delivery",
+      "slug": "continuous-delivery",
+      "reason": "A mainline that can go to production at any time removes the need for separate develop and release branches. Driessen suggests a much simpler workflow to teams doing continuous delivery."
+    },
+    {
+      "name": "Semantic Versioning",
+      "slug": "semantic-versioning",
+      "reason": "Manages release branches and tags by version number. In git-flow, the release and hotfix branch names and tags are those version numbers."
+    }
+  ]
+}
