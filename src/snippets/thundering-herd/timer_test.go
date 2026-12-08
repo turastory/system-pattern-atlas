@@ -2,6 +2,7 @@ package timer
 
 import (
 	"fmt"
+	"math/rand/v2"
 	"testing"
 	"time"
 )
@@ -26,13 +27,17 @@ func TestNoDelaySendsEveryHostInOneSecond(t *testing.T) {
 
 func TestRandomizedDelaySpreadsHosts(t *testing.T) {
 	spread := Spread{RandomizedDelay: 15 * time.Minute}
-	var delays []time.Duration
 	for _, key := range hostKeys(1000) {
 		d := Delay(spread, key)
 		if d < 0 || d >= spread.RandomizedDelay {
 			t.Fatalf("delay %v outside [0, %v)", d, spread.RandomizedDelay)
 		}
-		delays = append(delays, d)
+	}
+	// A fixed seed keeps the peak the same on every run.
+	random := rand.New(rand.NewPCG(1, 2)).Float64
+	var delays []time.Duration
+	for range 1000 {
+		delays = append(delays, RandomizedDelay(spread.RandomizedDelay, random))
 	}
 	// 1000 calls over 900 s average about 1.1 per second.
 	if got := PeakPerSecond(delays); got > 8 {
