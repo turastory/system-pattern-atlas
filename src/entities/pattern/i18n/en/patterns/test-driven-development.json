@@ -1,0 +1,5 @@
+{
+  "summary": "Repeats a short cycle: write a failing test, write code to make it pass, then refactor.",
+  "description": "A technique that guides development by writing tests: write a test for the next bit of functionality, write the code until it passes, then refactor new and old code. Kent Beck developed it in the late 1990s as part of Extreme Programming, and it starts from a list of the test scenarios to cover. Its most obvious benefit is self-testing code that guards later refactoring. Local runs on a constructed bowling kata record each commit of the cycle with its test results, a later refactor whose mistake one test caught, helper tests that broke with no bug, and full branch coverage that still let 2 of 8 hand-made mutants live.",
+  "aliases": ["TDD", "red-green-refactor", "test-first", "Canon TDD"]
+}

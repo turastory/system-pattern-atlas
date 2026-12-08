@@ -1,0 +1,5 @@
+{
+  "summary": "Have many fast unit tests, fewer integration tests, and very few slow end-to-end tests.",
+  "description": "A way of thinking about a balanced portfolio of automated tests, known from Mike Cohn: many more low-level unit tests than high-level tests running through a GUI, a smaller service layer in between, and fewer tests the higher you go. Tests at the top are slower, more brittle and point less precisely at a cause; the opposite shape is called the ice-cream cone. The shape helps only when unit tests check observable behaviour instead of the internal structure. Local runs on a constructed Go checkout service test it three ways (mostly end-to-end, mostly unit, a pyramid) and record each suite's test count and run time, which tests failed for four injected bugs and where they live, and how many tests a behaviour-preserving refactor broke.",
+  "aliases": ["testing pyramid", "Test Automation Pyramid", "ice-cream cone"]
+}

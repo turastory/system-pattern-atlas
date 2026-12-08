@@ -44,6 +44,7 @@
     },
     {
       "name": "Test-Driven Development",
+      "slug": "test-driven-development",
       "reason": "Used together. Fowler describes TDD as writing functional code until the test passes and then refactoring, and writes that without self-testing code yagni turns from a beneficial practice into a curse."
     }
   ]

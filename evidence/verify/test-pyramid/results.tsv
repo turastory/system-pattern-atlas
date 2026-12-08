@@ -1,0 +1,43 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+shape_cone	total=17 unit=1 service=2 e2e=14
+tests_cone	list=checkout:TestService_Place_RejectsUnknownCoupon,checkout:TestService_Place_StoresOrder,httpapi:TestE2E_BadJSON400,httpapi:TestE2E_CapOnLargeCart,httpapi:TestE2E_FetchPlacedOrder,httpapi:TestE2E_FreeShippingAfterDiscount,httpapi:TestE2E_FreeShippingAtThreshold,httpapi:TestE2E_RejectsEmptyCart,httpapi:TestE2E_RejectsQty100,httpapi:TestE2E_RejectsUnknownCoupon,httpapi:TestE2E_RejectsZeroQty,httpapi:TestE2E_Save10,httpapi:TestE2E_Save20Capped,httpapi:TestE2E_ShippingBelowThreshold,httpapi:TestE2E_Subtotal,httpapi:TestE2E_UnknownOrder404,pricing:TestUnit_Price_SumsItems
+shape_unit	total=15 unit=14 service=0 e2e=1
+tests_unit	list=httpapi:TestE2E_Smoke,pricing:TestUnit_Price_Combines,pricing:TestUnit_Price_EmptyCart,pricing:TestUnit_capDiscount_Over,pricing:TestUnit_capDiscount_Under,pricing:TestUnit_couponRate_Save10,pricing:TestUnit_couponRate_Save20,pricing:TestUnit_couponRate_Unknown,pricing:TestUnit_shippingFee_AtThreshold,pricing:TestUnit_shippingFee_Below,pricing:TestUnit_subtotal_RejectsQty0,pricing:TestUnit_subtotal_RejectsQty100,pricing:TestUnit_subtotal_Sums,store:TestUnit_Memory_GetUnknown,store:TestUnit_Memory_SaveAssignsID
+shape_pyramid	total=16 unit=12 service=2 e2e=2
+tests_pyramid	list=checkout:TestService_Place_RejectsUnknownCouponAndStoresNothing,checkout:TestService_Place_StoresPricedOrder,httpapi:TestE2E_ErrorIs400,httpapi:TestE2E_PlaceAndFetchWithCoupon,pricing:TestUnit_Price_CapOnLargeCart,pricing:TestUnit_Price_FreeShippingAtThreshold,pricing:TestUnit_Price_RejectsEmptyCart,pricing:TestUnit_Price_RejectsQty0,pricing:TestUnit_Price_RejectsQty100,pricing:TestUnit_Price_RejectsUnknownCoupon,pricing:TestUnit_Price_Save10,pricing:TestUnit_Price_Save20Capped,pricing:TestUnit_Price_ShippingBelowThreshold,pricing:TestUnit_Price_SumsItems,store:TestUnit_Memory_GetUnknown,store:TestUnit_Memory_SaveAssignsID
+test_cone	PASS
+repeat_cone	PASS runs=30
+test_unit	PASS
+repeat_unit	PASS runs=30
+test_pyramid	PASS
+repeat_pyramid	PASS runs=30
+time_cone	median_us=13020 rounds=7 count=50 min_us=6720 max_us=27520
+time_unit	median_us=960 rounds=7 count=50 min_us=220 max_us=4540
+time_pyramid	median_us=2280 rounds=7 count=50 min_us=-16240 max_us=20800
+mutant_cap	pkg=pricing what=the_discount_cap_is_not_applied_(pricing.capDiscount)
+bug_cap_cone	failed=3 unit=0 service=0 e2e=3 in_bug_pkg=0 list=TestE2E_CapOnLargeCart,TestE2E_FreeShippingAfterDiscount,TestE2E_Save20Capped
+bug_cap_unit	failed=2 unit=2 service=0 e2e=0 in_bug_pkg=2 list=TestUnit_Price_Combines,TestUnit_capDiscount_Over
+bug_cap_pyramid	failed=2 unit=2 service=0 e2e=0 in_bug_pkg=2 list=TestUnit_Price_CapOnLargeCart,TestUnit_Price_Save20Capped
+mutant_boundary	pkg=pricing what=free_shipping_starts_above_50000_instead_of_at_it_(pricing.shippingFee)
+bug_boundary_cone	failed=2 unit=0 service=0 e2e=2 in_bug_pkg=0 list=TestE2E_FreeShippingAfterDiscount,TestE2E_FreeShippingAtThreshold
+bug_boundary_unit	failed=2 unit=2 service=0 e2e=0 in_bug_pkg=2 list=TestUnit_Price_Combines,TestUnit_shippingFee_AtThreshold
+bug_boundary_pyramid	failed=1 unit=1 service=0 e2e=0 in_bug_pkg=1 list=TestUnit_Price_FreeShippingAtThreshold
+mutant_wiring	pkg=httpapi what=the_handler_reads_the_coupon_from_the_wrong_JSON_field_(httpapi.orderRequest)
+bug_wiring_cone	failed=5 unit=0 service=0 e2e=5 in_bug_pkg=5 list=TestE2E_CapOnLargeCart,TestE2E_FreeShippingAfterDiscount,TestE2E_RejectsUnknownCoupon,TestE2E_Save10,TestE2E_Save20Capped
+bug_wiring_unit	failed=0 unit=0 service=0 e2e=0 in_bug_pkg=0 list=
+bug_wiring_pyramid	failed=2 unit=0 service=0 e2e=2 in_bug_pkg=2 list=TestE2E_ErrorIs400,TestE2E_PlaceAndFetchWithCoupon
+mutant_save	pkg=checkout what=the_order_is_stored_before_its_amounts_are_set_(checkout.Service.Place)
+bug_save_cone	failed=1 unit=0 service=0 e2e=1 in_bug_pkg=0 list=TestE2E_FetchPlacedOrder
+bug_save_unit	failed=0 unit=0 service=0 e2e=0 in_bug_pkg=0 list=
+bug_save_pyramid	failed=2 unit=0 service=1 e2e=1 in_bug_pkg=1 list=TestService_Place_StoresPricedOrder,TestE2E_PlaceAndFetchWithCoupon
+refactor_diff	added=14 removed=42
+refactor_cone	undefined=- failed=0 not_built_pkgs=- not_run=0 referencing=0 list=
+refactor_unit	undefined=capDiscount,couponRate,shippingFee,subtotal failed=0 not_built_pkgs=pricing not_run=12 referencing=10 list=TestUnit_capDiscount_Over,TestUnit_capDiscount_Under,TestUnit_couponRate_Save10,TestUnit_couponRate_Save20,TestUnit_couponRate_Unknown,TestUnit_shippingFee_AtThreshold,TestUnit_shippingFee_Below,TestUnit_subtotal_RejectsQty0,TestUnit_subtotal_RejectsQty100,TestUnit_subtotal_Sums
+refactor_pyramid	undefined=- failed=0 not_built_pkgs=- not_run=0 referencing=0 list=
+actionlint	1.7.7
+actionlint_result	no findings
+workflow_sha256	991b173005d926e4d84073068ef2a847ace7d71eced4a88ec36135a0fe10ee53
+workflow_unit	cmd=go_test_-short_./... passed=TestUnitPrice,TestUnitPrice/sums_items,TestUnitPrice/SAVE10,TestUnitPrice/discount_capped,TestUnitPrice/below_free_shipping,TestUnitPrice/free_shipping_at_threshold,TestUnitPriceRejects,TestUnitPriceRejects/empty_cart,TestUnitPriceRejects/zero_quantity,TestUnitPriceRejects/unknown_coupon skipped=TestE2EPlaceOrder
+workflow_e2e	cmd=go_test_-run_E2E_./... passed=TestE2EPlaceOrder skipped=-

@@ -1,0 +1,48 @@
+{
+  "origin": "It started with QuickCheck, which Koen Claessen and John Hughes presented at ICFP 2000. You write the properties a program must have as Haskell functions, and the tool checks them on 100 random inputs and shows a counterexample when one fails. Libraries such as Python's Hypothesis, TypeScript's fast-check, and Go's testing/quick and rapid followed the same approach.",
+  "whenToUse": [
+    "When you can state a rule that always holds between input and output. A roundtrip, where decoding an encoded value gives the value back, and an invariant, where the shares add up to the amount, are such rules. In this entry's recorded runs, both functions passed all 10 example tests and the property tests found both bugs.",
+    "When the input space is too large for examples picked by hand. The Hypothesis docs say the tool picks inputs in the range you describe, including edge cases you might not have thought about. In this entry's recorded runs, the bug showed only with ten or more of the same letter in a row, and the examples went up to nine.",
+    "When you want a failure as a small input that shows the cause. The fast-check docs say it attempts to make a counterexample as small as possible. In this entry's recorded runs, a 91-character failing input became aaaaaaaaaa after 6 shrinks."
+  ],
+  "whenNotToUse": [
+    "When the generator hardly ever makes the inputs the bug lives in. The QuickCheck paper says random testing is most effective when the distribution of test data follows that of actual data. In this entry's recorded runs, the default string generator missed the bug on all 100 seeds, and a generator built from runs of one letter had to be written.",
+    "When seeds aren't kept, so a failure can't be made to happen again. Five runs without a pinned seed used five different seeds, and the size medium generator failed on only 10 of 100 seeds. Without the seed and path, the same test fails on some runs and passes on others.",
+    "When inputs have to follow code paths deep into the program. Go fuzzing changes inputs using coverage guidance. A property test's generator makes inputs from a distribution chosen without looking at the code."
+  ],
+  "cases": [
+    {
+      "title": "Go encoding/pem: the Encode and Decode roundtrip",
+      "scenario": "TestFuzz uses quick.Check to encode random PEM blocks, decode them and compare with the original. It skips inputs PEM cannot represent, such as types and keys with newlines, surrounding spaces or colons, which sets the range of the property.",
+      "sourceLabel": "Go source: src/encoding/pem/pem_test.go (go1.26.0)",
+      "sourceUrl": "https://github.com/golang/go/blob/go1.26.0/src/encoding/pem/pem_test.go"
+    },
+    {
+      "title": "Go math/big: an invariant on the coefficients GCD returns",
+      "scenario": "checkGcd uses quick.Check to make random byte inputs a and b and checks that the x and y GCD returns satisfy x*a + y*b = d. It checks a relation between the results instead of computing an expected value up front.",
+      "sourceLabel": "Go source: src/math/big/int_test.go (go1.26.0)",
+      "sourceUrl": "https://github.com/golang/go/blob/go1.26.0/src/math/big/int_test.go"
+    },
+    {
+      "title": "Go crypto/tls: marshal and unmarshal of handshake messages",
+      "scenario": "TestMarshalUnmarshal builds 100 random messages per message type (5 with -short) with quick.Value and checks that each survives marshal and unmarshal. The random source is seeded with time.Now().UnixNano(), so every run sees different inputs.",
+      "sourceLabel": "Go source: src/crypto/tls/handshake_messages_test.go (go1.26.0)",
+      "sourceUrl": "https://github.com/golang/go/blob/go1.26.0/src/crypto/tls/handshake_messages_test.go"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Mutation Testing",
+      "reason": "Changes the code instead of the input to find gaps in the tests. It inserts mutants into the code and checks whether the tests fail; the higher the share of mutants killed, the more effective the tests."
+    },
+    {
+      "name": "Fuzzing",
+      "reason": "Changes inputs using coverage guidance to find failures. Go supports it in the standard toolchain from Go 1.18, and writes a failing input to testdata/fuzz so go test runs it again afterwards."
+    },
+    {
+      "name": "Test-Driven Development",
+      "slug": "test-driven-development",
+      "reason": "Writes the test for the next bit of functionality first and then the code until it passes, so the tests are usually one example each. Property tests widen those examples into rules for every input."
+    }
+  ]
+}

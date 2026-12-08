@@ -1,0 +1,48 @@
+date	2026-12-08
+node	v24.21.0
+go	go1.26.0
+cpu	Apple M4 Pro
+fast_check	4.11.0
+vitest	5.1.1
+examples_buggy	tests=10 pass=10
+roundtrip_plain_buggy	seeds=100 num_runs=100 failed_seeds=0 runs_to_fail_median=NaN runs_to_fail_min=NaN runs_to_fail_max=NaN shrinks_median=NaN raw_len_median=NaN
+roundtrip_plain_buggy_shrunk	none
+roundtrip_plain_fixed	seeds=100 num_runs=100 failed_seeds=0 runs_to_fail_median=NaN runs_to_fail_min=NaN runs_to_fail_max=NaN shrinks_median=NaN raw_len_median=NaN
+roundtrip_plain_fixed_shrunk	none
+roundtrip_medium_buggy_first	seed=9 raw=["aaccbbababaaacbbcababcbaabaabaacaabcccaccabbbbbbbbbbabbbcaabcbccabbcabaaccacbabbbabaaaabbab"] shrunk=["bbbbbbbbbb"] runs=22 shrinks=9
+roundtrip_medium_buggy	seeds=100 num_runs=100 failed_seeds=10 runs_to_fail_median=61 runs_to_fail_min=1 runs_to_fail_max=97 shrinks_median=6 raw_len_median=80
+roundtrip_medium_buggy_seeds	9,16,18,22,24,48,55,69,90,97
+roundtrip_medium_buggy_shrunk	distinct=3 top=["aaaaaaaaaa"]x4;["cccccccccc"]x4;["bbbbbbbbbb"]x2
+roundtrip_medium_fixed	seeds=100 num_runs=100 failed_seeds=0 runs_to_fail_median=NaN runs_to_fail_min=NaN runs_to_fail_max=NaN shrinks_median=NaN raw_len_median=NaN
+roundtrip_medium_fixed_shrunk	none
+roundtrip_runs_buggy_first	seed=1 raw=["cccccccccccccccccccccccccaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbcccccccbbbbbbbbbbbbbbbaaa"] shrunk=["aaaaaaaaaa"] runs=1 shrinks=6
+roundtrip_runs_buggy	seeds=100 num_runs=100 failed_seeds=100 runs_to_fail_median=1 runs_to_fail_min=1 runs_to_fail_max=4 shrinks_median=6 raw_len_median=47
+roundtrip_runs_buggy_shrunk	distinct=2 top=["aaaaaaaaaa"]x99;["bbbbbbbbbb"]x1
+replay	seed=1 path=0:1:0:1:2:2:5 failed=true num_runs=1 counterexample=["aaaaaaaaaa"]
+unpinned	runs=5 distinct_seeds=5
+roundtrip_runs_fixed	seeds=100 num_runs=100 failed_seeds=0 runs_to_fail_median=NaN runs_to_fail_min=NaN runs_to_fail_max=NaN shrinks_median=NaN raw_len_median=NaN
+roundtrip_runs_fixed_shrunk	none
+split_buggy_first	seed=1 raw=[7411368,5] shrunk=[2731,2] runs=1 shrinks=22
+split_buggy	seeds=100 num_runs=100 failed_seeds=100 runs_to_fail_median=1 runs_to_fail_min=1 runs_to_fail_max=3 shrinks_median=23 raw_len_median=NaN
+split_buggy_shrunk	distinct=19 top=[1,2]x81;[2749,2]x2;[2731,2]x1
+split_fixed	seeds=100 num_runs=100 failed_seeds=0 runs_to_fail_median=NaN runs_to_fail_min=NaN runs_to_fail_max=NaN shrinks_median=NaN raw_len_median=NaN
+split_fixed_shrunk	none
+time_examples_ms	0.005
+time_roundtrip_runs_fixed_ms	0.345
+time_split_fixed_ms	0.271
+go_test	PASS
+rapid	v1.3.0
+quick_roundtrip_plain	seeds=100 max_count=100 failed_seeds=9 count_median=52 len_median=40 len_min=26
+quick_roundtrip_plain_first	seed=2 count=4 len=31
+quick_roundtrip_runs	seeds=100 max_count=100 failed_seeds=100 count_median=1 len_median=262 len_min=17
+quick_roundtrip_runs_first	seed=1 count=1 len=345
+quick_split	seeds=100 max_count=100 failed_seeds=100 count_median=1 cents_median=4886457 cents_min=148540
+quick_split_first	seed=1 count=1 cents=7155986
+rapid_RoundtripPlain	seeds=20 failed_seeds=0 tests_before_fail= shrunk=none
+rapid_RoundtripRuns	seeds=20 failed_seeds=20 tests_before_fail=0,0,0,1,0,0,0,3,2,2,1,0,0,0,3,1,0,2,2,1 shrunk=roundtrip_"aaaaaaaaaa"x20
+rapid_Split	seeds=20 failed_seeds=20 tests_before_fail=0,1,0,0,1,0,3,1,0,2,1,0,0,0,0,1,0,0,0,1 shrunk=split_1/2_=_[1_1]x20
+snippet_go_test	PASS
+snippet_go_nightly	seed=20261208 quickchecks=10000 PASS
+actionlint	v1.7.12
+actionlint_result	findings=0
+workflow_sha256	ec1375b9e822ecda6188ee57e0c6311afb2d78a43ed2916492a50dd930d3f02e

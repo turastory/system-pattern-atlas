@@ -1,0 +1,31 @@
+# GitHub Actions workflow (.github/workflows/ci.yml) for a Go module. Every push to main, every
+# pull request and every merge queue group gets the same build: vet, compile, run the tests. A
+# merge queue tests each pull request on top of the ones ahead of it, so a change that merges
+# cleanly but breaks the build stops before it reaches main. timeout-minutes keeps a stuck run
+# from hiding a broken build; the XP guideline for the build itself is ten minutes.
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  merge_group:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Vet
+        run: go vet ./...
+      - name: Build
+        run: go build ./...
+      - name: Test
+        run: go test ./...

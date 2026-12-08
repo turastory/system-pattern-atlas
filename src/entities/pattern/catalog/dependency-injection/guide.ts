@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "테스트 대역",
+      slug: "test-double",
       reason: "함께 씁니다. 의존을 밖에서 받으므로 테스트에서 가짜 객체로 바꿔 끼우기 쉽습니다.",
     },
     {

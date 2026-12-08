@@ -1,0 +1,42 @@
+date	2026-12-08
+node	v24.21.0
+cpu	Apple M4 Pro
+vitest	5.1.1
+pact_js	17.1.4
+pact_core	20.2.0
+install_kb	14524
+consumer_pact	exit=0 tests=1 pass=1 fail=0 median_ms=13 runs=5
+pact_file	bytes=1619 spec=4.0 interactions=1 covers=GET_/orders/42 fields=currency,id,totalCents
+consumer_calls	count=2 calls=GET_/orders/:id,POST_/orders/:id/cancel
+v1_provider_unit	exit=0 tests=5 pass=5 fail=0 median_ms=21 runs=5
+v1_consumer_stub	exit=0 tests=2 pass=2 fail=0 median_ms=21 runs=5
+v1_real_call	exit=0 tests=2 pass=2 fail=0 median_ms=22 runs=5
+v1_stub_check	exit=0 tests=2 pass=2 fail=0 median_ms=20 runs=5
+v1_pact_verify	exit=0 tests=1 pass=1 fail=0 median_ms=235 runs=5
+v1_real_get	{"id":42,"total":"129.00 KRW"}
+v1_real_cancel	"order 42: cancelled"
+v1_pact_mismatch	none
+v2_provider_unit	exit=0 tests=5 pass=5 fail=0 median_ms=23 runs=5
+v2_consumer_stub	exit=0 tests=2 pass=2 fail=0 median_ms=21 runs=5
+v2_real_call	exit=1 tests=2 pass=1 fail=1 median_ms=22 runs=5
+v2_stub_check	exit=1 tests=2 pass=1 fail=1 median_ms=23 runs=5
+v2_pact_verify	exit=1 tests=1 pass=0 fail=1 median_ms=226 runs=5
+v2_real_get	{"id":42,"total":"NaN KRW"}
+v2_real_cancel	"order 42: cancelled"
+v2_pact_mismatch	Actual map is missing the following keys: totalCents
+v3_provider_unit	exit=0 tests=5 pass=5 fail=0 median_ms=21 runs=5
+v3_consumer_stub	exit=0 tests=2 pass=2 fail=0 median_ms=20 runs=5
+v3_real_call	exit=0 tests=2 pass=2 fail=0 median_ms=21 runs=5
+v3_stub_check	exit=0 tests=2 pass=2 fail=0 median_ms=20 runs=5
+v3_pact_verify	exit=0 tests=1 pass=1 fail=0 median_ms=226 runs=5
+v3_real_get	{"id":42,"total":"129.00 KRW"}
+v3_real_cancel	"order 42: cancelled"
+v3_pact_mismatch	none
+v4_provider_unit	exit=0 tests=5 pass=5 fail=0 median_ms=20 runs=5
+v4_consumer_stub	exit=0 tests=2 pass=2 fail=0 median_ms=21 runs=5
+v4_real_call	exit=1 tests=2 pass=1 fail=1 median_ms=25 runs=5
+v4_stub_check	exit=1 tests=2 pass=1 fail=1 median_ms=23 runs=5
+v4_pact_verify	exit=0 tests=1 pass=1 fail=0 median_ms=235 runs=5
+v4_real_get	{"id":42,"total":"129.00 KRW"}
+v4_real_cancel	"order 42: undefined"
+v4_pact_mismatch	none

@@ -1,0 +1,77 @@
+date	2026-12-08
+go	go1.26.0
+git	git version 2.54.0 (Apple Git-157)
+node	v24.21.0
+cpu	Apple M4 Pro (14 cores)
+steps	[{"Name":"Vet","Run":"go vet ./..."},{"Name":"Build","Run":"go build ./..."},{"Name":"Test","Run":"go test ./..."}]
+workflow_sha256	110dee884202c80044988c2046672cb48b51233459b1f1e4a11961cae8a818a3
+plan	{"ana":["rename price.Total to price.Sum","route /refunds","config MaxItems = 30","route /coupons","route /search"],"ben":["route /orders","test: an order just below the free shipping line pays shipping","route /carts","config ReturnDays        = 14","route /wishlist"],"cho":["report.DailyRevenue calling the price function","report.WeeklyRevenue calling the price function","route /reports","report.MonthlyRevenue calling the price function","report.YearlyRevenue calling the price function"],"dan":["config ShippingCents = 2500","route /users","config FreeShippingCents = 40000","route /admin","checkout.ItemCount"]}
+daily_merge_d1_ana	{"mode":"daily","day":1,"dev":"ana","changes":["d1 rename price.Total to price.Sum"],"oldestChangeDay":1,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d1_ben	{"mode":"daily","day":1,"dev":"ben","changes":["d1 route /orders"],"oldestChangeDay":1,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d1_cho	{"mode":"daily","day":1,"dev":"cho","changes":["d1 report.DailyRevenue calling the price function"],"oldestChangeDay":1,"conflicts":{},"builds":[{"green":false,"failedStep":"Vet","error":"vet: report/report.go:9:18: undefined: price.Total"},{"green":true,"failedStep":"","error":""}],"fixes":[{"file":"report/report.go","what":"price.Total to price.Sum","sites":1}]}
+daily_merge_d1_dan	{"mode":"daily","day":1,"dev":"dan","changes":["d1 config ShippingCents = 2500"],"oldestChangeDay":1,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d2_ana	{"mode":"daily","day":2,"dev":"ana","changes":["d2 route /refunds"],"oldestChangeDay":2,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d2_ben	{"mode":"daily","day":2,"dev":"ben","changes":["d2 test: an order just below the free shipping line pays shipping"],"oldestChangeDay":2,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d2_cho	{"mode":"daily","day":2,"dev":"cho","changes":["d2 report.WeeklyRevenue calling the price function"],"oldestChangeDay":2,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d2_dan	{"mode":"daily","day":2,"dev":"dan","changes":["d2 route /users"],"oldestChangeDay":2,"conflicts":{"server/routes.go":{"hunks":1,"ours":1,"theirs":1,"base":0}},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d3_ana	{"mode":"daily","day":3,"dev":"ana","changes":["d3 config MaxItems = 30"],"oldestChangeDay":3,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d3_ben	{"mode":"daily","day":3,"dev":"ben","changes":["d3 route /carts"],"oldestChangeDay":3,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d3_cho	{"mode":"daily","day":3,"dev":"cho","changes":["d3 route /reports"],"oldestChangeDay":3,"conflicts":{"server/routes.go":{"hunks":1,"ours":1,"theirs":1,"base":0}},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d3_dan	{"mode":"daily","day":3,"dev":"dan","changes":["d3 config FreeShippingCents = 40000"],"oldestChangeDay":3,"conflicts":{"config/config.go":{"hunks":1,"ours":2,"theirs":2,"base":0}},"builds":[{"green":false,"failedStep":"Test","error":"--- FAIL: TestDueChargesShippingJustBelowTheLine (0.00s)"},{"green":true,"failedStep":"","error":""}],"fixes":[{"file":"checkout/checkout_test.go","what":"order 49000 to 39000","sites":1}]}
+daily_merge_d4_ana	{"mode":"daily","day":4,"dev":"ana","changes":["d4 route /coupons"],"oldestChangeDay":4,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d4_ben	{"mode":"daily","day":4,"dev":"ben","changes":["d4 config ReturnDays        = 14"],"oldestChangeDay":4,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d4_cho	{"mode":"daily","day":4,"dev":"cho","changes":["d4 report.MonthlyRevenue calling the price function"],"oldestChangeDay":4,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d4_dan	{"mode":"daily","day":4,"dev":"dan","changes":["d4 route /admin"],"oldestChangeDay":4,"conflicts":{"server/routes.go":{"hunks":1,"ours":1,"theirs":1,"base":0}},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d5_ana	{"mode":"daily","day":5,"dev":"ana","changes":["d5 route /search"],"oldestChangeDay":5,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d5_ben	{"mode":"daily","day":5,"dev":"ben","changes":["d5 route /wishlist"],"oldestChangeDay":5,"conflicts":{"server/routes.go":{"hunks":1,"ours":1,"theirs":1,"base":0}},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d5_cho	{"mode":"daily","day":5,"dev":"cho","changes":["d5 report.YearlyRevenue calling the price function"],"oldestChangeDay":5,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_merge_d5_dan	{"mode":"daily","day":5,"dev":"dan","changes":["d5 checkout.ItemCount"],"oldestChangeDay":5,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+daily_branch_d1_ana	{"green":true,"failedStep":""}
+daily_branch_d1_ben	{"green":true,"failedStep":""}
+daily_branch_d1_cho	{"green":true,"failedStep":""}
+daily_branch_d1_dan	{"green":true,"failedStep":""}
+daily_branch_d2_ana	{"green":true,"failedStep":""}
+daily_branch_d2_ben	{"green":true,"failedStep":""}
+daily_branch_d2_cho	{"green":true,"failedStep":""}
+daily_branch_d2_dan	{"green":true,"failedStep":""}
+daily_branch_d3_ana	{"green":true,"failedStep":""}
+daily_branch_d3_ben	{"green":true,"failedStep":""}
+daily_branch_d3_cho	{"green":true,"failedStep":""}
+daily_branch_d3_dan	{"green":false,"failedStep":"Test"}
+daily_branch_d4_ana	{"green":true,"failedStep":""}
+daily_branch_d4_ben	{"green":true,"failedStep":""}
+daily_branch_d4_cho	{"green":true,"failedStep":""}
+daily_branch_d4_dan	{"green":true,"failedStep":""}
+daily_branch_d5_ana	{"green":true,"failedStep":""}
+daily_branch_d5_ben	{"green":true,"failedStep":""}
+daily_branch_d5_cho	{"green":true,"failedStep":""}
+daily_branch_d5_dan	{"green":true,"failedStep":""}
+daily_summary	{"merges":20,"conflictedMerges":5,"files":5,"hunks":5,"lines":12,"integrationBuilds":22,"redIntegrationBuilds":2,"red":[{"day":1,"dev":"cho","green":false,"failedStep":"Vet","error":"vet: report/report.go:9:18: undefined: price.Total"},{"day":3,"dev":"dan","green":false,"failedStep":"Test","error":"--- FAIL: TestDueChargesShippingJustBelowTheLine (0.00s)"}],"fixedSites":2,"branchBuilds":20,"greenBranchBuilds":19,"mainTree":"38bd1b4305630d45b4b5fef97cc5e7d7764a019c","mainBuild":true,"routes":10}
+weekly_merge_d5_ana	{"mode":"weekly","day":5,"dev":"ana","changes":["d1 rename price.Total to price.Sum","d2 route /refunds","d3 config MaxItems = 30","d4 route /coupons","d5 route /search"],"oldestChangeDay":1,"conflicts":{},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+weekly_merge_d5_ben	{"mode":"weekly","day":5,"dev":"ben","changes":["d1 route /orders","d2 test: an order just below the free shipping line pays shipping","d3 route /carts","d4 config ReturnDays        = 14","d5 route /wishlist"],"oldestChangeDay":1,"conflicts":{"server/routes.go":{"hunks":1,"ours":3,"theirs":3,"base":0}},"builds":[{"green":true,"failedStep":"","error":""}],"fixes":[]}
+weekly_merge_d5_cho	{"mode":"weekly","day":5,"dev":"cho","changes":["d1 report.DailyRevenue calling the price function","d2 report.WeeklyRevenue calling the price function","d3 route /reports","d4 report.MonthlyRevenue calling the price function","d5 report.YearlyRevenue calling the price function"],"oldestChangeDay":1,"conflicts":{"server/routes.go":{"hunks":1,"ours":6,"theirs":1,"base":0}},"builds":[{"green":false,"failedStep":"Vet","error":"vet: report/report.go:9:18: undefined: price.Total"},{"green":true,"failedStep":"","error":""}],"fixes":[{"file":"report/report.go","what":"price.Total to price.Sum","sites":4}]}
+weekly_merge_d5_dan	{"mode":"weekly","day":5,"dev":"dan","changes":["d1 config ShippingCents = 2500","d2 route /users","d3 config FreeShippingCents = 40000","d4 route /admin","d5 checkout.ItemCount"],"oldestChangeDay":1,"conflicts":{"config/config.go":{"hunks":1,"ours":3,"theirs":3,"base":0},"server/routes.go":{"hunks":1,"ours":7,"theirs":2,"base":0}},"builds":[{"green":false,"failedStep":"Test","error":"--- FAIL: TestDueChargesShippingJustBelowTheLine (0.00s)"},{"green":true,"failedStep":"","error":""}],"fixes":[{"file":"checkout/checkout_test.go","what":"order 49000 to 39000","sites":1}]}
+weekly_branch_d1_ana	{"green":true,"failedStep":""}
+weekly_branch_d1_ben	{"green":true,"failedStep":""}
+weekly_branch_d1_cho	{"green":true,"failedStep":""}
+weekly_branch_d1_dan	{"green":true,"failedStep":""}
+weekly_branch_d2_ana	{"green":true,"failedStep":""}
+weekly_branch_d2_ben	{"green":true,"failedStep":""}
+weekly_branch_d2_cho	{"green":true,"failedStep":""}
+weekly_branch_d2_dan	{"green":true,"failedStep":""}
+weekly_branch_d3_ana	{"green":true,"failedStep":""}
+weekly_branch_d3_ben	{"green":true,"failedStep":""}
+weekly_branch_d3_cho	{"green":true,"failedStep":""}
+weekly_branch_d3_dan	{"green":true,"failedStep":""}
+weekly_branch_d4_ana	{"green":true,"failedStep":""}
+weekly_branch_d4_ben	{"green":true,"failedStep":""}
+weekly_branch_d4_cho	{"green":true,"failedStep":""}
+weekly_branch_d4_dan	{"green":true,"failedStep":""}
+weekly_branch_d5_ana	{"green":true,"failedStep":""}
+weekly_branch_d5_ben	{"green":true,"failedStep":""}
+weekly_branch_d5_cho	{"green":true,"failedStep":""}
+weekly_branch_d5_dan	{"green":true,"failedStep":""}
+weekly_summary	{"merges":4,"conflictedMerges":3,"files":4,"hunks":4,"lines":28,"integrationBuilds":6,"redIntegrationBuilds":2,"red":[{"day":5,"dev":"cho","green":false,"failedStep":"Vet","error":"vet: report/report.go:9:18: undefined: price.Total"},{"day":5,"dev":"dan","green":false,"failedStep":"Test","error":"--- FAIL: TestDueChargesShippingJustBelowTheLine (0.00s)"}],"fixedSites":5,"branchBuilds":20,"greenBranchBuilds":20,"mainTree":"7de1f85fc6577495b82687068ef041d9c59803cd","mainBuild":true,"routes":10}
+untested_dan_d3	{"change":"config FreeShippingCents = 40000","green":true,"failedStep":"","error":""}
+actionlint	1.7.7
+actionlint_result	no findings

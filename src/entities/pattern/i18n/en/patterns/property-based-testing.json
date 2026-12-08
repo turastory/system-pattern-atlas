@@ -1,0 +1,12 @@
+{
+  "summary": "Write properties instead of examples and let generated inputs look for a counterexample.",
+  "description": "A way of testing that states a rule the code must follow for every input, such as a roundtrip or an invariant, and checks it on many generated inputs. It started with Koen Claessen and John Hughes's QuickCheck (2000) for Haskell; Hypothesis, fast-check, Go's testing/quick and rapid follow the same idea. When a property fails, the tool shows a counterexample. fast-check, Hypothesis and rapid shrink it to a small one; Go's testing/quick does not. How well it works depends on the generator: the inputs where the bug lives have to come up. A failure depends on the seed, so the seed has to be kept to replay it. Local runs on a run-length decoder and a cents split with edge-case bugs show example tests passing, generators that miss or find the bug across 100 seeds, shrinking to ten letters, and a replay from the reported seed.",
+  "aliases": [
+    "QuickCheck",
+    "fast-check",
+    "Hypothesis",
+    "property testing",
+    "PBT",
+    "generative testing"
+  ]
+}

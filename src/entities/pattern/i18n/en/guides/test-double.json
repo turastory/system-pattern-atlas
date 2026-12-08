@@ -1,0 +1,51 @@
+{
+  "origin": "A term Gerard Meszaros coined in his book xUnit Test Patterns. Martin Fowler explains it as the generic term for any case where you replace a production object for testing purposes, says to think stunt double, and sums up the five kinds Meszaros names: dummy, fake, stub, spy and mock.",
+  "whenToUse": [
+    "When the real dependency is slow or nondeterministic. Google Testing Blog suggests a fake when the real implementation takes minutes to start up or talks to an external machine that may not be available when the test runs. Software Engineering at Google writes that if using a real implementation is not feasible, the best option is often a fake.",
+    "When a state is hard to reach with the real implementation. Google Testing Blog says stubs are used when you need an object to return specific values to get your code under test into a certain state. This entry's TypeScript example uses a stub to return a disk-full error.",
+    "When a call has to be checked that leaves no visible state. Google Testing Blog says mocks are useful where there are no other visible state changes or return results to verify, such as making sure code reads from disk only once. Software Engineering at Google also keeps interaction testing for when you cannot perform state testing because you can't use a real implementation or a fake."
+  ],
+  "whenNotToUse": [
+    "When the test can use the real implementation. Software Engineering at Google makes the real implementations of the dependencies its first choice, because realistic tests give more confidence that the system works. Fowler describes the classical TDD style as using real objects if possible and a double if it's awkward to use the real thing.",
+    "When nothing makes sure the mock behaves like the real implementation. Google Testing Blog writes that when you tell a mock how to behave, the only assurance you get is that your code will work if your mocks behave exactly like your real implementations, and that the real implementations are likely to get out of sync with your mocks over time. In this entry's constructed example, after the store changed what an unknown account means, all 5 mock tests passed while 1 of the 2 real-store tests failed.",
+    "When the test ends up verifying implementation details such as call order. Fowler writes that mockist tests are more coupled to the implementation of a method, so changing the nature of calls to collaborators usually breaks them, and that this coupling interferes with refactoring. In this entry's constructed example, a refactoring that kept the behavior and only reordered the calls failed 3 of 5 mock tests and none of the 5 fake tests.",
+    "When one test needs more than one or two mocks. Google Testing Blog takes mocking out more than one or two classes, or one mock specifying more than one or two methods, as signs of overusing mocks. It suggests a hermetic local server started for the test or an in-memory fake instead."
+  ],
+  "cases": [
+    {
+      "title": "Google: the lesson of overusing mocking frameworks",
+      "scenario": "The test doubles chapter of Software Engineering at Google says it learned the danger of overusing mocking frameworks the hard way. Tests that leaned on mocks were easy to write but required constant effort to maintain while rarely finding bugs. An API owner who wants to change an API may find it mocked thousands or even tens of thousands of times across the codebase, with many of those mocks violating the API's contract. Google now prefers real implementations first and fakes next.",
+      "sourceLabel": "Software Engineering at Google, Chapter 13: Test Doubles",
+      "sourceUrl": "https://abseil.io/resources/swe-book/html/ch13.html"
+    },
+    {
+      "title": "Google Testing Blog: an overmocked payment processor test",
+      "scenario": "A payment processor test mocks the credit card server, the transaction manager and the payment, tells each call what to return, and verifies the pay call. The post shows that with a real credit card server the same test only checks the amount charged and is simpler and more useful, and suggests a hermetic local server or an in-memory fake when the real server can't be used.",
+      "sourceLabel": "Google Testing Blog, Testing on the Toilet: Don't Overuse Mocks (2013)",
+      "sourceUrl": "https://testing.googleblog.com/2013/05/testing-on-toilet-dont-overuse-mocks.html"
+    },
+    {
+      "title": "Go standard library: one TestFS for the fake and the real file system",
+      "scenario": "MapFS in testing/fstest is a simple in-memory file system for use in tests, and TestFS tests a file system implementation by opening and checking every file in it. In the Go 1.26.0 source, mapfs_test.go runs TestFS on a MapFS and os_test.go runs it on os.DirFS, which opens a real directory.",
+      "sourceLabel": "Go, package testing/fstest",
+      "sourceUrl": "https://pkg.go.dev/testing/fstest"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Dependency Injection",
+      "slug": "dependency-injection",
+      "reason": "Used together. Software Engineering at Google says code needs a seam that allows test doubles to be used, and that dependency injection is a common technique for introducing seams."
+    },
+    {
+      "name": "Hexagonal Architecture",
+      "slug": "hexagonal-architecture",
+      "reason": "Used together. Cockburn gives as the intent that an application can be developed and tested in isolation from its run-time devices and databases, with an adapter to a mock database that sits in memory as the example."
+    },
+    {
+      "name": "Contract Testing",
+      "slug": "contract-testing",
+      "reason": "Used together. Software Engineering at Google suggests checking that a fake behaves like the real implementation with contract tests run against both."
+    }
+  ]
+}

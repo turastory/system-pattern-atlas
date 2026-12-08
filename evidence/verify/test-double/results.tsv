@@ -1,0 +1,50 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+mockery	github.com/vektra/mockery/v3@v3.9.2
+config_sha256	c0e91f3438932a1cbab92f5b06a75346ce5c58d5bae2f96490831e526f513caf
+mockery_how	generated 2026-12-08 by mockery v3.9.2 (earlier run.sh); kept in the lab, not regenerated
+mockery_v1	generated sha256=2547317c7c88a38e9b9ab28c4a9c582e78804caa04a42d39f46f168b1340af2d
+mockery_v2-drift	generated sha256=2547317c7c88a38e9b9ab28c4a9c582e78804caa04a42d39f46f168b1340af2d
+mockery_v1-refactor	generated sha256=2547317c7c88a38e9b9ab28c4a9c582e78804caa04a42d39f46f168b1340af2d
+vet_v1	PASS
+vet_v2-drift	PASS
+vet_v1-refactor	PASS
+test_v1_contractfilestore	tests=3 failed=0 list=
+test_v1_contractfake	tests=3 failed=0 list=
+test_v1_mock	tests=5 failed=0 list=
+test_v1_fake	tests=5 failed=0 list=
+test_v1_real	tests=2 failed=0 list=
+test_v1_generated	tests=1 failed=0 list=
+elapsed_v1_store	0.426
+elapsed_v1_wallet	0.477
+test_v2-drift_contractfilestore	tests=3 failed=0 list=
+test_v2-drift_contractfake	tests=3 failed=0 list=
+test_v2-drift_mock	tests=5 failed=0 list=
+test_v2-drift_fake	tests=5 failed=2 list=DepositNewAccount,TransferToNewAccount
+test_v2-drift_real	tests=2 failed=1 list=DepositNewAccount
+test_v2-drift_generated	tests=1 failed=0 list=
+fail_v2-drift_fake_DepositNewAccount	store: account not found
+fail_v2-drift_fake_TransferToNewAccount	store: account not found
+fail_v2-drift_real_DepositNewAccount	store: account not found
+elapsed_v2-drift_store	0.518
+elapsed_v2-drift_wallet	0.527
+test_v1-refactor_contractfilestore	tests=3 failed=0 list=
+test_v1-refactor_contractfake	tests=3 failed=0 list=
+test_v1-refactor_mock	tests=5 failed=3 list=Transfer,TransferInsufficient,TransferToNewAccount
+test_v1-refactor_fake	tests=5 failed=0 list=
+test_v1-refactor_real	tests=2 failed=0 list=
+test_v1-refactor_generated	tests=1 failed=0 list=
+fail_v1-refactor_mock_Transfer	call 2: got Balance(lee), want SetBalance(kim, 700)
+fail_v1-refactor_mock_TransferInsufficient	unexpected call Balance(lee)
+fail_v1-refactor_mock_TransferToNewAccount	call 2: got Balance(park), want SetBalance(kim, 700)
+elapsed_v1-refactor_store	0.449
+elapsed_v1-refactor_wallet	0.342
+lines_mock_test.go	64
+lines_fake_test.go	84
+lines_real_test.go	33
+lines_generated_test.go	16
+lines_doubles_test.go	82
+lines_store_mock_test.go	116
+diff_v2-drift	store/fake.go:+5-1,store/store.go:+13-5,store/storetest/contract.go:+4-4
+diff_v1-refactor	wallet/wallet.go:+4-4

@@ -1,0 +1,5 @@
+{
+  "summary": "Any object that stands in for a real dependency in a test, such as a dummy, stub, spy, mock, or fake.",
+  "description": "Gerard Meszaros's generic term for any case where you replace a production object for testing purposes. Martin Fowler lists the five kinds: dummies fill parameter lists, stubs give canned answers, spies are stubs that record how they were called, mocks are pre-programmed with the calls they expect, and fakes have a working implementation with a shortcut. Only mocks insist on behavior verification. Local runs on a constructed Go wallet compare a hand-written mock, the store team's in-memory fake checked by the same contract tests as the real store, the real store and a mockery-generated stub: which suites caught a change in what the store returns for an unknown account, and which broke on a refactoring that only reordered calls.",
+  "aliases": ["test double", "mock", "stub", "fake", "spy", "dummy", "mock object"]
+}

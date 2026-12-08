@@ -1,0 +1,45 @@
+# Property tests on every pull request with a pinned seed, and a longer nightly run with a new
+# seed each night. The seed is logged, so a nightly failure can be replayed with QUICK_SEED.
+name: property-tests
+
+on:
+  pull_request:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "QUICK_SEED to replay a failure"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      # testing/quick's default: 100 cases per property, seed 1 (rle_test.go).
+      - run: go test -count=1 ./property-based-testing/...
+
+  nightly:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - name: 10,000 cases per property, a new seed each run
+        env:
+          QUICK_SEED: ${{ inputs.seed || github.run_id }}
+        run: |
+          echo "QUICK_SEED=$QUICK_SEED"
+          go test -count=1 -v -run 'Property' ./property-based-testing/... -quickchecks=10000

@@ -54,6 +54,7 @@
     },
     {
       "name": "Test Double",
+      "slug": "test-double",
       "reason": "Used together. A dependency that comes from outside is easy to replace with a fake object in a test."
     },
     {

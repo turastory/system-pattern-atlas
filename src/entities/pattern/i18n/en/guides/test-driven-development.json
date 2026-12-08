@@ -1,0 +1,51 @@
+{
+  "origin": "Martin Fowler writes that Kent Beck developed TDD in the late 1990s as part of Extreme Programming. Its three steps are often summarized as Red - Green - Refactor: red for a failing test, green for a passing one, and a last step that cleans up the structure.",
+  "whenToUse": [
+    "When you write code whose structure will change later. Fowler names self-testing code as TDD's most obvious benefit. In this entry's constructed example, the first try at rewriting the bowling score counted a perfect game as 190 instead of 300, and that one of the 7 behaviour tests failed at the commit.",
+    "When it isn't settled yet how the behaviour should be invoked. Beck explains that writing the test mostly settles interface decisions, and the implementation design waits for the refactoring step. The test acts as the code's first user.",
+    "When you keep code alive for long and defects are expensive. In a 2008 study by Nagappan and colleagues, three Microsoft teams using TDD had 60 to 90 percent lower pre-release defect density than similar teams, and an IBM team 40 percent lower. Management estimated that development took 15 to 35 percent longer."
+  ],
+  "whenNotToUse": [
+    "When tests are written against implementation details. Software Engineering at Google says the tests shouldn't need to change for pure refactorings. In this entry's record, the 2 tests of helper functions exported only to test them failed in a refactor where every behaviour test passed, because the functions were gone, and had to be deleted.",
+    "When tests can only be written by adding mocks and indirection for isolation. In the 2014 Is TDD Dead? conversations, David Heinemeier Hansson criticized mock-heavy TDD for damaging design for the sake of isolated unit tests. Beck said he rarely uses mocks and worried that those who do often find refactoring difficult.",
+    "When a coverage number becomes the goal. Fowler finds coverage useful for finding untested parts of a codebase but of little use as a numeric statement of how good the tests are, and says 100 percent would smell of tests written to make the coverage numbers happy. In this entry's record, 2 of 8 hand-made mutants survived tests that went through all 14 branches, and the one that raised the roll limit was a real gap with no test.",
+    "When the schedule matters more than defects. In the study by Nagappan and colleagues, management estimated that TDD added 15 to 35 percent to development time. This entry's record is one person playing a kata once and does not measure the time cost."
+  ],
+  "cases": [
+    {
+      "title": "Microsoft and IBM: four industrial teams using TDD",
+      "scenario": "Nagappan et al. compared three Microsoft teams using TDD (Windows, MSN, Visual Studio) with non-TDD teams under the same higher-level manager, and an IBM device driver team using TDD with the same group's earlier product. Pre-release defect density was 60 to 90 percent lower for the Microsoft teams and 40 percent lower for the IBM team. Management estimated that TDD added 15 to 35 percent to development time, and the teams felt reduced maintenance costs made up for it.",
+      "sourceLabel": "Nagappan, Maximilien, Bhat, Williams: Realizing quality improvement through test driven development (Empirical Software Engineering, 2008)",
+      "sourceUrl": "https://www.microsoft.com/en-us/research/wp-content/uploads/2009/10/Realizing-Quality-Improvement-Through-Test-Driven-Development-Results-and-Experiences-of-Four-Industrial-Teams-nagappan_tdd.pdf"
+    },
+    {
+      "title": "Is TDD Dead?: Beck, Fowler and Heinemeier Hansson in conversation",
+      "scenario": "Across five conversations in 2014, Heinemeier Hansson argued that mock-heavy TDD damages design through excessive indirection. Beck answered that if the same thing is tested multiple ways, that's coupling, and coupling costs. Fowler separated self-testing code from TDD and summed up that all three value self-testing code a lot.",
+      "sourceLabel": "Martin Fowler: Is TDD Dead? (2014)",
+      "sourceUrl": "https://martinfowler.com/articles/is-tdd-dead/"
+    },
+    {
+      "title": "Google: aiming for unchanging tests",
+      "scenario": "The unit testing chapter of Software Engineering at Google says the ideal test never needs to change unless the requirements of the system under test change. Pure refactorings, new features and bug fixes should leave existing tests alone, and only behaviour changes update them. To get there it advises testing via public APIs and testing state, not interactions.",
+      "sourceLabel": "Software Engineering at Google, Chapter 12: Unit Testing",
+      "sourceUrl": "https://abseil.io/resources/swe-book/html/ch12.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "YAGNI",
+      "slug": "yagni",
+      "reason": "Used together. TDD writes functional code only until the test passes, so fewer features get built ahead of need. Fowler writes that without self-testing code and continuous delivery, yagni turns from a beneficial practice into a curse."
+    },
+    {
+      "name": "Continuous Integration",
+      "slug": "continuous-integration",
+      "reason": "Used together. Fowler calls self-testing code a necessary prerequisite of Continuous Integration. TDD is one way to get such tests."
+    },
+    {
+      "name": "Test Double",
+      "slug": "test-double",
+      "reason": "Compared. Swapping dependencies for mocks and stubs isolates a unit, but Software Engineering at Google names over-reliance on mocking frameworks as the most common reason for problematic interaction tests."
+    }
+  ]
+}

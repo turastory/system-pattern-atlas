@@ -55,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "테스트 주도 개발",
+      slug: "test-driven-development",
       reason:
         "함께 씁니다. Fowler는 TDD에서 테스트가 통과할 때까지만 기능 코드를 쓰고 그 뒤 리팩터링한다고 설명하고, 자체 테스트 코드가 없으면 YAGNI가 이로운 실천에서 저주로 바뀐다고 씁니다.",
     },

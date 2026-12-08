@@ -1,0 +1,103 @@
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the test-double scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "계좌 저장소에 기대는 지갑과 네 가지 테스트 스위트 (만든 예)",
+    thumbTitle:
+      "저장소가 없는 계좌의 의미를 바꾸자 목 테스트는 모두 통과하고 실제 저장소와 페이크 테스트는 실패하는 모습",
+    wallet: "Wallet",
+    seamCall: "New(store, notifier, audit)",
+    real: "실제 구현",
+    ports: { store: "store.Store", notifier: "Notifier", audit: "Audit" },
+    seamSummary: (n: number) => `v1 지갑 테스트 ${n}개 모두 통과`,
+    kinds: {
+      dummy: "더미",
+      stub: "스텁",
+      spy: "스파이",
+      mock: "목",
+      fake: "페이크",
+    },
+    does: {
+      dummy: "자리만 채움",
+      stub: "정한 답",
+      spy: "호출 기록",
+      mock: "받을 호출 기대",
+      fake: "동작하는 구현",
+    },
+    kindsHead: "lab의 대역",
+    kindsSummary: "목만 받을 호출을 검증",
+    expected: "목의 기대",
+    actual: "v1 Transfer의 호출",
+    mockSummary: (n: number) => `기대한 호출 ${n}개, 순서까지 일치`,
+    states: {
+      v1: "v1",
+      "v2-drift": "v2: 없는 계좌는 ErrNotFound",
+      "v1-refactor": "v1 리팩터링: 잔액을 먼저 다 읽기",
+    },
+    suites: {
+      contractfilestore: "계약 / FileStore",
+      contractfake: "계약 / Fake",
+      mock: "목",
+      fake: "페이크",
+      real: "실제 FileStore",
+      generated: "생성한 스텁",
+    },
+    result: (failed: number, tests: number) =>
+      failed === 0 ? `${tests}/${tests} 통과` : `${failed}/${tests} 실패`,
+    driftSummary: "목은 통과, 실제 저장소는 실패",
+    sameMock: "생성한 StoreMock: 바이트 단위로 같음",
+    fakeSummary: "계약을 통과한 페이크가 깨진 길을 잡음",
+    refactorSummary: "동작은 같은데 목 테스트만 실패",
+    thumb: { mock: "목", real: "실제", fake: "페이크" },
+  },
+  en: {
+    title: "A wallet over an account store and four test suites (constructed example)",
+    thumbTitle:
+      "After the store changes what an unknown account means, the mock tests all pass while the real-store and fake tests fail",
+    wallet: "Wallet",
+    seamCall: "New(store, notifier, audit)",
+    real: "real one",
+    ports: { store: "store.Store", notifier: "Notifier", audit: "Audit" },
+    seamSummary: (n: number) => `all ${n} v1 wallet tests pass`,
+    kinds: {
+      dummy: "dummy",
+      stub: "stub",
+      spy: "spy",
+      mock: "mock",
+      fake: "fake",
+    },
+    does: {
+      dummy: "fills a slot",
+      stub: "canned answer",
+      spy: "records calls",
+      mock: "expects calls",
+      fake: "works, in memory",
+    },
+    kindsHead: "doubles in the lab",
+    kindsSummary: "only the mock verifies calls",
+    expected: "mock expects",
+    actual: "v1 Transfer calls",
+    mockSummary: (n: number) => `${n} expected calls, in order`,
+    states: {
+      v1: "v1",
+      "v2-drift": "v2: unknown account is ErrNotFound",
+      "v1-refactor": "v1 refactor: read both balances first",
+    },
+    suites: {
+      contractfilestore: "contract / FileStore",
+      contractfake: "contract / Fake",
+      mock: "mock",
+      fake: "fake",
+      real: "real FileStore",
+      generated: "generated stub",
+    },
+    result: (failed: number, tests: number) =>
+      failed === 0 ? `${tests}/${tests} pass` : `${failed}/${tests} fail`,
+    driftSummary: "mocks pass, the real store fails",
+    sameMock: "generated StoreMock: byte-identical",
+    fakeSummary: "the fake that passes the contract catches it",
+    refactorSummary: "same behavior, only mock tests fail",
+    thumb: { mock: "mock", real: "real", fake: "fake" },
+  },
+} as const satisfies Record<Locale, unknown>;

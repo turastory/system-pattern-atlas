@@ -31,6 +31,7 @@ export const STORY: Record<
       {
         term: "테스트 대역",
         gloss: "테스트에서 실제 의존 대신 끼워 넣는 가짜 객체입니다.",
+        slug: "test-double",
       },
       {
         term: "조립 지점",
@@ -124,6 +125,7 @@ export const STORY: Record<
       {
         term: "Test double",
         gloss: "A fake object a test puts in place of a real dependency.",
+        slug: "test-double",
       },
       {
         term: "Composition root",

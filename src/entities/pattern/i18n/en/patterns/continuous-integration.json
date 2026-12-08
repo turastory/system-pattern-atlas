@@ -1,0 +1,5 @@
+{
+  "summary": "Each developer merges work into the mainline at least daily, and every merge is verified by an automated build and tests.",
+  "description": "A practice where each member of a team merges their changes into the mainline together with their colleagues' changes at least daily, and every merge runs an integration build that compiles and tests the merged code. Kent Beck developed it as part of Extreme Programming in the 1990s. Merging small amounts of work often keeps textual conflicts small, and the integration build finds semantic conflicts that git merges cleanly. It rests on self-testing code. Local runs on a constructed Go shop replay four developers' five days of changes merged daily and merged after a week, counting the lines in conflict and when each broken build was found, with a GitHub Actions workflow checked by actionlint.",
+  "aliases": ["CI", "integration build", "mainline integration", "merge queue"]
+}

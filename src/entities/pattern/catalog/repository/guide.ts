@@ -62,6 +62,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "테스트 대역",
+      slug: "test-double",
       reason:
         "함께 씁니다. 리포지토리 인터페이스를 인메모리 페이크로 바꿔 DB 없이 도메인 로직을 테스트합니다. 페이크는 UNIQUE 같은 제약도 같은 규칙으로 흉내 내야 하고, SQL 구현은 실제 DB 통합 테스트로 따로 확인합니다.",
     },

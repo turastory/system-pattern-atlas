@@ -1,0 +1,50 @@
+{
+  "origin": "Ian Robinson set out consumer-driven contracts in Consumer-Driven Contracts, published on martinfowler.com in 2006. A provider contract is closed and complete, while a consumer contract holds only what that consumer uses, so it is open and incomplete. In a 2011 bliki entry Martin Fowler called a test that checks a test double against the real service an Integration Contract Test, and renamed it ContractTest in 2018.",
+  "whenToUse": [
+    "When services that deploy separately call each other's APIs. Robinson writes that consumer-driven contracts give the fine-grained insight and rapid feedback needed to plan changes, and that the provider has immediate insight into a breaking change. In this entry's recorded runs, a release that renamed totalCents passed the provider's unit tests and the consumer's stub tests, and Pact verification failed in the provider's build with Actual map is missing the following keys: totalCents.",
+    "When end-to-end tests that start every service are slow and flaky. The GOV.UK Pay team found end-to-end tests with every microservice in Docker Compose time-consuming and resource intensive, and moved to Pact. The Practical Test Pyramid says end-to-end tests are notoriously flaky, need a lot of maintenance and run slowly.",
+    "When hand-written stubs may drift from the real provider. Spring Cloud Contract names making the stubs a client uses do exactly what the server does as one of its purposes. This entry's TypeScript example builds a stub from the pact file, so the consumer's unit tests use the same answers the provider verifies."
+  ],
+  "whenNotToUse": [
+    "When the consumers can't be identified one by one. The Pact docs list APIs whose consumers can't be individually identified, such as public APIs, as a poor fit. Robinson also writes that the pattern applies within a single enterprise or a closed community of known services.",
+    "When the aim is to check the provider's functionality or performance. The Pact docs say functional testing of the provider is what the provider's own tests should do, and list performance and load testing as a poor fit too. A contract checks only the shape of the responses the consumer expects.",
+    "When the other team won't take the contract file and verify it. The Pact docs list APIs whose other team will not also use Pact as a poor fit. Robinson writes that the pattern adds a layer of complexity and protocol dependence to an already complex service infrastructure."
+  ],
+  "cases": [
+    {
+      "title": "GOV.UK Pay: from Docker Compose end-to-end tests to Pact",
+      "scenario": "End-to-end tests with every microservice in Docker Compose were time-consuming and resource intensive, so consumers now publish pacts to the Pact Broker and the pipeline asks whether versions are compatible before deploying. The hardest problem was circular dependencies between consumer and provider builds, and end-to-end tests kept running during the move.",
+      "sourceLabel": "GOV.UK Technology blog: Lessons learnt using contract testing in GOV.UK Pay (2019)",
+      "sourceUrl": "https://technology.blog.gov.uk/2019/01/29/lessons-learnt-using-contract-testing-in-gov-uk-pay/"
+    },
+    {
+      "title": "eBay Notification Platform: rewriting Spring Cloud Contract tests in Pact",
+      "scenario": "The team adopted contract testing to keep its APIs compatible with many consumers while they evolve, and rewrote its Spring Cloud Contract tests in Pact. It writes that the Pact Broker solved many drawbacks of the manually managed shared contract repository.",
+      "sourceLabel": "eBay Tech Blog: API Evolution with Confidence (2023)",
+      "sourceUrl": "https://innovation.ebayinc.com/tech/engineering/api-evolution-with-confidence-a-case-study-of-contract-testing-adoption-at-ebay/"
+    },
+    {
+      "title": "Spring Cloud Contract: WireMock stubs made from the contract",
+      "scenario": "One contract produces the provider-side tests and the HTTP stubs the consumer uses. WireMock is the default HTTP stub server, and the docs say the stubs can be trusted because the service you call created them and they were tested against the producer.",
+      "sourceLabel": "Spring Cloud Contract reference: Introducing Spring Cloud Contract",
+      "sourceUrl": "https://docs.spring.io/spring-cloud-contract/reference/getting-started/introducing-spring-cloud-contract.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Test Double",
+      "slug": "test-double",
+      "reason": "Tests the consumer against a stub that gives canned answers in place of the real provider. It is fast, but the stub keeps the answer from the day it was written, and in this entry's recorded runs it missed a renamed field."
+    },
+    {
+      "name": "Test Pyramid",
+      "slug": "test-pyramid",
+      "reason": "Leaves checks between services to the end-to-end tests at the top of the pyramid. They exercise the real call, but the Practical Test Pyramid says they are flaky and slow and need every service started."
+    },
+    {
+      "name": "Expand and Contract",
+      "slug": "expand-contract",
+      "reason": "Splits a breaking change into expand, migrate and contract, keeping the old and the new field side by side. Contract testing tells you a change breaks a consumer, and this changes things without breaking it, so the two are used together."
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "summary": "Each side checks the requests and responses agreed between two services in its own tests.",
+  "description": "A way to check that two services that deploy separately still work together, without starting both. Martin Fowler's contract test checks that a test double still answers like the real service. In Ian Robinson's consumer-driven contracts, the consumer writes the requests and responses it actually uses as tests, and the provider runs them in its own build, so a breaking change fails there before deploy. Pact does this in code: the consumer's test writes a pact file and the provider verifies it. The contract covers only the interactions the consumer wrote, and the file has to be shared between teams. Local runs with Pact JS on a small TypeScript consumer and provider show a renamed field passing both teams' own tests and failing provider verification, and a call left out of the contract breaking unnoticed.",
+  "aliases": ["consumer-driven contracts", "CDC", "Pact", "provider verification"]
+}

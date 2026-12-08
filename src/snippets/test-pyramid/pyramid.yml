@@ -1,0 +1,30 @@
+# GitHub Actions workflow (.github/workflows/tests.yml). The fast unit stage runs first; the
+# slower end-to-end stage starts only after it passes. `go test -short` skips tests that call
+# t.Skip when testing.Short() is true; `-run E2E` selects the end-to-end tests by name.
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: unit
+        run: go test -short ./...
+  e2e:
+    needs: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: e2e
+        run: go test -run E2E ./...

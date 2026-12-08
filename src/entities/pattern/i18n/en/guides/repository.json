@@ -48,6 +48,7 @@
     },
     {
       "name": "Test Double",
+      "slug": "test-double",
       "reason": "Used together. Swapping the repository interface for an in-memory fake tests domain logic without a database. The fake has to imitate constraints such as UNIQUE with the same rules, and the SQL implementation is checked separately by an integration test against a real database."
     },
     {

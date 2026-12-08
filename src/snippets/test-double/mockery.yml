@@ -1,0 +1,15 @@
+# mockery v3 config: generate a moq-style test double for store.Store into the wallet tests.
+# The generated StoreMock records every call (a spy) and answers through function fields (a stub).
+all: false
+template: matryer
+formatter: goimports
+force-file-write: true
+packages:
+  tdlab/store:
+    interfaces:
+      Store:
+        config:
+          dir: wallet
+          filename: store_mock_test.go
+          pkgname: wallet
+          structname: StoreMock

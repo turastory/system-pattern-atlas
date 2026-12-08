@@ -1,0 +1,61 @@
+{
+  "origin": "Martin Fowler writes that Kent Beck developed Continuous Integration as a practice as part of Extreme Programming in the 1990s. Fowler and Matthew Foemmel wrote up the experience of putting it in place on a major Thoughtworks project in 2000, and Fowler published a substantially revised version of the article in January 2024.",
+  "whenToUse": [
+    "When several people change the same codebase every day. Fowler writes that it's much easier to combine a few hours' work on a code base than to combine several days. In this entry's constructed example, the same five days of work merged daily left 12 lines in conflict, and merged at once on day 5 left 28.",
+    "When conflicts git cannot see must be found early. A conflict that merges cleanly and still breaks, such as a renamed function and a call to its old name, shows up only in a build and tests of the merged code. In this entry's record, merging daily found such conflicts the day they arose, and merging after a week found them on day 5 with 4 call sites to fix.",
+    "When the mainline should be ready to release at any time. Fowler cites the DORA research finding that teams have higher levels of performance when they have three or fewer active branches. A mainline merged daily is where Continuous Delivery starts."
+  ],
+  "whenNotToUse": [
+    "When there is no self-testing code. Fowler calls self-testing code a necessary prerequisite of Continuous Integration. In this entry's record, the same settings change on a state with no test at that boundary passed all three steps of the integration build.",
+    "When the team doesn't work on the product full-time, as in classical open source. Fowler finds Continuous Integration a fit for committed and skillful teams. In an open-source project with one or two maintainers working a few hours a week and many contributors, he writes, Continuous Integration isn't plausible, and that environment led to feature branches and pull requests.",
+    "When the integration build is slow or left broken. Fowler finds the XP guideline of a ten minute build perfectly within reason for most projects, and quotes Kent Beck: nobody has a higher priority task than fixing the build. Google's TAP also notes that batching changes together can obscure which change caused a failure.",
+    "When every merge has to wait for a review first. Fowler writes that finding a reviewer for a pull request, scheduling their time and waiting for feedback can easily take hours or days, breaking the timing that makes Continuous Integration work."
+  ],
+  "cases": [
+    {
+      "title": "Thoughtworks: fifty people building a couple of dozen times a day in 2000",
+      "scenario": "Fowler and Foemmel describe a Thoughtworks project where fifty people worked on around two hundred thousand lines of code and built a couple of dozen times a day. They considered daily builds a minimum, and moved their build from Jinx to the open-source tool Ant.",
+      "sourceLabel": "Martin Fowler, Matthew Foemmel: Continuous Integration (original version, 2000)",
+      "sourceUrl": "https://martinfowler.com/articles/originalContinuousIntegration.html"
+    },
+    {
+      "title": "Google TAP: presubmit and post-submit for more than 50,000 changes a day",
+      "scenario": "Google's TAP handles more than 50,000 unique changes and runs more than four billion individual test cases a day. Each team runs a fast subset of tests before submission, and a change that passes it has a 95%+ likelihood of passing the rest. After submission TAP runs every affected test, splits a failing batch into individual changes to find the culprit, and rolls a change back automatically when it has high confidence.",
+      "sourceLabel": "Software Engineering at Google, Chapter 23: Continuous Integration",
+      "sourceUrl": "https://abseil.io/resources/swe-book/html/ch23.html"
+    },
+    {
+      "title": "Google Takeout: presubmit sandboxes against nightly broken deploys",
+      "scenario": "Configuration problems broke Takeout's dev deploys nearly nightly. Sandboxed presubmit environments prevented 95% of servers broken by bad configuration and cut nightly deployment failures by 50%. Moving end-to-end tests to a two-hourly post-submit run cut the culprit set by 12 times.",
+      "sourceLabel": "Software Engineering at Google, Chapter 23: Continuous Integration",
+      "sourceUrl": "https://abseil.io/resources/swe-book/html/ch23.html"
+    },
+    {
+      "title": "GitHub merge queue: checking each change on top of the ones ahead",
+      "scenario": "A merge queue runs the required checks on a temporary branch that applies a pull request, together with the pull requests ahead of it, to the latest version of the target branch. When a check fails, the pull request is removed from the queue and the temporary branch is recreated for the rest. GitHub Actions workflows must trigger on the merge_group event.",
+      "sourceLabel": "GitHub Docs: Managing a merge queue",
+      "sourceUrl": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Continuous Delivery",
+      "slug": "continuous-delivery",
+      "reason": "Continuous Delivery builds on Continuous Integration. It connects the mainline, merged daily and verified by automated build and tests, to production through a deployment pipeline so it can ship at any time."
+    },
+    {
+      "name": "Test-Driven Development",
+      "slug": "test-driven-development",
+      "reason": "Used together. Continuous Integration presumes self-testing code, and TDD is one way to get it."
+    },
+    {
+      "name": "Feature Flag",
+      "slug": "feature-flag",
+      "reason": "Lets unfinished features merge daily while hidden. Fowler names feature flags and branch by abstraction as ways to hide work in progress."
+    },
+    {
+      "name": "Trunk-Based Development",
+      "reason": "Used together. Continuous Integration only happens when short branches merge into the mainline often. Fowler calls running builds on a feature branch semi-integration and keeps it apart from Continuous Integration."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "origin": "According to Martin Fowler, most people know the test pyramid from Mike Cohn, who described it as the Test Automation Pyramid in his 2009 book Succeeding with Agile. Cohn first drew it in conversation with Lisa Crispin in 2003-4, and Jason Huggins independently came up with the same idea around 2006. Google classifies tests by size instead of unit or integration: a single process (small), a single machine (medium), or anywhere (large).",
+  "whenToUse": [
+    "When end-to-end tests pile up and the suite gets slow and flaky. Fowler writes that tests running end-to-end through the UI are brittle, expensive to write, and time consuming to run. Ham Vocke writes that end-to-end tests are notoriously flaky and that their failure is quite often a false positive. In local runs of this entry's constructed example on one machine, one run of the cone suite with 14 end-to-end tests took a median 13020 µs and the pyramid suite 2280 µs. The lab's end-to-end tests call an in-process HTTP server with no browser, so they are far cheaper than real UI tests.",
+    "When a failing test doesn't point at where the cause is. Fowler advises replicating a bug exposed by a high-level test with a unit test before fixing it, and Vocke explains that lower-level tests narrow down errors. In this entry's constructed example, removing the discount cap in pricing failed 3 end-to-end tests in httpapi in the cone suite and none in pricing. The pyramid suite failed 2 unit tests in pricing.",
+    "When unit tests alone can't check how the parts connect. Fowler argues for an intermediate layer of tests through the service layer, and the Google Testing Blog suggests checking two units working together with a small integration test. In this entry's constructed example, the mostly-unit suite had 0 failing tests for a JSON field name bug and for a save-order bug; the pyramid suite failed 2 tests for each."
+  ],
+  "whenNotToUse": [
+    "When high-level tests are already fast, reliable and cheap to modify. Fowler writes that the pyramid rests on the assumption that broad-stack tests are expensive, slow and brittle, and that otherwise lower-level tests aren't needed. LMAX uses 10,000 end-to-end acceptance tests that finish in about 50 minutes as a primary form of quality control.",
+    "When unit tests mirror the internal structure. Then a pyramid shape still breaks tests on every refactoring. Vocke writes: don't reflect your internal code structure within your unit tests; test for observable behaviour instead. In this entry's constructed example, the unit suite with a test per helper function could not build its pricing package after a behaviour-preserving refactor, so 12 tests did not run.",
+    "When the layer names and ratios are followed as rules. Vocke writes that the original pyramid seems overly simplistic from a modern point of view and that its layer names can be misleading. Fowler thinks the disagreement with writers who prefer more integration tests is probably illusory, due to different definitions of unit test. Google calls its 80/15/5 a very rough guideline that differs by team."
+  ],
+  "cases": [
+    {
+      "title": "Google: about 80% unit, 15% integration, 5% end-to-end as a rough aim",
+      "scenario": "By test case count, Google aims for around 80% narrow-scoped unit tests, 15% integration tests and 5% end-to-end tests as a very rough guideline. As shapes to avoid it names the ice cream cone, with many end-to-end tests and few below, and the hourglass, with few integration tests in the middle.",
+      "sourceLabel": "Software Engineering at Google, Ch. 11 Testing Overview",
+      "sourceUrl": "https://abseil.io/resources/swe-book/html/ch11.html"
+    },
+    {
+      "title": "Google Testing Blog: a team relying on nightly end-to-end tests",
+      "scenario": "In a composite sketch based on real experiences, Mike Wacker describes a team relying on nightly end-to-end tests that finished its milestone a week late. Finding the root cause of a failing end-to-end test was painful, and developers waited until the next day to know whether a fix worked. The post suggests a 70/20/10 split of unit, integration and end-to-end tests as a first guess.",
+      "sourceLabel": "Mike Wacker, Just Say No to More End-to-End Tests (2015)",
+      "sourceUrl": "https://testing.googleblog.com/2015/04/just-say-no-to-more-end-to-end-tests.html"
+    },
+    {
+      "title": "LMAX: 10,000 end-to-end acceptance tests as primary quality control",
+      "scenario": "LMAX's 10,000 end-to-end acceptance tests run constantly through the day, complete in around 50 minutes including deploying and starting the servers, and must all pass before a version is releasable. Adrian Sutton writes that because of them the team is happy to radically restructure components in ways that require lots of changes to unit tests. Fowler's TestPyramid post links this experience as further reading.",
+      "sourceLabel": "Adrian Sutton, Making End-to-End Tests Work (2015)",
+      "sourceUrl": "https://www.symphonious.net/2015/04/30/making-end-to-end-tests-work/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Test Double",
+      "slug": "test-double",
+      "reason": "Used together. Vocke explains that a unit test typically replaces external collaborators with test doubles, and distinguishes solitary unit tests, which stub all collaborators, from sociable ones, which talk to real collaborators."
+    },
+    {
+      "name": "Contract Testing",
+      "slug": "contract-testing",
+      "reason": "Used together. Vocke explains that consumer-driven contract tests ensure that interfaces between teams are working at any time, and keep changes that break an interface from going live."
+    },
+    {
+      "name": "Continuous Delivery",
+      "slug": "continuous-delivery",
+      "reason": "Used together. Vocke advises putting the fast tests in the earlier stages of the deployment pipeline and the longer-running, broader-scoped ones later, and writes that stages are driven by speed and scope, not by the types of tests."
+    }
+  ]
+}
