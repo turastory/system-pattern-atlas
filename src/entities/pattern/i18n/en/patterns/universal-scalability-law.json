@@ -1,0 +1,5 @@
+{
+  "summary": "Contention and coherency costs can make throughput fall as nodes are added.",
+  "description": "Neil Gunther's model of throughput against concurrency: C(N) = N / (1 + α(N - 1) + βN(N - 1)). α is contention, waiting in line for shared resources; β is coherency, the delay of keeping data consistent, taken to arise for every pair of workers. With β at 0 it is Amdahl's law and throughput levels off below 1/α; with β above 0 throughput peaks at sqrt((1 - α)/β) and then falls. The coefficients are fitted by regression to measurements at several concurrency levels. Local runs of a Go benchmark at 1 to 10 workers on one shared machine compare a workload that shares nothing, one with a single lock and one whose lock holder touches every worker's cache lines, with USL and Amdahl fits and their errors.",
+  "aliases": ["USL", "Universal Scalability Law", "Gunther's law", "contention and coherency"]
+}

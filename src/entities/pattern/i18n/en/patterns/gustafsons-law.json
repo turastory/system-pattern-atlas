@@ -1,0 +1,5 @@
+{
+  "summary": "Grow the problem with the processors and the serial part's share shrinks, so speedup grows almost in proportion to the processors.",
+  "description": "John L. Gustafson's 1988 counterpoint to Amdahl's law. Amdahl fixes the problem size; Gustafson observes that the problem usually grows with the machine, so run time rather than problem size stays constant. With s' the serial share measured on the N-processor run, a single processor would need s' + (1 - s')N times as long, and the scaled speedup is N + (1 - N)s', a straight line. The two laws describe the same job once the serial fraction is measured on the same run. Local runs of a Go fork-join job on one shared machine compare a fixed-size job with one grown per worker, against Amdahl's and Gustafson's formulas.",
+  "aliases": ["scaled speedup", "weak scaling", "Gustafson-Barsis law", "Gustafson's law"]
+}

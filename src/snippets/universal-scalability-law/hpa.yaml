@@ -1,0 +1,25 @@
+# Cap the autoscaler below the replica count where a USL fit says throughput peaks.
+# A constructed example: a load test at 1, 2, 4, 6 and 8 replicas fitted alpha 0.03 and
+# beta 0.002 (usl.ts fitUsl). The peak is sqrt((1 - 0.03) / 0.002) = 22 replicas, so more
+# replicas than that would lower throughput. maxReplicas stays under it with room to spare, and
+# the fit is kept next to the cap so the next load test can update both.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+  annotations:
+    capacity.example.com/usl-fit: "alpha=0.03 beta=0.002 measured=1,2,4,6,8"
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  minReplicas: 2
+  maxReplicas: 16
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70

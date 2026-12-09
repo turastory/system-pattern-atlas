@@ -1,0 +1,48 @@
+{
+  "whenToUse": [
+    "When you estimate where throughput peaks from load-test measurements. Gunther describes fitting α and β by regression to a sparse set of load measurements, at least half a dozen data points, and estimating the load of maximum throughput from N = sqrt((1 - α)/β).",
+    "When you describe the shape of a bending throughput curve as contention and coherency. Gunther explains α as contention, waiting or queueing for shared resources, and β as the delay for data to become consistent, and writes that a non-zero β goes with throughput that goes retrograde. In this entry's coherent local run (one machine), the USL had a mean error of 3.9% and Amdahl alone 11.0%.",
+    "When you set an upper bound on threads or instances. Gunther et al. estimated the peak of memcached 1.2.8 at about 6.8 threads. This entry's hpa.yaml is a constructed example that sets maxReplicas to 16, below a fitted peak of 22."
+  ],
+  "whenNotToUse": [
+    "When there are only a few measurements, or they bunch at the low end. Fitting this entry's lock local run (one machine) on 1 to 4 workers only gave a curve with no peak, and from 5 workers on its error reached 124.5%. In Gunther et al.'s J2EE case, the peak estimated from the initial data, about 12,000 users, became about 2,000 after further measurements.",
+    "When you want the coefficients alone to decide what to fix. Holtman and Gunther write that the cause of what the measurements show cannot be given definitely without a more thorough investigation, and that the investigation is the job of the software architect or engineer, not the performance analyst. This entry's lock local run (one machine), code with a single lock, fitted α 0 and β 0.0205.",
+    "When you extrapolate a stretch that grows faster than N times. In 2011 Gunther et al. wrote that the queueing bound behind the USL excludes super-linear scaling. Later Gunther et al. handled superlinear Hadoop speedup with the USL and explained that the gain is as illusory as perpetual motion."
+  ],
+  "cases": [
+    {
+      "title": "memcached: a peak near 6.8 threads and a split mutex",
+      "scenario": "Gunther, Subramanyam and Parvu fitted the USL to memcached 1.2.8, 1.4.1 and 1.4.5, whose throughput all peaked between 6 and 7 threads. Release 1.2.8 gave α 0.0255, β 0.0210 and a peak at 6.8121. After the single mutex guarding the cache was split into one mutex per partition and the stats moved to a per-thread structure, another set of measurements showed the peak moving from 22 to 48 threads.",
+      "sourceLabel": "Gunther, Subramanyam, Parvu, A Methodology for Optimizing Multithreaded System Scalability on Multi-cores (arXiv:1105.4301)",
+      "sourceUrl": "https://arxiv.org/abs/1105.4301"
+    },
+    {
+      "title": "J2EE: a peak of 12,000 users from the first data became 2,000",
+      "scenario": "In the same chapter a J2EE application scaled almost linearly through 800 users, and the USL fitted to that data put the peak at about 12,000 users. Fitted again with data measured at higher load, the peak was about 2,000. The authors explain that the initial data held no information about a later scaling limit in the JVM.",
+      "sourceLabel": "Gunther, Subramanyam, Parvu, A Methodology for Optimizing Multithreaded System Scalability on Multi-cores (arXiv:1105.4301)",
+      "sourceUrl": "https://arxiv.org/abs/1105.4301"
+    },
+    {
+      "title": "WebSphere: benchmark throughput that goes retrograde",
+      "scenario": "Holtman and Gunther fit the USL to WebSphere benchmark throughput that goes retrograde, and write that such negative return on investment is not the exception but the norm. They show the behaviour changing around a load of 20 but state that the cause cannot be given definitely without a more thorough investigation of the architecture.",
+      "sourceLabel": "Holtman and Gunther, Getting in the Zone for Successful Scalability (arXiv:0809.2541)",
+      "sourceUrl": "https://arxiv.org/abs/0809.2541"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Amdahl's Law",
+      "reason": "Compared. It is the USL with β at 0. Throughput levels off below 1/α and never falls, so in this entry's coherent local run (one machine) its mean error was 11.0%."
+    },
+    {
+      "name": "Gustafson's Law",
+      "slug": "gustafsons-law",
+      "reason": "Compared. Gunther writes that Amdahl's law and Gustafson speedup are both corollaries of the USL. Growing the problem with the processors shrinks the serial part's share."
+    },
+    {
+      "name": "Horizontal and Vertical Scaling",
+      "slug": "horizontal-scaling",
+      "reason": "Used together. The USL estimates where throughput bends from contention and coherency as instances are added."
+    }
+  ]
+}

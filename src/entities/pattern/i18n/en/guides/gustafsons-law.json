@@ -1,0 +1,49 @@
+{
+  "origin": "From John L. Gustafson's Reevaluating Amdahl's Law in Communications of the ACM, 1988. Citing 1024-processor results at Sandia National Laboratories, he argued that the assumptions of Amdahl's argument do not fit massive parallelism, and he credited the scaled speedup formula to E. Barsis at Sandia.",
+  "whenToUse": [
+    "When the data or requests grow with the number of workers. Gustafson writes that a more powerful machine gets a larger problem, so it may be more realistic to assume that run time, not problem size, is constant. In this entry's local run (one machine) the speedup at 6 workers was 3.78 times at a fixed size and 5.25 times at a scaled size.",
+    "When you measure a parallel system's scalability by growing the problem. Gustafson writes that speedup should be measured by scaling the problem to the number of processors, not by fixing problem size. HPC Wiki describes weak scaling as measuring with the problem size per processor held constant.",
+    "When the serial fraction is measured on the parallel run. In the scaled speedup N + (1 - N)s', s' is the share of serial time spent on the parallel system. In this entry's local run (one machine) the formula with each run's s' stayed within 4.3% of the measurement up to 6 workers."
+  ],
+  "whenNotToUse": [
+    "When the problem size is fixed. Work of a set size, such as the latency of one request, is strong scaling, which HPC Wiki relates to Amdahl's law. In this entry's local run (one machine) the fixed-size job reached 4.02 times at 8 workers.",
+    "When the serial part grows with the problem. Gustafson takes it as a first approximation that serial parts such as program loading, serial bottlenecks and I/O do not grow with problem size. If that fails, s' grows with the workers and the line no longer holds.",
+    "When workers contend or keep data consistent with each other. Holtman and Gunther write that only the USL can predict retrograde scaling, and that truly linear speedup has turned out to be extremely difficult in practice. In this entry's local run (one machine), too, the scaled speedup at 8 workers was 5.75 times, 22% below the formula's 7.39."
+  ],
+  "cases": [
+    {
+      "title": "Sandia: 1016 to 1021 times on 1024 processors",
+      "scenario": "Gustafson reports speedups of 1021, 1020 and 1016 on a 1024-processor hypercube for three applications with serial fractions of 0.4 to 0.8 percent: beam stress analysis using conjugate gradients, baffled surface wave simulation using explicit finite differences, and unstable fluid flow using flux-corrected transport. The parallel portion grew with the problem by about 1024 times, while Amdahl's formula on the same machine gives 91 for a serial fraction of only 1%.",
+      "sourceLabel": "John L. Gustafson, Reevaluating Amdahl's Law, CACM 31(5) (1988)",
+      "sourceUrl": "https://course.ece.cmu.edu/~ece600/fall16/references/gustafson.pdf"
+    },
+    {
+      "title": "HPL: measure with the largest problem that fits in memory",
+      "scenario": "The HPL benchmark FAQ says to aim for the largest problem size fitting in memory, with 80% of total memory as a good first guess. It notes that for small problems the overhead of message passing and local indexing can be significant, and that HPL was designed to perform well for large problem sizes on hundreds of nodes and more.",
+      "sourceLabel": "Netlib, HPL Frequently Asked Questions",
+      "sourceUrl": "https://www.netlib.org/benchmark/hpl/faqs.html"
+    },
+    {
+      "title": "HPC Wiki: measure strong and weak scaling separately",
+      "scenario": "HPC Wiki relates strong scaling, more processors on a fixed problem, to Amdahl's law, and weak scaling, growing the problem with the processors, to Gustafson's law. It advises several independent runs per job size, averaged, and not using a multi-CPU run as the baseline.",
+      "sourceLabel": "HPC Wiki, Scaling",
+      "sourceUrl": "https://hpc-wiki.info/hpc/Scaling"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Amdahl's Law",
+      "reason": "Compared. With the problem size fixed, the serial fraction measured on one processor caps the speedup. For the same job, converting s' to one processor makes the two formulas give the same answer."
+    },
+    {
+      "name": "Universal Scalability Law",
+      "slug": "universal-scalability-law",
+      "reason": "Compared. Gunther shows Gustafson speedup to be a corollary of the USL, and the USL also draws where throughput bends or falls from contention and coherency."
+    },
+    {
+      "name": "Horizontal and Vertical Scaling",
+      "slug": "horizontal-scaling",
+      "reason": "Used together. A workload whose requests grow as instances are added is close to weak scaling. That entry's CPU-only run reached 2.97 times with 3 instances."
+    }
+  ]
+}

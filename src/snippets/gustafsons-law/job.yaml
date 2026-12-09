@@ -1,0 +1,27 @@
+# Weak scaling with an Indexed Job: every Pod processes one shard of the same size, so doubling
+# the data means doubling completions and parallelism, and the run time stays about the same.
+# The Job controller gives each Pod its shard number in the JOB_COMPLETION_INDEX environment
+# variable, from 0 to completions - 1.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: reindex
+spec:
+  completionMode: Indexed
+  completions: 8
+  parallelism: 8
+  backoffLimitPerIndex: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: worker
+          image: registry.example.com/reindex:1.4.0
+          args: ["--shards=8"]
+          env:
+            - name: ROWS_PER_SHARD
+              value: "2000000"
+          resources:
+            requests:
+              cpu: "1"
+              memory: 512Mi

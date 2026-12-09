@@ -1,0 +1,40 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+cores	total=14 performance=10 efficiency=4
+job	serial_rounds=700000 unit_rounds=7000 units_per_worker=840
+load_before	11.52 10.93 9.32
+lab_deterministic	count=10 cpu=1,2,4 PASS
+bench	reps=5 benchtime=10x cpus=1,2,4,6,8 one_process_per_cpu_and_rep
+gu/fixed	ns	1,2,4,6,8
+gu/fixed	samples	5
+gu/fixed	serial_fraction_1	0.1057
+gu/fixed	wall_ms	10.25,5.68,3.62,2.71,2.55
+gu/fixed	spread_pct	424.5,28.2,9.3,69.9,23.0
+gu/fixed	speedup	1.00,1.81,2.83,3.78,4.02
+gu/fixed	amdahl	1.00,1.81,3.04,3.92,4.60
+gu/fixed	amdahl_error_pct	0.0,0.2,7.3,3.9,14.4
+gu/fixed	amdahl_ceiling	9.5
+gu/scaled	ns	1,2,4,6,8
+gu/scaled	samples	5
+gu/scaled	wall_one_ms	10.08,19.16,37.73,56.09,74.64
+gu/scaled	wall_n_ms	10.08,10.14,10.36,10.69,12.97
+gu/scaled	spread_n_pct	12.7,8.0,4.8,320.3,18.2
+gu/scaled	serial_fraction_n	0.1080,0.1066,0.1048,0.1060,0.0867
+gu/scaled	speedup	1.00,1.89,3.64,5.25,5.75
+gu/scaled	gustafson	1.00,1.89,3.69,5.47,7.39
+gu/scaled	gustafson_error_pct	0.0,0.2,1.2,4.3,28.5
+gu/scaled	amdahl_same_s	1.00,1.81,3.04,3.92,4.60
+gu/scaled	serial_fraction_one_measured	0.1080,0.0569,0.0294,0.0211,0.0146
+gu/scaled	serial_fraction_one_converted	0.1080,0.0563,0.0284,0.0194,0.0117
+gu/scaled	weak_efficiency	1.00,0.99,0.97,0.94,0.78
+load_after	13.02 11.31 9.51
+snippet_go_test	count=10 cpu=1,2,4 PASS
+kubeconform	v0.8.0
+schema_url	https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.0-standalone-strict/job-batch-v1.json
+schema_sha256	967234ab9eb5477fd8e5538c83c85817a560aecc1aaf886fafbe8a4ac0972023
+schema_fetched	2026-12-08
+schema_sha256_now	967234ab9eb5477fd8e5538c83c85817a560aecc1aaf886fafbe8a4ac0972023
+kubeconform_job	exit=0 Valid=1 Invalid=0 Errors=0
+kubeconform_typo	exit=1 says=at_'/spec':_additional_properties_'parallelsim'_not_allowed
+kubeconform_completions_string	exit=1 says=at_'/spec/completions':_got_string,_want_null_or_integer
