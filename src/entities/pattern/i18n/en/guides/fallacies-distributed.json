@@ -1,0 +1,55 @@
+{
+  "origin": "According to Arnon Rotem-Gal-Oz's Fallacies of Distributed Computing Explained, Peter Deutsch, a Sun fellow at the time, drafted seven assumptions in 1994 and James Gosling added the eighth in 1997. The paper's security section says Deutsch introduced the fallacies in 1991, and its last section says the eighth came six years later, in 1997, so the year differs even within the paper. Gosling's web page lists all eight under Deutsch's name and gives no year.",
+  "whenToUse": [
+    "When you design a client that wraps remote calls. Rotem-Gal-Oz writes that messages and calls can get lost, so prepare to retry, acknowledge important messages, identify or ignore duplicates (or use idempotent messages), and not depend on message order. In this simulation the client without a timeout waited forever on 38 of 1,000 calls over a network that lost 2% of the messages.",
+    "When you retry calls with side effects, such as charges. The AWS Builders' Library writes that APIs with side effects aren't safe to retry unless they provide idempotency. In this simulation the client that retried without a key charged 19 of 1,000 calls twice.",
+    "When a design that passed on a LAN moves to a WAN or an external service. Rotem-Gal-Oz writes that latency can be relatively good on a LAN but deteriorates quickly in WAN and internet scenarios. In this simulation fetching 100 items in 100 calls took 51.80 ms on the LAN model and 4,179.84 ms on the WAN model."
+  ],
+  "whenNotToUse": [
+    "When the list is used as a prescription. The eight are a list of assumptions that tend to be wrong; they do not set a timeout or a number of retries. Rotem-Gal-Oz also says to weigh the risk of failure against the required investment when deciding on hardware and software redundancy.",
+    "When retries are taken to solve reliability. AWS writes that if each of five layers retries three times, the load on the database grows 243 times. In this simulation retries also raised the 99th percentile response time of completed calls from 58.68 ms to 252.46 ms.",
+    "When all eight get the same weight. Rotem-Gal-Oz finds the bandwidth fallacy not as strong as the others, and writes that most architects today are not naive enough to assume the network is homogeneous. Which assumptions matter most depends on where the system runs."
+  ],
+  "cases": [
+    {
+      "title": "GitHub 2012: private repositories shown to other users after a partition",
+      "scenario": "Kingsbury and Bailis collected public network failures, among them GitHub's September 2012 incident, in which a Pacemaker cluster split and two master elections were attempted at once without coordination. Data between MySQL and Redis went out of step, and some private repositories appeared on the wrong users' dashboards. The same post cites a data center study with an average of 5.2 device failures and 40.8 link failures per day.",
+      "sourceLabel": "Kyle Kingsbury and Peter Bailis, The network is reliable (2013)",
+      "sourceUrl": "https://aphyr.com/posts/288-the-network-is-reliable"
+    },
+    {
+      "title": "Stripe: idempotency keys that charge once across retries",
+      "scenario": "Stripe notes that accidentally calling a charge API twice double-charges the customer, so clients send a unique value with each request in the Idempotency-Key header. If a successful request's reply is lost to a broken connection, sending again with the same key gets the cached result. It recommends waiting proportionally to 2^n after n failures and adding random jitter.",
+      "sourceLabel": "Brandur Leach, Designing robust and predictable APIs with idempotency, Stripe (2017)",
+      "sourceUrl": "https://stripe.com/blog/idempotency"
+    },
+    {
+      "title": "Amazon: choose a timeout from an acceptable false timeout rate",
+      "scenario": "The AWS Builders' Library notes that waiting clients hold memory, threads and connections. Amazon first picks an acceptable rate of false timeouts (such as 0.1%) and then uses the matching latency percentile of the downstream service (p99.9) as the timeout. Retries are selfish, spending more server time to raise the client's chance of success, so they come with exponential backoff and jitter.",
+      "sourceLabel": "Marc Brooker, Timeouts, retries, and backoff with jitter, Amazon Builders' Library (2019)",
+      "sourceUrl": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "The basic answer to the first assumption. The gRPC service config definition says that if neither the config nor the application sets a timeout, the request has no deadline."
+    },
+    {
+      "name": "Idempotency Key",
+      "slug": "idempotency-key",
+      "reason": "Makes retries safe. In this simulation keyed retries cut duplicate charges from 19 to 0."
+    },
+    {
+      "name": "Network Partition",
+      "slug": "network-partition",
+      "reason": "The typical event that breaks the assumption that the network is reliable. Nodes split into groups that cannot talk to each other."
+    },
+    {
+      "name": "Law of Leaky Abstractions",
+      "slug": "leaky-abstractions",
+      "reason": "Wrapping a remote call as a local one does not hide its latency and failures. Spolsky names NFS and SMB, which treat remote files as local ones, as leaky abstractions."
+    }
+  ]
+}

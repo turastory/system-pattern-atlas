@@ -1,0 +1,22 @@
+date	2026-12-09
+go	go1.26.0
+cpu	Apple M4 Pro
+grpc_go	v1.85.0
+lab_test	PASS
+lab_same_on_cpu4	true
+lab_deterministic	count=10 cpu=1,2,4 PASS
+config	calls=1000 seed=1 one_way_ms=20 jitter_ms=10 attempt_timeout_ms=100 max_attempts=4 initial_backoff_ms=100 max_backoff_ms=1000 backoff_multiplier=2 deadline_ms=1500
+run_assume	calls=1000 ok=1000 hung=0 failed=0 attempts=1000 charges=1000 duplicates=0 charged_not_ok=0 p50_ms=49.91 p99_ms=58.42 max_ms=59.88 loss=0.00
+run_naive	calls=1000 ok=962 hung=38 failed=0 attempts=1000 charges=979 duplicates=0 charged_not_ok=17 p50_ms=49.91 p99_ms=58.68 max_ms=59.57 loss=0.02
+run_retry	calls=1000 ok=1000 hung=0 failed=0 attempts=1040 charges=1019 duplicates=19 charged_not_ok=0 p50_ms=50.12 p99_ms=252.46 max_ms=257.77 loss=0.02
+run_idempotent	calls=1000 ok=1000 hung=0 failed=0 attempts=1040 charges=1000 duplicates=0 charged_not_ok=0 p50_ms=50.12 p99_ms=252.46 max_ms=257.77 loss=0.02
+fetch_config	item_bytes=2048 request_bytes=200
+fetch_lan	one_way_ms=0.25 bytes_per_ms=125000 chatty_ms=51.80 batch_ms=2.14 all_ms=164.34
+fetch_wan	one_way_ms=20.00 bytes_per_ms=1250 chatty_ms=4179.84 batch_ms=204.00 all_ms=16424.16
+grpc_valid	ok
+grpc_broken_one_attempt	rejected: grpc: the provided default service config is invalid: invalid retry policy
+grpc_broken_no_codes	rejected: grpc: the provided default service config is invalid: invalid retry policy
+grpc_broken_zero_backoff	rejected: grpc: the provided default service config is invalid: invalid retry policy
+grpc_broken_timeout_unit	rejected: grpc: the provided default service config is invalid: malformed duration "1.5": missing seconds unit
+snippet_go_test	count=10 cpu=1,2,4 PASS
+config_sha256	450c7dfc0e5682d84231365081f3def348e67193b37cd1518daa39e583eb8cc4

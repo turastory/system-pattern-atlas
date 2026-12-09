@@ -1,0 +1,50 @@
+{
+  "origin": "From Joel Spolsky's The Law of Leaky Abstractions on Joel on Software, November 11, 2002. Starting from TCP, which sends data reliably on top of unreliable IP, he gave examples from two-dimensional array iteration, SQL, NFS and SMB, and C++ strings.",
+  "whenToUse": [
+    "When code on top of an abstraction is slow for no visible reason. Spolsky writes that when the SQL abstraction leaks you have to break out the query plan analyzer and study what it did wrong. In a local run on one machine shared with other jobs (SQLite), two queries returning the same rows took 0.0514 ms and 2.5318 ms, a 49 times difference.",
+    "When a remote resource is wrapped to look local. Spolsky writes that NFS and SMB, which treat remote files as local ones, leak, and that TCP cannot deliver a message once the cable is cut. In this simulation a link with 10% loss delivered every message in order, but p99 rose from 40 ms to 640 ms.",
+    "When you adopt a tool or framework and must decide how much to learn. Spolsky writes that abstractions save us time working but don't save us time learning, and that the only way to deal with the leaks competently is to learn about how the abstractions work."
+  ],
+  "whenNotToUse": [
+    "When it is used as a reason not to abstract. In the same essay Spolsky writes that abstractions let us deal with new orders of complexity, such as GUI and network programming. The law says leaks happen; it does not prescribe dropping abstractions.",
+    "When the size of a leak is guessed instead of measured. The law only says \"to some degree\". In a local run on one machine shared with other jobs, the column-order sum was 2.02 times slower on a 0.5 MiB matrix and 10.92 times slower on a 128 MiB one, so the same code leaked differently with data size.",
+    "When it is stretched to trivial abstractions or to every defect. Spolsky's sentence is about non-trivial abstractions, and in every one of his examples the layer the abstraction hides (virtual memory, query procedure, network, C++'s char*) shows through as slowness, failure or bizarre behavior. Code that is wrong regardless of the layer below is not among his examples."
+  ],
+  "cases": [
+    {
+      "title": "SQLite: a unary + that keeps a term off the index",
+      "scenario": "The SQLite documentation explains that a unary + before a column name is a no-op that generates no byte code but prevents the term from constraining an index. This can force another index, but the documentation calls it a last resort to get the performance you need and warns that the + also removes type affinity, which can change the meaning of a comparison.",
+      "sourceLabel": "SQLite, The SQLite Query Optimizer Overview, 8.1",
+      "sourceUrl": "https://www.sqlite.org/optoverview.html"
+    },
+    {
+      "title": "Drepper: a 76.6% faster matrix multiplication by transposing",
+      "scenario": "Ulrich Drepper explains that in a multiplication of two 1000 by 1000 double matrices the inner loop reads the second matrix down its columns, so memory is not read in order and each column costs 1000 non-sequential accesses. Reading a transposed copy in order cut the cycles to 23.4% of the original on an Intel Core 2, a 76.6% speed-up that more than made up for the copy.",
+      "sourceLabel": "Ulrich Drepper, Memory part 5: What programmers can do, LWN (2007)",
+      "sourceUrl": "https://lwn.net/Articles/255364/"
+    },
+    {
+      "title": "Rails: the N+1 queries an ORM hides",
+      "scenario": "The Rails guide shows code that loads 10 books with Book.limit(10) and prints each author's last name, running 1 query for the books and 10 for the authors, 11 in total. Eager loading with Book.includes(:author).limit(10) runs 2 queries.",
+      "sourceLabel": "Rails Guides, Active Record Query Interface, N + 1 Queries Problem",
+      "sourceUrl": "https://guides.rubyonrails.org/active_record_querying.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Fallacies of Distributed Computing",
+      "slug": "fallacies-distributed",
+      "reason": "Read together. Wrapping a remote call as a local one does not hide network latency and failures, and the eight fallacies list those assumptions."
+    },
+    {
+      "name": "N+1 Query",
+      "slug": "n-plus-one",
+      "reason": "A typical leaky abstraction. An ORM hides the queries, but the extra query per item shows up as cost."
+    },
+    {
+      "name": "Query Execution Plan",
+      "slug": "query-execution-plan",
+      "reason": "The tool for seeing where the SQL abstraction leaks. In the local run SQLite's EXPLAIN QUERY PLAN showed two queries with the same result as SEARCH and SCAN."
+    }
+  ]
+}

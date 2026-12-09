@@ -59,6 +59,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "새는 추상화의 법칙",
+      slug: "leaky-abstractions",
       reason:
         "ORM이 쿼리를 감춰도 쿼리 수 같은 성능 세부는 드러납니다. 지연 로딩은 코드에서 속성을 읽는 것처럼 보이지만 실제로는 왕복 한 번입니다.",
     },

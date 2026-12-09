@@ -47,6 +47,7 @@
     },
     {
       "name": "Law of Leaky Abstractions",
+      "slug": "leaky-abstractions",
       "reason": "Even when an ORM hides queries, performance details such as the query count leak through. Lazy loading looks like reading a property in code but costs a round trip."
     }
   ]

@@ -1,0 +1,5 @@
+{
+  "summary": "All non-trivial abstractions, to some degree, leak the details of what they hide.",
+  "description": "Joel Spolsky's 2002 law: all non-trivial abstractions, to some degree, are leaky. TCP gives a reliable stream on unreliable IP, yet lost packets show up as latency and a cut cable as a failed connection; reading an array in another order or writing a logically equivalent SQL query can change the cost many times over. A seeded model of a reliable stream over a lossy link, and local runs on one shared machine (a Go benchmark summing one matrix in row and column order, and SQLite plans for two queries returning the same rows) show the leaks with numbers.",
+  "aliases": ["leaky abstraction", "Spolsky's law", "law of leaky abstractions"]
+}

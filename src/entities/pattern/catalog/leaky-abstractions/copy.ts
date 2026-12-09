@@ -1,0 +1,66 @@
+import type { SceneId } from "@/entities/pattern/catalog/leaky-abstractions/simulation";
+import type { Locale } from "@/shared/i18n/locale";
+
+/** Words on the leaky-abstractions scenes and thumbnail, in both page languages. */
+export const COPY = {
+  ko: {
+    title: "새는 추상화 실행 기록",
+    header: {
+      stream: "손실 10% 링크 위의 메시지 8개(시뮬레이션)",
+      loss: "메시지 1,000개, 손실률별 지연(시뮬레이션)",
+      array: "같은 행렬의 합, 읽는 순서만 다름(로컬 실행)",
+      sql: "같은 행을 돌려주는 두 질의(로컬 실행, SQLite)",
+      summary: "같은 결과, 다른 비용",
+    } satisfies Record<SceneId, string>,
+    message: (n: number) => `메시지 ${n}`,
+    acked: (ms: string) => `확인 ${ms}ms`,
+    received: (list: string) => `받은 순서: ${list}`,
+    loss: (pct: string) => `손실 ${pct}%`,
+    p99: (ms: string) => `p99 ${ms}ms`,
+    broken: (acked: number) => `${acked}개 뒤 포기`,
+    neverArrived: "첫 메시지부터 포기",
+    rows: "행 우선",
+    columns: "열 우선",
+    us: (value: string) => `${value}µs`,
+    size: (n: number, mib: string) => `${n}x${n} (${mib}MiB)`,
+    times: (ratio: string) => `${ratio}배`,
+    planLabel: { plain: "customer_id = ?", plus: "+customer_id = ?" },
+    ms: (value: string) => `${value}ms`,
+    sameRows: (rows: number) => `둘 다 ${rows}행`,
+    summaryRow: {
+      stream: "손실 10%의 p99, 손실 0% 대비",
+      array: "열 우선 합, 행 우선 대비(4096)",
+      sql: "전체 스캔, 인덱스 탐색 대비",
+    },
+  },
+  en: {
+    title: "Leaky abstraction runs",
+    header: {
+      stream: "8 messages over a link with 10% loss (simulation)",
+      loss: "1,000 messages, latency by loss rate (simulation)",
+      array: "One matrix summed in two orders (local run)",
+      sql: "Same rows from two queries (local run, SQLite)",
+      summary: "Same result, different cost",
+    } satisfies Record<SceneId, string>,
+    message: (n: number) => `message ${n}`,
+    acked: (ms: string) => `acked ${ms} ms`,
+    received: (list: string) => `received: ${list}`,
+    loss: (pct: string) => `loss ${pct}%`,
+    p99: (ms: string) => `p99 ${ms} ms`,
+    broken: (acked: number) => `gave up after ${acked}`,
+    neverArrived: "gave up on the first",
+    rows: "row order",
+    columns: "column order",
+    us: (value: string) => `${value} µs`,
+    size: (n: number, mib: string) => `${n}x${n} (${mib} MiB)`,
+    times: (ratio: string) => `${ratio}x`,
+    planLabel: { plain: "customer_id = ?", plus: "+customer_id = ?" },
+    ms: (value: string) => `${value} ms`,
+    sameRows: (rows: number) => `${rows} rows from both`,
+    summaryRow: {
+      stream: "p99 at 10% loss over 0% loss",
+      array: "column-order sum over row order (4096)",
+      sql: "full scan over index search",
+    },
+  },
+} as const satisfies Record<Locale, unknown>;

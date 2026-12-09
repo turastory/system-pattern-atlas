@@ -1,0 +1,20 @@
+date	2026-12-09
+go	go1.26.0
+node	v24.21.0
+cpu	Apple M4 Pro
+cores	total=14 performance=10 efficiency=4
+caches	l1d=131072 l2=16777216 cacheline=128 memory=51539607552
+load_before	24.37 25.63 29.78
+lab_deterministic	count=10 cpu=1,2,4 PASS
+bench	reps=5 benchtime=20x one_process_per_rep
+sum_n256	mib=0.5 samples=5 rows_us=25.7 columns_us=51.8 ratio=2.02 rows_samples_us=25.0,25.7,32.4,27.6,23.9 columns_samples_us=56.5,49.5,56.1,51.8,44.3 same_sum=true
+sum_n1024	mib=8.0 samples=5 rows_us=415.3 columns_us=1456.0 ratio=3.51 rows_samples_us=420.4,413.5,489.5,415.3,380.3 columns_samples_us=2216.6,1177.3,2303.2,1456.0,1208.9 same_sum=true
+sum_n4096	mib=128.0 samples=5 rows_us=6864.8 columns_us=74995.5 ratio=10.92 rows_samples_us=8166.3,6755.9,7410.8,6864.8,6611.6 columns_samples_us=73542.5,74995.5,84081.5,88266.6,57344.6 same_sum=true
+load_after	28.56 26.47 29.98
+snippet_go_test	count=10 cpu=1,2,4 PASS
+sqlite_plan_test	PASS
+sqlite	3.53.4
+sql_rows	rows=100000 customers=1000
+sql_by_customer	plan=SEARCH orders USING INDEX orders_customer (customer_id=?) median_ms=0.0514 samples_ms=0.0487,0.0495,0.0514,0.0529,0.0694
+sql_by_customer_plus	plan=SCAN orders median_ms=2.5318 samples_ms=2.3887,2.5265,2.5318,2.5445,2.6078
+plan_sql_sha256	c650e5ebb87a111b299b8a6f37fb7742a515d0b6eee33d362cf20a1fb0879459

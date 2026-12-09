@@ -1,0 +1,10 @@
+{
+  "summary": "Eight false assumptions that designers of distributed systems are likely to make, such as \"the network is reliable\" and \"latency is zero\".",
+  "description": "Eight assumptions about the network that prove wrong in the long run, as Arnon Rotem-Gal-Oz explains them: Peter Deutsch drafted seven at Sun in 1994 and James Gosling added the eighth in 1997. A client written as if they held works on a test network and breaks in production: lost messages leave calls waiting forever, retries charge twice, and fine-grained calls pay a round trip each. A seeded simulation run inside go test makes 1,000 charge calls over a fake network that loses 2% of the messages, with a naive client, a client with a timeout and retries, and one that adds an idempotency key.",
+  "aliases": [
+    "8 fallacies",
+    "fallacies of distributed systems",
+    "Deutsch's fallacies",
+    "network is reliable"
+  ]
+}
