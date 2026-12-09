@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "잦은 I/O",
+      slug: "chatty-io",
       reason:
         "N+1은 DB 쿼리에서 나타나는 잦은 I/O입니다. Azure 아키텍처 센터는 ORM이 자식 레코드를 하나씩 가져오면 문제가 가려진다며 이를 N+1 문제라 부르고, 요청을 더 크고 적게 묶으라고 권합니다.",
     },

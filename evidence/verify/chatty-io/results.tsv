@@ -1,0 +1,23 @@
+date	2026-12-09
+go	go1.26.0
+node	v24.21.0
+cpu	Apple M4 Pro
+cores	total=14
+load_before	6.13 8.09 10.25
+snippet_go_test	count=10 cpu=1,2,4 PASS
+bench	reps=5 benchtime=20x one_process_per_rep users=100
+http_0s_one-by-one	median_ms=4.467 requests_per_op=100.0 samples_ms=4.141,4.445,4.467,4.583,5.960
+http_0s_concurrent-10	median_ms=1.434 requests_per_op=100.0 samples_ms=1.399,1.425,1.434,1.508,1.886
+http_0s_batched	median_ms=0.126 requests_per_op=1.000 samples_ms=0.091,0.108,0.126,0.127,0.148
+http_1ms_one-by-one	median_ms=140.475 requests_per_op=100.0 samples_ms=129.894,131.283,140.475,144.064,148.764
+http_1ms_concurrent-10	median_ms=15.556 requests_per_op=100.0 samples_ms=12.870,15.150,15.556,16.464,17.445
+http_1ms_batched	median_ms=1.614 requests_per_op=1.000 samples_ms=1.287,1.297,1.614,1.854,2.281
+load_after	7.00 8.16 10.21
+sqlite_test	PASS
+sqlite	3.53.4
+sql_rows	users=10000
+sql_one_by_one_n100	statements=100 median_ms=0.0628 samples_ms=0.0609,0.0613,0.0628,0.0630,0.0667
+sql_together_n100	statements=1 median_ms=0.0476 samples_ms=0.0474,0.0474,0.0476,0.0487,0.0493
+sql_one_by_one_n1000	statements=1000 median_ms=0.6588 samples_ms=0.6333,0.6430,0.6588,0.6644,0.7103
+sql_together_n1000	statements=1 median_ms=0.4527 samples_ms=0.4242,0.4526,0.4527,0.4606,0.4678
+sql_sha256	143c8aa7665010fee8b899816b300ac4a5e12b6f3dac7ea1c913b9abf9ac47de

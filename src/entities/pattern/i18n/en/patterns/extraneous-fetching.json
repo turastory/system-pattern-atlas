@@ -1,0 +1,5 @@
+{
+  "summary": "Fetching more rows and columns than needed and filtering or aggregating in the application, so I/O and latency grow.",
+  "description": "An antipattern where an operation retrieves more data than it needs, such as every column with SELECT * or every row to filter or sum in application memory, adding I/O overhead and reducing responsiveness. The Azure Architecture Center notes it is often an overcorrection for chatty I/O, and the fix is to select only the needed columns, filter with WHERE and aggregate in the database. Local runs on one machine with SQLite compare the bytes the database returned and the time for the same answers fetched whole or asked for.",
+  "aliases": ["over-fetching", "SELECT *", "client-side filtering"]
+}

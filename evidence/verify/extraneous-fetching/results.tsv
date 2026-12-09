@@ -1,0 +1,17 @@
+date	2026-12-09
+go	go1.26.0
+node	v24.21.0
+cpu	Apple M4 Pro
+cores	total=14
+load_before	8.58 10.15 10.14
+snippet_go_test	count=10 cpu=1,2,4 PASS
+sqlite_test	PASS
+sqlite	3.53.4
+sql_data	products=10000 categories=100 description_chars=1000 orders=100000
+sql_names_on_client	rows=10000 bytes=10458894 json_bytes=3379 plan=SCAN products median_ms=11.5439 samples_ms=10.7219,11.2347,11.5439,11.7875,12.3038
+sql_names_all_columns	rows=100 bytes=104589 json_bytes=3379 plan=SEARCH products USING INDEX products_category_name (category=?) median_ms=0.1193 samples_ms=0.1158,0.1163,0.1193,0.1281,0.1453
+sql_names_in_category	rows=100 bytes=1989 json_bytes=3379 plan=SEARCH products USING COVERING INDEX products_category_name (category=?) median_ms=0.0524 samples_ms=0.0503,0.0509,0.0524,0.0525,0.0539
+sql_total_on_client	rows=100000 bytes=800000 json_bytes=10 plan=SCAN orders median_ms=28.2770 samples_ms=27.3413,27.9870,28.2770,28.5122,28.9044
+sql_total_due	rows=1 bytes=8 json_bytes=10 plan=SCAN orders median_ms=2.1220 samples_ms=2.0843,2.1202,2.1220,2.1456,2.1542
+sql_sha256	0bdeca52f8e7bd3e421613a57b94ac53b124d20898b516c429b04ce228df89b2
+load_after	8.62 10.13 10.13

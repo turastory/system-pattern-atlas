@@ -43,6 +43,7 @@
     },
     {
       "name": "Chatty I/O",
+      "slug": "chatty-io",
       "reason": "N+1 is chatty I/O in database queries. The Azure Architecture Center says an ORM can mask the problem by fetching child records one at a time, calls this the N+1 problem, and recommends packaging requests into larger, fewer ones."
     },
     {

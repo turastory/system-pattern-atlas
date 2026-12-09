@@ -68,6 +68,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "불필요한 데이터 조회",
+      slug: "extraneous-fetching",
       reason:
         "애그리거트를 통째로 읽는 인터페이스라 필요 없는 행과 열까지 읽기 쉽습니다. Microsoft는 작업에 필요한 것보다 많은 데이터를 읽는 것을 이 안티패턴으로 설명합니다. 이 항목의 기록에서 findAll은 화면 50줄을 위해 주문 1,000행을 읽었습니다.",
     },

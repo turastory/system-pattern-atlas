@@ -1,0 +1,5 @@
+{
+  "summary": "Too many small requests, so the round trips add up.",
+  "description": "An antipattern where an operation sends many small I/O requests, such as a remote call per property or a query per item, and the overhead of each request adds up into high latency and low throughput. The Azure Architecture Center names treating remote objects like local ones and reading records one request at a time as common causes, and the fix as packaging the data into larger, fewer requests. A fixed-latency model and local runs on one machine (a Go client over loopback HTTP, and SQLite in the same process) compare per-item calls, concurrent calls and batches.",
+  "aliases": ["chatty service", "chatty interface", "fine-grained remote calls"]
+}

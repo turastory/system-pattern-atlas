@@ -1,0 +1,54 @@
+{
+  "whenToUse": [
+    "When the data the database returns is much larger than the response sent to the client. The Azure Architecture Center recommends tracking this ratio. In the Azure example the database returned 80,503 bytes per request while the response held 19,855 bytes. In a local run on one machine that other work was also using (SQLite), the database returned 10,458,894 bytes for a 3,379-byte JSON response.",
+    "When application code filters or sums after a SELECT *. Azure says requests retrieving a large number of fields are sometimes the result of a poorly designed SELECT * query, and requests retrieving many entities may be a sign that the application isn't filtering data correctly. In Entity Framework, a call to AsEnumerable is a hint that filtering happens on the client, not in the database.",
+    "When latency, throughput and contention get worse together under load. Azure lists high latency, low throughput, contention in the data store, and failures from timeouts returning HTTP 500 or 503 as symptoms. It says to look for frequent, large I/O requests to the same resource and operations that frequently receive large volumes of data over the network."
+  ],
+  "whenNotToUse": [
+    "When the operation does not run under stress and is not time critical. Azure says such a slow operation isn't necessarily a problem as long as it doesn't hurt other important operations, with monthly operational statistics run as a low-priority batch as its example.",
+    "When the database is not designed for the processing. Azure says offloading processing to the database isn't always the best option, since most databases aren't designed to act as general-purpose application engines, and points to the Busy Database antipattern.",
+    "When a column left out is read later anyway. The Django documentation warns that columns left out with defer or only are fetched with a separate query if used, a pessimization when used inappropriately. Because the database reads most non-text data of a row anyway, it says not to defer fields aggressively without profiling.",
+    "When fetching less multiplies the requests. Azure's chatty I/O page says to weigh the number of requests against how much each one retrieves, based on the actual usage patterns."
+  ],
+  "cases": [
+    {
+      "title": "Azure Architecture Center: every column and a client-side total",
+      "scenario": "Selecting only the needed columns cut the response time from about 4 seconds to 1.3 seconds. A method that used Entity Framework to fetch every column of every product and return only Id and Name was changed to select the two columns in the database; under the same load of 400 concurrent users, throughput went from 100 to 350 requests per second. A method that fetched every order amount and summed it in memory moved the SUM into the database, cutting the data retrieved per request from over 280 KB to 53 bytes.",
+      "sourceLabel": "Azure Architecture Center: Extraneous Fetching antipattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/"
+    },
+    {
+      "title": "Rails Active Record: select and pluck",
+      "scenario": "ActiveRecord::Relation selects every column by default. It uses select *, and select picks a subset. Reading an attribute that was not selected raises ActiveModel::MissingAttributeError. pluck converts the result directly into a Ruby Array without constructing ActiveRecord objects, which can mean better performance for a large or frequently-run query.",
+      "sourceLabel": "Rails Guides: Active Record Query Interface",
+      "sourceUrl": "https://guides.rubyonrails.org/active_record_querying.html"
+    },
+    {
+      "title": "Django: database work in the database",
+      "scenario": "Django recommends filtering and aggregating in the database. Its performance documentation says to filter with filter and exclude and to aggregate with annotate. When model objects are not needed it suggests values() for plain dicts, and QuerySet.count() instead of len(queryset) when only the count is wanted.",
+      "sourceLabel": "Django docs: Database access optimization",
+      "sourceUrl": "https://docs.djangoproject.com/en/5.2/topics/db/optimization/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Chatty I/O",
+      "slug": "chatty-io",
+      "reason": "The opposite mistake. Azure explains that retrieving all the data an application might need, to minimize I/O requests, is often the result of overcompensating for chatty I/O."
+    },
+    {
+      "name": "Covering Index",
+      "slug": "covering-index",
+      "reason": "Choosing only the needed columns lets the index alone answer. In a local run on the same machine (SQLite), SELECT * took 0.1193 ms and SELECT id, name answered from a covering index took 0.0524 ms."
+    },
+    {
+      "name": "Keyset Pagination",
+      "slug": "keyset-pagination",
+      "reason": "Fetches an unbounded list a fixed number of rows at a time. Azure recommends pagination for such queries."
+    },
+    {
+      "name": "Busy Database",
+      "reason": "The opposite problem when too much processing moves into the database. Azure says to offload processing only when the database is designed or optimized for it."
+    }
+  ]
+}

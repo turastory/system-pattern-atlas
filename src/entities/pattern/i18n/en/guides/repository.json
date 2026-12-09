@@ -53,6 +53,7 @@
     },
     {
       "name": "Extraneous Fetching",
+      "slug": "extraneous-fetching",
       "reason": "An interface that loads whole aggregates makes it easy to read rows and columns the screen doesn't need. Microsoft describes retrieving more data than a business operation needs as this antipattern. In this entry's recorded run, findAll read 1,000 order rows for a screen of 50 lines."
     }
   ]
