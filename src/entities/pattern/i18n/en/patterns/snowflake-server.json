@@ -1,0 +1,5 @@
+{
+  "summary": "A server built up by hand until it can no longer be rebuilt or copied exactly.",
+  "description": "An antipattern where production servers are patched, upgraded and reconfigured by hand until each one is unique. Hand-applied changes miss servers and hotfixes go unrecorded, so the servers drift from each other and from any record, and a failed server cannot be rebuilt as it was. The fix is to declare the whole configuration in version control and build servers from it: re-apply it with configuration synchronization, rebuild servers regularly as phoenix servers, or never change a running server and replace it from the definition (immutable servers). A seeded simulation run inside go test sends the same 48 changes to 8 constructed servers run by hand, with synchronization, as phoenix servers and as immutable servers, and kubeconform shows that schema validation accepts a hand-edited Deployment that a drift check catches.",
+  "aliases": ["configuration drift", "hand-configured server", "pet server", "snowflake"]
+}

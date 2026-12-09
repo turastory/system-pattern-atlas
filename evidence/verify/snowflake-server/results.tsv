@@ -1,0 +1,28 @@
+date	2026-12-09
+go	go1.26.0
+cpu	Apple M4 Pro
+lab_test	PASS
+lab_same_on_cpu4	true
+lab_deterministic	count=10 cpu=1,2,4 PASS
+config	seed=1 servers=8 events=48 keys=12 recipe_keys=8 planned_share=0.5 miss_share=0.1 sync_every=4 rebuild_every=16
+run_hand	planned=20 hotfixes=28 missed=20 reverted=0 rebuilt=0 final_distinct=8 final_drifted=8 final_cells=22 peak_distinct=8 peak_cells=27 all_distinct_at=13 rebuild_steps=20 rebuild_automated=false differs_total=22 differs_min=1 differs_max=5 unrecorded_total=14
+series_hand_distinct	1,2,3,4,5,4,4,4,5,6,7,7,7,8,8,8,8,7,7,7,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+series_hand_cells	0,1,2,3,4,4,3,4,5,6,7,8,7,8,9,8,9,7,8,8,10,11,12,12,13,12,13,13,14,15,16,16,15,17,17,18,19,20,21,23,23,24,25,25,25,26,27,24,22
+run_sync	planned=20 hotfixes=28 missed=0 reverted=19 rebuilt=0 final_distinct=8 final_drifted=7 final_cells=7 peak_distinct=8 peak_cells=9 all_distinct_at=31 rebuild_steps=1 rebuild_automated=true differs_total=7 differs_min=0 differs_max=1 unrecorded_total=7
+series_sync_distinct	1,2,3,4,1,1,1,2,3,3,4,5,3,4,5,5,5,5,5,5,5,6,7,7,6,6,6,6,6,6,7,8,7,7,7,7,7,7,8,8,7,7,8,8,8,8,8,8,8
+series_sync_cells	0,1,2,3,0,0,0,1,2,2,3,4,2,3,4,4,4,4,5,5,4,5,6,6,5,5,6,6,5,5,6,7,6,6,7,8,6,7,8,8,6,6,7,7,7,8,9,8,7
+run_phoenix	planned=20 hotfixes=28 missed=0 reverted=16 rebuilt=24 final_distinct=3 final_drifted=2 final_cells=2 peak_distinct=5 peak_cells=4 all_distinct_at=-1 rebuild_steps=1 rebuild_automated=true differs_total=2 differs_min=0 differs_max=1 unrecorded_total=2
+series_phoenix_distinct	1,2,2,3,1,1,1,2,3,3,3,4,2,3,3,3,3,3,2,2,2,3,4,4,3,3,3,3,2,2,3,4,2,2,2,3,1,2,3,3,1,1,2,3,3,4,5,4,3
+series_phoenix_cells	0,1,1,2,0,0,0,1,2,2,2,3,1,2,2,2,2,2,2,2,1,2,3,3,2,2,2,2,1,1,2,3,1,1,1,2,0,1,2,2,0,0,1,2,2,3,4,3,2
+run_immutable	planned=20 hotfixes=28 missed=0 reverted=0 rebuilt=384 final_distinct=1 final_drifted=0 final_cells=0 peak_distinct=1 peak_cells=0 all_distinct_at=-1 rebuild_steps=1 rebuild_automated=true differs_total=0 differs_min=0 differs_max=0 unrecorded_total=0
+series_immutable_distinct	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+series_immutable_cells	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+snippet_go_test	count=10 cpu=1,2,4 PASS
+kubeconform	v0.8.0
+schema_url_strict	https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.34.0-standalone-strict/deployment-apps-v1.json
+schema_sha256_strict	92b7a333a49124f5300095d3e7786ca2038b7d6e602c309f73e90631377e4b0a
+schema_fetched	2026-12-09 (copied from research/verify/postels-law/schemas)
+live_copy_diff_lines	5
+kubeconform_strict_declared	exit=0 Valid=1 Invalid=0 Errors=0
+kubeconform_strict_live	exit=0 Valid=1 Invalid=0 Errors=0
+config_sha256	3ec96cd0b0366c0d1c376cc556c0a7388cbac3f02d215b637df416851d4a175b

@@ -1,0 +1,67 @@
+{
+  "origin": "In his 2012 bliki post SnowflakeServer, Martin Fowler calls a server patched and tweaked by hand until it is unique a snowflake, and names The Visible Ops Handbook as the pioneering book on the dangers of snowflakes. His PhoenixServer post of the same day introduced servers rebuilt at regular intervals as the way out.",
+  "whenToUse": [
+    "When logging in to servers to change their settings is routine. Fowler writes that a mix of command-line invocations, GUI screens and edited text files produces a unique server. Disabling direct shell access and applying every change by running the recipe from version control logs every change. In this simulation, with changes typed in by hand, all 8 servers had different configurations after change 13.",
+    "When servers in the same role have different settings. AWS Well-Architected defines drift as any change that gives a resource a different state or configuration than its definition expects, and says to detect and remediate it by correcting the resource or redeploying from code. Collect each server's whole configuration and count how many distinct ones there are. Kubernetes kubectl diff shows only what apply would change, so a change to a field the file omits shows up only when the whole live object is compared with the file.",
+    "When everyone avoids rebuilding or upgrading a server. Fowler writes that snowflakes soon become hard to understand and modify, that upgrading one bit of software causes unpredictable knock-on effects, and that this is one reason important software runs on ancient operating systems. In this simulation a server rebuilt from the record took 20 manual steps and differed from the dead one on 1 to 5 keys."
+  ],
+  "whenNotToUse": [
+    "When an urgent fix typed in by hand goes straight back into the definition. Drift is the change that goes unrecorded. Morris writes that with configuration synchronization a change made outside the tool is reverted at the next synchronization, so a needed change is made in the specification and applied to all servers.",
+    "When values that differ per server are injected from outside it. Morris writes that the main differences between instances of a server role come from configuration settings, which should come from outside the server, such as instance metadata set by the cloud platform or a central registry like Zookeeper. He adds that per-instance configuration should be kept small in number and scope.",
+    "When a disk image is taken to make the server reproducible. Fowler writes that disk images of a snowflake help to some extent, but they gather cruft as unnecessary elements and mistakes perpetuate. A recipe lets you rebuild the server and also understand and modify its configuration.",
+    "When a configuration tool is taken to mean there is no drift. Fowler writes that re-applying configuration can only spot drift in the areas the tools control. In this simulation 7 keys outside the recipe stayed after it was re-applied, and there were still 8 configurations. Kubernetes kubectl apply also leaves fields the configuration file does not cover alone, such as replicas changed with kubectl scale."
+  ],
+  "cases": [
+    {
+      "title": "Knight Capital, 2012: a deployment that missed 1 of 8 servers",
+      "scenario": "A manual deployment missed one of eight servers. Knight deployed new code to its SMARS servers in stages over successive days, but a technician did not copy it to the eighth server, and there was no second technician review and no written procedure requiring one. On August 1 that server ran the old Power Peg code, producing over 4 million executions in about 45 minutes for 212 incoming orders, and Knight lost over $460 million.",
+      "sourceLabel": "SEC: Order against Knight Capital Americas LLC (Release No. 70694)",
+      "sourceUrl": "https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf"
+    },
+    {
+      "title": "Kubernetes kubectl apply: fields not in the file stay",
+      "scenario": "Re-applying a declarative configuration does not fix fields the file does not cover. The Kubernetes docs say configuration files are typically stored in source control such as Git, and that kubectl diff shows the changes before you apply them. kubectl apply sets the fields that appear in the file and clears fields removed from it. In the docs' example, replicas set to 2 by kubectl scale stays after apply because it is omitted from the file.",
+      "sourceLabel": "Kubernetes docs: Declarative Management of Kubernetes Objects Using Configuration Files",
+      "sourceUrl": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/"
+    },
+    {
+      "title": "AWS Well-Architected REL08-BP04: deploy using immutable infrastructure",
+      "scenario": "Running resources are replaced, not changed in place. The best practice names applying security patches, configuration changes or updates directly to running production resources, and allowing remote access to production hosts for manual fixes, as common anti-patterns. When a change is needed, it says to deploy a new set of resources in parallel, validate it automatically and shift traffic gradually. Configuration drift is avoided because resources are replaced from a version-controlled definition, and where the workload allows, remote access such as SSH is disabled. It names canary and blue/green as the deployment patterns.",
+      "sourceLabel": "AWS Well-Architected Framework: REL08-BP04 Deploy using immutable infrastructure",
+      "sourceUrl": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel08-bp04.html"
+    },
+    {
+      "title": "Netflix Aminator: baked AMIs",
+      "scenario": "Each application gets a server image built ahead of time, and instances start from it. Netflix's open-source Aminator creates a custom AMI from just a base AMI ID and a deb or rpm package that installs the application, and its README says this is useful for AWS workflows that use auto-scaling groups. Morris writes that Netflix was at the forefront of the immutable server pattern, and that the speed of instantiating new instances was a key driver because it helps them scale and recover automatically.",
+      "sourceLabel": "Netflix/aminator README",
+      "sourceUrl": "https://github.com/Netflix/aminator"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Continuous Delivery",
+      "slug": "continuous-delivery",
+      "reason": "Reproduces server configuration and deployment from version control through an automated pipeline. Fowler writes that using version-controlled recipes to define server configurations is an important part of continuous delivery."
+    },
+    {
+      "name": "Rolling Update",
+      "slug": "rolling-update",
+      "reason": "Replaces servers a few at a time instead of changing them. This entry's deployment.yaml uses the RollingUpdate strategy to replace old Pods with new ones."
+    },
+    {
+      "name": "Blue-Green Deployment",
+      "slug": "blue-green",
+      "reason": "Starts a full environment of the new version in parallel and moves traffic to it. AWS names blue/green as a deployment pattern for immutable infrastructure: it enables an instant, complete switch and rollback at the cost of running two full environments."
+    },
+    {
+      "name": "Canary Release",
+      "slug": "canary-release",
+      "reason": "Sends a change to a few users first, since one definition changes every server. AWS says to scrutinize the canary's behavior and remove traffic if you find critical problems."
+    },
+    {
+      "name": "Chaos Engineering",
+      "slug": "chaos-engineering",
+      "reason": "Removes servers on purpose to check that they can be rebuilt. Fowler points to Netflix's Chaos Monkey, which randomly burns down servers to test that the system is resilient."
+    }
+  ]
+}

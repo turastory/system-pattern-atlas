@@ -1,0 +1,32 @@
+# The declared definition of the checkout servers, kept in Git. Every Pod is built from this file
+# and the image it names; nobody edits a running Pod. Changes go into this file, are reviewed,
+# and roll out as new Pods (a RollingUpdate replaces old Pods with new ones).
+#   kubeconform -strict -kubernetes-version 1.34.0 deployment.yaml   # the file is valid
+#   kubectl diff -f deployment.yaml                                  # live differs from the file?
+#   kubectl apply -f deployment.yaml                                 # put the file's fields back
+# kubectl apply only sets the fields this file names. A field someone set by hand that the file
+# leaves out (minReadySeconds below, say) stays on the live object, so diff the whole object too.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 6
+  strategy:
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/checkout:2.8.1
+          ports:
+            - containerPort: 8080
+          env:
+            - name: LOG_LEVEL
+              value: info
