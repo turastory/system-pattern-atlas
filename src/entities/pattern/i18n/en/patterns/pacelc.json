@@ -1,0 +1,5 @@
+{
+  "summary": "During a partition a system chooses between availability and consistency; otherwise, between latency and consistency.",
+  "description": "Abadi's 2012 rewrite of CAP: if there is a partition (P), how does a replicated system trade off availability (A) and consistency (C); else (E), how does it trade off latency (L) and consistency (C)? CAP only constrains a system during a partition, but as soon as data is replicated, normal operation trades latency against consistency, more so over a WAN. Abadi classifies the default Dynamo, Cassandra and Riak as PA/EL and PNUTS as PC/EL, and MySQL Group Replication sets the choice with group_replication_consistency. Local runs inside go test replay a leader and two followers in three regions with constructed WAN delays: asynchronous replication, reads from the leader, synchronous replication and R + W > N, measuring write and read latency and stale reads; mysqld 8.0.34 validated the config.",
+  "aliases": ["PACELC theorem", "PA/EL", "PC/EC", "consistency latency tradeoff", "pass-elk"]
+}

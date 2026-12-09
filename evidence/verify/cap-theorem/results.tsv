@@ -1,0 +1,24 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+lab_test	PASS
+lab_same_on_cpu4	true
+lab_deterministic	count=10 cpu=1,2,4 PASS
+config	replicas=3 ticks=300 partition_from=100 partition_until=200 minority=2 inc_share=0.50 seed=1
+run_no_partition_cp	requests=300 answered=300 availability=1.0000 min_requests=0 min_answered=0 min_availability=1.0000 min_stale=0 maj_requests=0 maj_answered=0 maj_availability=1.0000 maj_stale=0 acked=160 stale_reads=0 stale_after_heal=0 final=160 lost=0 first_stale_tick=-1 first_unanswered_tick=-1 available_and_consistent=true
+run_no_partition_lww	requests=300 answered=300 availability=1.0000 min_requests=0 min_answered=0 min_availability=1.0000 min_stale=0 maj_requests=0 maj_answered=0 maj_availability=1.0000 maj_stale=0 acked=160 stale_reads=0 stale_after_heal=0 final=160 lost=0 first_stale_tick=-1 first_unanswered_tick=-1 available_and_consistent=true
+run_no_partition_merge	requests=300 answered=300 availability=1.0000 min_requests=0 min_answered=0 min_availability=1.0000 min_stale=0 maj_requests=0 maj_answered=0 maj_availability=1.0000 maj_stale=0 acked=160 stale_reads=0 stale_after_heal=0 final=160 lost=0 first_stale_tick=-1 first_unanswered_tick=-1 available_and_consistent=true
+run_partition_cp	requests=300 answered=277 availability=0.9233 min_requests=23 min_answered=0 min_availability=0.0000 min_stale=0 maj_requests=77 maj_answered=77 maj_availability=1.0000 maj_stale=0 acked=147 stale_reads=0 stale_after_heal=0 final=147 lost=0 first_stale_tick=-1 first_unanswered_tick=100 available_and_consistent=false
+run_partition_lww	requests=300 answered=300 availability=1.0000 min_requests=23 min_answered=23 min_availability=1.0000 min_stale=10 maj_requests=77 maj_answered=77 maj_availability=1.0000 maj_stale=37 acked=160 stale_reads=91 stale_after_heal=44 final=147 lost=13 first_stale_tick=101 first_unanswered_tick=-1 available_and_consistent=false
+run_partition_merge	requests=300 answered=300 availability=1.0000 min_requests=23 min_answered=23 min_availability=1.0000 min_stale=10 maj_requests=77 maj_answered=77 maj_availability=1.0000 maj_stale=37 acked=160 stale_reads=47 stale_after_heal=0 final=160 lost=0 first_stale_tick=101 first_unanswered_tick=-1 available_and_consistent=false
+snippet_go_test	count=10 cpu=1,2,4 PASS
+mysqld	8.0.34 for macos13 on arm64 (MySQL Community Server - GPL)
+cnf_sha256	59ff04c4c61e242a4d87107b90c18d2b8fbb5e6931fef321bce3f766779dfd1f
+validate_config	exit=0
+effective_unreachable_majority_timeout	file=30 default=0
+effective_autorejoin_tries	file=3 default=3
+effective_exit_state_action	file=READ_ONLY default=READ_ONLY
+broken_typo	exit=1 says=ERROR_MY-000067
+broken_exit_action	exit=1 says=ERROR_MY-000077
+broken_suffix	exit=1 says=ERROR_MY-000058
+clamped_negative	exit=0 effective=0

@@ -1,0 +1,55 @@
+{
+  "origin": "A conjecture Eric Brewer put forward in his PODC keynote in July 2000, named for the initials of Consistency, Availability and tolerance to network Partitions. Seth Gilbert and Nancy Lynch published a proof in the asynchronous network model in ACM SIGACT News in 2002, and Brewer revisited the \"2 of 3\" formulation in his 2012 IEEE Computer article \"CAP Twelve Years Later\".",
+  "whenToUse": [
+    "When you must decide what replicated data does during a partition. Brewer's 2000 talk lists majority protocols and making minority partitions unavailable as ways to forfeit availability, and expirations and leases, conflict resolution, DNS and web caching as ways to forfeit consistency. In this simulation, CP answered none of the 23 requests sent to r3 during the partition, while AP answered all of them but returned 47 stale reads during the partition.",
+    "When you read what a database does after losing its majority. In MySQL Group Replication the side that lost the majority blocks the transactions it accepts, and without group_replication_unreachable_majority_timeout its members never enter the ERROR state on their own. In this entry's recorded run, mysqld 8.0.34 reported 0 as the default and accepted a config with -1 without an error, turning it into 0.",
+    "When you pick AP and must decide how to reconcile state after a partition. Brewer writes that last writer wins ignores some updates and presents CRDTs, which provably converge after a partition. In this simulation, last writer wins lost 13 of 160 acknowledged increments, and a counter that merges per-replica counts lost none."
+  ],
+  "whenNotToUse": [
+    "When you justify a design for the time without partitions. Abadi points out that CAP imposes no restrictions when there is no partition, and that it is wrong to attribute reduced consistency in the absence of partitions to CAP. The choice then lies between latency and consistency, which PACELC covers. In this simulation, with no partition all three modes answered 300 requests with 0 stale reads.",
+    "When you want one CA, CP or AP label for a whole system. Brewer writes that the choice between C and A can occur many times within one system at very fine granularity, and that the properties are more continuous than binary. Gilbert and Lynch note that some systems sacrifice both consistency and availability.",
+    "When you reason about transaction isolation or data integrity in general. Gilbert and Lynch explain that the atomic consistency of CAP is a property of a single request/response operation, unlike the consistency of ACID, which is about transactions."
+  ],
+  "cases": [
+    {
+      "title": "MySQL Group Replication: the side without a majority blocks transactions",
+      "scenario": "The side that lost the majority can't reconfigure the group on its own and stops. Two members cut off from the other three of five can't tell whether the others crashed or a partition isolated them. Transactions accepted on the minority side are blocked because they can't reach quorum; when group_replication_unreachable_majority_timeout elapses they are rolled back and the members move to the ERROR state.",
+      "sourceLabel": "MySQL 8.0 Reference Manual: Handling a Network Partition and Loss of Quorum",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.0/en/group-replication-network-partitioning.html"
+    },
+    {
+      "title": "Amazon Dynamo: a shopping cart that is always writeable",
+      "scenario": "Dynamo gives up consistency so that it never rejects a write. The shopping cart service must accept adds and removes even amid network and server failures, so Dynamo sacrifices consistency under certain failure scenarios. Diverged versions are merged by the application on read, so an \"add to cart\" is never lost, but deleted items can resurface.",
+      "sourceLabel": "DeCandia et al., Dynamo: Amazon's Highly Available Key-value Store, SOSP 2007",
+      "sourceUrl": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"
+    },
+    {
+      "title": "Brewer's ATM example: withdrawals up to a limit in partition mode",
+      "scenario": "Strong consistency looks like the logical choice for an ATM, but in practice availability wins. In stand-in (partition) mode the net withdrawal is limited, for example to $200, and if the balance ends up below zero the bank compensates by charging a fee and expecting repayment.",
+      "sourceLabel": "Eric Brewer, CAP Twelve Years Later: How the \"Rules\" Have Changed (InfoQ, from IEEE Computer)",
+      "sourceUrl": "https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "PACELC",
+      "slug": "pacelc",
+      "reason": "An extension of CAP with the choice made when there is no partition. Abadi puts it as trading availability against consistency during a partition, and latency against consistency otherwise."
+    },
+    {
+      "name": "Eventual Consistency",
+      "slug": "eventual-consistency",
+      "reason": "The consistency model a system accepts when it picks availability during a partition. Dynamo was designed as an eventually consistent store, where all updates reach all replicas eventually."
+    },
+    {
+      "name": "Network Partition",
+      "slug": "network-partition",
+      "reason": "The failure that brings out the CAP choice. Brewer treats a partition as a time bound on communication: failing to reach consistency within it implies a partition."
+    },
+    {
+      "name": "Linearizability",
+      "slug": "linearizability",
+      "reason": "The consistency (C) of the CAP theorem. Gilbert and Lynch used atomic, or linearizable, consistency in the proof."
+    }
+  ]
+}

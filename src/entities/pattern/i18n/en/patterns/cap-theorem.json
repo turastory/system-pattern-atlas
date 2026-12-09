@@ -1,0 +1,5 @@
+{
+  "summary": "During a network partition, a system can't guarantee both linearizable consistency and a response to every request.",
+  "description": "A theorem about replicated data: when the network can lose messages, no read/write object can both answer every request and stay linearizable. Brewer conjectured it in 2000 and Gilbert and Lynch proved it in 2002. The choice matters only during a partition: the side without a majority either stops answering (CP, as MySQL Group Replication blocks its transactions) or answers from local state and reconciles later (AP, as Amazon Dynamo merges shopping carts). Brewer's 2012 article calls the \"2 of 3\" formulation misleading, and Abadi's PACELC adds the latency/consistency trade-off made when there is no partition. Local runs inside go test replicate a counter on three replicas, cut one off, and measure answered requests, stale reads and lost increments for CP, last writer wins and a merged counter; mysqld 8.0.34 validated the Group Replication config.",
+  "aliases": ["Brewer's theorem", "CAP", "consistency availability partition tolerance", "CP", "AP"]
+}

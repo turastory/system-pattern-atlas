@@ -1,0 +1,61 @@
+{
+  "origin": "Daniel Abadi of Yale University proposed it in the February 2012 IEEE Computer article \"Consistency Tradeoffs in Modern Distributed Database System Design\". It is pronounced \"pass-elk\" and stands for: if Partition, Availability or Consistency; Else, Latency or Consistency.",
+  "whenToUse": [
+    "When you must decide what a replication setting picks when there is no partition. Abadi argues that the latency/consistency trade-off is present throughout normal operation and has arguably been more influential on design than CAP. In this simulation, asynchronous replication with reads from the nearest replica had a 2.2 ms median read with 33.1% stale reads, while writes that waited for every replica had a median of 132.3 ms with 0% stale reads.",
+    "When you pick the consistency mode of a store replicated across regions. Abadi writes that the trade-off is magnified when data is replicated over a WAN. In DynamoDB global tables, MRSC has higher write and strongly consistent read latencies than MREC, and MREC can return stale data for an item last updated in another Region.",
+    "When you ask why a system reduced consistency. Abadi points to PNUTS, whose default configuration reduces consistency for latency in normal operation but reduces availability during a partition, and concludes that the reduced consistency is due to latency rather than CAP."
+  ],
+  "whenNotToUse": [
+    "When the system doesn't replicate data. Abadi writes that the latency/consistency trade-off (ELC) only applies to systems that replicate data. A system that doesn't has availability issues on any failure or overloaded node, which he treats as instances of extreme latency.",
+    "When you choose a system by one label such as PA/EL. Abadi writes that the trade-offs of distributed databases are complex and neither CAP nor PACELC can explain them all. His classification is about the 2012 defaults and original designs, and Dynamo, Cassandra and Riak can move towards consistency by increasing R + W.",
+    "When you expect linearizability from R + W > N alone. Abadi writes that simply using a quorum protocol is not sufficient for consistency as Gilbert and Lynch define it. This entry's check, too, only counts reads that missed a write acknowledged before they began."
+  ],
+  "cases": [
+    {
+      "title": "Yahoo PNUTS: latency in normal operation, consistency during a partition (PC/EL)",
+      "scenario": "Updates go to each item's master, and reads are served from any replica. The master propagates updates asynchronously to replicas over a WAN. When the master ends up in a minority partition, the default configuration makes the item unavailable for updates. Abadi classifies PNUTS as PC/EL for this reason.",
+      "sourceLabel": "Abadi, Consistency Tradeoffs in Modern Distributed Database System Design, IEEE Computer, Feb 2012",
+      "sourceUrl": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf"
+    },
+    {
+      "title": "MongoDB (2012 classification): consistency in normal operation, availability during a partition (PA/EC)",
+      "scenario": "In the baseline case reads and writes are consistent. If the master fails or is partitioned away, writes not yet replicated are kept in a local rollback directory while the rest elect a new master and stay available for reads and writes. Abadi notes that the minority side makes it technically unavailable by the CAP definition, but classifies it PA/EC because a partition causes more consistency issues than availability issues.",
+      "sourceLabel": "Abadi, Consistency Tradeoffs in Modern Distributed Database System Design, IEEE Computer, Feb 2012",
+      "sourceUrl": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf"
+    },
+    {
+      "title": "Amazon DynamoDB global tables: MREC and MRSC",
+      "scenario": "The consistency mode is chosen when the table is created and can't be changed later. MREC, the default, replicates item changes to other Regions asynchronously, typically within a second, and resolves simultaneous modifications by last writer wins. MRSC replicates a change synchronously to at least one other Region before the write returns, and has higher write and strongly consistent read latencies than MREC.",
+      "sourceLabel": "Amazon DynamoDB Developer Guide: How DynamoDB global tables work",
+      "sourceUrl": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html"
+    },
+    {
+      "title": "MySQL Group Replication: a consistency level you can set per session",
+      "scenario": "The consistency level decides whether writes or reads wait. The variable group_replication_consistency is set for the whole group or per session, and the default, EVENTUAL, doesn't wait for other members to apply transactions, so a transaction can be visible on one member before the others. AFTER makes a read/write transaction wait until its changes are applied on all other members; BEFORE makes a transaction wait for all preceding transactions to complete. The manual suggests AFTER for a group that is mostly read and BEFORE for many writes with occasional reads.",
+      "sourceLabel": "MySQL 8.0 Reference Manual: Configuring Transaction Consistency Guarantees",
+      "sourceUrl": "https://dev.mysql.com/doc/refman/8.0/en/group-replication-configuring-consistency-guarantees.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "CAP Theorem",
+      "slug": "cap-theorem",
+      "reason": "The first half of PACELC (PAC). Abadi points out that CAP only constrains a system during a partition and nothing in normal operation, and rewrites it as PACELC by adding the latency/consistency choice made then."
+    },
+    {
+      "name": "Replication Lag",
+      "slug": "replication-lag",
+      "reason": "What a system accepts when it picks latency and replicates asynchronously with no partition. Abadi writes that reading from any node gives inconsistent reads while different locations hold different versions."
+    },
+    {
+      "name": "Semi-Synchronous Replication",
+      "slug": "semi-sync-replication",
+      "reason": "Waiting synchronously for only some replicas, to move towards consistency. Abadi lists sending updates to some replicas synchronously and the rest asynchronously as one replication option."
+    },
+    {
+      "name": "Quorum",
+      "slug": "quorum",
+      "reason": "The number of replicas reads and writes wait for sets the point between latency and consistency. Abadi writes that with R + W > N reads reach a synchronously updated node and consistency can be preserved, while the latency remains."
+    }
+  ]
+}

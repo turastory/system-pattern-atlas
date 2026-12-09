@@ -1,0 +1,17 @@
+# The latency/consistency choice of a MySQL 8.0 Group Replication group while every member is
+# connected. With the default EVENTUAL no transaction waits for other members to apply earlier
+# ones, so a transaction can be visible on one member before the others.
+# Check the file with: mysqld --defaults-file=group-replication-consistency.cnf --validate-config
+[mysqld]
+plugin_load_add = group_replication.so
+
+# AFTER: a read/write transaction waits until its changes are applied on all other members, so
+# a later transaction on any member reads that value or a newer one. Writes pay; reads don't.
+# The manual suggests it for a group that is mostly read. Values, weakest first: EVENTUAL,
+# BEFORE_ON_PRIMARY_FAILOVER, BEFORE, AFTER, BEFORE_AND_AFTER.
+group_replication_consistency = AFTER
+
+# A session that writes a lot and reads only now and then can move the wait to its reads:
+#   SET @@SESSION.group_replication_consistency = 'BEFORE';
+# BEFORE makes a transaction wait until all preceding transactions are applied before it runs.
+# A transaction that is not EVENTUAL waits at most wait_timeout (8 hours by default).

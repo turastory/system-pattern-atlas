@@ -1,0 +1,18 @@
+# What a MySQL 8.0 Group Replication member does when a network partition leaves it without a
+# majority of the group. The group needs a majority to agree on each transaction, so the side
+# without one blocks the transactions it accepts: the CP choice, made for you.
+# Check the file with: mysqld --defaults-file=group-replication.cnf --validate-config
+[mysqld]
+plugin_load_add = group_replication.so
+
+# Seconds a member waits after losing contact with the majority, then rolls back its pending
+# transactions and moves to ERROR. The default 0 means it never leaves on its own and the blocked
+# transactions wait until STOP GROUP_REPLICATION. mysqld clamps an out-of-range value
+# (0 to 31536000) without an error, so -1 would quietly become 0.
+group_replication_unreachable_majority_timeout = 30
+
+# Then it makes up to 3 auto-rejoin attempts (the default from 8.0.21), 5 minutes apart. If they
+# fail, it takes the exit action: READ_ONLY (the default) sets super_read_only = ON,
+# OFFLINE_MODE sets offline_mode = ON and disconnects client users, ABORT_SERVER shuts MySQL down.
+group_replication_autorejoin_tries = 3
+group_replication_exit_state_action = READ_ONLY
