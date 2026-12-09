@@ -25,7 +25,7 @@ export const guide: PatternGuide = {
     {
       title: "AWS SDK: 재시도 할당량(토큰 버킷)",
       scenario:
-        "AWS SDK standard 모드는 재시도마다 할당량에서 토큰을 씁니다. 500 토큰짜리 할당량에서 일시적 오류 재시도마다 14개, 스로틀링 재시도마다 5개를 씁니다. 할당량이 바닥나면 재시도 없이 바로 오류를 돌려줍니다. 기본 3번 시도에서는 요청의 약 22%가 일시적 오류로 계속 실패할 때부터 할당량이 줄기 시작합니다. 이 2026년 동작은 기본값이 되기 전까지 AWS_NEW_RETRIES_2026=true로 켜야 합니다.",
+        "AWS SDK standard 모드는 재시도마다 할당량에서 토큰을 씁니다. 500 토큰짜리 할당량에서 일시적 오류 재시도마다 14개, 스로틀링 재시도마다 5개를 씁니다. 할당량이 바닥나면 재시도 없이 바로 오류를 돌려줍니다. 기본 3번 시도에서는 요청의 약 22%가 일시적 오류로 계속 실패할 때부터 할당량이 줄기 시작합니다. 이 2026년 동작은 2026년 11월 10일부터 기본값입니다. 기본값으로 바꾼 버전은 Java 2.58.0, botocore 1.44.0, JavaScript 3.1166.0, Go v1.48.0, AWS CLI 2.40.0 등이고, 그 전 버전 가운데 2026년 5월 옵트인이 들어간 버전은 AWS_NEW_RETRIES_2026=true로 켜야 합니다. Kotlin SDK는 아직 옵트인입니다.",
       sourceLabel: "AWS SDKs and Tools Reference Guide: Retry behavior",
       sourceUrl: "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
     },
@@ -66,6 +66,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "클라이언트 적응형 스로틀링",
+      slug: "adaptive-throttling",
       reason:
         "거절이 늘면 첫 요청까지 줄여야 할 때. 최근 요청 수와 수락 수를 비교해 보내기 전에 일부를 버립니다.",
     },

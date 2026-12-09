@@ -64,7 +64,7 @@ export const STORY: Record<
         title: "마스터 둘이 함께 쓰기 받기",
         scene: "split",
         body: [
-          "**스플릿 브레인**은 갈라진 양쪽이 각자 리더로 행동하며 쓰기를 받아 데이터가 갈라지는 장애입니다. 시작은 보통 **네트워크 파티션**입니다. 양쪽이 서로 죽었다고 보고, 장애 조치가 반대쪽에 새 리더를 세웁니다. Alquraan 등(OSDI 2018)이 분석한 분할 장애에서 리더 선출의 가장 흔한 결함이 리더 둘이 동시에 있는 것이었습니다.",
+          "**스플릿 브레인**은 갈라진 양쪽이 각자 리더로 행동하며 쓰기를 받아 데이터가 갈라지는 장애입니다. 시작은 보통 **네트워크 파티션**입니다. 양쪽이 서로 죽었다고 보고, 장애 조치가 반대쪽에 새 리더를 세웁니다. Alquraan 등(OSDI 2018)이 분석한 분할 장애에서 [리더 선출](leader-election)의 가장 흔한 결함이 리더 둘이 동시에 있는 것이었습니다.",
           "이 장면은 Redis 7.4 마스터 하나, 복제본 둘, 각 상자에 Sentinel 하나를 두고 기록한 실행입니다. 마스터 r1과 그 클라이언트 c1을 나머지 두 상자에서 끊자, 과반 Sentinel이 2.7초 뒤 r3를 마스터로 올렸습니다. 끊긴 r1은 그 사실을 모르고 c1의 쓰기를 계속 받았습니다.",
           "분할이 이어진 약 14초 동안 r1은 c1의 쓰기 55건에, r3는 c2의 쓰기 43건에 OK를 돌려줬습니다. 두 클라이언트 모두 실패를 보지 못했습니다.",
         ],
@@ -106,7 +106,7 @@ export const STORY: Record<
         title: "과반이 있는 쪽만 커밋하기",
         scene: "quorum",
         body: [
-          "과반 **쿼럼**을 쓰는 시스템은 갈라진 두 무리가 동시에 결정을 내리지 못합니다. 과반은 한쪽에만 있기 때문입니다. Raft는 한 term에 리더가 많아야 하나라는 성질을 보장하고, etcd는 리더도 과반의 확인을 받은 쓰기만 커밋합니다. Elasticsearch 문서도 쿼럼으로 스플릿 브레인을 막는다고 설명합니다.",
+          "과반 **쿼럼**을 쓰는 시스템은 갈라진 두 무리가 동시에 결정을 내리지 못합니다. 과반은 한쪽에만 있기 때문입니다. [Raft](raft)는 한 term에 리더가 많아야 하나라는 성질을 보장하고, etcd는 리더도 과반의 확인을 받은 쓰기만 커밋합니다. Elasticsearch 문서도 쿼럼으로 스플릿 브레인을 막는다고 설명합니다.",
           "이 장면은 etcd 3.6.6 멤버 셋에서 리더 e1을 나머지 둘에서 끊은 기록입니다. 1.7초 뒤 e3가 새 리더가 됐고, e1은 1.4초 뒤 스스로 물러났습니다. e1로 보낸 쓰기 9번은 모두 클라이언트 타임아웃이었고, 분할이 풀린 뒤 그중 남은 것은 없었습니다.",
           "e2로 보낸 쓰기는 30건이 성공했고, 분할이 풀린 뒤 31건이 남았습니다. 분할 직후 타임아웃을 받은 첫 쓰기가 실제로는 커밋됐기 때문입니다. 확인을 받고 사라진 쓰기는 없었습니다.",
         ],
@@ -122,7 +122,7 @@ export const STORY: Record<
         body: [
           "**리스**는 정한 시간 동안만 유효한 권한입니다. Chubby는 마스터 리스를 두어, 리스가 남은 동안 다른 마스터를 뽑지 않습니다. 잠금을 쥔 클라이언트가 사라져도 리스가 끝나면 다른 클라이언트가 잠금을 가져갈 수 있습니다.",
           "이 장면은 etcd의 2초 리스 잠금으로 기록한 실행입니다. A는 잠금을 얻고 리스가 남았는지 확인한 직후 SIGSTOP으로 5초 멈췄습니다. 리스가 끝나자 B가 잠금을 얻어 PostgreSQL 행에 B를 썼습니다. 다시 움직인 A는 아직 잠금을 쥐었다고 믿고 A를 써서 B의 쓰기를 덮었습니다.",
-          "Kleppmann은 GC 일시 정지가 리스 만료 시간보다 길어지면 클라이언트가 만료를 알아채지 못한 채 공유 저장소에 쓸 수 있다고 설명합니다. Redis의 Redlock도 지연, 일시 정지, 시계 드리프트가 잠금 유효 시간보다 작다고 가정합니다. 클라이언트가 쓰기 전에 리스를 확인하는 방식만으로는 확인과 쓰기 사이의 틈을 닫지 못합니다.",
+          "Kleppmann은 GC 일시 정지가 리스 만료 시간보다 길어지면 클라이언트가 만료를 알아채지 못한 채 공유 저장소에 쓸 수 있다고 설명합니다. Redis의 Redlock도 지연, 일시 정지, [시계 드리프트](clock-skew)가 잠금 유효 시간보다 작다고 가정합니다. 클라이언트가 쓰기 전에 리스를 확인하는 방식만으로는 확인과 쓰기 사이의 틈을 닫지 못합니다.",
         ],
         note: {
           kind: "limit",
@@ -191,7 +191,7 @@ export const STORY: Record<
         title: "Two masters take writes",
         scene: "split",
         body: [
-          "**Split brain** is when both sides of a split act as leader and take writes, so the data diverges. It usually starts with a **network partition**: each side decides the other is dead, and failover puts a new leader on the far side. In the partition failures Alquraan et al. (OSDI 2018) analysed, the most common flaw in leader election was two leaders at once.",
+          "**Split brain** is when both sides of a split act as leader and take writes, so the data diverges. It usually starts with a **network partition**: each side decides the other is dead, and failover puts a new leader on the far side. In the partition failures Alquraan et al. (OSDI 2018) analysed, the most common flaw in [leader election](leader-election) was two leaders at once.",
           "This scene is a recorded run of Redis 7.4 with one master, two replicas and a Sentinel in each box. When the master r1 and its client c1 were cut off from the other two boxes, the majority of Sentinels promoted r3 2.7 s later. The cut-off r1 did not know and kept taking c1's writes.",
           "During the roughly 14 s cut, r1 answered OK to 55 writes from c1 and r3 answered OK to 43 writes from c2. Neither client saw a failure.",
         ],
@@ -233,7 +233,7 @@ export const STORY: Record<
         title: "Commit only where the majority is",
         scene: "quorum",
         body: [
-          "With a majority **quorum**, two split groups cannot both decide, because only one side holds a majority. Raft guarantees at most one leader per term, and etcd's leader commits only writes a majority has confirmed. The Elasticsearch docs also describe quorums as what prevents split brain.",
+          "With a majority **quorum**, two split groups cannot both decide, because only one side holds a majority. [Raft](raft) guarantees at most one leader per term, and etcd's leader commits only writes a majority has confirmed. The Elasticsearch docs also describe quorums as what prevents split brain.",
           "This scene is a recorded run of three etcd 3.6.6 members with the leader e1 cut off from the other two. e3 became leader 1.7 s later, and e1 stepped down on its own after 1.4 s. All 9 writes sent through e1 ended in client timeouts, and none of them remained after the heal.",
           "Through e2, 30 writes succeeded and 31 remained after the heal: the first write, which timed out right after the cut, had in fact been committed. No acknowledged write was lost.",
         ],
@@ -249,7 +249,7 @@ export const STORY: Record<
         body: [
           "A **lease** is a right that holds only for a set time. Chubby gives its master a lease, and no other master is elected while it lasts. If the client holding a lock disappears, another client can take the lock once the lease ends.",
           "This scene is a recorded run with a 2 s etcd lease lock. A got the lock, checked that its lease still had time left, and was then stopped with SIGSTOP for 5 s. When the lease ended B got the lock and wrote B to a PostgreSQL row. A woke up still believing it held the lock, wrote A, and overwrote B's write.",
-          "Kleppmann explains that if a GC pause lasts longer than the lease, the client can write to shared storage without noticing that the lease expired. Redis's Redlock likewise assumes that delays, pauses and clock drift are small relative to the lock's time to live. A client that checks its lease before writing cannot close the gap between the check and the write.",
+          "Kleppmann explains that if a GC pause lasts longer than the lease, the client can write to shared storage without noticing that the lease expired. Redis's Redlock likewise assumes that delays, pauses and [clock drift](clock-skew) are small relative to the lock's time to live. A client that checks its lease before writing cannot close the gap between the check and the write.",
         ],
         note: {
           kind: "limit",

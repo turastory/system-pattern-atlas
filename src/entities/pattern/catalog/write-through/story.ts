@@ -81,7 +81,7 @@ export const STORY: Record<
         scene: "oomKeep",
         body: [
           "DB 커밋 뒤 캐시 쓰기가 실패하면 DB에는 새 값이, 캐시에는 옛 값이 남습니다. 이 **부분 실패**는 두 저장소에 따로 쓰는 [이중 쓰기](dual-write)의 문제입니다.",
-          "이 장면에서는 61번째 쓰기 직전에 Redis에 CONFIG SET maxmemory 1을 걸었습니다. maxmemory-policy는 redis.conf의 기본값인 __noeviction__ 그대로였습니다. Redis 문서에 따르면 이 정책은 메모리 한도를 넘으면 새 데이터를 넣는 명령에 오류를 돌려주고, 읽기는 그대로 처리합니다. 이후 SET은 모두 실패했고 앱은 옛 값을 그대로 두었습니다. 남은 40번의 읽기가 옛 값을 받았고, 쓰기가 끝난 뒤 키 10개 모두 PostgreSQL과 달랐습니다. 1500ms 뒤에도 10개 그대로였습니다.",
+          "이 장면에서는 61번째 쓰기 직전에 Redis에 CONFIG SET maxmemory 1을 걸었습니다. [maxmemory-policy](cache-eviction)는 redis.conf의 기본값인 __noeviction__ 그대로였습니다. Redis 문서에 따르면 이 정책은 메모리 한도를 넘으면 새 데이터를 넣는 명령에 오류를 돌려주고, 읽기는 그대로 처리합니다. 이후 SET은 모두 실패했고 앱은 옛 값을 그대로 두었습니다. 남은 40번의 읽기가 옛 값을 받았고, 쓰기가 끝난 뒤 키 10개 모두 PostgreSQL과 달랐습니다. 1500ms 뒤에도 10개 그대로였습니다.",
         ],
         note: {
           kind: "limit",
@@ -178,7 +178,7 @@ export const STORY: Record<
         scene: "oomKeep",
         body: [
           "When the cache write fails after the database commit, the database holds the new value and the cache the old one. This **partial failure** is the problem of a [dual write](dual-write) to two stores.",
-          "In this scene Redis got CONFIG SET maxmemory 1 right before write 61. Its maxmemory-policy was __noeviction__, the redis.conf default. The Redis docs say that past the memory limit this policy returns an error for commands that cache new data, while reads still work. Every SET after that failed and the app left the old value in place. The remaining 40 reads returned old values, and after the last write all 10 keys differed from PostgreSQL. 1500 ms later all 10 still did.",
+          "In this scene Redis got CONFIG SET maxmemory 1 right before write 61. Its [maxmemory-policy](cache-eviction) was __noeviction__, the redis.conf default. The Redis docs say that past the memory limit this policy returns an error for commands that cache new data, while reads still work. Every SET after that failed and the app left the old value in place. The remaining 40 reads returned old values, and after the last write all 10 keys differed from PostgreSQL. 1500 ms later all 10 still did.",
         ],
         note: {
           kind: "limit",

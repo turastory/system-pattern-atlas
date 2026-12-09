@@ -35,6 +35,7 @@ export const STORY: Record<
       {
         term: "계약 테스트",
         gloss: "인터페이스가 약속하는 동작을 모든 구현에 똑같이 돌리는 테스트입니다.",
+        slug: "contract-testing",
       },
       {
         term: "인터페이스 분리 원칙",
@@ -130,6 +131,7 @@ export const STORY: Record<
         term: "Contract test",
         gloss:
           "A test of what an interface promises, run the same way against every implementation.",
+        slug: "contract-testing",
       },
       {
         term: "Interface segregation principle",

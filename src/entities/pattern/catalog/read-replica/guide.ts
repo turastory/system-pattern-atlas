@@ -20,7 +20,7 @@ export const guide: PatternGuide = {
         "쓰기 직후에도 안전한 읽기를 복제본으로 보냅니다. 마지막 쓰기 뒤 5초가 지나야 복제본에서 읽던 규칙을, freno가 알려 주는 클러스터의 최대 복제 지연이 마지막 쓰기 뒤 지난 시간보다 작으면 복제본에서 읽는 규칙으로 바꿨습니다. 그 결과 프라이머리로 가던 요청의 약 30%를 복제본으로 옮겼습니다.",
       sourceLabel: "GitHub Blog: Mitigating replication lag and reducing read load with freno",
       sourceUrl:
-        "https://github.blog/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/",
+        "https://blog.github.com/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/",
     },
     {
       title: "GitLab: 데이터베이스 부하 분산",
@@ -48,6 +48,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "캐시 어사이드",
+      slug: "cache-aside",
       reason:
         "같은 데이터를 반복해 읽을 때 씁니다. 읽기 부하를 복제본 대신 캐시가 받아, 프라이머리로 가는 읽기를 줄입니다.",
     },

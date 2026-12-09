@@ -65,7 +65,7 @@ export const STORY: Record<
         scene: "round-robin",
         body: [
           "이 장면은 **부하 분산**기가 읽기를 r1과 r2에 번갈아 보내는 기록입니다. r1은 바로 재생하고 r2는 1.5초 늦게 재생합니다. 읽는 클라이언트는 1, 0, 3, 0, 5, 2, 7, 4를 읽었고, 8번 중 4번이 이미 본 값보다 작았습니다.",
-          "Terry와 동료들은 달력에서 방금 추가하거나 지운 회의가 나타났다 사라지는 예를 듭니다. Azure Cosmos DB 문서도 최종 일관성에서는 클라이언트가 예전에 읽은 값보다 오래된 값을 읽을 수 있다고 설명합니다.",
+          "Terry와 동료들은 달력에서 방금 추가하거나 지운 회의가 나타났다 사라지는 예를 듭니다. Azure Cosmos DB 문서도 [최종 일관성](eventual-consistency)에서는 클라이언트가 예전에 읽은 값보다 오래된 값을 읽을 수 있다고 설명합니다.",
         ],
         note: {
           kind: "limit",
@@ -147,7 +147,7 @@ export const STORY: Record<
         scene: "round-robin",
         body: [
           "This scene records **load balancing** that sends reads to r1 and r2 in turn. r1 replays at once and r2 1.5 s late. The reader read 1, 0, 3, 0, 5, 2, 7, 4: 4 reads out of 8 were lower than a value it had already seen.",
-          "Terry and colleagues give a calendar where recently added or deleted meetings appear to come and go. The Azure Cosmos DB docs also say that with eventual consistency a client might read values older than those it read in the past.",
+          "Terry and colleagues give a calendar where recently added or deleted meetings appear to come and go. The Azure Cosmos DB docs also say that with [eventual consistency](eventual-consistency) a client might read values older than those it read in the past.",
         ],
         note: {
           kind: "limit",

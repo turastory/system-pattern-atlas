@@ -66,6 +66,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "부패 방지 계층",
+      slug: "anti-corruption-layer",
       reason:
         "함께 씁니다. 이전 중에 새 시스템이 옛 시스템을 부르거나 그 반대일 때, 옛 모델이 새 시스템에 스며들지 않게 요청을 번역합니다.",
     },

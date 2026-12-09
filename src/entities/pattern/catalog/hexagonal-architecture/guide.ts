@@ -43,6 +43,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "계층형 아키텍처",
+      slug: "layered-architecture",
       reason:
         "도메인이 데이터 접근 계층에 의존하는 구조입니다. 표현, 도메인, 데이터 접근을 위에서 아래로 쌓습니다. Cockburn은 사람들이 층 그림의 선을 진지하게 지키지 않아 로직이 층 경계를 넘는다고 적습니다.",
     },
@@ -54,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "의존성 주입",
+      slug: "dependency-injection",
       reason:
         "포트에 어떤 어댑터를 꽂을지 조립 지점에서 주입으로 정합니다. Cockburn은 의존성 역전 원칙과 Fowler의 의존성 주입을 바꿔 끼울 수 있는 어댑터를 만드는 방법으로 듭니다.",
     },

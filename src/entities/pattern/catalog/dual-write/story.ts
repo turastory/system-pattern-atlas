@@ -123,7 +123,7 @@ export const STORY: Record<
         title: "DB에만 쓰고 커밋 로그를 옮기기",
         scene: SCENES.cdc,
         body: [
-          "Confluent 강의는 두 쓰기를 떼어 한쪽이 다른 쪽에 의존하게 만드는 것이 핵심이라고 합니다. 그 방법으로 변경 데이터 캡처, [트랜잭셔널 아웃박스](transactional-outbox), 이벤트 소싱, 자기 이벤트 구독(listen to yourself)을 듭니다.",
+          "Confluent 강의는 두 쓰기를 떼어 한쪽이 다른 쪽에 의존하게 만드는 것이 핵심이라고 합니다. 그 방법으로 변경 데이터 캡처, [트랜잭셔널 아웃박스](transactional-outbox), [이벤트 소싱](event-sourcing), 자기 이벤트 구독(listen to yourself)을 듭니다.",
           "**변경 데이터 캡처**에서는 요청이 DB에만 커밋하고, 커넥터가 커밋 로그를 읽어 인덱스로 옮깁니다. Kleppmann은 DB 하나에만 쓰고 그 쓰기 로그를 얻으면 로그에 직접 쓰는 것만큼 잘 동작한다고 합니다. 커밋된 변경은 로그에 남아 빠지지 않고, 같은 행의 변경은 커밋 순서대로 옵니다.",
           "Confluent Elasticsearch 싱크 커넥터는 key.ignore=false면 Kafka 오프셋을 외부 버전으로 씁니다. 이 시뮬레이션에서 싱크가 A의 레코드를 다시 보내도 인덱스가 409로 거절합니다.",
         ],
@@ -233,7 +233,7 @@ export const STORY: Record<
         title: "Write only the database and carry its log",
         scene: SCENES.cdc,
         body: [
-          "Confluent's course says the key is to separate the two writes so that one depends on the other. It lists change data capture, the [transactional outbox](transactional-outbox), event sourcing and listen to yourself as the ways to do it.",
+          "Confluent's course says the key is to separate the two writes so that one depends on the other. It lists change data capture, the [transactional outbox](transactional-outbox), [event sourcing](event-sourcing) and listen to yourself as the ways to do it.",
           "With **change data capture**, requests commit only to the database and a connector reads the commit log into the index. Kleppmann says that writing to a single database and getting its log of writes works as well as writing to a log directly. Committed changes stay in the log and none is skipped, and changes to one row arrive in commit order.",
           "With key.ignore=false, Confluent's Elasticsearch sink connector uses the Kafka offset as the external version. In this simulation, when the sink sends A's record again, the index rejects it with 409.",
         ],

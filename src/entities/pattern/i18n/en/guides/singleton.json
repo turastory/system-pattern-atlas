@@ -38,6 +38,7 @@
     },
     {
       "name": "Improper Instantiation",
+      "slug": "improper-instantiation",
       "reason": "Prevented. The antipattern builds a client that should be created once and shared anew for every request; in this entry's recorded run that opened 100 new connections for 100 requests."
     },
     {

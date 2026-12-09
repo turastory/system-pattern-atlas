@@ -29,8 +29,7 @@ export const guide: PatternGuide = {
       scenario:
         "JPA 잠금 모드가 SQL 잠금 구문으로 바뀝니다. PESSIMISTIC_WRITE는 SELECT ... FOR UPDATE로 잠그고, jakarta.persistence.lock.timeout을 0으로 주면 바로 실패(UPGRADE_NOWAIT), -2로 주면 잠긴 행을 건너뜁니다(UPGRADE_SKIPLOCKED). Spring Data JPA에서는 저장소 메서드에 @Lock을 붙여 잠금 모드를 정합니다.",
       sourceLabel: "Hibernate ORM 6.6 User Guide: Locking",
-      sourceUrl:
-        "https://docs.hibernate.org/orm/6.6/userguide/html_single/Hibernate_User_Guide.html#locking-pessimistic",
+      sourceUrl: "https://docs.hibernate.org/orm/6.6/userguide/html_single/#locking-pessimistic",
     },
     {
       title: "Django: select_for_update (문서 예시)",

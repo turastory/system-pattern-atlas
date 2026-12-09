@@ -58,6 +58,7 @@
     },
     {
       "name": "Service Discovery",
+      "slug": "service-discovery",
       "reason": "Use it alongside. Consul's DNS interface omits service instances that fail their health check from its results."
     }
   ]

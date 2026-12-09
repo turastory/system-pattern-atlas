@@ -11,7 +11,7 @@
  * - worstCaseMoveMs(): detection (interval times threshold) plus one full TTL.
  *
  * https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-checks-how-route-53-chooses-records.html
- * https://www.rfc-editor.org/rfc/rfc1035 (3.2.1: TTL is how long a record may be cached)
+ * https://www.rfc-editor.org/rfc/rfc1035.html (3.2.1: TTL is how long a record may be cached)
  * The entry's scenes check cachedUntil() against runs recorded with BIND 9.20 and Unbound 1.26
  * (research/verify/dns-failover).
  */

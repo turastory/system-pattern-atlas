@@ -119,6 +119,7 @@ export const STORY: Record<
       {
         term: "look-aside 캐시",
         gloss: "애플리케이션이 DB에서 제때 받은 답으로만 채우는 캐시입니다.",
+        slug: "cache-aside",
       },
       {
         term: "Codel",
@@ -129,6 +130,7 @@ export const STORY: Record<
         term: "read-through 캐시",
         gloss:
           "캐시가 DB에서 직접 답을 받아 채우므로, 애플리케이션이 포기한 답으로도 차는 캐시입니다.",
+        slug: "read-through",
       },
       {
         term: "부하 차단",
@@ -233,6 +235,7 @@ export const STORY: Record<
       {
         term: "Look-aside cache",
         gloss: "A cache filled only by the answers the application gets from the database in time.",
+        slug: "cache-aside",
       },
       {
         term: "Codel",
@@ -243,6 +246,7 @@ export const STORY: Record<
         term: "Read-through cache",
         gloss:
           "A cache that gets answers from the database itself, so it fills even with answers the application gave up on.",
+        slug: "read-through",
       },
       {
         term: "Load shedding",

@@ -4,7 +4,7 @@ import config from "@/snippets/heartbeat/akka-cluster.conf?raw";
 
 /*
  * Keys and defaults of akka.cluster.failure-detector in akka-cluster's reference.conf (read
- * 2026-12-06): https://github.com/akka/akka/blob/main/akka-cluster/src/main/resources/reference.conf
+ * 2026-12-06): https://github.com/akka/akka-core/blob/main/akka-cluster/src/main/resources/reference.conf
  * Advice on threshold 12 and acceptable-heartbeat-pause 7s for cloud networks:
  * https://doc.akka.io/libraries/akka-core/current/typed/failure-detector.html
  * No Akka runtime checks this file; the test keeps it to the documented keys and value kinds.

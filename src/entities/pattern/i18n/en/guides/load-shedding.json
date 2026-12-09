@@ -43,6 +43,7 @@
     },
     {
       "name": "Queue-Based Load Leveling",
+      "slug": "queue-based-load-leveling",
       "reason": "When the excess doesn't have to be dropped and can wait. Requests go on a queue and come off at the rate they can be handled."
     },
     {
@@ -52,10 +53,12 @@
     },
     {
       "name": "Client-side Adaptive Throttling",
+      "slug": "adaptive-throttling",
       "reason": "When even the cost of rejecting must go down. The client drops requests before sending them, based on its recent rejection ratio."
     },
     {
       "name": "Backpressure",
+      "slug": "backpressure",
       "reason": "When the sender can slow down. Instead of dropping, the receiver tells the sender to send more slowly."
     }
   ]

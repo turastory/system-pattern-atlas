@@ -42,7 +42,7 @@ export const guide: PatternGuide = {
       scenario:
         "ATM 연결의 셀이 트래픽 계약을 지키는지 판정합니다. GCRA(I, L)은 증분 I와 한도 L 두 값으로 정의하고, 가상 스케줄링과 연속 상태 리키 버킷 두 형태가 어떤 도착 순서에서도 같은 셀을 받습니다. 최대 셀 속도(PCR)와 지속 셀 속도(SCR)에 GCRA를 하나씩 둘 수 있습니다.",
       sourceLabel: "ATM Forum: Traffic Management Specification 4.0 (af-tm-0056.000)",
-      sourceUrl: "https://www.broadband-forum.org/technical/download/af-tm-0056.000.pdf",
+      sourceUrl: "https://www.broadband-forum.org/download/af-tm-0056.000.pdf",
     },
   ],
   alternatives: [
@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "큐 기반 부하 평준화",
+      slug: "queue-based-load-leveling",
       reason:
         "몰린 작업을 몇 초가 아니라 오래 쌓아 둬야 할 때. 요청과 처리 사이에 메시지 큐를 두고, 처리하는 쪽이 자기 속도로 꺼내 갑니다.",
     },

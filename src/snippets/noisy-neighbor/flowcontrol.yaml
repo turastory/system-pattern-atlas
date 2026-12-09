@@ -1,6 +1,6 @@
 # Kubernetes API Priority and Fairness: requests from the members of group "tenants" share one
 # priority level, and each user is its own flow, so one busy tenant cannot starve the others.
-# Field reference: https://kubernetes.io/docs/reference/kubernetes-api/policy-resources/priority-level-configuration-v1/
+# Field reference: https://kubernetes.io/docs/reference/kubernetes-api/flowcontrol/priority-level-configuration-v1/
 apiVersion: flowcontrol.apiserver.k8s.io/v1
 kind: PriorityLevelConfiguration
 metadata:

@@ -7,8 +7,8 @@ import { PROTECTED_PARAMS } from "@/entities/pattern/catalog/noisy-neighbor/simu
 /*
  * kubeconform validates this file against the Kubernetes 1.34 schemas in strict mode in
  * research/verify/noisy-neighbor/run.sh. This test keeps it in line with the simulation.
- * Fields: https://kubernetes.io/docs/reference/kubernetes-api/policy-resources/priority-level-configuration-v1/
- * and https://kubernetes.io/docs/reference/kubernetes-api/policy-resources/flow-schema-v1/
+ * Fields: https://kubernetes.io/docs/reference/kubernetes-api/flowcontrol/priority-level-configuration-v1/
+ * and https://kubernetes.io/docs/reference/kubernetes-api/flowcontrol/flow-schema-v1/
  * (read 2026-12-01).
  */
 

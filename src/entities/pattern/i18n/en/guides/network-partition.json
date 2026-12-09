@@ -47,6 +47,7 @@
     },
     {
       "name": "CAP Theorem",
+      "slug": "cap-theorem",
       "reason": "States that during a partition a system cannot guarantee both consistency and availability. In Gilbert and Lynch's proof, a server on the cut-off side must either return a response that may be wrong or never respond. Brewer writes that the choice happens at a timeout: cancel the operation and decrease availability, or proceed and risk inconsistency."
     }
   ]

@@ -48,6 +48,7 @@
     },
     {
       "name": "Graceful Shutdown",
+      "slug": "graceful-shutdown",
       "reason": "Use it alongside. When a Pod is deleted, the ready condition of its endpoint in the EndpointSlice becomes false, so no new requests come in."
     },
     {

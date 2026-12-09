@@ -95,7 +95,7 @@ export const STORY: Record<
         title: "DB 없이 도메인 테스트 돌리기",
         scene: "fake",
         body: [
-          "Microsoft는 리포지토리 인터페이스를 도메인 계층에 두고 의존성 주입으로 가짜 데이터를 돌려주는 리포지토리를 넣으면, DB 연결 없이 애플리케이션 로직을 단위 테스트할 수 있다고 설명합니다. DB를 거치는 테스트는 통합 테스트이고, 오래 걸리고 병렬 실행에서 결과가 흔들릴 수 있다고 덧붙입니다.",
+          "Microsoft는 리포지토리 인터페이스를 도메인 계층에 두고 [의존성 주입](dependency-injection)으로 가짜 데이터를 돌려주는 리포지토리를 넣으면, DB 연결 없이 애플리케이션 로직을 단위 테스트할 수 있다고 설명합니다. DB를 거치는 테스트는 통합 테스트이고, 오래 걸리고 병렬 실행에서 결과가 흔들릴 수 있다고 덧붙입니다.",
           "기록한 실행은 node:sqlite import를 막고 도메인 테스트 5개를 돌렸습니다. SQL을 직접 쓰는 쪽은 0개, **인메모리 페이크**를 쓰는 리포지토리 쪽은 5개가 통과했습니다. DB가 필요한 테스트 파일은 5개에서 SQL 구현을 확인하는 1개로 줄었습니다.",
         ],
         note: {
@@ -109,7 +109,7 @@ export const STORY: Record<
         scene: "generic",
         body: [
           "**제네릭 리포지토리**는 Repository<T>에 findAll과 findById만 주고 모든 테이블에 씁니다. 최근 주문 50건과 고객 이름을 보여 주는 화면은 주문을 findAll로 읽어 앱에서 정렬하고, 주문의 고객은 처음 접근할 때 findById로 읽습니다.",
-          "lab의 쿼리 로그에서 이 화면은 문장 51개와 행 1,050개를 읽었습니다. 목록 한 번에 주문마다 한 번씩 더 읽는 **N+1 쿼리**입니다. Hibernate 사용자 가이드도 연관마다 select를 따로 보내는 방식을 N+1이라 부릅니다. 50줄을 위해 1,000행을 읽은 것은 Microsoft가 설명하는 불필요한 데이터 조회 안티패턴입니다.",
+          "lab의 쿼리 로그에서 이 화면은 문장 51개와 행 1,050개를 읽었습니다. 목록 한 번에 주문마다 한 번씩 더 읽는 **N+1 쿼리**입니다. Hibernate 사용자 가이드도 연관마다 select를 따로 보내는 방식을 N+1이라 부릅니다. 50줄을 위해 1,000행을 읽은 것은 Microsoft가 설명하는 [불필요한 데이터 조회](extraneous-fetching) 안티패턴입니다.",
         ],
         note: {
           kind: "limit",
@@ -206,7 +206,7 @@ export const STORY: Record<
         title: "Run domain tests without a database",
         scene: "fake",
         body: [
-          "Microsoft explains that with repository interfaces in the domain layer and dependency injection, you can plug in repositories that return fake data and unit test application logic without connectivity to the database. Tests against the database are integration tests, and they can take a long time and give inconsistent results when run in parallel.",
+          "Microsoft explains that with repository interfaces in the domain layer and [dependency injection](dependency-injection), you can plug in repositories that return fake data and unit test application logic without connectivity to the database. Tests against the database are integration tests, and they can take a long time and give inconsistent results when run in parallel.",
           "The recorded run blocked the node:sqlite import and ran the 5 domain tests. 0 passed on the side that writes SQL itself, and 5 passed on the repository side with an **in-memory fake**. Test files that need a database went from 5 to the 1 that checks the SQL implementation.",
         ],
         note: {
@@ -220,7 +220,7 @@ export const STORY: Record<
         scene: "generic",
         body: [
           "A **generic repository** gives Repository<T> only findAll and findById and is used for every table. A screen of the 50 newest orders with customer names reads orders with findAll and sorts them in the app, and loads each order's customer with findById on first access.",
-          "In the lab's query log this screen ran 51 statements and read 1,050 rows. One list read plus one more per order is an **N+1 query**. The Hibernate user guide also calls a separate select per association N+1. Reading 1,000 rows for 50 lines is the extraneous fetching antipattern Microsoft describes.",
+          "In the lab's query log this screen ran 51 statements and read 1,050 rows. One list read plus one more per order is an **N+1 query**. The Hibernate user guide also calls a separate select per association N+1. Reading 1,000 rows for 50 lines is the [extraneous fetching](extraneous-fetching) antipattern Microsoft describes.",
         ],
         note: {
           kind: "limit",

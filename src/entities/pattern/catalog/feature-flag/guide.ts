@@ -50,7 +50,7 @@ export const guide: PatternGuide = {
       scenario:
         "고른 컨텍스트 필드와 전략의 groupId를 함께 해시해 0에서 100 사이의 수를 만듭니다. 기본으로 userId, 없으면 sessionId를 쓰고, 둘 다 없으면 무작위 수를 써서 스티키니스를 보장하지 않습니다.",
       sourceLabel: "Unleash docs: Stickiness",
-      sourceUrl: "https://docs.getunleash.io/reference/stickiness",
+      sourceUrl: "https://docs.getunleash.io/concepts/stickiness",
     },
   ],
   alternatives: [

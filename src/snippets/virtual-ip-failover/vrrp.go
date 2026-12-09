@@ -5,7 +5,7 @@
 // Skew_Time = (256 - Priority) * Active_Adver_Interval / 256. An advertisement with priority 0
 // (the Active router is stopping) shortens the wait to Skew_Time. A Backup with Preempt_Mode on
 // discards advertisements with a lower priority than its own, so it takes over from them.
-// https://www.rfc-editor.org/rfc/rfc9568 (sections 6.1 and 6.4.2)
+// https://www.rfc-editor.org/rfc/rfc9568.html (sections 6.1 and 6.4.2)
 package vrrp
 
 import "time"

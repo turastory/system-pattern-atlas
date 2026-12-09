@@ -21,7 +21,7 @@ export const guide: PatternGuide = {
         "DB 프록시 계층의 커넥션 풀이 바닥났습니다. Git 작업, API, 이슈, 풀 리퀘스트, Actions 등 여러 서비스의 성능이 30분 동안 떨어졌습니다. 앞서 바꾼 프록시 계층 풀 설정이 일관되게 적용되지 않은 것이 원인이었습니다. GitHub는 저장소 DB 클러스터를 페일오버해 복구한 뒤 풀 설정을 점검해 고치고, 설정 자동화를 바꿨습니다.",
       sourceLabel: "GitHub Blog: GitHub Availability Report: May 2023",
       sourceUrl:
-        "https://github.blog/news-insights/company-news/github-availability-report-may-2023/",
+        "https://blog.github.com/news-insights/company-news/github-availability-report-may-2023/",
     },
     {
       title: "GitHub, 2020년 2월 25일",
@@ -29,7 +29,7 @@ export const guide: PatternGuide = {
         "커넥션 풀링 계층의 활성 커넥션이 임계치를 넘었습니다. 커넥션 풀링을 맡은 ProxySQL의 활성 DB 커넥션이 조치 뒤에도 임계치 위에 머물러, mysql1 클러스터 쓰기가 멈추고 2시간 12분 동안 서비스가 저하됐습니다. GitHub는 앞선 조사에서 ProxySQL 노드의 파일 디스크립터 한도가 의도보다 훨씬 낮아 높은 부하에서 처리량을 유지하기에 부족했다고 밝혔습니다. 프로세스 관리자가 LimitNOFILE을 1073741824에서 65536으로 조용히 낮춘 탓이었습니다.",
       sourceLabel: "GitHub Blog: February service disruptions post-incident analysis",
       sourceUrl:
-        "https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/",
+        "https://blog.github.com/news-insights/company-news/february-service-disruptions-post-incident-analysis/",
     },
     {
       title: "Buttondown, 2026년 3월 31일",

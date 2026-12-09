@@ -79,7 +79,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "간격과 횟수를 줄이면 빨리 넘기지만, 느릴 뿐 살아 있는 주 서버도 죽었다고 판단합니다. AWS는 헬스 체크에 따른 자동 장애 조치를 조심해서 쓰라고 하고, 그래서 수동으로 시작하는 장애 조치를 흔히 쓴다고 설명합니다. 옛 primary가 다시 쓰기를 받으면 **스플릿 브레인**이 됩니다. PostgreSQL 문서는 옛 primary에 더는 primary가 아님을 알리는 장치(STONITH)가 필요하다고 설명합니다. 장애를 알아챘다면, 대기 서버는 어떻게 일을 넘겨받을까요?",
+          text: "간격과 횟수를 줄이면 빨리 넘기지만, 느릴 뿐 살아 있는 주 서버도 죽었다고 판단합니다. AWS는 [헬스 체크](health-check)에 따른 자동 장애 조치를 조심해서 쓰라고 하고, 그래서 수동으로 시작하는 장애 조치를 흔히 쓴다고 설명합니다. 옛 primary가 다시 쓰기를 받으면 **스플릿 브레인**이 됩니다. PostgreSQL 문서는 옛 primary에 더는 primary가 아님을 알리는 장치(STONITH)가 필요하다고 설명합니다. 장애를 알아챘다면, 대기 서버는 어떻게 일을 넘겨받을까요?",
         },
       },
       {
@@ -101,9 +101,9 @@ export const STORY: Record<
         title: "승격 때 잃을 수 있는 쓰기 정하기",
         scene: "loss",
         body: [
-          "**RPO**(복구 시점 목표)는 마지막 복구 지점부터 장애까지 잃어도 되는 데이터의 최대 범위입니다. PostgreSQL 스트리밍 복제는 기본이 비동기라, primary가 죽으면 복제되지 않은 커밋을 잃고 그 양은 장애 조치 시점의 복제 지연에 비례합니다.",
+          "**RPO**(복구 시점 목표)는 마지막 복구 지점부터 장애까지 잃어도 되는 데이터의 최대 범위입니다. PostgreSQL 스트리밍 복제는 기본이 비동기라, primary가 죽으면 복제되지 않은 커밋을 잃고 그 양은 장애 조치 시점의 [복제 지연](replication-lag)에 비례합니다.",
           "이 장면은 세 기록을 비교합니다. 콜드는 백업 뒤의 13165건을 잃었고, 웜과 핫은 0건이었습니다. 두 서버가 같은 호스트에 있었고, primary가 멈춘 순간까지 확인된 커밋이 모두 대기 서버에 닿아 있었기 때문입니다. PostgreSQL 문서는 대기 서버가 부하를 따라갈 만큼 강하면 이 지연이 보통 1초 아래라고 설명합니다. 지연이 길어지면 0건이 보장되지 않습니다. [읽기 복제본](read-replica)의 기록에서 WAL을 받지 못하던 복제본은 승격 뒤 100건을 잃었습니다.",
-          "잃는 범위를 줄이려면 커밋이 대기 서버에 닿은 뒤에 확인을 돌려줍니다. Amazon RDS Multi-AZ는 [다른 가용 영역](multi-az)의 대기 인스턴스에 동기로 복제합니다. GitHub은 같은 데이터센터의 복제본에 [반동기 복제](semi-sync-replication)를 켜 무손실 장애 조치를 기대합니다. Patroni는 maximum_lag_on_failover 바이트보다 뒤처진 복제본을 리더 선출에서 뺍니다.",
+          "잃는 범위를 줄이려면 커밋이 대기 서버에 닿은 뒤에 확인을 돌려줍니다. Amazon RDS Multi-AZ는 [다른 가용 영역](multi-az)의 대기 인스턴스에 동기로 복제합니다. GitHub은 같은 데이터센터의 복제본에 [반동기 복제](semi-sync-replication)를 켜 무손실 장애 조치를 기대합니다. Patroni는 maximum_lag_on_failover 바이트보다 뒤처진 복제본을 [리더 선출](leader-election)에서 뺍니다.",
         ],
         note: {
           kind: "cost",
@@ -188,7 +188,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "A shorter interval or threshold fails over sooner, and also declares a slow but living primary dead. AWS says automatically initiated failover based on health checks should be used with caution, so manually initiated failover is often used. If the old primary takes writes again, that is **split brain**. The PostgreSQL docs say the old primary must be told it is no longer the primary (STONITH). Once the failure is noticed, how does the standby take over?",
+          text: "A shorter interval or threshold fails over sooner, and also declares a slow but living primary dead. AWS says automatically initiated failover based on [health checks](health-check) should be used with caution, so manually initiated failover is often used. If the old primary takes writes again, that is **split brain**. The PostgreSQL docs say the old primary must be told it is no longer the primary (STONITH). Once the failure is noticed, how does the standby take over?",
         },
       },
       {
@@ -210,9 +210,9 @@ export const STORY: Record<
         title: "Decide how many writes a promotion may lose",
         scene: "loss",
         body: [
-          "The **RPO** (recovery point objective) is the most data, from the last recovery point to the failure, you accept losing. PostgreSQL streaming replication is asynchronous by default: when the primary crashes, commits not yet replicated are lost, in proportion to the replication delay at the time of failover.",
+          "The **RPO** (recovery point objective) is the most data, from the last recovery point to the failure, you accept losing. PostgreSQL streaming replication is asynchronous by default: when the primary crashes, commits not yet replicated are lost, in proportion to the [replication delay](replication-lag) at the time of failover.",
           "This scene compares the three recordings. Cold lost the 13165 writes after its backup; warm and hot lost none. Both servers ran on the same host, and every acknowledged commit had reached the standby by the moment the primary stopped. The PostgreSQL docs say this delay is typically under one second, assuming the standby is powerful enough to keep up with the load. With a longer delay, zero is not guaranteed. In the [read replica](read-replica) recording, a replica that was not receiving WAL lost 100 orders after promotion.",
-          "To lose less, acknowledge a commit only after it reached the standby. Amazon RDS Multi-AZ replicates synchronously to a standby in another [Availability Zone](multi-az). GitHub enables [semi-synchronous replication](semi-sync-replication) on replicas in the local data center and expects lossless failovers. Patroni keeps a follower lagging more than maximum_lag_on_failover bytes out of the leader election.",
+          "To lose less, acknowledge a commit only after it reached the standby. Amazon RDS Multi-AZ replicates synchronously to a standby in another [Availability Zone](multi-az). GitHub enables [semi-synchronous replication](semi-sync-replication) on replicas in the local data center and expects lossless failovers. Patroni keeps a follower lagging more than maximum_lag_on_failover bytes out of the [leader election](leader-election).",
         ],
         note: {
           kind: "cost",

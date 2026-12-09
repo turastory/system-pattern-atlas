@@ -42,6 +42,7 @@
     },
     {
       "name": "Shared Database",
+      "slug": "shared-database",
       "reason": "When each context owns its data, other teams do not read and write its tables directly. Evans also says to draw boundaries in code bases and database schemas."
     },
     {

@@ -57,7 +57,7 @@ export const STORY: Record<
         title: "잠금만 믿고 쓰기",
         scene: "plain",
         body: [
-          "가장 단순한 방법은 **분산 락**을 쥔 클라이언트만 저장소에 쓰게 하는 것입니다. 잠금에는 보통 만료 시간이 있는 리스를 붙여, 죽은 클라이언트가 잠금을 영원히 쥐지 않게 합니다.",
+          "가장 단순한 방법은 **분산 락**을 쥔 클라이언트만 저장소에 쓰게 하는 것입니다. 잠금에는 보통 만료 시간이 있는 [리스](lease)를 붙여, 죽은 클라이언트가 잠금을 영원히 쥐지 않게 합니다.",
           "이 장면은 etcd 3.6.6의 잠금 API로 기록한 실행입니다. A는 2초 리스로 잠금을 얻고 리스가 남았는지 확인한 직후 SIGSTOP으로 5초 멈췄습니다. 리스가 끝나자 B가 잠금을 얻어 PostgreSQL 행에 B를 썼습니다. 다시 움직인 A는 A를 써서 B의 쓰기를 덮었습니다.",
           "etcd 문서는 리스를 가졌다는 것만으로 자원의 잠금을 쥐었다고 보장할 수 없다고 설명합니다. 리스가 어떻게 끝나고 두 보유자가 생기는지는 [스플릿 브레인](split-brain) 항목에서 다룹니다.",
         ],
@@ -161,7 +161,7 @@ export const STORY: Record<
         title: "Trust the lock and write",
         scene: "plain",
         body: [
-          "The simplest approach lets only the client holding a **distributed lock** write to the store. The lock usually comes with a lease that expires, so a crashed client does not hold it forever.",
+          "The simplest approach lets only the client holding a **distributed lock** write to the store. The lock usually comes with a [lease](lease) that expires, so a crashed client does not hold it forever.",
           "This scene is a recorded run with the lock API of etcd 3.6.6. A got the lock with a 2 s lease, checked that its lease still had time left, and was then stopped with SIGSTOP for 5 s. When the lease ended B got the lock and wrote B to a PostgreSQL row. A woke up, wrote A, and overwrote B's write.",
           "The etcd docs say that owning a lease does not guarantee holding the lock on the resource. How a lease ends and two holders appear is covered in the [split brain](split-brain) entry.",
         ],

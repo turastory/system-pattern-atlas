@@ -134,7 +134,7 @@ export const STORY: Record<
         body: [
           "Lamport는 두 제안자가 번호를 계속 올리며 아무것도 선택되지 않는 상황을 설명합니다. p가 1단계를 마치면 q가 더 큰 번호로 1단계를 마치고, p의 accept는 무시됩니다. p가 다시 더 큰 번호로 1단계를 마치면 이번엔 q의 accept가 무시됩니다. 이 상태가 **라이브락**입니다.",
           "이 장면은 그 순서를 그대로 보낸 실행입니다. 이 수락자는 무시하는 대신 거절을 알립니다. 제안자마다 4번씩 보낸 accept 8번이 모두 거절됐고, 학습자가 확인한 선택된 값은 없었습니다. P2가 멈추자 P1의 accept 9.1=A를 세 수락자가 받아들였습니다.",
-          "Lamport는 진행을 보장하려면 제안을 내는 [제안자 하나를 뽑아야](leader-election) 한다고 설명합니다. FLP 결과에 따라 그 선출에는 무작위성이나 타임아웃 같은 실시간이 필요합니다. 선출이 실패해도 안전성은 지켜집니다.",
+          "Lamport는 진행을 보장하려면 제안을 내는 [제안자 하나를 뽑아야](leader-election) 한다고 설명합니다. [FLP 결과](flp-impossibility)에 따라 그 선출에는 무작위성이나 타임아웃 같은 실시간이 필요합니다. 선출이 실패해도 안전성은 지켜집니다.",
         ],
         note: {
           kind: "limit",
@@ -148,7 +148,7 @@ export const STORY: Record<
         body: [
           "복제된 상태 기계는 Paxos 인스턴스를 차례로 실행해 i번째 인스턴스에서 선택된 값을 i번째 명령으로 씁니다. Lamport는 새 리더가 남은 모든 인스턴스의 1단계를 같은 제안 번호로 한 번에 실행할 수 있다고 설명합니다. 그 뒤 명령 하나의 비용은 2단계뿐입니다. 이 방식을 **Multi-Paxos**라고 부릅니다.",
           "이 장면은 값 5개를 정한 요청 수입니다. 값마다 두 단계를 돌면 수락자 3개에 요청 30개가 갔고, 리더가 1단계를 한 번 하고 2단계만 반복하면 18개였습니다.",
-          "Paxos Made Live는 알고리즘 설명과 실제 시스템의 요구 사이에 큰 간극이 있다고 설명합니다. Chubby는 리더(master)를 오래 유지하고, master lease로 읽기를 로컬에서 처리하고, 뒤처진 복제본을 따라잡게 하는 장치를 직접 만들었습니다. [래프트](raft) 논문은 Multi-Paxos에 널리 합의된 알고리즘이 없다고 지적하고, 리더 선출과 로그 복제를 처음부터 알고리즘 안에 넣었습니다.",
+          "Paxos Made Live는 알고리즘 설명과 실제 시스템의 요구 사이에 큰 간극이 있다고 설명합니다. Chubby는 리더(master)를 오래 유지하고, [master lease](lease)로 읽기를 로컬에서 처리하고, 뒤처진 복제본을 따라잡게 하는 장치를 직접 만들었습니다. [래프트](raft) 논문은 Multi-Paxos에 널리 합의된 알고리즘이 없다고 지적하고, 리더 선출과 로그 복제를 처음부터 알고리즘 안에 넣었습니다.",
         ],
       },
     ],
@@ -268,7 +268,7 @@ export const STORY: Record<
         body: [
           "Lamport describes two proposers that keep issuing higher numbers, none of which is chosen. p completes phase 1, q completes phase 1 with a higher number, and p's accept requests are ignored. p completes phase 1 again with a still higher number, and now q's are ignored. This is **livelock**.",
           "This scene sends exactly that order. These acceptors answer with a refusal instead of ignoring the request. All eight accepts, four from each proposer, were refused, and the learner found nothing chosen. Once P2 stopped, all three acceptors accepted P1's 9.1=A.",
-          "Lamport says that progress needs a distinguished proposer, the only one that tries to issue proposals. By the FLP result, [electing it](leader-election) needs randomness or real time, such as timeouts. Safety holds whether or not the election succeeds.",
+          "Lamport says that progress needs a distinguished proposer, the only one that tries to issue proposals. By the [FLP result](flp-impossibility), [electing it](leader-election) needs randomness or real time, such as timeouts. Safety holds whether or not the election succeeds.",
         ],
         note: {
           kind: "limit",
@@ -282,7 +282,7 @@ export const STORY: Record<
         body: [
           "A replicated state machine runs a sequence of Paxos instances and uses the value chosen by the i-th instance as the i-th command. Lamport notes that a new leader can execute phase 1 for all remaining instances at once with the same proposal number. After that a command costs only phase 2. This is called **Multi-Paxos**.",
           "This scene counts the requests for five values. Running both phases per value sent 30 requests to three acceptors; a leader that ran phase 1 once and then only phase 2 sent 18.",
-          "Paxos Made Live reports significant gaps between the algorithm and a real system. Chubby keeps a long-lived master, serves reads locally under master leases, and needed its own catch-up mechanism for lagging replicas. The [Raft](raft) paper notes there is no widely agreed-upon algorithm for multi-Paxos, and builds leader election and log replication into the algorithm itself.",
+          "Paxos Made Live reports significant gaps between the algorithm and a real system. Chubby keeps a long-lived master, serves reads locally under [master leases](lease), and needed its own catch-up mechanism for lagging replicas. The [Raft](raft) paper notes there is no widely agreed-upon algorithm for multi-Paxos, and builds leader election and log replication into the algorithm itself.",
         ],
       },
     ],

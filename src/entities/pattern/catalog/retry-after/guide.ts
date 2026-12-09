@@ -32,7 +32,7 @@ export const guide: PatternGuide = {
     {
       title: "AWS SDK: x-amz-retry-after",
       scenario:
-        "일부 AWS 서비스는 오류 응답에 x-amz-retry-after(밀리초)를 넣습니다. 2026년 재시도 동작(AWS_NEW_RETRIES_2026=true로 켬)에서 SDK는 이 값을 계산한 백오프 이상, 그보다 5초 긴 값 이하로 잘라 쓰고, 지터는 붙이지 않습니다. 백오프 상한이 20초라서 서버가 정한 대기는 최대 25초입니다.",
+        "일부 AWS 서비스는 오류 응답에 x-amz-retry-after(밀리초)를 넣습니다. 2026년 재시도 동작에서 SDK는 이 값을 계산한 백오프 이상, 그보다 5초 긴 값 이하로 잘라 쓰고, 지터는 붙이지 않습니다. 백오프 상한이 20초라서 서버가 정한 대기는 최대 25초입니다. 이 동작은 2026년 11월 10일부터 기본값입니다. 기본값으로 바꾼 버전은 Java 2.58.0, botocore 1.44.0, JavaScript 3.1166.0, Go v1.48.0, AWS CLI 2.40.0 등이고, 그 전 버전 가운데 2026년 5월 옵트인이 들어간 버전은 AWS_NEW_RETRIES_2026=true로 켜야 합니다. Kotlin SDK는 아직 옵트인입니다.",
       sourceLabel: "AWS SDKs and Tools Reference Guide: Retry behavior",
       sourceUrl: "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
     },

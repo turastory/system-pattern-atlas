@@ -107,7 +107,7 @@ export const STORY: Record<
         body: [
           "AWS는 네 전략을 비용과 복잡도가 늘고 **RTO와 RPO**가 줄어드는 순서로 나열합니다. 백업 복원은 RPO 몇 시간, 파일럿 라이트는 몇 분, 웜 스탠바이는 몇 초이고, 멀티 사이트 액티브-액티브는 0에 가깝습니다. 목표를 먼저 정하고, 그 목표를 지키는 가장 싼 전략을 고릅니다.",
           "이 장면은 네 기록의 단계를 나란히 놓습니다. 단계는 3, 3, 2, 2개였고 RTO는 1.46초, 1.32초, 1.22초, 1.22초였습니다. 잃은 쓰기는 백업 복원만 683건이었습니다. RTO 차이가 작은 것은 이 실습이 한 호스트에서 작은 데이터를 다뤘기 때문입니다. 클라우드에서는 복원하고 서버를 띄우는 단계가 훨씬 깁니다.",
-          "전환은 시험해 봐야 믿을 수 있습니다. AWS는 계획하고 시험한 전략이 없으면 복구 목표를 달성하기 어렵다고 설명합니다. AWS는 헬스 체크로 자동 전환하는 방식은 조심해서 쓰라고 합니다. 오판으로 전환하면 필요 없이 가용성과 데이터를 잃기 때문입니다. GitHub은 2018년 43초의 네트워크 단절 뒤 자동으로 리전을 넘어 주 서버를 옮겼고, 그런 승격을 막도록 설정을 바꾸겠다고 밝혔습니다. 데이터센터 하나의 장애는 리전 안의 [다중 가용 영역 배포](multi-az)로 견딜 수 있습니다.",
+          "전환은 시험해 봐야 믿을 수 있습니다. AWS는 계획하고 시험한 전략이 없으면 복구 목표를 달성하기 어렵다고 설명합니다. AWS는 헬스 체크로 자동 전환하는 방식은 조심해서 쓰라고 합니다. 오판으로 전환하면 필요 없이 가용성과 데이터를 잃기 때문입니다. GitHub은 2018년 43초의 [네트워크 단절](network-partition) 뒤 자동으로 리전을 넘어 주 서버를 옮겼고, 그런 승격을 막도록 설정을 바꾸겠다고 밝혔습니다. 데이터센터 하나의 장애는 리전 안의 [다중 가용 영역 배포](multi-az)로 견딜 수 있습니다.",
         ],
       },
     ],
@@ -201,7 +201,7 @@ export const STORY: Record<
         body: [
           "AWS lists the four strategies in order of rising cost and complexity and falling **RTO and RPO**. Backup and restore has an RPO of hours, pilot light of minutes, warm standby of seconds, and multi-site active/active near zero. Set the objectives first, then pick the cheapest strategy that meets them.",
           "This scene lines up the steps of the four recordings. They had 3, 3, 2 and 2 steps, and RTOs of 1.46 s, 1.32 s, 1.22 s and 1.22 s. Only backup and restore lost writes: 683. The RTOs are close because this lab handled little data on one host. In a cloud, restoring and launching servers take far longer.",
-          "A failover can be trusted only once it has been tested. AWS says recovery objectives are hard to meet without a strategy that has been planned and tested. AWS says failover started automatically from health checks should be used with caution, because a failover on a false alarm loses availability and data for nothing. After a 43-second network partition in 2018, GitHub's databases were promoted across Regions automatically, and GitHub said it would change its configuration to prevent such promotions. The loss of one data center can be handled inside the Region with [Multi-AZ Deployment](multi-az).",
+          "A failover can be trusted only once it has been tested. AWS says recovery objectives are hard to meet without a strategy that has been planned and tested. AWS says failover started automatically from health checks should be used with caution, because a failover on a false alarm loses availability and data for nothing. After a 43-second [network partition](network-partition) in 2018, GitHub's databases were promoted across Regions automatically, and GitHub said it would change its configuration to prevent such promotions. The loss of one data center can be handled inside the Region with [Multi-AZ Deployment](multi-az).",
         ],
       },
     ],

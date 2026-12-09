@@ -53,6 +53,7 @@
     },
     {
       "name": "Raft",
+      "slug": "raft",
       "reason": "Electing a leader inside a consensus algorithm. Raft guarantees at most one leader per term and picks election timeouts at random (for example 150 to 300 ms) so that split votes are rare. The methods here elect a leader on top of a coordination service that implements such an algorithm."
     },
     {

@@ -47,6 +47,7 @@ export const STORY: Record<
         term: "계층형 아키텍처",
         gloss:
           "표현, 비즈니스 로직, 데이터 접근을 층으로 쌓고 위층이 아래층에 의존하는 구조입니다.",
+        slug: "layered-architecture",
       },
       {
         term: "의존 규칙",
@@ -106,7 +107,7 @@ export const STORY: Record<
         scene: SCENES.flow,
         body: [
           "Martin은 호출 흐름이 컨트롤러에서 시작해 유스케이스를 지나 프레젠터에서 끝나지만, 소스 의존은 모두 유스케이스를 향한다고 설명합니다. 이 모순은 **의존성 역전** 원칙으로 풉니다. 유스케이스는 안쪽 원에 선언한 출력 포트 인터페이스를 부르고, 바깥 원의 프레젠터가 그 인터페이스를 구현합니다.",
-          "이 기록의 usecase 패키지는 TaskGateway, CreateTaskInputPort, CreateTaskOutputPort를 선언하고, gateway와 presenter 패키지가 구현합니다. 한 요청마다 이들을 엮는 곳은 가장 바깥의 web 패키지입니다. Microsoft는 이렇게 Application Core가 인터페이스를 정의하고 Infrastructure가 구현하며, 시작 시점의 조립 지점에서 의존성 주입으로 연결한다고 적습니다.",
+          "이 기록의 usecase 패키지는 TaskGateway, CreateTaskInputPort, CreateTaskOutputPort를 선언하고, gateway와 presenter 패키지가 구현합니다. 한 요청마다 이들을 엮는 곳은 가장 바깥의 web 패키지입니다. Microsoft는 이렇게 Application Core가 인터페이스를 정의하고 Infrastructure가 구현하며, 시작 시점의 조립 지점에서 [의존성 주입](dependency-injection)으로 연결한다고 적습니다.",
         ],
         note: {
           kind: "limit",
@@ -148,6 +149,7 @@ export const STORY: Record<
         term: "Layered architecture",
         gloss:
           "Presentation, business logic and data access stacked as layers, each depending on the one below.",
+        slug: "layered-architecture",
       },
       {
         term: "Dependency rule",
@@ -208,7 +210,7 @@ export const STORY: Record<
         scene: SCENES.flow,
         body: [
           "Martin explains that the flow of control begins in the controller, moves through the use case and ends in the presenter, while every source code dependency points toward the use cases. **Dependency inversion** resolves this: the use case calls an output port interface declared in its own circle, and the presenter in the outer circle implements it.",
-          "The usecase package in this run declares TaskGateway, CreateTaskInputPort and CreateTaskOutputPort, and the gateway and presenter packages implement them. The outermost web package wires them together for each request. Microsoft describes the same arrangement: the Application Core defines interfaces, Infrastructure implements them, and dependency injection wires them at the app's composition root.",
+          "The usecase package in this run declares TaskGateway, CreateTaskInputPort and CreateTaskOutputPort, and the gateway and presenter packages implement them. The outermost web package wires them together for each request. Microsoft describes the same arrangement: the Application Core defines interfaces, Infrastructure implements them, and [dependency injection](dependency-injection) wires them at the app's composition root.",
         ],
         note: {
           kind: "limit",

@@ -28,7 +28,7 @@ export const guide: PatternGuide = {
       scenario:
         "VRRP는 한 LAN의 라우터 가운데 가상 라우터의 주소를 맡을 Active 라우터를 뽑습니다. 광고 간격의 기본값은 1초이고, 백업은 3번의 간격과 우선순위가 높을수록 짧은 Skew_Time을 기다린 뒤 넘겨받습니다. 멈추는 Active 라우터는 우선순위 0인 광고를 보내 백업이 Skew_Time만 기다리게 합니다.",
       sourceLabel: "RFC 9568: Virtual Router Redundancy Protocol (VRRP) Version 3",
-      sourceUrl: "https://www.rfc-editor.org/rfc/rfc9568",
+      sourceUrl: "https://www.rfc-editor.org/rfc/rfc9568.html",
     },
     {
       title: "Amazon EC2: Elastic IP 다시 매핑",

@@ -26,7 +26,7 @@ export const guide: PatternGuide = {
       scenario:
         "이름이 events로 끝나는 테이블을 아웃박스로 씁니다. 이 PostgreSQL 테이블에 메시지 행을 커밋하면 Debezium이 그 테이블만 읽습니다. 직접 만든 변환(EventConverter, EventRouter)이 Avro 메시지를 꺼내 partition 열이 정한 Kafka 파티션에 보냅니다. Kafka 발행은 최소 한 번이라고 밝혔고, 2018년에 만들어 약 2년 운영했습니다.",
       sourceLabel: "Clear Street: Designing Clear Street's First Transactional Outbox Pattern",
-      sourceUrl: "https://www.clearstreet.io/insights/transactional-outboxes",
+      sourceUrl: "https://www.clearstreet.io/news/blog/transactional-outboxes",
     },
     {
       title: "SeatGeek",

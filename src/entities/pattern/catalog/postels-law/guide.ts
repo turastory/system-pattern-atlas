@@ -24,21 +24,21 @@ export const guide: PatternGuide = {
       scenario:
         "일부 TLS 서버 구현은 ClientHello가 빈 확장으로 끝나면 연결을 끊었습니다. 이 서버들이 널리 배포돼 있어 클라이언트는 이 버그를 알고 마지막 확장이 비어 있지 않게 만들어야 했습니다. RFC 9413은 이를 굳은 결함이 사실상의 표준이 되는 예로 듭니다.",
       sourceLabel: "RFC 9413, Maintaining Robust Protocols, 4.1",
-      sourceUrl: "https://www.rfc-editor.org/rfc/rfc9413#section-4.1",
+      sourceUrl: "https://www.rfc-editor.org/rfc/rfc9413.html#section-4.1",
     },
     {
       title: "GREASE: 모르는 값을 일부러 보내기",
       scenario:
         "모르는 값을 거부하는 버그가 있는 TLS 구현은 기존 상대와는 잘 통해 눈에 띄지 않고 퍼질 수 있습니다. RFC 8701은 쓰지 않는 값을 예약해 구현이 무작위로 광고하게 합니다. 올바른 상대는 무시하고, 모르는 값을 견디지 못하는 상대는 실패해 실수가 퍼지기 전에 드러납니다.",
       sourceLabel: "RFC 8701, GREASE for TLS",
-      sourceUrl: "https://www.rfc-editor.org/rfc/rfc8701",
+      sourceUrl: "https://www.rfc-editor.org/rfc/rfc8701.html",
     },
     {
       title: "BGP: 잘못된 UPDATE의 처리를 명세로 정리",
       scenario:
         "RFC 4271은 잘못된 BGP UPDATE를 받으면 세션을 재설정하라고 정했지만 이 요구는 널리 구현되지 않았습니다. 많은 배포는 해당 경로를 철회된 것으로 다루는 식으로 덜 엄격하게 처리했고, RFC 7606이 이 관행을 오류 조건별 필수 동작과 함께 명세로 정리했습니다.",
       sourceLabel: "RFC 9413, Maintaining Robust Protocols, 2.3",
-      sourceUrl: "https://www.rfc-editor.org/rfc/rfc9413#section-2.3",
+      sourceUrl: "https://www.rfc-editor.org/rfc/rfc9413.html#section-2.3",
     },
     {
       title: "Kubernetes: 무시되던 필드 오타를 엄격하게 거절",

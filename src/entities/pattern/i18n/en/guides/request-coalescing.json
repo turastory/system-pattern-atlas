@@ -27,7 +27,7 @@
       "title": "Fastly",
       "scenario": "Combines multiple requests for the same object into a single request to origin. If that fetch times out, errors or produces an uncacheable response, queued requests go to the origin one after another. For uncacheable responses the docs recommend hit-for-pass so this does not repeat.",
       "sourceLabel": "Fastly docs: Request collapsing",
-      "sourceUrl": "https://www.fastly.com/documentation/guides/concepts/edge-state/cache/request-collapsing/"
+      "sourceUrl": "https://www.fastly.com/documentation/guides/concepts/cache/request-collapsing/"
     },
     {
       "title": "Discord data services",

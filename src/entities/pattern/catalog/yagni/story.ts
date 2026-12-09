@@ -105,7 +105,7 @@ export const STORY: Record<
         title: "YAGNI가 기대는 조건과 도구가 찾는 것",
         scene: "deadcode",
         body: [
-          "Fowler는 YAGNI가 추정 기능을 받치는 능력에만 해당하고, 소프트웨어를 고치기 쉽게 만드는 노력에는 해당하지 않는다고 씁니다. 리팩터링은 코드를 바꾸기 쉽게 하므로 YAGNI 위반이 아니고, 자체 테스트 코드와 지속적 전달은 진화적 설계를 가능하게 하는 실천이며, 이것이 없으면 YAGNI는 이로운 실천에서 저주로 바뀐다고 적습니다.",
+          "Fowler는 YAGNI가 추정 기능을 받치는 능력에만 해당하고, 소프트웨어를 고치기 쉽게 만드는 노력에는 해당하지 않는다고 씁니다. 리팩터링은 코드를 바꾸기 쉽게 하므로 YAGNI 위반이 아니고, 자체 테스트 코드와 [지속적 전달](continuous-delivery)은 진화적 설계를 가능하게 하는 실천이며, 이것이 없으면 YAGNI는 이로운 실천에서 저주로 바뀐다고 적습니다.",
           "Refactoring.Guru는 쓰지 않는 클래스, 메서드, 필드, 매개변수를 **추측성 일반화**(Speculative Generality)라는 코드 냄새로 분류하고, 프레임워크를 만들 때는 프레임워크 자신이 쓰지 않는 기능을 두는 것이 타당하다고 예외를 둡니다.",
           "이 항목의 설정 예시는 main에서 닿지 않는 함수를 보고하는 deadcode를 GitHub Actions에서 돌립니다. 기록한 실행에서 deadcode는 simple에서 0개, plugin에서 테스트만 부르는 Formats와 FieldsByName 2개를 보고했습니다. main이 거쳐 가는 Register, Lookup과 main이 부르지 않는 인터페이스 메서드 ContentType은 보고하지 않았고, Exporter와 Options 같은 타입은 검사 대상이 아닙니다.",
         ],
@@ -202,7 +202,7 @@ export const STORY: Record<
         title: "What YAGNI relies on, and what a tool can find",
         scene: "deadcode",
         body: [
-          "Fowler writes that yagni only applies to capabilities built into the software to support a presumptive feature, and does not apply to effort to make the software easier to modify. Refactoring isn't a violation because it makes the code more malleable, and self-testing code and continuous delivery are enabling practices for evolutionary design; without them, he writes, yagni turns from a beneficial practice into a curse.",
+          "Fowler writes that yagni only applies to capabilities built into the software to support a presumptive feature, and does not apply to effort to make the software easier to modify. Refactoring isn't a violation because it makes the code more malleable, and self-testing code and [continuous delivery](continuous-delivery) are enabling practices for evolutionary design; without them, he writes, yagni turns from a beneficial practice into a curse.",
           "Refactoring.Guru lists an unused class, method, field or parameter as the code smell **Speculative Generality**, and makes an exception for frameworks, where it is reasonable to create functionality not used in the framework itself.",
           "This entry's config example runs deadcode, which reports functions no main function reaches, in GitHub Actions. In the recorded run, deadcode reported 0 functions in the simple state and 2 in the plugin state, Formats and FieldsByName, which only tests call. It did not report Register and Lookup, which main goes through, or the interface method ContentType, which main never calls; types such as Exporter and Options are outside what it checks.",
         ],

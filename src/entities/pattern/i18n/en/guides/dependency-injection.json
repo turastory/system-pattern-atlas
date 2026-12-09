@@ -15,7 +15,7 @@
       "title": "ASP.NET Core: a built-in container, and no service locator",
       "scenario": "ASP.NET Core does constructor injection with its built-in service container. The .NET guidelines say to avoid direct instantiation of dependent classes within services, and to avoid the service locator pattern, such as calling GetService to obtain a service instance when you can use DI instead. A singleton that holds a scoped service captive surfaces as an InvalidOperationException when scope validation is on.",
       "sourceLabel": "Microsoft Learn: Dependency injection guidelines",
-      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines"
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines"
     },
     {
       "title": "NestJS: an IoC container that resolves by type",

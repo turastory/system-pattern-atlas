@@ -91,6 +91,7 @@ export const STORY: Record<
         term: "헬스 체크",
         gloss:
           "서버가 요청을 처리할 수 있는지 주기적으로 확인해, 실패한 서버를 분산 대상에서 빼는 검사입니다.",
+        slug: "health-check",
       },
       {
         term: "연쇄 장애",
@@ -202,6 +203,7 @@ export const STORY: Record<
         term: "Health check",
         gloss:
           "A periodic check that a server can serve requests. A server that fails it is taken out of the load balancing.",
+        slug: "health-check",
       },
       {
         term: "Cascading failure",

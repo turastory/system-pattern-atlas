@@ -43,7 +43,8 @@ export const guide: PatternGuide = {
       scenario:
         "세계 여러 프로브 위치에서 원격 대상에 검사를 계속 보내 사용자 동작을 흉내 냅니다. 검사 한 번은 한 위치의 사용자 하나를 흉내 낸다고 설명합니다.",
       sourceLabel: "Grafana Docs: Synthetic Monitoring",
-      sourceUrl: "https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/",
+      sourceUrl:
+        "https://grafana.com/docs/grafana-cloud/observe-and-act/testing/synthetic-monitoring/",
     },
     {
       title: "AWS CloudWatch Synthetics: 카나리아",

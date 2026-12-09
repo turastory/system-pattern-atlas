@@ -59,6 +59,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "정상 종료",
+      slug: "graceful-shutdown",
       reason:
         "함께 씁니다. 파드를 지우면 EndpointSlice에서 그 엔드포인트의 ready 조건이 false가 되어 새 요청이 들어오지 않습니다.",
     },

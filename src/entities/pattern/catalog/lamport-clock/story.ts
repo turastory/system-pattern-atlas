@@ -128,7 +128,7 @@ export const STORY: Record<
         title: "받은 클러스터 시간을 넘겨 이어 세기",
         scene: SCENES.mongo,
         body: [
-          "MongoDB는 램포트 논리 시계에 바탕한 하이브리드 논리 시계를 구현했습니다. **클러스터 시간**은 (초, 증가값) 쌍이고, 드라이버부터 데이터 노드까지 모든 참여자가 메시지마다 자기가 아는 최신 시각을 싣습니다.",
+          "MongoDB는 램포트 논리 시계에 바탕한 [하이브리드 논리 시계](hybrid-logical-clock)를 구현했습니다. **클러스터 시간**은 (초, 증가값) 쌍이고, 드라이버부터 데이터 노드까지 모든 참여자가 메시지마다 자기가 아는 최신 시각을 싣습니다.",
           "이 장면은 mongo:8.0 멤버 하나로 기록한 실행입니다. 새 세션의 insert는 벽시계와 같은 초에 i=2를 받았습니다. 세션에 1시간 앞선 시각(i=7)을 실어 보내자 insert는 벽시계+3600초, i=8을 받았고, 그 시각을 모르는 새 연결의 insert도 i=9를 받았습니다. 받는 쪽이 실린 값보다 크게 맞춘다는 램포트 시계의 규칙과 같습니다.",
         ],
         note: {
@@ -238,7 +238,7 @@ export const STORY: Record<
         title: "Count on past the cluster time it received",
         scene: SCENES.mongo,
         body: [
-          "MongoDB implemented a hybrid logical clock based on the Lamport logical clock. **Cluster time** is a (seconds, increment) pair, and every participant, from drivers to data-bearing nodes, sends the latest time it knows in every message.",
+          "MongoDB implemented a [hybrid logical clock](hybrid-logical-clock) based on the Lamport logical clock. **Cluster time** is a (seconds, increment) pair, and every participant, from drivers to data-bearing nodes, sends the latest time it knows in every message.",
           "This scene was recorded on one mongo:8.0 member. An insert in a new session got the wall clock second with i=2. With a time one hour ahead (i=7) sent in the session, the insert got wall + 3600 s with i=8, and an insert from a new connection that knew nothing of it got i=9. That is the Lamport rule of setting the clock past the value received.",
         ],
         note: {

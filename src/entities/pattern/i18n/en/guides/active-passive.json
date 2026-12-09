@@ -20,7 +20,7 @@
       "title": "GitHub: MySQL failover with orchestrator",
       "scenario": "When orchestrator detects a failed primary, it promotes a replica to be the new primary. It communicates the change to Consul, and HAProxy redirects client traffic to the new primary. Total outage was 10 to 13 seconds in most cases and up to 25 seconds in extreme cases. Semi-synchronous replication on local data center replicas is meant to make failovers lossless.",
       "sourceLabel": "GitHub Blog: MySQL High Availability at GitHub",
-      "sourceUrl": "https://github.blog/engineering/infrastructure/mysql-high-availability-at-github/"
+      "sourceUrl": "https://blog.github.com/engineering/infrastructure/mysql-high-availability-at-github/"
     },
     {
       "title": "Patroni: automatic PostgreSQL failover",
@@ -48,10 +48,12 @@
     },
     {
       "name": "DNS Failover",
+      "slug": "dns-failover",
       "reason": "Use it alongside so the app finds the new active side. Addresses that fail health checks are dropped from DNS answers and the standby's address is returned."
     },
     {
       "name": "Virtual IP Failover",
+      "slug": "virtual-ip-failover",
       "reason": "Use it alongside to fail over without changing client settings. The standby machine takes over the virtual IP."
     }
   ]

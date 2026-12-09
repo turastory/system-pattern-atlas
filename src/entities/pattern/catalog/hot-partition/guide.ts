@@ -35,19 +35,20 @@ export const guide: PatternGuide = {
       scenario:
         "Spanner는 키 범위로 데이터를 서버에 나눕니다. 타임스탬프를 첫 키로 두면 모든 삽입이 테이블 끝의 분할 하나로 가서 그 서버가 병목이 되고, 새 분할이 생겨도 다음 삽입이 다시 그 분할에 몰립니다. UUID 버전 4, 비트를 뒤집은 시퀀스, 키 순서 바꾸기를 권합니다.",
       sourceLabel: "Google Cloud: Spanner schema design best practices",
-      sourceUrl: "https://cloud.google.com/spanner/docs/schema-design",
+      sourceUrl: "https://docs.cloud.google.com/spanner/docs/schema-design",
     },
     {
       title: "Azure Cosmos DB: 물리 파티션의 처리량",
       scenario:
         "프로비전한 처리량은 컨테이너의 물리 파티션에 고르게 나뉘고, 물리 파티션 하나는 초당 최대 10,000 RU를 냅니다. 요청이 일부 파티션에 몰리면 그 파티션이 핫해져 처리량을 낭비하고 레이트 리밋이 걸릴 수 있습니다. 상태나 국가처럼 값이 적은 필드 대신 값이 다양한 키나 합성 키를 쓰라고 합니다.",
       sourceLabel: "Microsoft Learn: Partitioning and horizontal scaling in Azure Cosmos DB",
-      sourceUrl: "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview",
+      sourceUrl: "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning",
     },
   ],
   alternatives: [
     {
       name: "캐시 어사이드",
+      slug: "cache-aside",
       reason:
         "읽기가 몰리는 인기 키를 캐시에서 응답합니다. 그 키가 있는 파티션으로 가는 읽기가 줄지만, 쓰기 쏠림은 막지 못합니다.",
     },

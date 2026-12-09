@@ -15,7 +15,7 @@
       "title": "Express: middleware and next()",
       "scenario": "Express middleware functions run between the request and the response in the order they are loaded. A function that does not end the request-response cycle must call next() to pass control on; otherwise the request is left hanging. A 404 means none of the middleware and routes responded, so the docs suggest a 404 middleware at the very bottom of the stack.",
       "sourceLabel": "Express: Using middleware, FAQ",
-      "sourceUrl": "https://expressjs.com/en/guide/using-middleware.html"
+      "sourceUrl": "https://expressjs.com/en/guide/using-middleware/"
     },
     {
       "title": "Java Servlet: Filter and FilterChain",

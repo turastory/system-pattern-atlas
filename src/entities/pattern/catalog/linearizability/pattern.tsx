@@ -10,8 +10,6 @@ export const linearizabilityPattern: Pattern = {
     "atomic consistency",
     "강한 일관성",
     "원자적 일관성",
-    "strict serializability",
-    "엄격한 직렬화 가능성",
     "remote_apply",
     "--consistency=s",
   ],

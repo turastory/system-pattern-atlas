@@ -46,6 +46,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "대체 응답",
+      slug: "fallback",
       reason:
         "호출 하나의 실패만 다룰 때. 대체 응답은 호출 단위의 처리이고, 기능 축소는 서비스가 어떤 기능을 줄여 운영할지 정한 상태입니다.",
     },

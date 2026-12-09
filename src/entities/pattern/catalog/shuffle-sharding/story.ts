@@ -53,6 +53,7 @@ export const STORY: Record<
       {
         term: "샤딩",
         gloss: "작업자를 고정된 묶음(샤드)으로 나누고, 고객마다 한 묶음만 쓰게 합니다.",
+        slug: "sharding",
       },
       {
         term: "셔플 샤드",
@@ -152,6 +153,7 @@ export const STORY: Record<
       {
         term: "Sharding",
         gloss: "Splits the workers into fixed groups (shards) and gives each customer one group.",
+        slug: "sharding",
       },
       {
         term: "Shuffle shard",

@@ -119,7 +119,7 @@ export const STORY: Record<
         body: [
           "세 리스너 중 가운데가 예외를 던진 기록입니다. EventEmitter에서는 email과 analytics만 불렸고 loyalty는 불리지 않았으며, 예외는 emit()을 부른 쪽으로 올라갔습니다. Node.js의 EventTarget은 문서대로 나머지 핸들러를 계속 불렀고, 예외는 process.nextTick에서 잡히지 않은 예외가 됐습니다. 기본 설정이면 이 예외로 프로세스가 끝납니다.",
           "이 항목의 Subject는 리스너마다 예외를 잡아 세 리스너를 모두 부르고, 예외 1개를 호출자에게 돌려줍니다. Go 예시는 panic을 recover로 잡아 같은 방식으로 다룹니다.",
-          "알림이 프로세스 밖으로 나가야 하면 **발행-구독**으로 넘어갑니다. Microsoft는 브로커를 두면 구독자 하나의 실패가 발행자나 다른 구독자에 영향을 주지 않고, 브로커가 회복한 구독자를 위해 메시지를 보관한다고 설명합니다. 대신 최소 한 번 전달은 중복을 만들 수 있어 구독자를 [멱등 컨슈머](idempotent-consumer)로 만들어야 하고, 처리할 수 없는 메시지는 Service Bus 같은 브로커가 [데드 레터 큐](dead-letter-queue)로 뺍니다.",
+          "알림이 프로세스 밖으로 나가야 하면 **발행-구독**으로 넘어갑니다. Microsoft는 브로커를 두면 구독자 하나의 실패가 발행자나 다른 구독자에 영향을 주지 않고, 브로커가 회복한 구독자를 위해 메시지를 보관한다고 설명합니다. 대신 [최소 한 번 전달](delivery-semantics)은 중복을 만들 수 있어 구독자를 [멱등 컨슈머](idempotent-consumer)로 만들어야 하고, 처리할 수 없는 메시지는 Service Bus 같은 브로커가 [데드 레터 큐](dead-letter-queue)로 뺍니다.",
         ],
       },
     ],
@@ -227,7 +227,7 @@ export const STORY: Record<
         body: [
           "In this recorded run the middle of three listeners throws. With EventEmitter, only email and analytics were called, loyalty was not, and the error reached the code that called emit(). Node.js's EventTarget kept calling the other handlers, as its docs say, and the error became an uncaught exception on process.nextTick. By default that ends the process.",
           "This entry's Subject catches each listener's error, calls all three and returns the 1 error to the caller. The Go example recovers a panic the same way.",
-          "When notifications have to leave the process, the next step is **publish-subscribe**. Microsoft explains that with a broker, a subscriber failure doesn't affect the publisher or other subscribers, and the broker keeps messages for a recovered subscriber. In return, at-least-once delivery can produce duplicates, so subscribers should be [idempotent consumers](idempotent-consumer), and brokers like Service Bus move messages that can't be processed to a [dead-letter queue](dead-letter-queue).",
+          "When notifications have to leave the process, the next step is **publish-subscribe**. Microsoft explains that with a broker, a subscriber failure doesn't affect the publisher or other subscribers, and the broker keeps messages for a recovered subscriber. In return, [at-least-once delivery](delivery-semantics) can produce duplicates, so subscribers should be [idempotent consumers](idempotent-consumer), and brokers like Service Bus move messages that can't be processed to a [dead-letter queue](dead-letter-queue).",
         ],
       },
     ],

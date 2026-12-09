@@ -53,6 +53,7 @@
     },
     {
       "name": "Hedged Requests",
+      "slug": "hedged-requests",
       "reason": "To cut tail latency. Instead of waiting for a timeout, send one more copy of a slow request."
     }
   ]

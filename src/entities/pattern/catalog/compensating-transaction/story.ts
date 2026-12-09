@@ -78,7 +78,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "limit",
-          text: "취소 요청도 실패할 수 있습니다. Azure 문서는 보상 트랜잭션도 실패할 수 있는 최종 일관성 연산이라고 적습니다. 실패한 보상은 포기해도 될까요?",
+          text: "취소 요청도 실패할 수 있습니다. Azure 문서는 보상 트랜잭션도 실패할 수 있는 [최종 일관성](eventual-consistency) 연산이라고 적습니다. 실패한 보상은 포기해도 될까요?",
         },
       },
       {
@@ -200,7 +200,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "limit",
-          text: "A cancellation can fail too. The Azure docs say compensating transactions are eventually consistent operations and can fail. Can a failed compensation be given up?",
+          text: "A cancellation can fail too. The Azure docs say compensating transactions are [eventually consistent](eventual-consistency) operations and can fail. Can a failed compensation be given up?",
         },
       },
       {

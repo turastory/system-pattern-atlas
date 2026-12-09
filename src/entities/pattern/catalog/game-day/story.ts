@@ -91,7 +91,7 @@ export const STORY: Record<
         body: [
           "**게임 데이**는 운영과 비슷한 환경에 장애를 일부러 만들고, 실제 장애를 맡을 팀이 평소 절차대로 대응해 보는 훈련입니다. Amazon은 2000년대 초에 GameDay를 만들어 중요한 시스템에 큰 장애를 반정기적으로 넣었습니다. 설계한 Jesse Robbins는 소방관 훈련 경험을 바탕으로 했습니다.",
           "실험마다 **가설**을 먼저 적습니다. 이 장면은 로컬 실험실에서 기록한 실행입니다. nginx 뒤에 Go 서비스 두 대를 두고 초당 100건을 보내며 20초에 한 대를 종료했습니다. 가설은 사용자 성공률 99% 이상, InstanceDown 알림 60초 안입니다.",
-          "이 기록에서 실패한 요청은 0건이었습니다. nginx가 남은 인스턴스로 요청을 넘겼습니다. __InstanceDown__은 주입 30.4초 뒤에 울렸고(for: 30s), 런북대로 인스턴스를 다시 시작하자 41.6초에 꺼졌습니다.",
+          "이 기록에서 실패한 요청은 0건이었습니다. nginx가 남은 인스턴스로 요청을 넘겼습니다. __InstanceDown__은 주입 30.4초 뒤에 울렸고(for: 30s), [런북](runbook)대로 인스턴스를 다시 시작하자 41.6초에 꺼졌습니다.",
         ],
         note: {
           kind: "limit",
@@ -194,7 +194,7 @@ export const STORY: Record<
         body: [
           "A **game day** creates a failure on purpose in a production-like environment, and the team that would handle the real one responds with its usual procedures. In the early 2000s Amazon created GameDay to inject major failures into critical systems semi-regularly. Its architect, Jesse Robbins, drew on his training as a firefighter.",
           "Each experiment starts with a written **hypothesis**. This scene is a run recorded in a local lab: two Go service instances behind nginx at 100 requests a second, one killed at 20 s. The hypothesis: users keep at least 99% success, and InstanceDown fires within 60 s.",
-          "In this record no request failed: nginx sent the requests to the remaining instance. __InstanceDown__ fired 30.4 s after the injection (for: 30s), and once the instance was started again as the runbook says, it cleared at 41.6 s.",
+          "In this record no request failed: nginx sent the requests to the remaining instance. __InstanceDown__ fired 30.4 s after the injection (for: 30s), and once the instance was started again as the [runbook](runbook) says, it cleared at 41.6 s.",
         ],
         note: {
           kind: "limit",

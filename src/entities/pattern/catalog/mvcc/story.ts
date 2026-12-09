@@ -109,7 +109,7 @@ export const STORY: Record<
         title: "제자리에서 고치고 이전 값을 undo에 두기",
         scene: SCENES.innodb,
         body: [
-          "InnoDB는 클러스터드 인덱스의 행을 제자리에서 고치고 이전 값은 **undo 로그**에 남깁니다. 이 장면은 3장과 같은 순서의 InnoDB 모델입니다. L이 열려 있는 동안 undo 레코드가 쌓이고, 이 시뮬레이션에서는 L이 커밋하자 **purge**가 바로 지웁니다. 테이블은 1페이지 그대로입니다.",
+          "InnoDB는 [클러스터드 인덱스](clustered-index)의 행을 제자리에서 고치고 이전 값은 **undo 로그**에 남깁니다. 이 장면은 3장과 같은 순서의 InnoDB 모델입니다. L이 열려 있는 동안 undo 레코드가 쌓이고, 이 시뮬레이션에서는 L이 커밋하자 **purge**가 바로 지웁니다. 테이블은 1페이지 그대로입니다.",
           "MySQL 8.4.13에서 실행한 결과 테이블 파일과 undo 테이블스페이스 크기가 그대로였습니다. 스냅샷이 열린 채 한 행을 10,000번 고치자 __History list length__가 24에서 10,003으로 늘었습니다. 커밋 1초 뒤 측정에서는 1,604였지만, 갱신 트랜잭션이 3개나 4개뿐인 다른 시나리오에서는 10초 동안 줄지 않았습니다. MySQL 문서는 purge가 주기적으로 돈다고만 적습니다.",
         ],
         note: {
@@ -197,7 +197,7 @@ export const STORY: Record<
         title: "InnoDB updates in place and keeps old values in undo",
         scene: SCENES.innodb,
         body: [
-          "InnoDB updates the row in the clustered index in place and leaves the old value in the **undo log**. This scene is the InnoDB model with the order of chapter 3. Undo records pile up while L is open, and in this simulation **purge** discards them as soon as L commits. The table stays at 1 page.",
+          "InnoDB updates the row in the [clustered index](clustered-index) in place and leaves the old value in the **undo log**. This scene is the InnoDB model with the order of chapter 3. Undo records pile up while L is open, and in this simulation **purge** discards them as soon as L commits. The table stays at 1 page.",
           "In this run on MySQL 8.4.13, neither the table file nor the undo tablespaces grew. After 10,000 updates of one row with a snapshot open, the __History list length__ went from 24 to 10,003. One second after the commit it read 1,604, but in the other scenarios, with only three or four update transactions, it did not shrink within 10 seconds. The MySQL docs say only that purge runs on a periodic schedule.",
         ],
         note: {

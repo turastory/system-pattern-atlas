@@ -33,7 +33,7 @@
       "title": "Elasticsearch: if_seq_no and if_primary_term",
       "scenario": "A document is changed only if nothing changed it since it was read. Every operation gets a sequence number from the primary shard, plus the primary term. Passing the two values read earlier as if_seq_no and if_primary_term to the index, update or delete API makes sure the document is changed only if no other change was made since.",
       "sourceLabel": "Elasticsearch Reference: Optimistic concurrency control",
-      "sourceUrl": "https://www.elastic.co/guide/en/elasticsearch/reference/current/optimistic-concurrency-control.html"
+      "sourceUrl": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/optimistic-concurrency-control"
     }
   ],
   "alternatives": [

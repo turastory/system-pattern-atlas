@@ -12,7 +12,7 @@
  * The index follows Elasticsearch's `version_type=external` rule: a write is applied only when
  * its version is strictly higher than the stored one (or no document exists); otherwise the
  * request fails with a version conflict (409). Same rule in the Elasticsearch 8.19 reference and
- * the 9.x API docs: https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-index
+ * the 9.x API docs: https://www.elastic.co/docs/api/elasticsearch/operation/operation-index
  */
 
 export interface ProductDoc {

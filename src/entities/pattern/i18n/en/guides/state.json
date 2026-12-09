@@ -15,7 +15,7 @@
       "title": "TCP: the connection state machine in the specification",
       "scenario": "RFC 9293 defines the states a TCP connection goes through, such as LISTEN, SYN-SENT, ESTABLISHED and TIME-WAIT. A connection moves from one state to another in response to events: user calls such as OPEN, SEND and CLOSE, incoming segments carrying the SYN, ACK, RST and FIN flags, and timeouts.",
       "sourceLabel": "RFC 9293: Transmission Control Protocol, 3.3.2 State Machine Overview",
-      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9293#section-3.3.2"
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9293.html#section-3.3.2"
     },
     {
       "title": "Go net/http: ConnState of a server connection",

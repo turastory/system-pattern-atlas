@@ -200,7 +200,7 @@ export const STORY: Record<
         title: "연결은 따로 재기",
         scene: SCENES.connect,
         body: [
-          "Envoy cluster **connect_timeout**은 TCP 연결과 upstream TLS 핸드셰이크만 잽니다. 기본값은 5초이고, 이 시뮬레이션은 200ms로 둡니다(아래 코드 예시의 envoy.yaml은 250ms). 1초부터 서비스에 연결이 되지 않으면 시도마다 200ms에 포기하고 재시도합니다.",
+          "Envoy cluster **connect_timeout**은 TCP 연결과 upstream [TLS 핸드셰이크](tls-handshake)만 잽니다. 기본값은 5초이고, 이 시뮬레이션은 200ms로 둡니다(아래 코드 예시의 envoy.yaml은 250ms). 1초부터 서비스에 연결이 되지 않으면 시도마다 200ms에 포기하고 재시도합니다.",
           "재시도를 다 쓰면 Envoy는 연결 실패를 503, 시도 타임아웃을 504로 끝냅니다.",
           "Go __net/http__에서는 net.Dialer.Timeout과 Transport.TLSHandshakeTimeout이 새 연결에만 걸리고, Client.Timeout은 연결, 리다이렉트, 본문 읽기까지 전부 잽니다. DNS나 TLS 핸드셰이크를 재지 않는 구현도 있으니, 타임아웃이 어느 구간을 재는지 확인합니다.",
         ],
@@ -298,7 +298,7 @@ export const STORY: Record<
         title: "Time the connection separately",
         scene: SCENES.connect,
         body: [
-          "Envoy's cluster **connect_timeout** covers only the TCP connection and the upstream TLS handshake. It defaults to 5 s; this simulation sets 200 ms (the envoy.yaml in the code example below sets 250 ms). When the service can't be reached from 1 s on, each attempt gives up at 200 ms and is retried.",
+          "Envoy's cluster **connect_timeout** covers only the TCP connection and the upstream [TLS handshake](tls-handshake). It defaults to 5 s; this simulation sets 200 ms (the envoy.yaml in the code example below sets 250 ms). When the service can't be reached from 1 s on, each attempt gives up at 200 ms and is retried.",
           "With no retry left, Envoy ends a connect failure with 503 and a per-try timeout with 504.",
           "In Go's __net/http__, net.Dialer.Timeout and Transport.TLSHandshakeTimeout apply to new connections only, while Client.Timeout covers connecting, redirects and reading the body. Some implementations leave DNS or the TLS handshake untimed, so check which span a timeout covers.",
         ],

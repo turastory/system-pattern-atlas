@@ -112,7 +112,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "토큰은 그 세션에만 있습니다. Cosmos DB 문서는 토큰이 없는 클라이언트의 읽기가 최종 일관성처럼 동작한다고 설명합니다. 다른 기기에서 읽어도 보여야 하면 토큰을 기기가 아니라 사용자 단위로 서버에 두거나 프라이머리에서 읽어야 합니다.",
+          text: "토큰은 그 세션에만 있습니다. Cosmos DB 문서는 토큰이 없는 클라이언트의 읽기가 [최종 일관성](eventual-consistency)처럼 동작한다고 설명합니다. 다른 기기에서 읽어도 보여야 하면 토큰을 기기가 아니라 사용자 단위로 서버에 두거나 프라이머리에서 읽어야 합니다.",
         },
       },
     ],
@@ -212,7 +212,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "The token lives in that session only. The Cosmos DB docs say a client without a token reads as with eventual consistency. If another device must see the write too, keep the token per user on the server, not per device, or read on the primary.",
+          text: "The token lives in that session only. The Cosmos DB docs say a client without a token reads as with [eventual consistency](eventual-consistency). If another device must see the write too, keep the token per user on the server, not per device, or read on the primary.",
         },
       },
     ],

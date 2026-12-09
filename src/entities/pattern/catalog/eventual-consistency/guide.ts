@@ -76,6 +76,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "CAP 정리",
+      slug: "cap-theorem",
       reason:
         "분할 중에는 가용성과 선형화 가능한 일관성을 함께 가질 수 없다는 정리입니다. 최종 일관성은 가용성을 고른 시스템이 받아들이는 보장이고, 분할이 없을 때도 지연을 줄여 줍니다.",
     },

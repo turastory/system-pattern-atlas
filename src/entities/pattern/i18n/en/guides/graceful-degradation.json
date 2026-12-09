@@ -37,6 +37,7 @@
     },
     {
       "name": "Fallback",
+      "slug": "fallback",
       "reason": "To handle the failure of a single call. A fallback works per call; graceful degradation is a state in which the service runs with some features reduced."
     },
     {

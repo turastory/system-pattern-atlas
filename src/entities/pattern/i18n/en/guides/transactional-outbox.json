@@ -20,7 +20,7 @@
       "title": "Clear Street",
       "scenario": "Tables whose names end in events serve as the outbox. When services commit message rows to these PostgreSQL tables, Debezium reads only those tables. In-house transformers (EventConverter, EventRouter) unpack the Avro message and publish it to the Kafka partition the row's partition column names. Clear Street says publishing to Kafka is at-least-once; it built this in 2018 and ran it for about two years.",
       "sourceLabel": "Clear Street: Designing Clear Street's First Transactional Outbox Pattern",
-      "sourceUrl": "https://www.clearstreet.io/insights/transactional-outboxes"
+      "sourceUrl": "https://www.clearstreet.io/news/blog/transactional-outboxes"
     },
     {
       "title": "SeatGeek",

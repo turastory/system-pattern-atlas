@@ -62,7 +62,7 @@ export const STORY: Record<
         title: "과반이 응답해야 성립하기",
         scene: "overlap",
         body: [
-          "**쿼럼**은 읽기나 쓰기가 성립하는 데 필요한 최소 응답 수입니다. 과반으로 정하면 어떤 두 쿼럼도 적어도 한 노드를 함께 가집니다. Lamport는 Paxos에서 이 성질로 하나의 값만 선택되게 합니다.",
+          "**쿼럼**은 읽기나 쓰기가 성립하는 데 필요한 최소 응답 수입니다. 과반으로 정하면 어떤 두 쿼럼도 적어도 한 노드를 함께 가집니다. Lamport는 [Paxos](paxos)에서 이 성질로 하나의 값만 선택되게 합니다.",
           "Cassandra의 QUORUM은 복제본의 과반(n/2 + 1)입니다. replication_factor 3이면 2개가 응답해야 합니다.",
           "이 장면은 Cassandra 5.0 노드 3개, replication_factor 3으로 기록한 실행입니다. ALL로 v1을 쓴 뒤 c3를 멈추고 QUORUM으로 v2를 쓰자 c1과 c2가 받아 OK가 났습니다. c3를 다시 올리고 c2를 멈춘 뒤 c3를 거쳐 QUORUM으로 읽자 c3의 v1과 c1의 v2 가운데 v2가 돌아왔습니다.",
         ],
@@ -90,7 +90,7 @@ export const STORY: Record<
         title: "멈춘 노드 수에 따라 바뀌는 성공 수준",
         scene: "levels",
         body: [
-          "쿼럼이 성립하려면 그만큼의 노드가 살아 있어야 합니다. 과반 쿼럼의 **장애 허용 수**는 N - (N/2 + 1)입니다. Raft 논문은 과반이 살아 있으면 동작하므로 서버 다섯 대인 클러스터가 두 대의 장애를 견딘다고 설명합니다.",
+          "쿼럼이 성립하려면 그만큼의 노드가 살아 있어야 합니다. 과반 쿼럼의 **장애 허용 수**는 N - (N/2 + 1)입니다. [Raft](raft) 논문은 과반이 살아 있으면 동작하므로 서버 다섯 대인 클러스터가 두 대의 장애를 견딘다고 설명합니다.",
           "이 장면은 같은 Cassandra 클러스터에서 노드를 하나씩 멈추며 기록한 결과입니다. 1대가 멈추자 ALL은 Unavailable이 됐고 ONE과 QUORUM은 성공했습니다. 2대가 멈추자 QUORUM도 Unavailable이 됐고 ONE만 성공했습니다.",
           "Dynamo 논문은 W를 높이면 더 많은 저장 노드가 살아 있어야 해서 요청을 거절할 가능성이 커진다고 설명합니다. 여러 Dynamo 인스턴스가 쓰던 흔한 설정은 (N, R, W) = (3, 2, 2)였습니다.",
         ],
@@ -184,7 +184,7 @@ export const STORY: Record<
         title: "Succeed only when a majority answers",
         scene: "overlap",
         body: [
-          "A **quorum** is the fewest responses a read or write needs to succeed. With a majority, any two quorums share at least one node. Lamport relies on this in Paxos so that only a single value is chosen.",
+          "A **quorum** is the fewest responses a read or write needs to succeed. With a majority, any two quorums share at least one node. Lamport relies on this in [Paxos](paxos) so that only a single value is chosen.",
           "Cassandra's QUORUM is a majority of the replicas (n/2 + 1). With replication_factor 3, two must respond.",
           "This scene is a recorded run of three Cassandra 5.0 nodes with replication_factor 3. After v1 was written at ALL, c3 was stopped and v2 was written at QUORUM: c1 and c2 took it and the write returned OK. With c3 back and c2 stopped, a QUORUM read through c3 saw v1 on c3 and v2 on c1, and returned v2.",
         ],
@@ -212,7 +212,7 @@ export const STORY: Record<
         title: "What succeeds as nodes stop",
         scene: "levels",
         body: [
-          "A quorum needs that many live nodes. The **failure tolerance** of a majority quorum is N - (N/2 + 1). The Raft paper says a cluster works as long as a majority is up, so a typical cluster of five servers tolerates two failures.",
+          "A quorum needs that many live nodes. The **failure tolerance** of a majority quorum is N - (N/2 + 1). The [Raft](raft) paper says a cluster works as long as a majority is up, so a typical cluster of five servers tolerates two failures.",
           "This scene records the same Cassandra cluster with nodes stopped one at a time. With one node stopped ALL became Unavailable while ONE and QUORUM succeeded. With two stopped QUORUM was Unavailable too, and only ONE succeeded.",
           "The Dynamo paper notes that raising W means more storage hosts must be alive, which raises the chance of rejecting requests. The common (N, R, W) configuration used by several Dynamo instances was (3, 2, 2).",
         ],

@@ -65,7 +65,7 @@ export const STORY: Record<
         scene: "release",
         body: [
           "Hyrum은 인터페이스가 이론상 소비자와 구현자를 나누지만, 사용이 늘면 소비자가 인터페이스로 [드러난 구현 세부](leaky-abstractions)에 기대게 된다고 씁니다. 그 결과 구현은 문서화한 인터페이스와 사용으로 굳어진 **암묵적 인터페이스**를 모두 지켜야 하고, 이를 흔히 **버그 호환성**(bug-for-bug compatibility)이라고 부른다고 적습니다.",
-          "이 시뮬레이션에서 계약 테스트는 1.4.0과 1.4.1에서 모두 통과했습니다. 변경을 하나씩 적용하자 각 변경이 약속 밖을 읽던 소비자를 정확히 하나씩 깨뜨렸고, 다섯을 모두 담은 1.4.1에서는 소비자 10개 중 5개가 깨졌습니다. 태그를 맵에 담은 변경은 새 저장소 1000개 중 243개에서만 primary-tag를 깨뜨렸습니다. 이 수는 Go 맵 순회 순서에 따라 실행마다 달라집니다. Software Engineering at Google은 구현 세부만 바꾼다는 [유의적 버전](semantic-versioning)의 패치 버전을 안전하다고 보는 생각이 하이럼의 법칙과 정면으로 부딪힌다고 씁니다.",
+          "이 시뮬레이션에서 [계약 테스트](contract-testing)는 1.4.0과 1.4.1에서 모두 통과했습니다. 변경을 하나씩 적용하자 각 변경이 약속 밖을 읽던 소비자를 정확히 하나씩 깨뜨렸고, 다섯을 모두 담은 1.4.1에서는 소비자 10개 중 5개가 깨졌습니다. 태그를 맵에 담은 변경은 새 저장소 1000개 중 243개에서만 primary-tag를 깨뜨렸습니다. 이 수는 Go 맵 순회 순서에 따라 실행마다 달라집니다. Software Engineering at Google은 구현 세부만 바꾼다는 [유의적 버전](semantic-versioning)의 패치 버전을 안전하다고 보는 생각이 하이럼의 법칙과 정면으로 부딪힌다고 씁니다.",
         ],
         note: {
           kind: "limit",
@@ -156,7 +156,7 @@ export const STORY: Record<
         scene: "release",
         body: [
           "Hyrum writes that an interface should in theory separate consumers from implementers, but as use grows, consumers rely on [implementation details exposed](leaky-abstractions) through the interface. Changes must then conform to both the documented interface and the **implicit interface** captured by usage, which he says is often referred to as **bug-for-bug compatibility**.",
-          "In this simulation the contract test passed on both 1.4.0 and 1.4.1. Applied one at a time, each change broke exactly one consumer, the one that read past the contract, and 1.4.1 with all five broke 5 of the 10 consumers. The change that kept tags in a map broke primary-tag on only 243 of 1000 fresh stores. That count depends on Go's map iteration order and changes from run to run. Software Engineering at Google writes that treating [semantic versioning](semantic-versioning) patch releases, which in theory change only implementation details, as safe runs afoul of Hyrum's Law.",
+          "In this simulation the [contract test](contract-testing) passed on both 1.4.0 and 1.4.1. Applied one at a time, each change broke exactly one consumer, the one that read past the contract, and 1.4.1 with all five broke 5 of the 10 consumers. The change that kept tags in a map broke primary-tag on only 243 of 1000 fresh stores. That count depends on Go's map iteration order and changes from run to run. Software Engineering at Google writes that treating [semantic versioning](semantic-versioning) patch releases, which in theory change only implementation details, as safe runs afoul of Hyrum's Law.",
         ],
         note: {
           kind: "limit",

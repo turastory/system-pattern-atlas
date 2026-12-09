@@ -123,7 +123,7 @@ export const STORY: Record<
         scene: SCENES.converged,
         body: [
           "COPS 논문은 인과적 일관성에 수렴하는 충돌 처리를 더한 모델을 **causal+**라고 불렀습니다. 모든 복제본이 충돌하는 쓰기를 같은 처리 함수로 다루고, 이 함수는 결합 법칙과 교환 법칙을 만족해야 합니다.",
-          "흔한 규칙은 마지막 쓰기 승리입니다. COPS는 램포트 타임스탬프(카운터, 노드 ID)로 버전을 매겨 기본으로 이 규칙을 씁니다. 이 시뮬레이션에서 두 쓰기의 카운터가 같아 노드 이름이 큰 r2의 b가 이기고, 세 복제본이 모두 b가 됩니다.",
+          "흔한 규칙은 마지막 쓰기 승리입니다. COPS는 [램포트 타임스탬프](lamport-clock)(카운터, 노드 ID)로 버전을 매겨 기본으로 이 규칙을 씁니다. 이 시뮬레이션에서 두 쓰기의 카운터가 같아 노드 이름이 큰 r2의 b가 이기고, 세 복제본이 모두 b가 됩니다.",
         ],
         note: {
           kind: "cost",
@@ -135,7 +135,7 @@ export const STORY: Record<
         title: "뒤처진 멤버에서 자기 답글 기다리기",
         scene: SCENES.mongo,
         body: [
-          "MongoDB의 **인과적 세션**은 자기 쓰기 읽기, 단조 읽기, 단조 쓰기, 쓰기 뒤 읽기를 보장합니다. 읽기와 쓰기에 read concern과 write concern majority를 써야 장애 중에도 네 보장이 모두 지켜집니다. 드라이버는 세션의 읽기에 afterClusterTime을 넣고, 멤버의 oplog가 그 시간에 이르지 않았으면 기다립니다.",
+          "MongoDB의 **인과적 세션**은 [자기 쓰기 읽기](read-your-writes), [단조 읽기](monotonic-reads), 단조 쓰기, 쓰기 뒤 읽기를 보장합니다. 읽기와 쓰기에 read concern과 write concern majority를 써야 장애 중에도 네 보장이 모두 지켜집니다. 드라이버는 세션의 읽기에 afterClusterTime을 넣고, 멤버의 oplog가 그 시간에 이르지 않았으면 기다립니다.",
           "이 장면은 mongo:8.0 멤버 셋으로 기록한 실행입니다. m3를 db.fsyncLock()으로 멈춘 뒤 Bob이 답글을 쓰고 m1과 m2가 확인했습니다. 세션 없이 m3에서 읽으면 바로 답했지만 답글이 없었습니다. 세션으로 읽으면 maxTimeMS 2000에서는 시간 초과로 실패했고, 10000으로 기다리는 중 m3를 풀자 답글을 돌려줬습니다. 단계마다 mongosh를 새로 띄워, 세션의 operationTime과 clusterTime은 advanceOperationTime과 advanceClusterTime으로 넘겼습니다. 기록된 시간에는 단계마다 mongosh 기동 약 0.3초가 들어 있습니다.",
         ],
         note: {
@@ -237,7 +237,7 @@ export const STORY: Record<
         scene: SCENES.converged,
         body: [
           "The COPS paper calls causal consistency with convergent conflict handling **causal+**. Every replica handles conflicting writes with the same handler function, which must be associative and commutative.",
-          "A common rule is last writer wins. COPS versions writes with Lamport timestamps (counter, node id) and uses this rule by default. In this simulation both writes have the same counter, so b from r2, the larger node name, wins and all three replicas end with b.",
+          "A common rule is last writer wins. COPS versions writes with [Lamport timestamps](lamport-clock) (counter, node id) and uses this rule by default. In this simulation both writes have the same counter, so b from r2, the larger node name, wins and all three replicas end with b.",
         ],
         note: {
           kind: "cost",
@@ -249,7 +249,7 @@ export const STORY: Record<
         title: "Wait on a lagging member for your own reply",
         scene: SCENES.mongo,
         body: [
-          "A MongoDB **causally consistent session** gives read your writes, monotonic reads, monotonic writes and writes follow reads. Reads and writes need read concern and write concern majority for all four to hold even during failures. The driver adds afterClusterTime to the session's reads, and a member whose oplog has not reached that time waits.",
+          "A MongoDB **causally consistent session** gives [read your writes](read-your-writes), [monotonic reads](monotonic-reads), monotonic writes and writes follow reads. Reads and writes need read concern and write concern majority for all four to hold even during failures. The driver adds afterClusterTime to the session's reads, and a member whose oplog has not reached that time waits.",
           "This scene was recorded on three mongo:8.0 members. With m3 stopped by db.fsyncLock(), Bob wrote a reply that m1 and m2 acknowledged. A read on m3 without a session answered at once, without the reply. In the session, the read with maxTimeMS 2000 failed on the time limit, and the read with 10000 returned the reply after m3 was unlocked during its wait. Each step started a new mongosh, so the session's operationTime and clusterTime were carried over with advanceOperationTime and advanceClusterTime. The recorded times include about 0.3 s of mongosh startup per step.",
         ],
         note: {

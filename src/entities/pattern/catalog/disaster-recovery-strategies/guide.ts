@@ -20,15 +20,14 @@ export const guide: PatternGuide = {
       scenario:
         "운영 데이터베이스의 데이터를 지운 뒤 찾은 pg_dump 백업은 버전이 맞지 않아 비어 있었고, Azure 디스크 스냅숏은 켜져 있지 않았습니다. 6시간 전 LVM 스냅숏으로 복구했고 서비스는 약 18시간 멈췄습니다. GitLab은 개선의 초점을 재해 복구에 두겠다고 밝혔습니다.",
       sourceLabel: "GitLab: Postmortem of database outage of January 31",
-      sourceUrl:
-        "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/",
+      sourceUrl: "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
     },
     {
       title: "GitHub: 리전을 넘은 자동 승격 (2018)",
       scenario:
         "43초 동안의 네트워크 단절 뒤 Orchestrator가 데이터베이스 주 서버를 미국 서부로 옮겼고, 동부에는 복제되지 않은 쓰기가 남았습니다. 갑자기 생긴 대륙 횡단 지연도 장애를 키웠습니다. GitHub은 서비스가 24시간 11분 저하된 뒤, 리전 경계를 넘는 주 서버 승격을 막도록 Orchestrator 설정을 바꾸겠다고 밝혔습니다.",
       sourceLabel: "GitHub Blog: October 21 post-incident analysis",
-      sourceUrl: "https://github.blog/2018-10-30-oct21-post-incident-analysis/",
+      sourceUrl: "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/",
     },
     {
       title: "Amazon Aurora Global Database: write global",

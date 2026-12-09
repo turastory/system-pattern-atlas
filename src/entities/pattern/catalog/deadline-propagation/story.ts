@@ -83,6 +83,7 @@ export const STORY: Record<
         term: "시계 차이",
         gloss:
           "서버마다 시계가 가리키는 시각이 다른 것입니다. 절대 시각을 받는 쪽 시계로 비교하면 어긋납니다.",
+        slug: "clock-skew",
       },
       {
         term: "grpc-timeout",
@@ -160,6 +161,7 @@ export const STORY: Record<
         term: "Clock skew",
         gloss:
           "Servers' clocks showing different times. An absolute time compared on the receiver's clock goes off by that much.",
+        slug: "clock-skew",
       },
       {
         term: "grpc-timeout",

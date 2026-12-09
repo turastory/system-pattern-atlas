@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "CAP 정리",
+      slug: "cap-theorem",
       reason:
         "분할 중에는 일관성과 가용성을 함께 보장할 수 없다는 정리입니다. Gilbert와 Lynch의 증명에서 끊긴 쪽 서버는 틀릴 수 있는 응답을 주거나 끝내 답하지 않는 것 중 하나를 골라야 합니다. Brewer는 이 선택이 타임아웃이 난 순간에 일어나며, 연산을 취소하면 가용성이 줄고 진행하면 불일치를 감수한다고 설명합니다.",
     },

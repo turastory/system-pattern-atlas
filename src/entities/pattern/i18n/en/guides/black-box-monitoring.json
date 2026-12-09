@@ -33,7 +33,7 @@
       "title": "Grafana Cloud: Synthetic Monitoring",
       "scenario": "Checks run continuously against remote targets from probe locations around the world, emulating user behavior. Each execution of a check simulates a single user from one probe location.",
       "sourceLabel": "Grafana Docs: Synthetic Monitoring",
-      "sourceUrl": "https://grafana.com/docs/grafana-cloud/testing/synthetic-monitoring/"
+      "sourceUrl": "https://grafana.com/docs/grafana-cloud/observe-and-act/testing/synthetic-monitoring/"
     },
     {
       "title": "AWS CloudWatch Synthetics: canaries",

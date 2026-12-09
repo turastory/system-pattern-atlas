@@ -38,6 +38,7 @@
     },
     {
       "name": "Layered Architecture",
+      "slug": "layered-architecture",
       "reason": "It also splits code into layers, but the business logic depends on the data access layer. Microsoft says testing business logic then often requires a test database, and that the dependency inversion principle addresses this."
     },
     {

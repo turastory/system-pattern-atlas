@@ -139,6 +139,7 @@ export const STORY: Record<
       {
         term: "슬라이딩 윈도",
         gloss: "브레이커가 실패율을 계산할 때 보는 최근 호출 기록입니다.",
+        slug: "sliding-window",
       },
     ],
     chapters: [
@@ -218,6 +219,7 @@ export const STORY: Record<
       {
         term: "Sliding window",
         gloss: "The record of recent calls the breaker computes the failure rate over.",
+        slug: "sliding-window",
       },
     ],
     chapters: [

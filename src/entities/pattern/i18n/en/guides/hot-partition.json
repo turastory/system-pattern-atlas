@@ -27,18 +27,19 @@
       "title": "Google Cloud Spanner: monotonically increasing primary keys",
       "scenario": "Spanner distributes data across servers by key range. With a timestamp as the first key part, all inserts go to one split at the end of the table and its server becomes a bottleneck; when a new split is created, the next inserts go to it again. Spanner recommends UUID version 4, bit-reversed sequences, or swapping the key order.",
       "sourceLabel": "Google Cloud: Spanner schema design best practices",
-      "sourceUrl": "https://cloud.google.com/spanner/docs/schema-design"
+      "sourceUrl": "https://docs.cloud.google.com/spanner/docs/schema-design"
     },
     {
       "title": "Azure Cosmos DB: physical partition throughput",
       "scenario": "Provisioned throughput divides evenly among a container's physical partitions, and each physical partition provides up to 10,000 RU/s. When requests concentrate on a few partitions they become hot, wasting provisioned throughput and possibly hitting rate limiting. Microsoft recommends a key with more distinct values, or a synthetic key, over low-cardinality fields such as status or country.",
       "sourceLabel": "Microsoft Learn: Partitioning and horizontal scaling in Azure Cosmos DB",
-      "sourceUrl": "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning-overview"
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/cosmos-db/partitioning"
     }
   ],
   "alternatives": [
     {
       "name": "Cache-Aside",
+      "slug": "cache-aside",
       "reason": "Serves a popular key's reads from the cache. Reads to the partition holding it drop, but write skew is untouched."
     },
     {

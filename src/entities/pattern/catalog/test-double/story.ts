@@ -94,7 +94,7 @@ export const STORY: Record<
         title: "목이 놓친 저장소의 변화",
         scene: "drift",
         body: [
-          "v2에서 저장소 팀은 한 번도 쓰지 않은 계좌의 Balance가 0 대신 ErrNotFound를 돌려주게 바꿨습니다. FileStore, 인메모리 Fake, 계약 테스트를 함께 고쳤고 지갑 코드와 지갑 테스트는 그대로였습니다. 기록한 실행에서 목 테스트 5개와 mockery로 만든 스텁 테스트 1개는 모두 통과했습니다. 실제 FileStore를 쓴 테스트는 2개 중 1개가 store: account not found로 실패했고, 새 계좌에 입금하는 길이 깨져 있었습니다.",
+          "v2에서 저장소 팀은 한 번도 쓰지 않은 계좌의 Balance가 0 대신 ErrNotFound를 돌려주게 바꿨습니다. FileStore, 인메모리 Fake, [계약 테스트](contract-testing)를 함께 고쳤고 지갑 코드와 지갑 테스트는 그대로였습니다. 기록한 실행에서 목 테스트 5개와 mockery로 만든 스텁 테스트 1개는 모두 통과했습니다. 실제 FileStore를 쓴 테스트는 2개 중 1개가 store: account not found로 실패했고, 새 계좌에 입금하는 길이 깨져 있었습니다.",
           "상태마다 mockery로 생성해 둔 StoreMock은 세 상태에서 바이트 단위로 같았습니다. 메서드 시그니처가 그대로이기 때문입니다. Software Engineering at Google은 대역의 동작이 실제 구현과 얼마나 닮았는지를 __충실도__(fidelity)라고 부릅니다. Google Testing Blog는 목에 동작을 정해 주면 테스트가 보장하는 것은 목이 실제 구현과 똑같이 동작할 때 코드가 돈다는 것뿐이고, 코드가 바뀔수록 실제 구현이 목과 어긋나기 쉽다고 씁니다.",
         ],
         note: {

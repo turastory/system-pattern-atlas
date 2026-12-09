@@ -35,7 +35,7 @@ export const guide: PatternGuide = {
       scenario:
         "구조화 로그 항목은 페이로드를 JSON 객체로 jsonPayload 필드에 저장합니다. 비구조화 항목은 문자열로 textPayload 필드에 저장합니다. logging.googleapis.com/trace, logging.googleapis.com/spanId 같은 특별한 JSON 필드는 로그를 트레이스와 잇는 데 쓰입니다.",
       sourceLabel: "Google Cloud Logging docs: Structured logging",
-      sourceUrl: "https://cloud.google.com/logging/docs/structured-logging",
+      sourceUrl: "https://docs.cloud.google.com/logging/docs/structured-logging",
     },
     {
       title: "Uber zap",

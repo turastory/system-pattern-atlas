@@ -74,6 +74,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "서비스 디스커버리",
+      slug: "service-discovery",
       reason:
         "함께 씁니다. Consul의 DNS 인터페이스는 헬스 체크에 실패한 서비스 인스턴스를 조회 결과에서 뺍니다.",
     },

@@ -4,7 +4,7 @@
 // write before it. Same search as linearizability.ts in this folder.
 //
 // Herlihy and Wing, "Linearizability: A Correctness Condition for Concurrent Objects" (1990).
-// https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf
+// https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf
 package linearizability
 
 import (

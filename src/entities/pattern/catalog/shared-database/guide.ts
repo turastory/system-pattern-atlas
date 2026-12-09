@@ -25,7 +25,7 @@ export const guide: PatternGuide = {
         "주요 기능의 데이터 상당 부분이 mysql1 클러스터 하나에 있었습니다. GitHub은 함께 쓰이는 테이블 묶음을 스키마 도메인으로 정해 db/schema-domains.yml에 적고, 한 질의가 같은 도메인의 테이블만 쓰는지 보는 질의 린터를 개발, 테스트 환경과 CI에, 트랜잭션 린터를 운영에 표본으로 붙였습니다. 나눈 뒤 mysql1에 있던 데이터를 맡은 호스트의 부하가 50% 줄었다고 밝혔습니다.",
       sourceLabel: "GitHub Blog: Partitioning GitHub's relational databases to handle scale (2021)",
       sourceUrl:
-        "https://github.blog/engineering/infrastructure/partitioning-githubs-relational-databases-scale/",
+        "https://blog.github.com/engineering/infrastructure/partitioning-githubs-relational-databases-scale/",
     },
     {
       title: "Datadog: 공유 Postgres를 세 단계로 나누기",

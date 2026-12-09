@@ -95,7 +95,7 @@ export const STORY: Record<
         title: "검증한 사용자마다 요청 한도 걸기",
         scene: "limit",
         body: [
-          "Envoy의 __local_ratelimit__ 필터는 토큰 버킷으로 요청을 세고, 토큰이 없으면 429로 답합니다. 페이지의 설정은 JWT 검사 뒤에 이 필터를 두고 x-user-id마다 버킷을 따로 둡니다. 이 시뮬레이션은 max_tokens를 4로 줄였고, user-42가 한꺼번에 보낸 8건 중 4건이 429였으며 user-7의 2건은 모두 통과했습니다.",
+          "Envoy의 __local_ratelimit__ 필터는 [토큰 버킷](token-bucket)으로 요청을 세고, 토큰이 없으면 429로 답합니다. 페이지의 설정은 JWT 검사 뒤에 이 필터를 두고 x-user-id마다 버킷을 따로 둡니다. 이 시뮬레이션은 max_tokens를 4로 줄였고, user-42가 한꺼번에 보낸 8건 중 4건이 429였으며 user-7의 2건은 모두 통과했습니다.",
           "기록한 로컬 실행(max_tokens 20, tokens_per_fill 10, fill_interval 1s)에서 user-42의 연속 호출 100건 중 20건이 200, 80건이 429였고 orders는 20건만 받았습니다. 바로 뒤 user-7의 10건은 모두 200이었습니다. 이 버킷은 Envoy 프로세스마다 따로 셉니다.",
         ],
         note: {
@@ -205,7 +205,7 @@ export const STORY: Record<
         title: "Limit every verified user",
         scene: "limit",
         body: [
-          "Envoy's __local_ratelimit__ filter counts requests with a token bucket and answers 429 when no token is left. The page's config runs it after the JWT check, with a bucket for every x-user-id. This simulation lowers max_tokens to 4: of the 8 requests user-42 sent at once, 4 got 429, and both of user-7's passed.",
+          "Envoy's __local_ratelimit__ filter counts requests with a [token bucket](token-bucket) and answers 429 when no token is left. The page's config runs it after the JWT check, with a bucket for every x-user-id. This simulation lowers max_tokens to 4: of the 8 requests user-42 sent at once, 4 got 429, and both of user-7's passed.",
           "In the recorded local run (max_tokens 20, tokens_per_fill 10, fill_interval 1s), 100 back-to-back calls from user-42 got 20 200s and 80 429s, and orders received only 20. user-7's 10 calls right after all got 200. The buckets are counted per Envoy process.",
         ],
         note: {

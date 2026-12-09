@@ -45,7 +45,7 @@ export const guide: PatternGuide = {
         "문서를 읽은 뒤 바뀌지 않았을 때만 고칩니다. 모든 변경에는 주 샤드가 붙인 순번(sequence number)과 primary term이 있습니다. 읽을 때 받은 두 값을 index, update, delete API의 if_seq_no와 if_primary_term에 넣으면, 그사이 다른 변경이 없었을 때만 문서를 고칩니다.",
       sourceLabel: "Elasticsearch Reference: Optimistic concurrency control",
       sourceUrl:
-        "https://www.elastic.co/guide/en/elasticsearch/reference/current/optimistic-concurrency-control.html",
+        "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/optimistic-concurrency-control",
     },
   ],
   alternatives: [

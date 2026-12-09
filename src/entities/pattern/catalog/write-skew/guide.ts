@@ -28,7 +28,7 @@ export const guide: PatternGuide = {
       scenario:
         "같은 휴가 신청이 격리 수준에 따라 다르게 끝납니다. 두 의사가 동시에 휴가를 신청하면 PostgreSQL READ COMMITTED에서는 둘 다 커밋해 당직이 0명이 됩니다. CockroachDB SERIALIZABLE에서는 나중 커밋이 40001 재시도 오류로 거부됩니다.",
       sourceLabel: "CockroachDB Docs: Serializable Transactions",
-      sourceUrl: "https://www.cockroachlabs.com/docs/stable/demo-serializable",
+      sourceUrl: "https://docs.cockroachlabs.com/docs/stable/demo-serializable",
     },
     {
       title: "PostgreSQL 문서: 회의실 예약 제약 (문서 예시)",

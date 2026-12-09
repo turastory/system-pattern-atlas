@@ -76,6 +76,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "부하 분산 알고리즘",
+      slug: "lb-algorithms",
       reason:
         "해시 기반 선택은 키를 지키는 대신 부하 균형을 일부 포기합니다. 요청마다 가장 한가한 서버를 고르는 방식은 키를 지키지 않습니다.",
     },

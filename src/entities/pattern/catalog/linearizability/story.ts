@@ -37,6 +37,7 @@ export const STORY: Record<
         term: "Raft",
         gloss:
           "복제된 로그를 관리하는 합의 알고리즘입니다. etcd는 선형화 요청을 Raft 합의 과정에 통과시킵니다.",
+        slug: "raft",
       },
       {
         term: "serializable 읽기",
@@ -99,7 +100,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "선형화 가능성을 지키면 분할 중 일부 노드가 답하지 못합니다. CAP 정리의 일관성(C)이 이 성질입니다. 그렇다면 떨어진 멤버가 기다리지 않고 자기 데이터로 답하게 하면 어떨까요?",
+          text: "선형화 가능성을 지키면 분할 중 일부 노드가 답하지 못합니다. [CAP 정리](cap-theorem)의 일관성(C)이 이 성질입니다. 그렇다면 떨어진 멤버가 기다리지 않고 자기 데이터로 답하게 하면 어떨까요?",
         },
       },
       {
@@ -148,6 +149,7 @@ export const STORY: Record<
         term: "Raft",
         gloss:
           "A consensus algorithm for managing a replicated log. etcd sends linearized requests through the Raft consensus process.",
+        slug: "raft",
       },
       {
         term: "Serializable read",
@@ -210,7 +212,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "Keeping linearizability means some nodes can't answer during a partition. This is the consistency (C) in the CAP theorem. So what if the cut-off member answered from its own data instead of waiting?",
+          text: "Keeping linearizability means some nodes can't answer during a partition. This is the consistency (C) in the [CAP theorem](cap-theorem). So what if the cut-off member answered from its own data instead of waiting?",
         },
       },
       {

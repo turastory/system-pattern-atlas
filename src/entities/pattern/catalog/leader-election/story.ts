@@ -125,7 +125,7 @@ export const STORY: Record<
         body: [
           "Kubernetes 문서는 kube-controller-manager와 kube-scheduler가 HA 구성에서 Lease로 한 인스턴스만 일하게 한다고 설명합니다. client-go 리더 선출은 Lease에 보유자와 renewTime을 적습니다. 다른 후보는 마지막 갱신을 본 뒤 leaseDuration(기본 15초) 동안 변화가 없어야 자리를 가져갑니다. 리더는 **renewDeadline**(기본 10초) 안에 갱신하지 못하면 리더 역할을 멈춥니다.",
           "이 장면은 k3s 1.34에서 후보 셋을 저마다 컨테이너에서 이 기본값으로 돌리고, 리더 c1의 컨테이너를 docker pause로 20초 멈춘 기록입니다. 17.4초 뒤 c3가 리더가 됐습니다. docker unpause로 다시 움직인 c1의 IsLeader()는 곧바로 false가 됐지만, OnStoppedLeading 콜백은 10.0초 뒤에야 불렸습니다. 리더 컨테이너를 docker kill로 강제 종료한 기록에서는 다음 리더까지 14.3초였습니다.",
-          "client-go 문서는 이 구현이 리더가 하나만 일한다고 보장하지 않는다(펜싱이 아니다)고 밝힙니다. 시계 오차 자체에는 견디지만 시계 빠르기의 차이에는 견디지 못한다고도 적습니다.",
+          "client-go 문서는 이 구현이 리더가 하나만 일한다고 보장하지 않는다(펜싱이 아니다)고 밝힙니다. [시계 오차](clock-skew) 자체에는 견디지만 시계 빠르기의 차이에는 견디지 못한다고도 적습니다.",
         ],
       },
     ],
@@ -238,7 +238,7 @@ export const STORY: Record<
         body: [
           "The Kubernetes docs say kube-controller-manager and kube-scheduler use Leases in HA setups so that only one instance runs. client-go's leader election writes the holder and a renewTime into the Lease. Another candidate takes the slot only after seeing no change for leaseDuration (default 15 s) since it last saw a renewal. The leader stops leading if it cannot renew within **renewDeadline** (default 10 s).",
           "This scene is a recorded run on k3s 1.34 with three candidates on these defaults, each in its own container, and the leader c1's container frozen with docker pause for 20 s. c3 became leader 17.4 s later. After docker unpause, c1's IsLeader() turned false right away, but its OnStoppedLeading callback ran only 10.0 s later. In the run where the leader's container was killed with docker kill, the next leader came after 14.3 s.",
-          "The client-go docs state that this implementation does not guarantee that only one client is acting as a leader (fencing). They also say it tolerates arbitrary clock skew but not arbitrary clock skew rate.",
+          "The client-go docs state that this implementation does not guarantee that only one client is acting as a leader (fencing). They also say it tolerates arbitrary [clock skew](clock-skew) but not arbitrary clock skew rate.",
         ],
       },
     ],

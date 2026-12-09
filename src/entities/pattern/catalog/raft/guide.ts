@@ -37,7 +37,7 @@ export const guide: PatternGuide = {
         "Kafka는 ZooKeeper를 빼면서 메타데이터 쿼럼을 Raft 방식으로 바꿨습니다. KIP-595는 Kafka의 로그 복제에 Raft 리더 선출을 더한 Raft 방언이고, 용어도 index/term 대신 offset/epoch을 씁니다. 로그 복제는 Kafka의 핵심이라 직접 소유해야 한다며 기존 Raft 라이브러리를 쓰는 안은 기각했습니다.",
       sourceLabel: "KIP-595: A Raft Protocol for the Metadata Quorum",
       sourceUrl:
-        "https://cwiki.apache.org/confluence/display/KAFKA/KIP-595%3A+A+Raft+Protocol+for+the+Metadata+Quorum",
+        "https://cwiki.apache.org/confluence/spaces/KAFKA/pages/148647470/KIP-595+A+Raft+Protocol+for+the+Metadata+Quorum",
     },
   ],
   alternatives: [
@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "비잔틴 장군 문제",
+      slug: "byzantine-generals",
       reason:
         "Raft가 다루지 않는 장애입니다. Raft 논문은 서버가 멈추는 방식으로만 장애가 난다고 가정하고, 비잔틴이 아닌 조건에서의 안전성만 보장합니다.",
     },

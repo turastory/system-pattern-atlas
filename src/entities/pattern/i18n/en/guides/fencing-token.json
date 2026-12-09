@@ -13,7 +13,7 @@
       "title": "Kafka transactional producer",
       "scenario": "The epoch fences off old instances with the same transactional.id. When a producer restarts with the same transactional.id, the coordinator bumps its epoch and the zombie instance started before it cannot go on. Only one producer stays active per transactional.id.",
       "sourceLabel": "Apache Kafka KIP-98: Exactly Once Delivery and Transactional Messaging",
-      "sourceUrl": "https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging"
+      "sourceUrl": "https://cwiki.apache.org/confluence/spaces/KAFKA/pages/66854913/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging"
     },
     {
       "title": "Google Chubby sequencer",

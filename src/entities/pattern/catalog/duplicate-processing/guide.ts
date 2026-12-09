@@ -26,8 +26,8 @@ export const guide: PatternGuide = {
       title: "Shopify 웹훅: 시간 초과 뒤 재전송",
       scenario:
         "웹훅을 받는 앱이 같은 알림을 두 번 이상 받을 수 있습니다. Shopify는 응답이 없거나 오류가 나면 4시간 동안 8번 다시 보내고, 요청 전체의 시간 제한은 5초입니다. 앱은 X-Shopify-Webhook-Id 헤더로 같은 전송을 가려냅니다.",
-      sourceLabel: "Shopify Dev Docs: Ignore duplicate webhooks",
-      sourceUrl: "https://shopify.dev/docs/apps/build/webhooks/ignore-duplicates",
+      sourceLabel: "Shopify Dev Docs: Verify webhook deliveries",
+      sourceUrl: "https://shopify.dev/docs/apps/build/webhooks/verify-deliveries",
     },
     {
       title: "Debezium: 커넥터 재시작 뒤 다시 나오는 변경 이벤트",

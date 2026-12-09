@@ -21,7 +21,7 @@
       "title": "eBay Notification Platform: rewriting Spring Cloud Contract tests in Pact",
       "scenario": "The team adopted contract testing to keep its APIs compatible with many consumers while they evolve, and rewrote its Spring Cloud Contract tests in Pact. It writes that the Pact Broker solved many drawbacks of the manually managed shared contract repository.",
       "sourceLabel": "eBay Tech Blog: API Evolution with Confidence (2023)",
-      "sourceUrl": "https://innovation.ebayinc.com/tech/engineering/api-evolution-with-confidence-a-case-study-of-contract-testing-adoption-at-ebay/"
+      "sourceUrl": "https://innovation.ebayinc.com/stories/api-evolution-with-confidence-a-case-study-of-contract-testing-adoption-at-ebay/"
     },
     {
       "title": "Spring Cloud Contract: WireMock stubs made from the contract",

@@ -14,13 +14,13 @@
       "title": "GitLab.com: an untested backup (2017)",
       "scenario": "After production database data was deleted, the pg_dump backups found turned out empty because of a version mismatch, and Azure disk snapshots had not been enabled. GitLab recovered from a 6-hour-old LVM snapshot and the service was down for about 18 hours. GitLab said its improvements would focus on disaster recovery.",
       "sourceLabel": "GitLab: Postmortem of database outage of January 31",
-      "sourceUrl": "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/"
+      "sourceUrl": "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/"
     },
     {
       "title": "GitHub: automatic promotion across Regions (2018)",
       "scenario": "After a 43-second network partition, Orchestrator moved the database primaries to the US West Coast, leaving writes on the East Coast that had not been replicated. The sudden cross-country latency made the outage worse. After 24 hours and 11 minutes of degraded service, GitHub said it would change Orchestrator's configuration to prevent primaries from being promoted across Regional boundaries.",
       "sourceLabel": "GitHub Blog: October 21 post-incident analysis",
-      "sourceUrl": "https://github.blog/2018-10-30-oct21-post-incident-analysis/"
+      "sourceUrl": "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/"
     },
     {
       "title": "Amazon Aurora Global Database: write global",

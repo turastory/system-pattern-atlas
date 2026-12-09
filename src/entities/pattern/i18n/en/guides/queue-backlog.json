@@ -15,7 +15,7 @@
       "title": "GitHub, October 21, 2018",
       "scenario": "Messages that outlived a TTL were dropped while processing the backlog after the database recovery. To protect data, GitHub paused webhook delivery and GitHub Pages builds, and over five million hook events and 80 thousand Pages builds queued up. When processing resumed, about 200,000 webhook payloads that had outlived an internal TTL were dropped; GitHub paused processing and raised the TTL. It set the status to green at 23:03 UTC the next day, after the whole backlog was processed.",
       "sourceLabel": "GitHub Blog: October 21 post-incident analysis",
-      "sourceUrl": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+      "sourceUrl": "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/"
     },
     {
       "title": "AWS Lambda, June 13, 2023, us-east-1",

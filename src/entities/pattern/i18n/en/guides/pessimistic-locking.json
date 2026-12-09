@@ -21,7 +21,7 @@
       "title": "Hibernate: PESSIMISTIC_WRITE and the lock timeout hint (documentation example)",
       "scenario": "JPA lock modes turn into SQL locking clauses. PESSIMISTIC_WRITE locks with SELECT ... FOR UPDATE; with jakarta.persistence.lock.timeout set to 0 the request fails fast (UPGRADE_NOWAIT), and with -2 it skips locked rows (UPGRADE_SKIPLOCKED). In Spring Data JPA the @Lock annotation on a repository method sets the lock mode.",
       "sourceLabel": "Hibernate ORM 6.6 User Guide: Locking",
-      "sourceUrl": "https://docs.hibernate.org/orm/6.6/userguide/html_single/Hibernate_User_Guide.html#locking-pessimistic"
+      "sourceUrl": "https://docs.hibernate.org/orm/6.6/userguide/html_single/#locking-pessimistic"
     },
     {
       "title": "Django: select_for_update (documentation example)",

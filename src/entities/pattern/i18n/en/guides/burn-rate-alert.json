@@ -33,7 +33,7 @@
       "title": "Pyrra: burn-rate rules generated from SLO objects",
       "scenario": "Watches SLO objects, creates burn-rate recording rules for each SLO, and generates four multi-burn-rate alerts with different severity. The README's example SLO records burn rates over windows from 3 minutes to 2 days.",
       "sourceLabel": "GitHub: pyrra-dev/pyrra",
-      "sourceUrl": "https://github.com/pyrra-dev/pyrra"
+      "sourceUrl": "https://github.com/prometheus-community/pyrra"
     }
   ],
   "alternatives": [

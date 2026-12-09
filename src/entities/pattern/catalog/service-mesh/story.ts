@@ -51,7 +51,7 @@ export const STORY: Record<
         title: "서비스마다 재시도 코드 넣기",
         scene: "library",
         body: [
-          "서비스 사이 호출의 재시도, 타임아웃, 암호화는 처음에 각 서비스의 코드나 라이브러리가 맡습니다. 언어가 하나면 라이브러리 하나로 충분합니다. Lyft는 PHP, Python, Node, Go를 함께 쓰면서 관측이 서비스마다 달랐고, 재시도, 서킷 브레이크, 레이트 리밋, 타임아웃이 다 구현되어 있지 않았다고 설명합니다.",
+          "서비스 사이 호출의 재시도, [타임아웃](timeout), 암호화는 처음에 각 서비스의 코드나 라이브러리가 맡습니다. 언어가 하나면 라이브러리 하나로 충분합니다. Lyft는 PHP, Python, Node, Go를 함께 쓰면서 관측이 서비스마다 달랐고, 재시도, 서킷 브레이크, [레이트 리밋](rate-limiting), 타임아웃이 다 구현되어 있지 않았다고 설명합니다.",
           "이 장면은 front의 코드가 [재시도](retry)를 두 번까지 합니다. back은 시도 다섯 번에 한 번꼴로 503을 냅니다. 이 시뮬레이션에서 호출 8건이 back에 11번 갔고 그중 3번이 503이었지만, 앱이 본 실패는 0건이었습니다.",
         ],
         note: {
@@ -155,7 +155,7 @@ export const STORY: Record<
         title: "Put retry code in every service",
         scene: "library",
         body: [
-          "Retries, timeouts and encryption between services start out in each service's code or libraries. With one language, one library is enough. Lyft describes running PHP, Python, Node and Go, with observability that differed between services and retries, circuit breaking, rate limiting and timeouts not fully implemented.",
+          "Retries, [timeouts](timeout) and encryption between services start out in each service's code or libraries. With one language, one library is enough. Lyft describes running PHP, Python, Node and Go, with observability that differed between services and retries, circuit breaking, [rate limiting](rate-limiting) and timeouts not fully implemented.",
           "In this scene front's code does up to two [retries](retry). back answers about one attempt in five with a 503. In this simulation eight calls reached back 11 times, 3 of them 503, and the app saw no failures.",
         ],
         note: {

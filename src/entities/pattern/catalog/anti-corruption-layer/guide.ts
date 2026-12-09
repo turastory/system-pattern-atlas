@@ -62,6 +62,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "퍼사드",
+      slug: "facade",
       reason:
         "계층 안에서 씁니다. 복잡한 외부 시스템 호출을 내 도메인에 맞는 단순한 입구 하나로 감쌉니다.",
     },

@@ -59,6 +59,7 @@
     },
     {
       "name": "CAP Theorem",
+      "slug": "cap-theorem",
       "reason": "The consistency (C) in CAP means linearizability. During a partition you can't guarantee both linearizability and a response to every request."
     }
   ]

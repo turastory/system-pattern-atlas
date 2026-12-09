@@ -91,7 +91,7 @@ export const STORY: Record<
         title: "TTL을 따르지 않는 클라이언트",
         scene: "pinned",
         body: [
-          "JVM은 DNS 조회 결과를 networkaddress.cache.ttl 동안 따로 캐시합니다(**클라이언트 DNS 캐시**). Oracle 문서는 보안 관리자가 있으면 기본값이 영원히 캐시하는 -1이고, 없으면 구현마다 다르다고 설명합니다. AWS SDK for Java 문서는 일부 설정에서 JVM이 재시작할 때까지 DNS 항목을 갱신하지 않는다고 경고하고 5초를 권합니다.",
+          "JVM은 [DNS 조회](dns-resolution) 결과를 networkaddress.cache.ttl 동안 따로 캐시합니다(**클라이언트 DNS 캐시**). Oracle 문서는 보안 관리자가 있으면 기본값이 영원히 캐시하는 -1이고, 없으면 구현마다 다르다고 설명합니다. AWS SDK for Java 문서는 일부 설정에서 JVM이 재시작할 때까지 DNS 항목을 갱신하지 않는다고 경고하고 5초를 권합니다.",
           "이 장면의 클라이언트는 시작할 때 한 번만 조회하고 그 주소를 계속 씁니다. 레코드는 3.05초에 b로 바뀌었고 리졸버도 5.62초부터 b를 답했지만, 클라이언트는 다시 묻지 않아 137건을 모두 a로 보내 실패했습니다. 이미 맺은 연결도 옮겨 가지 않습니다. Traffic Manager 문서는 DNS 수준의 전환이 기존 연결에 영향을 줄 수 없다고 설명합니다.",
         ],
         note: {
@@ -175,7 +175,7 @@ export const STORY: Record<
         title: "Clients that ignore the TTL",
         scene: "pinned",
         body: [
-          "The JVM caches lookup results itself for networkaddress.cache.ttl (a **client DNS cache**). The Oracle docs say the default is -1, cache forever, when a security manager is installed, and implementation-specific otherwise. The AWS SDK for Java docs warn that some configurations never refresh DNS entries until the JVM restarts, and recommend 5 seconds.",
+          "The JVM caches [lookup](dns-resolution) results itself for networkaddress.cache.ttl (a **client DNS cache**). The Oracle docs say the default is -1, cache forever, when a security manager is installed, and implementation-specific otherwise. The AWS SDK for Java docs warn that some configurations never refresh DNS entries until the JVM restarts, and recommend 5 seconds.",
           "The client in this scene looks the name up once at start and keeps the address. The record changed to b at 3.05 s and the resolver answered b from 5.62 s, but the client never asked again and sent all 137 requests to a, where they failed. Existing connections do not move either: the Traffic Manager docs note that a switch at the DNS level cannot influence them.",
         ],
         note: {

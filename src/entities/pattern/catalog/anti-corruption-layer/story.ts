@@ -31,6 +31,7 @@ export const STORY: Record<
       {
         term: "퍼사드",
         gloss: "복잡한 하위 시스템 앞에 단순한 입구 하나를 두는 패턴입니다.",
+        slug: "facade",
       },
       {
         term: "어댑터",
@@ -125,6 +126,7 @@ export const STORY: Record<
       {
         term: "Facade",
         gloss: "A pattern that puts one simple entry point in front of a complex subsystem.",
+        slug: "facade",
       },
       {
         term: "Adapter",

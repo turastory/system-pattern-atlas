@@ -22,7 +22,7 @@ export const guide: PatternGuide = {
         "GitHub은 트리거 없이 binlog를 읽는 gh-ost를 만들었습니다. 트리거 기반 도구가 운영에서 거의 또는 완전한 잠금 정체를 일으켰고, 행 복사는 멈춰도 트리거는 멈출 수 없다고 설명합니다. gh-ost는 복제본처럼 접속해 binary log를 읽고, 그림자 테이블에 행 복사와 변경 적용을 한 연결로 씁니다. heartbeat로 복제 지연을 보고 쓰기를 멈추며, 교체 시점은 운영자가 미룰 수 있습니다.",
       sourceLabel: "GitHub Blog: gh-ost: GitHub's online migration tool for MySQL (2016)",
       sourceUrl:
-        "https://github.blog/news-insights/company-news/gh-ost-github-s-online-migration-tool-for-mysql/",
+        "https://blog.github.com/news-insights/company-news/gh-ost-github-s-online-migration-tool-for-mysql/",
     },
     {
       title: "pt-online-schema-change: 트리거와 RENAME TABLE로 교체",
@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "복제 지연",
+      slug: "replication-lag",
       reason:
         "MySQL 온라인 DDL은 복제본에 복제 지연을 만듭니다. GitHub은 복제 스트림이 ALTER를 직렬화해 지연이 생긴다고 설명합니다. gh-ost와 pt-online-schema-change는 복제 지연을 보고 복사를 멈춥니다.",
     },

@@ -15,7 +15,7 @@
       "title": "CockroachDB: HLC transaction timestamps",
       "scenario": "Nodes pick transaction timestamps from their HLC and send them with every message. A timestamp has a physical component close to wall time and a logical component, and a receiving node updates its HLC with the sender's timestamp. A node whose clock is out of sync with at least half of the other nodes by 80% of the maximum allowed offset crashes immediately.",
       "sourceLabel": "CockroachDB Docs: Transaction Layer",
-      "sourceUrl": "https://www.cockroachlabs.com/docs/v25.4/architecture/transaction-layer"
+      "sourceUrl": "https://docs.cockroachlabs.com/docs/v25.4/architecture/transaction-layer"
     },
     {
       "title": "CockroachDB: restart when a value falls in the uncertainty interval",

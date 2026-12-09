@@ -27,7 +27,7 @@
       "title": "Apache Kafka KRaft",
       "scenario": "Kafka moved its metadata quorum to a Raft protocol when it dropped ZooKeeper. KIP-595 is a Raft dialect that adds Raft leader election to Kafka's log replication, and uses offset/epoch instead of index/term. It rejected using an existing Raft library because log replication is at the core of Kafka and the project should own it.",
       "sourceLabel": "KIP-595: A Raft Protocol for the Metadata Quorum",
-      "sourceUrl": "https://cwiki.apache.org/confluence/display/KAFKA/KIP-595%3A+A+Raft+Protocol+for+the+Metadata+Quorum"
+      "sourceUrl": "https://cwiki.apache.org/confluence/spaces/KAFKA/pages/148647470/KIP-595+A+Raft+Protocol+for+the+Metadata+Quorum"
     }
   ],
   "alternatives": [
@@ -53,6 +53,7 @@
     },
     {
       "name": "Byzantine Generals Problem",
+      "slug": "byzantine-generals",
       "reason": "The failure Raft does not handle. The Raft paper assumes servers fail only by stopping and guarantees safety only under non-Byzantine conditions."
     }
   ]

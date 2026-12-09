@@ -118,7 +118,7 @@ export const STORY: Record<
         title: "새 테이블에 복사해 바꿔치기",
         scene: SCENES.shadow,
         body: [
-          "gh-ost와 pt-online-schema-change는 바뀐 구조로 **그림자 테이블**을 만들고, 행을 작은 묶음으로 복사하며, 그동안 생긴 변경을 따라 적용한 뒤 이름을 바꿔 교체합니다. pt-online-schema-change는 트리거로 변경을 옮기고, gh-ost는 트리거 대신 binlog를 읽고 복제 지연을 보며 속도를 조절합니다.",
+          "gh-ost와 pt-online-schema-change는 바뀐 구조로 **그림자 테이블**을 만들고, 행을 작은 묶음으로 복사하며, 그동안 생긴 변경을 따라 적용한 뒤 이름을 바꿔 교체합니다. pt-online-schema-change는 트리거로 변경을 옮기고, gh-ost는 트리거 대신 binlog를 읽고 [복제 지연](replication-lag)을 보며 속도를 조절합니다.",
           "이 장면은 100만 행 테이블에 pt-online-schema-change 3.7.2로 컬럼을 추가한 실행입니다. 도구는 3646ms에 끝났고, 200ms마다 보낸 UPDATE 17건이 모두 성공했으며 가장 느린 것이 264ms였습니다.",
         ],
         note: {
@@ -220,7 +220,7 @@ export const STORY: Record<
         title: "Copy into a new table and swap",
         scene: SCENES.shadow,
         body: [
-          "gh-ost and pt-online-schema-change create a **shadow table** with the new structure, copy rows into it in small chunks, apply the changes made meanwhile, and swap it in by renaming. pt-online-schema-change carries changes over with triggers; gh-ost reads the binlog instead of using triggers and throttles on replication lag.",
+          "gh-ost and pt-online-schema-change create a **shadow table** with the new structure, copy rows into it in small chunks, apply the changes made meanwhile, and swap it in by renaming. pt-online-schema-change carries changes over with triggers; gh-ost reads the binlog instead of using triggers and throttles on [replication lag](replication-lag).",
           "This scene is a pt-online-schema-change 3.7.2 run that adds a column to a 1,000,000-row table. The tool finished in 3646 ms, and all 17 UPDATEs sent every 200 ms succeeded, the slowest in 264 ms.",
         ],
         note: {

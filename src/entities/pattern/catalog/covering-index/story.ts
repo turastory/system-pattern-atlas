@@ -74,7 +74,7 @@ export const STORY: Record<
         title: "읽을 컬럼을 인덱스에 모두 담기",
         scene: "covering",
         body: [
-          "쿼리가 읽는 컬럼이 모두 인덱스에 있으면 테이블을 읽지 않고 답할 수 있습니다. 자주 실행하는 쿼리에 필요한 컬럼을 담도록 만든 인덱스가 **커버링 인덱스**입니다. PostgreSQL은 이렇게 실행하는 계획을 **Index Only Scan**이라 부르고, B-tree 인덱스는 늘 이를 지원합니다. GIN 인덱스는 항목에 원래 값의 일부만 담아 지원하지 않습니다.",
+          "쿼리가 읽는 컬럼이 모두 인덱스에 있으면 테이블을 읽지 않고 답할 수 있습니다. 자주 실행하는 쿼리에 필요한 컬럼을 담도록 만든 인덱스가 **커버링 인덱스**입니다. PostgreSQL은 이렇게 실행하는 계획을 **Index Only Scan**이라 부르고, [B-tree 인덱스](b-tree-index)는 늘 이를 지원합니다. GIN 인덱스는 항목에 원래 값의 일부만 담아 지원하지 않습니다.",
           "MySQL은 인덱스 트리만으로 컬럼을 읽으면 EXPLAIN의 Extra에 __Using index__를 표시합니다. InnoDB 보조 인덱스 레코드에는 기본 키가 들어 있어, 기본 키를 읽는 데 [클러스터드 인덱스](clustered-index)를 다시 찾지 않습니다. 이 시뮬레이션에서는 루트와 잎, 2번 읽어 답합니다.",
         ],
         note: {
@@ -187,7 +187,7 @@ export const STORY: Record<
         title: "Put every column the query reads in the index",
         scene: "covering",
         body: [
-          "When every column a query reads is in the index, the query can be answered without reading the table. An index designed to include the columns a frequent query needs is a **covering index**. PostgreSQL calls such a plan an **Index Only Scan**, and B-tree indexes always support it. GIN indexes don't, because each entry typically holds only part of the original value.",
+          "When every column a query reads is in the index, the query can be answered without reading the table. An index designed to include the columns a frequent query needs is a **covering index**. PostgreSQL calls such a plan an **Index Only Scan**, and [B-tree indexes](b-tree-index) always support it. GIN indexes don't, because each entry typically holds only part of the original value.",
           "MySQL marks a read from the index tree alone with __Using index__ in EXPLAIN's Extra column. An InnoDB secondary index record holds the primary key, so reading the primary key doesn't search the [clustered index](clustered-index) again. In this simulation the query is answered in two reads: the root and a leaf.",
         ],
         note: {

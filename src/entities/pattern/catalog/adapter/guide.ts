@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "헥사고날 아키텍처",
+      slug: "hexagonal-architecture",
       reason:
         "어댑터를 씁니다. Cockburn은 애플리케이션의 포트 바깥에 기술마다 어댑터를 두어, 바깥의 신호를 애플리케이션이 쓰는 API로 바꾸게 합니다.",
     },

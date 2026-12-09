@@ -59,7 +59,7 @@ export const STORY: Record<
         scene: "direct",
         body: [
           "원본 하나가 모든 사용자에게 답하면 요청마다 원본까지 왕복하는 시간(RTT)을 냅니다. 사용자가 멀수록 모든 요청이 그만큼 느려집니다.",
-          "이 페이지의 장면은 실제 CDN이 아니라 한 머신의 Docker에서 만든 로컬 대역입니다. Go 프록시가 요청마다 150ms를 더해 먼 원본을, 10ms를 더해 가까운 엣지를 흉내 냅니다. 요청마다 고정 지연을 더할 뿐, TCP와 TLS 핸드셰이크의 왕복은 흉내 내지 않습니다. 원본은 이 페이지의 Go 핸들러이고 처리에 50ms가 걸립니다.",
+          "이 페이지의 장면은 실제 CDN이 아니라 한 머신의 Docker에서 만든 로컬 대역입니다. Go 프록시가 요청마다 150ms를 더해 먼 원본을, 10ms를 더해 가까운 엣지를 흉내 냅니다. 요청마다 고정 지연을 더할 뿐, TCP와 [TLS 핸드셰이크](tls-handshake)의 왕복은 흉내 내지 않습니다. 원본은 이 페이지의 Go 핸들러이고 처리에 50ms가 걸립니다.",
           "클라이언트가 250ms마다 원본에 바로 요청 16개를 보냈습니다. 16개 모두 원본까지 갔고 TTFB 중앙값은 205ms였습니다.",
         ],
         note: {
@@ -192,7 +192,7 @@ export const STORY: Record<
         scene: "direct",
         body: [
           "When one origin answers every user, each request pays the round trip time (RTT) to the origin. The farther the user, the slower every request.",
-          "The scenes on this page are local stand-ins on one machine in Docker, not a real CDN. A Go proxy adds 150 ms per request to stand in for a distant origin, and 10 ms for a nearby edge. It adds a fixed delay per request and does not model TCP or TLS handshake round trips. The origin is the page's Go handler and takes 50 ms to process.",
+          "The scenes on this page are local stand-ins on one machine in Docker, not a real CDN. A Go proxy adds 150 ms per request to stand in for a distant origin, and 10 ms for a nearby edge. It adds a fixed delay per request and does not model TCP or [TLS handshake](tls-handshake) round trips. The origin is the page's Go handler and takes 50 ms to process.",
           "A client sent 16 requests, one every 250 ms, straight to the origin. All 16 reached the origin, with a median TTFB of 205 ms.",
         ],
         note: {

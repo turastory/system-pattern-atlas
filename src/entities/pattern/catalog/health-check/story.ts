@@ -83,7 +83,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "limit",
-          text: "AWS Builders' Library는 의존성 헬스 체크가 연쇄 장애를 부를 수 있다고 경고합니다. 공유 DB가 멈추면 모든 호스트가 함께 검사에 실패합니다. 그러면 로드 밸런서는 누구에게 요청을 보내야 할까요?",
+          text: "AWS Builders' Library는 의존성 헬스 체크가 [연쇄 장애](cascading-failure)를 부를 수 있다고 경고합니다. 공유 DB가 멈추면 모든 호스트가 함께 검사에 실패합니다. 그러면 로드 밸런서는 누구에게 요청을 보내야 할까요?",
         },
       },
       {
@@ -96,7 +96,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "fail open은 정말 망가진 호스트에도 요청을 보냅니다. 헬스 체크가 실제 요청의 실패를 보지 못하는 경우도 남습니다. Envoy의 이상치 감지는 따로 묻지 않고 실제 응답으로 나쁜 호스트를 뺍니다.",
+          text: "fail open은 정말 망가진 호스트에도 요청을 보냅니다. 헬스 체크가 실제 요청의 실패를 보지 못하는 경우도 남습니다. Envoy의 [이상치 감지](outlier-detection)는 따로 묻지 않고 실제 응답으로 나쁜 호스트를 뺍니다.",
         },
       },
     ],
@@ -167,7 +167,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "limit",
-          text: "The AWS Builders' Library warns that dependency health checks can cause a cascading failure. When a shared database stops, every host fails the check together. Where should the load balancer send requests then?",
+          text: "The AWS Builders' Library warns that dependency health checks can cause a [cascading failure](cascading-failure). When a shared database stops, every host fails the check together. Where should the load balancer send requests then?",
         },
       },
       {
@@ -180,7 +180,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "Failing open also sends requests to hosts that are truly broken. A health check can still miss failures of real requests. Envoy's outlier detection takes bad hosts out by their real responses instead of asking separately.",
+          text: "Failing open also sends requests to hosts that are truly broken. A health check can still miss failures of real requests. Envoy's [outlier detection](outlier-detection) takes bad hosts out by their real responses instead of asking separately.",
         },
       },
     ],

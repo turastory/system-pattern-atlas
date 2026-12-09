@@ -55,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "적응형 동시성 제한",
+      slug: "adaptive-concurrency-limit",
       reason:
         "초당 요청 수보다 동시에 처리 중인 요청 수가 문제일 때. 지연 변화를 보고 동시 처리 한도를 스스로 조정합니다.",
     },
@@ -66,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "Retry-After 헤더",
+      slug: "retry-after",
       reason:
         "거절한 뒤 언제 다시 오라고 알려야 할 때. 429 응답에 기다릴 시간을 실어 클라이언트가 바로 다시 몰리지 않게 합니다.",
     },

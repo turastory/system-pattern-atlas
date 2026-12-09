@@ -37,7 +37,7 @@ export const COPY = {
       index === partitions - 1 ? "last id range" : `id range ${index + 1}`,
     rate: (value: number) => `${value}/s`,
     limit: (value: number) => `limit ${value}`,
-    throttled: (value: number) => `throttled ${value}`,
+    throttled: (value: number) => `rejected ${value}/s`,
     writes: (rate: number) => `writes ${rate}/s`,
     caption: {
       even: "keys spread evenly",

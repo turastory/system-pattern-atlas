@@ -79,7 +79,7 @@ export const STORY: Record<
         scene: "closed",
         body: [
           "**닫힌 계층**에서는 한 계층이 바로 아래 계층만 부릅니다. Microsoft 가이드의 N-Layer도 UI가 DAL을 직접 부르지 않고 BLL만 DAL을 거치게 합니다. 이 규칙은 의존을 줄이지만, 조회나 삭제처럼 규칙이 없는 요청도 비즈니스 계층을 지나야 합니다.",
-          "기록한 실행의 TypeScript 버전에서 비즈니스 메서드 6개 중 listMembers, renameMember, deleteMember 3개는 저장소 호출을 같은 인자로 그대로 넘기기만 했습니다. Go 버전도 6개 중 Find, Rename, Delete 3개가 그랬습니다. Azure는 중간 계층이 기본 CRUD만 하면 의미 있는 가치 없이 지연과 복잡도를 더한다고 설명합니다. 같은 프로세스 안에서는 호출 비용이 문제가 아니었습니다. 한 머신에서 Go 벤치마크를 5번 돌린 중앙값은 세 계층을 지난 이름 변경이 19.67ns, 저장소를 바로 부른 경우가 19.82ns였습니다.",
+          "기록한 실행의 TypeScript 버전에서 비즈니스 메서드 6개 중 listMembers, renameMember, deleteMember 3개는 [저장소](repository) 호출을 같은 인자로 그대로 넘기기만 했습니다. Go 버전도 6개 중 Find, Rename, Delete 3개가 그랬습니다. Azure는 중간 계층이 기본 CRUD만 하면 의미 있는 가치 없이 지연과 복잡도를 더한다고 설명합니다. 같은 프로세스 안에서는 호출 비용이 문제가 아니었습니다. 한 머신에서 Go 벤치마크를 5번 돌린 중앙값은 세 계층을 지난 이름 변경이 19.67ns, 저장소를 바로 부른 경우가 19.82ns였습니다.",
         ],
         note: {
           kind: "cost",
@@ -189,7 +189,7 @@ export const STORY: Record<
         scene: "closed",
         body: [
           "With **closed layers** a layer can only call the next layer immediately down. Microsoft's N-Layer has the UI never call the DAL directly; only the BLL goes through the DAL. The rule limits dependencies, but requests with no rules, such as a list or a delete, still pass the business layer.",
-          "In the recorded TypeScript version, 3 of the 6 business methods, listMembers, renameMember and deleteMember, only forwarded the call to the repository with the same arguments. In the Go version 3 of 6, Find, Rename and Delete, did the same. Azure says a middle tier that only performs basic CRUD operations adds latency and complexity without delivering meaningful value. Inside one process the call cost was not the issue: the median of five Go benchmark runs on one machine was 19.67 ns for a rename through three layers and 19.82 ns for the same call on the repository.",
+          "In the recorded TypeScript version, 3 of the 6 business methods, listMembers, renameMember and deleteMember, only forwarded the call to the [repository](repository) with the same arguments. In the Go version 3 of 6, Find, Rename and Delete, did the same. Azure says a middle tier that only performs basic CRUD operations adds latency and complexity without delivering meaningful value. Inside one process the call cost was not the issue: the median of five Go benchmark runs on one machine was 19.67 ns for a rename through three layers and 19.82 ns for the same call on the repository.",
         ],
         note: {
           kind: "cost",

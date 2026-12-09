@@ -47,6 +47,7 @@ export const STORY: Record<
         term: "리스",
         gloss:
           "미스를 본 클라이언트가 받는, 그 키를 채울 권한의 토큰입니다. 그사이 키가 지워지면 무효가 됩니다.",
+        slug: "lease",
       },
     ],
     chapters: [
@@ -162,6 +163,7 @@ export const STORY: Record<
         term: "Lease",
         gloss:
           "A token a client gets on a miss, granting it the right to fill that key. A delete of the key in between invalidates it.",
+        slug: "lease",
       },
     ],
     chapters: [

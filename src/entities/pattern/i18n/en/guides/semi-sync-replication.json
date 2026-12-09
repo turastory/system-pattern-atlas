@@ -42,6 +42,7 @@
     },
     {
       "name": "PACELC",
+      "slug": "pacelc",
       "reason": "The theorem that even without a partition a system trades latency against consistency. Semi-synchronous replication pays some commit latency to move toward consistency."
     }
   ]

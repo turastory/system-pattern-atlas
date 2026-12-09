@@ -33,6 +33,7 @@
   "alternatives": [
     {
       "name": "Layered Architecture",
+      "slug": "layered-architecture",
       "reason": "The domain depends on the data access layer. Presentation, domain and data access stack from top to bottom. Cockburn says people tend not to take the lines in the layered drawing seriously and let application logic leak across the layer boundaries."
     },
     {
@@ -42,6 +43,7 @@
     },
     {
       "name": "Dependency Injection",
+      "slug": "dependency-injection",
       "reason": "It decides, at the composition root, which adapter plugs into each port. Cockburn points to the Dependency Inversion Principle and Fowler's Dependency Injection as the way to create swappable adapters."
     }
   ]

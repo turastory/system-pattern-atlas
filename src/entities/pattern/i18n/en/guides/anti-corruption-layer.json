@@ -48,6 +48,7 @@
     },
     {
       "name": "Facade",
+      "slug": "facade",
       "reason": "Used inside the layer. It wraps calls to a complex outside system in one simple entry point shaped for your domain."
     }
   ]

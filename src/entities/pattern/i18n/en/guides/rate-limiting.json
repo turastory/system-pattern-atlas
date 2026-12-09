@@ -43,6 +43,7 @@
     },
     {
       "name": "Adaptive Concurrency Limit",
+      "slug": "adaptive-concurrency-limit",
       "reason": "When requests in flight matter more than requests per second. It adjusts the concurrency limit on its own from latency changes."
     },
     {
@@ -52,6 +53,7 @@
     },
     {
       "name": "Retry-After",
+      "slug": "retry-after",
       "reason": "When a rejection should say when to come back. A 429 carries the time to wait, so clients don't rush back at once."
     }
   ]

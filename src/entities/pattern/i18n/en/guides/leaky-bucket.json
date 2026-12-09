@@ -33,7 +33,7 @@
       "title": "ATM Forum TM 4.0: GCRA",
       "scenario": "Cells on an ATM connection are checked against the traffic contract. GCRA(I, L) is defined by an increment I and a limit L, and its two forms, virtual scheduling and the continuous-state leaky bucket, accept the same cells for any sequence of arrivals. A conformance definition can use one GCRA for the peak cell rate (PCR) and one for the sustainable cell rate (SCR).",
       "sourceLabel": "ATM Forum: Traffic Management Specification 4.0 (af-tm-0056.000)",
-      "sourceUrl": "https://www.broadband-forum.org/technical/download/af-tm-0056.000.pdf"
+      "sourceUrl": "https://www.broadband-forum.org/download/af-tm-0056.000.pdf"
     }
   ],
   "alternatives": [
@@ -49,6 +49,7 @@
     },
     {
       "name": "Queue-Based Load Leveling",
+      "slug": "queue-based-load-leveling",
       "reason": "When a burst of work must pile up for longer than a few seconds. A message queue sits between requests and processing, and the processor takes work at its own pace."
     }
   ]

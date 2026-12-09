@@ -53,7 +53,7 @@ export const STORY: Record<
         scene: "split",
         body: [
           "주문 시스템을 order, payment, inventory, shipping, notify의 다섯 서비스로 나눴습니다. 다섯 서비스는 같은 주문 모델 패키지를 컴파일해 쓰고, order는 주문 요청마다 나머지 넷을 동기로 부릅니다.",
-          "Lewis와 Fowler는 마이크로서비스를 따로 배포할 수 있는 서비스의 묶음으로 정의합니다. payment가 자기 로직만 고치면 payment만 배포합니다. Newman은 마이크로서비스를 고르는 이유 중 자신이 거듭 돌아오는 것이 **독립 배포(independent deployability)**라고 말합니다.",
+          "Lewis와 Fowler는 [마이크로서비스](microservices)를 따로 배포할 수 있는 서비스의 묶음으로 정의합니다. payment가 자기 로직만 고치면 payment만 배포합니다. Newman은 마이크로서비스를 고르는 이유 중 자신이 거듭 돌아오는 것이 **독립 배포(independent deployability)**라고 말합니다.",
         ],
         note: {
           kind: "limit",
@@ -161,7 +161,7 @@ export const STORY: Record<
         scene: "split",
         body: [
           "The order system is split into five services: order, payment, inventory, shipping and notify. All five compile the same order model package, and for every order request order calls the other four synchronously.",
-          "Lewis and Fowler define microservices as a suite of independently deployable services. When payment changes only its own logic, only payment deploys. Newman says that among the reasons to pick microservices, the one he keeps coming back to is **independent deployability**.",
+          "Lewis and Fowler define [microservices](microservices) as a suite of independently deployable services. When payment changes only its own logic, only payment deploys. Newman says that among the reasons to pick microservices, the one he keeps coming back to is **independent deployability**.",
         ],
         note: {
           kind: "limit",

@@ -20,7 +20,7 @@ export const guide: PatternGuide = {
         "마이그레이션 작업이 공유 DB의 커넥션을 다 썼습니다. GitHub Enterprise Importer가 아주 큰 쿼리를 한꺼번에 보냈고, 이 쿼리가 평소 트래픽과 함께 DB 커넥션을 모두 써서 같은 DB를 쓰는 github.com 기능의 요청이 실패하거나 느려졌습니다. 정점에서 전체 요청의 약 1.3%가 실패하거나 시간 초과됐습니다. GitHub는 쿼리를 작고 크기가 일정하게 바꾸고, DB가 과부하일 때 임포터가 물러나게 하고 있습니다.",
       sourceLabel: "GitHub Blog: GitHub availability report: October 2026",
       sourceUrl:
-        "https://github.blog/news-insights/company-news/github-availability-report-october-2026/",
+        "https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/",
     },
     {
       title: "Discord, Cassandra 메시지 클러스터",

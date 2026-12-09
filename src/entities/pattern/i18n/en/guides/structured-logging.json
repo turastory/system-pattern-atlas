@@ -26,7 +26,7 @@
       "title": "Google Cloud Logging",
       "scenario": "A structured entry stores its payload as a JSON object in the jsonPayload field. An unstructured entry stores a string in textPayload. Special JSON fields such as logging.googleapis.com/trace and logging.googleapis.com/spanId link logs with traces.",
       "sourceLabel": "Google Cloud Logging docs: Structured logging",
-      "sourceUrl": "https://cloud.google.com/logging/docs/structured-logging"
+      "sourceUrl": "https://docs.cloud.google.com/logging/docs/structured-logging"
     },
     {
       "title": "Uber zap",

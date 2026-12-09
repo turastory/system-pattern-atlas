@@ -14,7 +14,7 @@
       "title": "GitHub, October 21, 2018",
       "scenario": "During a 43-second network partition, Orchestrator moved the MySQL primaries to the US West data centre. When the partition healed, both the US East and US West data centres had writes the other lacked. GitHub ran degraded for 24 hours and 11 minutes while it restored from backups and resynchronised the replicas in both sites, and kept the binlogs of the diverged writes to analyse separately.",
       "sourceLabel": "GitHub Blog: October 21 post-incident analysis (2018)",
-      "sourceUrl": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/"
+      "sourceUrl": "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/"
     },
     {
       "title": "GitHub, December 22, 2012",

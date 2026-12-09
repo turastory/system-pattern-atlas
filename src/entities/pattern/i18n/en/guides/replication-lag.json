@@ -15,7 +15,7 @@
       "title": "GitHub: throttling bulk writes with freno",
       "scenario": "Paces bulk changes by replication lag. The pt-heartbeat tool writes a timestamp on the primary every 100 ms, and each replica's lag is the current time minus the latest timestamp. Bulk changes go in small segments, and the next segment waits while serving replicas lag more than expected (subsecond). Replicas that lag are removed from the serving pool after a few seconds.",
       "sourceLabel": "GitHub Blog: Mitigating replication lag and reducing read load with freno",
-      "sourceUrl": "https://github.blog/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/"
+      "sourceUrl": "https://blog.github.com/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/"
     },
     {
       "title": "Amazon RDS: the ReplicaLag metric",

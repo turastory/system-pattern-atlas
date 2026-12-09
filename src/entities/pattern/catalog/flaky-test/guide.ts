@@ -29,7 +29,8 @@ export const guide: PatternGuide = {
       scenario:
         "GitHub 모놀리스에서는 커밋 11개 중 1개가 불안정한 테스트 때문에 빨간 빌드를 겪었습니다. 실패한 테스트를 같은 코드로 다시 돌려 불안정성을 자동으로 감지하고, 그 실패는 테스트 작성자만 신경 쓰도록 가두고, 영향이 큰 테스트는 최근에 바꾼 사람에게 이슈로 배정했습니다. 불안정한 빌드 비율은 약 9%에서 0.5% 미만으로 줄었습니다.",
       sourceLabel: "GitHub Blog, Reducing flaky builds by 18x (2020)",
-      sourceUrl: "https://github.blog/2020-12-16-reducing-flaky-builds-by-18x/",
+      sourceUrl:
+        "https://blog.github.com/engineering/engineering-principles/reducing-flaky-builds-by-18x/",
     },
   ],
   alternatives: [

@@ -6,7 +6,7 @@
  * and (2) is a legal run of a single register: every read returns the latest write before it.
  *
  * Herlihy and Wing, "Linearizability: A Correctness Condition for Concurrent Objects" (1990).
- * https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf
+ * https://cs.brown.edu/people/mph/HerlihyW90/p463-herlihy.pdf
  *
  * The search tries every operation that may go next (no unplaced operation responded before it
  * was invoked) and remembers dead ends by (placed set, register value). That is enough for the

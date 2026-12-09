@@ -125,7 +125,7 @@ export const STORY: Record<
         scene: SCENES.meter,
         body: [
           "**미터로서의 리키 버킷**은 요청을 담지 않습니다. 일정 속도로 줄어드는 카운터 하나를 두고, 요청이 오면 카운터가 한도 이하인지 봅니다. 한도 이하면 요청을 받아 카운터에 1을 더하고 바로 보냅니다. 넘으면 거절하고 카운터는 그대로 둡니다.",
-          "ATM Forum의 트래픽 관리 규격(TM 4.0)은 이 카운터를 연속 상태 리키 버킷이라 부르고, 유한한 큐의 작업량으로 볼 수도 있다고 설명합니다. Shopify REST Admin API는 앱과 스토어마다 크기 40, 초당 2씩 새는 버킷을 두고, 넘치면 429와 Retry-After를 돌려줍니다.",
+          "ATM Forum의 트래픽 관리 규격(TM 4.0)은 이 카운터를 연속 상태 리키 버킷이라 부르고, 유한한 큐의 작업량으로 볼 수도 있다고 설명합니다. Shopify REST Admin API는 앱과 스토어마다 크기 40, 초당 2씩 새는 버킷을 두고, 넘치면 429와 [Retry-After](retry-after)를 돌려줍니다.",
           "이 시뮬레이션에서 미터는 큐와 같은 6건을 받습니다. 큐는 마지막 요청을 0.95초 기다리게 하고, 미터는 6건을 모두 바로 보냅니다.",
         ],
         note: {
@@ -211,7 +211,7 @@ export const STORY: Record<
         scene: SCENES.meter,
         body: [
           "The **leaky bucket as a meter** holds no requests. It keeps one counter that drains at a steady rate, and when a request comes it checks whether the counter is within the limit. If it is, the request is taken, the counter goes up by 1, and the request goes ahead at once. If not, the request is rejected and the counter stays as it is.",
-          "The ATM Forum's Traffic Management Specification (TM 4.0) calls this counter the continuous-state leaky bucket and says it can be viewed as the work load in a finite-capacity queue. The Shopify REST Admin API gives each app and store a bucket of 40 that leaks 2 per second, and answers 429 with Retry-After when it is full.",
+          "The ATM Forum's Traffic Management Specification (TM 4.0) calls this counter the continuous-state leaky bucket and says it can be viewed as the work load in a finite-capacity queue. The Shopify REST Admin API gives each app and store a bucket of 40 that leaks 2 per second, and answers 429 with [Retry-After](retry-after) when it is full.",
           "In this simulation the meter takes the same 6 requests as the queue. The queue makes the last one wait 0.95 s, and the meter sends all 6 at once.",
         ],
         note: {

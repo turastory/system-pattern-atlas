@@ -125,7 +125,7 @@ export const STORY: Record<
         body: [
           "AWS는 **비즈니스 영향 분석**으로 장애가 사업에 주는 영향을 따져, 얼마나 빨리 되살려야 하고 데이터를 얼마나 잃어도 되는지 정하라고 합니다. 장애가 날 확률과 복구 비용도 함께 따집니다. Google Cloud는 RTO와 RPO가 작을수록 애플리케이션을 운영하는 비용이 커진다고 설명합니다.",
           "이 장면은 네 기록을 나란히 놓습니다. RPO는 7.0초, 2.0초, 92ms, 0으로 줄었고, 동기 복제는 그 대가로 커밋마다 왕복 지연을 냈습니다. RTO가 모두 2초 아래로 비슷한 것은 이 실습이 작은 데이터를 한 호스트 안에서 다뤄 복원이 빨랐기 때문입니다. GitHub은 2018년 장애에서 수 테라바이트를 백업에서 복원하느라 몇 시간이 걸렸습니다.",
-          "RTO와 RPO는 미리 정한 목표이고, 실제 장애에서 잰 복구 시간의 평균은 MTTR(평균 복구 시간)이라고 부릅니다. 목표를 지키는지는 시험해 봐야 압니다. Google Cloud는 재해 복구 계획을 정기적으로 시험하고 고치라고 권합니다. 목표에 맞는 구성은 [재해 복구 전략](disaster-recovery-strategies)에서 고릅니다.",
+          "RTO와 RPO는 미리 정한 목표이고, 실제 장애에서 잰 복구 시간의 평균은 MTTR([평균 복구 시간](mttr))이라고 부릅니다. 목표를 지키는지는 시험해 봐야 압니다. Google Cloud는 재해 복구 계획을 정기적으로 시험하고 고치라고 권합니다. 목표에 맞는 구성은 [재해 복구 전략](disaster-recovery-strategies)에서 고릅니다.",
         ],
       },
     ],
@@ -238,7 +238,7 @@ export const STORY: Record<
         body: [
           "AWS says a **business impact analysis** should quantify the impact of a disruption and help determine how quickly the workload needs to be available and how much data loss can be tolerated, weighed against the probability of disruption and the cost of recovery. Google Cloud says the smaller the RTO and RPO, the more the application costs to run.",
           "This scene puts the four recordings side by side. The RPO fell from 7.0 s to 2.0 s, 92 ms and 0, and synchronous replication paid for it with a round trip on every commit. The RTOs were all under 2 s and close together because the lab handled little data on one host, so restores were quick. In its 2018 outage GitHub needed hours to restore multiple terabytes from backup.",
-          "RTO and RPO are objectives set in advance; the mean of recovery times measured in real incidents is the MTTR (mean time to recovery). Only a test shows whether the objectives hold. Google Cloud says to test a DR plan regularly and adjust it. Setups that meet given objectives are the [disaster recovery strategies](disaster-recovery-strategies).",
+          "RTO and RPO are objectives set in advance; the mean of recovery times measured in real incidents is the [MTTR (mean time to recovery)](mttr). Only a test shows whether the objectives hold. Google Cloud says to test a DR plan regularly and adjust it. Setups that meet given objectives are the [disaster recovery strategies](disaster-recovery-strategies).",
         ],
       },
     ],

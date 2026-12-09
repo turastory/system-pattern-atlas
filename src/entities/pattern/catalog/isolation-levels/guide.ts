@@ -35,7 +35,7 @@ export const guide: PatternGuide = {
       scenario:
         "기본은 SERIALIZABLE이지만 READ COMMITTED도 제공합니다. 원래 DB에서 READ COMMITTED로 만든 애플리케이션을 SERIALIZABLE로 고치기 어려울 때 쓰라고 안내합니다. 같은 문서는 CockroachDB의 READ COMMITTED가 PostgreSQL의 READ COMMITTED보다 강하다고 밝힙니다.",
       sourceLabel: "CockroachDB Docs: Read Committed Transactions",
-      sourceUrl: "https://www.cockroachlabs.com/docs/stable/read-committed",
+      sourceUrl: "https://docs.cockroachlabs.com/docs/stable/read-committed",
     },
   ],
   alternatives: [

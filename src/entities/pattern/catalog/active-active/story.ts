@@ -61,7 +61,7 @@ export const STORY: Record<
         title: "두 쪽에 요청 나누기",
         scene: "split",
         body: [
-          "대기 쪽이 넘겨받을 때까지 쉬는 [액티브-패시브](active-passive)와 달리, 액티브-액티브는 여러 쪽이 동시에 요청을 받습니다. 앞단의 **로드 밸런서**가 요청을 나누고, nginx는 기본으로 가중 라운드 로빈을 씁니다. AWS는 multi-site active/active가 배포된 모든 리전에서 트래픽을 받는다고 설명합니다.",
+          "대기 쪽이 넘겨받을 때까지 쉬는 [액티브-패시브](active-passive)와 달리, 액티브-액티브는 여러 쪽이 동시에 요청을 받습니다. 앞단의 **로드 밸런서**가 요청을 나누고, nginx는 기본으로 가중 라운드 로빈을 씁니다. AWS는 [multi-site active/active](disaster-recovery-strategies)가 배포된 모든 리전에서 트래픽을 받는다고 설명합니다.",
           "이 장면은 nginx 1.29.3 뒤에 백엔드 두 대(b1, b2)를 두고 초당 60건을 보낸 기록입니다. 요청마다 CPU 10ms를 쓰므로 백엔드 한 대는 초당 약 100건이 한계입니다. 두 쪽이 반씩 받아 이용률이 30%씩이었고, 지연 중앙값은 약 12ms였습니다.",
         ],
         note: {
@@ -74,7 +74,7 @@ export const STORY: Record<
         title: "한쪽이 빠지면 남은 쪽이 다 받기",
         scene: "lose-one",
         body: [
-          "오픈 소스 nginx에서 주기적인 헬스 체크는 상용 구독 기능입니다. 대신 실제 요청의 실패로 서버를 뺍니다(**패시브 헬스 체크**). fail_timeout 안에 max_fails번 실패한 서버는 fail_timeout 동안 빠지고, 한 서버와 통신하다 실패한 요청은 다음 서버로 넘어갑니다.",
+          "오픈 소스 nginx에서 주기적인 [헬스 체크](health-check)는 상용 구독 기능입니다. 대신 실제 요청의 실패로 서버를 뺍니다(**패시브 헬스 체크**). fail_timeout 안에 max_fails번 실패한 서버는 fail_timeout 동안 빠지고, 한 서버와 통신하다 실패한 요청은 다음 서버로 넘어갑니다.",
           "이 장면은 6초에 b2의 백엔드 프로세스를 죽인 기록입니다. nginx가 b2에 연결하다 거절당한 1건은 b1으로 넘어가, 실패한 요청은 0건이었습니다. b1의 이용률은 30%에서 약 60%로 올랐고, 지연 중앙값은 약 12ms로 그대로였습니다.",
         ],
         note: {
@@ -130,7 +130,7 @@ export const STORY: Record<
         body: [
           "쓰기가 다른 리전의 확인을 기다리면 충돌은 막지만, 쓰기마다 **리전 간 지연**이 붙습니다. DynamoDB global tables의 MRSC 모드는 쓰기가 성공을 돌려주기 전에 다른 리전 하나 이상에 동기로 복제합니다. 다른 리전에서 고치는 중인 항목을 쓰면 ReplicatedWriteConflictException으로 실패합니다.",
           "AWS는 MRSC의 쓰기 지연이 MREC보다 크고, 참여 리전 사이 왕복 지연이 클수록 요청 지연도 커질 수 있다고 설명합니다. 이 시뮬레이션에서 로컬 커밋이 2ms, 리전 간 왕복이 70ms라면, 비동기로 복제하는 쓰기는 2ms에, 다른 리전의 확인을 기다리는 쓰기는 72ms에 끝납니다.",
-          "얻는 것은 잃는 데이터의 범위입니다. MREC의 RPO는 복제본 사이의 복제 지연과 같고, MRSC는 RPO 0을 지원합니다.",
+          "얻는 것은 잃는 데이터의 범위입니다. MREC의 RPO는 복제본 사이의 [복제 지연](replication-lag)과 같고, MRSC는 RPO 0을 지원합니다.",
         ],
       },
     ],
@@ -180,7 +180,7 @@ export const STORY: Record<
         title: "Split requests between two sides",
         scene: "split",
         body: [
-          "Unlike [active-passive](active-passive), where the standby rests until it takes over, active-active has several sides take requests at the same time. A **load balancer** in front splits them; nginx uses weighted round robin by default. AWS says multi-site active/active serves traffic from all regions to which it is deployed.",
+          "Unlike [active-passive](active-passive), where the standby rests until it takes over, active-active has several sides take requests at the same time. A **load balancer** in front splits them; nginx uses weighted round robin by default. AWS says [multi-site active/active](disaster-recovery-strategies) serves traffic from all regions to which it is deployed.",
           "This scene records nginx 1.29.3 in front of two backends (b1, b2) at 60 requests a second. Each request costs 10 ms of CPU, so one backend tops out at about 100 a second. Each side took half, ran at 30% utilization, and the median latency was about 12 ms.",
         ],
         note: {
@@ -193,7 +193,7 @@ export const STORY: Record<
         title: "One side drops out and the other takes everything",
         scene: "lose-one",
         body: [
-          "In open source nginx, periodic health checks are part of the commercial subscription. Instead, real request failures take a server out (a **passive health check**). A server with max_fails failed attempts within fail_timeout is considered unavailable for fail_timeout, and a request that fails on one server is passed to the next.",
+          "In open source nginx, periodic [health checks](health-check) are part of the commercial subscription. Instead, real request failures take a server out (a **passive health check**). A server with max_fails failed attempts within fail_timeout is considered unavailable for fail_timeout, and a request that fails on one server is passed to the next.",
           "This scene records the backend process in b2 killed at 6 s. The 1 connection b2 refused was passed to b1, so 0 requests failed. b1's utilization rose from 30% to about 60%, and the median latency stayed at about 12 ms.",
         ],
         note: {
@@ -249,7 +249,7 @@ export const STORY: Record<
         body: [
           "A write that waits for another region avoids conflicts, and every such write pays **cross-region latency**. DynamoDB global tables in MRSC mode replicate a change synchronously to at least one other Region before the write returns. A write to an item already being modified in another Region fails with ReplicatedWriteConflictException.",
           "AWS says MRSC has higher write latency than MREC, and greater round-trip latency between the Regions can increase request latency. In this simulation, with a 2 ms local commit and a 70 ms round trip between regions, an asynchronously replicated write finishes at 2 ms and a write confirmed by another region at 72 ms.",
-          "What it buys is the data at risk. MREC has an RPO equal to the replication delay between replicas; MRSC supports an RPO of zero.",
+          "What it buys is the data at risk. MREC has an RPO equal to the [replication delay](replication-lag) between replicas; MRSC supports an RPO of zero.",
         ],
       },
     ],

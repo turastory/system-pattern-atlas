@@ -20,12 +20,12 @@ export const guide: PatternGuide = {
       scenario:
         "TCP는 재전송 타이머가 만료되면 RTO를 두 배로 늘립니다. RTO는 재전송 타임아웃입니다. RFC 6298은 이를 타이머 백오프라 부르고, 두 배로 늘리는 값에 60초 이상의 상한을 둘 수 있게 합니다.",
       sourceLabel: "RFC 6298: Computing TCP's Retransmission Timer",
-      sourceUrl: "https://www.rfc-editor.org/rfc/rfc6298#section-5",
+      sourceUrl: "https://www.rfc-editor.org/rfc/rfc6298.html#section-5",
     },
     {
       title: "AWS SDK: 오류 종류별 기본 간격과 20초 상한",
       scenario:
-        "AWS SDK는 오류 종류별 기본 간격을 20초까지 두 배씩 늘립니다. 대기 시간은 random(0, 1) × min(20초, 기본 간격 × 2^재시도)입니다. 기본 간격은 일시적 오류에 50ms, 스로틀링에 1,000ms이고, DynamoDB 클라이언트는 일시적 오류에 25ms를 씁니다. 이 2026년 동작은 기본값이 되기 전까지 AWS_NEW_RETRIES_2026=true로 켜야 합니다.",
+        "AWS SDK는 오류 종류별 기본 간격을 20초까지 두 배씩 늘립니다. 대기 시간은 random(0, 1) × min(20초, 기본 간격 × 2^재시도)입니다. 기본 간격은 일시적 오류에 50ms, 스로틀링에 1,000ms이고, DynamoDB 클라이언트는 일시적 오류에 25ms를 씁니다. 이 2026년 동작은 2026년 11월 10일부터 기본값입니다. 기본값으로 바꾼 버전은 Java 2.58.0, botocore 1.44.0, JavaScript 3.1166.0, Go v1.48.0, AWS CLI 2.40.0 등이고, 그 전 버전 가운데 2026년 5월 옵트인이 들어간 버전은 AWS_NEW_RETRIES_2026=true로 켜야 합니다. Kotlin SDK는 아직 옵트인입니다.",
       sourceLabel: "AWS SDKs and Tools Reference Guide: Retry behavior",
       sourceUrl: "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
     },
@@ -59,6 +59,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "Retry-After 헤더",
+      slug: "retry-after",
       reason:
         "서버가 회복 시점을 알 때. 클라이언트가 계산한 간격 대신 서버가 알려 준 시각 이후에 다시 보냅니다.",
     },

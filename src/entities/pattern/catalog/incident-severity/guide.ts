@@ -41,7 +41,7 @@ export const guide: PatternGuide = {
       scenario:
         "알림의 severity가 장애의 긴급도를 정합니다. critical과 error는 긴급 알림 규칙을 쓰고 응답이 없으면 에스컬레이션하며, warning과 info는 에스컬레이션하지 않습니다. 알림의 severity가 warning에서 critical로 바뀌면 장애의 긴급도도 일반에서 긴급으로 바뀝니다.",
       sourceLabel: "PagerDuty Docs: Dynamic Notifications",
-      sourceUrl: "https://support.pagerduty.com/main/docs/dynamic-notifications",
+      sourceUrl: "https://docs.pagerduty.com/incident-management/incidents/dynamic-notifications",
     },
   ],
   alternatives: [

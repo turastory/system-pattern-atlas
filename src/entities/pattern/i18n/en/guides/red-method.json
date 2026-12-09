@@ -28,7 +28,7 @@
       "title": "Linkerd proxy metrics",
       "scenario": "The proxy exposes metrics for every request. They are request_total for requests received, response_total split into success and failure by a classification label, and the histogram response_latency_ms of time to first byte. Success and failure follow the gRPC status code if one is present, and the HTTP status code otherwise.",
       "sourceLabel": "Linkerd Docs: Proxy Metrics",
-      "sourceUrl": "https://linkerd.io/2/reference/proxy-metrics/"
+      "sourceUrl": "https://linkerd.io/docs/reference/proxy-metrics/"
     },
     {
       "title": "Google SRE: the four golden signals",

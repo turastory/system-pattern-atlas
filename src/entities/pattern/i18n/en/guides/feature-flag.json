@@ -39,7 +39,7 @@
       "title": "Unleash stickiness",
       "scenario": "The selected context field and the strategy's groupId are hashed together into a number between 0 and 100. By default it uses userId, then sessionId; with neither, it returns a random number and stickiness is not guaranteed.",
       "sourceLabel": "Unleash docs: Stickiness",
-      "sourceUrl": "https://docs.getunleash.io/reference/stickiness"
+      "sourceUrl": "https://docs.getunleash.io/concepts/stickiness"
     }
   ],
   "alternatives": [

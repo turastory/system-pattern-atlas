@@ -15,13 +15,13 @@
       "title": "GitHub, May 4, 2023",
       "scenario": "The connection pool of the database proxy layer ran out. Git operations, APIs, Issues, Pull Requests, Actions and other services were degraded for 30 minutes. Earlier updates to the proxy layer's pool configuration had been applied inconsistently. GitHub recovered by failing over the primary of the repositories database cluster, then audited and fixed the pool configuration and changed its configuration automation.",
       "sourceLabel": "GitHub Blog: GitHub Availability Report: May 2023",
-      "sourceUrl": "https://github.blog/news-insights/company-news/github-availability-report-may-2023/"
+      "sourceUrl": "https://blog.github.com/news-insights/company-news/github-availability-report-may-2023/"
     },
     {
       "title": "GitHub, February 25, 2020",
       "scenario": "Active connections in the connection pooling layer crossed a critical threshold. Active database connections in ProxySQL, which does connection pooling, stayed above the threshold after remediation, so writes to the mysql1 cluster stalled and services were degraded for 2 hours 12 minutes. GitHub said its earlier investigation had found the file descriptor limits on the ProxySQL nodes far lower than intended and insufficient to maintain throughput at high load. The process manager had silently reduced LimitNOFILE from 1073741824 to 65536.",
       "sourceLabel": "GitHub Blog: February service disruptions post-incident analysis",
-      "sourceUrl": "https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/"
+      "sourceUrl": "https://blog.github.com/news-insights/company-news/february-service-disruptions-post-incident-analysis/"
     },
     {
       "title": "Buttondown, March 31, 2026",

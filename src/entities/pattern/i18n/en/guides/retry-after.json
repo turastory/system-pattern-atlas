@@ -24,7 +24,7 @@
     },
     {
       "title": "AWS SDKs: x-amz-retry-after",
-      "scenario": "Some AWS services put x-amz-retry-after (milliseconds) in error responses. With the 2026 retry behavior (opted in with AWS_NEW_RETRIES_2026=true), the SDK clamps the value to at least the computed backoff and at most 5,000 ms more, without jitter. The backoff is capped at 20 s, so a server-directed wait is at most 25 s.",
+      "scenario": "Some AWS services put x-amz-retry-after (milliseconds) in error responses. With the 2026 retry behavior, the SDK clamps the value to at least the computed backoff and at most 5,000 ms more, without jitter. The backoff is capped at 20 s, so a server-directed wait is at most 25 s. This behavior has been the default since November 10, 2026, in Java 2.58.0, botocore 1.44.0, JavaScript 3.1166.0, Go v1.48.0, AWS CLI 2.40.0 and other SDK releases. Earlier versions with the May 2026 opt-in still need AWS_NEW_RETRIES_2026=true, and the Kotlin SDK is still opt-in.",
       "sourceLabel": "AWS SDKs and Tools Reference Guide: Retry behavior",
       "sourceUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
     },

@@ -21,7 +21,7 @@ export const guide: PatternGuide = {
       scenario:
         "DB 복구 뒤 쌓인 웹훅을 처리하다 TTL을 넘긴 메시지가 버려졌습니다. 데이터를 지키려고 웹훅 전달과 GitHub Pages 빌드를 멈추자 웹훅 이벤트 500만 건 넘게, Pages 빌드 8만 건이 쌓였습니다. 처리를 다시 켜자 내부 TTL을 넘긴 웹훅 페이로드 약 20만 건이 버려졌고, GitHub는 처리를 멈추고 TTL을 늘렸습니다. 적체를 모두 처리한 다음 날 23:03 UTC에 상태를 정상으로 바꿨습니다.",
       sourceLabel: "GitHub Blog: October 21 post-incident analysis",
-      sourceUrl: "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
+      sourceUrl: "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/",
     },
     {
       title: "AWS Lambda, 2023년 6월 13일 us-east-1",

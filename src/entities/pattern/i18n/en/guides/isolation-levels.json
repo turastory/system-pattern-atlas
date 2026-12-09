@@ -27,7 +27,7 @@
       "title": "CockroachDB docs: READ COMMITTED (documentation example)",
       "scenario": "The default is SERIALIZABLE, but READ COMMITTED is offered too. The docs suggest it when an application built at READ COMMITTED on its source database can't feasibly be changed to SERIALIZABLE. The same page says CockroachDB's READ COMMITTED is stronger than PostgreSQL's.",
       "sourceLabel": "CockroachDB Docs: Read Committed Transactions",
-      "sourceUrl": "https://www.cockroachlabs.com/docs/stable/read-committed"
+      "sourceUrl": "https://docs.cockroachlabs.com/docs/stable/read-committed"
     }
   ],
   "alternatives": [

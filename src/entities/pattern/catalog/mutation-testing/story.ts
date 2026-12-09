@@ -101,7 +101,7 @@ export const STORY: Record<
         scene: "cost",
         body: [
           "기록한 실행에서 보강한 테스트를 vitest로 한 번 돌리는 데 0.7초, Stryker 전체 실행에 2.9초가 걸렸습니다. Stryker는 준비 실행(dry run)으로 테스트마다 어떤 뮤턴트를 덮는지 기록해 뮤턴트당 평균 1.17개 테스트만 돌렸습니다. 같은 설정의 incremental로 아무것도 바꾸지 않고 다시 돌리자 29개 결과를 모두 재사용했고, 준비 실행은 매번 하므로 1.9초가 걸렸습니다. Stryker 문서는 증분 모드가 변이 대상 파일과 테스트 파일 밖의 변경, 예를 들어 의존성 업데이트는 감지하지 않는다고 적습니다.",
-          "Google은 **증분 뮤테이션**(incremental mutation)을 리뷰 단위로 합니다. 리뷰 중인 diff에서 커버되고 로그 문처럼 의미 없는(arid) 줄이 아닌 곳만, 줄마다 뮤턴트 하나씩 만들어 살아남은 것을 리뷰 화면에 띄웁니다. 2018년 논문은 이 방식이 6,000명의 엔지니어에게 쓰이고, 개발자 피드백으로 유용하다는 응답이 20%에서 80%로 올랐다고 보고합니다.",
+          "Google은 **증분 뮤테이션**(incremental mutation)을 [리뷰](code-review) 단위로 합니다. 리뷰 중인 diff에서 커버되고 로그 문처럼 의미 없는(arid) 줄이 아닌 곳만, 줄마다 뮤턴트 하나씩 만들어 살아남은 것을 리뷰 화면에 띄웁니다. 2018년 논문은 이 방식이 6,000명의 엔지니어에게 쓰이고, 개발자 피드백으로 유용하다는 응답이 20%에서 80%로 올랐다고 보고합니다.",
         ],
       },
     ],
@@ -191,7 +191,7 @@ export const STORY: Record<
         scene: "cost",
         body: [
           "In the recorded run, one vitest run of the strengthened suite took 0.7 s and a full Stryker run 2.9 s. Stryker's initial test run (dry run) records which tests cover which mutant, so it ran 1.17 tests per mutant on average. Run again with incremental and nothing changed, it reused all 29 results and still took 1.9 s, because the dry run happens every time. The Stryker docs note that incremental mode does not detect changes outside mutated and test files, such as dependency updates.",
-          "Google does **incremental mutation** per code review. For each diff under review, it mutates only lines that are covered and not arid, such as logging statements, at most one mutant per line, and surfaces the survivors in the review. The 2018 paper reports use by 6,000 engineers and reported usefulness rising from 20% to 80% through developer feedback.",
+          "Google does **incremental mutation** per [code review](code-review). For each diff under review, it mutates only lines that are covered and not arid, such as logging statements, at most one mutant per line, and surfaces the survivors in the review. The 2018 paper reports use by 6,000 engineers and reported usefulness rising from 20% to 80% through developer feedback.",
         ],
       },
     ],

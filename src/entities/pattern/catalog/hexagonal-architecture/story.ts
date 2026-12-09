@@ -98,7 +98,7 @@ export const STORY: Record<
         body: [
           "**어댑터**는 포트의 API를 특정 기술의 신호로 바꿉니다. Cockburn은 DB 쪽 포트에 SQL 어댑터, 평면 파일 어댑터, 메모리 가짜 DB를 같이 예로 듭니다. DB를 SQL에서 파일로 옮겨도 API 너머의 대화는 바뀌지 않아야 한다고 적습니다.",
           "이 기록에서 저장소를 SQLite에서 JSON 파일로 바꿨습니다. 직접 호출 버전은 주문 규칙이 든 38줄 파일에서 23줄을 더하고 26줄을 지웠습니다. 포트 버전은 core/order.ts를 한 줄도 바꾸지 않았고, 23줄짜리 fileStore.ts를 더하고 main.ts의 2줄을 바꿨습니다. 바꾼 뒤 세 스위트 모두 6개를 통과했습니다.",
-          "Netflix Studio Workflows 팀은 한 엔티티의 읽기를 JSON API에서 GraphQL 데이터 출처로 2시간 안에 옮겼습니다. 저장소 인터페이스를 구현한 GraphQL 데이터 출처를 만들고, 한 줄을 바꿔 읽기 출처를 바꿨다고 적습니다.",
+          "Netflix Studio Workflows 팀은 한 엔티티의 읽기를 JSON API에서 GraphQL 데이터 출처로 2시간 안에 옮겼습니다. [저장소 인터페이스](repository)를 구현한 GraphQL 데이터 출처를 만들고, 한 줄을 바꿔 읽기 출처를 바꿨다고 적습니다.",
         ],
         note: {
           kind: "limit",
@@ -124,7 +124,7 @@ export const STORY: Record<
         title: "조립 지점에서 어댑터 고르기",
         scene: SCENES.size,
         body: [
-          "이 기록의 main.ts가 **조립 지점**입니다. 포트마다 어댑터를 고르는 코드는 여기에만 있어서 저장소를 바꿀 때 이 파일의 2줄만 바뀌었습니다. Cockburn은 이 연결을 코드로 직접 쓰거나 Spring 설정 파일로 만들 수 있다고 적고, 의존성 역전 원칙과 Fowler의 의존성 주입을 바꿔 끼울 수 있는 어댑터를 만드는 방법으로 듭니다.",
+          "이 기록의 main.ts가 **조립 지점**입니다. 포트마다 어댑터를 고르는 코드는 여기에만 있어서 저장소를 바꿀 때 이 파일의 2줄만 바뀌었습니다. Cockburn은 이 연결을 코드로 직접 쓰거나 Spring 설정 파일로 만들 수 있다고 적고, 의존성 역전 원칙과 Fowler의 [의존성 주입](dependency-injection)을 바꿔 끼울 수 있는 어댑터를 만드는 방법으로 듭니다.",
           "Netflix는 어느 데이터 출처를 쓸지 설정으로 정해 배포와 활성화를 나눈다고 적습니다.",
         ],
         note: {
@@ -198,7 +198,7 @@ export const STORY: Record<
         body: [
           "An **adapter** converts a port's API to the signals of one technology. For the database-side port Cockburn lists an SQL adapter, a flat file adapter and an in-memory mock database, and says that if the database moves from SQL to a flat file, the conversation across the API should not change.",
           "In this run the store moved from SQLite to a JSON file. The direct version added 23 lines and removed 26 in the 38-line file that holds the order rules. The ports version left core/order.ts untouched, added a 23-line fileStore.ts and changed 2 lines of main.ts. After the swap all three suites passed six of six.",
-          "Netflix's Studio Workflows team moved the reads for one entity from a JSON API to a GraphQL data source within 2 hours. They built a GraphQL data source that implemented the repository interface, and a one-line change switched the reads.",
+          "Netflix's Studio Workflows team moved the reads for one entity from a JSON API to a GraphQL data source within 2 hours. They built a GraphQL data source that implemented the [repository interface](repository), and a one-line change switched the reads.",
         ],
         note: {
           kind: "limit",
@@ -224,7 +224,7 @@ export const STORY: Record<
         title: "Pick the adapters at the composition root",
         scene: SCENES.size,
         body: [
-          "In this run main.ts is the **composition root**. The code that picks an adapter for each port lives only there, so swapping the store changed 2 lines of that file. Cockburn says the wiring can be typed in directly or generated from Spring configuration files, and points to the Dependency Inversion Principle and Fowler's Dependency Injection as the way to make swappable adapters.",
+          "In this run main.ts is the **composition root**. The code that picks an adapter for each port lives only there, so swapping the store changed 2 lines of that file. Cockburn says the wiring can be typed in directly or generated from Spring configuration files, and points to the Dependency Inversion Principle and Fowler's [Dependency Injection](dependency-injection) as the way to make swappable adapters.",
           "Netflix decides through configuration which data source to use, which lets them decouple deployment from activation.",
         ],
         note: {

@@ -48,6 +48,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "계층형 아키텍처",
+      slug: "layered-architecture",
       reason:
         "층을 나누는 점은 같지만 비즈니스 로직이 데이터 접근 층에 의존합니다. Microsoft는 이 때문에 비즈니스 로직을 테스트하려면 테스트 DB가 필요한 경우가 많고, 의존성 역전 원칙으로 이 문제를 푼다고 적습니다.",
     },

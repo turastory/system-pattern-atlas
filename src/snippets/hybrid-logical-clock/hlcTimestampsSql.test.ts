@@ -10,7 +10,7 @@ import sql from "@/snippets/hybrid-logical-clock/hlc_timestamps.sql?raw";
  * one block per session, with run.mjs filling in the :t1 and :t2 placeholders. This test checks the
  * file's shape and that the recorded run executed exactly these statements.
  * cluster_logical_timestamp() and the DECIMAL form of AS OF SYSTEM TIME are documented at
- * https://www.cockroachlabs.com/docs/v25.4/as-of-system-time (wall time in nanoseconds, then a
+ * https://docs.cockroachlabs.com/docs/v25.4/as-of-system-time (wall time in nanoseconds, then a
  * 10-digit logical counter).
  */
 function blocks(text: string) {

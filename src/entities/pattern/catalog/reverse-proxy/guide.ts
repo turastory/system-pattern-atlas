@@ -28,7 +28,7 @@ export const guide: PatternGuide = {
       scenario:
         "X-Forwarded-For 끝에 클라이언트 주소와 로드 밸런서 주소 두 개를 붙입니다. 그 앞에 있는 값은 클라이언트가 보낸 것이라 로드 밸런서가 검증하지 않고, 뒤의 두 주소만 믿을 수 있습니다.",
       sourceLabel: "Google Cloud: External Application Load Balancer overview",
-      sourceUrl: "https://cloud.google.com/load-balancing/docs/https",
+      sourceUrl: "https://docs.cloud.google.com/load-balancing/docs/https",
     },
     {
       title: "Cloudflare",
@@ -74,6 +74,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "L4와 L7 로드 밸런서",
+      slug: "l4-l7-load-balancer",
       reason:
         "L7 로드 밸런서는 HTTP 요청을 보고 대상을 고르는 리버스 프록시입니다. AWS ALB는 리스너 규칙으로 대상 그룹을 고르고 X-Forwarded-For를 붙이고, L4인 NLB는 TCP 연결 하나를 연결이 끝날 때까지 한 대상에 보냅니다.",
     },

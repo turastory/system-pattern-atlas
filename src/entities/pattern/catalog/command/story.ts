@@ -78,7 +78,7 @@ export const STORY: Record<
         body: [
           "GoF의 **커맨드**는 요청을 객체로 감싸, 클라이언트를 여러 요청으로 매개변수화하고 요청을 큐에 넣거나 기록하고 되돌릴 수 있게 합니다. 실행을 요청하는 **인보커**는 커맨드의 Execute만 부르고, 커맨드가 리시버의 연산을 부릅니다. GoF는 이것이 연산을 부르는 객체와 수행 방법을 아는 객체를 떼어 놓는다고 씁니다.",
           "lab의 commands 패키지는 동작마다 타입 하나를 두고, 툴바, 명령줄, 작업 실행기는 커맨드를 실행만 합니다. 세 곳의 catalog 호출과 action case는 0개가 됐습니다. 같은 할인 동작을 더하자 discount.go와 그 테스트, registry.go 3개 파일이 바뀌었고 32줄이 늘고 3줄이 줄었습니다. 줄어든 3줄은 gofmt가 registry.go의 기존 항목을 다시 정렬한 것이고 동작은 바뀌지 않았습니다. 호출하는 쪽 파일은 0개였습니다. GoF도 기존 클래스를 바꾸지 않아도 되므로 새 커맨드를 더하기 쉽다고 씁니다.",
-          "GoF는 커맨드를 콜백의 객체 지향 대체물이라고 설명합니다. 여러 커맨드를 차례로 실행하는 MacroCommand는 컴포지트 패턴으로 만들 수 있습니다. GoF의 행위 패턴 소개는 커맨드를, 알고리즘을 객체에 감싸는 [전략](strategy)과 함께 동작을 객체에 감싸고 요청을 맡기는 패턴으로 묶습니다.",
+          "GoF는 커맨드를 콜백의 객체 지향 대체물이라고 설명합니다. 여러 커맨드를 차례로 실행하는 MacroCommand는 [컴포지트 패턴](composite)으로 만들 수 있습니다. GoF의 행위 패턴 소개는 커맨드를, 알고리즘을 객체에 감싸는 [전략](strategy)과 함께 동작을 객체에 감싸고 요청을 맡기는 패턴으로 묶습니다.",
         ],
         note: {
           kind: "cost",
@@ -174,7 +174,7 @@ export const STORY: Record<
         body: [
           "GoF's **command** encapsulates a request as an object, letting you parameterize clients with different requests, queue or log requests, and support undoable operations. The **invoker** only calls the command's Execute, and the command calls the operations on its receiver. GoF write that this decouples the object that invokes the operation from the one that knows how to perform it.",
           "The lab's commands package has one type per action, and the toolbar, command line and job runner only execute commands. Their catalog calls and action cases went to 0. Adding the same discount changed 3 files, discount.go, its test and registry.go, adding 32 lines and removing 3. The 3 removed lines are existing registry.go entries that gofmt realigned, with no change in behavior. 0 invoker files changed. GoF also note that it's easy to add new commands because you don't have to change existing classes.",
-          "GoF describe commands as an object-oriented replacement for callbacks. A MacroCommand that executes a sequence of commands can be built with the Composite pattern. GoF's introduction to behavioral patterns groups command with [strategy](strategy), which encapsulates an algorithm in an object, as patterns that encapsulate behavior in an object and delegate requests to it.",
+          "GoF describe commands as an object-oriented replacement for callbacks. A MacroCommand that executes a sequence of commands can be built with the [Composite pattern](composite). GoF's introduction to behavioral patterns groups command with [strategy](strategy), which encapsulates an algorithm in an object, as patterns that encapsulate behavior in an object and delegate requests to it.",
         ],
         note: {
           kind: "cost",

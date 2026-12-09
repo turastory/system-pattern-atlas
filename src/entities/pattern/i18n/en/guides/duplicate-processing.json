@@ -20,8 +20,8 @@
     {
       "title": "Shopify webhooks: redelivery after a timeout",
       "scenario": "An app receiving webhooks can get the same one more than once. If Shopify receives no response or an error, it retries 8 times over the next 4 hours, with a five-second timeout for the whole request. Apps use the X-Shopify-Webhook-Id header to deduplicate individual deliveries.",
-      "sourceLabel": "Shopify Dev Docs: Ignore duplicate webhooks",
-      "sourceUrl": "https://shopify.dev/docs/apps/build/webhooks/ignore-duplicates"
+      "sourceLabel": "Shopify Dev Docs: Verify webhook deliveries",
+      "sourceUrl": "https://shopify.dev/docs/apps/build/webhooks/verify-deliveries"
     },
     {
       "title": "Debezium: change events replayed after a connector restart",

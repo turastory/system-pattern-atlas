@@ -58,6 +58,7 @@
     },
     {
       "name": "Universal Scalability Law",
+      "slug": "universal-scalability-law",
       "reason": "Estimates where throughput bends from contention and coherency costs as instances are added. In the recorded local run, the series with the shared database was estimated to peak at 2.5 instances. That comes from fitting three measured points, so it is a rough estimate, not a measurement."
     }
   ]

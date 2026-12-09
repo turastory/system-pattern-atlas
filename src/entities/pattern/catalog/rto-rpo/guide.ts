@@ -19,15 +19,14 @@ export const guide: PatternGuide = {
       scenario:
         "운영 데이터베이스의 데이터를 실수로 지운 뒤 pg_dump 백업은 버전이 맞지 않아 비어 있었고, 디스크 스냅숏은 켜져 있지 않았습니다. GitLab은 장애 6시간 전에 만든 LVM 스냅숏으로 복구했고, 그 사이에 만들어진 프로젝트 약 5,000개, 댓글 약 5,000개, 사용자 약 700명의 데이터를 잃었습니다. 서비스는 약 18시간 멈췄고, 백업 절차를 정기적으로 시험하는 담당자가 없었던 것이 원인으로 꼽혔습니다.",
       sourceLabel: "GitLab: Postmortem of database outage of January 31",
-      sourceUrl:
-        "https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/",
+      sourceUrl: "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
     },
     {
       title: "GitHub: 복구 시간보다 데이터 정합성을 택한 장애 (2018)",
       scenario:
         "43초 동안의 네트워크 단절 뒤 Orchestrator가 쓰기를 미국 서부의 데이터베이스로 옮겼고, 동부에는 서부로 복제되지 않은 쓰기가 남았습니다. GitHub은 복구 시간보다 데이터 정합성을 우선해 백업에서 복원하는 길을 골랐고, 수 테라바이트를 복원하느라 몇 시간이 걸려 서비스가 24시간 11분 동안 저하됐습니다.",
       sourceLabel: "GitHub Blog: October 21 post-incident analysis",
-      sourceUrl: "https://github.blog/2018-10-30-oct21-post-incident-analysis/",
+      sourceUrl: "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/",
     },
     {
       title: "Amazon Aurora PostgreSQL: RPO를 넘으면 커밋을 막는 설정",

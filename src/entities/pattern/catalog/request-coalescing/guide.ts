@@ -37,8 +37,7 @@ export const guide: PatternGuide = {
       scenario:
         "같은 객체의 요청 여러 개를 원본 요청 하나로 묶습니다. 원본 요청이 시간 초과되거나 오류가 나거나 캐시할 수 없는 응답이면 대기 중인 요청이 차례로 원본에 갑니다. 문서는 응답을 캐시할 수 없을 때 이것이 반복되지 않도록 hit-for-pass를 권합니다.",
       sourceLabel: "Fastly docs: Request collapsing",
-      sourceUrl:
-        "https://www.fastly.com/documentation/guides/concepts/edge-state/cache/request-collapsing/",
+      sourceUrl: "https://www.fastly.com/documentation/guides/concepts/cache/request-collapsing/",
     },
     {
       title: "Discord 데이터 서비스",

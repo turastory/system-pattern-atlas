@@ -82,7 +82,7 @@ export const STORY: Record<
         title: "이벤트를 프로젝터가 따로 반영하기",
         scene: "async",
         body: [
-          "읽기 저장소를 나누면 두 저장소를 맞춰야 합니다. Azure 지침은 쓰기 모델이 데이터베이스를 고칠 때 이벤트를 발행하고 읽기 모델이 그 이벤트로 데이터를 갱신하는 방식을 흔한 패턴으로 들고, 상태 변경과 이벤트를 원자적으로 남기는 [트랜잭셔널 아웃박스](transactional-outbox)와 멱등한 컨슈머를 권합니다. 이 항목의 명령은 주문과 OrderPlaced 이벤트를 같은 트랜잭션에 씁니다.",
+          "읽기 저장소를 나누면 두 저장소를 맞춰야 합니다. Azure 지침은 쓰기 모델이 데이터베이스를 고칠 때 이벤트를 발행하고 읽기 모델이 그 이벤트로 데이터를 갱신하는 방식을 흔한 패턴으로 들고, 상태 변경과 이벤트를 원자적으로 남기는 [트랜잭셔널 아웃박스](transactional-outbox)와 [멱등한 컨슈머](idempotent-consumer)를 권합니다. 이 항목의 명령은 주문과 OrderPlaced 이벤트를 같은 트랜잭션에 씁니다.",
           "프로젝터는 체크포인트 뒤의 이벤트를 차례로 읽어 읽기 행을 만들고, 같은 트랜잭션에서 체크포인트를 옮깁니다. 이것이 **프로젝션**입니다. 이 장면에서 쓴 직후의 조회는 새 주문을 놓치고, 프로젝터가 돈 뒤의 조회에서 보입니다. 기록한 실행에서 100ms마다 도는 프로젝터 뒤로 주문 50건을 쓰고 바로 읽자 50번 모두 놓쳤고, 보이기까지 p50 62.35ms, 최대 106.20ms가 걸렸습니다. 이 실행은 쓰기 하나로 돌렸고, 이 항목의 project_orders는 이벤트가 위치 순서대로 커밋된다고 가정합니다. 쓰기가 여럿이면 위치 번호를 먼저 받은 트랜잭션이 늦게 커밋될 수 있어 체크포인트가 그 이벤트를 건너뜁니다. Marten의 async daemon은 아래의 모든 이벤트가 커밋된 high water mark까지만 처리하고, 커밋 전인 번호의 빈칸에서는 멈춰 기다립니다.",
         ],
         note: {
@@ -184,7 +184,7 @@ export const STORY: Record<
         title: "Let a projector apply the events separately",
         scene: "async",
         body: [
-          "Separate read and write stores must be kept in sync. Azure's guidance names the common pattern, the write model publishing events when it updates the database and the read model using them to refresh its data, and recommends the [transactional outbox](transactional-outbox) to persist the state change and event atomically, with an idempotent consumer. This entry's command writes the order and an OrderPlaced event in the same transaction.",
+          "Separate read and write stores must be kept in sync. Azure's guidance names the common pattern, the write model publishing events when it updates the database and the read model using them to refresh its data, and recommends the [transactional outbox](transactional-outbox) to persist the state change and event atomically, with an [idempotent consumer](idempotent-consumer). This entry's command writes the order and an OrderPlaced event in the same transaction.",
           "A projector reads the events after its checkpoint in order, builds the read rows and moves the checkpoint in the same transaction: a **projection**. In this scene a query right after the write misses the new order, and the query after the projector runs sees it. In the recorded run, with the projector polling every 100 ms, reading each of 50 orders right after writing it missed all 50, and they became visible after a p50 of 62.35 ms and at most 106.20 ms. That run had a single writer, and this entry's project_orders assumes events commit in position order. With several writers, a transaction that drew a smaller position can commit later, and the checkpoint skips its event. Marten's async daemon processes only up to its high water mark, below which every event is committed, and holds at a gap left by a number that hasn't committed yet.",
         ],
         note: {

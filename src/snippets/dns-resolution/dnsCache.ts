@@ -7,7 +7,7 @@
  * - searchCandidates(): the names a resolv.conf stub tries for one lookup. A name with fewer
  *   dots than `ndots` goes through the search list first; a name ending in a dot is tried as is.
  *
- * https://www.rfc-editor.org/rfc/rfc1035 , https://www.rfc-editor.org/rfc/rfc2308
+ * https://www.rfc-editor.org/rfc/rfc1035.html , https://www.rfc-editor.org/rfc/rfc2308.html
  * https://man7.org/linux/man-pages/man5/resolv.conf.5.html
  * The entry's scenes check negativeTtl() and searchCandidates() against runs recorded with
  * BIND 9.20, Unbound 1.26, Go 1.26 and glibc (research/verify/dns-resolution).

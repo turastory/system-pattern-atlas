@@ -72,6 +72,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "CAP 정리",
+      slug: "cap-theorem",
       reason:
         "CAP의 일관성(C)은 선형화 가능성을 뜻합니다. 분할 중에는 선형화 가능성과 모든 요청에 대한 응답을 함께 보장할 수 없습니다.",
     },

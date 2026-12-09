@@ -32,7 +32,7 @@ export const guide: PatternGuide = {
         "여러 소비자와 호환을 지키며 API를 바꾸려고 계약 테스트를 도입했고, Spring Cloud Contract로 쓴 테스트를 Pact로 다시 썼습니다. 팀은 Pact Broker가 손으로 관리하던 공유 계약 저장소의 단점을 많이 풀었다고 씁니다.",
       sourceLabel: "eBay Tech Blog: API Evolution with Confidence (2023)",
       sourceUrl:
-        "https://innovation.ebayinc.com/tech/engineering/api-evolution-with-confidence-a-case-study-of-contract-testing-adoption-at-ebay/",
+        "https://innovation.ebayinc.com/stories/api-evolution-with-confidence-a-case-study-of-contract-testing-adoption-at-ebay/",
     },
     {
       title: "Spring Cloud Contract: 계약에서 만든 WireMock 스텁",

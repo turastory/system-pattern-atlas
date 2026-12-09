@@ -69,6 +69,7 @@ export const STORY: Record<
         term: "셔플 샤딩",
         gloss:
           "테넌트마다 큐나 작업자 조합을 다르게 배정해 문제 테넌트와 모두 겹치는 이웃을 드물게 합니다.",
+        slug: "shuffle-sharding",
       },
       {
         term: "handSize",
@@ -164,6 +165,7 @@ export const STORY: Record<
         term: "Shuffle sharding",
         gloss:
           "Assigns each tenant a different combination of queues or workers, so few neighbors share all of a bad tenant's.",
+        slug: "shuffle-sharding",
       },
       {
         term: "handSize",

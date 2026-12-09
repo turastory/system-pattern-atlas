@@ -55,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "공유 데이터베이스",
+      slug: "shared-database",
       reason:
         "문맥마다 자기 데이터를 소유하게 하면 다른 팀이 테이블을 직접 읽고 쓰지 않습니다. Evans도 경계를 코드베이스와 DB 스키마로 그으라고 합니다.",
     },

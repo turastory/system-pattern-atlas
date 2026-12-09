@@ -189,11 +189,13 @@ export const STORY: Record<
       {
         term: "슬라이딩 윈도 카운터",
         gloss: "직전 창의 수에 아직 겹치는 비율을 곱해 현재 창의 수에 더하는 근사 방식입니다.",
+        slug: "sliding-window",
       },
       {
         term: "토큰 버킷",
         gloss:
           "일정 속도로 토큰이 차는 버킷에서 요청마다 토큰 하나를 쓰는 방식입니다. 버킷 크기만큼 몰림을 허용합니다.",
+        slug: "token-bucket",
       },
       {
         term: "로컬 한도",
@@ -271,11 +273,13 @@ export const STORY: Record<
         term: "Sliding window counter",
         gloss:
           "An approximation that adds the previous window's count, weighted by how much of it still overlaps, to the current window's count.",
+        slug: "sliding-window",
       },
       {
         term: "Token bucket",
         gloss:
           "A bucket that refills with tokens at a steady rate, where each request takes one token. It allows bursts up to the bucket size.",
+        slug: "token-bucket",
       },
       {
         term: "Local limit",

@@ -38,6 +38,7 @@ export const STORY: Record<
         term: "범용 확장성 법칙",
         gloss:
           "경합(α)과 일관성 비용(β) 두 계수로 인스턴스 수에 따른 처리량을 어림하는 Gunther의 모델입니다(USL).",
+        slug: "universal-scalability-law",
       },
       {
         term: "암달의 법칙",
@@ -138,6 +139,7 @@ export const STORY: Record<
         term: "Universal Scalability Law",
         gloss:
           "Gunther's model that estimates throughput by instance count from two coefficients, contention (α) and coherency (β).",
+        slug: "universal-scalability-law",
       },
       {
         term: "Amdahl's law",

@@ -65,6 +65,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "헤지 요청",
+      slug: "hedged-requests",
       reason:
         "꼬리 지연을 줄이고 싶을 때. 타임아웃을 기다리지 않고 느린 요청에 사본을 하나 더 보냅니다.",
     },

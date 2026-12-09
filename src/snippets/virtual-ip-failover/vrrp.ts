@@ -11,7 +11,7 @@
  * - keepalived's vrrp_script runs every `interval`; with the default weight 0 the instance goes
  *   to FAULT after `fall` failures in a row and leaves it after `rise` successes in a row.
  *
- * https://www.rfc-editor.org/rfc/rfc9568
+ * https://www.rfc-editor.org/rfc/rfc9568.html
  * https://github.com/acassen/keepalived/blob/v2.3.3/doc/man/man5/keepalived.conf.5.in
  * The entry's scenes check these timers against runs recorded with keepalived 2.3.3
  * (research/verify/virtual-ip-failover).

@@ -42,7 +42,7 @@ export const guide: PatternGuide = {
       scenario:
         "원본 가까운 서버를 부모로 정해 콘텐츠를 캐시하게 합니다. 플랫폼의 다른 서버는 부모에서 받아 가고, 원본이 직접 답해야 하는 요청이 줄어듭니다.",
       sourceLabel: "Akamai TechDocs: Tiered Distribution",
-      sourceUrl: "https://techdocs.akamai.com/property-mgr/docs/tiered-distribution",
+      sourceUrl: "https://techdocs.akamai.com/property-mgr/docs/tiered-dist",
     },
     {
       title: "Netflix Open Connect",
@@ -73,6 +73,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "DNS 조회",
+      slug: "dns-resolution",
       reason:
         "사용자가 CDN에 닿는 첫 단계는 DNS 조회입니다. CloudFront는 DNS로 지연 기준 가장 가까운 POP를 고르고, Cloudflare는 DNS에 anycast IP 주소로 답해 트래픽을 네트워크에 나눕니다.",
     },

@@ -53,6 +53,7 @@
     },
     {
       "name": "Anti-Corruption Layer",
+      "slug": "anti-corruption-layer",
       "reason": "Used together. When the new system calls the legacy one during the migration, or the other way round, it translates the requests so the old model doesn't leak into the new system."
     }
   ]

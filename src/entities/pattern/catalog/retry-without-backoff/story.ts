@@ -110,7 +110,7 @@ export const STORY: Record<
         scene: "long",
         body: [
           "장애를 3초로 늘리자 같은 백오프와 지터로도 이 시뮬레이션에서 10초까지 회복하지 못했습니다. 초당 시도는 최대 4,730번, 전체 시도는 31,665번이었고, 서버는 5,848개를 버렸고, 완료는 452개였습니다. 이 시뮬레이션에서 상한 1초에 이른 클라이언트는 평균 0.5초마다 다시 보내므로, 밀린 요청이 많으면 재시도만으로 처리 용량을 넘습니다.",
-          "Brooker는 토큰 버킷으로 재시도를 로컬에서 제한해 이 위험을 줄일 수 있고, AWS가 2016년 이 동작을 AWS SDK에 넣었다고 씁니다. AWS SDK 문서가 설명하는 2026년 재시도 동작에서 표준 모드의 **재시도 할당량**은 500토큰에서 시작해 일시적 오류 재시도마다 14토큰을 쓰고, 바닥나면 재시도하지 않고 오류를 그대로 돌려줍니다. 이 버킷은 보통 SDK 클라이언트 인스턴스마다 하나입니다. aws-sdk-go-v2 v1.49.1의 표준 재시도기는 일시적 오류에 35번 재시도를 허락한 뒤 거절했습니다.",
+          "Brooker는 [토큰 버킷](token-bucket)으로 재시도를 로컬에서 제한해 이 위험을 줄일 수 있고, AWS가 2016년 이 동작을 AWS SDK에 넣었다고 씁니다. AWS SDK 문서가 설명하는 2026년 재시도 동작에서 표준 모드의 **재시도 할당량**은 500토큰에서 시작해 일시적 오류 재시도마다 14토큰을 쓰고, 바닥나면 재시도하지 않고 오류를 그대로 돌려줍니다. 이 버킷은 보통 SDK 클라이언트 인스턴스마다 하나입니다. aws-sdk-go-v2 v1.49.1의 표준 재시도기는 일시적 오류에 35번 재시도를 허락한 뒤 거절했습니다.",
           "같은 백오프에 이 할당량을 클라이언트 전체가 나눠 쓰게 하자 이 시뮬레이션에서 전체 시도는 3,035번, 버린 처리는 0개였고, 서버가 돌아온 4.00초에 바로 회복했습니다. 최대 시도 횟수(max_attempts)는 이 모델에 넣지 않았습니다. 재시도 비율에 상한을 두는 방식은 [재시도 예산](retry-budget)에서, 실패가 이어지면 호출을 보내지 않는 방식은 [서킷 브레이커](circuit-breaker)에서 다룹니다.",
         ],
         note: {
@@ -212,7 +212,7 @@ export const STORY: Record<
         scene: "long",
         body: [
           "With a three-second outage, the same backoff and jitter did not recover by 10 s in this simulation. Attempts peaked at 4,730 a second, 31,665 in all; the server threw away 5,848 and 452 requests completed. In this simulation a client at the 1 s cap sends again every 0.5 s on average, so a large backlog exceeds the capacity on retries alone.",
-          "Brooker writes that limiting retries locally with a token bucket mitigates this risk, and that AWS added this behavior to the AWS SDK in 2016. In the 2026 retry behavior the AWS SDK docs describe, the standard mode's **retry quota** starts at 500 tokens, takes 14 for each retry of a transient error, and once it runs out the SDK stops retrying and returns errors directly. The bucket is typically scoped to a single SDK client instance. The standard retryer of aws-sdk-go-v2 v1.49.1 allowed 35 retries of a transient error and then refused.",
+          "Brooker writes that limiting retries locally with a [token bucket](token-bucket) mitigates this risk, and that AWS added this behavior to the AWS SDK in 2016. In the 2026 retry behavior the AWS SDK docs describe, the standard mode's **retry quota** starts at 500 tokens, takes 14 for each retry of a transient error, and once it runs out the SDK stops retrying and returns errors directly. The bucket is typically scoped to a single SDK client instance. The standard retryer of aws-sdk-go-v2 v1.49.1 allowed 35 retries of a transient error and then refused.",
           "With that quota shared by all clients on top of the same backoff, in this simulation attempts totaled 3,035, no work was thrown away, and the system recovered at 4.00 s, the moment the server came back. Maximum attempts (max_attempts) are not in this model. Capping the share of retries is covered in [retry budget](retry-budget), and not sending calls while failures continue in [circuit breaker](circuit-breaker).",
         ],
         note: {

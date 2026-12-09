@@ -20,7 +20,7 @@
       "title": "RFC 9568: VRRP version 3",
       "scenario": "VRRP elects which router on a LAN is the Active Router for a virtual router's addresses. The advertisement interval defaults to 1 second, and a backup waits three intervals plus a Skew_Time that is shorter for a higher priority before taking over. An Active Router that shuts down sends an advertisement with priority 0, so the backup waits only Skew_Time.",
       "sourceLabel": "RFC 9568: Virtual Router Redundancy Protocol (VRRP) Version 3",
-      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9568"
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9568.html"
     },
     {
       "title": "Amazon EC2: remapping an Elastic IP",

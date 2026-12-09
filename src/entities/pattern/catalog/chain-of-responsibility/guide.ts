@@ -22,7 +22,7 @@ export const guide: PatternGuide = {
       scenario:
         "Express의 미들웨어 함수는 요청과 응답 사이에 등록한 순서대로 실행됩니다. 응답을 끝내지 않는 함수는 next()를 불러 다음 함수에 넘겨야 하고, 그러지 않으면 요청이 걸린 채 남습니다. 404는 모든 미들웨어와 라우트가 응답하지 않았다는 뜻이어서, 문서는 스택 맨 아래에 404 미들웨어를 두라고 안내합니다.",
       sourceLabel: "Express: Using middleware, FAQ",
-      sourceUrl: "https://expressjs.com/en/guide/using-middleware.html",
+      sourceUrl: "https://expressjs.com/en/guide/using-middleware/",
     },
     {
       title: "Java Servlet: Filter와 FilterChain",

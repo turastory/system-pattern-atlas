@@ -139,6 +139,7 @@ export const STORY: Record<
         term: "대체 응답",
         gloss:
           "의존성이 실패하거나 늦을 때 원래 결과 대신 넣는 값입니다. 오래된 값, 고정값, 빈 값 중에서 고릅니다.",
+        slug: "fallback",
       },
       {
         term: "킬 스위치",
@@ -223,6 +224,7 @@ export const STORY: Record<
         term: "Fallback",
         gloss:
           "A value put in place of the real result when a dependency fails or is late. It is a stale value, a fixed default or an empty result.",
+        slug: "fallback",
       },
       {
         term: "Kill switch",

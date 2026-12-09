@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "PACELC",
+      slug: "pacelc",
       reason:
         "네트워크 분할이 없을 때도 지연과 일관성 중 하나를 고른다는 정리입니다. 반동기 복제는 커밋 지연을 조금 내고 일관성 쪽으로 옮기는 선택의 예입니다.",
     },

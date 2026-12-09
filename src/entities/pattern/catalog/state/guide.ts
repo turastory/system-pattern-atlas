@@ -22,7 +22,7 @@ export const guide: PatternGuide = {
       scenario:
         "RFC 9293은 TCP 연결이 LISTEN, SYN-SENT, ESTABLISHED, TIME-WAIT 같은 상태를 거친다고 정의합니다. 연결은 OPEN, SEND, CLOSE 같은 사용자 호출, SYN, ACK, RST, FIN 플래그가 든 세그먼트, 타임아웃이라는 이벤트에 따라 상태를 옮깁니다.",
       sourceLabel: "RFC 9293: Transmission Control Protocol, 3.3.2 State Machine Overview",
-      sourceUrl: "https://www.rfc-editor.org/rfc/rfc9293#section-3.3.2",
+      sourceUrl: "https://www.rfc-editor.org/rfc/rfc9293.html#section-3.3.2",
     },
     {
       title: "Go net/http: 서버 연결의 ConnState",

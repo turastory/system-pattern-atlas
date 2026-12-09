@@ -28,7 +28,7 @@ export const guide: PatternGuide = {
       scenario:
         "관계형 DB가 아닌 임베디드 저장소도 SSI를 씁니다. Go로 작성된 키-값 저장소 Badger는 README에서 동시 ACID 트랜잭션을 serializable snapshot isolation(SSI) 보장으로 제공한다고 밝힙니다.",
       sourceLabel: "Badger README (GitHub)",
-      sourceUrl: "https://github.com/hypermodeinc/badger",
+      sourceUrl: "https://github.com/dgraph-io/badger",
     },
     {
       title: "PostgreSQL pg_dump --serializable-deferrable",

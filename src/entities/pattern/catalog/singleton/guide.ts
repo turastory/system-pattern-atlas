@@ -49,6 +49,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "부적절한 인스턴스 생성",
+      slug: "improper-instantiation",
       reason:
         "막습니다. 한 번 만들어 공유해야 할 클라이언트를 요청마다 새로 만드는 반패턴이고, 이 항목의 기록에서는 요청 100번에 새 연결 100개가 생겼습니다.",
     },

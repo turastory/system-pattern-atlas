@@ -66,7 +66,7 @@ export const STORY: Record<
         body: [
           "**갱신 주기**가 TTL에 가까우면 갱신 하나만 늦어도 리스를 잃습니다. 이 장면은 TTL 3초 리스를 1초와 2.5초 주기로 갱신하다가, 4.9초부터 1.5초 동안 네트워크가 오가는 바이트를 모두 붙잡아 둔 기록입니다.",
           "1초 주기는 멈춤 직전인 4.0초에 갱신이 닿아 있었으므로, 멈춤 중에 보낸 갱신이 6.4초에 닿아도 리스가 남았습니다. 2.5초 주기는 마지막으로 닿은 갱신이 2.5초였습니다. 5.0초에 보낸 갱신은 6.4초에 응답을 받았고, 그때 리스는 이미 없었습니다.",
-          "Patroni는 loop_wait + 2 * retry_timeout <= ttl을 요구하고, 기본값은 ttl 30초, loop_wait 10초, retry_timeout 10초입니다. Kubernetes kubelet은 노드 Lease를 기본 10초마다 갱신하고, 실패하면 200ms에서 시작해 7초까지 늘어나는 지수 백오프로 다시 시도합니다.",
+          "Patroni는 loop_wait + 2 * retry_timeout <= ttl을 요구하고, 기본값은 ttl 30초, loop_wait 10초, retry_timeout 10초입니다. Kubernetes kubelet은 노드 Lease를 기본 10초마다 갱신하고, 실패하면 200ms에서 시작해 7초까지 늘어나는 [지수 백오프](exponential-backoff)로 다시 시도합니다.",
         ],
         note: {
           kind: "cost",
@@ -107,7 +107,7 @@ export const STORY: Record<
         scene: "node",
         body: [
           "Kubernetes의 **Lease 객체**는 holderIdentity, leaseDurationSeconds, renewTime을 담습니다. Lease API 문서는 leaseDurationSeconds를 후보가 마지막으로 관찰한 renewTime부터 강제로 가져가기 전에 기다려야 하는 시간이라고 설명합니다. 만료는 서버가 아니라 Lease를 읽는 쪽이 판단합니다. client-go 리더 선출은 기록 속 시각이 정확하다고 보지 않고, 기록이 바뀐 것을 자기 시계로 본 시각부터 셉니다.",
-          "노드마다 kube-node-lease 네임스페이스에 같은 이름의 Lease가 있고, kubelet의 하트비트는 이 Lease의 renewTime을 고치는 update 요청입니다. 이 장면은 k3s 1.34의 노드 Lease를 0.5초마다 읽은 기록입니다. renewTime은 약 10초마다 바뀌었고 leaseDurationSeconds는 40이었습니다.",
+          "노드마다 kube-node-lease 네임스페이스에 같은 이름의 Lease가 있고, kubelet의 [하트비트](heartbeat)는 이 Lease의 renewTime을 고치는 update 요청입니다. 이 장면은 k3s 1.34의 노드 Lease를 0.5초마다 읽은 기록입니다. renewTime은 약 10초마다 바뀌었고 leaseDurationSeconds는 40이었습니다.",
           "리더 선출도 같은 객체를 씁니다. client-go가 Lease로 리더를 뽑는 방법은 [리더 선출](leader-election) 항목에서 다룹니다.",
         ],
       },
@@ -162,7 +162,7 @@ export const STORY: Record<
         body: [
           "With a **renewal interval** close to the TTL, one late renewal loses the lease. This scene renews a 3 s lease every 1 s and every 2.5 s, and from 4.9 s the network holds every byte for 1.5 s.",
           "With 1 s renewals, a renewal had arrived at 4.0 s just before the stall, so the lease survived although the renewal sent during the stall arrived at 6.4 s. With 2.5 s renewals the last renewal to arrive was at 2.5 s. The renewal sent at 5.0 s got its reply at 6.4 s, and by then the lease was gone.",
-          "Patroni requires loop_wait + 2 * retry_timeout <= ttl, with defaults of ttl 30 s, loop_wait 10 s and retry_timeout 10 s. The Kubernetes kubelet renews its node Lease every 10 s by default and on failure retries with exponential backoff starting at 200 ms and capped at 7 s.",
+          "Patroni requires loop_wait + 2 * retry_timeout <= ttl, with defaults of ttl 30 s, loop_wait 10 s and retry_timeout 10 s. The Kubernetes kubelet renews its node Lease every 10 s by default and on failure retries with [exponential backoff](exponential-backoff) starting at 200 ms and capped at 7 s.",
         ],
         note: {
           kind: "cost",

@@ -103,7 +103,7 @@ export const STORY: Record<
         title: "고정한 컬럼 다음 컬럼으로 정렬 생략하기",
         scene: "order",
         body: [
-          "customer_id = 2 AND status = 2로 앞 두 컬럼을 고정하면, 남은 항목은 이미 created_at 순서입니다. ORDER BY created_at DESC LIMIT 2는 구간 끝에서 거꾸로 2개를 읽고 멈춥니다. PostgreSQL 문서는 ORDER BY와 맞는 인덱스가 있으면 나머지를 읽지 않고 첫 n행을 꺼낸다고 설명하고, MySQL 문서도 key_part1 = 상수 ORDER BY key_part2를 정렬 없이 처리하는 예로 듭니다. 마지막으로 본 키 다음부터 이어 읽는 키셋 페이지네이션도 정렬 키와 같은 순서의 인덱스가 필요합니다.",
+          "customer_id = 2 AND status = 2로 앞 두 컬럼을 고정하면, 남은 항목은 이미 created_at 순서입니다. ORDER BY created_at DESC LIMIT 2는 구간 끝에서 거꾸로 2개를 읽고 멈춥니다. PostgreSQL 문서는 ORDER BY와 맞는 인덱스가 있으면 나머지를 읽지 않고 첫 n행을 꺼낸다고 설명하고, MySQL 문서도 key_part1 = 상수 ORDER BY key_part2를 정렬 없이 처리하는 예로 듭니다. 마지막으로 본 키 다음부터 이어 읽는 [키셋 페이지네이션](keyset-pagination)도 정렬 키와 같은 순서의 인덱스가 필요합니다.",
           "인덱스로 정렬을 대신하지 못하면 MySQL은 EXPLAIN의 Extra에 **Using filesort**를 표시하고 따로 정렬합니다. 이 시뮬레이션에서는 정렬 없이 항목 2개만 읽습니다.",
         ],
         note: {
@@ -230,7 +230,7 @@ export const STORY: Record<
         title: "Skip the sort on the column after the fixed ones",
         scene: "order",
         body: [
-          "With the first two columns fixed by customer_id = 2 AND status = 2, the remaining entries are already in created_at order. ORDER BY created_at DESC LIMIT 2 reads two entries backwards from the end of the range and stops. The PostgreSQL docs explain that with an index matching the ORDER BY, the first n rows are retrieved directly without scanning the remainder, and the MySQL manual gives key_part1 = constant ORDER BY key_part2 as a case the index serves without sorting. Keyset pagination, which resumes after the last key seen, also needs an index in the order of its sort key.",
+          "With the first two columns fixed by customer_id = 2 AND status = 2, the remaining entries are already in created_at order. ORDER BY created_at DESC LIMIT 2 reads two entries backwards from the end of the range and stops. The PostgreSQL docs explain that with an index matching the ORDER BY, the first n rows are retrieved directly without scanning the remainder, and the MySQL manual gives key_part1 = constant ORDER BY key_part2 as a case the index serves without sorting. [Keyset pagination](keyset-pagination), which resumes after the last key seen, also needs an index in the order of its sort key.",
           "When the index can't replace the sort, MySQL shows **Using filesort** in EXPLAIN's Extra column and sorts in an extra pass. In this simulation only two entries are read, with no sort.",
         ],
         note: {

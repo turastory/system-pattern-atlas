@@ -5,7 +5,6 @@
     "linearizable",
     "strong consistency",
     "atomic consistency",
-    "strict serializability",
     "remote_apply",
     "--consistency=s"
   ]

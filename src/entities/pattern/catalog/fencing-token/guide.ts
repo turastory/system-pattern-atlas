@@ -20,7 +20,7 @@ export const guide: PatternGuide = {
         "같은 transactional.id의 옛 인스턴스를 epoch로 막습니다. 프로듀서가 같은 transactional.id로 다시 시작하면 코디네이터가 epoch를 올리고, 그 전에 시작한 좀비 인스턴스는 더 진행하지 못합니다. 한 transactional.id에는 활성 프로듀서가 하나만 남습니다.",
       sourceLabel: "Apache Kafka KIP-98: Exactly Once Delivery and Transactional Messaging",
       sourceUrl:
-        "https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging",
+        "https://cwiki.apache.org/confluence/spaces/KAFKA/pages/66854913/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging",
     },
     {
       title: "Google Chubby sequencer",

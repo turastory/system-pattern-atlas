@@ -48,6 +48,7 @@
     },
     {
       "name": "Hexagonal Architecture",
+      "slug": "hexagonal-architecture",
       "reason": "Uses adapters. Cockburn puts a technology-specific adapter outside each port of the application, converting outside signals into the API the application uses."
     }
   ]

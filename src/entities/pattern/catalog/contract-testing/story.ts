@@ -93,7 +93,7 @@ export const STORY: Record<
         title: "소비자의 기대를 제공자 빌드에서 검증하기",
         scene: "pact",
         body: [
-          "Ian Robinson은 **소비자 주도 계약**에서 제공자 계약이 소비자의 기대를 맞추며 생겨난다고 설명합니다. 각 기대를 확인하는 단위 테스트를 두면 계약이 빌드마다 자동으로 강제되고, 깨는 변경이면 제공자가 즉시 알 수 있습니다. 그는 견고성 원칙을 들어 수신자는 필요한 만큼만 검증하라고 씁니다.",
+          "Ian Robinson은 **소비자 주도 계약**에서 제공자 계약이 소비자의 기대를 맞추며 생겨난다고 설명합니다. 각 기대를 확인하는 단위 테스트를 두면 계약이 빌드마다 자동으로 강제되고, 깨는 변경이면 제공자가 즉시 알 수 있습니다. 그는 [견고성 원칙](postels-law)을 들어 수신자는 필요한 만큼만 검증하라고 씁니다.",
           "Pact는 이 방식을 코드로 하는 도구입니다. 소비자 테스트가 Pact의 모의 제공자에 실제 요청을 보내고, 테스트가 끝나면 각 상호작용을 적은 pact 파일을 만듭니다. 기록에서 이 파일은 Pact 명세 4.0, 1,619바이트였고, 상호작용 1개에 order-web이 읽는 필드 currency, id, totalCents만 담았습니다.",
           "제공자는 자기 빌드에서 **제공자 검증**을 돌립니다. 파일의 요청을 제공자에 보내고 실제 응답을 최소 기대 응답과 비교하는 단계입니다. 기록에서 검증은 v2에서만 Actual map is missing the following keys: totalCents로 실패했습니다. createdAt을 뺀 v3는 통과했습니다. Pact 문서가 장점으로 드는 대로, 소비자가 실제로 쓰는 부분만 테스트됩니다.",
         ],
@@ -193,7 +193,7 @@ export const STORY: Record<
         title: "Verify the consumer's expectations in the provider's build",
         scene: "pact",
         body: [
-          "Ian Robinson describes **consumer-driven contracts** as provider contracts that emerge to meet consumer expectations. Unit tests that assert each expectation enforce the contracts automatically with each build, and the provider has immediate insight into a breaking change. Citing the robustness principle, he writes that receivers should implement just enough validation.",
+          "Ian Robinson describes **consumer-driven contracts** as provider contracts that emerge to meet consumer expectations. Unit tests that assert each expectation enforce the contracts automatically with each build, and the provider has immediate insight into a breaking change. Citing the [robustness principle](postels-law), he writes that receivers should implement just enough validation.",
           "Pact is a tool for doing this in code. The consumer test fires a real request at a mock provider created by Pact, and when the tests finish Pact writes a pact file describing each interaction. In the recorded runs the file was Pact specification 4.0, 1,619 bytes, with 1 interaction holding only the fields order-web reads: currency, id and totalCents.",
           "The provider runs **provider verification** in its own build: each request in the file is sent to the provider and the actual response is compared with the minimal expected response. In the recorded runs, verification failed only against v2, with Actual map is missing the following keys: totalCents. v3, which dropped createdAt, passed. As the Pact docs put it, only the parts of the communication the consumer actually uses get tested.",
         ],

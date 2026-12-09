@@ -32,7 +32,7 @@
       "title": "Akamai Tiered Distribution",
       "scenario": "Servers close to the origin are designated as parents that cache content. Other servers on the platform fetch from them, so fewer requests need an answer from the origin itself.",
       "sourceLabel": "Akamai TechDocs: Tiered Distribution",
-      "sourceUrl": "https://techdocs.akamai.com/property-mgr/docs/tiered-distribution"
+      "sourceUrl": "https://techdocs.akamai.com/property-mgr/docs/tiered-dist"
     },
     {
       "title": "Netflix Open Connect",
@@ -59,6 +59,7 @@
     },
     {
       "name": "DNS Resolution",
+      "slug": "dns-resolution",
       "reason": "A user's first step toward a CDN is a DNS lookup. CloudFront's DNS picks the nearest POP in terms of latency, and Cloudflare answers DNS with an anycast IP address that distributes traffic across its network."
     }
   ]

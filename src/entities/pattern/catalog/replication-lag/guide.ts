@@ -21,7 +21,7 @@ export const guide: PatternGuide = {
         "복제 지연을 보며 대량 변경의 속도를 조절합니다. pt-heartbeat가 프라이머리에 100ms마다 타임스탬프를 쓰고, 복제본에서 현재 시각과의 차이로 지연을 잽니다. 대량 변경은 작은 조각으로 나눠, 서비스 중인 복제본의 지연이 기대치(1초 미만)를 넘으면 다음 조각을 멈춥니다. 지연이 큰 복제본은 몇 초 뒤 서비스 풀에서 뺍니다.",
       sourceLabel: "GitHub Blog: Mitigating replication lag and reducing read load with freno",
       sourceUrl:
-        "https://github.blog/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/",
+        "https://blog.github.com/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/",
     },
     {
       title: "Amazon RDS: ReplicaLag 지표",

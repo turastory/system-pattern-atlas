@@ -96,7 +96,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "스냅샷은 읽기 잠금을 잡아서, Shopify는 읽기 복제본에서 실행합니다. 커넥터가 오래 멈춘 사이 binlog가 지워지면 저장된 위치에서 이어 읽을 수 없고, snapshot.mode=when_needed면 새 스냅샷을 찍습니다. 넣고 바꾼 행은 이렇게 옮겨집니다. 그렇다면 지운 행은 토픽에 어떻게 남을까요?",
+          text: "스냅샷은 읽기 잠금을 잡아서, Shopify는 [읽기 복제본](read-replica)에서 실행합니다. 커넥터가 오래 멈춘 사이 binlog가 지워지면 저장된 위치에서 이어 읽을 수 없고, snapshot.mode=when_needed면 새 스냅샷을 찍습니다. 넣고 바꾼 행은 이렇게 옮겨집니다. 그렇다면 지운 행은 토픽에 어떻게 남을까요?",
         },
       },
       {
@@ -179,7 +179,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "The snapshot takes a read lock, so Shopify runs it on a read replica. If the binlog is purged while the connector is stopped for long, it can't resume from the stored position, and snapshot.mode=when_needed takes a new snapshot. Inserted and updated rows get across this way. So how does a deleted row show up in the topic?",
+          text: "The snapshot takes a read lock, so Shopify runs it on a [read replica](read-replica). If the binlog is purged while the connector is stopped for long, it can't resume from the stored position, and snapshot.mode=when_needed takes a new snapshot. Inserted and updated rows get across this way. So how does a deleted row show up in the topic?",
         },
       },
       {

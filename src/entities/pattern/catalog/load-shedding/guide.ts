@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "큐 기반 부하 평준화",
+      slug: "queue-based-load-leveling",
       reason:
         "넘치는 요청을 버리지 않고 늦게 처리해도 될 때. 큐에 쌓아 두고 처리할 수 있는 속도로 꺼냅니다.",
     },
@@ -65,11 +66,13 @@ export const guide: PatternGuide = {
     },
     {
       name: "클라이언트 적응형 스로틀링",
+      slug: "adaptive-throttling",
       reason:
         "거절 비용까지 줄여야 할 때. 클라이언트가 최근 거절 비율을 보고 요청을 보내기 전에 버립니다.",
     },
     {
       name: "배압",
+      slug: "backpressure",
       reason:
         "보내는 쪽 속도를 늦출 수 있을 때. 받는 쪽이 버리는 대신 보내는 쪽에 천천히 보내라고 알립니다.",
     },

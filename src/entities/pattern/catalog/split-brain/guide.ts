@@ -20,7 +20,7 @@ export const guide: PatternGuide = {
       scenario:
         "43초 동안의 네트워크 분할 중 Orchestrator가 MySQL 주 서버를 미국 서부 데이터센터로 옮겼습니다. 분할이 풀렸을 때 미국 동부와 서부 데이터센터 모두에 서로에게 없는 쓰기가 있었습니다. GitHub는 백업에서 복원하고 양쪽 복제본을 다시 맞추느라 24시간 11분 동안 서비스를 저하된 상태로 운영했고, 갈라진 쓰기는 binlog를 따로 남겨 분석했습니다.",
       sourceLabel: "GitHub Blog: October 21 post-incident analysis (2018)",
-      sourceUrl: "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
+      sourceUrl: "https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/",
     },
     {
       title: "GitHub, 2012년 12월 22일",

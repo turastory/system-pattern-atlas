@@ -28,7 +28,7 @@ export const guide: PatternGuide = {
         "orchestrator가 장애를 감지하면 복제본 하나를 새 primary로 승격합니다. Consul에 변경을 알리면 HAProxy가 클라이언트 트래픽을 새 primary로 돌립니다. 전체 중단은 대부분 10초에서 13초였고, 극단적인 경우 25초까지 걸렸습니다. 같은 데이터센터 복제본에 반동기 복제를 켜 무손실 장애 조치를 기대합니다.",
       sourceLabel: "GitHub Blog: MySQL High Availability at GitHub",
       sourceUrl:
-        "https://github.blog/engineering/infrastructure/mysql-high-availability-at-github/",
+        "https://blog.github.com/engineering/infrastructure/mysql-high-availability-at-github/",
     },
     {
       title: "Patroni: PostgreSQL 자동 장애 조치",
@@ -60,11 +60,13 @@ export const guide: PatternGuide = {
     },
     {
       name: "DNS 장애 조치",
+      slug: "dns-failover",
       reason:
         "앱이 새 주 쪽을 찾게 할 때 함께 씁니다. 헬스 체크에 실패한 주소를 DNS 응답에서 빼고 대기 쪽 주소를 돌려줍니다.",
     },
     {
       name: "가상 IP 장애 조치",
+      slug: "virtual-ip-failover",
       reason:
         "클라이언트 설정을 바꾸지 않고 넘길 때 함께 씁니다. 대기 장비가 가상 IP를 넘겨받습니다.",
     },

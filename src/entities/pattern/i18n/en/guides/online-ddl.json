@@ -16,7 +16,7 @@
       "title": "GitHub: gh-ost follows the binlog without triggers",
       "scenario": "GitHub built gh-ost, which reads the binlog instead of using triggers. GitHub reports that trigger-based tools caused near or complete lock downs in production, and that while they can suspend the row copy, they can't suspend the triggers. The tool connects as a replica, reads the binary log, and writes row copies and applied changes to the ghost table over one connection. It checks replication lag with a heartbeat and stops writing while throttled, and an operator can postpone the cut-over.",
       "sourceLabel": "GitHub Blog: gh-ost: GitHub's online migration tool for MySQL (2016)",
-      "sourceUrl": "https://github.blog/news-insights/company-news/gh-ost-github-s-online-migration-tool-for-mysql/"
+      "sourceUrl": "https://blog.github.com/news-insights/company-news/gh-ost-github-s-online-migration-tool-for-mysql/"
     },
     {
       "title": "pt-online-schema-change: swap with triggers and RENAME TABLE",
@@ -54,7 +54,8 @@
       "reason": "The process that ships online DDL. GitHub changes schemas several times a day and applies the changes with an online schema migration tool to minimize user-facing impact."
     },
     {
-      "name": "Replication lag",
+      "name": "Replication Lag",
+      "slug": "replication-lag",
       "reason": "MySQL online DDL causes replication lag on replicas. GitHub explains that the replication stream serializes the ALTER, which causes lag. gh-ost and pt-online-schema-change watch replication lag and pause the copy."
     }
   ]

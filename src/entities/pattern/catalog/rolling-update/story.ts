@@ -110,7 +110,7 @@ export const STORY: Record<
         scene: "shutdown",
         body: [
           "파드를 지우면 kubelet은 preStop 훅을 실행한 뒤 컨테이너에 TERM 신호를 보냅니다. 같은 때에 컨트롤 플레인은 파드를 EndpointSlice에서 빼기 시작합니다. 두 일이 함께 일어나므로, 신호를 받은 뒤에도 잠시 새 요청이 올 수 있습니다.",
-          "300ms 걸리는 POST를 초당 200건 보내며 세 가지 앱을 바꿔 보았습니다. TERM 신호에 바로 종료하는 앱은 신호를 받을 때 파드마다 8개에서 19개의 요청을 처리 중이었고, 연결 끊김 50건과 연결 거부 11건이 났습니다. http.Server.Shutdown으로 정상 종료하는 앱은 처리 중인 요청을 끝냈지만 리스너를 먼저 닫아, 아직 엔드포인트에 남은 동안 온 연결 85건을 거부했습니다. **preStop 훅**으로 5초를 기다린 뒤 정상 종료하자 신호를 받을 때 처리 중인 요청이 0개였고, 시간 초과 30건 말고 다른 실패는 없었습니다. 시간 초과는 세 앱에서 각각 143건, 135건, 30건이었습니다. terminationGracePeriodSeconds 기본값 30초 안에 preStop과 종료가 모두 끝나야 합니다.",
+          "300ms 걸리는 POST를 초당 200건 보내며 세 가지 앱을 바꿔 보았습니다. TERM 신호에 바로 종료하는 앱은 신호를 받을 때 파드마다 8개에서 19개의 요청을 처리 중이었고, 연결 끊김 50건과 연결 거부 11건이 났습니다. http.Server.Shutdown으로 [정상 종료](graceful-shutdown)하는 앱은 처리 중인 요청을 끝냈지만 리스너를 먼저 닫아, 아직 엔드포인트에 남은 동안 온 연결 85건을 거부했습니다. **preStop 훅**으로 5초를 기다린 뒤 정상 종료하자 신호를 받을 때 처리 중인 요청이 0개였고, 시간 초과 30건 말고 다른 실패는 없었습니다. 시간 초과는 세 앱에서 각각 143건, 135건, 30건이었습니다. terminationGracePeriodSeconds 기본값 30초 안에 preStop과 종료가 모두 끝나야 합니다.",
         ],
         note: {
           kind: "limit",
@@ -219,7 +219,7 @@ export const STORY: Record<
         scene: "shutdown",
         body: [
           "When a Pod is deleted, the kubelet runs the preStop hook and then sends TERM to the container. At the same time the control plane starts removing the Pod from EndpointSlices. Because both happen together, new requests can still arrive for a moment after the signal.",
-          "Three apps took 200 POST requests per second of 300 ms each. The app that exits at TERM had 8 to 19 requests in progress per Pod when the signal came, and 50 connections were reset and 11 refused. The app that shuts down gracefully with http.Server.Shutdown finished its requests but closed its listener first, and refused 85 connections that came while it was still in the endpoints. Waiting 5 s in a **preStop hook** before the graceful shutdown left 0 requests in progress at the signal, and nothing failed but 30 timeouts. The three apps had 143, 135 and 30 timeouts. preStop and shutdown together must finish within terminationGracePeriodSeconds, 30 s by default.",
+          "Three apps took 200 POST requests per second of 300 ms each. The app that exits at TERM had 8 to 19 requests in progress per Pod when the signal came, and 50 connections were reset and 11 refused. The app that shuts down gracefully with http.Server.Shutdown finished its requests but closed its listener first, and refused 85 connections that came while it was still in the endpoints. Waiting 5 s in a **preStop hook** before the [graceful shutdown](graceful-shutdown) left 0 requests in progress at the signal, and nothing failed but 30 timeouts. The three apps had 143, 135 and 30 timeouts. preStop and shutdown together must finish within terminationGracePeriodSeconds, 30 s by default.",
         ],
         note: {
           kind: "limit",

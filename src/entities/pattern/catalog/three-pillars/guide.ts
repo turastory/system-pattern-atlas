@@ -38,8 +38,7 @@ export const guide: PatternGuide = {
       scenario:
         "세 기둥 대신 넓은 구조화 이벤트 위에 만든 도구입니다. Charity Majors는 세 기둥 세대의 도구를 Observability 1.0으로 부르고, Honeycomb 같은 도구는 필드를 얼마든지 담는 구조화 로그 이벤트를 하나의 진실 공급원으로 삼는다고 설명합니다. 1.0은 집계와 무작위 exemplar만 줄 수 있다고 씁니다.",
       sourceLabel: "charity.wtf: Is It Time To Version Observability? (2024)",
-      sourceUrl:
-        "https://charity.wtf/2024/08/07/is-it-time-to-version-observability-signs-point-to-yes/",
+      sourceUrl: "https://charity.wtf/p/is-it-time-to-version-observability-signs-point-to-yes",
     },
     {
       title: "OpenTelemetry",

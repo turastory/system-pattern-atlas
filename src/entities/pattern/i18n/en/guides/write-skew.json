@@ -21,7 +21,7 @@
       "title": "CockroachDB docs: on-call doctors (documentation example)",
       "scenario": "The same leave requests end differently by isolation level. When two doctors request leave at the same time, at PostgreSQL READ COMMITTED both commit and nobody is on call. At CockroachDB SERIALIZABLE the later commit is rejected with a 40001 retry error.",
       "sourceLabel": "CockroachDB Docs: Serializable Transactions",
-      "sourceUrl": "https://www.cockroachlabs.com/docs/stable/demo-serializable"
+      "sourceUrl": "https://docs.cockroachlabs.com/docs/stable/demo-serializable"
     },
     {
       "title": "PostgreSQL docs: room reservation constraint (documentation example)",

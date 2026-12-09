@@ -14,7 +14,7 @@
       "title": "GitHub: reads moved to replicas",
       "scenario": "Sends reads that are safe right after a write to replicas. The rule of reading from replicas only 5 s after the last write was replaced by reading from replicas when the cluster's maximum replication lag, reported by freno, is smaller than the time since the last write. That moved about 30% of the requests that went to the primary over to replicas.",
       "sourceLabel": "GitHub Blog: Mitigating replication lag and reducing read load with freno",
-      "sourceUrl": "https://github.blog/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/"
+      "sourceUrl": "https://blog.github.com/engineering/infrastructure/mitigating-replication-lag-and-reducing-read-load-with-freno/"
     },
     {
       "title": "GitLab: database load balancing",
@@ -38,6 +38,7 @@
   "alternatives": [
     {
       "name": "Cache-Aside",
+      "slug": "cache-aside",
       "reason": "Use it when the same data is read over and over. A cache instead of a replica takes the read load, cutting reads that reach the primary."
     },
     {

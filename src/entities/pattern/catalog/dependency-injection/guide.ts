@@ -23,7 +23,7 @@ export const guide: PatternGuide = {
         "ASP.NET Core는 내장 서비스 컨테이너로 생성자 주입을 합니다. .NET 지침은 서비스 안에서 의존 클래스를 직접 생성하지 말라고 하고, 주입할 수 있는데 GetService를 불러 서비스를 꺼내는 서비스 로케이터 패턴을 피하라고 권합니다. 싱글턴이 scoped 서비스를 붙잡는 잘못된 수명 설정은 scope 검증을 켜면 InvalidOperationException으로 드러납니다.",
       sourceLabel: "Microsoft Learn: Dependency injection guidelines",
       sourceUrl:
-        "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection-guidelines",
+        "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection/guidelines",
     },
     {
       title: "NestJS: 타입으로 찾는 IoC 컨테이너",

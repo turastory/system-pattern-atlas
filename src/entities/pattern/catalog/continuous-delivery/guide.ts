@@ -51,6 +51,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "지속적 통합",
+      slug: "continuous-integration",
       reason:
         "지속적 전달은 지속적 통합 위에 섭니다. Fowler는 지속적 통합을 개발 환경에서 코드를 합치고 빌드하고 테스트하는 일로, 지속적 전달을 그 위에서 운영 배포까지 잇는 일로 설명합니다.",
     },

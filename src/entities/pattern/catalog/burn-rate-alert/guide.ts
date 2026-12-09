@@ -44,7 +44,7 @@ export const guide: PatternGuide = {
       scenario:
         "SLO 객체를 감시하다 SLO마다 소진율 기록 규칙을 만들고, 심각도가 다른 다중 소진율 알림 네 개를 만듭니다. README의 예시 SLO는 3분부터 2일까지 창의 소진율을 기록합니다.",
       sourceLabel: "GitHub: pyrra-dev/pyrra",
-      sourceUrl: "https://github.com/pyrra-dev/pyrra",
+      sourceUrl: "https://github.com/prometheus-community/pyrra",
     },
   ],
   alternatives: [

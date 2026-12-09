@@ -68,7 +68,7 @@ export const STORY: Record<
         body: [
           "**L4 로드 밸런서**는 TCP 연결 단위로 대상을 고릅니다. AWS Network Load Balancer는 프로토콜, 출발지와 목적지의 IP와 포트, TCP 시퀀스 번호로 흐름 해시를 만들어 대상을 고르고, TCP 연결 하나를 그 연결이 끝날 때까지 한 대상에 보냅니다. Envoy의 tcp_proxy 필터는 클라이언트와 업스트림 클러스터 사이에서 연결을 1:1로 프록시합니다. 연결 안의 HTTP 요청은 해석하지 않습니다.",
           "이 페이지의 기록은 운영 트래픽이 아니라 한 머신의 Docker에서 돌린 로컬 실행입니다. Envoy 1.36.4의 tcp_proxy 뒤에 Go 백엔드 a, b, c를 두고, 클라이언트 4개가 요청 200개씩을 하나씩 보냈습니다. 요청마다 새 연결을 열자 백엔드는 연결과 요청을 267, 266, 267개씩 받았습니다.",
-          "이 장면도 연결이 열릴 때마다 라운드 로빈으로 백엔드를 고릅니다. 이 시뮬레이션에서 요청 48건이 16건씩 나뉩니다.",
+          "이 장면도 연결이 열릴 때마다 [라운드 로빈](lb-algorithms)으로 백엔드를 고릅니다. 이 시뮬레이션에서 요청 48건이 16건씩 나뉩니다.",
         ],
         note: {
           kind: "limit",
@@ -111,7 +111,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "클라이언트 4개가 동시에 /api/로 보내자 800개 중 130개가 실패했습니다. Envoy는 클러스터에서 동시에 진행하는 재시도를 max_retries(기본 3개)로 제한하고, 넘친 130번을 upstream_rq_retry_overflow로 셌습니다. 재시도에는 기준 25ms의 지수 백오프도 붙습니다. 이제 백엔드가 받는 연결의 상대는 클라이언트가 아니라 로드 밸런서입니다. 백엔드는 클라이언트 주소를 어떻게 알 수 있을까요?",
+          text: "클라이언트 4개가 동시에 /api/로 보내자 800개 중 130개가 실패했습니다. Envoy는 클러스터에서 동시에 진행하는 재시도를 max_retries(기본 3개)로 제한하고, 넘친 130번을 upstream_rq_retry_overflow로 셌습니다. 재시도에는 기준 25ms의 [지수 백오프](exponential-backoff)도 붙습니다. 이제 백엔드가 받는 연결의 상대는 클라이언트가 아니라 로드 밸런서입니다. 백엔드는 클라이언트 주소를 어떻게 알 수 있을까요?",
         },
       },
       {
@@ -166,7 +166,7 @@ export const STORY: Record<
         body: [
           "An **L4 load balancer** picks a target per TCP connection. The AWS Network Load Balancer selects a target with a flow hash of the protocol, the source and destination IP addresses and ports, and the TCP sequence number, and routes each TCP connection to a single target for the life of the connection. Envoy's tcp_proxy filter performs a 1:1 connection proxy between clients and an upstream cluster. It does not parse the HTTP requests inside.",
           "The runs on this page are local runs in Docker on one machine, not production traffic. Go backends a, b and c sit behind Envoy 1.36.4's tcp_proxy, and four clients send 200 requests each, one after another. With a new connection per request, the backends took 267, 266 and 267 connections and requests.",
-          "This scene also picks a backend by round robin whenever a connection opens. In this simulation 48 requests split 16 each.",
+          "This scene also picks a backend by [round robin](lb-algorithms) whenever a connection opens. In this simulation 48 requests split 16 each.",
         ],
         note: {
           kind: "limit",

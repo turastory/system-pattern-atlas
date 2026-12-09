@@ -32,7 +32,7 @@
       "title": "PagerDuty Dynamic Notifications",
       "scenario": "An alert's severity sets the incident's urgency. Critical and error use high-urgency notification rules and escalate if not acknowledged; warning and info do not escalate. When an alert changes from warning to critical, the incident changes from low to high urgency.",
       "sourceLabel": "PagerDuty Docs: Dynamic Notifications",
-      "sourceUrl": "https://support.pagerduty.com/main/docs/dynamic-notifications"
+      "sourceUrl": "https://docs.pagerduty.com/incident-management/incidents/dynamic-notifications"
     }
   ],
   "alternatives": [

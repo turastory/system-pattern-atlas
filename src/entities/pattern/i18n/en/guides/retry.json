@@ -12,7 +12,7 @@
   "cases": [
     {
       "title": "AWS SDKs: error classes and retry modes",
-      "scenario": "The AWS SDKs retry only transient and throttling errors. They classify a failed request as transient, throttling or non-retryable. The max_attempts setting includes the initial request and defaults to 3, and standard mode stops retrying when its retry quota (a token bucket) is depleted. This behavior shipped in May 2026 as an opt-in through AWS_NEW_RETRIES_2026=true, and AWS announced it becomes the default in November 2026. The earlier behavior differs in backoff timing, retry quota costs and DynamoDB defaults.",
+      "scenario": "The AWS SDKs retry only transient and throttling errors. They classify a failed request as transient, throttling or non-retryable. The max_attempts setting includes the initial request and defaults to 3, and standard mode stops retrying when its retry quota (a token bucket) is depleted. This behavior shipped in May 2026 as an opt-in through AWS_NEW_RETRIES_2026=true and has been the default since November 10, 2026, in Java 2.58.0, botocore 1.44.0, JavaScript 3.1166.0, Go v1.48.0, AWS CLI 2.40.0 and other SDK releases. Earlier versions with the May 2026 opt-in still need AWS_NEW_RETRIES_2026=true, and the Kotlin SDK is still opt-in. The earlier behavior differs in backoff timing, retry quota costs and DynamoDB defaults.",
       "sourceLabel": "AWS SDKs and Tools Reference Guide: Retry behavior",
       "sourceUrl": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html"
     },
@@ -58,6 +58,7 @@
     },
     {
       "name": "Hedged Requests",
+      "slug": "hedged-requests",
       "reason": "When slow responses, not failures, are the problem. Instead of waiting for a failure, send one more copy of a slow request."
     }
   ]

@@ -27,7 +27,7 @@
       "title": "Honeycomb",
       "scenario": "Built on wide structured events instead of three pillars. Charity Majors calls the three-pillars generation of tooling Observability 1.0, and describes tools like Honeycomb as built on arbitrarily-wide structured log events, a single source of truth. She writes that 1.0 can only ever give you aggregates and random exemplars.",
       "sourceLabel": "charity.wtf: Is It Time To Version Observability? (2024)",
-      "sourceUrl": "https://charity.wtf/2024/08/07/is-it-time-to-version-observability-signs-point-to-yes/"
+      "sourceUrl": "https://charity.wtf/p/is-it-time-to-version-observability-signs-point-to-yes"
     },
     {
       "title": "OpenTelemetry",

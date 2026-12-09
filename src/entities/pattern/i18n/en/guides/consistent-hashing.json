@@ -60,6 +60,7 @@
     },
     {
       "name": "Load Balancing Algorithms",
+      "slug": "lb-algorithms",
       "reason": "Hash-based selection keeps keys in place and gives up some load balance for it. Picking the least busy server per request does not keep keys in place."
     },
     {

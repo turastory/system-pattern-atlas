@@ -21,7 +21,7 @@
       "title": "GitHub: flaky builds reduced by 18x",
       "scenario": "In GitHub's monolith, 1 in 11 commits had at least one red build caused by a flaky test. GitHub reran failing tests on the same code to detect flakiness automatically, contained those failures so that only the test's author was bothered, and assigned high-impact flaky tests as issues to the people who recently changed them. The flaky build rate fell from about 9% to under 0.5%.",
       "sourceLabel": "GitHub Blog, Reducing flaky builds by 18x (2020)",
-      "sourceUrl": "https://github.blog/2020-12-16-reducing-flaky-builds-by-18x/"
+      "sourceUrl": "https://blog.github.com/engineering/engineering-principles/reducing-flaky-builds-by-18x/"
     }
   ],
   "alternatives": [

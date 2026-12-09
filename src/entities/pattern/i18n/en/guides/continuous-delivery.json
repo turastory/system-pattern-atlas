@@ -39,6 +39,7 @@
   "alternatives": [
     {
       "name": "Continuous Integration",
+      "slug": "continuous-integration",
       "reason": "Continuous delivery builds on continuous integration. Fowler describes continuous integration as integrating, building and testing code within the development environment, and continuous delivery as building on it all the way to production."
     },
     {

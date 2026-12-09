@@ -61,6 +61,7 @@
     },
     {
       "name": "CAP Theorem",
+      "slug": "cap-theorem",
       "reason": "The theorem that a system cannot have both availability and linearizable consistency during a partition. Eventual consistency is what a system that chose availability accepts, and it also lowers latency when there is no partition."
     }
   ]

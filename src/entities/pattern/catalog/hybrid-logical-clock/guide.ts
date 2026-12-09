@@ -21,7 +21,7 @@ export const guide: PatternGuide = {
       scenario:
         "노드가 HLC로 트랜잭션 타임스탬프를 정하고 메시지마다 실어 보냅니다. 타임스탬프는 벽시계에 가까운 물리 성분과 논리 성분으로 이뤄지고, 받은 노드는 보낸 쪽 타임스탬프로 자기 HLC를 갱신합니다. 다른 노드 절반 이상과 시계가 최대 허용 오차의 80% 넘게 어긋난 노드는 즉시 종료합니다.",
       sourceLabel: "CockroachDB Docs: Transaction Layer",
-      sourceUrl: "https://www.cockroachlabs.com/docs/v25.4/architecture/transaction-layer",
+      sourceUrl: "https://docs.cockroachlabs.com/docs/v25.4/architecture/transaction-layer",
     },
     {
       title: "CockroachDB: 불확실성 구간 안의 값을 만나면 다시 읽기",

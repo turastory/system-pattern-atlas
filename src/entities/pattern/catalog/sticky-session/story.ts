@@ -77,7 +77,7 @@ export const STORY: Record<
         scene: "nat",
         body: [
           "**IP 해시**는 클라이언트 주소의 해시로 서버를 고릅니다. nginx의 ip_hash는 IPv4 주소의 앞 세 옥텟을 키로 쓰고, Kubernetes Service는 sessionAffinity를 ClientIP로 두면 같은 클라이언트 주소의 연결을 같은 파드로 보냅니다. 문제는 주소가 사용자와 같지 않다는 점입니다. 한 사무실이 NAT 주소 하나로 나가면 그 사람들은 모두 한 서버로 갑니다.",
-          "이 장면은 9명 중 6명이 같은 NAT 주소를 씁니다. 이 시뮬레이션에서 27건 중 21건이 c로 갔습니다. 기록한 실행에서 300명이 모두 다른 /24 주소를 쓰자 990건, 1,000건, 1,010건으로 나뉘었고, 300명 중 240명이 한 주소를 쓰자 3,000건 중 2,590건이 한 서버로 갔습니다. 쿠키로 묶어도 요청이 많은 사용자는 나눌 수 없습니다. 6명이 200번씩 부르자 sticky cookie는 1,360건, 1,520건, 1,260건으로 나눴습니다. Azure 설계 지침은 스티키 세션이 스케일 아웃을 제한하고, 요청이 많은 사용자의 트래픽을 여러 인스턴스에 나눌 수 없다고 설명합니다.",
+          "이 장면은 9명 중 6명이 같은 NAT 주소를 씁니다. 이 시뮬레이션에서 27건 중 21건이 c로 갔습니다. 기록한 실행에서 300명이 모두 다른 /24 주소를 쓰자 990건, 1,000건, 1,010건으로 나뉘었고, 300명 중 240명이 한 주소를 쓰자 3,000건 중 2,590건이 한 서버로 갔습니다. 쿠키로 묶어도 요청이 많은 사용자는 나눌 수 없습니다. 6명이 200번씩 부르자 sticky cookie는 1,360건, 1,520건, 1,260건으로 나눴습니다. Azure 설계 지침은 스티키 세션이 [스케일 아웃](horizontal-scaling)을 제한하고, 요청이 많은 사용자의 트래픽을 여러 인스턴스에 나눌 수 없다고 설명합니다.",
         ],
         note: {
           kind: "cost",
@@ -187,7 +187,7 @@ export const STORY: Record<
         scene: "nat",
         body: [
           "An **IP hash** picks the server by a hash of the client address. nginx's ip_hash uses the first three octets of the IPv4 address as the key, and a Kubernetes Service with sessionAffinity set to ClientIP passes connections from one client address to the same Pod. The trouble is that an address is not a user. When an office leaves through one NAT address, everyone in it lands on one server.",
-          "In this scene six of nine users share one NAT address. In this simulation 21 of 27 calls went to c. In the recorded runs, 300 users each in their own /24 split 990, 1,000 and 1,010; with 240 of the 300 behind one address, 2,590 of 3,000 calls went to one server. A cookie cannot split a heavy user either: with six users calling 200 times each, sticky cookie split 1,360, 1,520 and 1,260. Azure's design guidance says stickiness limits the ability to scale out, for example traffic from a high-volume user will not be distributed across instances.",
+          "In this scene six of nine users share one NAT address. In this simulation 21 of 27 calls went to c. In the recorded runs, 300 users each in their own /24 split 990, 1,000 and 1,010; with 240 of the 300 behind one address, 2,590 of 3,000 calls went to one server. A cookie cannot split a heavy user either: with six users calling 200 times each, sticky cookie split 1,360, 1,520 and 1,260. Azure's design guidance says stickiness limits the ability to [scale out](horizontal-scaling), for example traffic from a high-volume user will not be distributed across instances.",
         ],
         note: {
           kind: "cost",

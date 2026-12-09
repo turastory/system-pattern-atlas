@@ -107,7 +107,7 @@ export const STORY: Record<
         title: "PENDING으로 표시하기",
         scene: SCENES.lock,
         body: [
-          "Azure 문서는 [갱신 손실](lost-update), 더티 리드, 반복 불가능 읽기를 사가의 이상 현상으로 들고, 대응책으로 **semantic lock**, commutative updates, pessimistic view, reread values, version files를 듭니다. pessimistic view는 갱신을 재시도 가능 단계로 옮겨 더티 리드를 없앱니다.",
+          "Azure 문서는 [갱신 손실](lost-update), [더티 리드](dirty-read), 반복 불가능 읽기를 사가의 이상 현상으로 들고, 대응책으로 **semantic lock**, commutative updates, pessimistic view, reread values, version files를 듭니다. pessimistic view는 갱신을 재시도 가능 단계로 옮겨 더티 리드를 없앱니다.",
           "Richardson의 예제는 주문을 PENDING으로 만들어 semantic lock으로 씁니다. 이 장면도 주문을 PENDING으로 만들고, 이 시뮬레이션에서 읽는 쪽은 PENDING을 봅니다.",
         ],
         note: {
@@ -240,7 +240,7 @@ export const STORY: Record<
         title: "Mark it PENDING",
         scene: SCENES.lock,
         body: [
-          "The Azure docs list [lost updates](lost-update), dirty reads and fuzzy (nonrepeatable) reads as saga anomalies, and **semantic lock**, commutative updates, pessimistic view, reread values and version files as countermeasures. A pessimistic view moves updates into retryable transactions to eliminate dirty reads.",
+          "The Azure docs list [lost updates](lost-update), [dirty reads](dirty-read) and fuzzy (nonrepeatable) reads as saga anomalies, and **semantic lock**, commutative updates, pessimistic view, reread values and version files as countermeasures. A pessimistic view moves updates into retryable transactions to eliminate dirty reads.",
           "Richardson's example creates the order as PENDING as a semantic lock. This scene creates it as PENDING too, and in this simulation the reader sees PENDING.",
         ],
         note: {

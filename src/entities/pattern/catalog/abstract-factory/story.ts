@@ -118,7 +118,7 @@ export const STORY: Record<
         scene: "schema",
         body: [
           "이 항목의 설정 예시는 JSON Schema로 infra 아래에 family 하나만 허용하고, 다른 키는 additionalProperties false로 막습니다. 기록한 실행에서 check-jsonschema 0.40.0은 제품군 설정 2개를 통과시키고 제품마다 설정 4개를 모두 거부했습니다. 시험 설정 3개 중에서는 family memory만 통과했고, family에 blob을 더한 설정과 없는 제품군 aws는 거부했습니다.",
-          "GoF는 애플리케이션에 구체 팩토리 인스턴스가 보통 제품군마다 하나면 되므로 흔히 싱글턴으로 구현한다고 씁니다. lab은 호스트마다 setup.NewApp에서 팩토리를 한 번 만들고, 두 제품을 모두 그 팩토리에서 꺼냅니다.",
+          "GoF는 애플리케이션에 구체 팩토리 인스턴스가 보통 제품군마다 하나면 되므로 흔히 [싱글턴](singleton)으로 구현한다고 씁니다. lab은 호스트마다 setup.NewApp에서 팩토리를 한 번 만들고, 두 제품을 모두 그 팩토리에서 꺼냅니다.",
         ],
       },
     ],
@@ -222,7 +222,7 @@ export const STORY: Record<
         scene: "schema",
         body: [
           "This entry's config example is a JSON Schema that allows only family under infra and rejects other keys with additionalProperties false. In the recorded run check-jsonschema 0.40.0 passed the 2 family configs and rejected all 4 per-product configs. Of 3 probe configs, only family memory passed; a family with an added blob key and an unknown family aws were rejected.",
-          "GoF note that an application typically needs only one concrete factory instance per product family, so it's usually implemented as a Singleton. The lab creates the factory once per host in setup.NewApp and takes both products from it.",
+          "GoF note that an application typically needs only one concrete factory instance per product family, so it's usually implemented as a [Singleton](singleton). The lab creates the factory once per host in setup.NewApp and takes both products from it.",
         ],
       },
     ],

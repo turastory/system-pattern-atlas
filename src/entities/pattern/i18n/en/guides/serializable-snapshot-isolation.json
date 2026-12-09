@@ -21,7 +21,7 @@
       "title": "Badger: SSI transactions in a Go key-value store",
       "scenario": "An embedded store, not only a relational database, uses SSI. Badger, a key-value store written in Go, says in its README that it supports concurrent ACID transactions with serializable snapshot isolation (SSI) guarantees.",
       "sourceLabel": "Badger README (GitHub)",
-      "sourceUrl": "https://github.com/hypermodeinc/badger"
+      "sourceUrl": "https://github.com/dgraph-io/badger"
     },
     {
       "title": "PostgreSQL pg_dump --serializable-deferrable",

@@ -17,7 +17,7 @@
       "title": "GitHub: splitting mysql1 into schema domains",
       "scenario": "A large portion of the core features' data lived in one cluster, mysql1. GitHub defined sets of tables used together as schema domains in db/schema-domains.yml, added a query linter that checks that one query uses only tables of the same domain in development, test and CI, and a transaction linter sampled in production. After the split it reported a 50% load reduction on the hosts that took over the data once on mysql1.",
       "sourceLabel": "GitHub Blog: Partitioning GitHub's relational databases to handle scale (2021)",
-      "sourceUrl": "https://github.blog/engineering/infrastructure/partitioning-githubs-relational-databases-scale/"
+      "sourceUrl": "https://blog.github.com/engineering/infrastructure/partitioning-githubs-relational-databases-scale/"
     },
     {
       "title": "Datadog: unwinding a shared Postgres in three phases",

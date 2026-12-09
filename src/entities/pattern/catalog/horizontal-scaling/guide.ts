@@ -72,6 +72,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "범용 확장성 법칙",
+      slug: "universal-scalability-law",
       reason:
         "인스턴스를 늘릴 때 경합과 일관성 비용으로 처리량이 꺾이는 지점을 어림합니다. 기록한 로컬 실행에서 DB를 함께 쓰는 쪽의 정점은 인스턴스 2.5개로 어림됐습니다. 측정점 세 개에 맞춘 값이라 측정이 아니라 대략의 어림입니다.",
     },

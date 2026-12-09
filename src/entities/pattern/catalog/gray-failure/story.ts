@@ -56,7 +56,7 @@ export const STORY: Record<
         scene: SCENES.shallow,
         body: [
           "회색 장애는 겉으로 드러나는 증상이 미묘해 빠르고 확실하게 감지하기 어려운 부품 장애입니다. Huang 등(HotOS 2017)은 심한 성능 저하, 무작위 패킷 손실, 불안정한 I/O, 메모리 스래싱, 용량 압박, 치명적이지 않은 예외를 예로 듭니다. 논문은 앱 하나라도 시스템을 비정상으로 관찰하는데 장애 감지기는 정상으로 관찰하는 상태를 회색 장애로 정의하고, 이 관찰 차이를 **차등 관찰 가능성**이라 부릅니다.",
-          "이 장면에서 b는 1초부터 /checkout에 모두 503을 돌려주지만 /healthz에는 200을 돌려줍니다. 헬스 체크가 b를 정상으로 보니 LB는 b에게 계속 요청을 보내고, 이 시뮬레이션에서 사용자 요청 57건 중 17건이 실패합니다.",
+          "이 장면에서 b는 1초부터 /checkout에 모두 503을 돌려주지만 /healthz에는 200을 돌려줍니다. [헬스 체크](health-check)가 b를 정상으로 보니 LB는 b에게 계속 요청을 보내고, 이 시뮬레이션에서 사용자 요청 57건 중 17건이 실패합니다.",
           "Envoy 1.36.4로 실행한 기록에서도 /healthz만 묻는 헬스 체크는 checkout-b를 healthy로 두었습니다. 라운드 로빈으로 보낸 30건 중 12건이 checkout-b에서 503으로 실패했습니다.",
         ],
         note: {
@@ -150,7 +150,7 @@ export const STORY: Record<
         title: "Requests pile onto the host that fails fast",
         scene: SCENES.leastRequest,
         body: [
-          "The AWS Builders' Library explains that a broken server often fails requests quickly, creating a **black hole** that attracts more requests than the healthy servers. It happens with load balancing algorithms such as least requests, which give more work to the fastest server.",
+          "The AWS Builders' Library explains that a broken server often fails requests quickly, creating a **black hole** that attracts more requests than the healthy servers. It happens with [load balancing algorithms](lb-algorithms) such as least requests, which give more work to the fastest server.",
           "The LB in this scene picks the host with the fewest requests in flight. b fails in 30 ms, so it always looks least busy, and in this simulation failures grow from 17 to 26. In a recorded run with Envoy's LEAST_REQUEST, sending 6 at a time, 50 of 60 requests went to checkout-b and failed with 503.",
         ],
         note: {

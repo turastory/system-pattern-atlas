@@ -95,7 +95,7 @@ export const STORY: Record<
         body: [
           "**sync.Once**의 Do는 그 Once에서 처음 불릴 때만 함수를 실행하고, 그 함수가 끝나기 전에는 어떤 Do 호출도 돌아오지 않습니다. 메모리 모델은 once.Do(f)에서 f의 완료가 모든 once.Do(f) 호출의 반환보다 먼저 동기화된다고 정합니다. Go 1.21부터는 값을 돌려주는 sync.OnceValue도 있습니다.",
           "lab의 once 패키지는 Instance를 sync.OnceValue로 만들었습니다. 같은 200번 시행에서 인스턴스가 2개 이상 생긴 시행은 0번이었고, -race 빌드도 경합을 보고하지 않았습니다(종료 코드 0). 코드 예시의 테스트는 고루틴 32개가 동시에 Default를 불러도 생성자가 한 번만 도는지 -race -count=10 -cpu 1,2,4로 확인합니다.",
-          "문서에는 주의할 점도 있습니다. f가 같은 Once의 Do를 다시 부르면 교착 상태가 되고, f가 패닉하면 Do는 반환한 것으로 보고 f를 다시 부르지 않습니다.",
+          "문서에는 주의할 점도 있습니다. f가 같은 Once의 Do를 다시 부르면 [교착 상태](deadlock)가 되고, f가 패닉하면 Do는 반환한 것으로 보고 f를 다시 부르지 않습니다.",
         ],
         note: {
           kind: "cost",
@@ -207,7 +207,7 @@ export const STORY: Record<
         body: [
           "**sync.Once**'s Do calls the function only the first time Do is called for that Once, and no call to Do returns until that function returns. The memory model states that the completion of f in once.Do(f) is synchronized before the return of any call of once.Do(f). Since Go 1.21 there is also sync.OnceValue, which returns a value.",
           "The lab's once package builds Instance with sync.OnceValue. In the same 200 trials, 0 built more than one instance, and the -race build reported no race (exit code 0). The code example's test checks with -race -count=10 -cpu 1,2,4 that the constructor runs once when 32 goroutines call Default at the same time.",
-          "The docs also have warnings: if f calls Do on the same Once, it deadlocks, and if f panics, Do considers it to have returned and doesn't call f again.",
+          "The docs also have warnings: if f calls Do on the same Once, it [deadlocks](deadlock), and if f panics, Do considers it to have returned and doesn't call f again.",
         ],
         note: {
           kind: "cost",

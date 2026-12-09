@@ -77,7 +77,7 @@ export const STORY: Record<
         title: "하트비트가 끊기면 리더 새로 뽑기",
         scene: "election",
         body: [
-          "리더는 하트비트를 주기적으로 보냅니다. 팔로워가 정해진 시간 동안 하트비트를 받지 못하면 리더가 없다고 보고, **term**을 1 올린 후보가 되어 다른 멤버에게 표를 요청합니다. 멤버는 한 term에 한 표만 주므로, 과반 표를 얻은 후보 하나만 그 term의 리더가 됩니다.",
+          "리더는 [하트비트](heartbeat)를 주기적으로 보냅니다. 팔로워가 정해진 시간 동안 하트비트를 받지 못하면 리더가 없다고 보고, **term**을 1 올린 후보가 되어 다른 멤버에게 표를 요청합니다. 멤버는 한 term에 한 표만 주므로, 과반 표를 얻은 후보 하나만 그 term의 리더가 됩니다.",
           "term은 Raft의 논리 시계 역할도 합니다. 메시지에 실린 term이 자기 것보다 크면 멤버는 그 term으로 올리고 팔로워가 됩니다. 그래서 오래된 리더가 돌아와도 더 큰 term을 보는 순간 물러납니다.",
           "이 장면은 term 2의 리더 e2를 docker kill로 멈춘 실행입니다. e3이 term 3 후보가 되어 표를 얻었고, kill부터 1,009ms 뒤 리더가 됐습니다. etcd는 후보가 되기 전에 사전 투표(Pre-Vote)로 이길 수 있는지 먼저 묻습니다. 끊겼던 멤버가 term을 올려 리더를 흔드는 문제는 [네트워크 파티션](network-partition)에서 다룹니다.",
         ],
@@ -212,7 +212,7 @@ export const STORY: Record<
         title: "Elect a new leader when heartbeats stop",
         scene: "election",
         body: [
-          "The leader sends heartbeats at a regular interval. A follower that hears none for a set time assumes there is no leader, raises its **term** by one, becomes a candidate and asks the others for votes. A member gives one vote per term, so only one candidate with a majority leads that term.",
+          "The leader sends [heartbeats](heartbeat) at a regular interval. A follower that hears none for a set time assumes there is no leader, raises its **term** by one, becomes a candidate and asks the others for votes. A member gives one vote per term, so only one candidate with a majority leads that term.",
           "The term also acts as Raft's logical clock. A member that sees a higher term in a message moves to that term and becomes a follower, so an old leader that comes back steps down as soon as it sees the higher term.",
           "This scene kills leader e2 of term 2 with docker kill. e3 became a candidate for term 3, won the votes and led 1,009 ms after the kill. etcd first asks with a Pre-Vote whether a candidate could win. How a member that was cut off disrupts the leader by raising its term is covered in [Network Partition](network-partition).",
         ],

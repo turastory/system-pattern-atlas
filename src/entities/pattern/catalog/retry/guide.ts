@@ -17,7 +17,7 @@ export const guide: PatternGuide = {
     {
       title: "AWS SDK: 오류 분류와 재시도 모드",
       scenario:
-        "AWS SDK는 일시적 오류와 스로틀링만 재시도합니다. 실패한 요청을 일시적 오류, 스로틀링, 재시도하지 않는 오류로 나눕니다. max_attempts는 첫 요청을 포함해 기본 3이고, standard 모드는 재시도 할당량(토큰 버킷)이 바닥나면 재시도하지 않습니다. 이 동작은 2026년 5월 AWS_NEW_RETRIES_2026=true로 켜는 옵트인으로 나왔고, AWS는 2026년 11월에 기본값으로 바꾼다고 밝혔습니다. 이전 동작은 백오프 시간, 할당량 비용, DynamoDB 기본값이 다릅니다.",
+        "AWS SDK는 일시적 오류와 스로틀링만 재시도합니다. 실패한 요청을 일시적 오류, 스로틀링, 재시도하지 않는 오류로 나눕니다. max_attempts는 첫 요청을 포함해 기본 3이고, standard 모드는 재시도 할당량(토큰 버킷)이 바닥나면 재시도하지 않습니다. 이 동작은 2026년 5월 AWS_NEW_RETRIES_2026=true로 켜는 옵트인으로 나왔고, 2026년 11월 10일부터 기본값입니다. 기본값으로 바꾼 버전은 Java 2.58.0, botocore 1.44.0, JavaScript 3.1166.0, Go v1.48.0, AWS CLI 2.40.0 등이고, 그 전 버전 가운데 2026년 5월 옵트인이 들어간 버전은 AWS_NEW_RETRIES_2026=true로 켜야 합니다. Kotlin SDK는 아직 옵트인입니다. 이전 동작은 백오프 시간, 할당량 비용, DynamoDB 기본값이 다릅니다.",
       sourceLabel: "AWS SDKs and Tools Reference Guide: Retry behavior",
       sourceUrl: "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
     },
@@ -69,6 +69,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "헤지 요청",
+      slug: "hedged-requests",
       reason:
         "실패가 아니라 느린 응답이 문제일 때. 실패를 기다리지 않고 느린 요청의 사본을 하나 더 보냅니다.",
     },

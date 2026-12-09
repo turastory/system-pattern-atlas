@@ -10,7 +10,7 @@ import config from "@/snippets/lease/lease.yaml?raw";
  * kubeconform validates this file against the Kubernetes 1.34 schemas in strict mode, and a
  * misspelt field must fail (research/verify/lease/run.sh). The fields match the node Lease the
  * recorded k3s v1.34.2 run read with kubectl (evidence/verify/lease/node-lease.json).
- * Fields: https://kubernetes.io/docs/reference/kubernetes-api/cluster-resources/lease-v1/
+ * Fields: https://kubernetes.io/docs/reference/kubernetes-api/coordination/lease-v1/
  */
 
 const lease = parse(config);

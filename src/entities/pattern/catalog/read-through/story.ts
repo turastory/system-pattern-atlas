@@ -84,7 +84,7 @@ export const STORY: Record<
         scene: "coalesce",
         body: [
           "Caffeine의 LoadingCache는 같은 키를 다른 get이 로드하고 있으면 그 로드가 끝나길 기다려 결과를 받습니다. 다른 키의 로드는 동시에 진행합니다. groupcache는 복제된 프로세스 전체에서 한 프로세스의 로드 한 번만 캐시를 채우고, 그 값을 모든 호출자에게 나눠 줍니다. 같은 키의 동시 요청을 원본 읽기 한 번으로 묶는 이 방식을 **요청 합치기**라고 합니다.",
-          "같은 get 50개에서 합치기를 켜자 로더 호출과 DB 쿼리가 1번이었고, 나머지 49개는 진행 중인 로드를 기다렸습니다. Ehcache 문서도 원본 읽기를 캐시에 맡기면 캐시가 썬더링 허드 문제를 풀 수 있다고 설명합니다. 인기 키가 만료되는 순간의 같은 문제는 [캐시 스탬피드](cache-stampede) 항목에서 다룹니다.",
+          "같은 get 50개에서 합치기를 켜자 로더 호출과 DB 쿼리가 1번이었고, 나머지 49개는 진행 중인 로드를 기다렸습니다. Ehcache 문서도 원본 읽기를 캐시에 맡기면 캐시가 [썬더링 허드 문제](thundering-herd)를 풀 수 있다고 설명합니다. 인기 키가 만료되는 순간의 같은 문제는 [캐시 스탬피드](cache-stampede) 항목에서 다룹니다.",
         ],
         note: {
           kind: "limit",
@@ -101,7 +101,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "limit",
-          text: "만료를 줄이면 미스가 늘고, 늘리면 옛 값이 오래 남습니다. 만료 전에 미리 다시 읽어 두면 어떨까요? 쓰기까지 캐시를 거치게 하는 라이트 스루도 있습니다.",
+          text: "만료를 줄이면 미스가 늘고, 늘리면 옛 값이 오래 남습니다. 만료 전에 미리 다시 읽어 두면 어떨까요? 쓰기까지 캐시를 거치게 하는 [라이트 스루](write-through)도 있습니다.",
         },
       },
       {
@@ -199,7 +199,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "limit",
-          text: "A shorter expiry means more misses, a longer one keeps old values longer. What if the cache reloaded before expiry? Write-through, which sends writes through the cache too, is another answer.",
+          text: "A shorter expiry means more misses, a longer one keeps old values longer. What if the cache reloaded before expiry? [Write-through](write-through), which sends writes through the cache too, is another answer.",
         },
       },
       {

@@ -50,7 +50,7 @@ export const STORY: Record<
         scene: "hang",
         body: [
           "프로브는 kubelet이 컨테이너에 주기적으로 하는 진단입니다. 정해진 간격으로 엔드포인트를 묻는 **헬스 체크**의 한 형태이고, Kubernetes는 그 결과로 컨테이너를 재시작하거나 준비되지 않은 컨테이너에 트래픽을 보내지 않습니다.",
-          "**라이브니스 프로브**는 컨테이너를 언제 재시작할지 정합니다. Kubernetes 문서는 앱이 돌고 있지만 진행하지 못하는 교착 상태를 예로 듭니다. failureThreshold(기본 3)번 연속 실패하면 kubelet이 컨테이너를 재시작하고, timeoutSeconds(기본 1초) 안에 답이 없어도 실패로 셉니다.",
+          "**라이브니스 프로브**는 컨테이너를 언제 재시작할지 정합니다. Kubernetes 문서는 앱이 돌고 있지만 진행하지 못하는 [교착 상태](deadlock)를 예로 듭니다. failureThreshold(기본 3)번 연속 실패하면 kubelet이 컨테이너를 재시작하고, timeoutSeconds(기본 1초) 안에 답이 없어도 실패로 셉니다.",
           "이 장면은 k3s v1.34.2에서 시작 15초 뒤부터 /livez에 답하지 않는 앱의 기록입니다. 프로브는 1초마다 묻습니다. /readyz는 계속 200으로 답해 그동안 파드는 Ready였습니다. 답이 없는 첫 /livez 뒤 3.20초에 새 컨테이너가 시작했습니다.",
         ],
         note: {
@@ -90,7 +90,7 @@ export const STORY: Record<
         title: "의존성은 라이브니스에 넣지 않기",
         scene: "dependency",
         body: [
-          "Kubernetes 문서는 라이브니스 프로브가 교착 상태처럼 복구할 수 없는 실패만 가리켜야 하고, 잘못 구현하면 연쇄 장애로 이어진다고 경고합니다. 앱이 백엔드에 강하게 의존한다면 라이브니스 프로브는 앱 자체만, 레디니스 프로브는 필요한 백엔드까지 확인하라고 권합니다. Spring Boot 문서도 라이브니스 프로브가 외부 시스템에 기대면 DB 하나의 장애로 Kubernetes가 모든 인스턴스를 재시작할 수 있다고 설명합니다.",
+          "Kubernetes 문서는 라이브니스 프로브가 교착 상태처럼 복구할 수 없는 실패만 가리켜야 하고, 잘못 구현하면 [연쇄 장애](cascading-failure)로 이어진다고 경고합니다. 앱이 백엔드에 강하게 의존한다면 라이브니스 프로브는 앱 자체만, 레디니스 프로브는 필요한 백엔드까지 확인하라고 권합니다. Spring Boot 문서도 라이브니스 프로브가 외부 시스템에 기대면 DB 하나의 장애로 Kubernetes가 모든 인스턴스를 재시작할 수 있다고 설명합니다.",
           "이 장면은 파드 3개짜리 디플로이먼트 둘을 같은 의존성에 붙이고, 0초에 의존성을 0개로 줄였다가 40.22초에 되돌린 기록입니다. 라이브니스까지 의존성을 확인한 쪽은 파드마다 4번, 모두 12번 재시작했고, 레디니스만 확인한 쪽은 재시작이 없었습니다. 세 파드가 모두 엔드포인트에서 빠진 시점은 4.93초와 5.89초였고, 의존성이 돌아온 뒤 3.95초와 3.68초에 다시 모두 들어왔습니다. 재시작은 트래픽을 더 빨리 돌려주지 못했습니다.",
         ],
         note: {
@@ -133,7 +133,7 @@ export const STORY: Record<
         scene: "hang",
         body: [
           "A probe is a diagnostic the kubelet performs periodically on a container. It is a form of **health check** that asks an endpoint at a set interval, and based on the results Kubernetes restarts containers or stops sending traffic to containers that are not ready.",
-          "A **liveness probe** determines when to restart a container. The Kubernetes docs give a deadlock as the example, where an application is running but unable to make progress. After failureThreshold (3 by default) failures in a row the kubelet restarts the container, and no answer within timeoutSeconds (1 s by default) counts as a failure.",
+          "A **liveness probe** determines when to restart a container. The Kubernetes docs give a [deadlock](deadlock) as the example, where an application is running but unable to make progress. After failureThreshold (3 by default) failures in a row the kubelet restarts the container, and no answer within timeoutSeconds (1 s by default) counts as a failure.",
           "This scene records, on k3s v1.34.2, an app that stops answering /livez 15 s after it starts. The probe asks every second. /readyz kept answering 200, so the Pod stayed Ready meanwhile. A new container started 3.20 s after the first unanswered /livez.",
         ],
         note: {
@@ -173,7 +173,7 @@ export const STORY: Record<
         title: "Keep dependencies out of liveness",
         scene: "dependency",
         body: [
-          "The Kubernetes docs warn that liveness probes must indicate unrecoverable failures such as a deadlock, and that incorrect implementation can lead to cascading failures. When an app has a strict dependency on back-end services, they suggest a liveness probe that passes when the app itself is healthy and a readiness probe that also checks the back-end services. The Spring Boot docs also say that a liveness probe depending on external systems lets one database failure make Kubernetes restart all application instances.",
+          "The Kubernetes docs warn that liveness probes must indicate unrecoverable failures such as a deadlock, and that incorrect implementation can lead to [cascading failures](cascading-failure). When an app has a strict dependency on back-end services, they suggest a liveness probe that passes when the app itself is healthy and a readiness probe that also checks the back-end services. The Spring Boot docs also say that a liveness probe depending on external systems lets one database failure make Kubernetes restart all application instances.",
           "This scene records two Deployments of 3 Pods on the same dependency, which was scaled to 0 at 0 s and back at 40.22 s. The side whose liveness probe also checked the dependency restarted each Pod 4 times, 12 in all; the side that checked it only in readiness did not restart. All three Pods were out of the endpoints at 4.93 s and 5.89 s, and all were back in 3.95 s and 3.68 s after the dependency returned. Restarting did not bring traffic back any sooner.",
         ],
         note: {

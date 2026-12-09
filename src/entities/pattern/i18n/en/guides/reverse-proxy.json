@@ -20,7 +20,7 @@
       "title": "Google Cloud Application Load Balancer",
       "scenario": "It appends two addresses to X-Forwarded-For: the client's and the load balancer's. Values before them came from the client and are not verified by the load balancer; only the two it appends can be trusted.",
       "sourceLabel": "Google Cloud: External Application Load Balancer overview",
-      "sourceUrl": "https://cloud.google.com/load-balancing/docs/https"
+      "sourceUrl": "https://docs.cloud.google.com/load-balancing/docs/https"
     },
     {
       "title": "Cloudflare",
@@ -59,6 +59,7 @@
     },
     {
       "name": "L4 vs L7 Load Balancer",
+      "slug": "l4-l7-load-balancer",
       "reason": "An L7 load balancer is a reverse proxy that picks the target by looking at the HTTP request. An AWS ALB picks a target group by listener rules and adds X-Forwarded-For, while an NLB, at layer 4, routes each TCP connection to one target for the life of the connection."
     },
     {

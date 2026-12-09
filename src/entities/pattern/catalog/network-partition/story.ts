@@ -102,7 +102,7 @@ export const STORY: Record<
         title: "한 방향만 끊기기",
         scene: "simplex",
         body: [
-          "**단방향 분할**은 한 방향으로는 패킷이 가고 반대 방향으로는 가지 않는 분할입니다. 같은 연구에서 2%로 가장 드물었고, 주로 UDP 기반 프로토콜을 혼란스럽게 했습니다. HDFS에서는 하트비트는 보내지만 요청은 받지 못하는 데이터 노드가 정상으로 취급됐습니다.",
+          "**단방향 분할**은 한 방향으로는 패킷이 가고 반대 방향으로는 가지 않는 분할입니다. 같은 연구에서 2%로 가장 드물었고, 주로 UDP 기반 프로토콜을 혼란스럽게 했습니다. HDFS에서는 [하트비트](heartbeat)는 보내지만 요청은 받지 못하는 데이터 노드가 정상으로 취급됐습니다.",
           "이 장면은 리더 e1이 e2에서 오는 패킷만 버린 실행입니다. e1이 보내는 패킷은 e2에 닿습니다. 그래도 e2는 약 1.3초 뒤 리더를 잃었고, e2로 보낸 PUT은 7초 타임아웃까지 답이 없었습니다. 차단을 풀고도 e2가 리더를 다시 찾기까지 5.2초가 걸렸습니다.",
           "etcd 멤버는 UDP가 아니라 TCP 위의 HTTP로 서로 통신합니다. TCP는 받는 쪽의 확인 응답이 돌아와야 보낸 데이터를 전달된 것으로 봅니다. 이 실행에서는 한 방향만 막아도, 막힌 동안의 결과가 양방향을 끊은 부분 분할과 같았습니다.",
         ],
@@ -221,7 +221,7 @@ export const STORY: Record<
         title: "One direction is cut",
         scene: "simplex",
         body: [
-          "In a **simplex partition** traffic flows in one direction but not in the other. In the same study it was the rarest type at 2%, and it mainly confused UDP-based protocols. In HDFS, a data node that could send heartbeats but could not receive requests was still considered healthy.",
+          "In a **simplex partition** traffic flows in one direction but not in the other. In the same study it was the rarest type at 2%, and it mainly confused UDP-based protocols. In HDFS, a data node that could send [heartbeats](heartbeat) but could not receive requests was still considered healthy.",
           "In this scene leader e1 dropped only the packets coming from e2. Packets from e1 still reached e2. Even so, e2 lost its leader after about 1.3 s, and a put through e2 got no answer before the 7 s timeout. After the drop was removed, e2 took 5.2 s to find its leader again.",
           "etcd members talk to each other over HTTP on TCP, not UDP. TCP counts data as delivered only when the receiver's acknowledgment comes back. In this run, while one direction was blocked, the result was the same as in the two-way partial partition.",
         ],

@@ -38,7 +38,7 @@ export const guide: PatternGuide = {
       scenario:
         "프록시가 요청마다 지표를 냅니다. 받은 요청을 세는 request_total, classification 라벨로 성공과 실패를 나눈 response_total, 첫 바이트까지의 시간을 담은 히스토그램 response_latency_ms입니다. 성공과 실패는 gRPC 상태 코드가 있으면 그것으로, 없으면 HTTP 상태 코드로 나눕니다.",
       sourceLabel: "Linkerd Docs: Proxy Metrics",
-      sourceUrl: "https://linkerd.io/2/reference/proxy-metrics/",
+      sourceUrl: "https://linkerd.io/docs/reference/proxy-metrics/",
     },
     {
       title: "Google SRE: 네 가지 황금 신호",
