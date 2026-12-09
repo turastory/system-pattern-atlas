@@ -58,6 +58,7 @@
     },
     {
       "name": "Snowflake Server",
+      "slug": "snowflake-server",
       "reason": "A server that is difficult to reproduce because of configuration built up by hand. Fowler advises holding the entire operating configuration of the server in an automated recipe and fully automating application deployment, and calls version-controlled recipes for server configuration an important part of continuous delivery."
     }
   ]
