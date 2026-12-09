@@ -1,0 +1,43 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+etcd	v3.6.6
+lab_test	PASS
+lab_same_on_cpu4	true
+lab_deterministic	count=10 cpu=1,2,4 PASS
+etcd_snippet	valid=true heartbeat_ms=100 election_ms=1000
+etcd_election_under_5_heartbeats	valid=false heartbeat_ms=0 election_ms=0 error=--election-timeout[400ms]_should_be_at_least_as_5_times_as_--heartbeat-interval[100ms]
+etcd_election_over_max	valid=false heartbeat_ms=0 election_ms=0 error=--election-timeout[60000ms]_is_too_long,_and_should_be_set_less_than_50000ms
+etcd_heartbeat_zero	valid=false heartbeat_ms=0 election_ms=0 error=--heartbeat-interval_must_be_>0_(set_to_0ms)
+etcd_typo_key	valid=true heartbeat_ms=100 election_ms=1000 error=none
+model	n=3 f=1 quorum=2 inputs=0,1,1 step=one_process_ends_a_phase
+explore_keep_crash_false_r1	states=362 transitions=1449 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=7 longest_undecided=6 longest_bivalent=0
+explore_keep_crash_false_r2	states=1215 transitions=5631 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=8 longest_undecided=12 longest_bivalent=0
+explore_keep_crash_false_r3	states=2385 transitions=11120 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=8 longest_undecided=18 longest_bivalent=0
+explore_keep_crash_false_r4	states=4026 transitions=18611 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=7 longest_undecided=24 longest_bivalent=0
+explore_keep_crash_true_r1	states=856 transitions=3304 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=43 longest_undecided=6 longest_bivalent=0
+explore_keep_crash_true_r2	states=3783 transitions=16847 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=54 longest_undecided=12 longest_bivalent=0
+explore_keep_crash_true_r3	states=7815 transitions=35284 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=60 longest_undecided=18 longest_bivalent=0
+explore_keep_crash_true_r4	states=13331 transitions=60090 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=63 longest_undecided=24 longest_bivalent=0
+explore_coordinator_crash_false_r1	states=395 transitions=1536 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=17 longest_undecided=6 longest_bivalent=0
+explore_coordinator_crash_false_r2	states=2791 transitions=12164 bivalent=70 root_valence=3 agreement_broken=0 undecided_ends=44 longest_undecided=12 longest_bivalent=6
+explore_coordinator_crash_false_r3	states=7439 transitions=33652 bivalent=279 root_valence=3 agreement_broken=0 undecided_ends=44 longest_undecided=18 longest_bivalent=12
+explore_coordinator_crash_false_r4	states=13977 transitions=63332 bivalent=834 root_valence=3 agreement_broken=0 undecided_ends=44 longest_undecided=24 longest_bivalent=18
+explore_coordinator_crash_true_r1	states=922 transitions=3456 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=74 longest_undecided=6 longest_bivalent=0
+explore_coordinator_crash_true_r2	states=7763 transitions=32477 bivalent=157 root_valence=3 agreement_broken=0 undecided_ends=262 longest_undecided=12 longest_bivalent=7
+explore_coordinator_crash_true_r3	states=23137 transitions=102035 bivalent=669 root_valence=3 agreement_broken=0 undecided_ends=304 longest_undecided=18 longest_bivalent=13
+explore_coordinator_crash_true_r4	states=45019 transitions=201201 bivalent=2089 root_valence=3 agreement_broken=0 undecided_ends=316 longest_undecided=24 longest_bivalent=19
+initial_valence_coordinator_r3	000:1,001:1,010:3,011:3,100:3,101:3,110:2,111:2
+keep_bivalent	steps=120 rounds=20 all_bivalent=true decided=false crashes=0 max_wait=2 lookahead_rounds=2
+keep_bivalent_first_18	p0:6,p1:1,p2:1,p0:6,p1:5,p2:2,p0:6,p1:4,p2:1,p0:6,p1:5,p2:2,p0:6,p1:4,p2:1,p0:6,p1:4,p2:3
+keep_bivalent_final	p0=r21/x1/d3,p1=r21/x1/d3,p2=r21/x0/d3
+after_gst_keep_crash_false	states=57 transitions=96 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=0 longest_undecided=3 longest_bivalent=0
+after_gst_keep_crash_true	states=682 transitions=1043 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=4 longest_undecided=18 longest_bivalent=0
+after_gst_coordinator_crash_false	states=57 transitions=96 bivalent=0 root_valence=2 agreement_broken=0 undecided_ends=0 longest_undecided=3 longest_bivalent=0
+after_gst_coordinator_crash_true	states=682 transitions=1043 bivalent=3 root_valence=3 agreement_broken=0 undecided_ends=0 longest_undecided=8 longest_bivalent=1
+timely_p2_crashed_keep	states=25 transitions=32 bivalent=0 root_valence=0 agreement_broken=0 undecided_ends=1 longest_undecided=16 longest_bivalent=0
+timely_p2_crashed_coordinator	states=25 transitions=32 bivalent=0 root_valence=1 agreement_broken=0 undecided_ends=0 longest_undecided=6 longest_bivalent=0
+coin_split	seeds=1000 cap_rounds=64 undecided=0 agreement_broken=0 mean_rounds=4.762 p50=4 p90=9 p99=15 max=21
+coin_split_hist	2:255,3:195,4:158,5:97,6:74,7:63,8:44,9:25,10:24,11:19,12:14,13:9,14:11,15:4,16:4,18:2,19:1,21:1
+keep_split	rounds=50 decided=false steps=300
+snippet_go_test	count=10 cpu=1,2,4 PASS

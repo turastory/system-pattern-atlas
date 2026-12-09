@@ -1,0 +1,67 @@
+{
+  "origin": "The initials of the three authors, Michael Fischer, Nancy Lynch and Michael Paterson. The result was first presented at the 2nd ACM Symposium on Principles of Database Systems in March 1983 and published as Impossibility of Distributed Consensus with One Faulty Process in JACM vol. 32 no. 2, April 1985.",
+  "whenToUse": [
+    "When checking a claim that a consensus protocol always terminates. FLP shows that in a completely asynchronous system every consensus protocol has the possibility of nontermination, even if only one process may stop without warning. In this simulation the scheduler kept the protocol from deciding for 120 steps and 20 rounds without stopping any process.",
+    "When asking whether a timeout affects correctness. The Raft paper requires that safety must not depend on timing, while availability inevitably depends on timing. Dwork, Lynch and Stockmeyer split the conditions of consensus into safety, kept even when the system is asynchronous, and termination, required only once a delay bound eventually holds.",
+    "When explaining the window in which a commit protocol hangs. The FLP paper says the asynchronous commit protocols in use all seem to have a window of vulnerability in which one process being slow or unreachable makes the whole algorithm wait indefinitely, and that it follows from the result that every commit protocol has such a window."
+  ],
+  "whenNotToUse": [
+    "When the model bounds message delay or processing speed. FLP makes no assumptions about the relative speeds of processes or message delays, assumes no synchronized clocks so time-outs can't be used, and assumes a process can't tell whether another has died or is just slow. The paper notes that solutions are known for the synchronous case.",
+    "When citing it as proof that consensus can't be done in practice. The paper's conclusion says the results do not show that such problems cannot be solved in practice, but point to the need for models that better reflect realistic timing and for less stringent requirements. Its example is requiring termination only with probability 1.",
+    "When nodes may send false messages. FLP does not consider Byzantine failures and assumes the message system delivers every message correctly and exactly once. False messages are the subject of the Byzantine Generals Problem."
+  ],
+  "cases": [
+    {
+      "title": "Paxos Made Simple: electing a proposer needs randomness or real time",
+      "scenario": "Two proposers raising their numbers in turn can keep any proposal from being chosen. Progress therefore needs a distinguished proposer. Lamport writes that by the FLP result a reliable election algorithm must use either randomness or real time, for example timeouts, and that safety is ensured regardless of the election's success.",
+      "sourceLabel": "Lamport, Paxos Made Simple (2001), section 2.4",
+      "sourceUrl": "https://lamport.azurewebsites.net/pubs/paxos-simple.pdf"
+    },
+    {
+      "title": "Raft: broadcastTime ≪ electionTimeout ≪ MTBF",
+      "scenario": "Raft elects and keeps a steady leader as long as the system meets this timing requirement. If message exchanges take longer than the typical time between server crashes, candidates do not stay up long enough to win, and without a steady leader Raft cannot make progress.",
+      "sourceLabel": "Ongaro and Ousterhout, In Search of an Understandable Consensus Algorithm (2014), section 5.6",
+      "sourceUrl": "https://raft.github.io/raft.pdf"
+    },
+    {
+      "title": "etcd: tuning heartbeat-interval and election-timeout",
+      "scenario": "etcd exposes the heartbeat interval and the election timeout as settings. The first is how often the leader tells followers it is still the leader; the second is how long a follower goes without a heartbeat before trying to become leader. The defaults are 100 ms and 1000 ms; the election timeout should be at least 10 times the round-trip time, with an upper limit of 50000 ms.",
+      "sourceLabel": "etcd docs v3.6: Tuning",
+      "sourceUrl": "https://etcd.io/docs/v3.6/tuning/"
+    },
+    {
+      "title": "CometBFT: only the wait for a proposal assumes timing",
+      "scenario": "Validators wait a small amount of time for the proposer's block before voting to move to the next round. The docs say this reliance on a timeout makes Tendermint consensus a weakly synchronous algorithm rather than an asynchronous one, while the rest of the algorithm is asynchronous.",
+      "sourceLabel": "CometBFT v0.38 docs: What is CometBFT",
+      "sourceUrl": "https://github.com/cometbft/cometbft/blob/v0.38.x/docs/introduction/README.md"
+    },
+    {
+      "title": "PBFT: safety without synchrony, liveness with a weak synchrony assumption",
+      "scenario": "PBFT does not rely on synchrony for safety and therefore must rely on it for liveness. Castro and Liskov write that otherwise it could implement consensus in an asynchronous system, which FLP shows is not possible. Their assumption is that message delay does not grow faster than time indefinitely.",
+      "sourceLabel": "Castro and Liskov, Practical Byzantine Fault Tolerance (OSDI 1999)",
+      "sourceUrl": "https://css.csail.mit.edu/6.824/2014/papers/castro-practicalbft.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Paxos",
+      "slug": "paxos",
+      "reason": "A consensus algorithm that accepts FLP. It keeps safety whatever the timing and leaves progress to electing a single proposer, an election that needs randomness or timeouts."
+    },
+    {
+      "name": "Raft",
+      "slug": "raft",
+      "reason": "Gets progress from a timing assumption, the election timeout. The paper says safety does not depend on timing; only availability depends on broadcastTime ≪ electionTimeout ≪ MTBF."
+    },
+    {
+      "name": "Heartbeat",
+      "slug": "heartbeat",
+      "reason": "Brings back, with a timeout, the failure detection the FLP model leaves out. FLP assumes a process can't tell a dead process from a slow one; etcd starts an election when it hears no heartbeat for election-timeout."
+    },
+    {
+      "name": "Byzantine Generals Problem",
+      "slug": "byzantine-generals",
+      "reason": "Another limit of consensus. FLP is about one crash and asynchrony; the Byzantine Generals Problem is about false messages. The FLP paper contrasts its result with the synchronous case, the Byzantine Generals problem, for which solutions are known."
+    }
+  ]
+}

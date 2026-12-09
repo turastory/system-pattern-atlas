@@ -1,0 +1,5 @@
+{
+  "summary": "In an asynchronous system where even one process may crash, no deterministic consensus protocol is guaranteed to terminate.",
+  "description": "The result of Fischer, Lynch and Paterson (1985): with no bound on process speeds or message delays, no clocks to time out on and no way to tell a crashed process from a slow one, every consensus protocol has a run that never decides, even if only one process may stop. It does not say consensus can't keep its safety, nor that it can't be solved in practice: Paxos and Raft never decide two values and get progress from timeouts and leader election, and randomized protocols terminate with probability 1. Local runs in go test explore a three-process model exhaustively, run the proof's scheduler for 120 steps without a decision, compare coin flips with timeouts after stabilization, and validate an etcd timing config with etcd's own loader.",
+  "aliases": ["FLP", "FLP result", "Fischer Lynch Paterson"]
+}

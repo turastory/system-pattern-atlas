@@ -1,0 +1,18 @@
+# One member of a 3-member etcd v3.6 cluster. etcd runs Raft, which keeps its answers correct
+# whatever the timing and needs timing only to make progress: a follower that hears no heartbeat
+# for election-timeout starts an election. That timeout is the timing assumption FLP says a
+# consensus system must add to be sure to decide.
+name: e1
+data-dir: /var/lib/etcd
+listen-peer-urls: http://0.0.0.0:2380
+listen-client-urls: http://0.0.0.0:2379
+initial-advertise-peer-urls: http://10.0.0.11:2380
+advertise-client-urls: http://10.0.0.11:2379
+initial-cluster: e1=http://10.0.0.11:2380,e2=http://10.0.0.12:2380,e3=http://10.0.0.13:2380
+initial-cluster-state: new
+
+# The etcd tuning guide: heartbeat about the round-trip time between members, election timeout
+# at least 10 times the round-trip time. etcd refuses an election timeout under 5 heartbeats or
+# over 50000 ms.
+heartbeat-interval: 100
+election-timeout: 1000

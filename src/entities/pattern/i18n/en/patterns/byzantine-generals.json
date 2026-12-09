@@ -1,0 +1,11 @@
+{
+  "summary": "With oral messages, tolerating m traitors who may send false messages needs at least 3m+1 generals.",
+  "description": "The problem of Lamport, Shostak and Pease (1982): a commander sends an order to lieutenants, some generals may be traitors who send anything, and the loyal lieutenants must obey the same order, which is the commander's when he is loyal. With oral messages it is solvable only if more than two-thirds of the generals are loyal, so three generals can't handle one traitor; the OM(m) algorithm works with 3m+1 generals at a cost in messages that grows with every extra traitor, and unforgeable signed messages work with any number. Crash-only consensus such as Raft needs 2f+1 nodes; Byzantine fault tolerant systems such as PBFT and CometBFT need 3f+1 or more than 2/3 of the voting power. Local runs in go test try every traitor strategy against OM(1) and SM(1), search every one-relay rule for three generals, count OM(m)'s messages, and check a CometBFT genesis file and vote tally with CometBFT's own code.",
+  "aliases": [
+    "Byzantine fault",
+    "Byzantine fault tolerance",
+    "BFT",
+    "oral messages algorithm",
+    "OM(m)"
+  ]
+}
