@@ -6,7 +6,10 @@ import { describe, expect, it } from "vitest";
 import { PATTERNS } from "@/entities/pattern/catalog";
 import { GROUPS, KEYWORDS } from "@/entities/pattern/catalog/generated/taxonomy";
 import { ROADMAP_TOPICS } from "@/entities/pattern/catalog/roadmap";
-import { roadmapEntryAnchor } from "@/entities/pattern/catalog/roadmapLinks";
+import {
+  roadmapEntryAnchor,
+  roadmapEntryDestination,
+} from "@/entities/pattern/catalog/roadmapLinks";
 import { patternPath } from "@/entities/pattern/model/pattern";
 
 import { routes } from "@/app/router/routes";
@@ -28,6 +31,9 @@ async function renderDetailAt(path: string) {
 const PLANNED = ROADMAP_TOPICS.flatMap((topic) =>
   topic.entries.map((entry) => ({ topic, entry })),
 ).findLast(({ entry }) => entry.priority !== "완료");
+const WRITTEN = ROADMAP_TOPICS.flatMap((topic) =>
+  topic.entries.map((entry) => ({ topic, entry })),
+).find(({ topic, entry }) => roadmapEntryDestination(topic, entry).href);
 
 describe("catalog page", () => {
   it("counts every collected keyword once and the written entries as published", () => {
@@ -86,13 +92,30 @@ describe("catalog page", () => {
 
 describe("roadmap", () => {
   it("lists planned keywords with their stage and links written entries to their pages", async () => {
-    if (!PLANNED) throw new Error("No planned keyword");
-    renderAt(`/roadmap?category=${PLANNED.topic.id}`);
-    const row = document.getElementById(roadmapEntryAnchor(PLANNED.topic, PLANNED.entry));
-    expect(row).not.toBeNull();
-    expect(
-      within(row as HTMLElement).getByText(`준비 중 · ${PLANNED.entry.priority}`),
-    ).toBeInTheDocument();
+    if (!WRITTEN) throw new Error("No written entry");
+    const { unmount } = render(
+      <RouterProvider
+        router={createMemoryRouter(routes, {
+          initialEntries: [`/roadmap?category=${WRITTEN.topic.id}`],
+        })}
+      />,
+    );
+    const written = document.getElementById(roadmapEntryAnchor(WRITTEN.topic, WRITTEN.entry));
+    expect(written).not.toBeNull();
+    expect(within(written as HTMLElement).getByRole("link")).toHaveAttribute(
+      "href",
+      roadmapEntryDestination(WRITTEN.topic, WRITTEN.entry).href,
+    );
+    unmount();
+    // Planned rows show their stage (checked while any keyword is still planned).
+    if (PLANNED) {
+      renderAt(`/roadmap?category=${PLANNED.topic.id}`);
+      const row = document.getElementById(roadmapEntryAnchor(PLANNED.topic, PLANNED.entry));
+      expect(row).not.toBeNull();
+      expect(
+        within(row as HTMLElement).getByText(`준비 중 · ${PLANNED.entry.priority}`),
+      ).toBeInTheDocument();
+    }
   });
 });
 
