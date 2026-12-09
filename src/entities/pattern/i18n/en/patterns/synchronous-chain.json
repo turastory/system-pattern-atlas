@@ -1,0 +1,11 @@
+{
+  "summary": "One request passes through several services synchronously, one after another, and availability falls as a product.",
+  "description": "An antipattern where answering one request takes a line of synchronous calls: one service calls the next and waits, which calls the next and waits. Every step must succeed, so the request's availability is close to the product of the steps', and every step's latency adds up, slow calls included. Microsoft's .NET microservices guide calls such a chain of requests an anti-pattern and advises asynchronous messaging or integration events instead. A seeded simulation inside go test sends 100,000 requests through 1, 2, 4 and 8 services at 99.9% availability each, as a chain, as a parallel fan-out and with asynchronous messaging.",
+  "aliases": [
+    "deep call chain",
+    "synchronous call chain",
+    "chained synchronous calls",
+    "HTTP request chain",
+    "request chain"
+  ]
+}

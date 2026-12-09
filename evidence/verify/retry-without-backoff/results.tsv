@@ -1,0 +1,23 @@
+date	2026-12-09
+go	go1.26.0
+cpu	Apple M4 Pro
+aws_sdk_go_v2	v1.49.1
+aws_sdk_go_v2_config	v1.33.28
+lab_test	PASS
+lab_same_on_cpu4	true
+lab_deterministic	count=10 cpu=1,2,4 PASS
+config	seed=1 tick_ms=10 duration_ms=10000 arrivals_per_sec=300 capacity_per_sec=1000 queue_limit=200 attempt_timeout_ms=100 deadline_ms=5000 window_ms=100
+policy	fixed_ms=100 base_ms=20 cap_ms=1000 quota_tokens=500 retry_cost=14
+run_blip	outage_ms=1000-1050 requests=3000 succeeded=3000 gave_up=0 refused=0 unfinished=0 attempts=3045 wasted=0 peak_per_sec=750 recovered_at_ms=1080 p99_ms=10
+run_now	outage_ms=1000-2000 requests=3000 succeeded=400 gave_up=1100 refused=0 unfinished=1500 attempts=867090 wasted=7900 peak_per_sec=142790 recovered_at_ms=-1 p99_ms=1000
+run_fixed	outage_ms=1000-2000 requests=3000 succeeded=438 gave_up=1062 refused=0 unfinished=1500 attempts=86596 wasted=7862 peak_per_sec=14500 recovered_at_ms=-1 p99_ms=1080
+run_jitter	outage_ms=1000-2000 requests=3000 succeeded=3000 gave_up=0 refused=0 unfinished=0 attempts=4733 wasted=0 peak_per_sec=2250 recovered_at_ms=2980 p99_ms=1360
+run_long_jitter	outage_ms=1000-4000 requests=3000 succeeded=452 gave_up=1048 refused=0 unfinished=1500 attempts=31665 wasted=5848 peak_per_sec=4730 recovered_at_ms=-1 p99_ms=3050
+run_long_quota	outage_ms=1000-4000 requests=3000 succeeded=2100 gave_up=0 refused=900 unfinished=0 attempts=3035 wasted=0 peak_per_sec=610 recovered_at_ms=4000 p99_ms=10
+aws_config_valid	retry_mode=standard max_attempts=3
+aws_broken_mode_immediate	rejected: error fetching config from profile, default, failed to load retry_mode from shared config, unknown RetryMode, immediate
+aws_broken_attempts_word	rejected: error fetching config from profile, default, failed to load max_attempts from shared config, invalid value max_attempts=three, expect integer
+aws_zero_attempts	accepted max_attempts=0
+aws_quota	max_attempts=3 retries_until_refused=35
+snippet_go_test	count=10 cpu=1,2,4 PASS
+config_sha256	cf80f17a94927befe58b3d0640eae5f3f6be6658b45c853ee92095922b25c790

@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "When a retry loop has no wait, or always the same wait. The Azure Architecture Center writes that when a service becomes unavailable or busy, frequent client retries can prevent the service from recovering and worsen the problem. In this simulation, with a one-second outage, clients that retried right away pushed attempts to about 143 times the capacity.",
+    "When load on a dependency stays high after the outage is over. Marc Brooker writes that retries can delay recovery by keeping the load high long after the original issue is resolved. In this simulation the queue filled with attempts their clients had already given up on; with immediate retries the server threw away 7,900 of the attempts it served and did not recover by 10 s.",
+    "When the same request from one client shows up again and again at short intervals. Azure says to look on the client side for very long response times and telemetry of repeated connection retries, and on the service side for several requests from one client within a short period. Recording retries and attempts per request as metrics makes them visible during an incident."
+  ],
+  "whenNotToUse": [
+    "When a brief transient error is sent once more right away. The problem is sending at the same rate while the failure lasts. In this simulation a 50 ms blip with immediate retries still completed all 3,000 requests, with only 45 extra attempts.",
+    "When backoff is taken to settle the retry problem. In this simulation, once the outage lasted 3 s, exponential backoff with jitter capped at 1 s did not recover by 10 s. Brooker writes that if each of five layers retries independently, the load on the database increases 243x; he limits retries with a token bucket, and for low-cost operations AWS's best practice is to retry at a single point in the stack.",
+    "When the request itself is the cause of the failure. Then the question is whether to retry at all, not how long to wait. Azure writes that retrying an error that indicates an invalid request, such as 400 Bad Request, likely won't help."
+  ],
+  "cases": [
+    {
+      "title": "AWS, December 2021 in us-east-1: clients that did not back off",
+      "scenario": "Clients that could not back off kept the network congested. An automated activity to scale capacity triggered an unexpected behavior from a large number of clients inside the internal network, and a surge of connections followed. Higher latency led to even more connection attempts and retries and to persistent congestion on the networking devices, and a latent issue prevented these clients from adequately backing off. AWS immediately disabled the scaling activities and planned to deploy a fix for the issue within two weeks.",
+      "sourceLabel": "AWS: Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region",
+      "sourceUrl": "https://aws.amazon.com/message/12721/"
+    },
+    {
+      "title": "Azure Architecture Center: diagnosing a retry storm",
+      "scenario": "The antipattern is a client that retries immediately and keeps retrying forever. In the diagnosis example Application Insights shows over 21,000 failed connection attempts to a dependency within a short time, and a Front Door access log query finds one IP with 81,608 connections in an hour. The fixes are limiting the number and duration of retries, increasing the wait, a circuit breaker, and honoring the retry-after header.",
+      "sourceLabel": "Azure Architecture Center: Retry Storm antipattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/retry-storm/"
+    },
+    {
+      "title": "Kubernetes CrashLoopBackOff",
+      "scenario": "The kubelet puts an exponential backoff on container restarts. It restarts exited containers with an exponential backoff delay (10s, 20s, 40s, ...) capped at 300 seconds (5 minutes). The docs say the delay prevents rapid, repeated restart attempts from overloading the system. Once a container has run for 10 minutes without problems, the kubelet resets the backoff timer.",
+      "sourceLabel": "Kubernetes docs: Pod Lifecycle",
+      "sourceUrl": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/"
+    },
+    {
+      "title": "gRPC connection backoff",
+      "scenario": "gRPC does not retry a failed connection immediately. This avoids flooding the network or the server with requests. The wait starts at 1 second, is multiplied by 1.6 after each failure, and has a 120-second cap and a jitter of 0.2.",
+      "sourceLabel": "gRPC: Connection Backoff Protocol",
+      "sourceUrl": "https://github.com/grpc/grpc/blob/master/doc/connection-backoff.md"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Exponential Backoff",
+      "slug": "exponential-backoff",
+      "reason": "Grows the wait exponentially with each failure instead of retrying at once. In this simulation, together with jitter, it cut the attempts in a one-second outage from 867,090 to 4,733."
+    },
+    {
+      "name": "Jitter",
+      "slug": "jitter",
+      "reason": "Keeps clients that failed at the same moment from retrying at the same moment. Brooker writes that when failures are caused by overload or contention, backing off alone often doesn't help as much as it seems like it should."
+    },
+    {
+      "name": "Retry Budget",
+      "slug": "retry-budget",
+      "reason": "Caps the total of retries in a long outage. In this simulation, adding an AWS SDK style retry quota recovered the moment a three-second outage ended."
+    },
+    {
+      "name": "Retry-After",
+      "slug": "retry-after",
+      "reason": "When the server says when to come back, use that value instead of a computed wait. Azure says that if the server provides a retry-after header, don't retry until that time passes."
+    },
+    {
+      "name": "Retry Storm",
+      "slug": "retry-storm",
+      "reason": "What retries without backoff grow into during an outage. When several layers each retry, attempts multiply at every layer."
+    }
+  ]
+}

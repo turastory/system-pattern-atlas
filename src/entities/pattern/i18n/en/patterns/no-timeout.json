@@ -1,0 +1,5 @@
+{
+  "summary": "Calls go through a client whose default is to wait forever, and threads and connections stay tied up.",
+  "description": "An antipattern of making remote calls through a client with no timeout, often because the default is none: Go's http.DefaultClient has Timeout 0, Python Requests waits unless a timeout is given, and gRPC sets no deadline by default. When a dependency stops answering, every call to it holds its goroutine or thread, its connection and its memory for as long as it waits, and a bounded worker pool stops once every worker waits. A local run inside go test calls a real httptest server that never answers, with 100 callers and with a pool of 10 workers, without a timeout, with Client.Timeout and with a context deadline, and has grpc-go apply a gRPC service config timeout.",
+  "aliases": ["infinite wait", "default timeout", "missing timeout", "no deadline", "hanging call"]
+}

@@ -1,0 +1,10 @@
+{
+  "summary": "Building an HTTP or database client per request instead of once and sharing it, until sockets and connections run out.",
+  "description": "An antipattern where an object meant to be created once and shared, such as an HTTP client or a database client, is created again for every request. Each new client brings its own connection pool, so every request opens a new TCP (and TLS) connection, and the old one stays open or lingers in TIME_WAIT until ports, sockets or the server's connections run out. The fix is one thread-safe client built at startup and passed to the code that calls out, with its pool sized for the concurrent requests. Recorded local runs on one machine send 1,000 requests to a test server with a new Go http.Client per request, the same with the idle connection closed, and one shared client, and benchmark the cost of a request over HTTP and TLS.",
+  "aliases": [
+    "client per request",
+    "new HttpClient per request",
+    "socket exhaustion",
+    "port exhaustion"
+  ]
+}

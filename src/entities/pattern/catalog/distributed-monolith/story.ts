@@ -31,6 +31,7 @@ export const STORY: Record<
         term: "동기 호출",
         gloss:
           "응답을 받을 때까지 요청이 기다리는 호출입니다. 경로의 서비스가 모두 살아 있어야 답합니다.",
+        slug: "synchronous-chain",
       },
       {
         term: "바운디드 컨텍스트",
@@ -138,6 +139,7 @@ export const STORY: Record<
         term: "Synchronous call",
         gloss:
           "A call where the request waits for the answer; it succeeds only if every service on the path is up.",
+        slug: "synchronous-chain",
       },
       {
         term: "Bounded context",

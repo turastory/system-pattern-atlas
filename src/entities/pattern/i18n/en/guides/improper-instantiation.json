@@ -1,0 +1,65 @@
+{
+  "whenToUse": [
+    "When a handler or request function builds its own client. The Go net/http docs say a Client's Transport has cached TCP connections, so Clients should be reused instead of created as needed. In the recorded local run a new client for each of 1,000 requests made the server accept 1,000 new connections, all still open afterwards.",
+    "When errors from exhausted sockets, ports or file handles grow with load. The Azure Architecture Center says to suspect this antipattern when a drop in throughput or a higher error rate comes with exceptions that indicate resource exhaustion and with more memory use and garbage collection. In the recorded local run even closing the connection after each request left 1,000 client-side sockets in TIME_WAIT in netstat.",
+    "When a connection is expensive to open, as with TLS. A new connection per request pays that cost on every request. In the recorded local run one TLS request took 1.52 ms with a new client per request and 54 µs with a shared client."
+  ],
+  "whenNotToUse": [
+    "When the class is not designed to be shared. Azure writes that if a class isn't shareable (not thread-safe), this antipattern doesn't apply. Objects shared across requests must be thread-safe.",
+    "When sharing is read as holding one connection for a long time. Azure writes that scarce resources such as database connections should not be held onto. What gets shared is a pool with a cap, not one connection; pgx sets the pool's maximum with pool_max_conns.",
+    "When sharing the client is taken to be the whole fix. When concurrent requests outnumber the idle slots, a shared client still closes and reopens connections. In the recorded local run 50 goroutines sending 1,000 requests through a shared client with the default MaxIdleConnsPerHost of 2 opened 121 to 262 new connections; with 64 they opened 50 to 61."
+  ],
+  "cases": [
+    {
+      "title": "Azure Architecture Center: an HttpClient per request",
+      "scenario": "An HttpClient per request ran out of sockets in a load test. The page says its example, which creates an HttpClient for each request, might exhaust the web server's sockets under heavy load, resulting in SocketException errors. In a load test up to 100 concurrent users, requests per second stopped rising at about 30 users and HTTP 500 errors began; telemetry showed the system running out of socket resources. With a shared instance the system handled up to 500 requests per second and the average response time was cut in half.",
+      "sourceLabel": "Azure Architecture Center: Improper Instantiation antipattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/improper-instantiation/"
+    },
+    {
+      "title": ".NET guidelines for using HttpClient",
+      "scenario": "The guidelines say not to create and dispose an HttpClient per request. Each instance contains a connection pool, and with a high request rate the operating system's available ports might be exhausted. A long-lived client resolves DNS only when it creates a connection, so the guidelines advise a static or singleton HttpClient with PooledConnectionLifetime, or short-lived clients created by IHttpClientFactory.",
+      "sourceLabel": "Microsoft Learn: Guidelines for using HttpClient",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/fundamentals/networking/http/httpclient-guidelines"
+    },
+    {
+      "title": "AWS Lambda: execution environment reuse",
+      "scenario": "SDK clients and database connections are initialized outside the function handler. Subsequent invocations processed by the same execution environment can reuse them. The same page adds that the execution environment should not store user data or other information with security implications.",
+      "sourceLabel": "AWS Lambda Developer Guide: Best practices",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html"
+    },
+    {
+      "title": "Cloud Run functions: reuse objects through global variables",
+      "scenario": "API client objects are cached in global scope. Cloud Run functions often recycles the execution environment of a previous invocation, so a value declared in global scope can be reused in later invocations. The page calls caching network connections, library references and API client objects in global scope particularly important. There is no guarantee that state is preserved for the next invocation.",
+      "sourceLabel": "Google Cloud: Cloud Run functions best practices",
+      "sourceUrl": "https://docs.cloud.google.com/run/docs/tips/functions-best-practices"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Singleton",
+      "slug": "singleton",
+      "reason": "Keeps one HTTP client or DB pool per process and shares it. In Go, sync.OnceValue builds it once on first use."
+    },
+    {
+      "name": "Dependency Injection",
+      "slug": "dependency-injection",
+      "reason": "Hands the one client built at startup to the code that uses it. That is easier to swap in tests than a global variable."
+    },
+    {
+      "name": "Connection Pooling",
+      "slug": "connection-pooling",
+      "reason": "Borrows an open connection instead of opening one per request. The pool lives inside the client, so the client has to be shared for the pool to be shared."
+    },
+    {
+      "name": "HTTP Keep-Alive",
+      "slug": "http-keep-alive",
+      "reason": "Keeps the connection open after the response so the next request skips the handshake. A new client per request never finds the connection the last one left open."
+    },
+    {
+      "name": "Connection Pool Exhaustion",
+      "slug": "connection-pool-exhaustion",
+      "reason": "The failure where a pool is full and requests wait for a connection. With a new pool per request, the cap set on each pool no longer bounds the process."
+    }
+  ]
+}

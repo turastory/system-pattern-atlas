@@ -1,0 +1,63 @@
+{
+  "whenToUse": [
+    "When a service must call another service synchronously before it can answer. Microsoft's .NET microservices guide writes that if you need to make an HTTP request to other microservices to provide a response to a client application, you have an architecture that won't be resilient when some microservices fail. In this simulation, requests through 8 services with 99.9% availability each succeeded only 99.16% of the time.",
+    "When spans in a trace nest deeply across services. The OpenTelemetry docs explain that traces show the full path a request takes, and that child spans nest under a parent span ID. Each span has start and end timestamps, so the depth of the chain and the time of each step read off together.",
+    "When every service meets its objective but the front end misses its own. A chain's success rate is close to the product of its steps' rates. In this entry's Prometheus rules example, four services at 99.9% multiply to 99.6%, below a 99.9% objective, and the alert fired in the promtool test."
+  ],
+  "whenNotToUse": [
+    "When a client app queries data for a live UI. The Microsoft guide writes that request/response communication is especially well suited for querying data for a real-time UI from client apps, and that you will probably use it for most queries in a microservice architecture. The anti-pattern is when serving that request sets off another line of synchronous calls behind the service.",
+    "When the answer must contain a downstream service's result. The Microsoft guide itself says to go asynchronous if possible, and microservices.io notes that request/reply-style communication is more complex over messaging. Calls that stay in a chain get a timeout and, as in the Google SRE book, pass the original request's deadline on to downstream RPCs.",
+    "When calling in parallel looks like the fix. A fan-out shortens the wait, but every service must still succeed before there is an answer. In this simulation p50 for 8 services fell from 48.07 ms to 12.78 ms, but the success rate was 99.16% for both and p99 stayed at 112.52 ms."
+  ],
+  "cases": [
+    {
+      "title": "Netflix Hystrix: availability with 30 dependencies",
+      "scenario": "Availability falls as a product as dependencies grow. The Hystrix documentation works out that an application depending on 30 services with 99.99% uptime each gets 99.7%: 3,000,000 failures in 1 billion requests and more than 2 hours of downtime a month. It also writes that with high-volume traffic, a single backend dependency becoming latent can cause all resources to become saturated in seconds on all servers.",
+      "sourceLabel": "Netflix/Hystrix wiki: Home",
+      "sourceUrl": "https://github.com/Netflix/Hystrix/wiki"
+    },
+    {
+      "title": "eShopOnContainers: replicate the attributes you need instead of querying",
+      "scenario": "The ordering service keeps a copy of user data instead of asking for it. In Microsoft's sample application, the identity-api service owns user data in its User entity. The Ordering service does not ask identity-api for it; it stores the few attributes it needs in a Buyer entity that shares the same identity. The guide advises replicating other services' data through integration events, using eventual consistency.",
+      "sourceLabel": "Microsoft Learn: Communication in a microservice architecture",
+      "sourceUrl": "https://learn.microsoft.com/en-us/dotnet/architecture/microservices/architect-microservice-container-applications/communication-in-microservice-architecture"
+    },
+    {
+      "title": "Google SRE: one deadline for the whole RPC tree",
+      "scenario": "Downstream RPCs reuse the original request's deadline. The Google SRE book says that rather than inventing a deadline when sending RPCs to backends, servers should employ deadline propagation. A deadline set high in the stack, for example in the frontend, becomes the same absolute deadline for the whole tree of RPCs from the initial request. It warns that no deadline or an extremely high one lets short-term problems that have long since passed keep consuming server resources until the server restarts.",
+      "sourceLabel": "Google SRE Book: Addressing Cascading Failures",
+      "sourceUrl": "https://sre.google/sre-book/addressing-cascading-failures/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Queue-Based Load Leveling",
+      "slug": "queue-based-load-leveling",
+      "reason": "Moves work the answer does not need behind a queue. In this simulation, answering after the entry service and the broker alone gave a 99.80% answer success rate though 8 services took part."
+    },
+    {
+      "name": "Deadline Propagation",
+      "slug": "deadline-propagation",
+      "reason": "Puts an end to the wait of the chains that remain. The Google SRE book has the whole tree of RPCs from an initial request share the same absolute deadline."
+    },
+    {
+      "name": "Circuit Breaker",
+      "slug": "circuit-breaker",
+      "reason": "Once a step in the chain keeps failing, later calls return an error without calling it. That shortens the time a slow dependency ties up its callers' resources."
+    },
+    {
+      "name": "Cascading Failure",
+      "slug": "cascading-failure",
+      "reason": "In a synchronous call chain, delay in one downstream service ties up every service above it. The Hystrix documentation writes that one latent dependency can saturate all resources on all servers in seconds."
+    },
+    {
+      "name": "Chatty I/O",
+      "slug": "chatty-io",
+      "reason": "A calling style that tends to come with chains. The Microsoft guide writes that a direct conversion from in-process method calls into RPC calls to services causes chatty, inefficient communication that won't perform well in distributed environments."
+    },
+    {
+      "name": "Synchronous I/O",
+      "reason": "A similar name for a different problem. A synchronous call chain is about the structure of calls between services; synchronous I/O is about I/O that blocks a thread. The Microsoft guide also notes that calling HTTP from asynchronous code that does not block a thread leaves the protocol synchronous."
+    }
+  ]
+}

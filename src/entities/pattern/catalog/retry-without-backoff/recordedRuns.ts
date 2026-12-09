@@ -1,0 +1,110 @@
+// Values copied from the recorded runs in evidence/verify/retry-without-backoff/results.tsv
+// (research/verify/retry-without-backoff/run.sh, 2026-12-09). A simulation, not a measurement:
+// the Go snippet's model (300 requests a second against a server that serves 1,000 a second, a
+// queue of 200, a 100 ms attempt timeout, 10 ms ticks on a virtual clock, mulberry32 seed 1 for
+// jitter), run with go test on one machine. recordedRuns.test.ts checks every value against that
+// file and replays the runs with the TypeScript snippet.
+
+export const RECORDED = {
+  date: "2026-12-09",
+  go: "go1.26.0",
+  awsSdkGoV2: "v1.49.1",
+  awsSdkGoV2Config: "v1.33.28",
+  config: {
+    seed: 1,
+    tickMs: 10,
+    durationMs: 10_000,
+    arrivalsPerSec: 300,
+    capacityPerSec: 1_000,
+    queueLimit: 200,
+    attemptTimeoutMs: 100,
+    deadlineMs: 5_000,
+    windowMs: 100,
+  },
+  policy: { fixedMs: 100, baseMs: 20, capMs: 1_000, quotaTokens: 500, retryCost: 14 },
+  runs: {
+    blip: {
+      outageMs: [1_000, 1_050],
+      requests: 3_000,
+      succeeded: 3_000,
+      gaveUp: 0,
+      refused: 0,
+      unfinished: 0,
+      attempts: 3_045,
+      wasted: 0,
+      peakPerSec: 750,
+      recoveredAtMs: 1_080,
+      p99Ms: 10,
+    },
+    now: {
+      outageMs: [1_000, 2_000],
+      requests: 3_000,
+      succeeded: 400,
+      gaveUp: 1_100,
+      refused: 0,
+      unfinished: 1_500,
+      attempts: 867_090,
+      wasted: 7_900,
+      peakPerSec: 142_790,
+      recoveredAtMs: -1,
+      p99Ms: 1_000,
+    },
+    fixed: {
+      outageMs: [1_000, 2_000],
+      requests: 3_000,
+      succeeded: 438,
+      gaveUp: 1_062,
+      refused: 0,
+      unfinished: 1_500,
+      attempts: 86_596,
+      wasted: 7_862,
+      peakPerSec: 14_500,
+      recoveredAtMs: -1,
+      p99Ms: 1_080,
+    },
+    jitter: {
+      outageMs: [1_000, 2_000],
+      requests: 3_000,
+      succeeded: 3_000,
+      gaveUp: 0,
+      refused: 0,
+      unfinished: 0,
+      attempts: 4_733,
+      wasted: 0,
+      peakPerSec: 2_250,
+      recoveredAtMs: 2_980,
+      p99Ms: 1_360,
+    },
+    longJitter: {
+      outageMs: [1_000, 4_000],
+      requests: 3_000,
+      succeeded: 452,
+      gaveUp: 1_048,
+      refused: 0,
+      unfinished: 1_500,
+      attempts: 31_665,
+      wasted: 5_848,
+      peakPerSec: 4_730,
+      recoveredAtMs: -1,
+      p99Ms: 3_050,
+    },
+    longQuota: {
+      outageMs: [1_000, 4_000],
+      requests: 3_000,
+      succeeded: 2_100,
+      gaveUp: 0,
+      refused: 900,
+      unfinished: 0,
+      attempts: 3_035,
+      wasted: 0,
+      peakPerSec: 610,
+      recoveredAtMs: 4_000,
+      p99Ms: 10,
+    },
+  },
+  /** aws-config.ini loaded by aws-sdk-go-v2 config, and the standard retryer's quota. */
+  aws: { retryMode: "standard", maxAttempts: 3, retriesUntilRefused: 35 },
+} as const;
+
+export type RunName = keyof typeof RECORDED.runs;
+export const RUN_NAMES = Object.keys(RECORDED.runs) as RunName[];

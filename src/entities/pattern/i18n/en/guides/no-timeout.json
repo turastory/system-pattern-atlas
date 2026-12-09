@@ -1,0 +1,70 @@
+{
+  "whenToUse": [
+    "When remote calls go through a client left at its defaults. Go's http.DefaultClient is declared as &Client{}, so its Timeout is 0, and zero means no timeout. In Python Requests, requests do not time out unless a timeout value is set explicitly, and gRPC sets no deadline by default. In this local run, all 100 callers of a server that never answered stayed in flight.",
+    "When in-flight requests, open connections or goroutines keep growing. By Little's law the average number of items in a system is the arrival rate times the average time each spends there, so with no bound on that time there is no bound on the number in flight. In this local run, 100 callers held 100 server connections, and goroutines in the process running both client and server grew by 500 (go1.26.0).",
+    "When one slow dependency stops requests that have nothing to do with it. In this local run, once all 10 workers were tied up in calls that got no answer, 150 requests never started, 120 of which would have been answered at once. The Hystrix documentation writes that a single backend dependency becoming latent can saturate all resources on all servers in seconds."
+  ],
+  "whenNotToUse": [
+    "When a long call is normal, like streaming or a large download. Go's Client.Timeout includes connection time, any redirects and reading the response body, and keeps interrupting the body read after Do returns. Such calls use a per-phase bound instead, like Transport.ResponseHeaderTimeout, which waits only for the response headers.",
+    "When a timeout looks like it stops the work below. The Hystrix documentation notes that if the wrapped work does not respect InterruptedExceptions, the thread in its thread pool continues its work after the command times out. The server in this local run was written to return when the request context ended, which is why its handlers and connections went away.",
+    "When a timeout looks like the whole fix. A short value cuts off calls that would have answered, and sending the cut calls again adds load. AWS writes that if each of five layers retries three times, the load on the database grows 243 times."
+  ],
+  "cases": [
+    {
+      "title": "Python Requests: a request that never ends unless told to",
+      "scenario": "Requests do not time out unless a timeout value is set explicitly. The docs say most requests to external servers should have a timeout attached, and that without one your code may hang for minutes or more. The connect and read timeouts can be set separately; the read timeout is the time between bytes sent from the server.",
+      "sourceLabel": "Requests docs: Advanced Usage, Timeouts",
+      "sourceUrl": "https://requests.readthedocs.io/en/latest/user/advanced/#timeouts"
+    },
+    {
+      "title": "gRPC: RPCs with no deadline by default",
+      "scenario": "By default gRPC does not set a deadline. A client may then end up waiting for a response effectively forever. The docs say to always explicitly set a realistic deadline in your clients, and the Java and Go implementations propagate an incoming RPC's deadline to outgoing ones by default.",
+      "sourceLabel": "gRPC docs: Deadlines",
+      "sourceUrl": "https://grpc.io/docs/guides/deadlines/"
+    },
+    {
+      "title": "Google SRE: what requests without deadlines leave behind",
+      "scenario": "The Google SRE book says it is usually wise to set a deadline. With no deadline or an extremely high one, short-term problems that have long since passed may keep consuming server resources until the server restarts. It also notes that because requests take longer to handle, more requests are handled concurrently, which affects almost all resources, including memory and the number of active threads.",
+      "sourceLabel": "Google SRE Book: Addressing Cascading Failures",
+      "sourceUrl": "https://sre.google/sre-book/addressing-cascading-failures/"
+    },
+    {
+      "title": "Netflix Hystrix: a thread pool per dependency",
+      "scenario": "Hystrix gives each dependency its own thread pool. It starts from the observation that with high-volume traffic one latent dependency can saturate all resources on all servers in seconds. With a pool per dependency, latency fills only that pool's threads, and every command gets a timeout.",
+      "sourceLabel": "Netflix/Hystrix wiki: How it Works",
+      "sourceUrl": "https://github.com/Netflix/Hystrix/wiki/How-it-Works"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Timeout",
+      "slug": "timeout",
+      "reason": "Puts an upper bound on the wait. In this local run, with Client.Timeout 100 ms all 200 requests of the worker pool started: 160 got an answer and 40 timed out."
+    },
+    {
+      "name": "Deadline Propagation",
+      "slug": "deadline-propagation",
+      "reason": "Gives calls across several layers one deadline. The Google SRE book has the whole tree of RPCs from an initial request share the same absolute deadline."
+    },
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "Splits the share of resources a slow dependency can tie up. Hystrix gives each dependency a thread pool so latency fills only that pool's threads."
+    },
+    {
+      "name": "Connection Pool Exhaustion",
+      "slug": "connection-pool-exhaustion",
+      "reason": "Calls that get no answer hold their connections indefinitely and drain the pool. The worker pool in this local run stopped the same way."
+    },
+    {
+      "name": "Cascading Failure",
+      "slug": "cascading-failure",
+      "reason": "A failure that stops the waiting side too. When the caller's threads are all tied up waiting on a slow dependency, the caller stops as well."
+    },
+    {
+      "name": "Little's Law",
+      "slug": "littles-law",
+      "reason": "The number of requests in flight is the arrival rate times the time each stays. A timeout bounds that time and so bounds the number in flight."
+    }
+  ]
+}

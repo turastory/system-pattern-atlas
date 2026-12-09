@@ -1,0 +1,8 @@
+{
+  "methodConfig": [
+    {
+      "name": [{ "service": "inventory.Inventory" }],
+      "timeout": "0.5s"
+    }
+  ]
+}

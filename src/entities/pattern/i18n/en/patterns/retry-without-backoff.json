@@ -1,0 +1,5 @@
+{
+  "summary": "Retrying a failure at once, or always after the same wait, piling more load on the side that is failing.",
+  "description": "An antipattern where a client sends a failed request again immediately, or always after the same short wait, however long the failure lasts. During an outage every failed request comes back many times over, and once the server is back, a queue full of attempts their clients already gave up on can keep it from recovering at all. Exponential backoff with jitter spreads the retries out, and a retry quota or budget caps them when the outage is long. A seeded simulation run inside go test sends 300 requests a second to a server that serves 1,000 a second through a one-second and a three-second outage, with immediate retries, a fixed 100 ms wait, backoff with jitter, and the AWS SDK standard-mode retry quota.",
+  "aliases": ["tight retry loop", "immediate retry", "retry without delay", "retry loop"]
+}

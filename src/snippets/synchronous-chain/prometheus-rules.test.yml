@@ -1,0 +1,49 @@
+# promtool test rules prometheus-rules.test.yml
+# Four services in a chain. Every minute each one answers 9,990 requests with 200 and 10 with
+# 500, a success ratio of 0.999. The product over the chain is 0.999^4 = 0.996006, below the
+# 99.9% objective, so the alert fires once the 10 minutes of `for` have passed. promtool
+# compares floats exactly, so the expected values carry the rounding of exp and ln.
+rule_files:
+  - prometheus-rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'http_server_request_duration_seconds_count{job="checkout",http_response_status_code="200"}'
+        values: "0+9990x30"
+      - series: 'http_server_request_duration_seconds_count{job="checkout",http_response_status_code="500"}'
+        values: "0+10x30"
+      - series: 'http_server_request_duration_seconds_count{job="orders",http_response_status_code="200"}'
+        values: "0+9990x30"
+      - series: 'http_server_request_duration_seconds_count{job="orders",http_response_status_code="500"}'
+        values: "0+10x30"
+      - series: 'http_server_request_duration_seconds_count{job="inventory",http_response_status_code="200"}'
+        values: "0+9990x30"
+      - series: 'http_server_request_duration_seconds_count{job="inventory",http_response_status_code="500"}'
+        values: "0+10x30"
+      - series: 'http_server_request_duration_seconds_count{job="payments",http_response_status_code="200"}'
+        values: "0+9990x30"
+      - series: 'http_server_request_duration_seconds_count{job="payments",http_response_status_code="500"}'
+        values: "0+10x30"
+    promql_expr_test:
+      - expr: job:http_server_requests:success_ratio5m{job="orders"}
+        eval_time: 10m
+        exp_samples:
+          - labels: 'job:http_server_requests:success_ratio5m{job="orders"}'
+            value: 0.9990000000000001
+      - expr: chain:checkout_success_ratio:product5m
+        eval_time: 10m
+        exp_samples:
+          - labels: "chain:checkout_success_ratio:product5m"
+            value: 0.9960059960010005
+    alert_rule_test:
+      - alertname: CheckoutChainBelowObjective
+        eval_time: 10m
+        exp_alerts: []
+      - alertname: CheckoutChainBelowObjective
+        eval_time: 20m
+        exp_alerts:
+          - exp_labels:
+              severity: ticket
+            exp_annotations:
+              summary: "The synchronous chain behind checkout reaches 99.6%, below the 99.9% objective."

@@ -1,0 +1,28 @@
+date	2026-12-09
+go	go1.26.0
+cpu	Apple M4 Pro
+lab_test	PASS
+lab_same_on_cpu4	true
+lab_deterministic	count=10 cpu=1,2,4 PASS
+config	requests=100000 seed=1 availability=0.999 base_ms=5 jitter_ms=2 slow_rate=0.004 slow_ms=100 retry_delay_ms=1000
+expected_1	availability_pow_k=0.999000
+expected_2	availability_pow_k=0.998001
+expected_4	availability_pow_k=0.996006
+expected_8	availability_pow_k=0.992028
+run_chain_1	requests=100000 ok=99890 p50_ms=6.00 p99_ms=6.99 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_chain_2	requests=100000 ok=99790 p50_ms=12.01 p99_ms=13.86 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_chain_4	requests=100000 ok=99563 p50_ms=24.02 p99_ms=123.54 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_chain_8	requests=100000 ok=99164 p50_ms=48.07 p99_ms=148.81 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_fanout_1	requests=100000 ok=99890 p50_ms=6.00 p99_ms=6.99 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_fanout_2	requests=100000 ok=99790 p50_ms=12.01 p99_ms=13.86 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_fanout_4	requests=100000 ok=99563 p50_ms=12.52 p99_ms=111.84 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_fanout_8	requests=100000 ok=99164 p50_ms=12.78 p99_ms=112.52 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_async_1	requests=100000 ok=99790 p50_ms=12.01 p99_ms=13.86 lag_p50_ms=0.00 lag_p99_ms=0.00 retried=0 max_lag_ms=0.00
+run_async_2	requests=100000 ok=99791 p50_ms=12.00 p99_ms=13.87 lag_p50_ms=6.00 lag_p99_ms=6.99 retried=101 max_lag_ms=1112.19
+run_async_4	requests=100000 ok=99773 p50_ms=12.01 p99_ms=13.85 lag_p50_ms=18.02 lag_p99_ms=117.85 retried=313 max_lag_ms=1125.68
+run_async_8	requests=100000 ok=99800 p50_ms=12.01 p99_ms=13.87 lag_p50_ms=42.07 lag_p99_ms=143.98 retried=714 max_lag_ms=2054.00
+snippet_go_test	count=10 cpu=1,2,4 PASS
+promtool	promtool, version 3.5.0 (branch: HEAD, revision: 8be3a9560fbdd18a94dedec4b747c35178177202)
+promtool_check	SUCCESS: 3 rules found
+promtool_test	SUCCESS
+rules_sha256	b814c7e5cf41fc55ddcecb865f4d9a8ab6bbf2d2d1b289f4b0723c2b3ec30673

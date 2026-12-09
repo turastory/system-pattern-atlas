@@ -1,0 +1,30 @@
+# The availability a synchronous call chain can reach, from its services' own metrics.
+# http_server_request_duration_seconds_count: the request count of the request duration histogram
+# (OpenTelemetry http.server.request.duration), with the response status code as a label.
+# checkout calls orders, orders calls inventory, inventory calls payments, and each waits.
+groups:
+  - name: synchronous-chain
+    rules:
+      # Share of a service's requests over 5 minutes that did not end in a 5xx.
+      - record: job:http_server_requests:success_ratio5m
+        expr: |
+          sum by (job) (rate(http_server_request_duration_seconds_count{http_response_status_code!~"5.."}[5m]))
+            / sum by (job) (rate(http_server_request_duration_seconds_count[5m]))
+      # The product of the four ratios: what checkout can reach when every hop must succeed and
+      # failures are independent. PromQL has no product aggregation, so it is exp of a sum of logs.
+      # Each ratio should count only the failures that service causes itself: a service that
+      # returns 5xx because the next hop failed already carries that failure, and the product
+      # would count it twice.
+      - record: chain:checkout_success_ratio:product5m
+        expr: |
+          exp(sum without (job) (ln(
+            job:http_server_requests:success_ratio5m{job=~"checkout|orders|inventory|payments"}
+          )))
+      # Every service meets 99.9%, but the chain behind checkout cannot.
+      - alert: CheckoutChainBelowObjective
+        expr: chain:checkout_success_ratio:product5m < 0.999
+        for: 10m
+        labels:
+          severity: ticket
+        annotations:
+          summary: "The synchronous chain behind checkout reaches {{ $value | humanizePercentage }}, below the 99.9% objective."

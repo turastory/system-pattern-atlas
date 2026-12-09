@@ -1,0 +1,30 @@
+date	2026-12-09
+go	go1.26.0
+cpu	Apple M4 Pro
+gomaxprocs	14
+pgx	v5.13.0
+lab_test	PASS
+pgx_valid	max_conns=10 min_conns=2 max_conn_lifetime=30m0s max_conn_idle_time=5m0s health_check_period=1m0s
+pgx_broken_max_conns_zero	rejected: cannot parse `postgres://app@db.internal:5432/app?pool_max_conns=0&pool_min_conns=2&pool_max_conn_lifetime=30m&pool_max_conn_idle_time=5m&pool_health_check_period=1m`: pool_max_conns too small
+pgx_broken_max_conns_word	rejected: cannot parse `postgres://app@db.internal:5432/app?pool_max_conns=ten&pool_min_conns=2&pool_max_conn_lifetime=30m&pool_max_conn_idle_time=5m&pool_health_check_period=1m`: cannot parse pool_max_conns (strconv.ParseInt: parsing "ten": invalid syntax)
+pgx_broken_idle_time_no_unit	rejected: cannot parse `postgres://app@db.internal:5432/app?pool_max_conns=10&pool_min_conns=2&pool_max_conn_lifetime=30m&pool_max_conn_idle_time=5&pool_health_check_period=1m`: cannot parse pool_max_conn_idle_time (time: missing unit in duration "5")
+pgx_typo_max_con	accepted max_conns=14 runtime_param_pool_max_con=10
+run_seq_per_request	requests=1000 accepted=1000 open_after=1000 goroutines_added=3000 workers=1 idle_per_host=0 handler_delay_ms=0
+run_seq_per_request_closed	requests=1000 accepted=1000 open_after=0 goroutines_added=0 workers=1 idle_per_host=0 handler_delay_ms=0
+run_seq_shared	requests=1000 accepted=1 open_after=1 goroutines_added=3 workers=1 idle_per_host=0 handler_delay_ms=0
+run_conc_shared_default	requests=1000 accepted=262 open_after=2 goroutines_added=6 workers=50 idle_per_host=2 handler_delay_ms=1
+trials_conc_shared_default	accepted=262,147,250,148,121
+run_conc_shared_tuned	requests=1000 accepted=50 open_after=50 goroutines_added=150 workers=50 idle_per_host=64 handler_delay_ms=1
+trials_conc_shared_tuned	accepted=50,50,50,50,61
+time_wait_seq_per_request	client=0 server=1000
+time_wait_seq_per_request_closed	client=1000 server=0
+time_wait_seq_shared	client=1 server=0
+time_wait_conc_shared_default	client=262 server=0
+time_wait_conc_shared_tuned	client=50 server=32
+lab_connections	count=10 cpu=1,2,4 PASS
+bench_HTTPPerRequest	median_ns_op=135730 runs_ns_op=147828,135730,133328,140891,135317 bytes_op=22248 allocs_op=147
+bench_HTTPShared	median_ns_op=50663 runs_ns_op=51092,51261,48826,49358,50663 bytes_op=5699 allocs_op=62
+bench_TLSPerRequest	median_ns_op=1523590 runs_ns_op=1407901,1819918,2092983,1420326,1523590 bytes_op=142179 allocs_op=931
+bench_TLSShared	median_ns_op=54204 runs_ns_op=65812,53234,54204,50870,55144 bytes_op=5986 allocs_op=67
+snippet_go_test	race count=10 cpu=1,2,4 PASS
+config_sha256	ea1646ccec42df1ae69f7a494e376f2a055cf20ec2d1d5fb01e49b659336ac16

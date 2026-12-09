@@ -1,0 +1,19 @@
+date	2026-12-09
+go	go1.26.0
+cpu	Apple M4 Pro
+grpc_go	v1.85.0
+lab_test	PASS
+lab_same_on_cpu4	true
+lab_deterministic	count=10 cpu=1,2,4 PASS
+config	callers=100 workers=10 jobs=200 hang_every=5 timeout_ms=100
+open_none	callers=100 in_flight=100 server_conns=100 goroutines_added=500
+open_client_timeout	callers=100 in_flight=0 server_conns=0 timed_out=100
+pool_none	jobs=200 started=50 ok=40 timed_out=0 failed=0 in_flight=10 not_started=150
+pool_client_timeout	jobs=200 started=200 ok=160 timed_out=40 failed=0 in_flight=0 not_started=0
+pool_context_deadline	jobs=200 started=200 ok=160 timed_out=40 failed=0 in_flight=0 not_started=0
+grpc_with_config	DeadlineExceeded
+grpc_without_config	still_open_while_server_holds
+grpc_broken_milliseconds	rejected: grpc: the provided default service config is invalid: malformed duration "500ms": strconv.ParseInt: parsing "500m": invalid syntax
+grpc_broken_no_unit	rejected: grpc: the provided default service config is invalid: malformed duration "0.5": missing seconds unit
+snippet_go_test	count=10 cpu=1,2,4 PASS
+config_sha256	6e0071e6f25fad8692e97a4cf9aa37d5b1a296199ded7b52dfc8aee1ab31b683
