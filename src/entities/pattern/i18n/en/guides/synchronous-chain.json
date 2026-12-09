@@ -57,6 +57,7 @@
     },
     {
       "name": "Synchronous I/O",
+      "slug": "synchronous-io",
       "reason": "A similar name for a different problem. A synchronous call chain is about the structure of calls between services; synchronous I/O is about I/O that blocks a thread. The Microsoft guide also notes that calling HTTP from asynchronous code that does not block a thread leaves the protocol synchronous."
     }
   ]

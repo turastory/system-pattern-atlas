@@ -71,6 +71,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "동기 I/O",
+      slug: "synchronous-io",
       reason:
         "이름이 비슷하지만 다른 문제입니다. 동기 호출 사슬은 서비스 사이 호출의 구조이고, 동기 I/O는 스레드를 막는 I/O 방식입니다. Microsoft 가이드도 스레드를 막지 않는 비동기 코드로 불러도 HTTP 프로토콜은 동기라고 구분합니다.",
     },

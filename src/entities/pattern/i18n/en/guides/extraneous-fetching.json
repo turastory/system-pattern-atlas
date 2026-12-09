@@ -48,6 +48,7 @@
     },
     {
       "name": "Busy Database",
+      "slug": "busy-database",
       "reason": "The opposite problem when too much processing moves into the database. Azure says to offload processing only when the database is designed or optimized for it."
     }
   ]

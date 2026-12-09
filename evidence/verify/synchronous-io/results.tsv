@@ -1,0 +1,16 @@
+date	2026-12-09
+go	go1.26.0
+node	v24.21.0
+cpu	Apple M4 Pro
+cores	total=14
+somaxconn	128
+model_test	PASS
+model_config	threads_max=200 cpu_ms=5 io_ms=2000 duration_ms=60000 client_timeout_ms=10000 seed=42
+model_blocking_80	arrived=4769 answered=4769 timed_out=0 p50_ms=2005.0 p99_ms=2005.0 max_queued=0 mean_busy=157.02 peak_busy=190 answered_per_sec=79.48
+model_async_80	arrived=4769 answered=4769 timed_out=0 p50_ms=2005.0 p99_ms=2005.0 max_queued=0 mean_busy=0.39 peak_busy=6 answered_per_sec=79.48
+model_blocking_150	arrived=8983 answered=2600 timed_out=6383 p50_ms=16523.0 p99_ms=31547.0 max_queued=2983 mean_busy=197.95 peak_busy=200 answered_per_sec=43.33
+model_async_150	arrived=8983 answered=8983 timed_out=0 p50_ms=2005.0 p99_ms=2005.0 max_queued=0 mean_busy=0.74 peak_busy=9 answered_per_sec=149.72
+go_network_wait	calls=100 threads_before=5 threads_during=7 goroutines_waiting=511 gomaxprocs=4
+go_blocking_syscall	readers=50 threads_before=7 threads_during=52 goroutines_in_syscall=50 gomaxprocs=4
+snippet_go_test	count=10 cpu=1,2,4 PASS
+config_sha256	066336ae95f12c08da6e1dc71c8948833d3e867bcde7f8f3d382d254e1fad523

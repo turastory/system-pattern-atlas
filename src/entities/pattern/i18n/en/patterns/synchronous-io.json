@@ -1,0 +1,5 @@
+{
+  "summary": "Blocking the calling thread until I/O completes, so the thread pool runs out and requests queue.",
+  "description": "An antipattern where a thread waits in a blocked state for a database, web service, queue or file I/O to finish and does no useful work meanwhile. In a server with a fixed pool of request threads, such as Tomcat or the ASP.NET thread pool, threads run out when arrivals times I/O time exceed the pool, requests queue and time out while the CPU stays idle. The Azure Architecture Center's fix is asynchronous I/O; Java's virtual threads and Go's runtime poller let blocking-style code wait without holding an OS thread. A model of 200 threads on a virtual clock compares blocking and asynchronous I/O, and a go test counts the OS threads behind goroutines parked on the network or blocked in read(2).",
+  "aliases": ["blocking I/O", "blocking call"]
+}

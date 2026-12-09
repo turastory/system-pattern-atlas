@@ -1,0 +1,62 @@
+{
+  "whenToUse": [
+    "When the request queue grows and HTTP 503 errors or timeouts appear. The Azure Architecture Center names requests blocked until a thread becomes available, excessive request queue lengths and HTTP 503 errors as symptoms. For users the application seems unresponsive periodically or fails with timeouts and HTTP 500 errors.",
+    "When the CPU has room but every worker thread is taken. Azure says to monitor the production system for blocked worker threads constraining throughput. In this simulation, at 150 requests per second all 200 threads were taken, while the same load handled asynchronously held a mean of 0.74 threads.",
+    "When a thread-per-request server calls a slow dependency. Apache Tomcat uses one thread for the duration of each non-asynchronous request, and maxThreads defaults to 200. Spring Boot's server.tomcat.threads.max also defaults to 200.",
+    "When the request path calls a library that offers only synchronous methods. Azure lists libraries that provide only synchronous methods or perform synchronous I/O internally as common causes, and says a single synchronous I/O call can block an entire call chain."
+  ],
+  "whenNotToUse": [
+    "When the I/O is short-lived and unlikely to cause contention. Azure says such I/O, like reading small files on an SSD, might be faster synchronously because dispatching to another thread and synchronizing costs more. It adds that such cases are rare and most I/O should be done asynchronously.",
+    "When Go code waits on network I/O. Go's net and os packages use the runtime poller, so I/O blocks only a goroutine, not an OS thread. In this entry's local run, holding 100 HTTP calls open at once took OS threads from 5 to 7.",
+    "When the load is well below the number of threads. In this simulation, at 80 requests per second both synchronous and asynchronous I/O answered every request in 2,005 ms. The synchronous pool still held a mean of 157.02 threads, close to its limit of 200.",
+    "When the code is a script, not a server. The Node.js documentation says the synchronous fs, crypto, zlib and child_process APIs are intended for scripting convenience, not for use in the server context."
+  ],
+  "cases": [
+    {
+      "title": "Azure Architecture Center: synchronous GetUserProfile",
+      "scenario": "Switching to asynchronous I/O gave a nearly tenfold increase in throughput over the same duration. A synchronous method in an ASP.NET application slept for two seconds to simulate I/O, and under up to 4,000 concurrent users requests queued by IIS waited for blocked threads of the ASP.NET thread pool. The asynchronous version's average response time stayed relatively constant and about 25 times smaller.",
+      "sourceLabel": "Azure Architecture Center: Synchronous I/O antipattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/synchronous-io/"
+    },
+    {
+      "title": "Apache Tomcat: one thread per request",
+      "scenario": "Each non-asynchronous request requires a thread for the duration of the request. Tomcat creates threads up to maxThreads (default 200), then accepts connections up to maxConnections (default 8192) and queues them until a thread is free. After that comes the operating system's queue (acceptCount, default 100); when it fills, connections may be refused or time out.",
+      "sourceLabel": "Apache Tomcat 10.1: The HTTP Connector",
+      "sourceUrl": "https://tomcat.apache.org/tomcat-10.1-doc/config/http.html"
+    },
+    {
+      "title": "Java virtual threads and Spring Boot",
+      "scenario": "Virtual threads let go of the OS thread during blocking I/O. When a virtual thread calls a blocking I/O operation, the Java runtime suspends it and its OS thread does other work. Oracle's Java 21 documentation explains that this improves throughput, not latency, and that inside a synchronized block or a native method the OS thread is blocked. From JDK 24, synchronized no longer pins virtual threads (JEP 491). Spring Boot enables it with spring.threads.virtual.enabled, and server.tomcat.threads.max then has no effect.",
+      "sourceLabel": "Oracle Java SE 21 Core Libraries: Virtual Threads",
+      "sourceUrl": "https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html"
+    },
+    {
+      "title": "Node.js: don't block the event loop",
+      "scenario": "The Node.js documentation says not to use synchronous APIs in a server. Node.js serves every client with one Event Loop and a Worker Pool of k Workers. Its examples are crypto.pbkdf2Sync, zlib.inflateSync, the synchronous file system APIs and child_process.execSync. It also notes that on a distributed file system like NFS, access times can vary widely.",
+      "sourceLabel": "Node.js: Don't Block the Event Loop (or the Worker Pool)",
+      "sourceUrl": "https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Synchronous Call Chain",
+      "slug": "synchronous-chain",
+      "reason": "A similar name for a problem of how services call each other. Synchronous I/O is about blocking a thread inside one process, and Azure says a single synchronous I/O call can block an entire call chain."
+    },
+    {
+      "name": "Little's Law",
+      "slug": "littles-law",
+      "reason": "Threads held equal the arrival rate times the time each request holds one. In this simulation, 79.48 requests per second holding a thread for 2,005 ms each kept a mean of 157.02 threads held, close to their product of about 159."
+    },
+    {
+      "name": "Missing Timeout",
+      "slug": "no-timeout",
+      "reason": "Synchronous I/O holds the thread until the I/O ends. Calling a dependency that never answers without a timeout means the thread never comes back."
+    },
+    {
+      "name": "Bulkhead",
+      "slug": "bulkhead",
+      "reason": "Once threads are freed, limit concurrent calls per dependency instead. Oracle's documentation says to limit concurrent access to a service from virtual threads with a Semaphore, not a thread pool."
+    }
+  ]
+}

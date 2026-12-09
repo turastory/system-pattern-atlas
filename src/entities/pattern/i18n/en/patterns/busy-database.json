@@ -1,0 +1,5 @@
+{
+  "summary": "Pushing processing into the database until the database becomes the bottleneck.",
+  "description": "An antipattern where processing offloaded to the database server, such as formatting results, manipulating strings or business logic in stored procedures, makes it spend much of its time running code instead of storing and retrieving data. The database is usually a shared resource that is hard to scale out, so it can become the bottleneck under load. The Azure Architecture Center's fix is to move that processing into an application tier and keep in the database what it is optimized for, such as aggregation. Local runs on one machine with SQLite answer the same request with formatting in SQL, in the application, and after fetching everything, and a one-connection model shows how the database's time per request caps throughput.",
+  "aliases": ["logic in database", "processing in the database", "stored procedure business logic"]
+}

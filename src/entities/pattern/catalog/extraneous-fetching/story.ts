@@ -104,7 +104,7 @@ export const STORY: Record<
         scene: "summary",
         body: [
           "Azure는 끝이 정해지지 않은 쿼리에는 **페이지네이션**으로 한 번에 정해진 수만 가져오라고 합니다. 사용자가 상품 목록 전체를 둘러보더라도 한 번에 20개씩 보여 주는 편이 낫다고 예를 듭니다. [키셋 페이지네이션](keyset-pagination)은 그 방법 가운데 하나입니다.",
-          "덜 가져오는 데에도 한계가 있습니다. Azure는 처리를 DB로 옮기는 것이 늘 최선은 아니고 DB가 그 일에 맞게 설계됐을 때만 쓰라며 Busy Database 안티패턴을 함께 보라고 합니다. Django 문서는 defer와 only로 뺀 열을 나중에 쓰면 ORM이 별도 쿼리로 다시 가져와 오히려 느려진다고 경고합니다. 쪼개서 여러 번 묻게 되면 [잦은 I/O](chatty-io)로 돌아갑니다.",
+          "덜 가져오는 데에도 한계가 있습니다. Azure는 처리를 DB로 옮기는 것이 늘 최선은 아니고 DB가 그 일에 맞게 설계됐을 때만 쓰라며 [바쁜 데이터베이스](busy-database)(Busy Database) 안티패턴을 함께 보라고 합니다. Django 문서는 defer와 only로 뺀 열을 나중에 쓰면 ORM이 별도 쿼리로 다시 가져와 오히려 느려진다고 경고합니다. 쪼개서 여러 번 묻게 되면 [잦은 I/O](chatty-io)로 돌아갑니다.",
           "느린 조회가 늘 문제는 아닙니다. Azure는 부하가 몰릴 때 실행되지 않고, 시간에 민감하지 않고, 다른 중요한 작업을 느리게 하지 않는 작업은 문제가 아니라며 월간 통계를 낮은 우선순위 배치로 돌리는 예를 듭니다. 이 항목의 로컬 실행에서 가져와 거르는 쪽은 DB에 묻는 쪽보다 바이트로 5,258배, 시간으로 220배였고, 열만 더 가져온 경우는 시간으로 2.28배였습니다. 같은 프로세스의 SQLite라 바이트가 네트워크를 건너지 않았고, 클라이언트/서버 DB에서는 이 바이트가 네트워크로 전송됩니다.",
         ],
       },
@@ -196,7 +196,7 @@ export const STORY: Record<
         scene: "summary",
         body: [
           "Azure says that operations supporting unbounded queries should use **pagination** and fetch a limited number of entities at a time; even when a user browses the whole catalog, showing 20 at a time makes sense. [Keyset pagination](keyset-pagination) is one way to do it.",
-          "Fetching less has limits too. Azure says offloading processing to the database isn't always the best option, to use it only when the database is designed or optimized for it, and points to the Busy Database antipattern. The Django documentation warns that columns left out with defer or only are fetched with a separate query if used later, a pessimization when used inappropriately. Splitting the work into many small queries leads back to [chatty I/O](chatty-io).",
+          "Fetching less has limits too. Azure says offloading processing to the database isn't always the best option, to use it only when the database is designed or optimized for it, and points to the [Busy Database](busy-database) antipattern. The Django documentation warns that columns left out with defer or only are fetched with a separate query if used later, a pessimization when used inappropriately. Splitting the work into many small queries leads back to [chatty I/O](chatty-io).",
           "A slow fetch is not always a problem. Azure says an operation that isn't performed under stress, isn't time critical and doesn't hurt other important operations isn't necessarily a problem, with monthly statistics run as a low-priority batch as its example. In this entry's local runs, fetching and filtering cost 5,258 times the bytes and 220 times the time of asking the database, and fetching the extra columns alone cost 2.28 times the time. SQLite ran in the same process, so the bytes never crossed a network; with a client/server database they are sent over one.",
         ],
       },

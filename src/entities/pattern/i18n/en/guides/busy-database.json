@@ -1,0 +1,45 @@
+{
+  "whenToUse": [
+    "When the database spends much time working but sends little data. The Azure Architecture Center says that if database activity reveals significant processing but little data traffic, you should review the code to see whether the processing can be done elsewhere. In this entry's local run (SQLite), the request formatted in SQL returned 14,674 bytes and used 0.2159 ms of engine time, while the query returning only the rows of the same orders took 0.1738 ms.",
+    "When a query shapes the result to display directly. Azure lists queries that combine fields or format dates, times and currency according to locale, converting to XML, manipulating strings and complex calculations as common causes. In one local run of this entry, formatting with printf and json_object added 24% to the engine time. The size of the gap can differ from run to run with the machine's load.",
+    "When throughput and response times of database operations fall first as load grows. Azure names this disproportionate decline as the symptom. In the Azure example, a step load of up to 50 concurrent users made throughput quickly reach a limit and the database's CPU and DTU utilization quickly reached 100%.",
+    "When business logic lives in stored procedures. Azure lists stored procedures used to encapsulate business logic, perhaps because they are considered easier to maintain, as a common cause. With a managed database metered in DTUs, such as Azure SQL Database, runtime costs can grow too."
+  ],
+  "whenNotToUse": [
+    "When the work is a set operation the database is optimized for, such as aggregating or sorting. Azure says not to move processing such as calculating aggregate values over large datasets out of the database. In this entry's local run, moving the top-20 pick into the application made the database return 20,000 rows and 2,617,844 bytes with 47.6418 ms of engine time.",
+    "When moving the work would make the database send far more data. Azure says not to relocate processing in that case and points to the Extraneous Fetching antipattern.",
+    "When database activity is low or response times are fast enough. Azure says a busy database is then unlikely to be a performance problem. Adding up this entry's recorded times, one request took 0.2845 ms formatted in SQL and 0.3485 ms formatted in the application, so without load moving the work did not make it faster.",
+    "When the SQL logic solves a performance hot spot that must be fixed. Martin Fowler wrote that in his 2003 measurement a complex SQL query ran twenty times faster than in-memory processing. He put modifiability first, yet let other factors come second for a hot spot that absolutely needs improving."
+  ],
+  "cases": [
+    {
+      "title": "Azure Architecture Center: order XML built in SQL",
+      "scenario": "Moving the XML formatting into the application raised throughput sharply. A query that processed the 20 most valuable orders of a sales territory with Transact-SQL functions and returned XML was replaced with one that retrieves the rows, and System.Xml.Linq formats the XML. Throughput went from 12 to over 400 requests per second, the average response time fell from over 4 seconds to just above 0.1 seconds, and the database's CPU and DTU took longer to reach saturation.",
+      "sourceLabel": "Azure Architecture Center: Busy Database antipattern",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/"
+    },
+    {
+      "title": "Martin Fowler: Domain Logic and SQL",
+      "scenario": "The domain logic written in SQL ran twenty times faster than in-memory code. Fowler wrote the same logic both ways and compared them on his laptop. After optimizing the in-memory versions it was still six times faster, and Fowler added that multi-user scenarios often change the way queries behave. He concluded that modifiability and portability favour keeping the logic in memory.",
+      "sourceLabel": "martinfowler.com: Domain Logic and SQL (2003)",
+      "sourceUrl": "https://martinfowler.com/articles/dblogic.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Extraneous Fetching",
+      "slug": "extraneous-fetching",
+      "reason": "The opposite problem when too much processing moves out of the database. Azure explains that a busy database can come from trying to correct extraneous fetching by pushing computations to the database."
+    },
+    {
+      "name": "Horizontal and Vertical Scaling",
+      "slug": "horizontal-scaling",
+      "reason": "Gives the work to a tier that is easier to grow. Azure says databases have finite capacity to scale up and are not trivial to scale horizontally, so it might be better to move processing into a compute resource, such as a VM or App Service app, that can easily scale out."
+    },
+    {
+      "name": "Connection Pool Exhaustion",
+      "slug": "connection-pool-exhaustion",
+      "reason": "When the database works longer per request, each connection is held longer. In this simulation's single connection with 50 concurrent requests, the response was 10.78 ms formatted in SQL and 8.68 ms with plain rows."
+    }
+  ]
+}

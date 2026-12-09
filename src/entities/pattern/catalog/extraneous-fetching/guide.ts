@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "바쁜 데이터베이스",
+      slug: "busy-database",
       reason:
         "처리를 DB로 너무 많이 옮기면 생기는 반대쪽 문제입니다. Azure는 DB가 그 일에 맞게 설계됐을 때만 처리를 옮기라고 합니다.",
     },

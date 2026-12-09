@@ -1,0 +1,23 @@
+{
+  "customers": [
+    [1, "AW00000011", "Mr.", "Jon", "V", "Yang", ""],
+    [2, "AW00000012", "Ms.", "Eugene", "", "Huang", "Jr."],
+    [3, "AW00000013", "", "Ruben", "", "Torres", ""]
+  ],
+  "orders": [
+    [101, 7, 1, 5, "2026-03-04", "2026-03-16", "2026-03-11", 512000, 40960, 552960],
+    [102, 7, 2, 5, "2026-11-28", "2026-12-10", "2026-12-05", 1999, 160, 2159],
+    [103, 7, 3, 1, "2026-01-09", "2026-01-21", "2026-01-16", 7500, 600, 8100],
+    [104, 8, 1, 5, "2026-05-01", "2026-05-13", "2026-05-08", 900000, 72000, 972000]
+  ],
+  "lineItems": [
+    [1001, 101, 712, 5, 100000, 500000],
+    [1002, 101, 300, 2, 6000, 12000],
+    [1003, 102, 715, 1, 1999, 1999],
+    [1004, 103, 42, 3, 2500, 7500],
+    [1005, 104, 9, 1, 900000, 900000]
+  ],
+  "territory": 7,
+  "limit": 2,
+  "expected": "[{\"orderNumber\":\"SO000101\",\"status\":5,\"shipDate\":\"2026-03-11\",\"orderDateYear\":2026,\"orderDateMonth\":3,\"dueDate\":\"2026-03-16\",\"subTotal\":\"$5,120.00\",\"taxAmt\":\"$409.60\",\"totalDue\":\"$5,529.60\",\"reviewRequired\":\"Y\",\"customer\":{\"accountNumber\":\"AW00000011\",\"fullName\":\"MR. JON V YANG\"},\"lineItems\":[{\"quantity\":5,\"unitPrice\":\"$1,000.00\",\"lineTotal\":\"$5,000.00\",\"productId\":712,\"inventoryCheckRequired\":\"Y\"},{\"quantity\":2,\"unitPrice\":\"$60.00\",\"lineTotal\":\"$120.00\",\"productId\":300,\"inventoryCheckRequired\":\"N\"}]},{\"orderNumber\":\"SO000103\",\"status\":1,\"shipDate\":\"2026-01-16\",\"orderDateYear\":2026,\"orderDateMonth\":1,\"dueDate\":\"2026-01-21\",\"subTotal\":\"$75.00\",\"taxAmt\":\"$6.00\",\"totalDue\":\"$81.00\",\"reviewRequired\":\"N\",\"customer\":{\"accountNumber\":\"AW00000013\",\"fullName\":\"RUBEN TORRES\"},\"lineItems\":[{\"quantity\":3,\"unitPrice\":\"$25.00\",\"lineTotal\":\"$75.00\",\"productId\":42,\"inventoryCheckRequired\":\"N\"}]}]"
+}

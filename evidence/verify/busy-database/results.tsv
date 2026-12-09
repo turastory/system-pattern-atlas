@@ -1,0 +1,15 @@
+date	2026-12-09
+go	go1.26.0
+node	v24.21.0
+cpu	Apple M4 Pro
+cores	total=14
+load_before	20.50 42.73 39.82
+snippet_go_test	count=10 cpu=1,2,4 PASS
+sqlite_test	PASS
+sqlite	3.53.4
+sql_data	orders=50000 territories=10 items_per_order=4 customers=20000 top=20
+sql_in_database	rows=1 bytes=14674 document_bytes=14674 engine_median_ms=0.2159 call_median_ms=0.2837 app_median_ms=0.0008 engine_samples_ms=0.2148,0.2159,0.2180,0.2127,0.2165 call_samples_ms=0.2951,0.2660,0.2931,0.2837,0.2083 app_samples_ms=0.0018,0.0008,0.0008,0.0020,0.0005
+sql_in_application	rows=80 bytes=10460 document_bytes=14674 engine_median_ms=0.1738 call_median_ms=0.2077 app_median_ms=0.1408 engine_samples_ms=0.1519,0.1982,0.2057,0.1738,0.1720 call_samples_ms=0.2077,0.1866,0.2905,0.2615,0.1914 app_samples_ms=0.1408,0.1380,0.1762,0.1606,0.1324
+sql_fetch_all	rows=20000 bytes=2617844 document_bytes=14674 engine_median_ms=47.6418 call_median_ms=72.2037 app_median_ms=11.8244 engine_samples_ms=56.5106,43.6980,47.6418,41.9765,54.9591 call_samples_ms=71.6969,75.8329,72.2037,66.7060,76.3353 app_samples_ms=11.8244,11.4870,13.0385,11.3864,15.6419
+sql_sha256	01cc8e55a9020ed4c975f4c16b249616143e552ccb8c691df627604bbd610f2e
+load_after	25.67 42.15 39.70
