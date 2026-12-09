@@ -1,0 +1,51 @@
+{
+  "origin": "From Melvin Conway's article How Do Committees Invent?, published in Datamation in April 1968. According to Martin Fowler, Fred Brooks later dubbed it Conway's Law in The Mythical Man-Month. On his own site, Conway later summarized the thesis as: any organization that designs a system will produce a design whose structure is a copy of the organization's communication structure.",
+  "whenToUse": [
+    "When several teams build one system between them. Conway's conclusion was a criterion for structuring design organizations: a design effort should be organized according to the need for communication. In this simulation, teams split by layer needed 2.63 teams per feature on average, and teams split by domain 1.203.",
+    "When drawing module or service boundaries. Fowler tells of an architect of a project with six teams in six cities whose first architectural decision was that there would be six major subsystems, without knowing yet what they would be. Components developed in different time zones, he writes, need a well-defined and limited interaction because their creators can't talk easily.",
+    "When predicting how the system will change before reorganizing. Fowler describes the Inverse Conway Maneuver, changing team structure to encourage the architecture you want, and writes that modular decomposition and organizational decomposition must go hand in hand throughout the life of an enterprise."
+  ],
+  "whenNotToUse": [
+    "When one team builds the whole system. Fowler writes that a dozen or two people can have deep and informal communications, so they will create a monolith; that's fine, and Conway's Law doesn't impact thinking for smaller teams. In this simulation, one team built the same features with 0 published interfaces.",
+    "When predicting the structure from the org chart alone. Conway wrote that the communication structure resembles the administrative structure only to the extent that protocol restricts communication along lines of command. In this simulation, adding one chat channel without changing the org chart cut detours from 13 to 0.",
+    "When expecting a reorganization alone to change an existing structure. Fowler writes that the Inverse Conway Maneuver isn't all-powerful and that with a rigid existing system it is more likely to produce a mismatch between developers and code that adds friction. In this simulation, 24 of the 150 features built after the reorganization went through the 3 old dependencies that now crossed team boundaries.",
+    "When taking it as a proven causal law. Conway himself noted that the central claim may be trivial, hinging on the definition of meaningful negotiation. MacCormack et al. write that mirroring is consistent with two rival causal mechanisms, designs evolving to reflect their development environment or purposeful choices by designers, and note that their sample has only five matched pairs."
+  ],
+  "cases": [
+    {
+      "title": "Conway: five people, five phases; three people, three phases",
+      "scenario": "In Conway's article, eight people at a contract research organization were to produce a COBOL and an ALGOL compiler. Five were assigned to COBOL and three to ALGOL; the COBOL compiler ran in five phases and the ALGOL compiler in three.",
+      "sourceLabel": "Melvin Conway, How Do Committees Invent? (Datamation, 1968)",
+      "sourceUrl": "https://www.melconway.com/Home/Committees_Paper.html"
+    },
+    {
+      "title": "MacCormack et al.: propagation cost of Linux and Solaris",
+      "scenario": "In all five matched pairs, the open source product was more modular. Each pair had two products with the same function, one built by a commercial firm and one by an open source community. The share of files a change to one file could affect was around 7% for Linux and over 22% for Solaris, and differences between pairs reached a factor of eight.",
+      "sourceLabel": "MacCormack, Rusnak and Baldwin, Exploring the Duality between Product and Organizational Architectures (HBS 08-039)",
+      "sourceUrl": "https://www.hbs.edu/ris/Publication%20Files/08-039_1861e507-1dc1-4602-85b8-90d71559d85b.pdf"
+    },
+    {
+      "title": "Martin Fowler: six teams in six cities, six subsystems",
+      "scenario": "An architect's first architectural decision was that there would be six major subsystems. The project had six teams in different cities. He didn't know yet what they would be, but he took the impact of location on human communication into account in the design from the start.",
+      "sourceLabel": "Martin Fowler, Conway's Law (2022)",
+      "sourceUrl": "https://martinfowler.com/bliki/ConwaysLaw.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Microservices",
+      "slug": "microservices",
+      "reason": "Used together. Fowler describes microservices as primarily a tool to structure a development organization, and writes that the Inverse Conway Maneuver is often talked about with microservices. There, small, long-lived, business-capability-centric teams with all the skills needed build services that are deployed independently."
+    },
+    {
+      "name": "Bounded Context",
+      "slug": "bounded-context",
+      "reason": "Used together. Fowler writes that identifying Bounded Contexts in Domain-Driven Design helps define organization structures. Each context has its own Ubiquitous Language, defined and understood by the group of people working in it."
+    },
+    {
+      "name": "Layered Architecture",
+      "slug": "layered-architecture",
+      "reason": "Compared. Fowler writes that teams organized by software layer lead to dominant presentation-domain-data layering. In this simulation, too, the system built by layer teams had no dependency from a screen straight to a db."
+    }
+  ]
+}

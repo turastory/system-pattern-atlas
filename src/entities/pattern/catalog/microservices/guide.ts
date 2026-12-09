@@ -66,6 +66,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "콘웨이의 법칙",
+      slug: "conways-law",
       reason:
         "함께 봅니다. Lewis와 Fowler는 서비스를 비즈니스 기능으로 나누는 근거로 시스템 구조가 조직의 소통 구조를 닮는다는 이 법칙을 듭니다.",
     },

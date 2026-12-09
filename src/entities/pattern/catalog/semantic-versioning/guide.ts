@@ -54,6 +54,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "하이럼의 법칙",
+      slug: "hyrums-law",
       reason:
         "함께 봅니다. 사용자가 충분히 많으면 관찰 가능한 모든 동작에 누군가 의존하므로, PATCH나 MINOR로 낸 변경도 소비자를 깨뜨릴 수 있습니다.",
     },

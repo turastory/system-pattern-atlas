@@ -1,0 +1,11 @@
+{
+  "summary": "A system's structure comes to resemble the communication structure of the organization that built it.",
+  "description": "Melvin Conway's 1968 argument: if two subsystems communicate, the groups that designed them must have agreed an interface, so the system's structure maps onto the designers' communication structure. Teams split by layer tend to build layered systems, teams split by business capability tend to build vertical slices, and a design that needs a conversation no team pair has tends not to be built. The law is about real communication paths, not the org chart, and changing the organization does not by itself change an existing system. Local runs of a seeded Go model build the same 300 feature requests under layer teams, domain teams, domain teams with an extra chat channel, one team, and a reorganization, and measure handoffs, published interfaces, detours and propagation cost; a CODEOWNERS file maps the directories to teams and was checked with hmarr/codeowners.",
+  "aliases": [
+    "Conway's law",
+    "mirroring hypothesis",
+    "Inverse Conway Maneuver",
+    "homomorphism",
+    "How Do Committees Invent?"
+  ]
+}

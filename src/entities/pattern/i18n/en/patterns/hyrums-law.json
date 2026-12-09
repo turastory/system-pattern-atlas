@@ -1,0 +1,10 @@
+{
+  "summary": "With enough users of an API, every observable behavior of the system will be depended on by somebody.",
+  "description": "Hyrum Wright's observation from large-scale changes to Google's core libraries: whatever the contract promises, users come to rely on observable behavior such as error message text, result order, serialized bytes and timing, so the implementation becomes the interface and changes that keep the contract can still break them. It is why patch releases are not automatically safe, why Go made map iteration order unpredictable, and why Go keeps GODEBUG settings to restore behavior a change broke. Local runs on a constructed Go library show five contract-keeping changes breaking five of ten consumers while the contract test passes, a seeded model of a growing user population against the prediction sum of 1 - (1 - p)^N, Go map iteration order over 1000 loops, and a go.mod godebug block checked with the go command.",
+  "aliases": [
+    "Hyrum's law",
+    "Law of Implicit Interfaces",
+    "implicit interface",
+    "bug-for-bug compatibility"
+  ]
+}

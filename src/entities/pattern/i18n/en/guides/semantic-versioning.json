@@ -43,6 +43,7 @@
     },
     {
       "name": "Hyrum's Law",
+      "slug": "hyrums-law",
       "reason": "Read together. With a sufficient number of users every observable behavior is depended on by someone, so a change shipped as PATCH or MINOR can still break a consumer."
     }
   ]

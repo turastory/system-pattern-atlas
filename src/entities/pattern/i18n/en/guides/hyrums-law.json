@@ -1,0 +1,46 @@
+{
+  "origin": "An observation by Hyrum Wright, who worked on Google's core C++ libraries and large-scale code change tooling. He writes that it grew out of experiences when even the simplest library change caused failures in some far off system, and credits Titus Winters with naming it Hyrum's Law and popularizing it. His essay adds that this leads to an observation colloquially referred to as the Law of Implicit Interfaces: given enough use, there is no such thing as a private implementation.",
+  "whenToUse": [
+    "When weighing the risk of changing a widely used library or API. Software Engineering at Google writes that the difficulty of a change depends on how useful a user finds some observable behavior of your API. In this simulation, five changes that kept the contract broke 5 of 10 consumers.",
+    "When choosing or trusting a version number. The same book writes that treating patch versions as safe runs afoul of Hyrum's Law, and that a change in isolation isn't breaking or nonbreaking: it can be evaluated only in the context of how it is being used.",
+    "When designing behavior you won't promise. Go 1 defined map iteration order as unpredictable so code that depends on it breaks early. This entry's code example shuffles results whose order isn't promised and gives callers the id of a missing item as a field, not in the message."
+  ],
+  "whenNotToUse": [
+    "When used only as a reason not to change anything. Software Engineering at Google writes that just as entropy never decreasing doesn't mean we shouldn't try to be efficient, Hyrum's Law applying doesn't mean we can't plan for it. The value of a change has to be weighed against the pain of breaking users.",
+    "When judging short-lived code. The same book writes that for a short-lived program, depending on the iteration order of containers will not cause any technical problems. What matters is how long the code will live and whether you can promise that nothing it depends on will change.",
+    "When assuming randomization removed the dependence. The same book writes that even randomized hash ordering allows surprises: some code uses hash iteration order as an inefficient random-number generator, and removing that randomness now would break those users. In this entry's recorded run, one key came first in 723 of 1000 loops over a Go map, and that count changes from run to run.",
+    "When expecting tests to solve it. Hyrum writes that widespread, comprehensive, automated testing can detect these new expectations but not ameliorate them."
+  ],
+  "cases": [
+    {
+      "title": "Go 1: map iteration order defined as unpredictable",
+      "scenario": "Before Go 1, tests that iterated over maps were fragile and non-portable. Map iteration order was not defined and differed across hardware platforms, so a test might always pass on one machine but break on another. Go 1 defined the order as unpredictable even when the same loop runs again, and the few places in the standard repository that depended on it were fixed.",
+      "sourceLabel": "Go 1 Release Notes: Iterating in maps",
+      "sourceUrl": "https://go.dev/doc/go1"
+    },
+    {
+      "title": "Go: a GODEBUG setting for each compatibility-breaking change",
+      "scenario": "Turning on HTTP/2 broke some programs. Enabling HTTP/2 in the HTTP client broke programs connecting to servers with buggy HTTP/2 implementations. Go gives such changes a GODEBUG setting that restores the old behavior, and when Go 1.21 made panic(nil) a run-time error it kept the panicnil setting.",
+      "sourceLabel": "Go, Backwards Compatibility, and GODEBUG",
+      "sourceUrl": "https://go.dev/doc/godebug"
+    },
+    {
+      "title": "Google: the 2006 compiler upgrade",
+      "scenario": "Google hadn't updated compilers in about five years. Many Hyrum's Law problems had crept into the codebase and deepened its dependency on one compiler version. The 2006 upgrade meant breaking those implicit dependencies and was extremely painful.",
+      "sourceLabel": "Software Engineering at Google, Chapter 1",
+      "sourceUrl": "https://abseil.io/resources/swe-book/html/ch01.html"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Semantic Versioning",
+      "slug": "semantic-versioning",
+      "reason": "Used together. Software Engineering at Google treats a version number as the maintainer's estimate of compatibility and, citing Hyrum's Law, notes that a patch that is safe in theory can still break consumers in practice."
+    },
+    {
+      "name": "Contract Testing",
+      "slug": "contract-testing",
+      "reason": "Used together. The Pact docs name as a major advantage that only the parts of the communication actually used by the consumers get tested. They also say it is not good for APIs whose consumers cannot be individually identified, such as public APIs."
+    }
+  ]
+}

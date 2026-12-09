@@ -1,0 +1,24 @@
+date	2026-12-09
+go	go1.26.0
+cpu	Apple M4 Pro
+lab_tests	count=10 cpu=1,2,4 PASS
+lab_record	PASS
+hl_variant_1.4.0	consumers=10 broken=0 list=
+hl_variant_error-text	consumers=10 broken=1 list=log-parser:1/1
+hl_variant_tie-order	consumers=10 broken=1 list=oldest-cheapest:1/1
+hl_variant_json-key-order	consumers=10 broken=1 list=golden-json:1/1
+hl_variant_tag-order	consumers=10 broken=1 list=primary-tag:243/1000
+hl_variant_nil-when-empty	consumers=10 broken=1 list=js-client:1/1
+hl_variant_1.4.1	consumers=10 broken=5 list=log-parser:1000/1000,oldest-cheapest:1000/1000,golden-json:1000/1000,primary-tag:280/1000,js-client:1000/1000
+hl_population_1	behaviours=40 users=1 depended=0 expected=0.62 sd=0.76 watch_p=0.001000 watchers=0 watchers_expected=0.00
+hl_population_10	behaviours=40 users=10 depended=4 expected=4.90 sd=1.75 watch_p=0.001000 watchers=0 watchers_expected=0.01
+hl_population_100	behaviours=40 users=100 depended=14 expected=16.74 sd=1.96 watch_p=0.001000 watchers=0 watchers_expected=0.10
+hl_population_1000	behaviours=40 users=1000 depended=26 expected=29.26 sd=1.85 watch_p=0.001000 watchers=0 watchers_expected=1.00
+hl_population_10000	behaviours=40 users=10000 depended=39 expected=38.57 sd=1.04 watch_p=0.001000 watchers=9 watchers_expected=10.00
+hl_population_100000	behaviours=40 users=100000 depended=40 expected=40.00 sd=0.01 watch_p=0.001000 watchers=108 watchers_expected=100.00
+hl_map_order	loops=1000 kitchen=723 gift=154 ceramic=123
+godebug_default	default_godebug= recovered=*runtime.PanicNilError
+godebug_panicnil	default_godebug=panicnil=1 recovered=<nil>
+godebug_misspelt	exit=1 out=go: error loading go.mod: go.mod:10: unknown godebug "panicnill"
+go_mod_sha256	ee4586d736b9a0d3f6d182639c8d3b3e64719502f9dc389973144aaeee6148e5
+snippet_go_test	count=10 cpu=1,2,4 PASS

@@ -1,0 +1,7 @@
+# One team owns each domain from screen to table (the domain organization in the recorded runs).
+# Code in another team's directory needs that team's review, so a dependency on it is agreed
+# with them. The last matching pattern takes precedence.
+*            @shop/architecture
+/catalog/    @shop/catalog
+/order/      @shop/order
+/payment/    @shop/payment

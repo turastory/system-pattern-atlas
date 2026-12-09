@@ -52,6 +52,7 @@
     },
     {
       "name": "Conway's Law",
+      "slug": "conways-law",
       "reason": "Read alongside. Lewis and Fowler cite it, that a system's structure copies the organization's communication structure, as a reason to split services by business capability."
     }
   ]

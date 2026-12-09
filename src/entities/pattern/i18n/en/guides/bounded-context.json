@@ -46,6 +46,7 @@
     },
     {
       "name": "Conway's Law",
+      "slug": "conways-law",
       "reason": "Read alongside. Evans says to set boundaries in terms of team organization too, and Microsoft says to define boundaries by domain analysis and then align team ownership to them."
     }
   ]

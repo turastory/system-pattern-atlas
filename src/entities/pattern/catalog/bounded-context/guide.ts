@@ -60,6 +60,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "콘웨이의 법칙",
+      slug: "conways-law",
       reason:
         "함께 봅니다. Evans는 경계를 팀 조직으로도 정하라고 하고, Microsoft는 도메인 분석으로 경계를 정한 뒤 팀 소유를 그에 맞추라고 합니다.",
     },
