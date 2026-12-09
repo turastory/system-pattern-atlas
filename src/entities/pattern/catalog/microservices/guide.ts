@@ -55,6 +55,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "분산 모놀리스",
+      slug: "distributed-monolith",
       reason:
         "서비스로 나눴지만 함께 배포하고 함께 장애가 나는 상태입니다. 나눈 서비스를 매번 같이 바꾸고 있다면 이쪽에 가깝습니다.",
     },

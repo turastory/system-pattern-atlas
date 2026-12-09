@@ -1,0 +1,5 @@
+{
+  "summary": "Several services read and write the same tables directly, so one team's schema change breaks the others.",
+  "description": "Several services read and write the tables of one database directly instead of asking the owning service. A schema change by one team must be negotiated with every team whose code queries the table, and the services share the database's locks and resources at run time. Local SQLite runs on one machine, with a constructed three-team schema, show a column rename failing other teams' queries, a type change returning other rows with no error, and writes to another table blocked during one team's transaction, next to a database per service behind an API.",
+  "aliases": ["integration database", "shared schema", "database integration"]
+}

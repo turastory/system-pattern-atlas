@@ -1,0 +1,62 @@
+{
+  "origin": "Martin Fowler wrote in 2004 that a database storing data for several applications is an integration database, and that integration databases should be avoided. microservices.io describes services sharing one database as Shared database and gives Database per service as the alternative.",
+  "whenToUse": [
+    "When another team's deploy breaks your queries. Errors such as no such column appear in the logs right after another team's migration. In a local run on a constructed example (SQLite), renaming one column failed 3 of 7 queries, 2 of them other teams' queries.",
+    "When another team's results change with no error. In the same local run, changing a column from an integer to a string gave 0 errors, but 3 queries returned other rows and a limit check let an order over the limit through.",
+    "When every schema change needs several teams' schedules. Microsoft explains that when the data schema changes, the change must be coordinated across every service that relies on that database. Datadog writes that even routine maintenance such as upgrades required company-wide coordination.",
+    "When one service's heavy work slows or blocks the others. Stitch Fix writes that long-running operations in one application can slow down others, and that problems in the database can take down nearly all applications. In the local run, all 20 inserts into another table were locked while the customer team's transaction was open.",
+    "When nobody knows who reads which table. Count the services that touch each table from per-service database users or query samples. Datadog confirmed its data domains with more than 30 teams using query samples from Database Monitoring."
+  ],
+  "whenNotToUse": [
+    "When one team uses the database from one application. Fowler sets the integration database against an application database used by a single application. When the team that changes the schema also owns every query, there is nobody to negotiate with.",
+    "When services share only the server, not the schema or tables. Microsoft explains that services can safely share the same physical database server, and that problems occur when they share the same schema or read and write the same tables. The server's resources are still shared.",
+    "When a small organization has no reason to split services yet. Datadog writes that at small companies racing for product-market fit, workloads are small and isolation matters little. microservices.io lists familiar ACID transactions and simpler operation as this approach's benefits."
+  ],
+  "cases": [
+    {
+      "title": "GitHub: splitting mysql1 into schema domains",
+      "scenario": "A large portion of the core features' data lived in one cluster, mysql1. GitHub defined sets of tables used together as schema domains in db/schema-domains.yml, added a query linter that checks that one query uses only tables of the same domain in development, test and CI, and a transaction linter sampled in production. After the split it reported a 50% load reduction on the hosts that took over the data once on mysql1.",
+      "sourceLabel": "GitHub Blog: Partitioning GitHub's relational databases to handle scale (2021)",
+      "sourceUrl": "https://github.blog/engineering/infrastructure/partitioning-githubs-relational-databases-scale/"
+    },
+    {
+      "title": "Datadog: unwinding a shared Postgres in three phases",
+      "scenario": "A shared database that teams reached with the same database user is split by domain. Datadog cited brittle schema management, noisy neighbors that are hard to predict, and maintenance that needed company-wide coordination. It created about 30 domain schemas and removed foreign keys between domains, then cuts direct access with proxies and permissions and moves data to new instances. Between December 2023 and early April 2025 the table count fell from 326 to 257, and the write cutover took less than five seconds of downtime.",
+      "sourceLabel": "Datadog Engineering: Breaking up a monolith: How we're unwinding a shared database at scale (2025)",
+      "sourceUrl": "https://www.datadoghq.com/blog/engineering/unwinding-shared-database/"
+    },
+    {
+      "title": "Stitch Fix: unsharing the database behind an interface first",
+      "scenario": "The shared database is treated as a coupling point between teams and a single point of failure, and unshared step by step. First a service interface with operations meaningful to callers gathers the code that touches the shared tables, then it points to a remote service, and finally the tables move into a private database that only that service uses.",
+      "sourceLabel": "Stitch Fix Technology: Unsharing the Database (Randy Shoup, 2016)",
+      "sourceUrl": "https://multithreaded.stitchfix.com/blog/2016/05/03/un-sharing-the-database/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Bounded Context",
+      "slug": "bounded-context",
+      "reason": "It decides who owns a table. Each context owns its data, so other services don't read and write its tables directly."
+    },
+    {
+      "name": "Microservices",
+      "slug": "microservices",
+      "reason": "Read them together. Lewis and Fowler write that microservices prefer letting each service manage its own database, and microservices.io says the microservice architecture creates the need for Database per service."
+    },
+    {
+      "name": "Change Data Capture",
+      "slug": "change-data-capture",
+      "reason": "Use it when another domain needs a copy of the data. Datadog keeps cross-domain data consistent with change data capture or Postgres replication."
+    },
+    {
+      "name": "Saga",
+      "slug": "saga",
+      "reason": "Use it to keep changes across services consistent once the database is split. On microservices.io, the saga is the way to implement eventually consistent transactions."
+    },
+    {
+      "name": "Distributed Monolith",
+      "slug": "distributed-monolith",
+      "reason": "What a shared database can lead to. Microsoft lists shared database schemas among the causes of coupling between services, and explains that a schema change must be coordinated across every service that relies on the database."
+    }
+  ]
+}

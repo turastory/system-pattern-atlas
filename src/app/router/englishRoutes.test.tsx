@@ -4,7 +4,8 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { routes } from "@/app/router/routes";
-import { GROUPS } from "@/entities/pattern/catalog/generated/taxonomy";
+import { findPatternBySlug } from "@/entities/pattern/catalog";
+import { GROUPS, KEYWORDS } from "@/entities/pattern/catalog/generated/taxonomy";
 import { loadCatalogText } from "@/entities/pattern/i18n/catalogText";
 import { CATALOG_TEXT_EN } from "@/entities/pattern/i18n/en";
 import { LocaleProvider, type Locale } from "@/shared/i18n/locale";
@@ -45,10 +46,11 @@ describe("English pages", () => {
       ...GROUPS.map((group) => group.label),
     ]);
     expect(screen.getByRole("link", { name: "All topics" })).toHaveAttribute("href", "/en/roadmap");
-    // Planned keywords read in English too.
-    expect(
-      screen.getByText(CATALOG_TEXT_EN.keywords["distributed-monolith"] ?? ""),
-    ).toBeInTheDocument();
+    // Planned keywords read in English too (checked while any keyword is still planned).
+    const planned = KEYWORDS.find((keyword) => !findPatternBySlug(keyword.slug));
+    if (planned) {
+      expect(screen.getByText(CATALOG_TEXT_EN.keywords[planned.slug] ?? "")).toBeInTheDocument();
+    }
 
     // The language menu names Korean in Korean; everything else in the chrome is English.
     const header = screen.getByRole("banner").cloneNode(true) as HTMLElement;

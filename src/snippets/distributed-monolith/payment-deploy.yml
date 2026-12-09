@@ -1,0 +1,62 @@
+# GitHub Actions: the payment service deploys on its own. The workflow runs only when payment's
+# code or its published contract changes, asks the Pact Broker whether this version is compatible
+# with the consumer versions already in production (can-i-deploy exits 1 when it is not), deploys,
+# then records the deployment so the next can-i-deploy of a consumer checks against it. Every
+# service has a workflow like this one; none waits for another service's release.
+name: payment-deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "services/payment/**"
+      - "contracts/payment/**"
+
+concurrency:
+  group: payment-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  PACT_BROKER_BASE_URL: ${{ vars.PACT_BROKER_BASE_URL }}
+  PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26"
+      - name: Unit and provider verification tests
+        working-directory: services/payment
+        run: go test ./...
+
+  can-i-deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the broker about the consumers in production
+        run: >-
+          docker run --rm -e PACT_BROKER_BASE_URL -e PACT_BROKER_TOKEN
+          pactfoundation/pact-cli:latest
+          pact-broker can-i-deploy --pacticipant payment --version "$GITHUB_SHA"
+          --to-environment production --retry-while-unknown 6 --retry-interval 10
+
+  deploy:
+    needs: can-i-deploy
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy payment only
+        run: ./deploy.sh payment "$GITHUB_SHA"
+      - name: Record the deployment
+        run: >-
+          docker run --rm -e PACT_BROKER_BASE_URL -e PACT_BROKER_TOKEN
+          pactfoundation/pact-cli:latest
+          pact-broker record-deployment --pacticipant payment --version "$GITHUB_SHA"
+          --environment production

@@ -1,0 +1,66 @@
+{
+  "origin": "Sam Newman called it the worst of the monoliths in his QCon London 2020 talk: a system with many services where everything has to be deployed at the same time. He says that among the reasons to pick microservices, the one he keeps coming back to is independent deployability.",
+  "whenToUse": [
+    "When shipping one feature means deploying several services together. Newman gives this as the definition of a distributed monolith. In this simulation, with five services compiling the same order model, 87 of 200 changes shipped all five services in one release.",
+    "When you need someone to coordinate releases, or a release train. Newman says that a full-time release coordination role means you probably have a distributed monolith, and warns that sticking with release trains for too long ends in one, because you get used to all services deploying together. Counting the groups of services that went out at the same moment in the deploy log shows it.",
+    "When you keep changing two services together. Lewis and Fowler write that this is a sign the two services should be merged. Microsoft explains that when functions that change together live in separate services, a change in one requires updating the other, and the services become tightly coupled.",
+    "When one service's failure fails every request. Look in distributed traces at how many services one request passes through synchronously. In this simulation, with order calling all four services synchronously, notify going down failed all 10,000 orders."
+  ],
+  "whenNotToUse": [
+    "When the team is small enough that deploying everything at once costs nothing. Fowler writes that a dozen or two people have deep and informal communications, so they create a monolith, and that this is fine. Shopify chose a modular monolith over microservices. A system deployed as one from the start is a monolith, not a distributed monolith.",
+    "When judging by the number of services alone. Newman's test is whether services can be deployed independently, not how many there are. Many services that each deploy on their own are not this structure.",
+    "When contracts between services change in backward compatible steps. Newman says that if you want independent deployability, you need backwards compatibility. When old and new fields live side by side and services deploy one after another, as in expand and contract, several services change but none deploys together."
+  ],
+  "cases": [
+    {
+      "title": "Segment: deploying 140+ services for a shared library",
+      "scenario": "Each destination had its own service, but they were tied together by shared libraries. Segment writes that testing and deploying changes to the shared libraries impacted all destinations, and that having to test and deploy dozens of services made improving the libraries a risky proposition. Library versions diverged across services. After merging them into one service it no longer had to deploy 140+ services for a change to one shared library.",
+      "sourceLabel": "Segment (Twilio blog): Goodbye Microservices, 2018",
+      "sourceUrl": "https://www.twilio.com/en-us/blog/developers/best-practices/goodbye-microservices"
+    },
+    {
+      "title": "Uber: grouping services that one feature had to cross into domains",
+      "scenario": "A simple feature often meant working across multiple services. Meetings, design and code review took time, and finding one root cause meant working through around 50 services across 12 teams. Uber's DOMA grouped related services into domains with a gateway as each domain's entry point, classifying about 2,200 critical services into about 70 domains. Product teams now call one service instead of numerous downstream ones, and Uber reported that platforms cut new feature onboarding time by 25 to 50%.",
+      "sourceLabel": "Uber Engineering: Introducing Domain-Oriented Microservice Architecture, 2020",
+      "sourceUrl": "https://www.uber.com/blog/microservice-architecture/"
+    },
+    {
+      "title": "Shopify: a modular monolith instead of a split",
+      "scenario": "Shopify chose a modular monolith over microservices. It cited multiple deployment pipelines, the latency and reliability costs of calls between services, and hard refactors across services. It reorganized code into components such as orders, shipping, inventory and billing, and a call graph in CI flags calls between components outside their public interfaces.",
+      "sourceLabel": "Shopify Engineering: Deconstructing the Monolith, 2019",
+      "sourceUrl": "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Microservices",
+      "slug": "microservices",
+      "reason": "Read them side by side. A distributed monolith looks like microservices but has neither independent deploys nor fault isolation."
+    },
+    {
+      "name": "Bounded Context",
+      "slug": "bounded-context",
+      "reason": "Draw service boundaries along domain contexts. Fewer changes then have to be made in several services together."
+    },
+    {
+      "name": "Contract Testing",
+      "slug": "contract-testing",
+      "reason": "Pinning the contracts between services in tests checks compatibility without deploying together. Pact's can-i-deploy answers that question right before a deploy."
+    },
+    {
+      "name": "Shared Database",
+      "slug": "shared-database",
+      "reason": "A cause of coupling between services. Microsoft lists shared database schemas among the causes of coupling, and explains that a schema change must be coordinated across every service that relies on the database."
+    },
+    {
+      "name": "Cascading Failure",
+      "slug": "cascading-failure",
+      "reason": "One service's failure spreading to others. The stronger the coupling between services, the more directly a failure carries on."
+    },
+    {
+      "name": "Conway's Law",
+      "slug": "conways-law",
+      "reason": "Read them together. Fowler writes that teams organized by layer produce structures where each feature needs close collaboration between the layers."
+    }
+  ]
+}

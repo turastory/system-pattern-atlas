@@ -1,0 +1,18 @@
+date	2026-12-09
+go	go1.26.0
+node	v24.21.0
+cpu	Apple M4 Pro
+load_before	14.22 11.08 10.50
+sqlite_tests	PASS
+sd_rename	queries=7 failed=3 other_teams_failed=2 error=no such column: c.email
+sd_credit_check	customer=5 limit_cents=95000 cents=250000 rows_before=0 rows_after=1
+sd_type_change	failed=0 changed=3 other_teams_changed=2 wrong_rows=67 big_accounts_before=101 big_accounts_after=134
+sd_lock_shared	attempts=20 busy=20 busy_after_commit=0 timeout50_median_wait_ms=58.8
+sd_lock_per_service	attempts=20 busy=0
+sqlite	3.53.4
+sd_data	customers=200 orders=1000 cents_param=250000
+sd_per_service	receipts=1000 credit_checks=200 migrations=2 order_service_failed=0 order_service_changed=0
+shared_schema_sha256	5c329b73c41ab73daa841cb295e43c604e271253dfd74e37f8657b280de2ea21
+lint_go_test	count=10 cpu=1,2,4 PASS
+sd_lint	queries=7 cross_team=4 names=order.receipt,order.credit_check,billing.dunning,billing.big_accounts
+load_after	14.12 11.11 10.51

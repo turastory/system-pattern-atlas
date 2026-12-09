@@ -43,6 +43,7 @@
     },
     {
       "name": "Distributed Monolith",
+      "slug": "distributed-monolith",
       "reason": "Split into services that still deploy together and fail together. Services that keep changing together are closer to this."
     },
     {

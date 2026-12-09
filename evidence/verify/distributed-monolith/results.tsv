@@ -1,0 +1,16 @@
+date	2026-12-09
+go	go1.26.0
+node	v24.21.0
+cpu	Apple M4 Pro
+load_before	14.67 11.11 10.50
+model_deterministic	count=10 cpu=1,2,4 PASS
+dm_params	seed=2020 changes=200 contract_changes=87 read_share=0.4 requests=10000 fail_rate=0.01
+dm_change_distributed-monolith	mean_touched=2.74 deploys=548 releases=200 lockstep_releases=87 max_release=5
+dm_traffic_distributed-monolith_down_none	accepted=9510 failed=490 deferred=0 accepted_pct=95.10
+dm_traffic_distributed-monolith_down_notify	accepted=0 failed=10000 deferred=0 accepted_pct=0.00
+dm_change_bounded	mean_touched=1.73 deploys=419 releases=419 lockstep_releases=0 max_release=1
+dm_traffic_bounded_down_none	accepted=9701 failed=299 deferred=191 accepted_pct=97.01
+dm_traffic_bounded_down_notify	accepted=9701 failed=299 deferred=9803 accepted_pct=97.01
+coupling_go_sha256	5e0c60e803e4ffd100d4db8a3607a024a64a1019eb66c85358b16824d733ba02
+dm_actionlint	version=1.7.7 result=no_findings sha256=5d62b5273ac9eb808242d677a36dab48b99167f738fba92c1ee5aae40148628d
+load_after	14.22 11.08 10.50

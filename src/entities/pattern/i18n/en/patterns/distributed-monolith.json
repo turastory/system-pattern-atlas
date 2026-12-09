@@ -1,0 +1,5 @@
+{
+  "summary": "Split into services, yet deployed together and failing together.",
+  "description": "A system of many services where everything has to be deployed at the same time: services compile a shared model or library, so one field change ships every service in one release, and requests call every service synchronously, so one service down fails them all. A seeded model of five services (a Go test, seed 2020, on one machine) counts services touched, joint releases and accepted orders for that shape and for bounded services with versioned contracts and asynchronous events, next to a contract check and a per-service deploy workflow checked by actionlint.",
+  "aliases": ["distributed monolith antipattern", "lockstep deployment", "lockstep release"]
+}
