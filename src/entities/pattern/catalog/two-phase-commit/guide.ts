@@ -54,8 +54,15 @@ export const guide: PatternGuide = {
     },
     {
       name: "팍소스",
+      slug: "paxos",
       reason:
         "코디네이터 장애에도 막히지 않아야 할 때 씁니다. Paxos Commit은 코디네이터를 2F+1개로 복제해 과반이 살아 있으면 진행하고, 장애가 없을 때 메시지 지연이 한 번 늘어납니다.",
+    },
+    {
+      name: "종단 간 원칙",
+      slug: "end-to-end-principle",
+      reason:
+        "2단계 커밋이 어느 계층의 확인인지 볼 때 함께 봅니다. Saltzer, Reed, Clark는 다른 호스트의 동작이 성공할 때만 실행해야 하는 요청에는 2단계 커밋 프로토콜이 필요하고, 이것이 정교한 종단 간 확인 응답이라고 씁니다.",
     },
   ],
 };

@@ -56,6 +56,11 @@
       "name": "Strangler Fig",
       "slug": "strangler-fig",
       "reason": "Both migrate by running old and new side by side, but expand and contract works per schema or interface and strangler fig per system."
+    },
+    {
+      "name": "Robustness Principle",
+      "slug": "postels-law",
+      "reason": "Read together. During the expand phase old and new versions run side by side and meet structure the other side does not know. For protocol extensions, RFC 9413 says the handling of new messages or parameters should be set by clear extension rules in the specification, not left to receivers' tolerance."
     }
   ]
 }

@@ -61,7 +61,7 @@ export const STORY: Record<
         title: "홉마다 체크섬으로 확인하기",
         scene: "hop",
         body: [
-          "통신망에 신뢰성을 맡기는 쉬운 방법은 홉마다 체크섬을 붙이고 틀리면 그 홉에서 다시 보내는 것입니다. Saltzer, Reed, Clark의 논문이 전하는 MIT의 한 네트워크도 게이트웨이 사이 홉마다 패킷 체크섬을 썼고, 애플리케이션 개발자들은 네트워크가 믿을 만한 전송을 해 준다고 여겼습니다.",
+          "통신망에 신뢰성을 맡기는 쉬운 방법은 홉마다 체크섬을 붙이고 틀리면 그 홉에서 다시 보내는 것입니다. Saltzer, Reed, Clark의 논문이 전하는 MIT의 한 네트워크도 게이트웨이 사이 홉마다 패킷 체크섬을 썼고, 애플리케이션 개발자들은 [네트워크가 믿을 만한 전송을 해 준다고](fallacies-distributed) 여겼습니다.",
           "데이터는 게이트웨이에 머무는 동안 보호받지 못했습니다. 한 게이트웨이가 입력 버퍼에서 출력 버퍼로 복사하며 백만 바이트에 한 번꼴로 바이트 쌍을 뒤바꿨고, 여러 번 전송된 운영체제 소스 파일 일부가 손상돼 주인들은 옛 출력물과 손으로 대조해 고쳐야 했습니다.",
           "이 장면은 그 상황을 옮긴 Go 모델을 go test 안에서 돌린 로컬 실행입니다. 256바이트 패킷 64개짜리 파일 200개가 링크 4개와 게이트웨이 3개를 지납니다. 링크는 패킷의 비트 하나를 1% 확률로 뒤집고, 게이트웨이는 패킷을 복사하며 0.05% 확률로 바이트 쌍을 뒤바꾼 뒤 바뀐 내용으로 CRC를 계산합니다. 이 시뮬레이션에서 홉마다 CRC-32를 검사해 527번 다시 보냈지만 파일 18개(예측 18.3개)가 손상된 채 저장됐습니다.",
         ],
@@ -116,7 +116,7 @@ export const STORY: Record<
         scene: "ack",
         body: [
           "ARPANET은 메시지를 배달할 때마다 RFNM이라는 패킷을 돌려보냈지만 애플리케이션에는 별 도움이 되지 않았습니다. 애플리케이션이 알고 싶은 것은 배달 여부가 아니라 상대가 요청대로 행동했는지이고, 그 확인은 상대 애플리케이션만 줄 수 있습니다.",
-          "이 모델에서 B는 마지막 패킷을 받은 뒤 디스크에 쓰기 전에 5% 확률로 죽고, B의 확인 응답은 5% 확률로 사라집니다. 이 시뮬레이션에서 배달 확인으로 끝내면 송신자가 끝났다고 여긴 200개 중 17개가 B에 없거나 손상돼 있었습니다. B가 저장한 사본의 SHA-256으로 확인하면 잃은 파일은 0개였지만, 확인 응답이 사라져 다시 보낸 탓에 7개가 두 번 저장됐습니다. B가 파일 ID로 중복을 거르면 0개였습니다.",
+          "이 모델에서 B는 마지막 패킷을 받은 뒤 디스크에 쓰기 전에 5% 확률로 죽고, B의 확인 응답은 5% 확률로 사라집니다. 이 시뮬레이션에서 배달 확인으로 끝내면 송신자가 끝났다고 여긴 200개 중 17개가 B에 없거나 손상돼 있었습니다. B가 저장한 사본의 SHA-256으로 확인하면 잃은 파일은 0개였지만, 확인 응답이 사라져 다시 보낸 탓에 7개가 두 번 저장됐습니다. B가 [파일 ID로 중복을 거르면](idempotent-consumer) 0개였습니다.",
           "논문은 애플리케이션이 자기 재시도로 만든 중복은 통신 시스템에 다른 메시지로 보이므로 애플리케이션이 직접 걸러야 한다고 씁니다. 요청마다 키를 붙여 거르는 방식이 **멱등 키**이고, 전송 계층이 보장하는 범위는 [전달 보장 수준](delivery-semantics)에서 다룹니다.",
         ],
         note: {
@@ -170,7 +170,7 @@ export const STORY: Record<
         title: "Check a checksum on every hop",
         scene: "hop",
         body: [
-          "The easy way to make a network reliable is a checksum on every hop, with a resend over the hop when it fails. A network at MIT that Saltzer, Reed and Clark describe used a packet checksum on each hop from one gateway to the next, and application programmers assumed the network was providing reliable transmission.",
+          "The easy way to make a network reliable is a checksum on every hop, with a resend over the hop when it fails. A network at MIT that Saltzer, Reed and Clark describe used a packet checksum on each hop from one gateway to the next, and application programmers assumed [the network was providing reliable transmission](fallacies-distributed).",
           "The data was unprotected while stored in each gateway. One gateway interchanged a byte pair about once in every million bytes while copying from an input to an output buffer, and some operating system source files that went through it repeatedly were corrupted; their owners had to compare them by hand with old listings.",
           "This scene is a local run of a Go model of that situation inside go test. 200 files of 64 packets of 256 bytes cross 4 links and 3 gateways. A link flips one bit of a packet with a 1% chance, and a gateway swaps a byte pair with a 0.05% chance while copying a packet, then computes the CRC over the changed bytes. In this simulation CRC-32 checks on every hop caused 527 resends, yet 18 files (18.3 predicted) were stored corrupt.",
         ],
@@ -225,7 +225,7 @@ export const STORY: Record<
         scene: "ack",
         body: [
           "The ARPANET returned a packet called RFNM whenever it delivered a message, but it was never found very helpful to applications. What the application wants to know is whether the target acted on the message, and only the target application can say so.",
-          "In this model B crashes with a 5% chance after the last packet arrives and before it writes the file, and B's acknowledgement is lost with a 5% chance. In this simulation, finishing on the delivery acknowledgement left 17 of the 200 files the sender considered done missing or corrupt at B. Checking the SHA-256 of B's stored copy lost no file, but 7 were stored twice because lost acknowledgements caused resends. With B dropping duplicates by file id, none were.",
+          "In this model B crashes with a 5% chance after the last packet arrives and before it writes the file, and B's acknowledgement is lost with a 5% chance. In this simulation, finishing on the delivery acknowledgement left 17 of the 200 files the sender considered done missing or corrupt at B. Checking the SHA-256 of B's stored copy lost no file, but 7 were stored twice because lost acknowledgements caused resends. With B [dropping duplicates by file id](idempotent-consumer), none were.",
           "The paper says duplicates an application creates with its own retries look like different messages to the communication system, so the application must suppress them itself. Tagging each request with a key for that is an **idempotency key**; what the transport can guarantee is covered in [Delivery Semantics](delivery-semantics).",
         ],
         note: {

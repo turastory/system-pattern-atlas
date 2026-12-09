@@ -41,6 +41,11 @@
       "name": "Contract Testing",
       "slug": "contract-testing",
       "reason": "Used together. The Pact docs name as a major advantage that only the parts of the communication actually used by the consumers get tested. They also say it is not good for APIs whose consumers cannot be individually identified, such as public APIs."
+    },
+    {
+      "name": "Robustness Principle",
+      "slug": "postels-law",
+      "reason": "Read together. Tolerance on receipt invites implementations that depend on it, which makes tightening hard later. RFC 9413 says the need to interoperate with deployed implementations becomes a de facto conformance test suite that can supersede any formal protocol definition."
     }
   ]
 }

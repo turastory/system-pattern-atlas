@@ -89,7 +89,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "값이 너무 짧으면 결국 응답했을 호출까지 끊는 **거짓 타임아웃**이 납니다. AWS는 받아들일 거짓 타임아웃 비율(예: 0.1%)을 정하고 하위 서비스 지연의 해당 백분위수(p99.9)로 값을 고른다고 씁니다. 끊은 호출을 [재시도](retry)하면 부하가 늘어, 다섯 층이 각자 세 번씩 재시도하면 DB 부하가 243배가 됩니다. 호출이 여러 층을 거치면 층마다 상한을 따로 정해야 할까요?",
+          text: "값이 너무 짧으면 결국 응답했을 호출까지 끊는 **거짓 타임아웃**이 납니다. AWS는 받아들일 거짓 타임아웃 비율(예: 0.1%)을 정하고 하위 서비스 지연의 해당 백분위수(p99.9)로 값을 고른다고 씁니다. 끊은 호출을 [재시도](retry)하면 부하가 늘어, [다섯 층이 각자 세 번씩 재시도하면](retry-storm) DB 부하가 243배가 됩니다. 호출이 여러 층을 거치면 층마다 상한을 따로 정해야 할까요?",
         },
       },
       {
@@ -175,7 +175,7 @@ export const STORY: Record<
         ],
         note: {
           kind: "cost",
-          text: "A value too short cuts off calls that would have answered: a **false timeout**. AWS writes that it chooses an acceptable rate of false timeouts (such as 0.1%) and uses the matching latency percentile of the downstream service (p99.9). [Retrying](retry) the calls it cuts adds load: if each of five layers retries three times, the load on the database grows 243 times. When a call passes through several layers, does each layer need its own bound?",
+          text: "A value too short cuts off calls that would have answered: a **false timeout**. AWS writes that it chooses an acceptable rate of false timeouts (such as 0.1%) and uses the matching latency percentile of the downstream service (p99.9). [Retrying](retry) the calls it cuts adds load: [if each of five layers retries three times](retry-storm), the load on the database grows 243 times. When a call passes through several layers, does each layer need its own bound?",
         },
       },
       {

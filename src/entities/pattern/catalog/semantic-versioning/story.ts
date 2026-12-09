@@ -86,7 +86,7 @@ export const STORY: Record<
         body: [
           "같은 format 변경을 2.0.0 대신 1.4.0으로 게시하고 ^1.2.0을 다시 설치했습니다. npm은 범위 안에서 가장 높은 1.4.0을 설치했고, 소비자의 format(1999)는 TypeError: format expects { cents, currency }로 실패했습니다. Go 모듈로 같은 일을 하면 go get example.com/money@latest가 v1.4.0으로 올렸고, 소비자 테스트는 int64를 money.Amount로 쓸 수 없다는 컴파일 오류로 실패했습니다.",
           "**깨지는 변경**(backward incompatible change)에는 MAJOR를 올려야 합니다. semver.org FAQ는 실수로 MINOR에 냈다면 문제를 고쳐 호환을 되돌리는 새 MINOR 버전을 내라고 합니다. 이미 낸 버전은 고치지 않고, 문제가 된 버전을 문서로 알립니다.",
-          "Software Engineering at Google 21장은 버전 번호를 이 변경이 얼마나 위험하다고 사람이 생각하는지에 대한 손실 압축 추정이라고 부릅니다. 사용자가 충분히 많으면 관찰 가능한 모든 동작에 누군가 의존한다는 하이럼의 법칙을 들며, 이론상 안전하지만 실제로는 소비자 코드를 깨뜨리는 변경도 있다고 적습니다.",
+          "Software Engineering at Google 21장은 버전 번호를 이 변경이 얼마나 위험하다고 사람이 생각하는지에 대한 손실 압축 추정이라고 부릅니다. 사용자가 충분히 많으면 관찰 가능한 모든 동작에 누군가 의존한다는 [하이럼의 법칙](hyrums-law)을 들며, 이론상 안전하지만 실제로는 소비자 코드를 깨뜨리는 변경도 있다고 적습니다.",
         ],
         note: {
           kind: "limit",
@@ -203,7 +203,7 @@ export const STORY: Record<
         body: [
           "The same format change was published as 1.4.0 instead of 2.0.0, and ^1.2.0 was installed again. npm installed 1.4.0, the highest version in range, and the consumer's format(1999) failed with TypeError: format expects { cents, currency }. Done with Go modules, go get example.com/money@latest upgraded to v1.4.0 and the consumer's test failed to compile: an int64 cannot be used as a money.Amount.",
           "A **breaking change** (a backward incompatible change) must increment MAJOR. The semver.org FAQ says that if you release one as a minor version by accident, you fix the problem and release a new minor version that restores backward compatibility. You don't modify the released version; you document the offending version and inform your users.",
-          "Chapter 21 of Software Engineering at Google calls a version number a lossy-compression shorthand estimate for how risky a human thinks the change is. Citing Hyrum's Law, that with a sufficient number of users every observable behavior of your system will be depended upon by someone, it notes that some changes are theoretically safe but break client code in practice.",
+          "Chapter 21 of Software Engineering at Google calls a version number a lossy-compression shorthand estimate for how risky a human thinks the change is. Citing [Hyrum's Law](hyrums-law), that with a sufficient number of users every observable behavior of your system will be depended upon by someone, it notes that some changes are theoretically safe but break client code in practice.",
         ],
         note: {
           kind: "limit",

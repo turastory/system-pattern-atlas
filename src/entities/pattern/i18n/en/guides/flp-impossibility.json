@@ -62,6 +62,16 @@
       "name": "Byzantine Generals Problem",
       "slug": "byzantine-generals",
       "reason": "Another limit of consensus. FLP is about one crash and asynchrony; the Byzantine Generals Problem is about false messages. The FLP paper contrasts its result with the synchronous case, the Byzantine Generals problem, for which solutions are known."
+    },
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "An example of a commit protocol's blocking window. The FLP paper says it follows from its result that every commit protocol has a window in which the delay or inaccessibility of a single process can make the whole algorithm wait indefinitely. Gray and Lamport write that classic Two-Phase Commit blocks if the coordinator fails, until the coordinator is repaired."
+    },
+    {
+      "name": "CAP Theorem",
+      "slug": "cap-theorem",
+      "reason": "The impossibility result for partitions. Gilbert and Lynch write that agreement is harder than implementing an atomic read/write register, so the CAP Theorem also implies that you cannot achieve consensus in a system subject to partitions. FLP showed consensus is impossible under a more benign failure model, with no partitions and one process that may crash."
     }
   ]
 }

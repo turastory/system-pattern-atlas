@@ -71,7 +71,7 @@ export const STORY: Record<
         scene: "naive",
         body: [
           "Rotem-Gal-Oz는 정전, 발에 걸린 네트워크 케이블, 소프트웨어 장애를 들어 첫 번째 가정이 틀렸다고 씁니다. Kingsbury와 Bailis가 정리한 Microsoft Research와 토론토 대학의 연구에서는 데이터센터에서 하루 평균 장치 5.2개와 링크 40.8개가 고장 났습니다. 노드끼리 서로 닿지 못하게 되는 이런 사건이 [네트워크 파티션](network-partition)입니다.",
-          "같은 클라이언트를 메시지를 방향마다 2% 잃는 네트워크에 두면 이 시뮬레이션에서 1,000번 중 962번만 완료됐고 38번은 응답을 끝없이 기다렸습니다. 그중 17번은 서버가 이미 결제한 뒤 응답만 사라진 경우입니다. gRPC 서비스 설정 정의는 설정과 애플리케이션 어느 쪽도 타임아웃을 정하지 않으면 요청에 기한이 없다고 적습니다.",
+          "같은 클라이언트를 메시지를 방향마다 2% 잃는 네트워크에 두면 이 시뮬레이션에서 1,000번 중 962번만 완료됐고 38번은 응답을 끝없이 기다렸습니다. 그중 17번은 서버가 이미 결제한 뒤 응답만 사라진 경우입니다. gRPC 서비스 설정 정의는 설정과 애플리케이션 어느 쪽도 [타임아웃을 정하지 않으면](no-timeout) 요청에 기한이 없다고 적습니다.",
         ],
         note: {
           kind: "limit",
@@ -109,7 +109,7 @@ export const STORY: Record<
         title: "호출 횟수와 보낼 양을 함께 따지기",
         scene: "latency",
         body: [
-          "Rotem-Gal-Oz는 지연이 0이라고 가정하면 원격 객체를 로컬 객체처럼 잘게 자주 부르게 된다고 씁니다. 그가 인용한 Ingo Rammer의 글은 빛의 속도 때문에 유럽과 미국 사이 왕복에 최소 30ms가 걸린다고 적습니다. 그는 호출 수를 줄이고 호출마다 많은 데이터를 옮기라고 권하면서, 대역폭이 무한하지 않다는 사실이 이 권고와 균형을 이룬다고 봅니다.",
+          "Rotem-Gal-Oz는 지연이 0이라고 가정하면 원격 객체를 로컬 객체처럼 [잘게 자주 부르게](chatty-io) 된다고 씁니다. 그가 인용한 Ingo Rammer의 글은 빛의 속도 때문에 유럽과 미국 사이 왕복에 최소 30ms가 걸린다고 적습니다. 그는 호출 수를 줄이고 호출마다 많은 데이터를 옮기라고 권하면서, 대역폭이 무한하지 않다는 사실이 이 권고와 균형을 이룬다고 봅니다.",
           "항목 100개(항목당 2KB)를 가져올 때 이 시뮬레이션의 LAN 모델(편도 0.25ms, 1Gbit/s)은 100번 호출에 51.80ms, 한 번 호출에 2.14ms가 걸렸습니다. WAN 모델(편도 20ms, 10Mbit/s)에서는 4,179.84ms와 204.00ms였습니다. 필요 없는 항목까지 10,000개를 한 번에 가져오면 WAN 모델에서 16,424.16ms로, 100번 호출보다 느렸습니다.",
           "나머지 다섯 가정(보안, 토폴로지, 관리자, 전송 비용, 동질성)은 이 시뮬레이션에 넣지 않았습니다. Rotem-Gal-Oz는 전송 비용에 직렬화에 드는 자원과 지연, 네트워크를 사고 운영하는 돈이 모두 들어간다고 씁니다.",
         ],
@@ -169,7 +169,7 @@ export const STORY: Record<
         scene: "naive",
         body: [
           "Rotem-Gal-Oz names power failures, someone tripping on the network cord, and failing software as reasons the first assumption is false. In the Microsoft Research and University of Toronto study that Kingsbury and Bailis summarize, data centers saw an average of 5.2 device failures and 40.8 link failures per day. Nodes cut off from each other like this are a [network partition](network-partition).",
-          "With the same client on a network that loses 2% of the messages in each direction, in this simulation only 962 of 1,000 calls completed and 38 waited forever for a reply. In 17 of them the server had already charged the card and only the reply was lost. The gRPC service config definition says that if neither the config nor the application sets a timeout, the request has no deadline.",
+          "With the same client on a network that loses 2% of the messages in each direction, in this simulation only 962 of 1,000 calls completed and 38 waited forever for a reply. In 17 of them the server had already charged the card and only the reply was lost. The gRPC service config definition says that if [neither the config nor the application sets a timeout](no-timeout), the request has no deadline.",
         ],
         note: {
           kind: "limit",
@@ -207,7 +207,7 @@ export const STORY: Record<
         title: "Weigh the number of calls against the bytes",
         scene: "latency",
         body: [
-          "Rotem-Gal-Oz writes that assuming zero latency tempts you to make many fine-grained calls to objects that are actually remote. The Ingo Rammer post he quotes says that the speed of light makes a ping from Europe to the US and back take at least 30 milliseconds. He advises making as few calls as possible and moving as much data as possible in each, and finds that bandwidth not being infinite balances that advice.",
+          "Rotem-Gal-Oz writes that assuming zero latency tempts you to make [many fine-grained calls](chatty-io) to objects that are actually remote. The Ingo Rammer post he quotes says that the speed of light makes a ping from Europe to the US and back take at least 30 milliseconds. He advises making as few calls as possible and moving as much data as possible in each, and finds that bandwidth not being infinite balances that advice.",
           "Fetching 100 items of 2 KB, the LAN model in this simulation (0.25 ms one way, 1 Gbit/s) took 51.80 ms in 100 calls and 2.14 ms in one call. The WAN model (20 ms one way, 10 Mbit/s) took 4,179.84 ms and 204.00 ms. Fetching all 10,000 items in one call, though only 100 were needed, took 16,424.16 ms on the WAN model, slower than the 100 calls.",
           "The other five assumptions (security, topology, administrators, transport cost and homogeneity) are not in this simulation. Rotem-Gal-Oz counts in transport cost both the resources and latency of marshaling data onto the wire and the money for buying and running the network.",
         ],

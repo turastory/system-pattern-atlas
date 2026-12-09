@@ -50,6 +50,11 @@
       "name": "Linearizability",
       "slug": "linearizability",
       "reason": "The consistency (C) of the CAP theorem. Gilbert and Lynch used atomic, or linearizable, consistency in the proof."
+    },
+    {
+      "name": "FLP Impossibility",
+      "slug": "flp-impossibility",
+      "reason": "The impossibility result for consensus. Gilbert and Lynch write that agreement is harder than implementing an atomic read/write register, so the CAP Theorem also implies that you cannot achieve consensus in a system subject to partitions. FLP showed consensus is impossible even in an asynchronous system with no partitions and one process that may crash."
     }
   ]
 }

@@ -50,6 +50,11 @@
       "name": "Retry",
       "slug": "retry",
       "reason": "For deciding which failures to resend and how often. An idempotency key only makes a retry safe; the retry policy sets the number of attempts and the gaps between them."
+    },
+    {
+      "name": "End-to-End Principle",
+      "slug": "end-to-end-principle",
+      "reason": "When deciding which layer filters duplicates. Saltzer, Reed and Clark write that even if the network suppresses duplicates, duplicates the application originates in its own retries look like different messages to the network, so the application must suppress them itself."
     }
   ]
 }

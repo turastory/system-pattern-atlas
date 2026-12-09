@@ -120,7 +120,7 @@ export const STORY: Record<
         title: "멈춤은 2f+1, 비잔틴은 3f+1",
         scene: "comet",
         body: [
-          "Raft는 서버가 멈추는 방식으로만 장애가 난다고 가정하고, 과반이 살아 있으면 동작합니다. 서버 5대로 2대의 장애를 견딥니다. Dwork, Lynch, Stockmeyer의 표에서 부분 동기일 때 필요한 프로세서 수는 멈춤 장애 t개에 2t+1, 비잔틴 장애 t개에 3t+1입니다. PBFT도 복제본 3f+1개로 장애 f개를 견디고 이것이 최소라고 씁니다.",
+          "[Raft](raft)는 서버가 멈추는 방식으로만 장애가 난다고 가정하고, 과반이 살아 있으면 동작합니다. 서버 5대로 2대의 장애를 견딥니다. Dwork, Lynch, Stockmeyer의 표에서 부분 동기일 때 필요한 프로세서 수는 멈춤 장애 t개에 2t+1, 비잔틴 장애 t개에 3t+1입니다. PBFT도 복제본 3f+1개로 장애 f개를 견디고 이것이 최소라고 씁니다.",
           "CometBFT는 투표력 2/3 초과가 같은 블록에 투표해야 진행하는 **쿼럼**을 씁니다. 이 항목의 genesis.json은 검증자 4개에 투표력 10씩을 두고, CometBFT v0.38.17의 GenesisDocFromFile이 통과시켰습니다. 같은 코드의 VoteSet에서 prevote 2개(20/40)는 2/3 초과가 아니었고 3개(30/40)는 2/3 초과였습니다. 한 검증자가 한 라운드에 두 블록에 투표하자 충돌 투표 오류가 났습니다.",
           "BFT를 쓸지는 장애 유형에 대한 판단입니다. Cloudflare는 일부만 고장 난 스위치 때문에 etcd 클러스터가 읽기 전용이 된 장애를 겪고도, 드문 장애에 취약하다고 알려진 단순한 프로토콜이 복잡한 프로토콜보다 안전한 경우가 많다고 씁니다. 지연 상한이 없는 시스템에서 무엇이 불가능한지는 [FLP 불가능성](flp-impossibility)이 다룹니다.",
         ],
@@ -231,7 +231,7 @@ export const STORY: Record<
         title: "2f+1 for crashes, 3f+1 for Byzantine faults",
         scene: "comet",
         body: [
-          "Raft assumes servers fail by stopping and works while a majority is up; five servers tolerate two failures. In the table of Dwork, Lynch and Stockmeyer, partially synchronous systems need 2t+1 processors for t fail-stop faults and 3t+1 for t Byzantine faults. PBFT also tolerates f faults with 3f+1 replicas and says that is the minimum.",
+          "[Raft](raft) assumes servers fail by stopping and works while a majority is up; five servers tolerate two failures. In the table of Dwork, Lynch and Stockmeyer, partially synchronous systems need 2t+1 processors for t fail-stop faults and 3t+1 for t Byzantine faults. PBFT also tolerates f faults with 3f+1 replicas and says that is the minimum.",
           "CometBFT uses a **quorum** of more than 2/3 of the voting power voting for the same block. This entry's genesis.json has 4 validators with power 10 each and passed GenesisDocFromFile of CometBFT v0.38.17. In a VoteSet from the same code, 2 prevotes (20/40) were not more than 2/3 and 3 (30/40) were. A validator voting for two blocks in one round got a conflicting votes error.",
           "Whether to use BFT is a judgement about failure types. Cloudflare, after a partially failed switch made an etcd cluster read-only, still writes that a simple protocol known to be vulnerable to a rare failure mode is often safer than a complex one. What is impossible without a delay bound is the subject of [FLP Impossibility](flp-impossibility).",
         ],

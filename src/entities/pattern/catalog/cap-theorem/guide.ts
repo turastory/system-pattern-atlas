@@ -67,5 +67,11 @@ export const guide: PatternGuide = {
       reason:
         "CAP 정리의 일관성(C)입니다. Gilbert와 Lynch는 증명에서 원자적, 곧 선형화 가능한 일관성을 썼습니다.",
     },
+    {
+      name: "FLP 불가능성",
+      slug: "flp-impossibility",
+      reason:
+        "합의의 불가능성 결과입니다. Gilbert와 Lynch는 합의가 원자적 읽기/쓰기 레지스터보다 어려우므로, CAP 정리에서 분할이 나는 시스템은 합의를 이룰 수 없다는 결론도 나온다고 씁니다. FLP는 분할이 없고 프로세스 하나만 멈출 수 있는 비동기 시스템에서도 합의가 불가능함을 보였습니다.",
+    },
   ],
 };

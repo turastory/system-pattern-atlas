@@ -43,7 +43,13 @@
     },
     {
       "name": "Paxos",
+      "slug": "paxos",
       "reason": "Use it when a coordinator failure must not block the protocol. Paxos Commit replicates the coordinator as 2F+1 acceptors and makes progress while a majority works, at the cost of one extra message delay in the fault-free case."
+    },
+    {
+      "name": "End-to-End Principle",
+      "slug": "end-to-end-principle",
+      "reason": "Read together to see which layer's acknowledgement Two-Phase Commit is. Saltzer, Reed and Clark write that a request that should be done only if similar actions on other hosts succeed requires a two-phase commit protocol, which is a sophisticated end-to-end acknowledgement."
     }
   ]
 }
