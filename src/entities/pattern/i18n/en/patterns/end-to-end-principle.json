@@ -1,0 +1,9 @@
+{
+  "summary": "Functions such as reliable delivery can be completed only by the applications at the ends; versions in lower layers only make it faster.",
+  "description": "The end-to-end argument of Saltzer, Reed and Clark (1984): a function that can be implemented completely and correctly only with the knowledge and help of the applications at the end points cannot be provided by the communication system, and an incomplete version below is useful only as a performance enhancement. Their example is a careful file transfer, where a checksum on every hop missed bytes a gateway swapped in its buffer, and only reading the stored copy back and checking it end to end caught them. Lower-layer checks still matter, because retrying whole files grows exponentially with their length. A seeded Go model run inside go test sends files over four links and three gateways with hop checks, an end check or both, compares the retries with the prediction, and the real go command shows go.sum refusing a module zip changed in the proxy.",
+  "aliases": [
+    "end-to-end argument",
+    "end-to-end arguments in system design",
+    "end-to-end check and retry"
+  ]
+}

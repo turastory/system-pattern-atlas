@@ -67,6 +67,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "종단 간 원칙",
+      slug: "end-to-end-principle",
       reason:
         "애플리케이션이 만든 중복은 전송 계층이 거르지 못한다는 설계 원칙입니다. 정확히 한 번 반영은 양 끝 애플리케이션이 맡습니다.",
     },

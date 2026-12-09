@@ -1,0 +1,57 @@
+{
+  "origin": "From J. H. Saltzer, D. P. Reed and D. D. Clark, End-to-End Arguments in System Design (ACM Transactions on Computer Systems, 1984), a revised version of their paper at the 1981 International Conference on Distributed Computing Systems in Paris. The authors wrote that the argument had been used for many years without explicit recognition.",
+  "whenToUse": [
+    "When data must be correct all the way to the end. The paper says that even if the communication system is perfectly reliable, threats such as disk faults, buffer copying mistakes and memory errors remain, so the file transfer program must still do its own end-to-end checksum and retry.",
+    "When you need to know that the other side acted on a request. The paper says what the application wants is not a delivery acknowledgement but whether the target acted on the message, which only the target application can tell. In this simulation 17 of 200 files finished on a delivery acknowledgement were missing or corrupt at the receiver.",
+    "When retries can create duplicates. The paper says duplicates that an application originates in its own retries cannot be suppressed by the communication system; the application must suppress them itself.",
+    "When the steps in between cannot be trusted. The paper says encryption in the communication system must be trusted with the keys, leaves data in the clear in the target node, and still leaves authentication for the application to check."
+  ],
+  "whenNotToUse": [
+    "When it is used to argue for removing lower-layer checks. The paper says it would be too simplistic to conclude that lower levels should play no part in reliability. In this simulation files of 64 packets took 14.11 sends on average with the end check alone and 1.15 with hop checks as well.",
+    "When timeliness matters more than late accuracy, as in real-time voice. The paper says that for a live call, lower levels striving for bit-perfect delivery add delay, and it is better to accept slightly damaged packets. A system that stores the voice for later changes the answer.",
+    "When it is applied without deciding where the ends are. The paper says the end-to-end argument is not an absolute rule but a guideline, and the end points it applies to must be identified with care."
+  ],
+  "cases": [
+    {
+      "title": "MIT: byte pairs swapped inside a gateway",
+      "scenario": "A network at MIT used a packet checksum on each hop between gateways, and programmers assumed the network was providing reliable transmission. One gateway interchanged a byte pair about once in every million bytes while copying buffers, and some operating system source files sent through it repeatedly were corrupted and had to be compared by hand with old listings.",
+      "sourceLabel": "Saltzer, Reed, Clark, End-to-End Arguments in System Design (1984)",
+      "sourceUrl": "https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf"
+    },
+    {
+      "title": "SWALLOW: no duplicate suppression or delivery acknowledgement below",
+      "scenario": "MIT's SWALLOW distributed storage system detects duplicate writes from the object identifier and version, so its message layer does not suppress duplicates. A write is acknowledged by the higher level's answer that the data was stored safely, and dropping delivery acknowledgements halved the number of messages.",
+      "sourceLabel": "Saltzer, Reed, Clark, End-to-End Arguments in System Design (1984)",
+      "sourceUrl": "https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.pdf"
+    },
+    {
+      "title": "Amazon S3: internal state messages without a checksum",
+      "scenario": "In July 2008 a handful of Amazon S3 server-to-server gossip messages had a single bit corrupted so that they were still intelligible but carried wrong system state, and S3 could not process most requests for hours. Customer objects were protected with MD5 checksums, but this internal state was not, and AWS added checksums to detect and reject corrupted state messages.",
+      "sourceLabel": "AWS, Amazon S3 Availability Event: July 20, 2008 (archived copy)",
+      "sourceUrl": "https://web.archive.org/web/2008id_/http://status.aws.amazon.com/s3-20080720.html"
+    },
+    {
+      "title": "Go modules: go.sum checks what came through the proxy",
+      "scenario": "The go command compares the hash of each downloaded module zip and go.mod file with the main module's go.sum, and on a mismatch reports a security error and keeps the file out of the module cache. In this entry's recorded run, changing the proxy's zip after the first download made go mod download stop with checksum mismatch and SECURITY ERROR; with no go.sum line and GOSUMDB=off it accepted the changed zip.",
+      "sourceLabel": "Go Modules Reference, Authenticating modules",
+      "sourceUrl": "https://go.dev/ref/mod#authenticating"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Delivery Semantics",
+      "slug": "delivery-semantics",
+      "reason": "Read together. The paper says that even if the network suppresses duplicates, it cannot suppress those an application's own retries create. Transport guarantees alone cannot give exactly-once processing; the ends have to."
+    },
+    {
+      "name": "Idempotency Key",
+      "slug": "idempotency-key",
+      "reason": "Used together. Duplicate requests are fully stopped only by a key the application itself recognizes, not by a lower layer. In this simulation resends after lost end-to-end acknowledgements stored 7 files twice, and a file id brought that to 0."
+    },
+    {
+      "name": "Two-Phase Commit",
+      "slug": "two-phase-commit",
+      "reason": "Read together. The paper says a request that should run only if similar requests to other hosts succeed needs two-phase commit, a sophisticated end-to-end acknowledgement. Such protocols do not depend for correctness on reliability, ordering or duplicate suppression in the communication system."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# The receiving side of the robustness principle, made strict on purpose. Kubernetes once dropped
+# unknown fields without a word, so a typo such as "replica: 1000" left replicas unset and the
+# Deployment fell back to 1 Pod. kubectl now asks the API server for Strict field validation
+# (the fieldValidation=Strict query parameter); check manifests the same way before they ship:
+#   kubectl apply --validate=strict -f deployment.yaml
+#   kubeconform -strict -kubernetes-version 1.34.0 deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: checkout
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: checkout
+  template:
+    metadata:
+      labels:
+        app: checkout
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/checkout:2.8.1
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 500m
+              memory: 256Mi

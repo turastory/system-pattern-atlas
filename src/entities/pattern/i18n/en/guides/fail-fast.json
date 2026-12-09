@@ -38,6 +38,7 @@
     },
     {
       "name": "Robustness Principle",
+      "slug": "postels-law",
       "reason": "The opposite direction: be tolerant when receiving. RFC 9413 finds that some interpretations of this principle can harm interoperability over time, and writes that generating fatal errors for unspecified conditions instead of attempting error recovery can ensure that faults receive attention."
     },
     {

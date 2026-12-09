@@ -1,0 +1,58 @@
+{
+  "origin": "From section 2.10, Robustness Principle, of RFC 761 (TCP, 1980), edited by Jon Postel. The same year RFC 760 (IP) stated the principle right after a sentence admitting that the specification could be interpreted differently, and RFC 1122 (1989) extended it to every layer. In 2023 RFC 9413 set out how the tolerant reading harms interoperability over time.",
+  "whenToUse": [
+    "When people write the input by hand. RFC 9413 says flexibility can make a protocol more accessible when users provide the input, and gives HTML authoring as the example.",
+    "When unknown values arrive at an extension point the specification defines. RFC 1122 says an enumeration of values for a header field must be assumed to be incomplete, and the software must not fail when a fifth error code shows up. RFC 8701 says the responding side in TLS must ignore unknown values so new capabilities can be introduced.",
+    "When you must interoperate with deployments that cannot be updated. RFC 9413 says deployments on longer time scales might need temporary workarounds in the spirit of the robustness principle. It recommends documenting the workaround and the plan to remove it.",
+    "When sending. RFC 1122 says the second part of the principle is almost as important, and advises against exploiting legal but obscure protocol features because other hosts may be deficient."
+  ],
+  "whenNotToUse": [
+    "When the specification defines how to handle the input. RFC 9112 requires a server to reject a request with whitespace between a header field name and the colon with 400, and notes that differences in handling that whitespace have led to security vulnerabilities.",
+    "When several recipients interpret the same message on their own. RFC 9112 says lenient parsing can result in request smuggling vulnerabilities when multiple recipients each have their own interpretation of robustness. In this simulation a reader that keeps the first Content-Length and one that keeps the last read different body lengths in 99 of 1,000 messages.",
+    "When the protocol's implementations can be updated. RFC 9413 says many of the problems tolerance was meant to solve are better addressed by active maintenance of specifications and implementations together. In this simulation the lenient-start world had 75 of 320 senders carrying a mistake after 30 generations.",
+    "When writing the early implementations of a new protocol. RFC 9413 says early implementations have a stronger obligation to follow the specification closely because their behavior affects all later ones. It adds that tolerance of errors in early deployments is most likely to cause problems."
+  ],
+  "cases": [
+    {
+      "title": "TLS: a ClientHello that ends in an empty extension",
+      "scenario": "Some TLS server implementations terminated the connection when a ClientHello ended with an empty extension. These servers were widely deployed, so clients had to know about the bug and make their last extension non-empty. RFC 9413 gives this as an example of a flaw entrenched as a de facto standard.",
+      "sourceLabel": "RFC 9413, Maintaining Robust Protocols, 4.1",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9413#section-4.1"
+    },
+    {
+      "title": "GREASE: send unknown values on purpose",
+      "scenario": "A TLS implementation with a bug that rejects unknown values still interoperates with existing peers, so the mistake can spread unnoticed. RFC 8701 reserves unused values for implementations to advertise at random. Correct peers ignore them, and peers that do not tolerate unknown values fail, revealing the mistake before it is widespread.",
+      "sourceLabel": "RFC 8701, GREASE for TLS",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc8701"
+    },
+    {
+      "title": "BGP: specifying how to handle a malformed UPDATE",
+      "scenario": "RFC 4271 mandated a session reset for an invalid BGP UPDATE, a requirement that was not widely implemented. Many deployments treated the affected route as withdrawn instead, and RFC 7606 documented the practice with mandatory actions for each error condition.",
+      "sourceLabel": "RFC 9413, Maintaining Robust Protocols, 2.3",
+      "sourceUrl": "https://www.rfc-editor.org/rfc/rfc9413#section-2.3"
+    },
+    {
+      "title": "Kubernetes: rejecting field typos that used to be ignored",
+      "scenario": "Before Kubernetes v1.8 a typo such as replica: 1000 could cause an outage, because the value was ignored and replicas went back to 1. Server-side field validation became GA in v1.27, and kubectl uses it in Strict mode. The --validate flag of kubectl apply defaults to strict; ignore silently drops unknown or duplicate fields.",
+      "sourceLabel": "Kubernetes Blog, Server Side Field Validation and OpenAPI V3 move to GA (2023)",
+      "sourceUrl": "https://kubernetes.io/blog/2023/04/24/openapi-v3-field-validation-ga/"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Fail Fast",
+      "slug": "fail-fast",
+      "reason": "Compared. RFC 9413 says generating fatal errors for unspecified conditions instead of attempting error recovery ensures that faults receive attention. Fail fast makes the same call for settings and preconditions inside a program."
+    },
+    {
+      "name": "Expand and Contract",
+      "slug": "expand-contract",
+      "reason": "Used together. Adding a new field first is safe only if receivers ignore values they do not know. RFC 9413 says such handling belongs in the specification as extension rules, not in each receiver's tolerance."
+    },
+    {
+      "name": "Hyrum's Law",
+      "slug": "hyrums-law",
+      "reason": "Read together. Tolerance on receipt invites implementations that depend on it, which makes tightening hard later. RFC 9413 says the need to interoperate with deployed implementations becomes a de facto conformance test suite that can supersede the formal specification."
+    }
+  ]
+}

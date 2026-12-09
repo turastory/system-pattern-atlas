@@ -54,6 +54,7 @@
     },
     {
       "name": "End-to-End Principle",
+      "slug": "end-to-end-principle",
       "reason": "The design principle that the transport can't suppress duplicates the application creates. Applying a message exactly once is the job of the applications at both ends."
     }
   ]

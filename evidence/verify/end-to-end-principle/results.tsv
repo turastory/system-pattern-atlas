@@ -1,0 +1,28 @@
+date	2026-12-09
+go	go1.26.0
+cpu	Apple M4 Pro
+lab_deterministic	count=10 cpu=1,2,4 PASS
+model	seed=1984 files=200 packets=64 packet_bytes=256 hops=4 gateways=3 p_link=0.01 p_node=0.0005
+s/hop	corrupt_delivered=18 attempts=200 mean_attempts=1.00 max_attempts=1 link_sends=51727 hop_resends=527 cost_ratio=1.01 corrupted_attempts=18
+s/e2e	corrupt_delivered=0 attempts=2822 mean_attempts=14.11 max_attempts=99 link_sends=722432 hop_resends=0 cost_ratio=14.11 corrupted_attempts=2622
+s/both	corrupt_delivered=0 attempts=229 mean_attempts=1.15 max_attempts=3 link_sends=59192 hop_resends=568 cost_ratio=1.16 corrupted_attempts=29
+s/hop/predicted_corrupt	18.3
+sizes	4,8,16,32,64
+len/e2e/mean_attempts	1.11,1.46,1.97,3.96,14.11
+len/e2e/predicted	1.18,1.40,1.95,3.80,14.42
+len/e2e/error_pct	6.1,4.6,0.8,4.3,2.2
+len/e2e/cost_ratio	1.11,1.46,1.97,3.96,14.11
+len/both/mean_attempts	1.01,1.01,1.02,1.05,1.15
+len/both/predicted	1.01,1.01,1.02,1.05,1.10
+len/both/error_pct	0.4,0.3,0.4,0.1,4.0
+len/both/cost_ratio	1.02,1.02,1.03,1.06,1.16
+ack_model	files=200 packets=16 p_crash=0.05 p_ack_loss=0.05 hop_check=true
+ack/delivery_ack	sender_done=200 lost=17 duplicates=0 attempts=200
+ack/e2e_ack	sender_done=200 lost=0 duplicates=7 attempts=224
+ack/e2e_ack_dedup	sender_done=200 lost=0 duplicates=0 attempts=224
+goenv_read	keys=4 all_known=true values_match=true
+gosum_first	go_sum_lines=2
+gosum_tampered	exit_nonzero=true security_error=true checksum_mismatch=true
+gosum_tampered_message	verifying example.com/greet@v1.0.0: checksum mismatch | SECURITY ERROR
+gosum_off	accepted_changed_zip=true
+snippet_go_test	count=10 cpu=1,2,4 PASS

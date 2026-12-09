@@ -1,0 +1,5 @@
+{
+  "summary": "Be strict in what you send and liberal in what you accept, a rule that RFC 9413 says harms interoperability over time when it means tolerating unexpected input.",
+  "description": "The robustness principle, from Jon Postel's TCP specification RFC 761 (1980): be conservative in what you do, be liberal in what you accept from others. RFC 1122 made it a rule for every layer. Its defensive parts, surviving defects and attacks, still hold; the reading that tolerates unexpected input does not, because tolerated mistakes become entrenched until every implementation must replicate them, and two receivers that repair the same mistake differently open the door to request smuggling. RFC 9413 recommends active maintenance and virtuous intolerance instead. A seeded Go model run inside go test sends HTTP field sections with the mistakes RFC 9112 names to strict and lenient receivers over 30 generations of implementations, and kubeconform shows a manifest typo that only strict validation catches.",
+  "aliases": ["Postel's law", "be liberal in what you accept", "robustness principle"]
+}
