@@ -1,0 +1,50 @@
+{
+  "origin": "From Gene Amdahl's 'Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities' in the AFIPS Conference Proceedings, vol. 30, 1967. The paper has no equations and only a single figure. Amdahl wrote that data management housekeeping accounts for 40% of the executed instructions and appears sequential, so that overhead alone would place an upper limit on throughput of five to seven times the sequential processing rate. The usual formula 1 / (s + (1 - s) / n) is the form later authors such as Gustafson wrote down.",
+  "whenToUse": [
+    "When you estimate the most that parallelism can buy. Gustafson explains that with a serial fraction s the maximum speedup from even an infinite number of processors is 1/s. In this local run, a Job whose serial chain took 20.0% of the one-CPU time, measured on 2, 4 and 8 CPUs, fitted s = 0.2545, a limit of 3.9 times.",
+    "When you decide whether to add CPUs or instances. While a serial part remains, each one added buys less. In this local run, a Job whose serial chain took 54.7% of the one-CPU time reached 1.43 times on 4 CPUs, 1.49 times on 8 and 1.61 times on 14.",
+    "When you choose what to make faster first. Amdahl concluded that the effort expended on achieving high parallel processing rates is wasted unless it is accompanied by achievements in sequential processing rates of very nearly the same magnitude. Shrinking the serial part raises the limit 1/s itself."
+  ],
+  "whenNotToUse": [
+    "When the work grows with the number of processors. Gustafson writes that in practice the problem size scales with the number of processors, so it may be most realistic to assume that run time is constant. On Sandia's 1024-processor hypercube, three applications with serial fractions of 0.4 to 0.8 percent reached 1016 to 1021 times.",
+    "When processors differ or coordination is costly. The law assumes identical processors that split the work at no extra cost. Amdahl himself computed that two processors sharing memory need about 2.2 times the hardware for about 1.8 times the performance, because of memory conflicts. In this local run, a Job with no serial chain still reached only 5.25 times on 8 CPUs and 4.63 times on 14. The recording machine had 10 performance and 4 efficiency cores and was shared with other jobs.",
+    "When you set the serial fraction by counting lines or items. The serial fraction s is the share of the one-processor run time spent in the serial part. In this local run, a serial chain of 5% of the items took 20.0% of the one-CPU time."
+  ],
+  "cases": [
+    {
+      "title": "Amdahl 1967: housekeeping caps throughput at five to seven times",
+      "scenario": "Amdahl observed that data management housekeeping had stayed at about 40% of the executed instructions for a decade, and that its nature appeared sequential, so it was unlikely to be amenable to parallel processing. Even with the housekeeping done in a separate processor, he concluded, that overhead alone would place an upper limit on throughput of five to seven times the sequential processing rate.",
+      "sourceLabel": "Amdahl, Validity of the Single Processor Approach (AFIPS, 1967)",
+      "sourceUrl": "https://www3.cs.stonybrook.edu/~rezaul/Spring-2019/CSE613/reading/Amdahl-1967.pdf"
+    },
+    {
+      "title": "Amdahl 1967: two processors sharing memory deliver 1.8 times",
+      "scenario": "Amdahl computed that two processors side by side with shared memory need about 2.2 times the hardware including the cross-switching, and that memory conflicts would extend one of two operations by a quarter, for a performance of about 1.8. Price performance drops to 0.8 rather than rising to 2.0.",
+      "sourceLabel": "Amdahl, Validity of the Single Processor Approach (AFIPS, 1967)",
+      "sourceUrl": "https://www3.cs.stonybrook.edu/~rezaul/Spring-2019/CSE613/reading/Amdahl-1967.pdf"
+    },
+    {
+      "title": "Sandia 1988: 1016 to 1021 times on 1024 processors",
+      "scenario": "Gustafson reports that on Sandia's 1024-processor hypercube three applications with serial fractions of 0.4 to 0.8 percent reached 1021 for beam stress analysis, 1020 for baffled surface wave simulation and 1016 for unstable fluid flow. For a fixed-size problem, s = 1% alone holds 1024 processors to a speedup of about 91, but these applications scaled the problem with the number of processors.",
+      "sourceLabel": "Gustafson, Reevaluating Amdahl's Law (CACM, 1988)",
+      "sourceUrl": "https://course.ece.cmu.edu/~ece600/fall16/references/gustafson.pdf"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Horizontal and Vertical Scaling",
+      "slug": "horizontal-scaling",
+      "reason": "Used together. While a serial section remains, adding instances has a ceiling on the speedup."
+    },
+    {
+      "name": "Gustafson's Law",
+      "slug": "gustafsons-law",
+      "reason": "Compared. Whether the problem size is fixed or grows with the processors changes what parallelism can be expected to deliver."
+    },
+    {
+      "name": "Universal Scalability Law",
+      "slug": "universal-scalability-law",
+      "reason": "Compared. The USL adds a coherency term to Amdahl's contention term and so also explains the range where throughput falls."
+    }
+  ]
+}

@@ -43,6 +43,7 @@ export const STORY: Record<
         term: "암달의 법칙",
         gloss:
           "직렬 구간이 남아 있으면 아무리 나눠도 속도 향상에 상한이 있다는 법칙입니다. USL에서 β가 0인 경우입니다.",
+        slug: "amdahls-law",
       },
       {
         term: "스티키 세션",
@@ -142,6 +143,7 @@ export const STORY: Record<
         term: "Amdahl's law",
         gloss:
           "While a serial part remains, the speedup from dividing work has an upper bound. It is the USL with β at 0.",
+        slug: "amdahls-law",
       },
       {
         term: "Sticky session",

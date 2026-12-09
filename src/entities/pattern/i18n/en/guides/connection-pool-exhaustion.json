@@ -48,6 +48,7 @@
     },
     {
       "name": "Little's Law",
+      "slug": "littles-law",
       "reason": "Works out how many connections are needed. Connections in use at once equal queries per second times query time, so slower queries exhaust the pool at the same traffic."
     }
   ]

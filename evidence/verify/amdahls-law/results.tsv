@@ -1,0 +1,48 @@
+date	2026-12-08
+go	go1.26.0
+cpu	Apple M4 Pro
+ncpu	14
+perf_cores	10
+efficiency_cores	4
+lab_tests	count=10 cpu=1,2,4 PASS
+snippet_go_test	count=10 cpu=1,2,4 PASS
+load_before	11.60 10.46 9.90
+bench_cmd	go test -run ^$ -bench ^BenchmarkJob$ -benchtime 20x -count 10 -cpu 1,2,4,8,10,12,14
+bench	PASS
+load_after	19.16 15.43 12.10
+am_fit_0.00	items=16777216 t1_ms=12.01 share=0.0000 fit_s=0.0616 limit=16.2 fit_cpus=2,4,8
+am_0.00_cpu1	runs=10 best_ms=12.01 speedup=1.000 pred_fit=1.000 err_fit_pct=0.0 pred_share=1.000 err_share_pct=0.0 median_ms=12.36 median_speedup=1.000
+am_0.00_cpu2	runs=10 best_ms=6.47 speedup=1.856 pred_fit=1.884 err_fit_pct=-1.5 pred_share=2.000 err_share_pct=-7.2 median_ms=6.78 median_speedup=1.822
+am_0.00_cpu4	runs=10 best_ms=3.33 speedup=3.607 pred_fit=3.376 err_fit_pct=6.8 pred_share=4.000 err_share_pct=-9.8 median_ms=3.72 median_speedup=3.326
+am_0.00_cpu8	runs=10 best_ms=2.29 speedup=5.249 pred_fit=5.590 err_fit_pct=-6.1 pred_share=8.000 err_share_pct=-34.4 median_ms=2.84 median_speedup=4.353
+am_0.00_cpu10	runs=10 best_ms=2.33 speedup=5.150 pred_fit=6.434 err_fit_pct=-20.0 pred_share=10.000 err_share_pct=-48.5 median_ms=2.54 median_speedup=4.860
+am_0.00_cpu12	runs=10 best_ms=2.53 speedup=4.748 pred_fit=7.154 err_fit_pct=-33.6 pred_share=12.000 err_share_pct=-60.4 median_ms=2.88 median_speedup=4.286
+am_0.00_cpu14	runs=10 best_ms=2.60 speedup=4.629 pred_fit=7.775 err_fit_pct=-40.5 pred_share=14.000 err_share_pct=-66.9 median_ms=2.93 median_speedup=4.212
+am_fit_0.05	items=16777216 t1_ms=14.81 share=0.2001 fit_s=0.2545 limit=3.9 fit_cpus=2,4,8
+am_0.05_cpu1	runs=10 best_ms=14.81 speedup=1.000 pred_fit=1.000 err_fit_pct=0.0 pred_share=1.000 err_share_pct=0.0 median_ms=15.51 median_speedup=1.000
+am_0.05_cpu2	runs=10 best_ms=8.96 speedup=1.653 pred_fit=1.594 err_fit_pct=3.7 pred_share=1.666 err_share_pct=-0.8 median_ms=9.98 median_speedup=1.554
+am_0.05_cpu4	runs=10 best_ms=6.03 speedup=2.455 pred_fit=2.268 err_fit_pct=8.2 pred_share=2.499 err_share_pct=-1.8 median_ms=6.51 median_speedup=2.382
+am_0.05_cpu8	runs=10 best_ms=5.76 speedup=2.570 pred_fit=2.876 err_fit_pct=-10.6 pred_share=3.332 err_share_pct=-22.9 median_ms=6.28 median_speedup=2.469
+am_0.05_cpu10	runs=10 best_ms=5.48 speedup=2.705 pred_fit=3.039 err_fit_pct=-11.0 pred_share=3.570 err_share_pct=-24.2 median_ms=5.90 median_speedup=2.629
+am_0.05_cpu12	runs=10 best_ms=5.28 speedup=2.806 pred_fit=3.158 err_fit_pct=-11.1 pred_share=3.748 err_share_pct=-25.1 median_ms=5.66 median_speedup=2.740
+am_0.05_cpu14	runs=10 best_ms=4.94 speedup=2.999 pred_fit=3.249 err_fit_pct=-7.7 pred_share=3.887 err_share_pct=-22.8 median_ms=5.34 median_speedup=2.906
+am_fit_0.20	items=16777216 t1_ms=21.72 share=0.5472 fit_s=0.6218 limit=1.6 fit_cpus=2,4,8
+am_0.20_cpu1	runs=10 best_ms=21.72 speedup=1.000 pred_fit=1.000 err_fit_pct=0.0 pred_share=1.000 err_share_pct=0.0 median_ms=22.08 median_speedup=1.000
+am_0.20_cpu2	runs=10 best_ms=18.06 speedup=1.202 pred_fit=1.233 err_fit_pct=-2.5 pred_share=1.293 err_share_pct=-7.0 median_ms=20.84 median_speedup=1.060
+am_0.20_cpu4	runs=10 best_ms=15.20 speedup=1.429 pred_fit=1.396 err_fit_pct=2.4 pred_share=1.514 err_share_pct=-5.6 median_ms=15.99 median_speedup=1.381
+am_0.20_cpu8	runs=10 best_ms=14.58 speedup=1.489 pred_fit=1.495 err_fit_pct=-0.3 pred_share=1.656 err_share_pct=-10.1 median_ms=17.00 median_speedup=1.299
+am_0.20_cpu10	runs=10 best_ms=13.89 speedup=1.564 pred_fit=1.516 err_fit_pct=3.2 pred_share=1.688 err_share_pct=-7.3 median_ms=14.41 median_speedup=1.532
+am_0.20_cpu12	runs=10 best_ms=13.54 speedup=1.604 pred_fit=1.531 err_fit_pct=4.8 pred_share=1.710 err_share_pct=-6.2 median_ms=14.58 median_speedup=1.514
+am_0.20_cpu14	runs=10 best_ms=13.46 speedup=1.614 pred_fit=1.541 err_fit_pct=4.7 pred_share=1.726 err_share_pct=-6.5 median_ms=13.83 median_speedup=1.596
+am_fit_0.50	items=16777216 t1_ms=36.17 share=0.8339 fit_s=0.8679 limit=1.2 fit_cpus=2,4,8
+am_0.50_cpu1	runs=10 best_ms=36.17 speedup=1.000 pred_fit=1.000 err_fit_pct=0.0 pred_share=1.000 err_share_pct=0.0 median_ms=37.25 median_speedup=1.000
+am_0.50_cpu2	runs=10 best_ms=33.58 speedup=1.077 pred_fit=1.071 err_fit_pct=0.6 pred_share=1.091 err_share_pct=-1.2 median_ms=34.28 median_speedup=1.087
+am_0.50_cpu4	runs=10 best_ms=32.83 speedup=1.102 pred_fit=1.110 err_fit_pct=-0.7 pred_share=1.142 err_share_pct=-3.6 median_ms=34.20 median_speedup=1.089
+am_0.50_cpu8	runs=10 best_ms=31.89 speedup=1.134 pred_fit=1.131 err_fit_pct=0.3 pred_share=1.170 err_share_pct=-3.1 median_ms=32.41 median_speedup=1.149
+am_0.50_cpu10	runs=10 best_ms=32.02 speedup=1.130 pred_fit=1.135 err_fit_pct=-0.5 pred_share=1.176 err_share_pct=-3.9 median_ms=33.39 median_speedup=1.116
+am_0.50_cpu12	runs=10 best_ms=31.22 speedup=1.159 pred_fit=1.138 err_fit_pct=1.8 pred_share=1.180 err_share_pct=-1.8 median_ms=32.35 median_speedup=1.151
+am_0.50_cpu14	runs=10 best_ms=30.90 speedup=1.170 pred_fit=1.140 err_fit_pct=2.7 pred_share=1.182 err_share_pct=-1.0 median_ms=31.63 median_speedup=1.177
+kubeconform	v0.8.0
+kubeconform_job	k8s=1.34.0 exit=0 Valid=1 Invalid=0 Errors=0
+kubeconform_typo	exit=1 Valid=0 Invalid=1 Errors=0
+job_sha256	6a8c402b9fb9cbae58c66c0d538368262795a2650a924b673788f09e949dfac9

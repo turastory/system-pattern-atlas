@@ -127,6 +127,7 @@ export const STORY: Record<
       {
         term: "Little의 법칙",
         gloss: "동시 처리 수가 평균 RPS에 평균 지연을 곱한 값과 같다는 관계입니다.",
+        slug: "littles-law",
       },
       {
         term: "minRTT",
@@ -214,6 +215,7 @@ export const STORY: Record<
       {
         term: "Little's law",
         gloss: "The relation that concurrency equals average RPS times average latency.",
+        slug: "littles-law",
       },
       {
         term: "minRTT",

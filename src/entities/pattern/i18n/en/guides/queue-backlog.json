@@ -48,6 +48,7 @@
     },
     {
       "name": "Little's Law",
+      "slug": "littles-law",
       "reason": "Relates queue length to waiting time. The average number of messages in the system divided by the average arrival rate gives the average time in the system (W = L / λ)."
     },
     {

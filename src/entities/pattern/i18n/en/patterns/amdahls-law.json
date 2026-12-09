@@ -1,0 +1,5 @@
+{
+  "summary": "With a fixed amount of work, the part that cannot run in parallel caps the speedup however many processors are added.",
+  "description": "Gene Amdahl argued at the 1967 AFIPS conference that a sequential share of the work limits what parallel processors can deliver. In the usual form, with a serial share s of the one-processor run time, n processors give a speedup of 1 / (s + (1 - s) / n), never more than 1 / s. It assumes a fixed problem size and identical processors with no cost of coordination; Gustafson's scaled speedup drops the fixed size. Local runs benchmark a CPU-bound Go job with a tunable serial chain with go test -bench on 1 to 14 CPUs, fit s from the measured speedups and compare Amdahl's prediction with what one machine delivered.",
+  "aliases": ["Amdahl's law", "Amdahl's argument", "strong scaling", "fixed-size speedup"]
+}

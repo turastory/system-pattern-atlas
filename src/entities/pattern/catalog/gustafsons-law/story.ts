@@ -29,6 +29,7 @@ export const STORY: Record<
         term: "암달의 법칙",
         gloss:
           "고정 크기 문제에서 한 프로세서 기준 직렬 비율 s가 속도 향상을 1/(s + (1 - s)/N)로 묶는다는 법칙입니다.",
+        slug: "amdahls-law",
       },
       {
         term: "약한 확장",
@@ -109,6 +110,7 @@ export const STORY: Record<
         term: "Amdahl's law",
         gloss:
           "For a fixed-size problem, the serial fraction s on one processor bounds the speedup to 1/(s + (1 - s)/N).",
+        slug: "amdahls-law",
       },
       {
         term: "Weak scaling",

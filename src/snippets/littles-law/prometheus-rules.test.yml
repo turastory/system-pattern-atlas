@@ -1,0 +1,50 @@
+# promtool test rules prometheus-rules.test.yml
+# One job, two instances. Per minute: a completes 18,000 requests (300 per second) that spent
+# 396 s in the server in total (22 ms each) and its gauge reads 7; b completes 6,000 (100 per
+# second) of 20 ms each and its gauge reads 2. λW is 300 x 0.022 + 100 x 0.02 = 8.6 and the
+# gauge average L is 9, so the gap is 0.4 / 9. promtool compares floats exactly, so the
+# expected gap carries the rounding of the subtraction.
+rule_files:
+  - prometheus-rules.yml
+evaluation_interval: 1m
+tests:
+  - interval: 1m
+    input_series:
+      - series: 'http_server_request_duration_seconds_count{job="api",instance="a"}'
+        values: "0+18000x30"
+      - series: 'http_server_request_duration_seconds_sum{job="api",instance="a"}'
+        values: "0+396x30"
+      - series: 'http_server_active_requests{job="api",instance="a"}'
+        values: "7+0x30"
+      - series: 'http_server_request_duration_seconds_count{job="api",instance="b"}'
+        values: "0+6000x30"
+      - series: 'http_server_request_duration_seconds_sum{job="api",instance="b"}'
+        values: "0+120x30"
+      - series: 'http_server_active_requests{job="api",instance="b"}'
+        values: "2+0x30"
+    promql_expr_test:
+      - expr: job:http_server_requests:rate5m
+        eval_time: 10m
+        exp_samples:
+          - labels: 'job:http_server_requests:rate5m{job="api"}'
+            value: 400
+      - expr: job:http_server_request_duration_seconds:mean5m
+        eval_time: 10m
+        exp_samples:
+          - labels: 'job:http_server_request_duration_seconds:mean5m{job="api"}'
+            value: 0.0215
+      - expr: job:http_server_requests_in_system:lambda_w_5m
+        eval_time: 10m
+        exp_samples:
+          - labels: 'job:http_server_requests_in_system:lambda_w_5m{job="api"}'
+            value: 8.6
+      - expr: job:http_server_active_requests:avg5m
+        eval_time: 10m
+        exp_samples:
+          - labels: 'job:http_server_active_requests:avg5m{job="api"}'
+            value: 9
+      - expr: job:littles_law:gap_ratio5m
+        eval_time: 10m
+        exp_samples:
+          - labels: 'job:littles_law:gap_ratio5m{job="api"}'
+            value: 0.04444444444444448

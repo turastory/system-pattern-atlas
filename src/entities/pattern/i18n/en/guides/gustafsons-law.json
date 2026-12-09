@@ -33,6 +33,7 @@
   "alternatives": [
     {
       "name": "Amdahl's Law",
+      "slug": "amdahls-law",
       "reason": "Compared. With the problem size fixed, the serial fraction measured on one processor caps the speedup. For the same job, converting s' to one processor makes the two formulas give the same answer."
     },
     {

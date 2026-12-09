@@ -61,6 +61,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "리틀의 법칙",
+      slug: "littles-law",
       reason:
         "큐 길이와 대기 시간의 관계를 줍니다. 시스템 안 평균 메시지 수를 평균 도착률로 나누면 평균 체류 시간이 나옵니다(W = L / λ).",
     },

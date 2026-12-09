@@ -42,6 +42,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "암달의 법칙",
+      slug: "amdahls-law",
       reason:
         "비교됩니다. 문제 크기를 고정하면 한 프로세서에서 잰 직렬 비율이 속도 향상의 상한을 정합니다. 같은 작업이라면 s'를 한 프로세서 기준으로 바꾼 값으로 두 식이 같은 답을 줍니다.",
     },

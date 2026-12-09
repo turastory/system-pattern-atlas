@@ -1,0 +1,30 @@
+# Little's law from a service's own metrics, per job over 5 minutes.
+# http_server_request_duration_seconds: the request duration histogram (OpenTelemetry
+# http.server.request.duration, in seconds). http_server_active_requests: the in-flight gauge
+# (OpenTelemetry http.server.active_requests). Both must cover the same span of a request, from
+# entering the server until the response, queue wait included.
+groups:
+  - name: littles-law
+    rules:
+      # λ: requests per second, counted as they complete.
+      - record: job:http_server_requests:rate5m
+        expr: sum by (job) (rate(http_server_request_duration_seconds_count[5m]))
+      # W: mean seconds a request spends in the server.
+      - record: job:http_server_request_duration_seconds:mean5m
+        expr: |
+          sum by (job) (rate(http_server_request_duration_seconds_sum[5m]))
+            / sum by (job) (rate(http_server_request_duration_seconds_count[5m]))
+      # λW: the duration sum grows by W seconds per request, so its rate is λ times W, the mean
+      # number of requests in the server. No gauge needed.
+      - record: job:http_server_requests_in_system:lambda_w_5m
+        expr: sum by (job) (rate(http_server_request_duration_seconds_sum[5m]))
+      # L: the in-flight gauge averaged over the same 5 minutes.
+      - record: job:http_server_active_requests:avg5m
+        expr: sum by (job) (avg_over_time(http_server_active_requests[5m]))
+      # |L - λW| / L. Near 0 when the load is steady and both metrics measure the same span; a
+      # large gap means a queue that keeps growing, or a gauge and a histogram that start or stop
+      # at different points of the request.
+      - record: job:littles_law:gap_ratio5m
+        expr: |
+          abs(job:http_server_active_requests:avg5m - job:http_server_requests_in_system:lambda_w_5m)
+            / job:http_server_active_requests:avg5m

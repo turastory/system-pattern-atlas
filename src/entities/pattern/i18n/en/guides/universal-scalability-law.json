@@ -32,6 +32,7 @@
   "alternatives": [
     {
       "name": "Amdahl's Law",
+      "slug": "amdahls-law",
       "reason": "Compared. It is the USL with β at 0. Throughput levels off below 1/α and never falls, so in this entry's coherent local run (one machine) its mean error was 11.0%."
     },
     {

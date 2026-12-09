@@ -69,6 +69,7 @@ export const STORY: Record<
       {
         term: "리틀의 법칙",
         gloss: "시스템 안 평균 메시지 수(L)는 평균 도착률(λ)과 평균 체류 시간(W)의 곱입니다.",
+        slug: "littles-law",
       },
       {
         term: "이용률",
@@ -201,6 +202,7 @@ export const STORY: Record<
         term: "Little's law",
         gloss:
           "The average number of messages in the system (L) is the average arrival rate (λ) times the average time each spends there (W).",
+        slug: "littles-law",
       },
       {
         term: "Utilization",

@@ -38,6 +38,7 @@ export const STORY: Record<
       {
         term: "리틀의 법칙",
         gloss: "시스템 안의 평균 항목 수는 평균 도착률과 평균 체류 시간의 곱이라는 관계입니다.",
+        slug: "littles-law",
       },
       {
         term: "트랜잭션 풀링",
@@ -137,6 +138,7 @@ export const STORY: Record<
         term: "Little's law",
         gloss:
           "The average number of items in a system equals the average arrival rate times the average time an item spends in it.",
+        slug: "littles-law",
       },
       {
         term: "Transaction pooling",

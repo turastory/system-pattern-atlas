@@ -122,6 +122,7 @@ export const STORY: Record<
       {
         term: "Little의 법칙",
         gloss: "안정 상태에서 동시 처리 수가 평균 처리율과 평균 지연의 곱이라는 관계입니다.",
+        slug: "littles-law",
       },
       {
         term: "AIMD",
@@ -212,6 +213,7 @@ export const STORY: Record<
         term: "Little's law",
         gloss:
           "At steady state, the requests in flight equal the average rate times the average latency.",
+        slug: "littles-law",
       },
       {
         term: "AIMD",

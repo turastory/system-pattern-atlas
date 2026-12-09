@@ -1,0 +1,5 @@
+{
+  "summary": "In a stable system, the average number of requests inside equals the average arrival rate times the average time each spends inside.",
+  "description": "John D. C. Little proved L = λW in 1961: the average number of items in a queuing system, L, equals the average arrival rate λ times the average time an item spends in the system, W. It needs no assumption about arrival or service distributions, the number of servers or the order of service, only that the averages exist; over a finite interval it holds exactly for averages over that same interval. It turns two measured numbers into the third, sizes worker and connection pools, and gives the mean number in flight from a latency histogram. Local runs drive a real in-process HTTP server with a worker pool from an open-loop load generator inside go test, and compare L with λW at several arrival rates and pool sizes, including an overloaded pool where the averages stop settling.",
+  "aliases": ["L = λW", "Little's law", "Little's theorem"]
+}

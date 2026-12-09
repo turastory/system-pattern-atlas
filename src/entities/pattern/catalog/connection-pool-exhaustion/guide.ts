@@ -59,6 +59,7 @@ export const guide: PatternGuide = {
     },
     {
       name: "리틀의 법칙",
+      slug: "littles-law",
       reason:
         "필요한 커넥션 수를 계산합니다. 동시에 쓰이는 커넥션은 초당 쿼리 수와 쿼리 시간의 곱이므로, 쿼리가 느려지면 같은 트래픽에도 풀이 모자랍니다.",
     },

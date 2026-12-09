@@ -43,6 +43,7 @@ export const guide: PatternGuide = {
   alternatives: [
     {
       name: "암달의 법칙",
+      slug: "amdahls-law",
       reason:
         "비교됩니다. USL에서 β가 0인 경우입니다. 처리량이 1/α 아래에서 평평해질 뿐 줄지 않아, 이 항목의 coherent 로컬 실행(머신 한 대)에서 평균 오차가 11.0%였습니다.",
     },

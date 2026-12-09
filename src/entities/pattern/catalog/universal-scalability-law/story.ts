@@ -34,6 +34,7 @@ export const STORY: Record<
       {
         term: "암달의 법칙",
         gloss: "경합만 있는 USL(β = 0)입니다. 처리량이 1/α 아래에서 평평해질 뿐 줄어들지 않습니다.",
+        slug: "amdahls-law",
       },
       {
         term: "일관성 비용",
@@ -131,6 +132,7 @@ export const STORY: Record<
         term: "Amdahl's law",
         gloss:
           "The USL with contention only (β = 0). Throughput levels off below 1/α and never falls.",
+        slug: "amdahls-law",
       },
       {
         term: "Coherency",

@@ -70,6 +70,7 @@ export const STORY: Record<
       {
         term: "리틀의 법칙",
         gloss: "시스템 안의 평균 항목 수는 도착률과 평균 체류 시간의 곱입니다.",
+        slug: "littles-law",
       },
       {
         term: "connectionTimeout",
@@ -179,6 +180,7 @@ export const STORY: Record<
         term: "Little's law",
         gloss:
           "The average number of items in a system is the arrival rate times the average time each stays.",
+        slug: "littles-law",
       },
       {
         term: "connectionTimeout",

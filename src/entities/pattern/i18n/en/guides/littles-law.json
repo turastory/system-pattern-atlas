@@ -1,0 +1,57 @@
+{
+  "origin": "Named after John D. C. Little's 1961 paper in Operations Research 9(3), \"A proof for the queuing formula: L = λW\". In his 2011 retrospective Little writes that he remarked in a queuing class that the often reappearing formula L = λW seemed very general, a student, Sid Hess, asked how hard it would be to prove it in general, and that question became the paper.",
+  "whenToUse": [
+    "When you know two of concurrency, throughput and latency and need the third. Little writes that calculating the third from two of {L, λ, W} is perhaps the most common and also the most valuable use of the law. The AWS Builders' Library likewise works out that a server processing 100 messages a second at 100 ms on average uses 10 threads on average.",
+    "When sizing a worker or connection pool. Requests per second times the time each holds the resource is the mean number of busy resources, and a smaller pool cannot keep up. In this entry's recorded runs, 8 workers picked for 300 requests a second at 20 ms and a utilization of 0.75 gave a p99 of 35.71 ms, while 6, the product itself, let the mean time in the server grow to 121.88 ms.",
+    "When you want the mean number of requests in flight without a gauge. The sum of a latency histogram grows by W seconds per request, so its rate is λW. In this entry's recorded runs, the in-flight gauge read every 5 ms and averaged stayed within 2.1% of λW in all 7 runs.",
+    "When checking that three metrics agree. Little writes that the law locks L, λ and W together in a unique and consistent way for any system in which it applies. A gauge average far from λW means a queue that keeps growing, or two metrics that measure different spans of a request."
+  ],
+  "whenNotToUse": [
+    "When arrivals exceed capacity and the queue keeps growing. The sample path theorem rests on the long-run averages λ and W existing and being finite. In this entry's recorded runs, 300 requests a second on 4 workers completed 196.8 a second, and the mean time in the server was 0.85 s for arrivals in the first 3 s and 2.46 s for the last 3 s, so it depended on the window.",
+    "When you need the latency distribution or the tail. L, λ and W are all averages, and the law relates averages. In this entry's recorded runs, at 346 requests a second on 8 workers the mean time in the server was 28.99 ms while the p99 was 58.08 ms.",
+    "When predicting latency as load rises. Little writes that over a finite interval the law holds exactly only after the fact, for a known sample path: we are in the measurement business, not the forecasting business. In the Microsoft FAST Search Farm load test he cites, large queues slowed service and L climbed steeply, which he describes as a second-order effect that is not a consequence of the law.",
+    "When L and λW are taken over different periods. The finite-interval theorem holds for averages over the same interval [0, T]. A request still inside at the end of the interval adds to L but not yet to the W of the requests completed in it."
+  ],
+  "cases": [
+    {
+      "title": "Microsoft FAST Search Farm: the queue length from measured latency",
+      "scenario": "Little cites a FAST Search Farm load test of an Intel server configuration from November 2010. As requests per second rose, the average number of requests in process L went up approximately linearly and then climbed steeply, and after about 18 requests a second further requests were essentially dumped. Latency W was what had been measured; L came from the law.",
+      "sourceLabel": "Little, Little's Law as Viewed on Its 50th Anniversary (Operations Research, 2011)",
+      "sourceUrl": "https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf"
+    },
+    {
+      "title": "AWS Builders' Library: threads rise with latency by the same factor",
+      "scenario": "AWS explains that the concurrency in a system is equal to the arrival rate multiplied by the average latency of each request. A server processing 100 messages a second at 100 ms on average consumes 10 threads on average; if the latency suddenly spiked to 10 seconds, it would use 1,000 threads.",
+      "sourceLabel": "AWS Builders' Library, Avoiding insurmountable queue backlogs",
+      "sourceUrl": "https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs"
+    },
+    {
+      "title": "Netflix concurrency-limits: a concurrency limit from average RPS and latency",
+      "scenario": "Netflix's concurrency-limits explains the concurrency limit with Little's Law, where Limit = Average RPS * Average Latency. It uses latency measurements to determine when queuing happens and adjusts the limit automatically.",
+      "sourceLabel": "Netflix/concurrency-limits README",
+      "sourceUrl": "https://github.com/Netflix/concurrency-limits"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "Connection Pooling",
+      "slug": "connection-pooling",
+      "reason": "Used together. The pool size needed is about requests per second times how long each holds a connection."
+    },
+    {
+      "name": "Queue Backlog",
+      "slug": "queue-backlog",
+      "reason": "Read together. Queue length is the arrival rate times the wait, so when processing falls behind the backlog and the latency grow together."
+    },
+    {
+      "name": "Connection Pool Exhaustion",
+      "slug": "connection-pool-exhaustion",
+      "reason": "Read together. The connections needed are throughput times query time, so when queries slow down the same traffic exhausts the pool."
+    },
+    {
+      "name": "Adaptive Concurrency Limit",
+      "slug": "adaptive-concurrency-limit",
+      "reason": "Used together. It estimates the right concurrency limit as throughput times latency, and uses latency measurements to find when queuing starts."
+    }
+  ]
+}
