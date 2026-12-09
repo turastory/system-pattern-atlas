@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://atlas.turastory.com/
+      url: https://system-pattern-atlas.turastory.com/
     env:
       # Fail instead of resolving tools missing from mise.lock.
       MISE_LOCKED: 1
