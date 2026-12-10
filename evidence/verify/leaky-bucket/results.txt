@@ -1,4 +1,4 @@
-step=validate image=nginx:1.29.3-alpine config=/Users/nayoonho/workspaces/project/2026-11-30-infra-pattern-atlas/site/src/snippets/leaky-bucket/nginx.conf
+step=validate image=nginx:1.29.3-alpine config=site/src/snippets/leaky-bucket/nginx.conf
 /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
 /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
 /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
@@ -48,4 +48,4 @@ path=/upload/
 200 0.604017
 summary path=/upload/ 200=6 429=4 immediate_200=3 last_200_s=0.60
 result=pass
-step=done result=pass file=/Users/nayoonho/workspaces/project/2026-11-30-infra-pattern-atlas/research/verify/leaky-bucket/results.txt
+step=done result=pass file=research/verify/leaky-bucket/results.txt

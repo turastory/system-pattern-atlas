@@ -1,4 +1,4 @@
-step=validate image=envoyproxy/envoy:v1.36.4 config=/Users/nayoonho/workspaces/project/2026-11-30-infra-pattern-atlas/site/src/snippets/hedged-requests/envoy.yaml
+step=validate image=envoyproxy/envoy:v1.36.4 config=site/src/snippets/hedged-requests/envoy.yaml
 configuration '/etc/envoy/envoy.yaml' OK
 step=live replicas=catalog-a,catalog-b delay=0.5s per_try_timeout=0.3s
 mode=hedge-on request=1 answered_by=catalog-a seconds=0.508901 status=200
