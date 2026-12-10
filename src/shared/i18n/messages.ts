@@ -82,7 +82,6 @@ const ko = {
     searchResults: "검색 결과",
     patternDemos: "패턴",
     references: "준비 중인 항목",
-    demo: "애니메이션",
     /** Shown only where the demos are in another language than the page. */
     demoLanguageNote: null as string | null,
   },
@@ -227,7 +226,6 @@ const en: Messages = {
     searchResults: "Search results",
     patternDemos: "Patterns",
     references: "Planned entries",
-    demo: "Animated",
     demoLanguageNote: null,
   },
   entryStatus: {

@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 
 import { useLocale } from "@/shared/i18n/locale";
-import { useMessages } from "@/shared/i18n/messages";
 import { Highlight } from "@/shared/ui/Highlight";
 
 import {
@@ -24,7 +23,7 @@ export interface PatternCardProps {
 
 /**
  * Dictionary-style catalog row without a card: the looping thumbnail on the left, then the
- * serif headword with its English term, the one-line summary and a quiet meta line. The whole
+ * serif headword with its English term and the one-line summary. The whole
  * row is one link.
  */
 export function PatternCard({
@@ -35,7 +34,6 @@ export function PatternCard({
 }: PatternCardProps) {
   const Heading = headingLevel === 4 ? "h4" : "h3";
   const locale = useLocale();
-  const messages = useMessages();
   const secondaryName = patternSecondaryName(pattern, locale);
   return (
     <Link
@@ -60,18 +58,6 @@ export function PatternCard({
         </Heading>
         <p className="mt-1 text-body-sm text-graphite">
           <Highlight text={pattern.summary} query={query} />
-        </p>
-        <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-meta text-subtle">
-          <span className="inline-flex items-center gap-1.5 text-ink">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-ink" />
-            {messages.catalog.demo}
-          </span>
-          {pattern.example ? <Highlight text={pattern.example.service} query={query} /> : null}
-          {pattern.tags.slice(0, 2).map((tag) => (
-            <span key={tag} className="font-mono">
-              {tag}
-            </span>
-          ))}
         </p>
       </div>
     </Link>
