@@ -172,10 +172,13 @@ describe("pattern detail page", () => {
       "Resilience4j (Spring Boot)",
     ]);
     await userEvent.click(fileTabs.getByRole("tab", { name: "Go" }));
-    await waitFor(() =>
-      expect(screen.getByLabelText("circuit_breaker.go 소스 코드")).toHaveTextContent(
-        "package circuitbreaker",
-      ),
+    // The source loads lazily; under a loaded CI runner it can take past the 1s default.
+    await waitFor(
+      () =>
+        expect(screen.getByLabelText("circuit_breaker.go 소스 코드")).toHaveTextContent(
+          "package circuitbreaker",
+        ),
+      { timeout: 5000 },
     );
   });
 
