@@ -12,9 +12,9 @@ fails on raw hex colours, default palette colours, default type steps, arbitrary
 radii in site chrome, on state or role colours outside the stage frame, and on any token in
 `global.css` that this file does not document.
 
-**Scope.** Chrome tokens are for the site chrome. Components in `src/shared/ui/patterns/` and the
-catalog demos and thumbnails use the default Tailwind palette so they can be copied into any
-project; they may also use the stage tokens below.
+**Scope.** Chrome tokens are for the site chrome. Story scenes, thumbnails and the drawing
+primitives in `src/shared/sim/` draw on the light stage with the default Tailwind palette; they
+may also use the stage tokens below.
 
 ## Hierarchy
 
@@ -26,10 +26,9 @@ font and interaction, in that order of preference.
 | Detail  | Headword (`display`, serif 700) and the stage            | Lead sentences (`body` ink), section headings (`title` serif)  | Detail sentences (`body-sm` graphite), meta (`meta` subtle) |
 | Catalog | Group heading (`display-sm` serif over a 2px `ink` rule) | Written entries: thumbnail and headword (`headword` serif 700) | Summaries, topic sub-headings, planned entries, counts      |
 
-- Lead and detail (D-023): every guidance item (when to use, when not to use, trade-offs,
+- Lead and detail (D-023): every guidance item (when to use, when not to use,
   alternatives, case scenarios) renders its first sentence as level 1 and the rest as level 2.
   The split happens at render time (`splitLead`), so content files stay plain strings.
-- Disclosure: trade-offs show only the lead; the detail opens on click.
 - No helper sentences, stripe banners or card-wrapped sections. A count, an icon or a tooltip
   replaces a sentence that explains the screen.
 
@@ -144,7 +143,7 @@ between words (`word-break: keep-all`).
 | `text-micro`      | 12 / 1.4           | Counts and keyboard hints                               |
 | `text-code`       | 13 / 1.85          | Code blocks                                             |
 
-Weights: 400 body, 500 emphasis and trade-off leads, 600 sub-headings, 700 headwords and
+Weights: 400 body, 500 emphasis, 600 sub-headings, 700 headwords and
 titles. The detail article is at most `max-w-article` (46rem, about 55 Korean characters).
 
 ## Spacing and layout
@@ -250,7 +249,7 @@ Shared chrome primitives live in `src/shared/ui/primitives/`.
 
 - Inline 20×20 solid SVG icons in `currentColor`, `aria-hidden`, next to a text label.
 - No photos or illustrations. Each pattern is shown by its own looping thumbnail, which
-  replays the same use case as its detail page demo (see `AGENTS.md`).
+  replays one scenario through the same model as its story scenes (see `AGENTS.md`).
 - Motion: only the thumbnails loop; they stop on their representative frame under
   `prefers-reduced-motion`.
   Product decision: the loops play continuously with no on-page pause control. This leaves

@@ -4,8 +4,8 @@ A bilingual (Korean and English) dictionary of development and infrastructure pa
 
 Each entry has:
 
-- a looping card preview and a **simulation you can control** (change the failure rate, the isolation level, the retry policy and watch what happens),
-- when to use it, when not to, trade-offs and common mistakes,
+- a looping card preview and a **story of animated chapters** that replays a deterministic model, step by step from the simplest approach,
+- when to use it and when not to,
 - **real cases with sources** (engineering blogs, official docs, open-source code),
 - examples in **TypeScript, Go and one config format**, all compiled, tested or validated,
 - links both ways between patterns and the failures they prevent.
@@ -15,7 +15,7 @@ Each entry has:
 - Every factual claim cites a primary or well-known secondary source and goes through a separate review against that source (`research/claims/` in the working folder).
 - TypeScript examples pass `tsc` and Vitest, Go examples pass `go vet` and `go test`, config examples pass a validator.
 - Database behavior is reproduced on real MySQL and PostgreSQL in Docker before it is described.
-- Simulations are pure models pinned by golden tests; the card preview and the detail simulation replay the same model.
+- Simulations are pure models pinned by golden tests; the card preview and the story scenes replay the same model.
 
 ## Development
 

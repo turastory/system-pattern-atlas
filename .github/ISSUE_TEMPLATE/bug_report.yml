@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report a broken demo or thumbnail, an accessibility issue, inaccurate guidance copy, or a site UI bug.
+description: Report a broken story scene or thumbnail, an inaccurate claim or source, an accessibility issue, or a site UI bug.
 title: "[Bug] "
 labels: ["bug"]
 body:
@@ -8,7 +8,7 @@ body:
     attributes:
       label: Affected Pattern or Page
       description: Pattern name, slug, or page route where the issue occurs (you may write in English or Korean).
-      placeholder: "e.g., /patterns/modal-dialog, catalog search, mobile menu"
+      placeholder: "e.g., /patterns/circuit-breaker, catalog search, mobile menu"
     validations:
       required: true
 

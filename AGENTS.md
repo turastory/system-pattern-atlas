@@ -61,7 +61,7 @@ the research tables into `src/entities/pattern/catalog/generated/` (`taxonomy.ts
 
 - `pattern.tsx`: names, summary, description, tags and lazy loaders; `category`, `kind`, `name`
   and `nameKo` must match the keyword row (`catalog.test.ts` checks).
-- `guide.ts`: origin, when to use, when not to use, trade-offs, cases (each with a source URL)
+- `guide.ts`: origin, when to use, when not to use, cases (each with a source URL)
   and alternatives (named with the target keyword's Korean name).
 - `simulation.ts` with `simulation.test.ts`: the pure, deterministic model, pinned by golden tests.
 - `story.ts`, `<Name>Story.tsx` and `<Name>Scene.tsx`: the detail page's story chapters

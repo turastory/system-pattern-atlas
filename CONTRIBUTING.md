@@ -5,8 +5,8 @@ translation fixes are all welcome.
 
 - **Found a bug or a missing pattern?** Open an issue with the
   [bug report or pattern request form](https://github.com/turastory/system-pattern-atlas/issues/new/choose).
-- **Want to add a pattern?** Open a pattern request first, so we can agree on the name and the
-  demo scenario before you build it.
+- **Want to add a pattern?** Open a pattern request first, so we can agree on the name, the
+  group and the story before you build it.
 - **Small fixes** (typos, wording, a broken style) can go straight to a pull request.
 
 Issues and pull requests can be written in English or Korean. Project rules for people and
@@ -29,7 +29,7 @@ Every task installs dependencies from `pnpm-lock.yaml` first. Each task wraps th
 | Task                       | Purpose                                                                                        |
 | -------------------------- | ---------------------------------------------------------------------------------------------- |
 | `mise run dev`             | Start the Vite dev server                                                                      |
-| `mise run storybook`       | Start Storybook for site primitives and pattern components on port 6006                        |
+| `mise run storybook`       | Start Storybook for site primitives on port 6006                                               |
 | `mise run test`            | Run the test suite once (`mise run test:coverage` adds coverage thresholds)                    |
 | `mise run format`          | Rewrite files with Prettier                                                                    |
 | `mise run lint`            | Run ESLint                                                                                     |
@@ -47,70 +47,81 @@ must not import from higher layers.
 ```text
 src/
 ├─ app/                         # router, layout, global styles and design tokens
-├─ pages/                       # catalog, pattern detail, roadmap, ui-comparison, not found
-├─ widgets/pattern-detail/      # detail layout, live preview, source viewer
+├─ pages/                       # catalog, pattern detail, topic index (roadmap), not found
+├─ widgets/pattern-detail/      # detail layout, story chapters, guide, source viewer
 ├─ features/                    # search, copy page/code, theme and language switch
 ├─ entities/pattern/
-│  ├─ model/                    # Pattern and category types
-│  ├─ catalog/<slug>/           # entry, guidance, demo and thumbnail for each pattern
-│  ├─ catalog/comparisons/      # paired demos for UI comparison pages
-│  ├─ i18n/en/                  # English catalog text and guidance
+│  ├─ model/                    # Pattern, group and category types
+│  ├─ catalog/<slug>/           # entry, story, simulation, thumbnail and guide for each entry
+│  ├─ catalog/generated/        # keywords, categories and relations (generated, don't edit)
+│  ├─ i18n/en/                  # English summaries and guides
 │  └─ ui/                       # catalog card, breadcrumb, thumbnail stage and motion
-└─ shared/
-   ├─ i18n/                     # site copy in both languages
-   ├─ ui/patterns/<slug>/       # the reusable, copy-paste components and their stories
-   └─ ui/primitives/            # site chrome buttons and links
+├─ shared/
+│  ├─ i18n/                     # site copy in both languages
+│  ├─ sim/                      # ticker, loop time, seeded RNG and drawing primitives for scenes
+│  └─ ui/                       # tabs and site chrome primitives
+└─ snippets/<slug>/             # TypeScript, Go and config examples with their tests
+evidence/                       # recorded runs and claim tables that tests read
 ```
 
 ## Adding a pattern
 
-Use an existing pattern such as `src/entities/pattern/catalog/toast/` as a template. The
-pattern's Korean text is the source; English follows it.
+Read one whole entry first: `src/entities/pattern/catalog/circuit-breaker/` for a pattern, or
+`write-skew/` for a concept backed by recorded database runs, together with
+`src/snippets/<same slug>/` and its English files. The Korean text is the source; English
+follows it item for item.
 
-1. **Write the component** in `src/shared/ui/patterns/<slug>/<Name>.tsx`. Keep it
-   copy-paste ready: React and the default Tailwind palette only, no site design tokens
-   (`paper`, `ink`, `field`, etc.) and no imports from the rest of the app.
-2. **Add `<Name>.stories.tsx`** next to it, covering its main states, and interaction and
-   accessibility tests for the component. (`src/test/stories.test.tsx` renders every story.)
-3. **Add `<Name>Demo.tsx`** in `src/entities/pattern/catalog/<slug>/`: an interactive example
-   with Korean UI copy. Keep its tallest state within 288px of content so it fits the
-   fixed preview stage without shifting the page.
-4. **Add `<Name>Thumbnail.tsx`** next to the demo, replaying **the same use case as the
-   demo**: the same situation, the same Korean copy, the same state rules and the same order
-   of user actions. If the copy is too long for the thumbnail, shorten it in the demo too.
-   - Build it on the unscaled 176×112 `ThumbStage`, put its keyframes in
-     `src/entities/pattern/ui/thumbnail-motion.css`, and stop animations on a representative
-     frame under `prefers-reduced-motion`.
-   - Check the cursor and click targets in a browser after changing either.
-5. **Add `guide.ts`** next to the demo: where the name comes from (optional), when to use it,
-   when not to, alternatives and accessibility notes, in Korean.
-6. **Add the entry file `pattern.tsx`** exporting a `Pattern` with the names, category, summary,
-   description and tags. Everything else loads **lazily via dynamic `import()`**, so it stays
-   out of the first catalog bundle:
-   - `loadGuide`, `loadPreview` and `loadThumbnail` for `guide.ts`, the demo and the thumbnail.
-   - `sources`: a `"Component"` and a `"Usage"` entry, each with `load: () => import("...?raw")`.
-   - Concept entries (`kind: "concept"`, such as UX psychology patterns with no component in
-     `src/shared/ui/patterns/`) omit `sources` and set `loadDemoSource` to the demo's `?raw`.
-   - Never import the demo, the thumbnail, `guide.ts`, the component or a `?raw` file
-     statically into the entry file, and never import the demo into the thumbnail.
-7. **Register it** in `src/entities/pattern/catalog/index.ts`, keeping `PATTERNS` in the
-   category order of `PATTERN_CATEGORIES` (`src/entities/pattern/model/category.ts`). If it
-   was a planned item in `src/entities/pattern/catalog/roadmapData.ts`, set its `priority` to
-   `"완료"`.
-8. **Add the English text**:
-   - the summary, description and aliases under the slug in
-     `src/entities/pattern/i18n/en/patterns.json`;
-   - the guidance in `src/entities/pattern/i18n/en/guides/<slug>.json`, item for item with
-     `guide.ts`.
+1. **Pick the keyword.** Every entry has a row in the generated keyword list
+   (`catalog/generated/taxonomy.ts`) that fixes its slug, names, group, category and kind
+   (`pattern`, `concept`, `failure`, `law`, `practice` or `antipattern`). The list is generated
+   from the maintainer's research tables, so a new keyword starts as a pattern request.
+2. **Write the model** in `catalog/<slug>/simulation.ts` with `simulation.test.ts`: a pure,
+   deterministic model (seeded RNG, no timers) pinned by golden tests. Scenes and the thumbnail
+   replay this model; they never invent their own numbers.
+3. **Write the story** in `story.ts` (`{ keywords, chapters }` for each locale),
+   `<Name>Story.tsx` and `<Name>Scene.tsx`, with `story.test.ts`. The kind decides the order of
+   the chapters:
+   - a pattern starts from the simplest approach and shows what each step fixes;
+   - a failure mode goes from how it starts, to how it grows, to fixes by cost;
+   - a concept goes from a simple model, to where it breaks, to each refinement;
+   - a law shows the relation with numbers from the model, then where it misleads.
 
-   The thumbnail and demo stay in Korean on English pages.
+   Put scene words in `copy.ts` in both languages and share drawing helpers through a small
+   `stage.ts`. Label model results as results of this simulation, not as measurements.
 
-9. Run `mise run verify`.
+4. **Add `<Name>Thumbnail.tsx`**: the card loop on the 176x112 `ThumbStage`, driven by
+   `useLoopTime` and replaying one scenario through the same model. Under reduced motion it
+   shows its most representative moment.
+5. **Write `guide.ts`**: `origin` (optional), `whenToUse`, `whenNotToUse`, `cases` and
+   `alternatives`. Every case needs a source URL to a page that says what the case claims;
+   prefer primary sources (official docs, papers, engineering blogs, source code). An
+   alternative names another entry by its Korean name and links its slug only when that
+   entry exists.
+6. **Add the examples** in `src/snippets/<slug>/`: TypeScript with a Vitest test, Go with
+   `go test` (module root `src/snippets/go.mod`), and one config or SQL file checked by the
+   real tool, in that order in `sources`. Where possible the TypeScript example is the logic
+   the simulation runs. Go tests must not depend on timing.
+7. **Record what you claim.** Claims that come from a run (database behaviour, tool output,
+   benchmark numbers) need the run itself under `evidence/`, and the tests compare the story
+   and guide against it. Say plainly that numbers come from local runs on one machine.
+8. **Add the entry file `pattern.tsx`** last. `category`, `kind`, `name` and `nameKo` must
+   match the keyword row. Everything else loads lazily with dynamic `import()`
+   (`loadGuide`, `loadStory`, `loadThumbnail`, and `load` in each `sources` item); never import
+   a guide, story, thumbnail or `?raw` file statically. The catalog picks the folder up
+   automatically.
+9. **Add the English text**: the summary, description and aliases in
+   `src/entities/pattern/i18n/en/patterns/<slug>.json`, and the guide in
+   `src/entities/pattern/i18n/en/guides/<slug>.json`, item for item with `guide.ts`.
+10. **Check it**: run `mise run verify` and
+    `cd src/snippets && gofmt -l . && go vet ./... && go test ./...`. Open the Korean and
+    English detail pages at desktop and mobile widths, and the card on `/`, and look for text
+    that overlaps or runs outside a scene.
 
 Several tests guard these rules, so a failing check usually points at the step that was
-missed. `catalog.test.ts` fails when a thumbnail shows Korean text the demo does not, and
-`catalogText.test.ts` when English text is missing, still Korean, or out of step with the
-Korean guide. Fix the pattern rather than loosening the check.
+missed. `catalog.test.ts` checks that every entry matches its keyword row, has the three
+example kinds and sourced cases in both languages; `catalogText.test.ts` fails when English
+text is missing, still Korean, or out of step with the Korean guide. Fix the entry rather
+than loosening the check.
 
 ## Changing site text
 

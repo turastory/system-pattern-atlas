@@ -1,5 +1,5 @@
-name: Pattern or Comparison Request
-description: Suggest a missing UI pattern, design style, UX psychology entry, or UI comparison guide.
+name: Pattern Request
+description: Suggest a pattern, failure mode, concept or law to add.
 title: "[Pattern] "
 labels: ["enhancement"]
 body:
@@ -13,12 +13,22 @@ body:
     id: category
     attributes:
       label: Category
-      description: Which section does this entry belong to?
+      description: Which group does this entry belong to?
       options:
-        - Components
-        - Design styles
-        - UX psychology
-        - UI comparisons
+        - Resilience
+        - Data consistency
+        - Database internals
+        - Failure modes
+        - High availability
+        - Scale and performance
+        - Deployment and release
+        - Incident response
+        - Observability
+        - Network and infrastructure
+        - Design and code
+        - System laws
+        - Antipatterns
+        - Software engineering
         - Other / Not sure
     validations:
       required: true
@@ -28,7 +38,7 @@ body:
     attributes:
       label: Pattern Name (English / Korean)
       description: Include both the English and Korean terms if known.
-      placeholder: "e.g., Toast (토스트) or Toast / Snackbar (토스트 / 스낵바)"
+      placeholder: "e.g., Circuit Breaker (서킷 브레이커)"
     validations:
       required: true
 
@@ -45,14 +55,14 @@ body:
       required: true
 
   - type: textarea
-    id: demo-scenario
+    id: story-idea
     attributes:
-      label: Demo Scenario Idea
-      description: Optional. Describe a concrete user interaction for the live demo and looping thumbnail.
-      placeholder: "e.g., Pressing a Save button shows a status notification at the bottom that dismisses automatically."
+      label: Story Idea
+      description: Optional. A concrete situation the animated story and thumbnail could show.
+      placeholder: "e.g., A payment API slows down, callers keep retrying, and the breaker opens after five failures."
 
   - type: textarea
     id: references
     attributes:
       label: References
-      description: Optional. Links to design system docs, articles, or real-world examples.
+      description: Optional. Links to official docs, papers, engineering blog posts or postmortems.
